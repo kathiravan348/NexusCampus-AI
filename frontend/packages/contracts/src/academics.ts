@@ -222,3 +222,54 @@ export const SubjectOfferingSchema = z
     },
   );
 export type SubjectOffering = z.infer<typeof SubjectOfferingSchema>;
+
+const uniqueIds = (ids: readonly string[]) => new Set(ids).size === ids.length;
+
+const offeringInputFields = {
+  periodId: IdSchema.nullable(),
+  staffProfileIds: z.array(IdSchema).max(10).refine(uniqueIds, "An ID is used twice"),
+  weeklyPeriods: z.int().min(0).max(60).nullable(),
+};
+
+/** Changes when a subject is taught, by whom and how often; class and subject stay (NEX-791). */
+export const SubjectOfferingUpdateSchema = z.strictObject(offeringInputFields);
+export type SubjectOfferingUpdate = z.infer<typeof SubjectOfferingUpdateSchema>;
+
+/** Gives subjects to one class group, all of them or none (NEX-791). */
+export const SubjectOfferingsInputSchema = z.strictObject({
+  classGroupId: IdSchema,
+  offerings: z
+    .array(z.strictObject({ subjectId: IdSchema, ...offeringInputFields }))
+    .min(1)
+    .max(40),
+});
+export type SubjectOfferingsInput = z.infer<typeof SubjectOfferingsInputSchema>;
+
+export const SubjectOfferingsResultSchema = z.strictObject({
+  subjectOfferings: z.array(SubjectOfferingSchema),
+});
+export type SubjectOfferingsResult = z.infer<typeof SubjectOfferingsResultSchema>;
+
+/** Copies class groups into another academic year, without learners and teachers (NEX-791). */
+export const ClassGroupCopyInputSchema = z.strictObject({
+  /** The year that gets the copies. */
+  academicYearId: IdSchema,
+  classGroupIds: z.array(IdSchema).min(1).max(200).refine(uniqueIds, "An ID is used twice"),
+  withSubjects: z.boolean(),
+});
+export type ClassGroupCopyInput = z.infer<typeof ClassGroupCopyInputSchema>;
+
+export const ClassGroupCopyResultSchema = z.strictObject({
+  classGroups: z.array(ClassGroupSchema),
+  subjectOfferings: z.array(SubjectOfferingSchema),
+});
+export type ClassGroupCopyResult = z.infer<typeof ClassGroupCopyResultSchema>;
+
+/** A current staff member who can be given a class (NEX-791). */
+export const TeacherSchema = z.strictObject({
+  staffProfileId: IdSchema,
+  name: NameSchema,
+  institutionId: IdSchema,
+  campusId: IdSchema.nullable(),
+});
+export type Teacher = z.infer<typeof TeacherSchema>;

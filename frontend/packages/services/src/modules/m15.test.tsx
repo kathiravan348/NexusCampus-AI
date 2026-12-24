@@ -3,7 +3,7 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   useClassGroups,
-  useCreateClassGroup,
+  useSaveClassGroup,
   usePrograms,
   useSubjectOfferings,
   useSubjects,
@@ -42,7 +42,7 @@ describe("M15 hooks", () => {
   it("creates a class group and invalidates M15 queries", async () => {
     signInAs(ADMIN);
     const { result } = renderHook(
-      () => ({ classGroups: useClassGroups(), create: useCreateClassGroup() }),
+      () => ({ classGroups: useClassGroups(), create: useSaveClassGroup() }),
       { wrapper: wrapper({ db: freshDb() }) },
     );
 
@@ -51,15 +51,18 @@ describe("M15 hooks", () => {
 
     await act(async () => {
       await result.current.create.mutateAsync({
-        campusId: CAMPUS.littleSteps,
-        academicYearId: CALENDAR.littleSteps,
-        programId: PROGRAM.littleSteps,
-        yearLevelId: YEAR_LEVEL.lsSeedlings,
-        kind: "group",
-        code: "NUR-B",
-        name: "Sprouts Room",
-        capacity: 14,
-        homeroomStaffProfileId: null,
+        id: null,
+        input: {
+          campusId: CAMPUS.littleSteps,
+          academicYearId: CALENDAR.littleSteps,
+          programId: PROGRAM.littleSteps,
+          yearLevelId: YEAR_LEVEL.lsSeedlings,
+          kind: "group",
+          code: "NUR-B",
+          name: "Sprouts Room",
+          capacity: 14,
+          homeroomStaffProfileId: null,
+        },
       });
     });
 

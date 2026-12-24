@@ -2,18 +2,24 @@
 
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Depends, Query, Request, Response
 from pydantic import ValidationError
 from sqlalchemy import select
 
 from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
+from nexus.modules.m15 import classes
 from nexus.modules.m15.models import ClassGroup, Program, Subject, SubjectOffering, YearLevel
 from nexus.modules.m15.schemas import (
     ClassGroupIn,
     ClassGroupOut,
+    GroupCopyIn,
+    GroupCopyOut,
     Input,
+    OfferingsIn,
+    OfferingsOut,
+    OfferingUpdateIn,
     ProgramIn,
     ProgramOut,
     StructureIn,
@@ -21,6 +27,7 @@ from nexus.modules.m15.schemas import (
     SubjectIn,
     SubjectOfferingOut,
     SubjectOut,
+    TeacherOut,
     YearLevelOut,
 )
 from nexus.modules.m15.service import create_group, read_page, year_exists
@@ -54,13 +61,20 @@ async def subjects(auth: Reader, page: Paging) -> Page[SubjectOut]:
 
 @router.get("/subject-offerings")
 async def subject_offerings(
-    auth: Reader, page: Paging, academic_year_id: Annotated[str | None, Query(alias="academicYearId")] = None
+    auth: Reader,
+    page: Paging,
+    academic_year_id: Annotated[str | None, Query(alias="academicYearId")] = None,
+    class_group_id: Annotated[str | None, Query(alias="classGroupId")] = None,
 ) -> Page[SubjectOfferingOut]:
     query = select(SubjectOffering).order_by(SubjectOffering.id)
     if academic_year_id is not None:
         if not await year_exists(auth.ctx.db, academic_year_id):
             raise ApiError(404, "not_found", "Not found.")
         query = query.where(SubjectOffering.academic_year_id == academic_year_id)
+    if class_group_id is not None:
+        if await auth.ctx.db.scalar(select(ClassGroup.id).where(ClassGroup.id == class_group_id)) is None:
+            raise ApiError(404, "not_found", "Not found.")
+        query = query.where(SubjectOffering.class_group_id == class_group_id)
     return await read_page(auth.ctx.db, query, SubjectOfferingOut, page)
 
 
@@ -115,3 +129,34 @@ async def put_subject(auth: Manager, subject_id: str, request: Request) -> Subje
 @router.post("/academic-structure", status_code=201, openapi_extra=_documents(StructureIn))
 async def post_structure(auth: Manager, request: Request) -> StructureOut:
     return await add_structure(auth, await _body(StructureIn, request))
+
+
+@router.put("/class-groups/{group_id}", openapi_extra=_documents(ClassGroupIn))
+async def put_class_group(auth: Manager, group_id: str, request: Request) -> ClassGroupOut:
+    return await classes.update_group(auth, group_id, await _body(ClassGroupIn, request))
+
+
+@router.post("/class-groups/copy", status_code=201, openapi_extra=_documents(GroupCopyIn))
+async def copy_class_groups(auth: Manager, request: Request) -> GroupCopyOut:
+    return await classes.copy_groups(auth, await _body(GroupCopyIn, request))
+
+
+@router.get("/teachers")
+async def teachers(auth: Manager, page: Paging) -> Page[TeacherOut]:
+    return await classes.teacher_page(auth, page)
+
+
+@router.post("/subject-offerings", status_code=201, openapi_extra=_documents(OfferingsIn))
+async def post_offerings(auth: Manager, request: Request) -> OfferingsOut:
+    return await classes.add_offerings(auth, await _body(OfferingsIn, request))
+
+
+@router.put("/subject-offerings/{offering_id}", openapi_extra=_documents(OfferingUpdateIn))
+async def put_offering(auth: Manager, offering_id: str, request: Request) -> SubjectOfferingOut:
+    return await classes.update_offering(auth, offering_id, await _body(OfferingUpdateIn, request))
+
+
+@router.delete("/subject-offerings/{offering_id}", status_code=204)
+async def delete_offering(auth: Manager, offering_id: str) -> Response:
+    await classes.remove_offering(auth, offering_id)
+    return Response(status_code=204)

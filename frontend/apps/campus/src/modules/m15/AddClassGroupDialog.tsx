@@ -1,16 +1,18 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ClassGroupInputSchema,
+  type ClassGroup,
   type ClassGroupInput,
   type ClassGroupKind,
   type Program,
   type YearLevel,
 } from "@nexus/contracts";
 import { isKnownMessageKey, useText, type MessageKey, type Translate } from "@nexus/i18n";
-import { ApiRequestError, useCalendars, useCreateClassGroup, useTenant } from "@nexus/services";
+import { ApiRequestError, useCalendars, useSaveClassGroup, useTenant } from "@nexus/services";
 import { Button, Input, Modal, Select, useToast } from "@nexus/ui-core";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { useTeacherOptions } from "./teachers";
 
 const KINDS: readonly ClassGroupKind[] = ["section", "batch", "cohort", "group"];
 
@@ -29,6 +31,7 @@ const SERVER_FIELD_KEYS: Readonly<Record<string, readonly [keyof ClassGroupInput
   code: ["code", "m15.addDialog.codeInvalid"],
   name: ["name", "common.required"],
   capacity: ["capacity", "m15.addDialog.capacityInvalid"],
+  homeroomStaffProfileId: ["homeroomStaffProfileId", "m15.class.homeroomInvalid"],
 };
 
 const EMPTY_DEFAULTS: ClassGroupInput = {
@@ -63,7 +66,22 @@ function resolveError(
   return t(fallbackKey);
 }
 
+/** The fields of a class group that the form keeps. */
+const inputOf = (group: ClassGroup): ClassGroupInput => ({
+  campusId: group.campusId,
+  academicYearId: group.academicYearId,
+  programId: group.programId,
+  yearLevelId: group.yearLevelId,
+  kind: group.kind,
+  code: group.code,
+  name: group.name,
+  capacity: group.capacity,
+  homeroomStaffProfileId: group.homeroomStaffProfileId,
+});
+
 export interface AddClassGroupDialogProps {
+  /** The class group to change; without it the dialog adds one. */
+  readonly group?: ClassGroup | null;
   readonly open: boolean;
   readonly onOpenChange: (open: boolean) => void;
   readonly online: boolean;
@@ -71,8 +89,9 @@ export interface AddClassGroupDialogProps {
   readonly yearLevels: readonly YearLevel[];
 }
 
-/** Modal form for creating a class group (M15, L1: online save, validated with Zod). */
+/** Modal form for creating or changing a class group (M15, L1: online save, validated with Zod). */
 export function AddClassGroupDialog({
+  group = null,
   open,
   onOpenChange,
   online,
@@ -82,9 +101,7 @@ export function AddClassGroupDialog({
   const t = useText();
   const toast = useToast();
   const tenant = useTenant();
-  const institutionId = tenant.data?.institutions[0]?.id ?? null;
-  const calendars = useCalendars(institutionId);
-  const createClassGroup = useCreateClassGroup();
+  const saveClassGroup = useSaveClassGroup();
 
   const {
     register,
@@ -97,17 +114,27 @@ export function AddClassGroupDialog({
     formState: { errors },
   } = useForm<ClassGroupInput>({
     resolver: zodResolver(ClassGroupInputSchema),
-    defaultValues: EMPTY_DEFAULTS,
+    defaultValues: group ? inputOf(group) : EMPTY_DEFAULTS,
   });
 
+  const selectedProgramId = watch("programId");
+  const institutions = tenant.data?.institutions ?? [];
+  const programInstitution = programs.find((p) => p.id === selectedProgramId)?.institutionId;
+  const institutionId =
+    institutions.find((row) => row.id === programInstitution)?.id ?? institutions[0]?.id ?? null;
+  const calendars = useCalendars(institutionId);
+  const teachers = useTeacherOptions(institutionId ?? undefined, null);
+
   const calendarList = calendars.data?.items ?? [];
-  const campusList = tenant.data?.campuses ?? [];
+  const campusList = (tenant.data?.campuses ?? []).filter(
+    (row) => row.institutionId === institutionId,
+  );
   const firstProgramId = programs[0]?.id ?? "";
   const firstCalendarId = calendarList[0]?.id ?? "";
 
   useEffect(() => {
-    if (open) reset(EMPTY_DEFAULTS);
-  }, [open, reset]);
+    if (open) reset(group ? inputOf(group) : EMPTY_DEFAULTS);
+  }, [open, group, reset]);
 
   useEffect(() => {
     if (!open) return;
@@ -117,7 +144,6 @@ export function AddClassGroupDialog({
     }
   }, [open, firstProgramId, firstCalendarId, getValues, setValue]);
 
-  const selectedProgramId = watch("programId");
   const watchedCode = watch("code");
   const watchedName = watch("name");
 
@@ -134,16 +160,29 @@ export function AddClassGroupDialog({
     { value: "", label: t("m15.addDialog.campusNone") },
     ...campusList.map((c) => ({ value: c.id, label: c.name })),
   ];
+  const kept = group?.homeroomStaffProfileId ?? null;
+  const homeroomOptions = [
+    { value: "", label: t("m15.class.homeroomNone") },
+    ...teachers,
+    ...(kept !== null && !teachers.some((row) => row.value === kept)
+      ? [{ value: kept, label: t("m15.offering.formerStaff") }]
+      : []),
+  ];
   const kindOptions = KINDS.map((kind) => ({ value: kind, label: t(KIND_KEY[kind]) }));
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await createClassGroup.mutateAsync(data);
-      toast.show({ tone: "success", title: t("m15.addDialog.created") });
+      await saveClassGroup.mutateAsync({ id: group?.id ?? null, input: data });
+      toast.show({
+        tone: "success",
+        title: t(group ? "m15.write.saved" : "m15.addDialog.created"),
+      });
       onOpenChange(false);
     } catch (error) {
       if (error instanceof ApiRequestError && error.error.code === "conflict") {
-        setError("code", { type: "server", message: "m15.addDialog.duplicateCode" });
+        if (error.error.details?.[0]?.path === "yearLevelId") {
+          setError("yearLevelId", { type: "server", message: "m15.class.levelInUse" });
+        } else setError("code", { type: "server", message: "m15.addDialog.duplicateCode" });
       } else if (error instanceof ApiRequestError && error.error.code === "invalid_request") {
         let matched = false;
         for (const detail of error.error.details ?? []) {
@@ -181,8 +220,8 @@ export function AddClassGroupDialog({
       open={open}
       onOpenChange={onOpenChange}
       size="lg"
-      title={t("m15.addDialog.title")}
-      description={t("m15.addDialog.description")}
+      title={t(group ? "m15.class.edit" : "m15.addDialog.title")}
+      description={group ? undefined : t("m15.addDialog.description")}
       footer={
         <>
           {!online && (
@@ -196,10 +235,10 @@ export function AddClassGroupDialog({
           <Button
             type="submit"
             form="m15-add-class-group-form"
-            loading={createClassGroup.isPending}
+            loading={saveClassGroup.isPending}
             disabled={!online}
           >
-            {t("m15.addDialog.submit")}
+            {t(group ? "common.save" : "m15.addDialog.submit")}
           </Button>
         </>
       }
@@ -219,24 +258,36 @@ export function AddClassGroupDialog({
           </p>
         )}
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Select
-            label={t("m15.addDialog.program")}
-            required
-            placeholder={t("common.selectOption")}
-            options={programOptions}
-            error={resolveError(errors.programId, "common.required", t)}
-            {...register("programId", { onChange: () => setValue("yearLevelId", null) })}
-          />
-          <Select
-            label={t("m15.addDialog.academicYear")}
-            required
-            placeholder={t("common.selectOption")}
-            options={yearOptions}
-            error={resolveError(errors.academicYearId, "common.required", t)}
-            {...register("academicYearId")}
-          />
-        </div>
+        {!group && (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <Select
+              label={t("m15.addDialog.program")}
+              required
+              placeholder={t("common.selectOption")}
+              options={programOptions}
+              error={resolveError(errors.programId, "common.required", t)}
+              {...register("programId", {
+                onChange: () => {
+                  setValue("yearLevelId", null);
+                  // Another institution has other years, campuses and staff.
+                  if (institutions.length > 1) {
+                    setValue("academicYearId", "");
+                    setValue("campusId", null);
+                    setValue("homeroomStaffProfileId", null);
+                  }
+                },
+              })}
+            />
+            <Select
+              label={t("m15.addDialog.academicYear")}
+              required
+              placeholder={t("common.selectOption")}
+              options={yearOptions}
+              error={resolveError(errors.academicYearId, "common.required", t)}
+              {...register("academicYearId")}
+            />
+          </div>
+        )}
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Select
@@ -282,6 +333,12 @@ export function AddClassGroupDialog({
             description={t("m15.addDialog.capacityHint")}
             error={resolveError(errors.capacity, "m15.addDialog.capacityInvalid", t)}
             {...register("capacity", { setValueAs: parseCapacity })}
+          />
+          <Select
+            label={t("m15.class.homeroom")}
+            options={homeroomOptions}
+            error={resolveError(errors.homeroomStaffProfileId, "m15.class.homeroomInvalid", t)}
+            {...register("homeroomStaffProfileId", { setValueAs: nullableId })}
           />
         </div>
       </form>

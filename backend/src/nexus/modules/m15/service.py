@@ -9,8 +9,11 @@ from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.core.schemas import Contract
+from nexus.modules.m01.places import allowed_at
 from nexus.modules.m15.models import Program, YearLevel
 from nexus.modules.m15.schemas import ClassGroupIn, ClassGroupOut
+
+MANAGE = "m15.structure.manage"
 
 
 async def read_page[Row, Out: Contract](
@@ -30,33 +33,48 @@ def invalid(path: str, message: str) -> ApiError:
     return ApiError(400, "invalid_request", "The request is not valid.", [ApiErrorDetail(path=path, message=message)])
 
 
-async def _institution_for_group(db: AsyncSession, data: ClassGroupIn) -> str:
+async def institution_for_group(auth: Authorized, data: ClassGroupIn, kept_staff: str | None = None) -> str:
+    """Checks every reference; `kept_staff` may stay although that person has left."""
+    db = auth.ctx.db
     institution = await db.scalar(select(Program.institution_id).where(Program.id == data.program_id))
     if institution is None:
         raise invalid("programId", "Program does not belong to this tenant")
-    if not await year_exists(db, data.academic_year_id):
-        raise invalid("academicYearId", "Academic year does not belong to this tenant")
+    year = await db.execute(
+        text("SELECT 1 FROM academic_calendars WHERE id = :id AND institution_id = :i"),
+        {"id": data.academic_year_id, "i": institution},
+    )
+    if year.first() is None:
+        raise invalid("academicYearId", "Academic year does not belong to this institution")
     if data.year_level_id is not None:
         program_id = await db.scalar(select(YearLevel.program_id).where(YearLevel.id == data.year_level_id))
         if program_id != data.program_id:
             raise invalid("yearLevelId", "Year level does not belong to this program")
     if data.campus_id is not None:
-        campus = await db.execute(text("SELECT 1 FROM campuses WHERE id = :id"), {"id": data.campus_id})
+        campus = await db.execute(
+            text("SELECT 1 FROM campuses WHERE id = :id AND institution_id = :i"),
+            {"id": data.campus_id, "i": institution},
+        )
         if campus.scalar_one_or_none() is None:
-            raise invalid("campusId", "Campus does not belong to this tenant")
-    if data.homeroom_staff_profile_id is not None:
+            raise invalid("campusId", "Campus does not belong to this institution")
+    if not await allowed_at(auth, MANAGE, institution, data.campus_id):
+        raise invalid("campusId", "Campus does not belong to your place")
+    if data.homeroom_staff_profile_id not in (None, kept_staff):
         staff = await db.execute(
-            text("SELECT 1 FROM role_profiles WHERE id = :id AND kind = 'staff'"),
-            {"id": data.homeroom_staff_profile_id},
+            text(
+                "SELECT 1 FROM role_profiles p JOIN institutions i ON i.id = p.institution_id WHERE p.id = :id "
+                "AND p.kind = 'staff' AND p.status = 'active' AND p.institution_id = :i "
+                "AND (p.effective_to IS NULL OR p.effective_to >= timezone(i.time_zone, now())::date)"
+            ),
+            {"id": data.homeroom_staff_profile_id, "i": institution},
         )
         if staff.scalar_one_or_none() is None:
-            raise invalid("homeroomStaffProfileId", "Staff profile does not belong to this tenant")
+            raise invalid("homeroomStaffProfileId", "Not a current staff member of this institution")
     return institution
 
 
 async def create_group(auth: Authorized, data: ClassGroupIn) -> ClassGroupOut:
     db = auth.ctx.db
-    institution = await _institution_for_group(db, data)
+    institution = await institution_for_group(auth, data)
     result = await db.execute(
         text(
             "INSERT INTO class_groups (id, tenant_id, institution_id, campus_id, academic_year_id, program_id, "

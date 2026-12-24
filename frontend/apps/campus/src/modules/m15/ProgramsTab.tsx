@@ -1,17 +1,19 @@
 import type { ClassGroup, ClassGroupKind, Program } from "@nexus/contracts";
 import { formatNumber, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
 import {
+  useCalendars,
   useClassGroups,
   usePrograms,
   useSubjects,
   useTenant,
   useYearLevels,
 } from "@nexus/services";
-import { Badge, Button, Card, EmptyState, Skeleton } from "@nexus/ui-core";
+import { Badge, Button, Card, EmptyState, Select, Skeleton } from "@nexus/ui-core";
 import { Layers, Pencil, Plus } from "lucide-react";
 import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { AddClassGroupDialog } from "./AddClassGroupDialog";
+import { CopyYearDialog } from "./CopyYearDialog";
 import { PROGRAM_KIND_KEY } from "./kinds";
 import { ProgramDialog } from "./ProgramDialog";
 import { TemplateDialog, withTemplate } from "./TemplateDialog";
@@ -38,6 +40,13 @@ export function ProgramsTab({ canManage, online }: ProgramsTabProps) {
   const tenant = useTenant();
   const subjects = useSubjects();
   const [addOpen, setAddOpen] = useState(false);
+  const [copyOpen, setCopyOpen] = useState(false);
+  const [editingGroup, setEditingGroup] = useState<ClassGroup | null>(null);
+  const [yearId, setYearId] = useState("");
+  const onlyInstitution =
+    tenant.data?.institutions.length === 1 ? tenant.data.institutions[0]!.id : null;
+  const calendars = useCalendars(onlyInstitution);
+  const years = calendars.data?.items ?? [];
   const [templateOpen, setTemplateOpen] = useState(false);
   /** The program in the dialog; `"new"` adds one. */
   const [editing, setEditing] = useState<Program | "new" | null>(null);
@@ -84,7 +93,9 @@ export function ProgramsTab({ canManage, online }: ProgramsTabProps) {
 
   const programList = programs.data?.items ?? [];
   const yearLevelList = yearLevels.data?.items ?? [];
-  const classGroupList = classGroups.data?.items ?? [];
+  const allGroups = classGroups.data?.items ?? [];
+  const classGroupList = allGroups.filter((row) => yearId === "" || row.academicYearId === yearId);
+  const yearName = (id: string) => years.find((year) => year.id === id)?.academicYear;
   const institutions = tenant.data?.institutions ?? [];
   const levelsOf = (programId: string) =>
     yearLevelList
@@ -109,10 +120,25 @@ export function ProgramsTab({ canManage, online }: ProgramsTabProps) {
             <div className="flex flex-wrap items-center gap-2">
               <Badge tone="neutral">{group.code}</Badge>
               <Badge tone="info">{t(CLASS_GROUP_KIND_KEY[group.kind])}</Badge>
+              {years.length > 1 && yearName(group.academicYearId) && (
+                <Badge tone="brand">{yearName(group.academicYearId)}</Badge>
+              )}
             </div>
             <p className="font-mono text-number-sm text-text-secondary tabular-nums">
               {capacityText}
             </p>
+            {canManage && (
+              <Button
+                size="sm"
+                variant="ghost"
+                disabled={!online}
+                aria-label={t("m15.write.editNamed", { name: group.name })}
+                onClick={() => setEditingGroup(group)}
+              >
+                <Pencil className="h-4 w-4" aria-hidden="true" />
+                {t("common.edit")}
+              </Button>
+            )}
           </li>
         );
       })}
@@ -141,6 +167,11 @@ export function ProgramsTab({ canManage, online }: ProgramsTabProps) {
             <Plus className="h-4 w-4" aria-hidden="true" />
             {t("m15.write.addProgram")}
           </Button>
+          {allGroups.length > 0 && (
+            <Button variant="secondary" disabled={!online} onClick={() => setCopyOpen(true)}>
+              {t("m15.copy.open")}
+            </Button>
+          )}
           <Button
             onClick={() => setAddOpen(true)}
             disabled={!online || programList.length === 0}
@@ -151,6 +182,19 @@ export function ProgramsTab({ canManage, online }: ProgramsTabProps) {
             {t("m15.programs.addClassGroup")}
           </Button>
         </div>
+      )}
+
+      {years.length > 1 && (
+        <Select
+          label={t("m15.subjects.academicYear")}
+          options={[
+            { value: "", label: t("m15.subjects.allYears") },
+            ...years.map((year) => ({ value: year.id, label: year.academicYear })),
+          ]}
+          value={yearId}
+          onChange={(e) => setYearId(e.target.value)}
+          containerClassName="w-full sm:w-56"
+        />
       )}
 
       {programList.length === 0 ? (
@@ -243,6 +287,24 @@ export function ProgramsTab({ canManage, online }: ProgramsTabProps) {
           online={online}
           programs={programList.filter((program) => program.active)}
           yearLevels={yearLevelList}
+        />
+      )}
+      {editingGroup !== null && (
+        <AddClassGroupDialog
+          open
+          group={editingGroup}
+          onOpenChange={(open) => !open && setEditingGroup(null)}
+          online={online}
+          programs={programList}
+          yearLevels={yearLevelList}
+        />
+      )}
+      {copyOpen && (
+        <CopyYearDialog
+          institutions={institutions}
+          classGroups={allGroups}
+          online={online}
+          onClose={() => setCopyOpen(false)}
         />
       )}
       {editing !== null && (

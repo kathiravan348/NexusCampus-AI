@@ -300,6 +300,10 @@
     "valid": true
   },
   {
+    "text": "0 से 60 के बीच पूर्ण संख्या दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "0 से 60 के बीच, 0.5 के अंतर से संख्या दर्ज करें।",
     "valid": true
   },
@@ -337,6 +341,10 @@
   },
   {
     "text": "0 முதல் 60 வரை, 0.5 இடைவெளியில் எண்ணை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "0 முதல் 60 வரையிலான முழு எண்ணை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -612,6 +620,10 @@
     "valid": true
   },
   {
+    "text": "10 பேர் வரை. எண் என்பது அவர்கள் இந்த ஆண்டில் ஏற்கனவே கற்பிப்பதைக் குறிக்கும்.",
+    "valid": true
+  },
+  {
     "text": "100 எழுத்துகளுக்குள் துறையை உள்ளிடவும்.",
     "valid": true
   },
@@ -869,6 +881,10 @@
   },
   {
     "text": "A staff member, going out",
+    "valid": true
+  },
+  {
+    "text": "A subject taught in one term is copied for the whole year.",
     "valid": true
   },
   {
@@ -2428,6 +2444,10 @@
     "valid": true
   },
   {
+    "text": "Add subjects to a class",
+    "valid": true
+  },
+  {
     "text": "Add subscription",
     "valid": true
   },
@@ -2437,6 +2457,10 @@
   },
   {
     "text": "Add team member",
+    "valid": true
+  },
+  {
+    "text": "Add the other academic year in Institution setup first.",
     "valid": true
   },
   {
@@ -2957,6 +2981,10 @@
   },
   {
     "text": "Already changed — refresh",
+    "valid": true
+  },
+  {
+    "text": "Already in that year",
     "valid": true
   },
   {
@@ -5932,6 +5960,10 @@
     "valid": true
   },
   {
+    "text": "Choose somebody who works at this institution now.",
+    "valid": true
+  },
+  {
     "text": "Choose somebody who works here now and does not report to this person.",
     "valid": true
   },
@@ -5977,6 +6009,10 @@
   },
   {
     "text": "Choose the session date and time",
+    "valid": true
+  },
+  {
+    "text": "Choose the subjects, and for each one a teacher and the periods a week. You can do that later too.",
     "valid": true
   },
   {
@@ -6049,6 +6085,14 @@
   },
   {
     "text": "Class group created.",
+    "valid": true
+  },
+  {
+    "text": "Class groups",
+    "valid": true
+  },
+  {
+    "text": "Class groups copied",
     "valid": true
   },
   {
@@ -6904,11 +6948,19 @@
     "valid": true
   },
   {
+    "text": "Copy the subjects too",
+    "valid": true
+  },
+  {
     "text": "Copy the terms of {year}",
     "valid": true
   },
   {
     "text": "Copy this secret now",
+    "valid": true
+  },
+  {
+    "text": "Copy to another year",
     "valid": true
   },
   {
@@ -8820,6 +8872,10 @@
     "valid": true
   },
   {
+    "text": "Edit class group",
+    "valid": true
+  },
+  {
     "text": "Edit club",
     "valid": true
   },
@@ -9917,6 +9973,10 @@
   },
   {
     "text": "Enter a whole number from 0 to 5000.",
+    "valid": true
+  },
+  {
+    "text": "Enter a whole number from 0 to 60.",
     "valid": true
   },
   {
@@ -11308,6 +11368,10 @@
     "valid": true
   },
   {
+    "text": "Former staff member",
+    "valid": true
+  },
+  {
     "text": "Forms",
     "valid": true
   },
@@ -11401,6 +11465,10 @@
   },
   {
     "text": "From date (optional)",
+    "valid": true
+  },
+  {
+    "text": "From year",
     "valid": true
   },
   {
@@ -12201,6 +12269,10 @@
   },
   {
     "text": "Home or away",
+    "valid": true
+  },
+  {
+    "text": "Homeroom teacher",
     "valid": true
   },
   {
@@ -13621,6 +13693,14 @@
   },
   {
     "text": "Learners",
+    "valid": true
+  },
+  {
+    "text": "Learners and teachers are not copied.",
+    "valid": true
+  },
+  {
+    "text": "Learners are already in this class group, so its year level stays.",
     "valid": true
   },
   {
@@ -16540,6 +16620,10 @@
     "valid": true
   },
   {
+    "text": "No homeroom teacher",
+    "valid": true
+  },
+  {
     "text": "No households yet",
     "valid": true
   },
@@ -17276,6 +17360,10 @@
     "valid": true
   },
   {
+    "text": "No teacher yet",
+    "valid": true
+  },
+  {
     "text": "No templates yet.",
     "valid": true
   },
@@ -17489,6 +17577,10 @@
   },
   {
     "text": "Not entered",
+    "valid": true
+  },
+  {
+    "text": "Not every subject is shown. Choose a class group to see all of its subjects.",
     "valid": true
   },
   {
@@ -18956,6 +19048,10 @@
     "valid": true
   },
   {
+    "text": "Part of the year",
+    "valid": true
+  },
+  {
     "text": "Part paid",
     "valid": true
   },
@@ -19321,6 +19417,10 @@
   },
   {
     "text": "Period: {period}",
+    "valid": true
+  },
+  {
+    "text": "Periods a week",
     "valid": true
   },
   {
@@ -21485,6 +21585,10 @@
   },
   {
     "text": "Remove year level {place, number}",
+    "valid": true
+  },
+  {
+    "text": "Remove {name}",
     "valid": true
   },
   {
@@ -24984,6 +25088,10 @@
     "valid": true
   },
   {
+    "text": "Subject removed from the class group",
+    "valid": true
+  },
+  {
     "text": "Subject type: {entity}",
     "valid": true
   },
@@ -25568,6 +25676,10 @@
     "valid": true
   },
   {
+    "text": "Teacher of {subject}",
+    "valid": true
+  },
+  {
     "text": "Teacher-assigned path",
     "valid": true
   },
@@ -25892,7 +26004,15 @@
     "valid": true
   },
   {
+    "text": "The class group already has this subject in that part of the year.",
+    "valid": true
+  },
+  {
     "text": "The class group could not be created. Try again.",
+    "valid": true
+  },
+  {
+    "text": "The class group no longer learns this subject.",
     "valid": true
   },
   {
@@ -26404,6 +26524,14 @@
     "valid": true
   },
   {
+    "text": "This class group already has every subject.",
+    "valid": true
+  },
+  {
+    "text": "This class group has no subjects yet.",
+    "valid": true
+  },
+  {
     "text": "This clock event could not be recorded. Refresh and check your events.",
     "valid": true
   },
@@ -26860,6 +26988,10 @@
     "valid": true
   },
   {
+    "text": "This subject is in use in the timetable, marks, courses or plans, so it stays.",
+    "valid": true
+  },
+  {
     "text": "This survey is closed or you have already answered it.",
     "valid": true
   },
@@ -26905,6 +27037,10 @@
   },
   {
     "text": "This was changed in the meantime. Check it and try again.",
+    "valid": true
+  },
+  {
+    "text": "This year has no class groups.",
     "valid": true
   },
   {
@@ -27065,6 +27201,10 @@
   },
   {
     "text": "To lock this value, first remove the institutions' own values.",
+    "valid": true
+  },
+  {
+    "text": "To year",
     "valid": true
   },
   {
@@ -27573,6 +27713,10 @@
   },
   {
     "text": "Unverified",
+    "valid": true
+  },
+  {
+    "text": "Up to 10. The number is what they already teach this year.",
     "valid": true
   },
   {
@@ -29124,6 +29268,10 @@
     "valid": true
   },
   {
+    "text": "Whole year",
+    "valid": true
+  },
+  {
     "text": "Why",
     "valid": true
   },
@@ -30628,6 +30776,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# कक्षा समूह कॉपी करें} other {# कक्षा समूह कॉपी करें}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# कर्मचारी का अभी कोई अभिलेख नहीं है।} other {# कर्मचारियों का अभी कोई अभिलेख नहीं है।}}",
     "valid": true
   },
@@ -30749,6 +30901,10 @@
   },
   {
     "text": "{count, plural, one {# वस्तु शामिल} other {# वस्तुएँ शामिल}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# विषय जोड़ें} other {# विषय जोड़ें}}",
     "valid": true
   },
   {
@@ -30936,6 +31092,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# பாடத்தைச் சேர்} other {# பாடங்களைச் சேர்}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# பாடவேளை / வாரம்} other {# பாடவேளைகள் / வாரம்}}",
     "valid": true
   },
@@ -31000,6 +31160,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# வகுப்புக் குழுவை நகலெடு} other {# வகுப்புக் குழுக்களை நகலெடு}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# வரி} other {# வரிகள்}}",
     "valid": true
   },
@@ -31012,7 +31176,15 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {Add # subject} other {Add # subjects}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {Applied # text override} other {Applied # text overrides}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {Copy # class group} other {Copy # class groups}}",
     "valid": true
   },
   {
@@ -32652,6 +32824,10 @@
     "valid": true
   },
   {
+    "text": "{name} हटाएँ",
+    "valid": true
+  },
+  {
     "text": "{name} அவர்களால் {time} அன்று அங்கீகரிக்கப்பட்டது",
     "valid": true
   },
@@ -32681,6 +32857,10 @@
   },
   {
     "text": "{name} என்பவருக்கு ஒதுக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{name} ஐ நீக்கு",
     "valid": true
   },
   {
@@ -33293,6 +33473,26 @@
   },
   {
     "text": "{stop} அருகில்",
+    "valid": true
+  },
+  {
+    "text": "{subject} के शिक्षक",
+    "valid": true
+  },
+  {
+    "text": "{subject} ஆசிரியர்",
+    "valid": true
+  },
+  {
+    "text": "{subject}: periods a week",
+    "valid": true
+  },
+  {
+    "text": "{subject}: प्रति सप्ताह कालांश",
+    "valid": true
+  },
+  {
+    "text": "{subject}: வாராந்திர பாடவேளைகள்",
     "valid": true
   },
   {
@@ -34169,6 +34369,10 @@
   },
   {
     "text": "अधिकतम 100 वर्णों का प्राधिकरण संदर्भ दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "अधिकतम 10। संख्या बताती है कि वे इस वर्ष पहले से कितना पढ़ाते हैं।",
     "valid": true
   },
   {
@@ -35429,6 +35633,10 @@
   },
   {
     "text": "अभी कोई शिक्षक कार्यभार दर्ज नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई शिक्षक नहीं",
     "valid": true
   },
   {
@@ -37484,6 +37692,22 @@
     "valid": true
   },
   {
+    "text": "इस कक्षा समूह में अभी कोई विषय नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस कक्षा समूह में पहले से शिक्षार्थी हैं, इसलिए इसका वर्ष स्तर नहीं बदलेगा।",
+    "valid": true
+  },
+  {
+    "text": "इस कक्षा समूह में पहले से सभी विषय हैं।",
+    "valid": true
+  },
+  {
+    "text": "इस कक्षा समूह में वर्ष के उस भाग में यह विषय पहले से है।",
+    "valid": true
+  },
+  {
     "text": "इस कक्षा से पहले से परिचित हैं",
     "valid": true
   },
@@ -37937,6 +38161,10 @@
   },
   {
     "text": "इस वर्ष के लिए कोई छुट्टी नहीं जोड़ी गई।",
+    "valid": true
+  },
+  {
+    "text": "इस वर्ष में कोई कक्षा समूह नहीं है।",
     "valid": true
   },
   {
@@ -38788,6 +39016,10 @@
     "valid": true
   },
   {
+    "text": "उस वर्ष में पहले से है",
+    "valid": true
+  },
+  {
     "text": "उसी परिसर में काम करते हैं",
     "valid": true
   },
@@ -39136,6 +39368,10 @@
     "valid": true
   },
   {
+    "text": "एक सत्र में पढ़ाया गया विषय पूरे वर्ष के लिए कॉपी होता है।",
+    "valid": true
+  },
+  {
     "text": "एक सदस्य अब संपर्क के लिए सहमत नहीं है — रीफ़्रेश करें",
     "valid": true
   },
@@ -39377,6 +39613,10 @@
   },
   {
     "text": "ऐसी फ़ाइल चुनें जो खाली न हो।",
+    "valid": true
+  },
+  {
+    "text": "ऐसे व्यक्ति को चुनें जो अभी इस संस्था में काम करता हो।",
     "valid": true
   },
   {
@@ -39748,6 +39988,10 @@
     "valid": true
   },
   {
+    "text": "कक्षा अध्यापक",
+    "valid": true
+  },
+  {
     "text": "कक्षा कवरेज का कार्यभार कम है",
     "valid": true
   },
@@ -39792,6 +40036,10 @@
     "valid": true
   },
   {
+    "text": "कक्षा में विषय जोड़ें",
+    "valid": true
+  },
+  {
     "text": "कक्षा संभालने वाला कर्मचारी",
     "valid": true
   },
@@ -39804,6 +40052,10 @@
     "valid": true
   },
   {
+    "text": "कक्षा समूह अब यह विषय नहीं पढ़ेगा।",
+    "valid": true
+  },
+  {
     "text": "कक्षा समूह की हाज़िरी लें और उपस्थिति देखें।",
     "valid": true
   },
@@ -39813,6 +40065,10 @@
   },
   {
     "text": "कक्षा समूह के अनुसार साप्ताहिक समय-सारणी देखें, कक्ष व घंटी का समय जांचें, और शिक्षक कार्यभार देखें।",
+    "valid": true
+  },
+  {
+    "text": "कक्षा समूह कॉपी हो गए",
     "valid": true
   },
   {
@@ -39829,6 +40085,14 @@
   },
   {
     "text": "कक्षा समूह बनाया गया।",
+    "valid": true
+  },
+  {
+    "text": "कक्षा समूह संपादित करें",
+    "valid": true
+  },
+  {
+    "text": "कक्षा समूह से विषय हटाया गया",
     "valid": true
   },
   {
@@ -40820,6 +41084,14 @@
     "valid": true
   },
   {
+    "text": "किस वर्ष में",
+    "valid": true
+  },
+  {
+    "text": "किस वर्ष से",
+    "valid": true
+  },
+  {
     "text": "किस शैक्षणिक वर्ष में",
     "valid": true
   },
@@ -41485,6 +41757,10 @@
   },
   {
     "text": "कोई कक्ष नहीं",
+    "valid": true
+  },
+  {
+    "text": "कोई कक्षा अध्यापक नहीं",
     "valid": true
   },
   {
@@ -45580,6 +45856,10 @@
     "valid": true
   },
   {
+    "text": "दूसरे वर्ष में कॉपी करें",
+    "valid": true
+  },
+  {
     "text": "देखें",
     "valid": true
   },
@@ -47504,6 +47784,10 @@
     "valid": true
   },
   {
+    "text": "पहले संस्थान सेटअप में दूसरा शैक्षणिक वर्ष जोड़ें।",
+    "valid": true
+  },
+  {
     "text": "पहले सभी एआई मसौदों की समीक्षा करें",
     "valid": true
   },
@@ -48232,6 +48516,10 @@
     "valid": true
   },
   {
+    "text": "पूरा वर्ष",
+    "valid": true
+  },
+  {
     "text": "पूरा समूह",
     "valid": true
   },
@@ -48321,6 +48609,10 @@
   },
   {
     "text": "पूर्व आवश्यकताएँ: {modules}",
+    "valid": true
+  },
+  {
+    "text": "पूर्व कर्मचारी",
     "valid": true
   },
   {
@@ -48713,6 +49005,10 @@
   },
   {
     "text": "प्रति शिक्षार्थी शुल्क: {amount}",
+    "valid": true
+  },
+  {
+    "text": "प्रति सप्ताह कालांश",
     "valid": true
   },
   {
@@ -53376,6 +53672,10 @@
     "valid": true
   },
   {
+    "text": "यह विषय समय-सारणी, अंकों, पाठ्यक्रमों या योजनाओं में उपयोग में है, इसलिए बना रहेगा।",
+    "valid": true
+  },
+  {
     "text": "यह वेतन-चक्र बदल गया है। पृष्ठ ताज़ा करें और फिर से प्रयास करें",
     "valid": true
   },
@@ -54896,6 +55196,10 @@
     "valid": true
   },
   {
+    "text": "वर्ष का भाग",
+    "valid": true
+  },
+  {
     "text": "वर्ष के पहले सप्ताह में केवल छुट्टियाँ और सप्ताहांत हैं।",
     "valid": true
   },
@@ -55456,6 +55760,10 @@
     "valid": true
   },
   {
+    "text": "विषय चुनें, और प्रत्येक के लिए शिक्षक और प्रति सप्ताह कालांश चुनें। यह बाद में भी किया जा सकता है।",
+    "valid": true
+  },
+  {
     "text": "विषय जोड़ें",
     "valid": true
   },
@@ -55465,6 +55773,10 @@
   },
   {
     "text": "विषय पेशकश लोड नहीं हो सकी।",
+    "valid": true
+  },
+  {
+    "text": "विषय भी कॉपी करें",
     "valid": true
   },
   {
@@ -56265,6 +56577,10 @@
   },
   {
     "text": "शिक्षार्थी और भरपाई का चुनाव जाँचें।",
+    "valid": true
+  },
+  {
+    "text": "शिक्षार्थी और शिक्षक कॉपी नहीं होते।",
     "valid": true
   },
   {
@@ -57825,6 +58141,10 @@
   },
   {
     "text": "सभी विधियाँ",
+    "valid": true
+  },
+  {
+    "text": "सभी विषय नहीं दिखाए गए हैं। किसी कक्षा समूह के सभी विषय देखने के लिए उसे चुनें।",
     "valid": true
   },
   {
@@ -61392,6 +61712,10 @@
     "valid": true
   },
   {
+    "text": "அந்த ஆண்டில் ஏற்கனவே உள்ளது",
+    "valid": true
+  },
+  {
     "text": "அந்த நபரே",
     "valid": true
   },
@@ -61640,6 +61964,10 @@
     "valid": true
   },
   {
+    "text": "அனைத்து வகுப்புக் குழுக்கள்",
+    "valid": true
+  },
+  {
     "text": "அனைத்து வகைகளும்",
     "valid": true
   },
@@ -61681,6 +62009,10 @@
   },
   {
     "text": "அனைத்துப் பணியாளர்களும்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்துப் பாடங்களும் காட்டப்படவில்லை. ஒரு வகுப்புக் குழுவின் எல்லாப் பாடங்களையும் காண அதைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -62697,6 +63029,14 @@
   },
   {
     "text": "ஆண்கள்",
+    "valid": true
+  },
+  {
+    "text": "ஆண்டின் அந்தப் பகுதியில் இந்த வகுப்புக் குழுவுக்கு இப்பாடம் ஏற்கனவே உள்ளது.",
+    "valid": true
+  },
+  {
+    "text": "ஆண்டின் பகுதி",
     "valid": true
   },
   {
@@ -64056,6 +64396,10 @@
     "valid": true
   },
   {
+    "text": "இந்த ஆண்டில் வகுப்புக் குழுக்கள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்த ஆண்டு நிலையில் இன்னும் வகுப்புக் குழுக்கள் இல்லை.",
     "valid": true
   },
@@ -64549,6 +64893,18 @@
   },
   {
     "text": "இந்த யோசனையைத் தவிர்க்கவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த வகுப்புக் குழுவில் இன்னும் பாடங்கள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வகுப்புக் குழுவில் ஏற்கனவே எல்லாப் பாடங்களும் உள்ளன.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வகுப்புக் குழுவில் ஏற்கனவே மாணவர்கள் உள்ளதால், அதன் ஆண்டு நிலை மாறாது.",
     "valid": true
   },
   {
@@ -65452,6 +65808,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பாடம் கால அட்டவணை, மதிப்பெண்கள், பாடநெறிகள் அல்லது திட்டங்களில் பயன்பாட்டில் உள்ளதால் நீக்க முடியாது.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பாடவேளைக்கு ஆசிரியர் ஒதுக்கப்படவில்லை",
     "valid": true
   },
@@ -65573,6 +65933,10 @@
   },
   {
     "text": "இன்னும் ஆசிரியர் அமர்வுகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் ஆசிரியர் இல்லை",
     "valid": true
   },
   {
@@ -66061,6 +66425,10 @@
   },
   {
     "text": "இப்போது இந்த டாஷ்போர்டு உங்களுக்கு மட்டுமே தெரியும்.",
+    "valid": true
+  },
+  {
+    "text": "இப்போது இந்த நிறுவனத்தில் பணிபுரியும் ஒருவரைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -68168,6 +68536,14 @@
     "valid": true
   },
   {
+    "text": "எந்த ஆண்டிலிருந்து",
+    "valid": true
+  },
+  {
+    "text": "எந்த ஆண்டுக்கு",
+    "valid": true
+  },
+  {
     "text": "எந்த நிகழ்வுடனும் இணைக்கப்படவில்லை",
     "valid": true
   },
@@ -69037,6 +69413,10 @@
   },
   {
     "text": "ஒரு பரிந்துரையைத் தேர்ந்தெடு",
+    "valid": true
+  },
+  {
+    "text": "ஒரு பருவத்தில் கற்பிக்கப்பட்ட பாடம் முழு ஆண்டுக்கும் நகலெடுக்கப்படும்.",
     "valid": true
   },
   {
@@ -80728,6 +81108,14 @@
     "valid": true
   },
   {
+    "text": "பாடங்களையும் நகலெடு",
+    "valid": true
+  },
+  {
+    "text": "பாடங்களையும், ஒவ்வொன்றுக்கும் ஆசிரியரையும் வாராந்திர பாடவேளைகளையும் தேர்ந்தெடுக்கவும். இதைப் பின்னரும் செய்யலாம்.",
+    "valid": true
+  },
+  {
     "text": "பாடங்கள்",
     "valid": true
   },
@@ -83028,6 +83416,10 @@
     "valid": true
   },
   {
+    "text": "மாணவர்களும் ஆசிரியர்களும் நகலெடுக்கப்படுவதில்லை.",
+    "valid": true
+  },
+  {
     "text": "மாணவர்கள்",
     "valid": true
   },
@@ -84068,6 +84460,10 @@
     "valid": true
   },
   {
+    "text": "முதலில் நிறுவன அமைப்பில் மற்றொரு கல்வியாண்டைச் சேர்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "முதலில் பாதுகாவலர் ஒப்புதல் தேவை அல்லது ஏற்கனவே முடிவு செய்யப்பட்டது",
     "valid": true
   },
@@ -84193,6 +84589,10 @@
   },
   {
     "text": "முன்னறிவிப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "முன்னாள் பணியாளர்",
     "valid": true
   },
   {
@@ -84409,6 +84809,10 @@
   },
   {
     "text": "முழு அகலம்",
+    "valid": true
+  },
+  {
+    "text": "முழு ஆண்டு",
     "valid": true
   },
   {
@@ -84972,6 +85376,10 @@
     "valid": true
   },
   {
+    "text": "வகுப்பில் பாடங்களைச் சேர்",
+    "valid": true
+  },
+  {
     "text": "வகுப்பு",
     "valid": true
   },
@@ -84981,6 +85389,14 @@
   },
   {
     "text": "வகுப்பு அமர்வுகள்",
+    "valid": true
+  },
+  {
+    "text": "வகுப்பு ஆசிரியர்",
+    "valid": true
+  },
+  {
+    "text": "வகுப்பு ஆசிரியர் இல்லை",
     "valid": true
   },
   {
@@ -85016,6 +85432,10 @@
     "valid": true
   },
   {
+    "text": "வகுப்புக் குழு இனி இந்தப் பாடத்தைக் கற்காது.",
+    "valid": true
+  },
+  {
     "text": "வகுப்புக் குழு உருவாக்கப்பட்டது.",
     "valid": true
   },
@@ -85028,11 +85448,23 @@
     "valid": true
   },
   {
+    "text": "வகுப்புக் குழுக்கள்",
+    "valid": true
+  },
+  {
     "text": "வகுப்புக் குழுக்கள் எதுவும் கிடைக்கவில்லை",
     "valid": true
   },
   {
+    "text": "வகுப்புக் குழுக்கள் நகலெடுக்கப்பட்டன",
+    "valid": true
+  },
+  {
     "text": "வகுப்புக் குழுவின் வருகையைப் பதிவு செய்து பார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "வகுப்புக் குழுவிலிருந்து பாடம் நீக்கப்பட்டது",
     "valid": true
   },
   {
@@ -85045,6 +85477,10 @@
   },
   {
     "text": "வகுப்புக் குழுவைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "வகுப்புக் குழுவைத் திருத்து",
     "valid": true
   },
   {
@@ -86620,6 +87056,10 @@
     "valid": true
   },
   {
+    "text": "வாராந்திர பாடவேளைகள்",
+    "valid": true
+  },
+  {
     "text": "வாராந்திர மாற்று வகுப்புப் பணிச்சுமை",
     "valid": true
   },
@@ -87801,6 +88241,10 @@
   },
   {
     "text": "வேன்",
+    "valid": true
+  },
+  {
+    "text": "வேறு ஆண்டுக்கு நகலெடு",
     "valid": true
   },
   {
