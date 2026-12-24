@@ -1363,6 +1363,86 @@
     "message": "No academic calendar found for this institution.",
     "description": "Empty state heading when an institution has no calendars."
   },
+  "m01.calendar.emptyHint": {
+    "message": "Classes, fees and exams all need an academic year. Start here.",
+    "description": "Text under the empty calendar heading, telling the administrator why a year is needed first."
+  },
+  "m01.calendar.createFirst": {
+    "message": "Create the first academic year",
+    "description": "Button that opens the form for the very first academic year of an institution."
+  },
+  "m01.calendar.createNext": {
+    "message": "New academic year",
+    "description": "Button and dialog title for adding another academic year."
+  },
+  "m01.calendar.pickYear": {
+    "message": "Academic year shown",
+    "description": "Label of the picker that chooses which academic year is shown and edited."
+  },
+  "m01.calendar.create": {
+    "message": "Create academic year",
+    "description": "Submit button of the new academic year dialog."
+  },
+  "m01.calendar.yearHint": {
+    "message": "For example 2026-27 or 2026",
+    "description": "Hint under the academic year name field."
+  },
+  "m01.calendar.copyLast": {
+    "message": "Copy the terms of {year}",
+    "description": "Checkbox: copy the periods of the last academic year into the new one. {year} is that year's name."
+  },
+  "m01.calendar.copyHint": {
+    "message": "Holidays are not copied, because their dates change. Add them after you create the year.",
+    "description": "Hint under the copy checkbox."
+  },
+  "m01.calendar.created": {
+    "message": "Academic year created. Check the terms and add the holidays.",
+    "description": "Success message after a new academic year was created."
+  },
+  "m01.calendar.nameTaken": {
+    "message": "This institution already has an academic year with this name.",
+    "description": "Error under the year name when another year has the same name."
+  },
+  "m01.calendar.datesTaken": {
+    "message": "These dates overlap another academic year.",
+    "description": "Error under the start date when the year overlaps another year."
+  },
+  "m01.firstWeek.heading": {
+    "message": "First teaching day",
+    "description": "Heading of the card that shows when teaching starts at each campus."
+  },
+  "m01.firstWeek.date": {
+    "message": "Teaching starts on {date}.",
+    "description": "The first day that is neither a weekend nor a holiday, inside a term."
+  },
+  "m01.firstWeek.none": {
+    "message": "This year has no teaching day. Check the terms, weekend days and holidays.",
+    "description": "Warning when no day of the year can be a teaching day."
+  },
+  "m01.firstWeek.inDays": {
+    "message": "{days, plural, =0 {Today} one {In # day} other {In # days}}",
+    "description": "How many days until teaching starts, counted from today at that campus."
+  },
+  "m01.firstWeek.started": {
+    "message": "Started",
+    "description": "Badge when the first teaching day at the campus has passed."
+  },
+  "m01.firstWeek.noCampus": {
+    "message": "Add a campus to see its first teaching day.",
+    "description": "Shown when the institution has no campus yet."
+  },
+  "m01.firstWeek.holidayWeek": {
+    "message": "The first week of the year has only holidays and weekend days.",
+    "description": "Warning when no lesson can take place in the first seven days of the first term."
+  },
+  "m01.firstWeek.emptyPeriod": {
+    "message": "{name} has no teaching day.",
+    "description": "Warning for a term that has only holidays and weekend days. {name} is the term."
+  },
+  "m01.firstWeek.otherZone": {
+    "message": "{campus} uses {zone}, not the institution's {own}. Check that this is right.",
+    "description": "Warning when a campus has another time zone than the institution."
+  },
   "m01.nav.summary": {
     "message": "Profile, campuses, language and formats, and the school calendar.",
     "description": "Home tile description of the Institution setup module."

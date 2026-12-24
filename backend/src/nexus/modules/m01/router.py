@@ -250,6 +250,77 @@ async def update_campus(campus_id: str, auth: Manager, body: Annotated[Any, Body
     return await _save_campus(auth, campus_id, body, create=False)
 
 
+async def _save_calendar(
+    auth: Authorized, institution_id: str, calendar_id: str, body: Any, *, create: bool
+) -> CalendarOut:
+    """The institution's row is locked, so two requests at once cannot add the same or overlapping years."""
+    data = parse_body(CalendarInput, body, calendar_issues)
+    db = auth.ctx.db
+    await db.execute(text("SELECT 1 FROM institutions WHERE id = :i FOR UPDATE"), {"i": institution_id})
+    others = await db.execute(
+        text(
+            "SELECT academic_year, starts_on, ends_on FROM academic_calendars WHERE institution_id = :i AND id <> :id"
+        ),
+        {"i": institution_id, "id": calendar_id},
+    )
+    for year, starts_on, ends_on in others.all():
+        if year == data.academic_year:
+            raise _year_conflict("academicYear", "This academic year already exists")
+        if starts_on <= data.ends_on and data.starts_on <= ends_on:
+            raise _year_conflict("startsOn", f'These dates overlap the academic year "{year}"')
+    out = CalendarOut(
+        id=calendar_id,
+        tenant_id=auth.ctx.tenant.tenant_id,
+        institution_id=institution_id,
+        **data.model_dump(exclude={"id", "tenant_id", "institution_id"}),
+    )
+    dumped = out.model_dump(by_alias=True, mode="json")
+    params = {
+        "id": calendar_id,
+        "t": out.tenant_id,
+        "i": institution_id,
+        "y": out.academic_year,
+        "s": out.starts_on,
+        "e": out.ends_on,
+        "dc": out.display_calendar,
+        "p": json.dumps(dumped["periods"]),
+        "h": json.dumps(dumped["holidays"]),
+    }
+    insert = (
+        "INSERT INTO academic_calendars (id, tenant_id, institution_id, academic_year, starts_on, ends_on, "
+        "display_calendar, periods, holidays) VALUES (:id, :t, :i, :y, :s, :e, :dc, CAST(:p AS jsonb), "
+        "CAST(:h AS jsonb))"
+    )
+    update = (
+        "UPDATE academic_calendars SET academic_year = :y, starts_on = :s, ends_on = :e, display_calendar = :dc, "
+        "periods = CAST(:p AS jsonb), holidays = CAST(:h AS jsonb), updated_at = now() WHERE id = :id"
+    )
+    await db.execute(text(insert if create else update), params)
+    await _audit(
+        auth,
+        "m01.calendar.created" if create else "m01.calendar.updated",
+        "academicCalendar",
+        calendar_id,
+        ["academicYear", "periods", "holidays", "displayCalendar"],
+    )
+    return out
+
+
+def _year_conflict(path: str, message: str) -> ApiError:
+    return ApiError(409, "conflict", message, [ApiErrorDetail(path=path, message=message)])
+
+
+@router.post(
+    "/institutions/{institution_id}/calendars",
+    status_code=201,
+    response_model=CalendarOut,
+    response_model_by_alias=True,
+)
+async def create_calendar(institution_id: str, auth: Manager, body: Annotated[Any, Body()]) -> CalendarOut:
+    institution = await _find_institution(auth.ctx.db, institution_id)
+    return await _save_calendar(auth, institution.id, new_id("cal"), body, create=True)
+
+
 @router.put(
     "/institutions/{institution_id}/calendars/{calendar_id}",
     response_model=CalendarOut,
@@ -267,35 +338,4 @@ async def update_calendar(
     ).first()
     if existing is None:
         raise ApiError(404, "not_found", "Not found.")
-    data = parse_body(CalendarInput, body, calendar_issues)
-    out = CalendarOut(
-        id=calendar_id,
-        tenant_id=auth.ctx.tenant.tenant_id,
-        institution_id=institution.id,
-        **data.model_dump(exclude={"id", "tenant_id", "institution_id"}),
-    )
-    dumped = out.model_dump(by_alias=True, mode="json")
-    await auth.ctx.db.execute(
-        text(
-            "UPDATE academic_calendars SET academic_year = :y, starts_on = :s, ends_on = :e, "
-            "display_calendar = :dc, "
-            "periods = CAST(:p AS jsonb), holidays = CAST(:h AS jsonb), updated_at = now() WHERE id = :id"
-        ),
-        {
-            "y": out.academic_year,
-            "s": out.starts_on,
-            "e": out.ends_on,
-            "dc": out.display_calendar,
-            "p": json.dumps(dumped["periods"]),
-            "h": json.dumps(dumped["holidays"]),
-            "id": calendar_id,
-        },
-    )
-    await _audit(
-        auth,
-        "m01.calendar.updated",
-        "academicCalendar",
-        calendar_id,
-        ["academicYear", "periods", "holidays", "displayCalendar"],
-    )
-    return out
+    return await _save_calendar(auth, institution.id, calendar_id, body, create=False)

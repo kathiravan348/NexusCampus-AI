@@ -163,6 +163,17 @@ describe("m01 hooks", () => {
       ).toBe(true),
     );
 
+    const next = { startsOn: "2040-09-01", endsOn: "2041-07-21", periods: [], holidays: [] };
+    const added = await act(async () =>
+      result.current.saveCalendar.mutateAsync({
+        calendarId: null,
+        data: { ...next, academicYear: "2040-41", displayCalendar: "gregory" },
+      }),
+    );
+    await waitFor(() =>
+      expect(result.current.calendars.data?.items.some((c) => c.id === added.id)).toBe(true),
+    );
+
     await expect(
       result.current.saveCalendar.mutateAsync({
         calendarId: cal.id,

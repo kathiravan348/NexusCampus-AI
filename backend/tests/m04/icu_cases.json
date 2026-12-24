@@ -1744,6 +1744,14 @@
     "valid": true
   },
   {
+    "text": "Academic year created. Check the terms and add the holidays.",
+    "valid": true
+  },
+  {
+    "text": "Academic year shown",
+    "valid": true
+  },
+  {
     "text": "Academics",
     "valid": true
   },
@@ -2017,6 +2025,10 @@
   },
   {
     "text": "Add a campus server",
+    "valid": true
+  },
+  {
+    "text": "Add a campus to see its first teaching day.",
     "valid": true
   },
   {
@@ -5944,6 +5956,10 @@
     "valid": true
   },
   {
+    "text": "Classes, fees and exams all need an academic year. Start here.",
+    "valid": true
+  },
+  {
     "text": "Classification",
     "valid": true
   },
@@ -6760,6 +6776,10 @@
     "valid": true
   },
   {
+    "text": "Copy the terms of {year}",
+    "valid": true
+  },
+  {
     "text": "Copy this secret now",
     "valid": true
   },
@@ -7160,6 +7180,10 @@
     "valid": true
   },
   {
+    "text": "Create academic year",
+    "valid": true
+  },
+  {
     "text": "Create class group",
     "valid": true
   },
@@ -7169,6 +7193,10 @@
   },
   {
     "text": "Create purchase requisitions",
+    "valid": true
+  },
+  {
+    "text": "Create the first academic year",
     "valid": true
   },
   {
@@ -10876,6 +10904,10 @@
     "valid": true
   },
   {
+    "text": "First teaching day",
+    "valid": true
+  },
+  {
     "text": "Fish",
     "valid": true
   },
@@ -11025,6 +11057,10 @@
   },
   {
     "text": "For everyone",
+    "valid": true
+  },
+  {
+    "text": "For example 2026-27 or 2026",
     "valid": true
   },
   {
@@ -11945,6 +11981,10 @@
   },
   {
     "text": "Holidays",
+    "valid": true
+  },
+  {
+    "text": "Holidays are not copied, because their dates change. Add them after you create the year.",
     "valid": true
   },
   {
@@ -15329,6 +15369,10 @@
   },
   {
     "text": "New API client",
+    "valid": true
+  },
+  {
+    "text": "New academic year",
     "valid": true
   },
   {
@@ -24300,6 +24344,10 @@
     "valid": true
   },
   {
+    "text": "Started",
+    "valid": true
+  },
+  {
     "text": "Started {date}",
     "valid": true
   },
@@ -25168,6 +25216,10 @@
     "valid": true
   },
   {
+    "text": "Teaching starts on {date}.",
+    "valid": true
+  },
+  {
     "text": "Team",
     "valid": true
   },
@@ -25560,6 +25612,10 @@
     "valid": true
   },
   {
+    "text": "The first week of the year has only holidays and weekend days.",
+    "valid": true
+  },
+  {
     "text": "The full receipt history is needed to record another receipt.",
     "valid": true
   },
@@ -25868,6 +25924,10 @@
     "valid": true
   },
   {
+    "text": "These dates overlap another academic year.",
+    "valid": true
+  },
+  {
     "text": "These numbers do not fit this chart, so they are shown as a table.",
     "valid": true
   },
@@ -26085,6 +26145,10 @@
   },
   {
     "text": "This installation has not received a service status yet. It appears here after the next contact with the platform.",
+    "valid": true
+  },
+  {
+    "text": "This institution already has an academic year with this name.",
     "valid": true
   },
   {
@@ -26429,6 +26493,10 @@
   },
   {
     "text": "This was changed in the meantime. Check it and try again.",
+    "valid": true
+  },
+  {
+    "text": "This year has no teaching day. Check the terms, weekend days and holidays.",
     "valid": true
   },
   {
@@ -29680,6 +29748,18 @@
     "valid": true
   },
   {
+    "text": "{campus} uses {zone}, not the institution's {own}. Check that this is right.",
+    "valid": true
+  },
+  {
+    "text": "{campus} का समय क्षेत्र {zone} है, संस्थान का {own} नहीं। जाँचें कि यह सही है।",
+    "valid": true
+  },
+  {
+    "text": "{campus} வளாகம் {zone} நேர மண்டலத்தைப் பயன்படுத்துகிறது, நிறுவனத்தின் {own} அல்ல. இது சரியா எனச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "{capacity, plural, one {# स्थान} other {# स्थानों}} में से {booked, number} बुक",
     "valid": true
   },
@@ -31016,6 +31096,18 @@
     "valid": true
   },
   {
+    "text": "{days, plural, =0 {Today} one {In # day} other {In # days}}",
+    "valid": true
+  },
+  {
+    "text": "{days, plural, =0 {आज} one {# दिन में} other {# दिनों में}}",
+    "valid": true
+  },
+  {
+    "text": "{days, plural, =0 {இன்று} one {# நாளில்} other {# நாட்களில்}}",
+    "valid": true
+  },
+  {
     "text": "{days, plural, one {# day} other {# days}} free trial",
     "valid": true
   },
@@ -31884,6 +31976,10 @@
     "valid": true
   },
   {
+    "text": "{name} has no teaching day.",
+    "valid": true
+  },
+  {
     "text": "{name} {date} அன்று அங்கீகரித்தார்",
     "valid": true
   },
@@ -32072,6 +32168,10 @@
     "valid": true
   },
   {
+    "text": "{name} में पढ़ाई का कोई दिन नहीं है।",
+    "valid": true
+  },
+  {
     "text": "{name} संपादित करें",
     "valid": true
   },
@@ -32237,6 +32337,10 @@
   },
   {
     "text": "{name} பயன்பாட்டை நிறுத்தவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} பருவத்தில் கற்பித்தல் நாள் இல்லை.",
     "valid": true
   },
   {
@@ -33116,7 +33220,15 @@
     "valid": true
   },
   {
+    "text": "{year} के सत्र कॉपी करें",
+    "valid": true
+  },
+  {
     "text": "{year} அணி",
+    "valid": true
+  },
+  {
+    "text": "{year} பருவங்களை நகலெடு",
     "valid": true
   },
   {
@@ -37304,6 +37416,10 @@
     "valid": true
   },
   {
+    "text": "इस वर्ष में पढ़ाई का कोई दिन नहीं है। सत्र, सप्ताहांत और छुट्टियाँ जाँचें।",
+    "valid": true
+  },
+  {
     "text": "इस वर्ष स्तर में अभी कोई कक्षा समूह नहीं।",
     "valid": true
   },
@@ -37409,6 +37525,10 @@
   },
   {
     "text": "इस संस्थान के लिए कोई शैक्षणिक कैलेंडर नहीं मिला।",
+    "valid": true
+  },
+  {
+    "text": "इस संस्थान में इस नाम का शैक्षणिक वर्ष पहले से है।",
     "valid": true
   },
   {
@@ -37833,6 +37953,10 @@
   },
   {
     "text": "उत्सर्जन गुणांक",
+    "valid": true
+  },
+  {
+    "text": "उदाहरण के लिए 2026-27 या 2026",
     "valid": true
   },
   {
@@ -39153,6 +39277,10 @@
   },
   {
     "text": "कक्षाएँ",
+    "valid": true
+  },
+  {
+    "text": "कक्षाएँ, शुल्क और परीक्षाएँ, सभी को शैक्षणिक वर्ष चाहिए। यहाँ से शुरू करें।",
     "valid": true
   },
   {
@@ -42880,6 +43008,10 @@
     "valid": true
   },
   {
+    "text": "छुट्टियाँ कॉपी नहीं होतीं, क्योंकि उनकी तारीखें बदलती हैं। वर्ष बनाने के बाद उन्हें जोड़ें।",
+    "valid": true
+  },
+  {
     "text": "छुट्टी",
     "valid": true
   },
@@ -44704,6 +44836,10 @@
     "valid": true
   },
   {
+    "text": "दिखाया जा रहा शैक्षणिक वर्ष",
+    "valid": true
+  },
+  {
     "text": "दिन",
     "valid": true
   },
@@ -45245,6 +45381,10 @@
   },
   {
     "text": "नया वेबहुक",
+    "valid": true
+  },
+  {
+    "text": "नया शैक्षणिक वर्ष",
     "valid": true
   },
   {
@@ -46016,6 +46156,14 @@
     "valid": true
   },
   {
+    "text": "पढ़ाई {date} को शुरू होती है।",
+    "valid": true
+  },
+  {
+    "text": "पढ़ाई का पहला दिन",
+    "valid": true
+  },
+  {
     "text": "पढ़ाई गई",
     "valid": true
   },
@@ -46612,6 +46760,10 @@
     "valid": true
   },
   {
+    "text": "पहला पढ़ाई का दिन देखने के लिए कैंपस जोड़ें।",
+    "valid": true
+  },
+  {
     "text": "पहला पृष्ठ",
     "valid": true
   },
@@ -46621,6 +46773,10 @@
   },
   {
     "text": "पहला भाग",
+    "valid": true
+  },
+  {
+    "text": "पहला शैक्षणिक वर्ष बनाएँ",
     "valid": true
   },
   {
@@ -52796,6 +52952,10 @@
     "valid": true
   },
   {
+    "text": "ये तारीखें किसी दूसरे शैक्षणिक वर्ष से टकराती हैं।",
+    "valid": true
+  },
+  {
     "text": "ये परिणाम केवल संबंधित स्टाफ़ सदस्य और उनके प्रबंधक देखते हैं।",
     "valid": true
   },
@@ -53949,6 +54109,10 @@
   },
   {
     "text": "वर्ष {year}",
+    "valid": true
+  },
+  {
+    "text": "वर्ष के पहले सप्ताह में केवल छुट्टियाँ और सप्ताहांत हैं।",
     "valid": true
   },
   {
@@ -55444,6 +55608,10 @@
     "valid": true
   },
   {
+    "text": "शुरू हो चुका",
+    "valid": true
+  },
+  {
     "text": "शुरू होती है",
     "valid": true
   },
@@ -55573,6 +55741,14 @@
   },
   {
     "text": "शैक्षणिक वर्ष",
+    "valid": true
+  },
+  {
+    "text": "शैक्षणिक वर्ष बन गया। सत्र जाँचें और छुट्टियाँ जोड़ें।",
+    "valid": true
+  },
+  {
+    "text": "शैक्षणिक वर्ष बनाएँ",
     "valid": true
   },
   {
@@ -61648,6 +61824,10 @@
     "valid": true
   },
   {
+    "text": "ஆண்டின் முதல் வாரத்தில் விடுமுறைகளும் வார இறுதி நாட்களும் மட்டுமே உள்ளன.",
+    "valid": true
+  },
+  {
     "text": "ஆண்டு",
     "valid": true
   },
@@ -62952,6 +63132,10 @@
     "valid": true
   },
   {
+    "text": "இந்த ஆண்டில் கற்பித்தல் நாள் இல்லை. பருவங்கள், வார இறுதி நாட்கள், விடுமுறைகளைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த ஆண்டு நிலையில் இன்னும் வகுப்புக் குழுக்கள் இல்லை.",
     "valid": true
   },
@@ -63245,6 +63429,10 @@
   },
   {
     "text": "இந்த நிறுவனத்திற்குக் கல்வி நாட்காட்டி எதுவும் கிடைக்கவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த நிறுவனத்தில் இதே பெயரில் கல்வியாண்டு ஏற்கெனவே உள்ளது.",
     "valid": true
   },
   {
@@ -64053,6 +64241,10 @@
   },
   {
     "text": "இந்தத் தேதி வரை (விருப்பம்)",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தேதிகள் வேறொரு கல்வியாண்டுடன் மேலெழுகின்றன.",
     "valid": true
   },
   {
@@ -66752,6 +66944,10 @@
     "valid": true
   },
   {
+    "text": "எடுத்துக்காட்டாக 2026-27 அல்லது 2026",
+    "valid": true
+  },
+  {
     "text": "எடுத்துக்காட்டாக, இது எடுக்கப்பட்ட ஒப்பந்தம் அல்லது அட்டவணை.",
     "valid": true
   },
@@ -69028,6 +69224,14 @@
     "valid": true
   },
   {
+    "text": "கற்பித்தலின் முதல் நாள்",
+    "valid": true
+  },
+  {
+    "text": "கற்பித்தல் {date} அன்று தொடங்குகிறது.",
+    "valid": true
+  },
+  {
     "text": "கற்பித்தல் கோப்பு",
     "valid": true
   },
@@ -69232,6 +69436,14 @@
     "valid": true
   },
   {
+    "text": "கல்வியாண்டு உருவாக்கப்பட்டது. பருவங்களைச் சரிபார்த்து விடுமுறைகளைச் சேர்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "கல்வியாண்டை உருவாக்கு",
+    "valid": true
+  },
+  {
     "text": "கல்வியியல்",
     "valid": true
   },
@@ -69401,6 +69613,10 @@
   },
   {
     "text": "காட்ட மதிப்பெண் மாற்றங்கள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "காட்டப்படும் கல்வியாண்டு",
     "valid": true
   },
   {
@@ -75136,6 +75352,10 @@
     "valid": true
   },
   {
+    "text": "தொடங்கிவிட்டது",
+    "valid": true
+  },
+  {
     "text": "தொடங்கு",
     "valid": true
   },
@@ -80156,6 +80376,10 @@
     "valid": true
   },
   {
+    "text": "புதிய கல்வியாண்டு",
+    "valid": true
+  },
+  {
     "text": "புதிய குறியீடு",
     "valid": true
   },
@@ -82668,6 +82892,14 @@
     "valid": true
   },
   {
+    "text": "முதல் கற்பித்தல் நாளைக் காண ஒரு வளாகத்தைச் சேர்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "முதல் கல்வியாண்டை உருவாக்கு",
+    "valid": true
+  },
+  {
     "text": "முதல் சான்றிதழை வழங்கிய பிறகே இது இயங்கத் தொடங்கும்.",
     "valid": true
   },
@@ -83541,6 +83773,10 @@
   },
   {
     "text": "வகுப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "வகுப்புகள், கட்டணங்கள், தேர்வுகள் அனைத்திற்கும் கல்வியாண்டு தேவை. இங்கிருந்து தொடங்குங்கள்.",
     "valid": true
   },
   {
@@ -85469,6 +85705,10 @@
   },
   {
     "text": "விடுமுறைகள்",
+    "valid": true
+  },
+  {
+    "text": "விடுமுறைகள் நகலெடுக்கப்படாது, ஏனெனில் அவற்றின் தேதிகள் மாறும். ஆண்டை உருவாக்கிய பின் அவற்றைச் சேர்க்கவும்.",
     "valid": true
   },
   {
