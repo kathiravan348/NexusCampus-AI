@@ -127,11 +127,20 @@ class ScopeIn(Contract):
         return self
 
 
+class StaffProfileIn(Contract):
+    """Where and from when a person works as staff (NEX-786). It gives no right by itself: roles do."""
+
+    institution_id: str = Field(min_length=1, max_length=128)
+    campus_id: str | None = Field(min_length=1, max_length=128)
+    effective_from: date
+
+
 class InviteUserIn(Contract):
     legal_name: str = Field(min_length=1, max_length=200)
     email: str = Field(max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
     role_id: str = Field(min_length=1, max_length=128)
     scope: ScopeIn
+    staff_profile: StaffProfileIn | None = None
 
 
 class UserStatusIn(Contract):

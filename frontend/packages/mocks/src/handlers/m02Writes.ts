@@ -19,10 +19,15 @@ import {
   InviteUserInputSchema,
   RoleInputSchema,
   SsoProviderInputSchema,
+  StaffProfileInputSchema,
   UserStatusInputSchema,
+  addStaffProfile,
   appendAudit,
   assertScope,
+  assertStaffPlace,
   created,
+  holdsStaffRole,
+  isStaffRole,
   keepsAdmin,
   newId,
   readBody,
@@ -48,6 +53,14 @@ export const m02WriteHandlers = [
     }
     const role = found(ofTenant(mockDb.roles, tenantId).find((r) => r.id === input.roleId));
     assertScope(tenantId, role.allowedScopeKinds, input.scope);
+    if (input.staffProfile) {
+      if (!isStaffRole(role)) {
+        throw new ApiFailure("invalid_request", [
+          { path: "staffProfile", message: "This role is not a staff role" },
+        ]);
+      }
+      assertStaffPlace(ctx.viewer, input.staffProfile, "staffProfile.");
+    }
     const now = new Date().toISOString();
     const person = PersonSchema.parse({
       id: newId("per"),
@@ -91,12 +104,25 @@ export const m02WriteHandlers = [
     (mockDb.people as Person[]).push(person);
     (mockDb.users as User[]).push(user);
     (mockDb.roleAssignments as RoleAssignment[]).push(assignment);
+    if (input.staffProfile) await addStaffProfile(ctx.viewer, person.id, input.staffProfile);
     await appendAudit(ctx.viewer, "m02.user.invited", "user", user.id, [
       "email",
       "roleId",
       "scope",
     ]);
     return created(user);
+  }),
+
+  /** For an account made without a staff profile, such as the first administrator (NEX-786). */
+  writeRoute("post", "/users/:id/staff-profile", USER_MANAGE, async (ctx) => {
+    const { tenantId } = ctx.viewer;
+    const user = found(ofTenant(mockDb.users, tenantId).find((u) => u.id === ctx.params["id"]));
+    const input = await readBody(ctx.request, StaffProfileInputSchema);
+    assertStaffPlace(ctx.viewer, input);
+    if (!holdsStaffRole(tenantId, user.id)) {
+      throw new ApiFailure("conflict", [{ path: "", message: "This account has no staff role" }]);
+    }
+    return created(await addStaffProfile(ctx.viewer, user.personId, input));
   }),
 
   /** Suspend or reactivate; nobody can suspend themselves (409). */

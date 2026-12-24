@@ -18,6 +18,8 @@ from nexus.modules.m02.schemas import (
     UserOut,
 )
 from nexus.modules.m02.service import (
+    HOLDS_STAFF_ROLE,
+    NO_STAFF_PROFILE,
     PEOPLE_SELECT,
     SESSIONS_SELECT,
     USERS_SELECT,
@@ -30,6 +32,7 @@ router = APIRouter(prefix="/api/v1", tags=["m02 users & access"])
 Paging = Annotated[PageQuery, Depends(page_query)]
 Anyone = Annotated[Authorized, Depends(require(None, "M02", any_of=("m02.user.read",)), scope="function")]
 UserReader = Annotated[Authorized, Depends(require("m02.user.read", "M02"), scope="function")]
+UserManager = Annotated[Authorized, Depends(require("m02.user.invite", "M02"), scope="function")]
 RoleManager = Annotated[Authorized, Depends(require("m02.role.manage", "M02"), scope="function")]
 
 
@@ -66,6 +69,14 @@ async def people(auth: Anyone, page: Paging) -> Page[PersonOut]:
 @router.get("/users", response_model=Page[UserOut])
 async def users(auth: UserReader, page: Paging) -> Page[UserOut]:
     rows, total = await _page(auth.ctx.db, USERS_SELECT, "", {}, page)
+    return Page.of([UserOut.model_validate(r) for r in rows], total, page)
+
+
+@router.get("/users/without-staff-profile", response_model=Page[UserOut])
+async def users_without_staff_profile(auth: UserManager, page: Paging) -> Page[UserOut]:
+    """Accounts with a role that staff hold and no staff profile: they cannot record anything yet (NEX-786)."""
+    where = f"WHERE {HOLDS_STAFF_ROLE} AND {NO_STAFF_PROFILE}"
+    rows, total = await _page(auth.ctx.db, USERS_SELECT, where, {}, page)
     return Page.of([UserOut.model_validate(r) for r in rows], total, page)
 
 

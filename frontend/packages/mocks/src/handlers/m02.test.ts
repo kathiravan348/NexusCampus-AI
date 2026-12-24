@@ -1,4 +1,11 @@
-import { RoleSchema, SessionSchema, SsoProviderSchema, UserSchema } from "@nexus/contracts";
+import {
+  RoleProfileSchema,
+  RoleSchema,
+  SessionSchema,
+  SsoProviderSchema,
+  UserSchema,
+  pageSchema,
+} from "@nexus/contracts";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { MOCK_HEADER, ofTenant } from "../context";
 import { mockDb, resetMockDb } from "../db";
@@ -110,6 +117,56 @@ describe("m02 write handlers", () => {
     expect(UserSchema.parse(await suspend.json()).status).toBe("suspended");
     const self = await call("PUT", `/users/${USER.lsPriya}/status`, { status: "suspended" });
     expect(self.status).toBe(409);
+  });
+
+  it("adds a staff profile with an invite or later, once, and only for staff at an allowed place", async () => {
+    const place = {
+      institutionId: INSTITUTION.littleSteps,
+      campusId: CAMPUS.littleSteps,
+      effectiveFrom: "2026-06-01",
+    };
+    const invite = {
+      legalName: "Test Staff",
+      email: "test.staff@example.org",
+      roleId: teacherRole,
+      scope: { kind: "campus", targetId: CAMPUS.littleSteps },
+    };
+    const missing = async () => {
+      const res = await call("GET", "/users/without-staff-profile");
+      return pageSchema(UserSchema)
+        .parse(await res.json())
+        .items.map((u) => u.email);
+    };
+    expect(await missing()).toEqual([]);
+    expect((await call("POST", "/users/invite", { ...invite, staffProfile: place })).status).toBe(
+      201,
+    );
+    expect(await missing()).toEqual([]);
+    const res = await call("POST", "/users/invite", { ...invite, email: "later@example.org" });
+    const user = UserSchema.parse(await res.json());
+    expect(await missing()).toEqual(["later@example.org"]);
+
+    const path = `/users/${user.id}/staff-profile`;
+    const other = { ...place, institutionId: INSTITUTION.riversideSchool };
+    expect((await call("POST", path, other)).status).toBe(404);
+    expect((await call("POST", path, { ...place, campusId: "nope" })).status).toBe(404);
+    expect((await call("POST", path, { ...place, effectiveFrom: "soon" })).status).toBe(400);
+    expect((await call("POST", path, place, LS_TEACHER)).status).toBe(403);
+    expect((await call("POST", `/users/${USER.lsSunita}/staff-profile`, place)).status).toBe(409);
+    const added = await call("POST", path, place);
+    expect(added.status).toBe(201);
+    expect(RoleProfileSchema.parse(await added.json()).personId).toBe(user.personId);
+    expect((await call("POST", path, place)).status).toBe(409);
+    expect(await missing()).toEqual([]);
+
+    const guardian = await call("POST", "/users/invite", {
+      ...invite,
+      email: "guardian@example.org",
+      roleId: roleId(TENANT.littleSteps, "guardian"),
+      scope: { kind: "own", targetId: null },
+      staffProfile: place,
+    });
+    expect(guardian.status).toBe(400);
   });
 
   it("revokes a session; a teacher cannot manage users (403)", async () => {

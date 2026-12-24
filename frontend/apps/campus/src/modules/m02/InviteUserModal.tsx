@@ -1,11 +1,19 @@
 import type { ScopeKind } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
 import { ApiRequestError, useInviteUser, useRoles, useTenant } from "@nexus/services";
-import { Button, Input, Modal, Select, useToast } from "@nexus/ui-core";
-import { useEffect } from "react";
+import { Button, Checkbox, Input, Modal, Select, useToast } from "@nexus/ui-core";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import { useRuntime } from "../../app/TenantRuntime";
 import { applyServerErrors } from "../m01/formErrors";
-import { pickableKinds, SCOPE_KEY, scopeOf, scopeTargets } from "./accessShared";
+import { pickableKinds, SCOPE_KEY, scopeOf, scopeTargets, todayIn } from "./accessShared";
+import {
+  isComplete,
+  StaffPlaceFields,
+  staffProfileOf,
+  startPlace,
+  type StaffPlace,
+} from "./StaffPlaceFields";
 
 interface FormValues {
   legalName: string;
@@ -32,33 +40,51 @@ export function InviteUserModal({ open, onOpenChange, online }: InviteUserModalP
   const roles = useRoles();
   const tenant = useTenant();
   const invite = useInviteUser();
+  const { timeZone } = useRuntime();
+  const [isStaff, setIsStaff] = useState(true);
+  const [editedPlace, setEditedPlace] = useState<StaffPlace | null>(null);
   const { register, handleSubmit, reset, setError, watch, setValue, formState } =
     useForm<FormValues>({ defaultValues: EMPTY });
   const { errors } = formState;
 
   useEffect(() => {
-    if (open) reset(EMPTY);
+    if (!open) return;
+    reset(EMPTY);
+    setIsStaff(true);
+    setEditedPlace(null);
   }, [open, reset]);
 
   const role = roles.data?.items.find((r) => r.id === watch("roleId"));
   const kinds = role ? pickableKinds(role.allowedScopeKinds, tenant.data) : [];
   const kind = watch("scopeKind") as ScopeKind | "";
   const targets = kind ? scopeTargets(kind, tenant.data) : [];
+  // A guardian's or learner's role covers only their own records: it is never a staff role.
+  const staffRole = role?.allowedScopeKinds.some((k) => k !== "own") ?? false;
+  const place = editedPlace ?? startPlace(tenant.data, todayIn(timeZone), watch("targetId"));
   const required = { required: t("common.required") };
 
   const onSubmit = handleSubmit(async (values) => {
+    if (staffRole && isStaff && !isComplete(place)) return;
     try {
       await invite.mutateAsync({
         legalName: values.legalName,
         email: values.email,
         roleId: values.roleId,
         scope: scopeOf(values.scopeKind as ScopeKind, values.targetId),
+        staffProfile: staffRole && isStaff ? staffProfileOf(place) : null,
       });
       toast.show({ tone: "success", title: t("m02.invite.sent") });
       onOpenChange(false);
     } catch (error) {
       if (error instanceof ApiRequestError && error.error.code === "conflict") {
         setError("email", { type: "server", message: t("m02.invite.duplicate") });
+      } else if (
+        staffRole &&
+        isStaff &&
+        error instanceof ApiRequestError &&
+        error.error.code === "not_found"
+      ) {
+        toast.show({ tone: "danger", title: t("m02.staff.placeRefused") });
       } else if (!applyServerErrors(error, setError)) {
         toast.show({ tone: "danger", title: t("m02.access.saveFailed") });
       }
@@ -139,6 +165,22 @@ export function InviteUserModal({ open, onOpenChange, online }: InviteUserModalP
             />
           )}
         </div>
+        {staffRole && (
+          <Checkbox
+            label={t("m02.staff.worksHere")}
+            description={t("m02.staff.worksHereHint")}
+            checked={isStaff}
+            onCheckedChange={(checked) => setIsStaff(checked === true)}
+          />
+        )}
+        {staffRole && isStaff && (
+          <StaffPlaceFields
+            tenant={tenant.data}
+            value={place}
+            onChange={setEditedPlace}
+            showErrors={formState.isSubmitted}
+          />
+        )}
       </form>
     </Modal>
   );

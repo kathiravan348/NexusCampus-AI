@@ -1,6 +1,7 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { ADMIN, freshDb, signInAs, startMockServer, wrapper } from "../test-utils";
 import {
+  useAddStaffProfile,
   useInviteUser,
   usePermissions,
   useRevokeSession,
@@ -8,6 +9,7 @@ import {
   useSaveRole,
   useSessions,
   useUsers,
+  useUsersWithoutStaffProfile,
   useMe,
 } from "./m02";
 
@@ -43,6 +45,37 @@ describe("m02 hooks", () => {
       }),
     );
     await waitFor(() => expect(result.current.users.data!.items.length).toBe(before + 1));
+  });
+
+  it("adds a missing staff profile and refetches who is missing one", async () => {
+    signInAs(ADMIN);
+    const { result } = renderHook(
+      () => ({
+        missing: useUsersWithoutStaffProfile(),
+        roles: useRoles(),
+        invite: useInviteUser(),
+        add: useAddStaffProfile(),
+      }),
+      { wrapper: wrapper({ db: freshDb() }) },
+    );
+    await waitFor(() =>
+      expect(result.current.missing.isSuccess && result.current.roles.isSuccess).toBe(true),
+    );
+    expect(result.current.missing.data!.items).toEqual([]);
+    const role = result.current.roles.data!.items.find((r) => r.name === "Teacher")!;
+    const user = await act(() =>
+      result.current.invite.mutateAsync({
+        legalName: "Test Teacher",
+        email: "test.teacher@example.org",
+        roleId: role.id,
+        scope: { kind: "institution", targetId: "ins-ls" },
+      }),
+    );
+    await waitFor(() => expect(result.current.missing.data!.items).toHaveLength(1));
+    const data = { institutionId: "ins-ls", campusId: null, effectiveFrom: "2026-06-01" };
+    const profile = await act(() => result.current.add.mutateAsync({ userId: user.id, data }));
+    expect(profile).toMatchObject({ personId: user.personId, kind: "staff", status: "active" });
+    await waitFor(() => expect(result.current.missing.data!.items).toEqual([]));
   });
 
   it("saves a custom role and loads the permission catalogue", async () => {

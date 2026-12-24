@@ -2340,6 +2340,10 @@
     "valid": true
   },
   {
+    "text": "Add staff profile",
+    "valid": true
+  },
+  {
     "text": "Add stop",
     "valid": true
   },
@@ -15252,6 +15256,10 @@
     "valid": true
   },
   {
+    "text": "Needed to take attendance, record fees and do other staff work.",
+    "valid": true
+  },
+  {
     "text": "Needs",
     "valid": true
   },
@@ -17797,6 +17805,10 @@
   },
   {
     "text": "Only row numbers, column names and issue types are shown — never cell values.",
+    "valid": true
+  },
+  {
+    "text": "Only staff without a staff profile",
     "valid": true
   },
   {
@@ -24164,6 +24176,14 @@
     "valid": true
   },
   {
+    "text": "Staff profile",
+    "valid": true
+  },
+  {
+    "text": "Staff profile added.",
+    "valid": true
+  },
+  {
     "text": "Staff record",
     "valid": true
   },
@@ -25861,6 +25881,10 @@
   },
   {
     "text": "This AI suggestion has already been decided. Refresh to see the decision.",
+    "valid": true
+  },
+  {
+    "text": "This account has no staff profile, so this person cannot record anything yet.",
     "valid": true
   },
   {
@@ -28776,11 +28800,23 @@
     "valid": true
   },
   {
+    "text": "Works at",
+    "valid": true
+  },
+  {
     "text": "Works at the same campus",
     "valid": true
   },
   {
     "text": "Works for people with disabilities",
+    "valid": true
+  },
+  {
+    "text": "Works here as staff",
+    "valid": true
+  },
+  {
+    "text": "Works here from",
     "valid": true
   },
   {
@@ -29025,6 +29061,10 @@
   },
   {
     "text": "You can view previously loaded information while offline.",
+    "valid": true
+  },
+  {
+    "text": "You cannot add staff at this place. Choose a campus you manage.",
     "valid": true
   },
   {
@@ -35648,6 +35688,10 @@
     "valid": true
   },
   {
+    "text": "आप इस जगह कर्मचारी नहीं जोड़ सकते। अपने प्रबंधन वाला कैंपस चुनें।",
+    "valid": true
+  },
+  {
     "text": "आप इस बच्चे के लिए उत्तर नहीं दे सकते।",
     "valid": true
   },
@@ -36833,6 +36877,10 @@
   },
   {
     "text": "इस क्लब में एक शिक्षार्थी जोड़ें।",
+    "valid": true
+  },
+  {
+    "text": "इस खाते की कर्मचारी प्रोफ़ाइल नहीं है, इसलिए यह व्यक्ति अभी कुछ दर्ज नहीं कर सकता।",
     "valid": true
   },
   {
@@ -38029,6 +38077,10 @@
   },
   {
     "text": "उपस्थिति ली जाए",
+    "valid": true
+  },
+  {
+    "text": "उपस्थिति लेने, शुल्क दर्ज करने और कर्मचारियों के दूसरे कामों के लिए ज़रूरी।",
     "valid": true
   },
   {
@@ -39468,6 +39520,18 @@
     "valid": true
   },
   {
+    "text": "कर्मचारी प्रोफ़ाइल",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी प्रोफ़ाइल जोड़ी गई।",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी प्रोफ़ाइल जोड़ें",
+    "valid": true
+  },
+  {
     "text": "कर्मचारी रोजगार अभिलेख",
     "valid": true
   },
@@ -39753,6 +39817,10 @@
   },
   {
     "text": "कार्य जमा नहीं हुआ",
+    "valid": true
+  },
+  {
+    "text": "कार्य संस्थान",
     "valid": true
   },
   {
@@ -40361,6 +40429,10 @@
   },
   {
     "text": "केवल बड़े अक्षर, अंक और हाइफ़न।",
+    "valid": true
+  },
+  {
+    "text": "केवल बिना कर्मचारी प्रोफ़ाइल वाले कर्मचारी",
     "valid": true
   },
   {
@@ -52520,6 +52592,14 @@
     "valid": true
   },
   {
+    "text": "यहाँ कर्मचारी के रूप में काम करते हैं",
+    "valid": true
+  },
+  {
+    "text": "यहाँ काम शुरू करने की तारीख",
+    "valid": true
+  },
+  {
     "text": "यहाँ केवल बदलाव का प्रकार दिखता है, उसकी सामग्री कभी नहीं।",
     "valid": true
   },
@@ -62124,6 +62204,14 @@
     "valid": true
   },
   {
+    "text": "இங்கே பணி தொடங்கும் நாள்",
+    "valid": true
+  },
+  {
+    "text": "இங்கே பணியாளராக வேலை செய்கிறார்",
+    "valid": true
+  },
+  {
     "text": "இங்கே முரண்பாடுகள் இல்லை.",
     "valid": true
   },
@@ -62884,6 +62972,10 @@
     "valid": true
   },
   {
+    "text": "இந்த இடத்தில் உங்களால் பணியாளரைச் சேர்க்க முடியாது. நீங்கள் நிர்வகிக்கும் வளாகத்தைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த இடர் மதிப்பெண்ணுடன் இணை",
     "valid": true
   },
@@ -63557,6 +63649,10 @@
   },
   {
     "text": "இந்தக் கணக்கிற்கு எந்த நிறுவனமும் அமைக்கப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கணக்கிற்குப் பணியாளர் சுயவிவரம் இல்லை, எனவே இவர் இன்னும் எதையும் பதிவு செய்ய முடியாது.",
     "valid": true
   },
   {
@@ -67001,6 +67097,10 @@
   },
   {
     "text": "எல்லா வயதினருக்கும்",
+    "valid": true
+  },
+  {
+    "text": "எல்லா வளாகங்களும்",
     "valid": true
   },
   {
@@ -77840,6 +77940,10 @@
     "valid": true
   },
   {
+    "text": "பணிபுரியும் நிறுவனம்",
+    "valid": true
+  },
+  {
     "text": "பணிப் பொறுப்பு",
     "valid": true
   },
@@ -77897,6 +78001,22 @@
   },
   {
     "text": "பணியாளர் சுயவிவரங்கள் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் சுயவிவரத்தைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் சுயவிவரம்",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் சுயவிவரம் இல்லாத பணியாளர்கள் மட்டும்",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் சுயவிவரம் சேர்க்கப்பட்டது.",
     "valid": true
   },
   {
@@ -84049,6 +84169,10 @@
   },
   {
     "text": "வருகையைப் பதிவு செய்ய வகுப்புக் குழுவையும் அமர்வையும் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "வருகையைப் பதிவு செய்ய, கட்டணத்தைப் பதிவு செய்ய மற்றும் பிற பணியாளர் வேலைகளுக்குத் தேவை.",
     "valid": true
   },
   {
