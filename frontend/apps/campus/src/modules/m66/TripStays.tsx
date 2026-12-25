@@ -1,5 +1,5 @@
 import type { JourneyParticipant, RoomChangeReason, Trip } from "@nexus/contracts";
-import { useText, type MessageKey } from "@nexus/i18n";
+import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
 import { useRecordRoomPlacement, useTripJourney, useTripStays } from "@nexus/services";
 import { Badge, Button, EmptyState, Paper, printPaper, Select } from "@nexus/ui-core";
 import { useRef, useState } from "react";
@@ -46,6 +46,8 @@ export function TripStays({
   const activeNight = view.nights.find((n) => n.night === selectedNight) ?? view.nights[0];
   if (!activeNight) return null;
 
+  const nightLabel = (night: string) =>
+    formatDate(night, { locale: isPseudoLocale(locale) ? SOURCE_LOCALE : locale });
   const staffOptions = [trip.leaderStaffProfileId, ...trip.staffStaffProfileIds].map((id) => ({
     id,
     label: staffName(id),
@@ -84,9 +86,12 @@ export function TripStays({
 
   async function handlePrint() {
     if (!printRef.current) return;
+    setError(null);
     flushSync(() => setPrinting(true));
     try {
       await printPaper(printRef.current);
+    } catch (err) {
+      setError(m66ErrorKey(err));
     } finally {
       setPrinting(false);
     }
@@ -95,11 +100,15 @@ export function TripStays({
   const printTables: PaperTable[] = [
     {
       head: [t("m66.stays.stayPlace"), t("m66.stays.roomLabel"), t("m66.stays.printPerson")],
-      rows: activeNight.rooms.flatMap((r) =>
-        r.occupants.length > 0
-          ? r.occupants.map((o) => [r.stayPlace, r.label, o.name])
-          : [[r.stayPlace, r.label, "—"]],
-      ),
+      rows: [
+        ...activeNight.rooms.flatMap((r) =>
+          r.occupants.length > 0
+            ? r.occupants.map((o) => [r.stayPlace, r.label, o.name])
+            : [[r.stayPlace, r.label, "—"]],
+        ),
+        // A learner without a room must not be missing from the paper backup.
+        ...activeNight.unassignedLearners.map((l) => ["—", t("m66.stays.noRoom"), l.name]),
+      ],
     },
   ];
 
@@ -138,12 +147,18 @@ export function TripStays({
         </div>
       </div>
 
+      {error && (
+        <p role="alert" className="text-body-sm text-danger-text">
+          {t(error)}
+        </p>
+      )}
+
       <div className="flex flex-wrap items-end gap-3">
         <Select
           label={t("m66.stays.nightSelect")}
           value={activeNight.night}
           onChange={(e) => setSelectedNight(e.target.value)}
-          options={view.nights.map((n) => ({ value: n.night, label: n.night }))}
+          options={view.nights.map((n) => ({ value: n.night, label: nightLabel(n.night) }))}
         />
         <div className="flex flex-wrap items-center gap-1.5 text-body-sm">
           <span className="text-text-secondary">{t("m66.stays.nightDuty")}:</span>
@@ -230,11 +245,6 @@ export function TripStays({
               {t("m66.stays.assignButton")}
             </Button>
           </div>
-          {error && (
-            <p role="alert" className="text-body-sm text-danger-text">
-              {t(error)}
-            </p>
-          )}
         </div>
       )}
 
@@ -243,7 +253,7 @@ export function TripStays({
       {printing && (
         <Paper printOnly format="a4" heading={tenantName} logoUrl={logoUrl} locale={locale}>
           <h1 className="text-page-title">
-            {t("m66.stays.printTitle", { night: activeNight.night })}
+            {t("m66.stays.printTitle", { night: nightLabel(activeNight.night) })}
           </h1>
           <PaperTables tables={printTables} />
         </Paper>

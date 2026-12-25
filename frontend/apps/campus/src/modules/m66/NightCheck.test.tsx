@@ -49,11 +49,18 @@ const sampleJourney: JourneyView = {
 vi.mock("@nexus/services", () => ({
   useTripJourney: () => ({ data: sampleJourney }),
   useThisDeviceId: () => "dev-1",
-  useRecordJourneyMark: () => ({ mutateAsync }),
+  useRecordJourneyMark: () => ({ mutateAsync, isPending: false }),
+  useTripJourneyExceptions: () => ({ data: undefined }),
+  useRecordJourneyClearance: () => ({ mutateAsync: vi.fn(), isPending: false }),
 }));
+vi.mock("../../app/RouteGuard", () => ({ useOnline: () => true }));
 vi.mock("./journeyPending", () => ({
+  personKey: (cpId: string, kind: string, refId: string) => `${cpId}:${kind}:${refId}`,
   usePendingJourneyWrites: () => [],
-  withPendingJourney: (view: JourneyView) => ({ view, waiting: 0 }),
+  withPendingJourney: (view: JourneyView) => ({
+    view,
+    waiting: new Set(["cp-night-1:learner:lrn-1"]),
+  }),
 }));
 
 const sampleNight: TripStayNight = {
@@ -110,5 +117,32 @@ describe("NightCheck", () => {
       ),
     );
     expect(onNotice).toHaveBeenCalledWith("m66.journey.markQueued");
+  });
+
+  it("lists people without a room, shows waiting marks and lets only staff on duty act", () => {
+    const { rerender } = render(
+      <I18nProvider locale="en">
+        <NightCheck
+          tripId="trip-1"
+          night={{ ...sampleNight, rooms: [{ ...sampleNight.rooms[0]!, occupants: [] }] }}
+          onNotice={vi.fn()}
+        />
+      </I18nProvider>,
+    );
+    expect(screen.getByText("No room yet")).toBeInTheDocument();
+    expect(screen.getByText("Mia Patel")).toBeInTheDocument();
+    expect(screen.getByText("Pending")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Clear this check" })).toBeInTheDocument();
+
+    rerender(
+      <I18nProvider locale="en">
+        <NightCheck
+          tripId="trip-1"
+          night={{ ...sampleNight, canCheck: false }}
+          onNotice={vi.fn()}
+        />
+      </I18nProvider>,
+    );
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });

@@ -12,6 +12,7 @@ from nexus.modules.m47.service import not_found
 from nexus.modules.m64.service import staff_id
 from nexus.modules.m66 import service
 from nexus.modules.m66.journey_models import (
+    STAY_KINDS,
     TripJourneyCheckpoint,
     TripJourneyClearance,
     TripJourneyHelper,
@@ -238,7 +239,11 @@ async def build_view(auth: Authorized, trip: Trip, resource: Resource, active_st
         cp_cleared = is_cleared(roster, cp.id, marks_map, cl)
         cutoff = cl.cleared_at if cp_cleared and cl is not None else None
         assign_map, bus_counts, group_counts, unplaced_count = journey_groups.checkpoint_breakdowns(
-            assignments, roster, marks_map, cp.id, cutoff
+            assignments if cp.kind not in STAY_KINDS else journey_groups.NO_ASSIGNMENTS,
+            roster,
+            marks_map,
+            cp.id,
+            cutoff,
         )
         states = [
             _person_state(p, marks_map.get((cp.id, p.kind, p.ref_id)), names, assign_map.get((p.kind, p.ref_id)))

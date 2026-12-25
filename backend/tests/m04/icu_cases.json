@@ -5736,6 +5736,18 @@
     "valid": true
   },
   {
+    "text": "Check clearance saved offline to sync later.",
+    "valid": true
+  },
+  {
+    "text": "Check cleared",
+    "valid": true
+  },
+  {
+    "text": "Check cleared.",
+    "valid": true
+  },
+  {
     "text": "Check each activity has a title and valid duration.",
     "valid": true
   },
@@ -6812,7 +6824,15 @@
     "valid": true
   },
   {
+    "text": "Clear night or morning check",
+    "valid": true
+  },
+  {
     "text": "Clear the filters to check the chain.",
+    "valid": true
+  },
+  {
+    "text": "Clear this check",
     "valid": true
   },
   {
@@ -10653,6 +10673,10 @@
   },
   {
     "text": "Enter a reason before clearing departure with missing people.",
+    "valid": true
+  },
+  {
+    "text": "Enter a reason before clearing this check with missing people.",
     "valid": true
   },
   {
@@ -18800,6 +18824,10 @@
     "valid": true
   },
   {
+    "text": "No room yet",
+    "valid": true
+  },
+  {
     "text": "No room — describe the place",
     "valid": true
   },
@@ -19957,6 +19985,10 @@
   },
   {
     "text": "Only the trip leader may clear departure with missing people by recording a named exception and reason.",
+    "valid": true
+  },
+  {
+    "text": "Only the trip leader may clear this check with missing people by recording a named exception and reason.",
     "valid": true
   },
   {
@@ -23585,6 +23617,10 @@
   },
   {
     "text": "Remove rating",
+    "valid": true
+  },
+  {
+    "text": "Remove room",
     "valid": true
   },
   {
@@ -38088,6 +38124,14 @@
     "valid": true
   },
   {
+    "text": "अनुपस्थित लोगों के साथ यह जाँच केवल यात्रा प्रमुख नामित अपवाद और कारण दर्ज करके स्वीकृत कर सकते हैं।",
+    "valid": true
+  },
+  {
+    "text": "अनुपस्थित लोगों के साथ यह जाँच स्वीकृत करने से पहले कारण दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "अनुपालन",
     "valid": true
   },
@@ -38789,6 +38833,10 @@
   },
   {
     "text": "अभी ऑनलाइन नहीं",
+    "valid": true
+  },
+  {
+    "text": "अभी कमरा नहीं मिला",
     "valid": true
   },
   {
@@ -44440,6 +44488,10 @@
     "valid": true
   },
   {
+    "text": "कमरा हटाएं",
+    "valid": true
+  },
+  {
     "text": "कमरे",
     "valid": true
   },
@@ -48596,6 +48648,10 @@
     "valid": true
   },
   {
+    "text": "जाँच की स्वीकृति ऑफ़लाइन सहेजी गई और बाद में सिंक होगी।",
+    "valid": true
+  },
+  {
     "text": "जाँच जारी",
     "valid": true
   },
@@ -48625,6 +48681,14 @@
   },
   {
     "text": "जाँच समय: {date}",
+    "valid": true
+  },
+  {
+    "text": "जाँच स्वीकृत",
+    "valid": true
+  },
+  {
+    "text": "जाँच स्वीकृत की गई।",
     "valid": true
   },
   {
@@ -58716,6 +58780,10 @@
     "valid": true
   },
   {
+    "text": "यह जाँच स्वीकृत करें",
+    "valid": true
+  },
+  {
     "text": "यह टेम्पलेट सक्रिय नहीं है या प्रमाण इस विद्यार्थी का नहीं है।",
     "valid": true
   },
@@ -59845,6 +59913,10 @@
   },
   {
     "text": "रात का भोजन",
+    "valid": true
+  },
+  {
+    "text": "रात या सुबह की जाँच स्वीकृत करें",
     "valid": true
   },
   {
@@ -68972,6 +69044,10 @@
     "valid": true
   },
   {
+    "text": "அறையை அகற்று",
+    "valid": true
+  },
+  {
     "text": "அறையைச் சேமி",
     "valid": true
   },
@@ -71144,6 +71220,10 @@
     "valid": true
   },
   {
+    "text": "இந்த சரிபார்ப்பை அனுமதி",
+    "valid": true
+  },
+  {
     "text": "இந்த சாதனத்தில் சேமிக்கப்பட்டது — ஆன்லைனில் வந்ததும் அனுப்பப்படும்",
     "valid": true
   },
@@ -72680,6 +72760,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் அறை இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் அறைகள் இல்லை",
     "valid": true
   },
@@ -73393,6 +73477,10 @@
   },
   {
     "text": "இரவு",
+    "valid": true
+  },
+  {
+    "text": "இரவு அல்லது காலை சரிபார்ப்பை அனுமதி",
     "valid": true
   },
   {
@@ -78336,7 +78424,15 @@
     "valid": true
   },
   {
+    "text": "காணாமல் போனவர்களுடன் இந்த சரிபார்ப்பை அனுமதிப்பதற்கு முன் காரணத்தை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "காணாமல் போனவர்களுடன் புறப்பாட்டை அனுமதிப்பதற்கு முன் காரணத்தை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "காணாமல் போனவர்கள் இருக்கும்போது பெயரிடப்பட்ட விதிவிலக்கு மற்றும் காரணத்தைப் பதிவுசெய்து பயணத் தலைவர் மட்டுமே இந்த சரிபார்ப்பை அனுமதிக்கலாம்.",
     "valid": true
   },
   {
@@ -80449,6 +80545,18 @@
   },
   {
     "text": "சரிபார்த்த நேரம்: {date}",
+    "valid": true
+  },
+  {
+    "text": "சரிபார்ப்பு அனுமதி ஆஃப்லைனில் சேமிக்கப்பட்டது; பின்னர் ஒத்திசைக்கப்படும்.",
+    "valid": true
+  },
+  {
+    "text": "சரிபார்ப்பு அனுமதிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "சரிபார்ப்பு அனுமதிக்கப்பட்டது.",
     "valid": true
   },
   {

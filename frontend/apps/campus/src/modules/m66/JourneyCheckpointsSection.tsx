@@ -60,7 +60,12 @@ export function JourneyCheckpointsSection({
   const exceptions = useTripJourneyExceptions(tripId, showReasons && online);
 
   if (!journey.data) return <TimeQueryState query={journey} />;
-  const { view, waiting } = withPendingJourney(journey.data, pending);
+  const { view: whole, waiting } = withPendingJourney(journey.data, pending);
+  // Night and morning checks are taken by room under Overnight stays, by staff on duty.
+  const view = {
+    ...whole,
+    checkpoints: whole.checkpoints.filter((cp) => !cp.kind.endsWith("_check")),
+  };
   const canMarkNow =
     view.canRecord &&
     (view.tripStatus === "confirmed" || view.tripStatus === "running") &&

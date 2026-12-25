@@ -200,6 +200,10 @@ def test_overnight_nights_rooms_moves_offline_checks_and_access(
             },
             201,
         )
+        with trips_db.connect() as conn:
+            assert conn.scalar(text("SELECT count(*) FROM pg_trigger WHERE tgname='trip_room_placements_no_truncate'"))
+            for table in ("trip_stay_rooms", "trip_night_duties", "trip_room_placements"):
+                assert not conn.scalar(text("SELECT has_table_privilege('nexus_app', :t, 'UPDATE')"), {"t": table})
         n1_r1 = [o["personRefId"] for o in moved["nights"][0]["rooms"][0]["occupants"]]
         n2_r1 = [o["personRefId"] for o in moved["nights"][1]["rooms"][0]["occupants"]]
         n2_r2 = [o["personRefId"] for o in moved["nights"][1]["rooms"][1]["occupants"]]

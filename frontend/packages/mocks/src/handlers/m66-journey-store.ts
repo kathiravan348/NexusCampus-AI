@@ -230,6 +230,7 @@ export function buildJourneyView(viewer: Viewer, trip: Trip): JourneyView {
         marksMap,
         cp.id,
         cpCleared && cl ? cl.clearedAt : null,
+        cp.kind.endsWith("_check"),
       );
       const people = roster.map((p) => {
         const m = marksMap.get(`${cp.id}:${p.kind}:${p.refId}`);

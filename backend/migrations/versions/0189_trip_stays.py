@@ -146,7 +146,11 @@ def upgrade() -> None:
         "BEFORE UPDATE OR DELETE ON trip_room_placements "
         "FOR EACH ROW EXECUTE FUNCTION m66_append_only()"
     )
-    op.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON trip_stay_rooms, trip_night_duties TO nexus_app")
+    op.execute(
+        "CREATE TRIGGER trip_room_placements_no_truncate BEFORE TRUNCATE ON trip_room_placements "
+        "FOR EACH STATEMENT EXECUTE FUNCTION m66_append_only()"
+    )
+    op.execute("GRANT SELECT, INSERT, DELETE ON trip_stay_rooms, trip_night_duties TO nexus_app")
     op.execute("GRANT SELECT, INSERT ON trip_room_placements TO nexus_app")
 
 

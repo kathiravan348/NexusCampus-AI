@@ -75,6 +75,8 @@ class TripAssignments:
     staff_names: dict[str, str]
 
 
+# Night and morning checks are counted by room, never by bus.
+NO_ASSIGNMENTS = TripAssignments([], [], [], {})
 Assignment = tuple[str, str, str | None, str | None]
 
 
@@ -87,7 +89,7 @@ async def load_assignments(auth: Authorized, trip: Trip) -> TripAssignments:
         )
     )
     if not buses:
-        return TripAssignments([], [], [], {})
+        return NO_ASSIGNMENTS
     groups = list(
         await db.scalars(
             select(TripGroup)

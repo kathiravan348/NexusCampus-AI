@@ -10,6 +10,8 @@ from sqlalchemy.orm import Mapped, mapped_column
 from nexus.core.models import Base
 from nexus.modules.m52.models import _label
 
+STAY_KINDS = ("night_check", "morning_check")
+
 
 class TripJourneyCheckpoint(Base):
     __tablename__ = "trip_journey_checkpoints"

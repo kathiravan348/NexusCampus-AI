@@ -35475,6 +35475,42 @@
     "message": "Night duty staff",
     "description": "Label for staff assigned to night duty on a night (M66)"
   },
+  "m66.stays.noRoom": {
+    "message": "No room yet",
+    "description": "Heading for people on the trip who have no room on this night (M66)"
+  },
+  "m66.stays.removeRoom": {
+    "message": "Remove room",
+    "description": "Button to remove a room row in the stays plan dialog (M66)"
+  },
+  "m66.stays.clearButton": {
+    "message": "Clear this check",
+    "description": "Button to open the clearance dialog for a night or morning check (M66)"
+  },
+  "m66.stays.clearTitle": {
+    "message": "Clear night or morning check",
+    "description": "Title of the clearance dialog for a night or morning check (M66)"
+  },
+  "m66.stays.cleared": {
+    "message": "Check cleared",
+    "description": "Badge on a night or morning check that has been cleared (M66)"
+  },
+  "m66.stays.clearLeaderOnly": {
+    "message": "Only the trip leader may clear this check with missing people by recording a named exception and reason.",
+    "description": "Notice in the night or morning check clearance dialog for staff who are not the trip leader (M66)"
+  },
+  "m66.stays.clearReasonRequired": {
+    "message": "Enter a reason before clearing this check with missing people.",
+    "description": "Error when the leader clears a night or morning check without a reason (M66)"
+  },
+  "m66.stays.clearSaved": {
+    "message": "Check cleared.",
+    "description": "Notice after a night or morning check is cleared (M66)"
+  },
+  "m66.stays.clearQueued": {
+    "message": "Check clearance saved offline to sync later.",
+    "description": "Notice after a night or morning check is cleared without a connection (M66)"
+  },
   "m66.stays.noDuty": {
     "message": "No duty staff",
     "description": "Badge text when a night has no duty staff assigned (M66)"

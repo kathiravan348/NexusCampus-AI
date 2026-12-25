@@ -5,6 +5,7 @@ import { mockDb, resetMockDb } from "../db";
 import { TENANT, USER } from "../fixtures";
 import { TRIP } from "../fixtures/ids-stage6-trips";
 import { server } from "../node";
+import { journeyStore } from "./m66-journey-store";
 
 const tenant = TENANT.riverside;
 const campId = TRIP.rv.camp;
@@ -158,12 +159,33 @@ describe("M66 trip buses, groups, placements and student bus leader handlers", (
           )
         ).status,
       ).toBe(200);
+      const nightId = "cp-night-test";
+      journeyStore().checkpoints.push({
+        ...journeyStore().checkpoints.find((c) => c.id === depId)!,
+        id: nightId,
+        position: 100,
+        kind: "night_check",
+      });
       const listRes = await req(
         "GET",
         `/trips/${campId}/buses/${busA}/student-leader-list`,
         learnerUser.id,
       );
-      expect(StudentBusListSchema.parse(await listRes.json()).riders).toHaveLength(1);
+      const busList = StudentBusListSchema.parse(await listRes.json());
+      expect(busList.riders).toHaveLength(1);
+      // Night checks belong to staff on duty, never to a bus list.
+      expect(busList.checkpoints.some((c) => c.id === nightId)).toBe(false);
+      const nightMark = await req("POST", "/trip-student-leader-marks", learnerUser.id, {
+        tripId: campId,
+        tripVersion: 2,
+        busId: busA,
+        checkpointId: nightId,
+        riderLearnerId: learnerId,
+        event: "boarded",
+        recordedAt: new Date(Date.now() - 2000).toISOString(),
+        clientId: crypto.randomUUID(),
+      });
+      expect(nightMark.status).toBe(404);
       const own = TripGroupsViewSchema.parse(
         await (await req("GET", `/trips/${campId}/groups`, learnerUser.id)).json(),
       );

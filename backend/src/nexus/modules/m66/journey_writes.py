@@ -12,6 +12,7 @@ from nexus.modules.m56.writes import Writer
 from nexus.modules.m66 import journey, journey_checks, journey_groups, stays_view
 from nexus.modules.m66.group_models import TripStudentLeaderMark
 from nexus.modules.m66.journey_models import (
+    STAY_KINDS,
     TripJourneyCheckpoint,
     TripJourneyClearance,
     TripJourneyHelper,
@@ -67,7 +68,7 @@ async def save_plan(writer: Writer, trip_id: str, body: JourneyPlanIn) -> Journe
         delete(TripJourneyCheckpoint).where(
             TripJourneyCheckpoint.trip_id == trip.id,
             TripJourneyCheckpoint.trip_version == trip.current_version,
-            TripJourneyCheckpoint.kind.not_in(("night_check", "morning_check")),
+            TripJourneyCheckpoint.kind.not_in(STAY_KINDS),
         )
     )
     await db.execute(

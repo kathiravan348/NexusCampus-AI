@@ -10,7 +10,7 @@ from nexus.core.permissions import Authorized, Resource
 from nexus.modules.m01.models import Campus, Institution
 from nexus.modules.m47.service import conflict, forbidden, not_found
 from nexus.modules.m66 import groups_view, journey, service
-from nexus.modules.m66.journey_models import TripJourneyCheckpoint, TripJourneyClearance, TripJourneyMark
+from nexus.modules.m66.journey_models import STAY_KINDS, TripJourneyCheckpoint, TripJourneyClearance, TripJourneyMark
 from nexus.modules.m66.journey_schemas import JourneyParticipantOut
 from nexus.modules.m66.models import Trip
 from nexus.modules.m66.stay_models import TripNightDuty, TripRoomPlacement, TripStayRoom
@@ -61,7 +61,7 @@ def placements_for_night(rows: list[TripRoomPlacement], night: date) -> dict[tup
 async def require_night_check_actor(
     auth: Authorized, trip: Trip, resource: Resource, cp: TripJourneyCheckpoint, actor_staff_id: str
 ) -> None:
-    if cp.kind not in ("night_check", "morning_check"):
+    if cp.kind not in STAY_KINDS:
         return
     if auth.grants.allows(service.MANAGE, resource) or actor_staff_id == trip.leader_staff_profile_id:
         return
@@ -163,7 +163,7 @@ async def build_stays_view(
             select(TripJourneyCheckpoint).where(
                 TripJourneyCheckpoint.trip_id == tv[0],
                 TripJourneyCheckpoint.trip_version == tv[1],
-                TripJourneyCheckpoint.kind.in_(("night_check", "morning_check")),
+                TripJourneyCheckpoint.kind.in_(STAY_KINDS),
             )
         )
     )

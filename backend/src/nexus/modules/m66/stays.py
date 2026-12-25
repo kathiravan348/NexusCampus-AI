@@ -9,7 +9,7 @@ from nexus.core.permissions import Authorized, Resource
 from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m56.writes import Writer
 from nexus.modules.m66 import groups_view, journey, stays_view
-from nexus.modules.m66.journey_models import TripJourneyCheckpoint
+from nexus.modules.m66.journey_models import STAY_KINDS, TripJourneyCheckpoint
 from nexus.modules.m66.models import Trip, TripStaff
 from nexus.modules.m66.stay_models import TripNightDuty, TripRoomPlacement, TripStayRoom
 from nexus.modules.m66.stay_schemas import TripRoomPlacementIn, TripStaysPlanIn, TripStaysViewOut
@@ -36,7 +36,7 @@ async def _ensure_stay_checkpoints(auth: Authorized, trip: Trip, active_staff: s
             select(TripJourneyCheckpoint).where(
                 TripJourneyCheckpoint.trip_id == tv[0],
                 TripJourneyCheckpoint.trip_version == tv[1],
-                TripJourneyCheckpoint.kind.in_(("night_check", "morning_check")),
+                TripJourneyCheckpoint.kind.in_(STAY_KINDS),
             )
         )
     )

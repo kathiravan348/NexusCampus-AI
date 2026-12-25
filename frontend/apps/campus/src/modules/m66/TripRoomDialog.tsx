@@ -1,9 +1,10 @@
 import type { RoomOccupantKind, TripStaysView } from "@nexus/contracts";
-import { useText, type MessageKey } from "@nexus/i18n";
+import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
 import { useSaveStaysPlan } from "@nexus/services";
 import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
+import { useRuntime } from "../../app/TenantRuntime";
 import { m66ErrorKey } from "./actionError";
 
 interface RoomDraft {
@@ -27,6 +28,7 @@ export function TripRoomDialog({
 }) {
   const t = useText();
   const online = useOnline();
+  const { locale } = useRuntime();
   const savePlan = useSaveStaysPlan(view.tripId);
   const [open, setOpen] = useState(false);
   const [error, setError] = useState<MessageKey | null>(null);
@@ -181,6 +183,19 @@ export function TripRoomDialog({
                     { value: "staff", label: t("m66.stays.kind.staff") },
                   ]}
                 />
+                {rooms.length > 1 && (
+                  <div className="sm:col-span-4">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      className="min-h-11"
+                      onClick={() => setRooms((prev) => prev.filter((_, i) => i !== idx))}
+                    >
+                      {t("m66.stays.removeRoom")}
+                    </Button>
+                  </div>
+                )}
               </div>
             ))}
             <Button
@@ -208,7 +223,11 @@ export function TripRoomDialog({
           <p className="font-medium text-text-primary">{t("m66.stays.nightDuty")}</p>
           {view.nights.map((n) => (
             <div key={n.night} className="space-y-1 rounded-md border border-border-default p-2">
-              <p className="text-body-sm font-medium text-text-primary">{n.night}</p>
+              <p className="text-body-sm font-medium text-text-primary">
+                {formatDate(n.night, {
+                  locale: isPseudoLocale(locale) ? SOURCE_LOCALE : locale,
+                })}
+              </p>
               <div className="flex flex-wrap gap-3">
                 {staffOptions.map((s) => (
                   <label key={s.id} className="flex items-center gap-1.5 text-body-sm">

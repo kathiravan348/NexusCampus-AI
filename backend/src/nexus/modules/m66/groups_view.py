@@ -22,7 +22,7 @@ from nexus.modules.m66.journey_group_schemas import (
     TripPlacementOut,
     latest_placements,
 )
-from nexus.modules.m66.journey_models import TripJourneyCheckpoint, TripJourneyClearance, TripJourneyMark
+from nexus.modules.m66.journey_models import STAY_KINDS, TripJourneyCheckpoint, TripJourneyClearance, TripJourneyMark
 from nexus.modules.m66.journey_schemas import JourneyParticipantOut, PersonKind
 from nexus.modules.m66.models import Trip
 
@@ -49,7 +49,7 @@ async def buses_in_transit(auth: Authorized, trip: Trip, bus_ids: set[str]) -> b
             .where(
                 TripJourneyCheckpoint.trip_id == tv[0],
                 TripJourneyCheckpoint.trip_version == tv[1],
-                TripJourneyCheckpoint.kind.not_in(("night_check", "morning_check")),
+                TripJourneyCheckpoint.kind.not_in(STAY_KINDS),
             )
             .order_by(TripJourneyCheckpoint.position)
         )
