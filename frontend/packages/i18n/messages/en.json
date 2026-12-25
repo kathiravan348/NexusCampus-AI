@@ -9875,6 +9875,14 @@
     "message": "Character certificate",
     "description": "Issued document kind: character certificate."
   },
+  "m23.kind.study": {
+    "message": "Study certificate",
+    "description": "Document kind: proof of the time at the institution"
+  },
+  "m23.kind.fee": {
+    "message": "Fee certificate",
+    "description": "Document kind: proof of the fees paid"
+  },
   "m23.kind.transcript": {
     "message": "Transcript",
     "description": "Issued document kind: academic transcript."
@@ -9970,6 +9978,174 @@
   "m23.revoke.failed": {
     "message": "The document could not be revoked.",
     "description": "Generic error shown when revoking an issued document fails."
+  },
+  "m23.issue.title": {
+    "message": "Issue certificate",
+    "description": "Button and dialog title"
+  },
+  "m23.issue.hint": {
+    "message": "The certificate keeps the facts of today. To correct it later, revoke it and issue a new one.",
+    "description": "Help in the dialog"
+  },
+  "m23.issue.submit": {
+    "message": "Issue",
+    "description": "Button that issues the certificate"
+  },
+  "m23.issue.choose": {
+    "message": "Choose a learner",
+    "description": "First option of the learner field"
+  },
+  "m23.issue.purposeHint": {
+    "message": "Optional, for example “Bank account”.",
+    "description": "Help under the purpose field"
+  },
+  "m23.issue.hasLeft": {
+    "message": "This learner has left. Issue a study or transfer certificate.",
+    "description": "Error in the dialog"
+  },
+  "m23.issue.notLeft": {
+    "message": "This learner has not left yet. Record the leaving date in Learners first.",
+    "description": "Error in the dialog"
+  },
+  "m23.issue.already": {
+    "message": "This learner already has a valid transfer certificate. Print that one, or revoke it first.",
+    "description": "Error in the dialog"
+  },
+  "m23.issue.notCompleted": {
+    "message": "This learner has not completed this year.",
+    "description": "Error in the dialog"
+  },
+  "m23.issue.nothingPaid": {
+    "message": "No fees were paid for this year.",
+    "description": "Error in the dialog"
+  },
+  "m23.issue.sharedRefund": {
+    "message": "A refund also belongs to other invoices, so the amount is not certain. Use the receipts.",
+    "description": "Error in the dialog"
+  },
+  "m23.paper.print": {
+    "message": "Print or save as PDF",
+    "description": "Button for a certificate or ID cards"
+  },
+  "m23.paper.done": {
+    "message": "The document is ready.",
+    "description": "Message after printing"
+  },
+  "m23.paper.name": {
+    "message": "Name",
+    "description": "Row of the certificate: name of the learner"
+  },
+  "m23.paper.number": {
+    "message": "Learner number",
+    "description": "Row of the certificate"
+  },
+  "m23.paper.born": {
+    "message": "Date of birth",
+    "description": "Row of the certificate"
+  },
+  "m23.paper.class": {
+    "message": "Class group",
+    "description": "Row of the certificate"
+  },
+  "m23.paper.year": {
+    "message": "Academic year",
+    "description": "Field, and row of the certificate"
+  },
+  "m23.paper.admitted": {
+    "message": "Date of admission",
+    "description": "Row of the certificate"
+  },
+  "m23.paper.left": {
+    "message": "Date of leaving",
+    "description": "Row of the certificate"
+  },
+  "m23.paper.paid": {
+    "message": "Fees paid",
+    "description": "Row of the certificate: amount less refunds"
+  },
+  "m23.paper.conduct": {
+    "message": "Conduct",
+    "description": "Field, and row of the certificate"
+  },
+  "m23.paper.reason": {
+    "message": "Reason for leaving",
+    "description": "Field, and row of the certificate"
+  },
+  "m23.paper.purpose": {
+    "message": "Purpose",
+    "description": "Field, and row of the certificate"
+  },
+  "m23.paper.signature": {
+    "message": "Name, signature and stamp",
+    "description": "Line at the bottom of the paper"
+  },
+  "m23.paper.says.bonafide": {
+    "message": "This is to certify that {name} is a learner of {institution} in the academic year {year}.",
+    "description": "Sentence of a bonafide certificate"
+  },
+  "m23.paper.says.study": {
+    "message": "This is to certify that {name} has been a learner of {institution} since {from}.",
+    "description": "Sentence of a study certificate"
+  },
+  "m23.paper.says.studied": {
+    "message": "This is to certify that {name} was a learner of {institution} from {from} to {to}.",
+    "description": "Sentence of a study certificate after leaving"
+  },
+  "m23.paper.says.character": {
+    "message": "This certificate describes the conduct of {name} as a learner of {institution}.",
+    "description": "Sentence of a character certificate"
+  },
+  "m23.paper.says.transfer": {
+    "message": "This is to certify that {name} was a learner of {institution} from {from} to {to} and has left the institution.",
+    "description": "Sentence of a transfer certificate"
+  },
+  "m23.paper.says.completion": {
+    "message": "This is to certify that {name} has completed the academic year {year} at {institution}.",
+    "description": "Sentence of a completion certificate"
+  },
+  "m23.paper.says.fee": {
+    "message": "This is to certify that the fees below were paid for {name} on the invoices of {institution} in the academic year {year}.",
+    "description": "Sentence of a fee certificate"
+  },
+  "m23.cards.title": {
+    "message": "Print ID cards",
+    "description": "Button and dialog title"
+  },
+  "m23.cards.hint": {
+    "message": "The cards have the size of a bank card, with a space for the photo.",
+    "description": "Help in the dialog"
+  },
+  "m23.cards.who": {
+    "message": "Cards for",
+    "description": "Field: whose cards are printed"
+  },
+  "m23.cards.class": {
+    "message": "A class group",
+    "description": "Choice, and field for the class"
+  },
+  "m23.cards.learner": {
+    "message": "One learner",
+    "description": "Choice, and field for the learner"
+  },
+  "m23.cards.staff": {
+    "message": "Staff",
+    "description": "Choice, and field for the member of staff"
+  },
+  "m23.cards.allStaff": {
+    "message": "All staff",
+    "description": "First option of the staff field"
+  },
+  "m23.cards.photo": {
+    "message": "Photo",
+    "description": "Empty space on the card for a photo"
+  },
+  "m23.cards.number": {
+    "message": "Number",
+    "description": "Label of the learner or employee number"
+  },
+  "m23.cards.validUntil": {
+    "message": "Valid until {date}",
+    "description": "Last day on the ID card"
   },
   "m23.permission.documentsRead": {
     "message": "View issued documents",

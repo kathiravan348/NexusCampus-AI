@@ -144,7 +144,7 @@ class DocumentSignature(Contract):
 
 class IssuedDocumentReadOut(Record):
     learner_id: Id | None
-    kind: Literal["bonafide", "transfer", "completion", "character", "transcript", "letter", "other"]
+    kind: Literal["bonafide", "study", "transfer", "completion", "character", "fee", "transcript", "letter", "other"]
     number: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=40)]
     template_id: Id
     issued_on: date

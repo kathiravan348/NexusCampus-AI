@@ -153,6 +153,8 @@ export const IssuedDocumentKindSchema = z.enum([
   "transcript",
   "letter",
   "other",
+  "study",
+  "fee",
 ]);
 export type IssuedDocumentKind = z.infer<typeof IssuedDocumentKindSchema>;
 
@@ -201,3 +203,104 @@ export const IssuedDocumentReadSchema = IssuedDocumentBaseSchema.refine(
   { message: "A reason requires a revoked document", path: ["revokedReason"] },
 );
 export type IssuedDocumentRead = z.infer<typeof IssuedDocumentReadSchema>;
+
+/** `templateId` of certificates made by the platform; only these can be printed (NEX-814). */
+export const CERTIFICATE_TEMPLATE = "nexus-certificate";
+export const CertificateKindSchema = z.enum([
+  "bonafide",
+  "study",
+  "character",
+  "transfer",
+  "completion",
+  "fee",
+]);
+export type CertificateKind = z.infer<typeof CertificateKindSchema>;
+
+const CertificateWordsSchema = z.string().trim().min(1).max(300).nullable();
+export const CertificateInputSchema = z
+  .strictObject({
+    learnerId: IdSchema,
+    kind: CertificateKindSchema,
+    academicYearId: IdSchema,
+    purpose: CertificateWordsSchema,
+    /** Only, and always, for character and transfer certificates. */
+    conduct: CertificateWordsSchema,
+    /** Only, and always, for transfer certificates. */
+    reason: CertificateWordsSchema,
+  })
+  .refine((input) => (input.conduct !== null) === ["character", "transfer"].includes(input.kind), {
+    message: "Conduct belongs to character and transfer certificates",
+    path: ["conduct"],
+  })
+  .refine((input) => (input.reason !== null) === (input.kind === "transfer"), {
+    message: "A reason belongs to transfer certificates",
+    path: ["reason"],
+  });
+export type CertificateInput = z.infer<typeof CertificateInputSchema>;
+
+/** The facts of the issue day (V-7), stored with the document (D323). */
+export const CertificateContentSchema = z.strictObject({
+  institutionName: z.string(),
+  campusName: z.string().nullable(),
+  address: z.array(z.string()),
+  learnerName: z.string(),
+  learnerNumber: z.string(),
+  className: z.string(),
+  academicYear: z.string(),
+  admittedOn: IsoDateSchema,
+  leftOn: IsoDateSchema.nullable(),
+  /** Only on a transfer certificate. */
+  dateOfBirth: IsoDateSchema.nullable(),
+  purpose: z.string().nullable(),
+  conduct: z.string().nullable(),
+  reason: z.string().nullable(),
+  /** Only on a fee certificate: paid for the year less refunds, in minor units. */
+  paid: z.array(
+    z.strictObject({ currency: z.string().regex(/^[A-Z]{3}$/), amount: z.int().nonnegative() }),
+  ),
+});
+export type CertificateContent = z.infer<typeof CertificateContentSchema>;
+
+export const DocumentPrintInputSchema = z.strictObject({ documentId: IdSchema });
+/** Not kept on the device. */
+export const DocumentPrintSchema = z.strictObject({
+  id: IdSchema,
+  kind: CertificateKindSchema,
+  number: z.string(),
+  issuedOn: IsoDateSchema,
+  verificationCode: z.string(),
+  content: CertificateContentSchema,
+});
+export type DocumentPrint = z.infer<typeof DocumentPrintSchema>;
+
+export const IdCardPrintInputSchema = z
+  .strictObject({
+    kind: z.enum(["learner", "staff"]),
+    ids: z.array(IdSchema).min(1).max(100).nullable(),
+    /** All learners who are in this class now, in place of `ids`. */
+    classGroupId: IdSchema.nullable(),
+  })
+  .refine(
+    (input) =>
+      (input.ids === null) !== (input.classGroupId === null) &&
+      (input.classGroupId === null || input.kind === "learner"),
+    { message: "Choose people, or one class of learners", path: ["ids"] },
+  );
+export type IdCardPrintInput = z.infer<typeof IdCardPrintInputSchema>;
+
+/** Only what a card needs: no birth date, address, health or guardian data (V-7). */
+export const IdCardPrintSchema = z.strictObject({
+  cards: z.array(
+    z.strictObject({
+      id: IdSchema,
+      name: z.string(),
+      number: z.string().nullable(),
+      /** Class of a learner, position of a member of staff. */
+      detail: z.string().nullable(),
+      institutionName: z.string(),
+      campusName: z.string().nullable(),
+      validUntil: IsoDateSchema.nullable(),
+    }),
+  ),
+});
+export type IdCardPrint = z.infer<typeof IdCardPrintSchema>;

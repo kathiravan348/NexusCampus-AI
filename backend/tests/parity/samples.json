@@ -60517,6 +60517,696 @@
       ]
     },
     {
+      "contract": "DocumentPrint",
+      "samples": [
+        {
+          "sample": {
+            "id": "doc-1",
+            "kind": "fee",
+            "number": "CERT-2026-00001",
+            "issuedOn": "2026-12-25",
+            "verificationCode": "ABCDEF234567",
+            "content": {
+              "institutionName": "Little Steps",
+              "campusName": null,
+              "address": [
+                "12 Park Street",
+                "Pune 411001"
+              ],
+              "learnerName": "Kavya Mehta",
+              "learnerNumber": "LS-2026-0001",
+              "className": "Seedlings Room",
+              "academicYear": "2026-27",
+              "admittedOn": "2026-04-01",
+              "leftOn": null,
+              "dateOfBirth": null,
+              "purpose": "Bank",
+              "conduct": null,
+              "reason": null,
+              "paid": [
+                {
+                  "currency": "INR",
+                  "amount": 125000
+                }
+              ]
+            }
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "doc-1",
+            "kind": "fee",
+            "number": "CERT-2026-00001",
+            "issuedOn": "2026-12-25",
+            "verificationCode": "ABCDEF234567",
+            "content": {
+              "institutionName": "Little Steps",
+              "campusName": null,
+              "address": [
+                "12 Park Street",
+                "Pune 411001"
+              ],
+              "learnerName": "Kavya Mehta",
+              "learnerNumber": "LS-2026-0001",
+              "className": "Seedlings Room",
+              "academicYear": "2026-27",
+              "admittedOn": "2026-04-01",
+              "leftOn": null,
+              "dateOfBirth": null,
+              "purpose": "Bank",
+              "conduct": null,
+              "reason": null,
+              "paid": [
+                {
+                  "currency": "INR",
+                  "amount": 125000
+                }
+              ]
+            },
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "kind": "fee",
+            "number": "CERT-2026-00001",
+            "issuedOn": "2026-12-25",
+            "verificationCode": "ABCDEF234567",
+            "content": {
+              "institutionName": "Little Steps",
+              "campusName": null,
+              "address": [
+                "12 Park Street",
+                "Pune 411001"
+              ],
+              "learnerName": "Kavya Mehta",
+              "learnerNumber": "LS-2026-0001",
+              "className": "Seedlings Room",
+              "academicYear": "2026-27",
+              "admittedOn": "2026-04-01",
+              "leftOn": null,
+              "dateOfBirth": null,
+              "purpose": "Bank",
+              "conduct": null,
+              "reason": null,
+              "paid": [
+                {
+                  "currency": "INR",
+                  "amount": 125000
+                }
+              ]
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": null,
+            "kind": "fee",
+            "number": "CERT-2026-00001",
+            "issuedOn": "2026-12-25",
+            "verificationCode": "ABCDEF234567",
+            "content": {
+              "institutionName": "Little Steps",
+              "campusName": null,
+              "address": [
+                "12 Park Street",
+                "Pune 411001"
+              ],
+              "learnerName": "Kavya Mehta",
+              "learnerNumber": "LS-2026-0001",
+              "className": "Seedlings Room",
+              "academicYear": "2026-27",
+              "admittedOn": "2026-04-01",
+              "leftOn": null,
+              "dateOfBirth": null,
+              "purpose": "Bank",
+              "conduct": null,
+              "reason": null,
+              "paid": [
+                {
+                  "currency": "INR",
+                  "amount": 125000
+                }
+              ]
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": 12345,
+            "kind": "fee",
+            "number": "CERT-2026-00001",
+            "issuedOn": "2026-12-25",
+            "verificationCode": "ABCDEF234567",
+            "content": {
+              "institutionName": "Little Steps",
+              "campusName": null,
+              "address": [
+                "12 Park Street",
+                "Pune 411001"
+              ],
+              "learnerName": "Kavya Mehta",
+              "learnerNumber": "LS-2026-0001",
+              "className": "Seedlings Room",
+              "academicYear": "2026-27",
+              "admittedOn": "2026-04-01",
+              "leftOn": null,
+              "dateOfBirth": null,
+              "purpose": "Bank",
+              "conduct": null,
+              "reason": null,
+              "paid": [
+                {
+                  "currency": "INR",
+                  "amount": 125000
+                }
+              ]
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "doc-1",
+            "number": "CERT-2026-00001",
+            "issuedOn": "2026-12-25",
+            "verificationCode": "ABCDEF234567",
+            "content": {
+              "institutionName": "Little Steps",
+              "campusName": null,
+              "address": [
+                "12 Park Street",
+                "Pune 411001"
+              ],
+              "learnerName": "Kavya Mehta",
+              "learnerNumber": "LS-2026-0001",
+              "className": "Seedlings Room",
+              "academicYear": "2026-27",
+              "admittedOn": "2026-04-01",
+              "leftOn": null,
+              "dateOfBirth": null,
+              "purpose": "Bank",
+              "conduct": null,
+              "reason": null,
+              "paid": [
+                {
+                  "currency": "INR",
+                  "amount": 125000
+                }
+              ]
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "doc-1",
+            "kind": null,
+            "number": "CERT-2026-00001",
+            "issuedOn": "2026-12-25",
+            "verificationCode": "ABCDEF234567",
+            "content": {
+              "institutionName": "Little Steps",
+              "campusName": null,
+              "address": [
+                "12 Park Street",
+                "Pune 411001"
+              ],
+              "learnerName": "Kavya Mehta",
+              "learnerNumber": "LS-2026-0001",
+              "className": "Seedlings Room",
+              "academicYear": "2026-27",
+              "admittedOn": "2026-04-01",
+              "leftOn": null,
+              "dateOfBirth": null,
+              "purpose": "Bank",
+              "conduct": null,
+              "reason": null,
+              "paid": [
+                {
+                  "currency": "INR",
+                  "amount": 125000
+                }
+              ]
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "doc-1",
+            "kind": 12345,
+            "number": "CERT-2026-00001",
+            "issuedOn": "2026-12-25",
+            "verificationCode": "ABCDEF234567",
+            "content": {
+              "institutionName": "Little Steps",
+              "campusName": null,
+              "address": [
+                "12 Park Street",
+                "Pune 411001"
+              ],
+              "learnerName": "Kavya Mehta",
+              "learnerNumber": "LS-2026-0001",
+              "className": "Seedlings Room",
+              "academicYear": "2026-27",
+              "admittedOn": "2026-04-01",
+              "leftOn": null,
+              "dateOfBirth": null,
+              "purpose": "Bank",
+              "conduct": null,
+              "reason": null,
+              "paid": [
+                {
+                  "currency": "INR",
+                  "amount": 125000
+                }
+              ]
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "doc-1",
+            "kind": "fee",
+            "issuedOn": "2026-12-25",
+            "verificationCode": "ABCDEF234567",
+            "content": {
+              "institutionName": "Little Steps",
+              "campusName": null,
+              "address": [
+                "12 Park Street",
+                "Pune 411001"
+              ],
+              "learnerName": "Kavya Mehta",
+              "learnerNumber": "LS-2026-0001",
+              "className": "Seedlings Room",
+              "academicYear": "2026-27",
+              "admittedOn": "2026-04-01",
+              "leftOn": null,
+              "dateOfBirth": null,
+              "purpose": "Bank",
+              "conduct": null,
+              "reason": null,
+              "paid": [
+                {
+                  "currency": "INR",
+                  "amount": 125000
+                }
+              ]
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "doc-1",
+            "kind": "fee",
+            "number": null,
+            "issuedOn": "2026-12-25",
+            "verificationCode": "ABCDEF234567",
+            "content": {
+              "institutionName": "Little Steps",
+              "campusName": null,
+              "address": [
+                "12 Park Street",
+                "Pune 411001"
+              ],
+              "learnerName": "Kavya Mehta",
+              "learnerNumber": "LS-2026-0001",
+              "className": "Seedlings Room",
+              "academicYear": "2026-27",
+              "admittedOn": "2026-04-01",
+              "leftOn": null,
+              "dateOfBirth": null,
+              "purpose": "Bank",
+              "conduct": null,
+              "reason": null,
+              "paid": [
+                {
+                  "currency": "INR",
+                  "amount": 125000
+                }
+              ]
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "doc-1",
+            "kind": "fee",
+            "number": 12345,
+            "issuedOn": "2026-12-25",
+            "verificationCode": "ABCDEF234567",
+            "content": {
+              "institutionName": "Little Steps",
+              "campusName": null,
+              "address": [
+                "12 Park Street",
+                "Pune 411001"
+              ],
+              "learnerName": "Kavya Mehta",
+              "learnerNumber": "LS-2026-0001",
+              "className": "Seedlings Room",
+              "academicYear": "2026-27",
+              "admittedOn": "2026-04-01",
+              "leftOn": null,
+              "dateOfBirth": null,
+              "purpose": "Bank",
+              "conduct": null,
+              "reason": null,
+              "paid": [
+                {
+                  "currency": "INR",
+                  "amount": 125000
+                }
+              ]
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "doc-1",
+            "kind": "fee",
+            "number": "CERT-2026-00001",
+            "verificationCode": "ABCDEF234567",
+            "content": {
+              "institutionName": "Little Steps",
+              "campusName": null,
+              "address": [
+                "12 Park Street",
+                "Pune 411001"
+              ],
+              "learnerName": "Kavya Mehta",
+              "learnerNumber": "LS-2026-0001",
+              "className": "Seedlings Room",
+              "academicYear": "2026-27",
+              "admittedOn": "2026-04-01",
+              "leftOn": null,
+              "dateOfBirth": null,
+              "purpose": "Bank",
+              "conduct": null,
+              "reason": null,
+              "paid": [
+                {
+                  "currency": "INR",
+                  "amount": 125000
+                }
+              ]
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "doc-1",
+            "kind": "fee",
+            "number": "CERT-2026-00001",
+            "issuedOn": null,
+            "verificationCode": "ABCDEF234567",
+            "content": {
+              "institutionName": "Little Steps",
+              "campusName": null,
+              "address": [
+                "12 Park Street",
+                "Pune 411001"
+              ],
+              "learnerName": "Kavya Mehta",
+              "learnerNumber": "LS-2026-0001",
+              "className": "Seedlings Room",
+              "academicYear": "2026-27",
+              "admittedOn": "2026-04-01",
+              "leftOn": null,
+              "dateOfBirth": null,
+              "purpose": "Bank",
+              "conduct": null,
+              "reason": null,
+              "paid": [
+                {
+                  "currency": "INR",
+                  "amount": 125000
+                }
+              ]
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "doc-1",
+            "kind": "fee",
+            "number": "CERT-2026-00001",
+            "issuedOn": 12345,
+            "verificationCode": "ABCDEF234567",
+            "content": {
+              "institutionName": "Little Steps",
+              "campusName": null,
+              "address": [
+                "12 Park Street",
+                "Pune 411001"
+              ],
+              "learnerName": "Kavya Mehta",
+              "learnerNumber": "LS-2026-0001",
+              "className": "Seedlings Room",
+              "academicYear": "2026-27",
+              "admittedOn": "2026-04-01",
+              "leftOn": null,
+              "dateOfBirth": null,
+              "purpose": "Bank",
+              "conduct": null,
+              "reason": null,
+              "paid": [
+                {
+                  "currency": "INR",
+                  "amount": 125000
+                }
+              ]
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "doc-1",
+            "kind": "fee",
+            "number": "CERT-2026-00001",
+            "issuedOn": "2026-12-25",
+            "content": {
+              "institutionName": "Little Steps",
+              "campusName": null,
+              "address": [
+                "12 Park Street",
+                "Pune 411001"
+              ],
+              "learnerName": "Kavya Mehta",
+              "learnerNumber": "LS-2026-0001",
+              "className": "Seedlings Room",
+              "academicYear": "2026-27",
+              "admittedOn": "2026-04-01",
+              "leftOn": null,
+              "dateOfBirth": null,
+              "purpose": "Bank",
+              "conduct": null,
+              "reason": null,
+              "paid": [
+                {
+                  "currency": "INR",
+                  "amount": 125000
+                }
+              ]
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "doc-1",
+            "kind": "fee",
+            "number": "CERT-2026-00001",
+            "issuedOn": "2026-12-25",
+            "verificationCode": null,
+            "content": {
+              "institutionName": "Little Steps",
+              "campusName": null,
+              "address": [
+                "12 Park Street",
+                "Pune 411001"
+              ],
+              "learnerName": "Kavya Mehta",
+              "learnerNumber": "LS-2026-0001",
+              "className": "Seedlings Room",
+              "academicYear": "2026-27",
+              "admittedOn": "2026-04-01",
+              "leftOn": null,
+              "dateOfBirth": null,
+              "purpose": "Bank",
+              "conduct": null,
+              "reason": null,
+              "paid": [
+                {
+                  "currency": "INR",
+                  "amount": 125000
+                }
+              ]
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "doc-1",
+            "kind": "fee",
+            "number": "CERT-2026-00001",
+            "issuedOn": "2026-12-25",
+            "verificationCode": 12345,
+            "content": {
+              "institutionName": "Little Steps",
+              "campusName": null,
+              "address": [
+                "12 Park Street",
+                "Pune 411001"
+              ],
+              "learnerName": "Kavya Mehta",
+              "learnerNumber": "LS-2026-0001",
+              "className": "Seedlings Room",
+              "academicYear": "2026-27",
+              "admittedOn": "2026-04-01",
+              "leftOn": null,
+              "dateOfBirth": null,
+              "purpose": "Bank",
+              "conduct": null,
+              "reason": null,
+              "paid": [
+                {
+                  "currency": "INR",
+                  "amount": 125000
+                }
+              ]
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "doc-1",
+            "kind": "fee",
+            "number": "CERT-2026-00001",
+            "issuedOn": "2026-12-25",
+            "verificationCode": "ABCDEF234567"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "doc-1",
+            "kind": "fee",
+            "number": "CERT-2026-00001",
+            "issuedOn": "2026-12-25",
+            "verificationCode": "ABCDEF234567",
+            "content": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "doc-1",
+            "kind": "fee",
+            "number": "CERT-2026-00001",
+            "issuedOn": "2026-12-25",
+            "verificationCode": "ABCDEF234567",
+            "content": []
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "IdCardPrint",
+      "samples": [
+        {
+          "sample": {
+            "cards": [
+              {
+                "id": "lrn-1",
+                "name": "Kavya",
+                "number": "LS-2026-0001",
+                "detail": "Seedlings Room",
+                "institutionName": "Little Steps",
+                "campusName": null,
+                "validUntil": "2027-03-31"
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "cards": [
+              {
+                "id": "lrn-1",
+                "name": "Kavya",
+                "number": "LS-2026-0001",
+                "detail": "Seedlings Room",
+                "institutionName": "Little Steps",
+                "campusName": null,
+                "validUntil": "2027-03-31"
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {},
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "cards": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "cards": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "IssuedDocumentRead",
       "samples": [
         {

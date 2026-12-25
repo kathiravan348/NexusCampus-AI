@@ -190,9 +190,9 @@ def test_documents_and_revocation(client: TestClient, kc: FakeKeycloak, records:
     sign_in(client, kc)
     documents = mine(client.get(API + "issued-documents", params={"pageSize": 100}))
     assert [(d["id"], d["revokedReason"]) for d in documents] == [
-        ("m22-d1", REASON),
-        ("m22-d2", None),
         ("m22-d3", None),
+        ("m22-d2", None),
+        ("m22-d1", REASON),
     ]
     assert count(records, "m23.issuedDocument.sensitiveRead") >= 1
     res = client.post(API + "issued-documents/m22-d2/revoke", json={"reason": " New reason "}, headers=csrf(client))
@@ -226,6 +226,7 @@ def test_storage_rls_grants_and_models(test_db: DbUrls, records: Engine) -> None
         ("report_cards", "line_remarks"),
         ("report_cards", "overall_remark"),
         ("issued_documents", "revoked_reason"),
+        ("issued_documents", "content"),
     ):
         assert ENCRYPTED_COLUMNS[key].field == ".".join(key)
     app = create_engine(test_db.app_url)
@@ -237,6 +238,8 @@ def test_storage_rls_grants_and_models(test_db: DbUrls, records: Engine) -> None
             "UPDATE report_cards SET learner_id = 'x'",
             "DELETE FROM report_cards",
             "UPDATE issued_documents SET number = 'x'",
+            "UPDATE issued_documents SET content = NULL",
+            "DELETE FROM issued_documents",
         ):
             with pytest.raises(DBAPIError), app.begin() as conn:
                 conn.execute(text("SELECT set_config('app.tenant_id', 'ten-ls', true)"))

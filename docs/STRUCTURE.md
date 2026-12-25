@@ -160,3 +160,4 @@
 - NEX-811 · M20 `m20/papers.py`, handler `m20Papers.ts`, campus `m20/{GradebookPapers.tsx,paperTables.ts,papers.css}`, shared `app/PaperTables.tsx` (M17 uses it too).
 - NEX-812 · M21 `m21/{setup,check,prints}.py`, migration `0173_exam_setup`, handlers `m21{Setup,Check,Prints}.ts`, hooks `m21Setup.ts`, campus `m21/{ExamDialog,PaperDialog,ExamActions,PaperActions,ExamPrints}.tsx`, `printTables.ts`, `papers.css`.
 - NEX-813 · M22 `m22/{cards,make,prints}.py`, migration `0174_report_cards`, handlers `m22{Cards,Make,Prints}.ts`, campus `m22/{MakeCardsDialog,CheckedCards,ClassSteps,RemarksDialog,CardPrints,TermLabel}.tsx`, `papers.css`.
+- NEX-814 · M23 `m22/{issue,document_prints,document_schemas}.py`, migration `0175_certificates`, handlers `m23{Issue,Prints}.ts`, campus `m23/{IssueDialog,CertificatePrint,IdCardsDialog}.tsx`, `papers.css`.

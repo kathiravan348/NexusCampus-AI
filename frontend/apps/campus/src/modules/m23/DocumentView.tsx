@@ -1,4 +1,8 @@
-import type { IssuedDocumentRead, SignatureMethod } from "@nexus/contracts";
+import {
+  CERTIFICATE_TEMPLATE,
+  type IssuedDocumentRead,
+  type SignatureMethod,
+} from "@nexus/contracts";
 import {
   formatDate,
   formatNumber,
@@ -9,6 +13,7 @@ import {
 } from "@nexus/i18n";
 import { Badge } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
+import { CertificatePrint } from "./CertificatePrint";
 import { RevokeDialog } from "./RevokeDialog";
 
 const methodKeys: Readonly<Record<SignatureMethod, MessageKey>> = {
@@ -21,9 +26,10 @@ interface Props {
   readonly document: IssuedDocumentRead;
   readonly showReason: boolean;
   readonly canRevoke: boolean;
+  readonly canPrint: boolean;
 }
 
-export function DocumentView({ document, showReason, canRevoke }: Props) {
+export function DocumentView({ document, showReason, canRevoke, canPrint }: Props) {
   const t = useText();
   const { locale } = useRuntime();
   const local = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -70,6 +76,9 @@ export function DocumentView({ document, showReason, canRevoke }: Props) {
           </div>
         )}
       </dl>
+      {canPrint && !document.revoked && document.templateId === CERTIFICATE_TEMPLATE && (
+        <CertificatePrint documentId={document.id} />
+      )}
       {canRevoke && <RevokeDialog document={document} />}
     </article>
   );

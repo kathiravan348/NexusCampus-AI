@@ -1,8 +1,12 @@
 import {
+  DocumentPrintSchema,
+  IdCardPrintSchema,
   IssuedDocumentReadSchema,
   IssuedDocumentSchema,
   PAGE_SIZE_MAX,
   pageSchema,
+  type CertificateInput,
+  type IdCardPrintInput,
   type IssuedDocumentRevokeInput,
 } from "@nexus/contracts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -43,5 +47,40 @@ export function useRevokeIssuedDocument(documentId: string) {
         });
       }
     },
+  });
+}
+
+export function useIssueCertificate() {
+  const { client } = useServices();
+  const { session } = useSession();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CertificateInput) =>
+      client.send("POST", "/issued-documents", input, IssuedDocumentSchema),
+    onSuccess: async () => {
+      if (!session) return;
+      await qc.invalidateQueries({
+        queryKey: queryKeys.m23.issuedDocuments(session, null).slice(0, -1),
+      });
+    },
+  });
+}
+
+/** Fresh, authorised and audited each time; never cached on the device. */
+export function useDocumentPrint() {
+  const { client } = useServices();
+  return useMutation({
+    mutationFn: (documentId: string) =>
+      client.send("POST", "/issued-document-prints", { documentId }, DocumentPrintSchema),
+    gcTime: 0,
+  });
+}
+
+export function useIdCardPrint() {
+  const { client } = useServices();
+  return useMutation({
+    mutationFn: (input: IdCardPrintInput) =>
+      client.send("POST", "/id-card-prints", input, IdCardPrintSchema),
+    gcTime: 0,
   });
 }

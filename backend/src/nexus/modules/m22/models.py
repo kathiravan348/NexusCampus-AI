@@ -82,6 +82,20 @@ class IssuedDocument(RecordRow, Base):
     __table_args__ = (
         ForeignKeyConstraint(["learner_id", "tenant_id"], ["learners.id", "learners.tenant_id"]),
         UniqueConstraint("verification_code", name="uq_issued_documents_code"),
+        Index(
+            "uq_issued_documents_number",
+            "tenant_id",
+            "number",
+            unique=True,
+            postgresql_where=text("content IS NOT NULL"),
+        ),
+        Index(
+            "uq_issued_documents_transfer",
+            "tenant_id",
+            "learner_id",
+            unique=True,
+            postgresql_where=text("kind = 'transfer' AND NOT revoked AND content IS NOT NULL"),
+        ),
     )
 
     learner_id: Mapped[str | None] = mapped_column(String(ID_LENGTH))
@@ -93,3 +107,5 @@ class IssuedDocument(RecordRow, Base):
     verification_code: Mapped[str] = mapped_column(String(16))
     revoked: Mapped[bool] = mapped_column(Boolean())
     revoked_reason: Mapped[str | None] = mapped_column(Text())
+    #: Encrypted facts of the issue day (NEX-814); documents from elsewhere have none.
+    content: Mapped[str | None] = mapped_column(Text())

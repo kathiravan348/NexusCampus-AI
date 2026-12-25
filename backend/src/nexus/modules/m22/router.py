@@ -10,7 +10,17 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m15.service import invalid
-from nexus.modules.m22 import cards, make, prints
+from nexus.modules.m22 import cards, document_prints, make, prints
+from nexus.modules.m22 import issue as certificates
+from nexus.modules.m22.document_schemas import (
+    CertificateIn,
+    DocumentPrintIn,
+    DocumentPrintOut,
+    IdCardPrintIn,
+    IdCardPrintOut,
+    certificate_problems,
+    id_card_problems,
+)
 from nexus.modules.m22.schemas import (
     IssuedDocumentOut,
     IssuedDocumentReadOut,
@@ -109,6 +119,21 @@ async def issued_documents(
     auth: DocumentsMember, page: Paging, cipher: Cipher, learner_id: LearnerId = None
 ) -> Page[IssuedDocumentReadOut]:
     return await document_page(auth, page, _param(learner_id), cipher)
+
+
+@router.post("/issued-documents", status_code=201)
+async def issue_document(auth: Issuer, body: Input, cipher: Cipher) -> IssuedDocumentOut:
+    return await certificates.issue(auth, parse_body(CertificateIn, body, certificate_problems), cipher)
+
+
+@router.post("/issued-document-prints")
+async def print_document(auth: DocumentsMember, body: Input, cipher: Cipher) -> DocumentPrintOut:
+    return await document_prints.document_print(auth, parse_body(DocumentPrintIn, body), cipher)
+
+
+@router.post("/id-card-prints")
+async def print_id_cards(auth: Issuer, body: Input) -> IdCardPrintOut:
+    return await document_prints.id_cards(auth, parse_body(IdCardPrintIn, body, id_card_problems))
 
 
 @router.post(

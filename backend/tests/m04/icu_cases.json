@@ -848,6 +848,10 @@
     "valid": true
   },
   {
+    "text": "A class group",
+    "valid": true
+  },
+  {
     "text": "A class group with this code already exists for this academic year.",
     "valid": true
   },
@@ -965,6 +969,10 @@
   },
   {
     "text": "A record was changed",
+    "valid": true
+  },
+  {
+    "text": "A refund also belongs to other invoices, so the amount is not certain. Use the receipts.",
     "valid": true
   },
   {
@@ -5352,6 +5360,10 @@
     "valid": true
   },
   {
+    "text": "Cards for",
+    "valid": true
+  },
+  {
     "text": "Cards of this class",
     "valid": true
   },
@@ -7068,6 +7080,10 @@
     "valid": true
   },
   {
+    "text": "Conduct",
+    "valid": true
+  },
+  {
     "text": "Conference paper",
     "valid": true
   },
@@ -8304,11 +8320,19 @@
     "valid": true
   },
   {
+    "text": "Date of admission",
+    "valid": true
+  },
+  {
     "text": "Date of birth",
     "valid": true
   },
   {
     "text": "Date of birth, email and phone are restricted for you. They stay as they are.",
+    "valid": true
+  },
+  {
+    "text": "Date of leaving",
     "valid": true
   },
   {
@@ -11720,6 +11744,10 @@
     "valid": true
   },
   {
+    "text": "Fee certificate",
+    "valid": true
+  },
+  {
     "text": "Fee concession",
     "valid": true
   },
@@ -11789,6 +11817,10 @@
   },
   {
     "text": "Fees outstanding",
+    "valid": true
+  },
+  {
+    "text": "Fees paid",
     "valid": true
   },
   {
@@ -13833,6 +13865,10 @@
   },
   {
     "text": "Issue card",
+    "valid": true
+  },
+  {
+    "text": "Issue certificate",
     "valid": true
   },
   {
@@ -17632,6 +17668,10 @@
     "valid": true
   },
   {
+    "text": "No fees were paid for this year.",
+    "valid": true
+  },
+  {
     "text": "No fields changed.",
     "valid": true
   },
@@ -19680,6 +19720,10 @@
     "valid": true
   },
   {
+    "text": "Optional, for example “Bank account”.",
+    "valid": true
+  },
+  {
     "text": "Optional, international format (e.g. +447700900123)",
     "valid": true
   },
@@ -21233,6 +21277,10 @@
   },
   {
     "text": "Print",
+    "valid": true
+  },
+  {
+    "text": "Print ID cards",
     "valid": true
   },
   {
@@ -26564,6 +26612,10 @@
     "valid": true
   },
   {
+    "text": "Study certificate",
+    "valid": true
+  },
+  {
     "text": "Subcommittee",
     "valid": true
   },
@@ -27508,11 +27560,19 @@
     "valid": true
   },
   {
+    "text": "The cards have the size of a bank card, with a space for the photo.",
+    "valid": true
+  },
+  {
     "text": "The catalogue has no titles yet.",
     "valid": true
   },
   {
     "text": "The central record was kept.",
+    "valid": true
+  },
+  {
+    "text": "The certificate keeps the facts of today. To correct it later, revoke it and issue a new one.",
     "valid": true
   },
   {
@@ -28172,6 +28232,10 @@
     "valid": true
   },
   {
+    "text": "This certificate describes the conduct of {name} as a learner of {institution}.",
+    "valid": true
+  },
+  {
     "text": "This change conflicts with an existing record. Check the period or current status and try again.",
     "valid": true
   },
@@ -28416,6 +28480,30 @@
     "valid": true
   },
   {
+    "text": "This is to certify that the fees below were paid for {name} on the invoices of {institution} in the academic year {year}.",
+    "valid": true
+  },
+  {
+    "text": "This is to certify that {name} has been a learner of {institution} since {from}.",
+    "valid": true
+  },
+  {
+    "text": "This is to certify that {name} has completed the academic year {year} at {institution}.",
+    "valid": true
+  },
+  {
+    "text": "This is to certify that {name} is a learner of {institution} in the academic year {year}.",
+    "valid": true
+  },
+  {
+    "text": "This is to certify that {name} was a learner of {institution} from {from} to {to} and has left the institution.",
+    "valid": true
+  },
+  {
+    "text": "This is to certify that {name} was a learner of {institution} from {from} to {to}.",
+    "valid": true
+  },
+  {
     "text": "This is your account. Another administrator must change its status.",
     "valid": true
   },
@@ -28441,6 +28529,22 @@
   },
   {
     "text": "This learner already has a profile",
+    "valid": true
+  },
+  {
+    "text": "This learner already has a valid transfer certificate. Print that one, or revoke it first.",
+    "valid": true
+  },
+  {
+    "text": "This learner has left. Issue a study or transfer certificate.",
+    "valid": true
+  },
+  {
+    "text": "This learner has not completed this year.",
+    "valid": true
+  },
+  {
+    "text": "This learner has not left yet. Record the leaving date in Learners first.",
     "valid": true
   },
   {
@@ -29897,6 +30001,10 @@
   },
   {
     "text": "Valid until",
+    "valid": true
+  },
+  {
+    "text": "Valid until {date}",
     "valid": true
   },
   {
@@ -33764,6 +33872,10 @@
     "valid": true
   },
   {
+    "text": "{date} வரை செல்லுபடியாகும்",
+    "valid": true
+  },
+  {
     "text": "{date} வரை தக்கவைக்கவும்",
     "valid": true
   },
@@ -34260,6 +34372,10 @@
     "valid": true
   },
   {
+    "text": "{institution} நிறுவனத்தின் கற்பவராக {name} அவர்களின் நன்னடத்தையை இந்தச் சான்றிதழ் விவரிக்கிறது.",
+    "valid": true
+  },
+  {
     "text": "{institution} பதிப்பு {version} இன் சொந்த நகலை வைத்துள்ளது",
     "valid": true
   },
@@ -34712,6 +34828,22 @@
     "valid": true
   },
   {
+    "text": "{name} {from} முதல் {institution} நிறுவனத்தில் கற்பவர் எனச் சான்றளிக்கப்படுகிறது.",
+    "valid": true
+  },
+  {
+    "text": "{name} {from} முதல் {to} வரை {institution} நிறுவனத்தில் கற்றார் எனச் சான்றளிக்கப்படுகிறது.",
+    "valid": true
+  },
+  {
+    "text": "{name} {from} முதல் {to} வரை {institution} நிறுவனத்தில் கற்று, நிறுவனத்திலிருந்து விலகிவிட்டார் எனச் சான்றளிக்கப்படுகிறது.",
+    "valid": true
+  },
+  {
+    "text": "{name} {institution} நிறுவனத்தில் {year} கல்வி ஆண்டை நிறைவு செய்தார் எனச் சான்றளிக்கப்படுகிறது.",
+    "valid": true
+  },
+  {
     "text": "{name} {time} அன்று அனுப்பினார்",
     "valid": true
   },
@@ -34721,6 +34853,10 @@
   },
   {
     "text": "{name} {version} சேர்க்கக் கேட்கவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} {year} கல்வி ஆண்டில் {institution} நிறுவனத்தில் கற்பவர் எனச் சான்றளிக்கப்படுகிறது.",
     "valid": true
   },
   {
@@ -36044,6 +36180,10 @@
     "valid": true
   },
   {
+    "text": "{year} கல்வி ஆண்டில் {institution} நிறுவனத்தின் கட்டணப் பட்டியல்களுக்கு {name} அவர்களுக்காகக் கீழுள்ள கட்டணம் செலுத்தப்பட்டது எனச் சான்றளிக்கப்படுகிறது.",
+    "valid": true
+  },
+  {
     "text": "{year} பருவங்களை நகலெடு",
     "valid": true
   },
@@ -36733,6 +36873,10 @@
   },
   {
     "text": "अधूरा",
+    "valid": true
+  },
+  {
+    "text": "अध्ययन प्रमाणपत्र",
     "valid": true
   },
   {
@@ -38748,6 +38892,10 @@
     "valid": true
   },
   {
+    "text": "आचरण",
+    "valid": true
+  },
+  {
     "text": "आज का सारांश देखें और पढ़ाने के लिए ज़रूरी साधन खोलें।",
     "valid": true
   },
@@ -40584,6 +40732,10 @@
     "valid": true
   },
   {
+    "text": "इस वर्ष के लिए कोई शुल्क नहीं चुकाया गया।",
+    "valid": true
+  },
+  {
     "text": "इस वर्ष में अभी कोई कक्षा नहीं है।",
     "valid": true
   },
@@ -40656,6 +40808,10 @@
     "valid": true
   },
   {
+    "text": "इस शिक्षार्थी का मान्य स्थानांतरण प्रमाणपत्र पहले से है। उसे प्रिंट करें या पहले रद्द करें।",
+    "valid": true
+  },
+  {
     "text": "इस शिक्षार्थी की प्रोफ़ाइल पहले से मौजूद है",
     "valid": true
   },
@@ -40669,6 +40825,10 @@
   },
   {
     "text": "इस शिक्षार्थी के लिए व्यावहारिक कार्य की कोई प्रविष्टि नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस शिक्षार्थी ने यह वर्ष पूरा नहीं किया है।",
     "valid": true
   },
   {
@@ -41660,6 +41820,10 @@
     "valid": true
   },
   {
+    "text": "एक कक्षा समूह",
+    "valid": true
+  },
+  {
     "text": "एक कमरा चुनें",
     "valid": true
   },
@@ -41801,6 +41965,10 @@
   },
   {
     "text": "एक रिकॉर्ड बदला गया",
+    "valid": true
+  },
+  {
+    "text": "एक रिफ़ंड दूसरे चालानों का भी है, इसलिए राशि निश्चित नहीं है। रसीदों का उपयोग करें।",
     "valid": true
   },
   {
@@ -43356,6 +43524,10 @@
     "valid": true
   },
   {
+    "text": "कार्ड बैंक कार्ड के आकार के हैं और फ़ोटो के लिए जगह है।",
+    "valid": true
+  },
+  {
     "text": "कार्ड ब्लॉक करना स्थायी है और इसे वापस नहीं किया जा सकता।",
     "valid": true
   },
@@ -43725,6 +43897,10 @@
   },
   {
     "text": "किसके लिए",
+    "valid": true
+  },
+  {
+    "text": "किसके लिए कार्ड",
     "valid": true
   },
   {
@@ -46428,6 +46604,10 @@
     "valid": true
   },
   {
+    "text": "चुकाया गया शुल्क",
+    "valid": true
+  },
+  {
     "text": "चुना गया कक्ष इस संस्था के लिए मान्य नहीं है।",
     "valid": true
   },
@@ -46976,11 +47156,19 @@
     "valid": true
   },
   {
+    "text": "जाने का कारण",
+    "valid": true
+  },
+  {
     "text": "जाने का समय",
     "valid": true
   },
   {
     "text": "जाने का समय दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "जाने की तारीख",
     "valid": true
   },
   {
@@ -50692,6 +50880,10 @@
     "valid": true
   },
   {
+    "text": "पहचान पत्र प्रिंट करें",
+    "valid": true
+  },
+  {
     "text": "पहचान पर निर्णय पहले ही हो चुका है।",
     "valid": true
   },
@@ -52468,11 +52660,19 @@
     "valid": true
   },
   {
+    "text": "प्रमाणपत्र जारी करें",
+    "valid": true
+  },
+  {
     "text": "प्रमाणपत्र देखने के लिए कर्मचारी निर्देशिका की पहुँच आवश्यक है।",
     "valid": true
   },
   {
     "text": "प्रमाणपत्र पाठ्यक्रम",
+    "valid": true
+  },
+  {
+    "text": "प्रमाणपत्र में आज की जानकारी रहती है। बाद में सुधार के लिए इसे रद्द करके नया जारी करें।",
     "valid": true
   },
   {
@@ -52485,6 +52685,30 @@
   },
   {
     "text": "प्रमाणित",
+    "valid": true
+  },
+  {
+    "text": "प्रमाणित किया जाता है कि {name} {from} से {institution} के शिक्षार्थी हैं।",
+    "valid": true
+  },
+  {
+    "text": "प्रमाणित किया जाता है कि {name} {from} से {to} तक {institution} के शिक्षार्थी थे और संस्था छोड़ चुके हैं।",
+    "valid": true
+  },
+  {
+    "text": "प्रमाणित किया जाता है कि {name} {from} से {to} तक {institution} के शिक्षार्थी थे।",
+    "valid": true
+  },
+  {
+    "text": "प्रमाणित किया जाता है कि {name} ने {institution} में शैक्षणिक वर्ष {year} पूरा किया है।",
+    "valid": true
+  },
+  {
+    "text": "प्रमाणित किया जाता है कि {name} शैक्षणिक वर्ष {year} में {institution} के शिक्षार्थी हैं।",
+    "valid": true
+  },
+  {
+    "text": "प्रमाणित किया जाता है कि शैक्षणिक वर्ष {year} में {institution} के चालानों पर {name} के लिए नीचे दिया शुल्क चुकाया गया।",
     "valid": true
   },
   {
@@ -52637,6 +52861,10 @@
   },
   {
     "text": "प्रवेश अस्वीकृत",
+    "valid": true
+  },
+  {
+    "text": "प्रवेश की तारीख",
     "valid": true
   },
   {
@@ -56748,6 +56976,10 @@
     "valid": true
   },
   {
+    "text": "यह प्रमाणपत्र {institution} के शिक्षार्थी के रूप में {name} के आचरण का विवरण देता है।",
+    "valid": true
+  },
+  {
     "text": "यह प्रविष्टि हटाएँ?",
     "valid": true
   },
@@ -57017,6 +57249,14 @@
   },
   {
     "text": "यह व्यावहारिक प्रविष्टि बदल गई है। पृष्ठ रीफ़्रेश करके फिर कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "यह शिक्षार्थी अभी गया नहीं है। पहले शिक्षार्थी में जाने की तारीख दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "यह शिक्षार्थी जा चुका है। अध्ययन या स्थानांतरण प्रमाणपत्र जारी करें।",
     "valid": true
   },
   {
@@ -59712,6 +59952,10 @@
     "valid": true
   },
   {
+    "text": "वैकल्पिक, जैसे “बैंक खाता”।",
+    "valid": true
+  },
+  {
     "text": "वैकल्पिक। 0 से 60, 0.5 के अंतर से।",
     "valid": true
   },
@@ -60413,6 +60657,10 @@
   },
   {
     "text": "शुल्क चालान और भुगतान रसीदें देखें तथा मैनुअल भुगतान दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "शुल्क प्रमाणपत्र",
     "valid": true
   },
   {
@@ -65200,6 +65448,10 @@
     "valid": true
   },
   {
+    "text": "அடையாள அட்டைகளை அச்சிடு",
+    "valid": true
+  },
+  {
     "text": "அடையாள ஆவண வகை",
     "valid": true
   },
@@ -65309,6 +65561,10 @@
   },
   {
     "text": "அட்டைகள்",
+    "valid": true
+  },
+  {
+    "text": "அட்டைகள் வங்கி அட்டையின் அளவில் உள்ளன; புகைப்படத்திற்கு இடம் உண்டு.",
     "valid": true
   },
   {
@@ -65957,6 +66213,10 @@
   },
   {
     "text": "அனைத்துப் பணியாளர்களும்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்துப் பணியாளர்கள்",
     "valid": true
   },
   {
@@ -68520,6 +68780,10 @@
     "valid": true
   },
   {
+    "text": "இந்த ஆண்டுக்குக் கட்டணம் எதுவும் செலுத்தப்படவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்த ஆர்டருக்கு இனி திருப்பித் தர முடியாது. புதுப்பித்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -69348,11 +69612,27 @@
     "valid": true
   },
   {
+    "text": "இந்தக் கற்பவருக்குச் செல்லுபடியாகும் மாற்றுச் சான்றிதழ் ஏற்கெனவே உள்ளது. அதை அச்சிடவும் அல்லது முதலில் ரத்து செய்யவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்தக் கற்பவருடன் இணைக்கப்பட்ட பாதுகாவலரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
+    "text": "இந்தக் கற்பவர் இந்த ஆண்டை நிறைவு செய்யவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கற்பவர் இன்னும் விலகவில்லை. முதலில் கற்பவர்கள் பகுதியில் விலகிய தேதியைப் பதிவு செய்யவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்தக் கற்பவர் பதிவு இல்லை அல்லது உங்கள் அணுகலுக்கு வெளியே உள்ளது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கற்பவர் விலகிவிட்டார். கல்விச் சான்றிதழ் அல்லது மாற்றுச் சான்றிதழ் வழங்கவும்.",
     "valid": true
   },
   {
@@ -73760,6 +74040,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு பணத்திருப்பம் மற்ற கட்டணப் பட்டியல்களுக்கும் உரியது; எனவே தொகை உறுதியாக இல்லை. ரசீதுகளைப் பயன்படுத்தவும்.",
+    "valid": true
+  },
+  {
     "text": "ஒரு பணியாளருக்கு மாணவர்கள்",
     "valid": true
   },
@@ -73865,6 +74149,10 @@
   },
   {
     "text": "ஒரு வகுப்பு",
+    "valid": true
+  },
+  {
+    "text": "ஒரு வகுப்புக் குழு",
     "valid": true
   },
   {
@@ -74553,6 +74841,10 @@
   },
   {
     "text": "கட்டணச் சலுகை",
+    "valid": true
+  },
+  {
+    "text": "கட்டணச் சான்றிதழ்",
     "valid": true
   },
   {
@@ -75381,6 +75673,10 @@
   },
   {
     "text": "கல்விசார் பேரவை",
+    "valid": true
+  },
+  {
+    "text": "கல்விச் சான்றிதழ்",
     "valid": true
   },
   {
@@ -77992,6 +78288,10 @@
     "valid": true
   },
   {
+    "text": "சான்றிதழில் இன்றைய விவரங்கள் நிலையாக இருக்கும். பின்னர் திருத்த, அதை ரத்து செய்து புதியதை வழங்கவும்.",
+    "valid": true
+  },
+  {
     "text": "சான்றிதழைத் திரும்பப் பெறு",
     "valid": true
   },
@@ -78021,6 +78321,10 @@
   },
   {
     "text": "சான்றிதழ் பாடநெறி",
+    "valid": true
+  },
+  {
+    "text": "சான்றிதழ் வழங்கு",
     "valid": true
   },
   {
@@ -78860,6 +79164,10 @@
     "valid": true
   },
   {
+    "text": "செலுத்திய கட்டணம்",
+    "valid": true
+  },
+  {
     "text": "செலுத்திய தொகைகள்",
     "valid": true
   },
@@ -79229,6 +79537,10 @@
   },
   {
     "text": "சேர்த்தது",
+    "valid": true
+  },
+  {
+    "text": "சேர்ந்த தேதி",
     "valid": true
   },
   {
@@ -82197,6 +82509,10 @@
   },
   {
     "text": "நன்கொடையைப் பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "நன்னடத்தை",
     "valid": true
   },
   {
@@ -90624,6 +90940,10 @@
     "valid": true
   },
   {
+    "text": "யாருக்கான அட்டைகள்",
+    "valid": true
+  },
+  {
     "text": "யாருக்கு அனுப்ப வேண்டும்",
     "valid": true
   },
@@ -93177,6 +93497,10 @@
   },
   {
     "text": "விருப்பத்திற்குரியது",
+    "valid": true
+  },
+  {
+    "text": "விருப்பத்திற்குரியது, எ.கா. “வங்கிக் கணக்கு”.",
     "valid": true
   },
   {

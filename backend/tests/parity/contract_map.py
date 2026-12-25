@@ -73,6 +73,7 @@ from nexus.modules.m21.schemas import (
     RevaluationRequestOut,
     SeatAssignmentOut,
 )
+from nexus.modules.m22.document_schemas import DocumentPrintOut, IdCardPrintOut
 from nexus.modules.m22.schemas import (
     IssuedDocumentOut,
     IssuedDocumentReadOut,
@@ -592,6 +593,8 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "ReportCardPrint": ReportCardPrintOut,
     "IssuedDocument": IssuedDocumentOut,
     "IssuedDocumentRead": IssuedDocumentReadOut,
+    "DocumentPrint": DocumentPrintOut,
+    "IdCardPrint": IdCardPrintOut,
     "MessageThread": MessageThreadOut,
     "ThreadMessage": ThreadMessageOut,
     "Notice": NoticeOut,
