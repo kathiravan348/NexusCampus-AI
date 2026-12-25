@@ -31,6 +31,7 @@ export * from "./staff-attendance";
 export * from "./payroll";
 export * from "./payroll-outputs";
 export * from "./fees";
+export * from "./fee-work";
 export * from "./aid";
 export * from "./aid-awards";
 export * from "./accounting";

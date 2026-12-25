@@ -816,6 +816,10 @@
     "valid": true
   },
   {
+    "text": "A class",
+    "valid": true
+  },
+  {
     "text": "A class group with this code already exists for this academic year.",
     "valid": true
   },
@@ -3108,6 +3112,10 @@
     "valid": true
   },
   {
+    "text": "Already invoiced",
+    "valid": true
+  },
+  {
     "text": "Already knows this class",
     "valid": true
   },
@@ -3225,6 +3233,10 @@
   },
   {
     "text": "An earlier code stops working.",
+    "valid": true
+  },
+  {
+    "text": "An instalment that already has invoices must keep its code and stay in the plan.",
     "valid": true
   },
   {
@@ -3973,6 +3985,10 @@
   },
   {
     "text": "At least {min} {system}",
+    "valid": true
+  },
+  {
+    "text": "At most {amount}, less earlier refunds.",
     "valid": true
   },
   {
@@ -5920,6 +5936,10 @@
     "valid": true
   },
   {
+    "text": "Choose a plan and an instalment. You see every amount before anything is saved.",
+    "valid": true
+  },
+  {
     "text": "Choose a programme, learner and academic year to start a draft.",
     "valid": true
   },
@@ -7668,6 +7688,10 @@
     "valid": true
   },
   {
+    "text": "Create invoices",
+    "valid": true
+  },
+  {
     "text": "Create purchase requisitions",
     "valid": true
   },
@@ -8701,6 +8725,10 @@
   },
   {
     "text": "Do not use",
+    "valid": true
+  },
+  {
+    "text": "Do this only after the money was paid back. You cannot undo this.",
     "valid": true
   },
   {
@@ -11008,6 +11036,10 @@
     "valid": true
   },
   {
+    "text": "Everyone here has this invoice already.",
+    "valid": true
+  },
+  {
     "text": "Everyone on the internet can then see its published pages.",
     "valid": true
   },
@@ -11409,6 +11441,10 @@
   },
   {
     "text": "Fee plans",
+    "valid": true
+  },
+  {
+    "text": "Fee receipt",
     "valid": true
   },
   {
@@ -13156,6 +13192,10 @@
     "valid": true
   },
   {
+    "text": "Instalment",
+    "valid": true
+  },
+  {
     "text": "Instalments",
     "valid": true
   },
@@ -14852,6 +14892,10 @@
     "valid": true
   },
   {
+    "text": "Make invoice {number} void?",
+    "valid": true
+  },
+  {
     "text": "Make live",
     "valid": true
   },
@@ -14865,6 +14909,10 @@
   },
   {
     "text": "Make this menu visible for viewing and pre-orders?",
+    "valid": true
+  },
+  {
+    "text": "Make void",
     "valid": true
   },
   {
@@ -15217,6 +15265,10 @@
   },
   {
     "text": "Mark as not selected",
+    "valid": true
+  },
+  {
+    "text": "Mark as paid",
     "valid": true
   },
   {
@@ -17308,6 +17360,10 @@
     "valid": true
   },
   {
+    "text": "No learner in this class has this plan.",
+    "valid": true
+  },
+  {
     "text": "No learner is below this percentage.",
     "valid": true
   },
@@ -18096,6 +18152,10 @@
     "valid": true
   },
   {
+    "text": "Nobody has to pay it any more, and it stays in the list as void. You can then create a new invoice for this instalment. You cannot undo this.",
+    "valid": true
+  },
+  {
     "text": "Nobody receives this report until somebody resumes it.",
     "valid": true
   },
@@ -18733,6 +18793,10 @@
   },
   {
     "text": "One address per line, up to 5, such as https://www.example.org. Leave it empty to show the dashboard nowhere else.",
+    "valid": true
+  },
+  {
+    "text": "One learner",
     "valid": true
   },
   {
@@ -19617,6 +19681,10 @@
   },
   {
     "text": "Paid",
+    "valid": true
+  },
+  {
+    "text": "Paid back",
     "valid": true
   },
   {
@@ -20600,6 +20668,10 @@
     "valid": true
   },
   {
+    "text": "Preview",
+    "valid": true
+  },
+  {
     "text": "Preview body text and a sample link styled with your draft theme.",
     "valid": true
   },
@@ -20681,6 +20753,14 @@
   },
   {
     "text": "Print published timetable",
+    "valid": true
+  },
+  {
+    "text": "Print receipt",
+    "valid": true
+  },
+  {
+    "text": "Print receipt {number}",
     "valid": true
   },
   {
@@ -21988,6 +22068,10 @@
     "valid": true
   },
   {
+    "text": "Refund for receipt {number}",
+    "valid": true
+  },
+  {
     "text": "Refund is in the ledger",
     "valid": true
   },
@@ -21997,6 +22081,10 @@
   },
   {
     "text": "Refund items",
+    "valid": true
+  },
+  {
+    "text": "Refund of {amount}",
     "valid": true
   },
   {
@@ -22549,6 +22637,10 @@
   },
   {
     "text": "Request recorded",
+    "valid": true
+  },
+  {
+    "text": "Request refund",
     "valid": true
   },
   {
@@ -26988,6 +27080,10 @@
     "valid": true
   },
   {
+    "text": "The invoice is void.",
+    "valid": true
+  },
+  {
     "text": "The issuer URL must start with https://",
     "valid": true
   },
@@ -27044,6 +27140,10 @@
     "valid": true
   },
   {
+    "text": "The money may then be paid back.",
+    "valid": true
+  },
+  {
     "text": "The new name reaches phones with the next version.",
     "valid": true
   },
@@ -27088,6 +27188,14 @@
     "valid": true
   },
   {
+    "text": "The preview is ready.",
+    "valid": true
+  },
+  {
+    "text": "The receipt was sent to print.",
+    "valid": true
+  },
+  {
     "text": "The receiver answered with code {code}.",
     "valid": true
   },
@@ -27097,6 +27205,22 @@
   },
   {
     "text": "The record is no longer available.",
+    "valid": true
+  },
+  {
+    "text": "The refund ends here. You cannot undo this.",
+    "valid": true
+  },
+  {
+    "text": "The refund waits for approval under Plans & refunds. Invoices do not change.",
+    "valid": true
+  },
+  {
+    "text": "The refund was requested.",
+    "valid": true
+  },
+  {
+    "text": "The refund was updated.",
     "valid": true
   },
   {
@@ -28153,6 +28277,10 @@
   },
   {
     "text": "Total open: {amount}",
+    "valid": true
+  },
+  {
+    "text": "Total received",
     "valid": true
   },
   {
@@ -31236,11 +31364,19 @@
     "valid": true
   },
   {
+    "text": "{amount} का रिफ़ंड",
+    "valid": true
+  },
+  {
     "text": "{amount} छूट",
     "valid": true
   },
   {
     "text": "{amount} தள்ளுபடி",
+    "valid": true
+  },
+  {
+    "text": "{amount} திரும்பப்பெறுதல்",
     "valid": true
   },
   {
@@ -31528,6 +31664,14 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# invoice created} other {# invoices created}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# invoice} other {# invoices}}, {amount} in total, due {date}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# item} other {# items}}",
     "valid": true
   },
@@ -31744,6 +31888,18 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# चालान बनाएँ} other {# चालान बनाएँ}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# चालान बनाया गया} other {# चालान बनाए गए}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# चालान} other {# चालान}}, कुल {amount}, देय तिथि {date}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# चेतावनी} other {# चेतावनियाँ}}",
     "valid": true
   },
@@ -31940,6 +32096,18 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# கட்டணப் பட்டியலை உருவாக்கு} other {# கட்டணப் பட்டியல்களை உருவாக்கு}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# கட்டணப் பட்டியல் உருவாக்கப்பட்டது} other {# கட்டணப் பட்டியல்கள் உருவாக்கப்பட்டன}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# கட்டணப் பட்டியல்} other {# கட்டணப் பட்டியல்கள்}}, மொத்தம் {amount}, செலுத்த வேண்டிய நாள் {date}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# கட்டணம் திருப்பப்பட்டது} other {# கட்டணங்கள் திருப்பப்பட்டன}}",
     "valid": true
   },
@@ -32129,6 +32297,10 @@
   },
   {
     "text": "{count, plural, one {Copy # class group} other {Copy # class groups}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {Create # invoice} other {Create # invoices}}",
     "valid": true
   },
   {
@@ -35416,6 +35588,10 @@
     "valid": true
   },
   {
+    "text": "अधिकतम {amount}, पहले के रिफ़ंड घटाकर।",
+    "valid": true
+  },
+  {
     "text": "अधिकतम {count} सदस्य",
     "valid": true
   },
@@ -36089,6 +36265,10 @@
   },
   {
     "text": "अप्रत्यक्ष खर्च",
+    "valid": true
+  },
+  {
+    "text": "अब इसका भुगतान नहीं करना होगा और यह सूची में रद्द के रूप में रहेगा। इसके बाद आप इस किश्त का नया चालान बना सकते हैं। इसे वापस नहीं लिया जा सकता।",
     "valid": true
   },
   {
@@ -38752,6 +38932,10 @@
     "valid": true
   },
   {
+    "text": "इस कक्षा के किसी भी शिक्षार्थी पर यह योजना लागू नहीं होती।",
+    "valid": true
+  },
+  {
     "text": "इस कक्षा के सभी दिखाए गए मसौदे प्रकाशित करें? परिवार नए समय देख सकेंगे।",
     "valid": true
   },
@@ -39556,6 +39740,10 @@
     "valid": true
   },
   {
+    "text": "इसके बाद राशि वापस की जा सकती है।",
+    "valid": true
+  },
+  {
     "text": "इसके लिए नीचे का सुरक्षा स्विच चाहिए।",
     "valid": true
   },
@@ -40300,6 +40488,10 @@
     "valid": true
   },
   {
+    "text": "एक कक्षा",
+    "valid": true
+  },
+  {
     "text": "एक कमरा चुनें",
     "valid": true
   },
@@ -40449,6 +40641,10 @@
   },
   {
     "text": "एक विद्यार्थी चुनें।",
+    "valid": true
+  },
+  {
+    "text": "एक शिक्षार्थी",
     "valid": true
   },
   {
@@ -42280,6 +42476,10 @@
     "valid": true
   },
   {
+    "text": "किश्त",
+    "valid": true
+  },
+  {
     "text": "किश्त {place} हटाएँ",
     "valid": true
   },
@@ -42317,6 +42517,10 @@
   },
   {
     "text": "किसके पास",
+    "valid": true
+  },
+  {
+    "text": "किसके लिए",
     "valid": true
   },
   {
@@ -42501,6 +42705,10 @@
   },
   {
     "text": "कुल पंक्तियाँ",
+    "valid": true
+  },
+  {
+    "text": "कुल प्राप्त राशि",
     "valid": true
   },
   {
@@ -44796,6 +45004,10 @@
     "valid": true
   },
   {
+    "text": "चालान {number} रद्द करें?",
+    "valid": true
+  },
+  {
     "text": "चालान अस्वीकार करें",
     "valid": true
   },
@@ -44808,11 +45020,27 @@
     "valid": true
   },
   {
+    "text": "चालान पहले से है",
+    "valid": true
+  },
+  {
+    "text": "चालान बनाएँ",
+    "valid": true
+  },
+  {
     "text": "चालान मदें",
     "valid": true
   },
   {
     "text": "चालान में दी गई मात्रा",
+    "valid": true
+  },
+  {
+    "text": "चालान रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "चालान रद्द हो गया।",
     "valid": true
   },
   {
@@ -45577,6 +45805,10 @@
   },
   {
     "text": "जियोफ़ेंस के भीतर",
+    "valid": true
+  },
+  {
+    "text": "जिस किश्त के चालान बन चुके हैं, उसका कोड वही रहना चाहिए और वह योजना में रहनी चाहिए।",
     "valid": true
   },
   {
@@ -50097,6 +50329,10 @@
   },
   {
     "text": "पूर्वावलोकन",
+    "valid": true
+  },
+  {
+    "text": "पूर्वावलोकन तैयार है।",
     "valid": true
   },
   {
@@ -54884,6 +55120,10 @@
     "valid": true
   },
   {
+    "text": "यह तभी करें जब राशि वापस कर दी गई हो। इसे वापस नहीं लिया जा सकता।",
+    "valid": true
+  },
+  {
     "text": "यह तुरंत और हमेशा के लिए बंद हो जाएगा। फिर जोड़ने के लिए नया बनाएँ।",
     "valid": true
   },
@@ -55412,6 +55652,10 @@
     "valid": true
   },
   {
+    "text": "यहाँ सभी के पास यह चालान पहले से है।",
+    "valid": true
+  },
+  {
     "text": "यहाँ से बहुत अधिक पूछताछ भेजी गई हैं। कृपया बाद में फिर कोशिश करें।",
     "valid": true
   },
@@ -55652,6 +55896,10 @@
     "valid": true
   },
   {
+    "text": "योजना और किश्त चुनें। कुछ भी सहेजने से पहले आपको हर राशि दिखती है।",
+    "valid": true
+  },
+  {
     "text": "योजना का कुल योग: {amount}",
     "valid": true
   },
@@ -55812,11 +56060,27 @@
     "valid": true
   },
   {
+    "text": "रसीद {number} का रिफ़ंड",
+    "valid": true
+  },
+  {
+    "text": "रसीद {number} प्रिंट करें",
+    "valid": true
+  },
+  {
     "text": "रसीद ऑफ़लाइन सहेजी गई। सिंक होने की प्रतीक्षा में।",
     "valid": true
   },
   {
     "text": "रसीद दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "रसीद प्रिंट करें",
+    "valid": true
+  },
+  {
+    "text": "रसीद प्रिंट के लिए भेजी गई।",
     "valid": true
   },
   {
@@ -56104,7 +56368,19 @@
     "valid": true
   },
   {
+    "text": "रिफ़ंड अपडेट किया गया।",
+    "valid": true
+  },
+  {
     "text": "रिफ़ंड अभी खाता-बही में नहीं है",
+    "valid": true
+  },
+  {
+    "text": "रिफ़ंड का अनुरोध करें",
+    "valid": true
+  },
+  {
+    "text": "रिफ़ंड का अनुरोध किया गया।",
     "valid": true
   },
   {
@@ -56124,7 +56400,15 @@
     "valid": true
   },
   {
+    "text": "रिफ़ंड यहीं समाप्त होता है। इसे वापस नहीं लिया जा सकता।",
+    "valid": true
+  },
+  {
     "text": "रिफ़ंड या रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "रिफ़ंड, योजनाएँ और रिफ़ंड में मंज़ूरी की प्रतीक्षा करता है। चालान नहीं बदलते।",
     "valid": true
   },
   {
@@ -56961,6 +57245,10 @@
   },
   {
     "text": "वापस किया गया {date}",
+    "valid": true
+  },
+  {
+    "text": "वापस की गई राशि",
     "valid": true
   },
   {
@@ -58549,6 +58837,10 @@
   },
   {
     "text": "शुल्क योजनाएँ और रिफ़ंड लोड नहीं हो सके।",
+    "valid": true
+  },
+  {
+    "text": "शुल्क रसीद",
     "valid": true
   },
   {
@@ -63492,6 +63784,10 @@
     "valid": true
   },
   {
+    "text": "அதிகபட்சம் {amount}, முந்தைய திரும்பப்பெறுதல்களைக் கழித்து.",
+    "valid": true
+  },
+  {
     "text": "அதிகபட்சம் {count} உறுப்பினர்கள்",
     "valid": true
   },
@@ -65556,6 +65852,10 @@
     "valid": true
   },
   {
+    "text": "இங்குள்ள அனைவருக்கும் இந்தக் கட்டணப் பட்டியல் ஏற்கெனவே உள்ளது.",
+    "valid": true
+  },
+  {
     "text": "இங்குள்ள பணியாளர்களுக்கு மட்டுமே அனுப்பப்படும். ஒவ்வொருவருக்கும் அவர் படிக்கக்கூடியது மட்டுமே கிடைக்கும்.",
     "valid": true
   },
@@ -66141,6 +66441,10 @@
   },
   {
     "text": "இதே போன்ற பெயர் இந்த நிறுவனத்தில் ஏற்கனவே உள்ளது.",
+    "valid": true
+  },
+  {
+    "text": "இதை இனி யாரும் செலுத்த வேண்டியதில்லை; இது செல்லாதது எனப் பட்டியலில் இருக்கும். பிறகு இந்தத் தவணைக்குப் புதிய கட்டணப் பட்டியலை உருவாக்கலாம். இதைத் திரும்பப் பெற முடியாது.",
     "valid": true
   },
   {
@@ -66900,6 +67204,10 @@
     "valid": true
   },
   {
+    "text": "இந்த வகுப்பில் எந்தக் கற்பவருக்கும் இந்தத் திட்டம் பொருந்தாது.",
+    "valid": true
+  },
+  {
     "text": "இந்த வகுப்புக் குழு நிரம்பியுள்ளது.",
     "valid": true
   },
@@ -67329,6 +67637,10 @@
   },
   {
     "text": "இந்தக் கோப்பைப் பயன்படுத்த முடியாது — மீண்டும் பதிவேற்றுக",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கோரிக்கை இத்துடன் முடியும். இதைத் திரும்பப் பெற முடியாது.",
     "valid": true
   },
   {
@@ -70956,6 +71268,10 @@
     "valid": true
   },
   {
+    "text": "ஏற்கெனவே உள்ளது",
+    "valid": true
+  },
+  {
     "text": "ஏற்கெனவே ஏற்றப்பட்ட ஆய்வகத் தகவல் இணையமின்றிக் கிடைக்கும்.",
     "valid": true
   },
@@ -71408,6 +71724,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு கற்பவர்",
+    "valid": true
+  },
+  {
     "text": "ஒரு காரணத்தைத் தேர்ந்தெடு",
     "valid": true
   },
@@ -71577,6 +71897,10 @@
   },
   {
     "text": "ஒரு லிட்டருக்கு: {value} கிகி CO₂e",
+    "valid": true
+  },
+  {
+    "text": "ஒரு வகுப்பு",
     "valid": true
   },
   {
@@ -72172,6 +72496,10 @@
     "valid": true
   },
   {
+    "text": "கட்டண ரசீது",
+    "valid": true
+  },
+  {
     "text": "கட்டண ரசீது பதிவு செய்யப்பட்டது.",
     "valid": true
   },
@@ -72304,6 +72632,18 @@
     "valid": true
   },
   {
+    "text": "கட்டணப் பட்டியல் {number}-ஐச் செல்லாததாக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "கட்டணப் பட்டியல் செல்லாததாக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "கட்டணப் பட்டியல்களை உருவாக்கு",
+    "valid": true
+  },
+  {
     "text": "கட்டணப் பட்டியல்களை ஏற்ற முடியவில்லை.",
     "valid": true
   },
@@ -72313,6 +72653,10 @@
   },
   {
     "text": "கட்டணப் பட்டியல்கள்",
+    "valid": true
+  },
+  {
+    "text": "கட்டணப் பட்டியல்கள் உள்ள தவணை அதே குறியீட்டுடன் திட்டத்தில் இருக்க வேண்டும்.",
     "valid": true
   },
   {
@@ -73929,6 +74273,10 @@
   },
   {
     "text": "குறிப்பு 500 எழுத்துகள் அல்லது அதற்குக் குறைவாக இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "குறிப்பு எண்",
     "valid": true
   },
   {
@@ -76448,11 +76796,19 @@
     "valid": true
   },
   {
+    "text": "செலுத்தியதாகக் குறி",
+    "valid": true
+  },
+  {
     "text": "செலுத்தியது",
     "valid": true
   },
   {
     "text": "செலுத்து",
+    "valid": true
+  },
+  {
+    "text": "செல்லாததாக்கு",
     "valid": true
   },
   {
@@ -77688,6 +78044,10 @@
     "valid": true
   },
   {
+    "text": "தவணை",
+    "valid": true
+  },
+  {
     "text": "தவணை {number}",
     "valid": true
   },
@@ -77884,6 +78244,10 @@
     "valid": true
   },
   {
+    "text": "திட்டங்களும் பணம் திரும்பப்பெறுதலும் பகுதியில் இது ஒப்புதலுக்காகக் காத்திருக்கும். கட்டணப் பட்டியல்கள் மாறாது.",
+    "valid": true
+  },
+  {
     "text": "திட்டங்கள்",
     "valid": true
   },
@@ -77937,6 +78301,10 @@
   },
   {
     "text": "திட்டத்தைப் பகிர்",
+    "valid": true
+  },
+  {
+    "text": "திட்டத்தையும் தவணையையும் தேர்ந்தெடுக்கவும். சேமிப்பதற்கு முன் ஒவ்வொரு தொகையும் காட்டப்படும்.",
     "valid": true
   },
   {
@@ -78204,6 +78572,10 @@
     "valid": true
   },
   {
+    "text": "திருப்பிச் செலுத்தியது",
+    "valid": true
+  },
+  {
     "text": "திருப்பித் தர வேண்டிய தேதி",
     "valid": true
   },
@@ -78285,6 +78657,10 @@
   },
   {
     "text": "திரும்பப் பெற்று அழி",
+    "valid": true
+  },
+  {
+    "text": "திரும்பப்பெறுதல் புதுப்பிக்கப்பட்டது.",
     "valid": true
   },
   {
@@ -81808,6 +82184,10 @@
     "valid": true
   },
   {
+    "text": "பணத்தைத் திருப்பிச் செலுத்திய பிறகே இதைச் செய்யவும். இதைத் திரும்பப் பெற முடியாது.",
+    "valid": true
+  },
+  {
     "text": "பணத்தைத் திருப்பு",
     "valid": true
   },
@@ -81913,6 +82293,14 @@
   },
   {
     "text": "பணம் திரும்ப வழங்கப்பட்ட கணக்கு",
+    "valid": true
+  },
+  {
+    "text": "பணம் திரும்பக் கோரப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "பணம் திரும்பக் கோரு",
     "valid": true
   },
   {
@@ -84224,6 +84612,10 @@
     "valid": true
   },
   {
+    "text": "பிறகு பணத்தைத் திருப்பிச் செலுத்தலாம்.",
+    "valid": true
+  },
+  {
     "text": "பிறந்த தேதி",
     "valid": true
   },
@@ -84749,6 +85141,10 @@
   },
   {
     "text": "பெற வேண்டிய முன்பதிவு",
+    "valid": true
+  },
+  {
+    "text": "பெறப்பட்ட மொத்தம்",
     "valid": true
   },
   {
@@ -87272,7 +87668,15 @@
     "valid": true
   },
   {
+    "text": "முன்னோட்டம்",
+    "valid": true
+  },
+  {
     "text": "முன்னோட்டம் தயார்",
+    "valid": true
+  },
+  {
+    "text": "முன்னோட்டம் தயார்.",
     "valid": true
   },
   {
@@ -87804,6 +88208,10 @@
     "valid": true
   },
   {
+    "text": "யாருக்காக",
+    "valid": true
+  },
+  {
     "text": "யாருக்கு அனுப்ப வேண்டும்",
     "valid": true
   },
@@ -87868,6 +88276,18 @@
     "valid": true
   },
   {
+    "text": "ரசீது {number}-ஐ அச்சிடு",
+    "valid": true
+  },
+  {
+    "text": "ரசீது {number}-க்கான பணம் திரும்பப்பெறுதல்",
+    "valid": true
+  },
+  {
+    "text": "ரசீது அச்சிட அனுப்பப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "ரசீது ஆஃப்லைனில் சேமிக்கப்பட்டது. ஒத்திசைவுக்காகக் காத்திருக்கிறது.",
     "valid": true
   },
@@ -87877,6 +88297,10 @@
   },
   {
     "text": "ரசீது நிலுவையில்",
+    "valid": true
+  },
+  {
+    "text": "ரசீதை அச்சிடு",
     "valid": true
   },
   {

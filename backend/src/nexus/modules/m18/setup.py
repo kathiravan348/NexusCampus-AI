@@ -19,7 +19,7 @@ from nexus.modules.m13.models import Learner
 from nexus.modules.m15.models import Program, YearLevel
 from nexus.modules.m15.service import invalid
 from nexus.modules.m15.writes import conflict
-from nexus.modules.m18.models import Concession, FeeHead, FeePlan
+from nexus.modules.m18.models import Concession, FeeHead, FeeInvoice, FeePlan
 from nexus.modules.m18.schemas import (
     ConcessionEndIn,
     ConcessionIn,
@@ -33,7 +33,7 @@ from nexus.modules.m18.schemas import (
 from nexus.modules.m18.service import MANAGE, active_staff_id, not_found, stored
 
 
-async def _enter(auth: Authorized, institution_id: str) -> None:
+async def enter(auth: Authorized, institution_id: str) -> None:
     """One fee setup write at a time per institution, so what was checked is still true when it is saved."""
     if not await allowed_at(auth, MANAGE, institution_id, None):
         raise invalid("institutionId", "Institution does not belong to your place")
@@ -48,7 +48,7 @@ async def _own[Row: (FeeHead, FeePlan)](auth: Authorized, model: type[Row], row_
         raise not_found()
     if row.institution_id != institution_id:
         raise invalid("institutionId", "It stays in its institution")
-    await _enter(auth, institution_id)
+    await enter(auth, institution_id)
     await auth.ctx.db.refresh(row)
     return row
 
@@ -58,7 +58,7 @@ async def save_head(auth: Authorized, data: FeeHeadIn, head_id: str | None = Non
     await active_staff_id(auth)
     row = None if head_id is None else await _own(auth, FeeHead, head_id, data.institution_id)
     if row is None:
-        await _enter(auth, data.institution_id)
+        await enter(auth, data.institution_id)
     if await db.scalar(
         select(FeeHead.id).where(
             FeeHead.institution_id == data.institution_id,
@@ -99,7 +99,7 @@ async def save_plan(auth: Authorized, data: FeePlanIn, plan_id: str | None = Non
     await active_staff_id(auth)
     row = None if plan_id is None else await _own(auth, FeePlan, plan_id, data.institution_id)
     if row is None:
-        await _enter(auth, data.institution_id)
+        await enter(auth, data.institution_id)
     year = await db.get(AcademicCalendar, data.academic_year_id)
     if year is None or year.institution_id != data.institution_id:
         raise invalid("academicYearId", "Choose an academic year of the institution")
@@ -121,6 +121,13 @@ async def save_plan(auth: Authorized, data: FeePlanIn, plan_id: str | None = Non
             raise conflict("currency", "A concession uses the currency of this plan")
         if fixed is not None and fixed > total:
             raise conflict("lines", "A concession is larger than this plan")
+        billed = await db.scalars(
+            select(func.lower(FeeInvoice.instalment_code)).where(
+                FeeInvoice.fee_plan_id == row.id, FeeInvoice.status != "void"
+            )
+        )
+        if not set(billed) <= {item.code.lower() for item in data.instalments}:
+            raise conflict("instalments", "An instalment that has invoices stays in the plan")
     fields = data.model_dump(exclude={"institution_id", "lines", "instalments"})
     lines = [line.model_dump(by_alias=True, mode="json") for line in data.lines]
     instalments = [item.model_dump(by_alias=True, mode="json") for item in data.instalments]
@@ -151,12 +158,12 @@ def _shown(row: Concession, reason: str) -> ConcessionOut:
     return stored(ConcessionOut, {**values, "reason": reason})
 
 
-async def _plan_of(auth: Authorized, plan_id: str) -> FeePlan | None:
+async def plan_of(auth: Authorized, plan_id: str) -> FeePlan | None:
     """The plan when the caller manages fees at its institution, locked against other fee setup."""
     plan = await auth.ctx.db.get(FeePlan, plan_id)
     if plan is None or not await allowed_at(auth, MANAGE, plan.institution_id, None):
         return None
-    await _enter(auth, plan.institution_id)
+    await enter(auth, plan.institution_id)
     await auth.ctx.db.refresh(plan)
     return plan
 
@@ -164,7 +171,7 @@ async def _plan_of(auth: Authorized, plan_id: str) -> FeePlan | None:
 async def add_concession(auth: Authorized, data: ConcessionIn, cipher: FieldCipher) -> ConcessionOut:
     db, tenant = auth.ctx.db, auth.ctx.tenant.tenant_id
     staff = await active_staff_id(auth)
-    plan = await _plan_of(auth, data.fee_plan_id)
+    plan = await plan_of(auth, data.fee_plan_id)
     if plan is None:
         raise invalid("feePlanId", "Choose a fee plan of your place")
     learner = await db.get(Learner, data.learner_id)
@@ -204,7 +211,7 @@ async def end_concession(
     db = auth.ctx.db
     await active_staff_id(auth)
     row = await db.get(Concession, concession_id)
-    if row is None or await _plan_of(auth, row.fee_plan_id) is None or row.kind == "award_credit":
+    if row is None or await plan_of(auth, row.fee_plan_id) is None or row.kind == "award_credit":
         raise not_found()
     await db.refresh(row)
     if data.valid_to < row.valid_from:

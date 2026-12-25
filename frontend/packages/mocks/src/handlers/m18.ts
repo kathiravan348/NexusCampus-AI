@@ -22,6 +22,8 @@ import {
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
 import { hiddenFrom } from "./live";
+import { m18BillingHandlers } from "./m18Billing";
+import { m18RefundHandlers, paymentSplits, receiptHandler } from "./m18Refunds";
 import { activeStaffId, m18SetupHandlers } from "./m18Setup";
 import { API_BASE, found, get, list, param, type RouteContext } from "./route";
 
@@ -79,6 +81,9 @@ export function readLearnerFilter(ctx: RouteContext, family: ReadonlySet<string>
 
 export const m18Handlers = [
   ...m18SetupHandlers,
+  ...m18BillingHandlers,
+  ...m18RefundHandlers,
+  receiptHandler((viewer) => (viewer.permissions.has(READ) ? null : familyLearnerIds(viewer))),
   get("/fee-heads", staff, (ctx) =>
     list(ctx, ofTenant(mockDb.feeHeads, ctx.viewer.tenantId), pageSchema(FeeHeadSchema)),
   ),
@@ -231,10 +236,15 @@ export const m18Handlers = [
         deviceId: input.deviceId,
       });
 
+      const before = new Map(updates.map(({ target }) => [target.id, target.paid]));
       for (const { target, next } of updates) {
         Object.assign(target, next);
       }
       mockDb.feePayments.push(payment);
+      paymentSplits.set(
+        payment.id,
+        new Map(updates.map(({ target, next }) => [target.id, next.paid - before.get(target.id)!])),
+      );
       if (receiptKey) paymentReceipts.set(receiptKey, payment.id);
       return HttpResponse.json(payment as JsonBodyType, { status: 201 });
     } catch (error) {

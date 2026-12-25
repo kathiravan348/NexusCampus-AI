@@ -7579,6 +7579,10 @@
     "message": "A fixed concession is larger than the new total of this plan.",
     "description": "Error when the new plan total is below a fixed concession"
   },
+  "m18.setup.instalmentUsed": {
+    "message": "An instalment that already has invoices must keep its code and stay in the plan.",
+    "description": "Error when a changed fee plan would lose an instalment that has invoices"
+  },
   "m18.setup.chooseYear": {
     "message": "Choose a year",
     "description": "First choice of the academic year list"
@@ -7758,6 +7762,170 @@
   "m18.concession.dates": {
     "message": "{from} to {to}",
     "description": "First and last day of a concession"
+  },
+  "m18.run.title": {
+    "message": "Create invoices",
+    "description": "Button and dialog title to make invoices"
+  },
+  "m18.run.intro": {
+    "message": "Choose a plan and an instalment. You see every amount before anything is saved.",
+    "description": "Text at the top of the dialog that makes invoices"
+  },
+  "m18.run.instalment": {
+    "message": "Instalment",
+    "description": "Field label: instalment to invoice"
+  },
+  "m18.run.for": {
+    "message": "For",
+    "description": "Field label: whether invoices are for a class or one learner"
+  },
+  "m18.run.forClass": {
+    "message": "A class",
+    "description": "Choice: invoices for a whole class"
+  },
+  "m18.run.forLearner": {
+    "message": "One learner",
+    "description": "Choice: an invoice for one learner"
+  },
+  "m18.run.class": {
+    "message": "Class",
+    "description": "Field label: class that gets the invoices"
+  },
+  "m18.run.preview": {
+    "message": "Preview",
+    "description": "Button to show the invoices before they are made"
+  },
+  "m18.run.ready": {
+    "message": "The preview is ready.",
+    "description": "Message after the preview was made"
+  },
+  "m18.run.summary": {
+    "message": "{count, plural, one {# invoice} other {# invoices}}, {amount} in total, due {date}",
+    "description": "Sum of a preview: number of invoices, their total and the due date"
+  },
+  "m18.run.nobody": {
+    "message": "No learner in this class has this plan.",
+    "description": "Message when the class has no learner for this plan"
+  },
+  "m18.run.allDone": {
+    "message": "Everyone here has this invoice already.",
+    "description": "Message when all learners have the invoice already"
+  },
+  "m18.run.billed": {
+    "message": "Already invoiced",
+    "description": "Badge: the learner has an invoice for this instalment already"
+  },
+  "m18.run.make": {
+    "message": "{count, plural, one {Create # invoice} other {Create # invoices}}",
+    "description": "Button that makes the shown invoices"
+  },
+  "m18.run.made": {
+    "message": "{count, plural, one {# invoice created} other {# invoices created}}",
+    "description": "Message after invoices were made"
+  },
+  "m18.void.button": {
+    "message": "Make void",
+    "description": "Button to make an invoice void"
+  },
+  "m18.void.title": {
+    "message": "Make invoice {number} void?",
+    "description": "Dialog title to make an invoice void"
+  },
+  "m18.void.text": {
+    "message": "Nobody has to pay it any more, and it stays in the list as void. You can then create a new invoice for this instalment. You cannot undo this.",
+    "description": "Text of the dialog that makes an invoice void"
+  },
+  "m18.void.done": {
+    "message": "The invoice is void.",
+    "description": "Message after an invoice was made void"
+  },
+  "m18.receipt.print": {
+    "message": "Print receipt",
+    "description": "Button to print a receipt"
+  },
+  "m18.receipt.printNamed": {
+    "message": "Print receipt {number}",
+    "description": "Button name to print the receipt with this number"
+  },
+  "m18.receipt.done": {
+    "message": "The receipt was sent to print.",
+    "description": "Message after a receipt was sent to the printer"
+  },
+  "m18.receipt.title": {
+    "message": "Fee receipt",
+    "description": "Title of the printed fee receipt"
+  },
+  "m18.receipt.number": {
+    "message": "Receipt number",
+    "description": "Printed label: receipt number"
+  },
+  "m18.receipt.reference": {
+    "message": "Reference",
+    "description": "Printed label: reference of the payment"
+  },
+  "m18.receipt.invoice": {
+    "message": "Invoice",
+    "description": "Printed column: invoice number"
+  },
+  "m18.receipt.total": {
+    "message": "Total received",
+    "description": "Printed label: whole amount received"
+  },
+  "m18.receipt.refunded": {
+    "message": "Paid back",
+    "description": "Printed label: amount paid back"
+  },
+  "m18.refund.ask": {
+    "message": "Request refund",
+    "description": "Button to ask for a refund of a payment"
+  },
+  "m18.refund.title": {
+    "message": "Refund for receipt {number}",
+    "description": "Dialog title: refund of the receipt with this number"
+  },
+  "m18.refund.text": {
+    "message": "The refund waits for approval under Plans & refunds. Invoices do not change.",
+    "description": "Text of the refund dialog"
+  },
+  "m18.refund.most": {
+    "message": "At most {amount}, less earlier refunds.",
+    "description": "Help text: highest refund; earlier refunds count"
+  },
+  "m18.refund.asked": {
+    "message": "The refund was requested.",
+    "description": "Message after a refund was asked for"
+  },
+  "m18.refund.decide": {
+    "message": "Refund of {amount}",
+    "description": "Dialog title: decision on a refund of this amount"
+  },
+  "m18.refund.approve": {
+    "message": "Approve",
+    "description": "Button to approve a refund"
+  },
+  "m18.refund.approveText": {
+    "message": "The money may then be paid back.",
+    "description": "Text of the dialog that approves a refund"
+  },
+  "m18.refund.reject": {
+    "message": "Reject",
+    "description": "Button to reject a refund"
+  },
+  "m18.refund.rejectText": {
+    "message": "The refund ends here. You cannot undo this.",
+    "description": "Text of the dialog that rejects a refund"
+  },
+  "m18.refund.markPaid": {
+    "message": "Mark as paid",
+    "description": "Button to record that a refund was paid out"
+  },
+  "m18.refund.markPaidText": {
+    "message": "Do this only after the money was paid back. You cannot undo this.",
+    "description": "Text of the dialog that records a paid refund"
+  },
+  "m18.refund.saved": {
+    "message": "The refund was updated.",
+    "description": "Message after a decision on a refund"
   },
   "m18.concessionKind.sibling": {
     "message": "Sibling",

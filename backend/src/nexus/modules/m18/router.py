@@ -2,7 +2,7 @@
 
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Body, Depends, Query, Request
+from fastapi import APIRouter, Body, Depends, Query, Request, Response
 from sqlalchemy import select
 
 from nexus.core.bodies import parse_body
@@ -10,7 +10,7 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m15.service import read_page
-from nexus.modules.m18 import setup
+from nexus.modules.m18 import billing, refunds, setup
 from nexus.modules.m18.models import Concession, FeeHead, FeePlan, FeeRefund
 from nexus.modules.m18.schemas import (
     ConcessionEndIn,
@@ -24,8 +24,16 @@ from nexus.modules.m18.schemas import (
     FeePlanIn,
     FeePlanOut,
     FeeRefundOut,
+    InvoicePostIn,
+    InvoicePostOut,
+    InvoiceRunIn,
+    InvoiceRunOut,
+    ReceiptOut,
+    RefundDecisionIn,
+    RefundIn,
     concession_problems,
     plan_problems,
+    run_problems,
 )
 from nexus.modules.m18.service import (
     MANAGE,
@@ -136,3 +144,34 @@ async def post_concession(auth: SetupManager, body: Input, cipher: Cipher) -> Co
 @router.post("/concessions/{concession_id}/end")
 async def post_concession_end(auth: SetupManager, concession_id: str, body: Input, cipher: Cipher) -> ConcessionOut:
     return await setup.end_concession(auth, concession_id, parse_body(ConcessionEndIn, body), cipher)
+
+
+@router.post("/fee-invoices/preview")
+async def preview_fee_invoices(auth: SetupManager, body: Input) -> InvoiceRunOut:
+    return await billing.preview(auth, parse_body(InvoiceRunIn, body, run_problems))
+
+
+@router.post("/fee-invoices", status_code=201)
+async def post_fee_invoices(auth: SetupManager, body: Input) -> InvoicePostOut:
+    return await billing.post(auth, parse_body(InvoicePostIn, body, run_problems))
+
+
+@router.post("/fee-invoices/{invoice_id}/void")
+async def void_fee_invoice(auth: SetupManager, invoice_id: str) -> FeeInvoiceOut:
+    return await billing.void(auth, invoice_id)
+
+
+@router.post("/fee-refunds", status_code=201)
+async def post_fee_refund(auth: SetupManager, body: Input, cipher: Cipher) -> FeeRefundOut:
+    return await refunds.request_refund(auth, parse_body(RefundIn, body), cipher)
+
+
+@router.post("/fee-refunds/{refund_id}/decide")
+async def decide_fee_refund(auth: SetupManager, refund_id: str, body: Input, cipher: Cipher) -> FeeRefundOut:
+    return await refunds.decide(auth, refund_id, parse_body(RefundDecisionIn, body), cipher)
+
+
+@router.get("/fee-payments/{payment_id}/receipt")
+async def get_fee_receipt(auth: Member, payment_id: str, response: Response) -> ReceiptOut:
+    response.headers["Cache-Control"] = "private, no-store"
+    return await refunds.receipt(auth, payment_id)

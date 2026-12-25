@@ -9,9 +9,12 @@ import {
 } from "@nexus/i18n";
 import { ApiRequestError, useFeeInvoices, useLearners, usePeople } from "@nexus/services";
 import { Badge, Button, EmptyState, Select, Skeleton, type BadgeProps } from "@nexus/ui-core";
-import { ChevronDown, ChevronUp, Receipt } from "lucide-react";
+import { ChevronDown, ChevronUp, Plus, Receipt } from "lucide-react";
 import { useMemo, useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
+import { InvoiceRunDialog } from "./InvoiceRunDialog";
+import { VoidInvoice } from "./VoidInvoice";
 
 type BadgeTone = NonNullable<BadgeProps["tone"]>;
 
@@ -26,6 +29,8 @@ const INVOICE_STATUS: Readonly<Record<FeeInvoiceStatus, readonly [MessageKey, Ba
 
 export interface InvoicesTabProps {
   readonly pendingInvoiceIds?: ReadonlySet<string>;
+  /** The viewer may make invoices and take them back. */
+  readonly canManage?: boolean;
 }
 
 /** Resolves learner display names from `/learners` + `/people` (omits entries when unavailable). */
@@ -52,7 +57,7 @@ export function useLearnerNames(fallbackToNumber = false): ReadonlyMap<string, s
 }
 
 /** Fee invoices list with status filter, formatted totals, status badges and expandable lines. */
-export function InvoicesTab({ pendingInvoiceIds }: InvoicesTabProps) {
+export function InvoicesTab({ pendingInvoiceIds, canManage = false }: InvoicesTabProps) {
   const t = useText();
   const { locale } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -60,6 +65,8 @@ export function InvoicesTab({ pendingInvoiceIds }: InvoicesTabProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const invoices = useFeeInvoices(null, status);
   const learnerNames = useLearnerNames();
+  const online = useOnline();
+  const [making, setMaking] = useState(false);
 
   const statusOptions = [
     { value: "", label: t("m18.invoices.allStatuses") },
@@ -73,7 +80,7 @@ export function InvoicesTab({ pendingInvoiceIds }: InvoicesTabProps) {
 
   return (
     <div className="space-y-4">
-      <div className="max-w-xs">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <Select
           label={t("m18.invoices.filterStatus")}
           options={statusOptions}
@@ -83,6 +90,12 @@ export function InvoicesTab({ pendingInvoiceIds }: InvoicesTabProps) {
             setStatus(FeeInvoiceStatusSchema.safeParse(event.target.value).data ?? null);
           }}
         />
+        {canManage && (
+          <Button variant="secondary" disabled={!online} onClick={() => setMaking(true)}>
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            {t("m18.run.title")}
+          </Button>
+        )}
       </div>
 
       {invoices.isPending && !invoices.data ? (
@@ -241,6 +254,7 @@ export function InvoicesTab({ pendingInvoiceIds }: InvoicesTabProps) {
                         );
                       })}
                     </ul>
+                    {canManage && <VoidInvoice invoice={invoice} />}
                   </div>
                 )}
               </li>
@@ -248,6 +262,7 @@ export function InvoicesTab({ pendingInvoiceIds }: InvoicesTabProps) {
           })}
         </ul>
       )}
+      {making && <InvoiceRunDialog onClose={() => setMaking(false)} />}
     </div>
   );
 }

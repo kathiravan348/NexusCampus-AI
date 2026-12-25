@@ -42801,6 +42801,851 @@
       ]
     },
     {
+      "contract": "FeeInvoiceRun",
+      "samples": [
+        {
+          "sample": {
+            "currency": "INR",
+            "issuedOn": "2026-06-02",
+            "dueOn": "2026-06-10",
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "learnerNumber": "L-1",
+                "lines": [
+                  {
+                    "feeHeadId": "fhd-ls-1",
+                    "description": "Term tuition instalment",
+                    "amount": 600000,
+                    "discount": 0,
+                    "tax": 0
+                  },
+                  {
+                    "feeHeadId": "fhd-ls-2",
+                    "description": "Term activity fee",
+                    "amount": 100000,
+                    "discount": 0,
+                    "tax": 0
+                  }
+                ],
+                "total": 700000,
+                "billed": false
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "currency": "INR",
+            "issuedOn": "2026-06-02",
+            "dueOn": "2026-06-10",
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "learnerNumber": "L-1",
+                "lines": [
+                  {
+                    "feeHeadId": "fhd-ls-1",
+                    "description": "Term tuition instalment",
+                    "amount": 600000,
+                    "discount": 0,
+                    "tax": 0
+                  },
+                  {
+                    "feeHeadId": "fhd-ls-2",
+                    "description": "Term activity fee",
+                    "amount": 100000,
+                    "discount": 0,
+                    "tax": 0
+                  }
+                ],
+                "total": 700000,
+                "billed": false
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "issuedOn": "2026-06-02",
+            "dueOn": "2026-06-10",
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "learnerNumber": "L-1",
+                "lines": [
+                  {
+                    "feeHeadId": "fhd-ls-1",
+                    "description": "Term tuition instalment",
+                    "amount": 600000,
+                    "discount": 0,
+                    "tax": 0
+                  },
+                  {
+                    "feeHeadId": "fhd-ls-2",
+                    "description": "Term activity fee",
+                    "amount": 100000,
+                    "discount": 0,
+                    "tax": 0
+                  }
+                ],
+                "total": 700000,
+                "billed": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "currency": null,
+            "issuedOn": "2026-06-02",
+            "dueOn": "2026-06-10",
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "learnerNumber": "L-1",
+                "lines": [
+                  {
+                    "feeHeadId": "fhd-ls-1",
+                    "description": "Term tuition instalment",
+                    "amount": 600000,
+                    "discount": 0,
+                    "tax": 0
+                  },
+                  {
+                    "feeHeadId": "fhd-ls-2",
+                    "description": "Term activity fee",
+                    "amount": 100000,
+                    "discount": 0,
+                    "tax": 0
+                  }
+                ],
+                "total": 700000,
+                "billed": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "currency": 12345,
+            "issuedOn": "2026-06-02",
+            "dueOn": "2026-06-10",
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "learnerNumber": "L-1",
+                "lines": [
+                  {
+                    "feeHeadId": "fhd-ls-1",
+                    "description": "Term tuition instalment",
+                    "amount": 600000,
+                    "discount": 0,
+                    "tax": 0
+                  },
+                  {
+                    "feeHeadId": "fhd-ls-2",
+                    "description": "Term activity fee",
+                    "amount": 100000,
+                    "discount": 0,
+                    "tax": 0
+                  }
+                ],
+                "total": 700000,
+                "billed": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "currency": "INR",
+            "dueOn": "2026-06-10",
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "learnerNumber": "L-1",
+                "lines": [
+                  {
+                    "feeHeadId": "fhd-ls-1",
+                    "description": "Term tuition instalment",
+                    "amount": 600000,
+                    "discount": 0,
+                    "tax": 0
+                  },
+                  {
+                    "feeHeadId": "fhd-ls-2",
+                    "description": "Term activity fee",
+                    "amount": 100000,
+                    "discount": 0,
+                    "tax": 0
+                  }
+                ],
+                "total": 700000,
+                "billed": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "currency": "INR",
+            "issuedOn": null,
+            "dueOn": "2026-06-10",
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "learnerNumber": "L-1",
+                "lines": [
+                  {
+                    "feeHeadId": "fhd-ls-1",
+                    "description": "Term tuition instalment",
+                    "amount": 600000,
+                    "discount": 0,
+                    "tax": 0
+                  },
+                  {
+                    "feeHeadId": "fhd-ls-2",
+                    "description": "Term activity fee",
+                    "amount": 100000,
+                    "discount": 0,
+                    "tax": 0
+                  }
+                ],
+                "total": 700000,
+                "billed": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "currency": "INR",
+            "issuedOn": 12345,
+            "dueOn": "2026-06-10",
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "learnerNumber": "L-1",
+                "lines": [
+                  {
+                    "feeHeadId": "fhd-ls-1",
+                    "description": "Term tuition instalment",
+                    "amount": 600000,
+                    "discount": 0,
+                    "tax": 0
+                  },
+                  {
+                    "feeHeadId": "fhd-ls-2",
+                    "description": "Term activity fee",
+                    "amount": 100000,
+                    "discount": 0,
+                    "tax": 0
+                  }
+                ],
+                "total": 700000,
+                "billed": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "currency": "INR",
+            "issuedOn": "2026-06-02",
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "learnerNumber": "L-1",
+                "lines": [
+                  {
+                    "feeHeadId": "fhd-ls-1",
+                    "description": "Term tuition instalment",
+                    "amount": 600000,
+                    "discount": 0,
+                    "tax": 0
+                  },
+                  {
+                    "feeHeadId": "fhd-ls-2",
+                    "description": "Term activity fee",
+                    "amount": 100000,
+                    "discount": 0,
+                    "tax": 0
+                  }
+                ],
+                "total": 700000,
+                "billed": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "currency": "INR",
+            "issuedOn": "2026-06-02",
+            "dueOn": null,
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "learnerNumber": "L-1",
+                "lines": [
+                  {
+                    "feeHeadId": "fhd-ls-1",
+                    "description": "Term tuition instalment",
+                    "amount": 600000,
+                    "discount": 0,
+                    "tax": 0
+                  },
+                  {
+                    "feeHeadId": "fhd-ls-2",
+                    "description": "Term activity fee",
+                    "amount": 100000,
+                    "discount": 0,
+                    "tax": 0
+                  }
+                ],
+                "total": 700000,
+                "billed": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "currency": "INR",
+            "issuedOn": "2026-06-02",
+            "dueOn": 12345,
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "learnerNumber": "L-1",
+                "lines": [
+                  {
+                    "feeHeadId": "fhd-ls-1",
+                    "description": "Term tuition instalment",
+                    "amount": 600000,
+                    "discount": 0,
+                    "tax": 0
+                  },
+                  {
+                    "feeHeadId": "fhd-ls-2",
+                    "description": "Term activity fee",
+                    "amount": 100000,
+                    "discount": 0,
+                    "tax": 0
+                  }
+                ],
+                "total": 700000,
+                "billed": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "currency": "INR",
+            "issuedOn": "2026-06-02",
+            "dueOn": "2026-06-10"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "currency": "INR",
+            "issuedOn": "2026-06-02",
+            "dueOn": "2026-06-10",
+            "rows": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "currency": "INR",
+            "issuedOn": "2026-06-02",
+            "dueOn": "2026-06-10",
+            "rows": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "FeeReceipt",
+      "samples": [
+        {
+          "sample": {
+            "payment": {
+              "id": "pay-ls-1",
+              "tenantId": "ten-ls",
+              "invoiceIds": [
+                "inv-ls-1"
+              ],
+              "payerPersonId": "per-ls-arjun",
+              "currency": "INR",
+              "amount": 700000,
+              "method": "bank_transfer",
+              "gatewayReference": "TXN-LS-0001",
+              "receiptNumber": "LS-RCP-2026-0001",
+              "receivedAt": "2026-09-12T10:15:00Z",
+              "status": "succeeded",
+              "deviceId": null
+            },
+            "institutionName": "Example School",
+            "lines": [
+              {
+                "invoiceNumber": "INV-000001",
+                "learnerNumber": "L-1",
+                "learnerName": "Example Learner",
+                "amount": 500
+              },
+              {
+                "invoiceNumber": "INV-000002",
+                "learnerNumber": "L-2",
+                "learnerName": null,
+                "amount": null
+              }
+            ],
+            "refunded": 0
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "payment": {
+              "id": "pay-ls-1",
+              "tenantId": "ten-ls",
+              "invoiceIds": [
+                "inv-ls-1"
+              ],
+              "payerPersonId": "per-ls-arjun",
+              "currency": "INR",
+              "amount": 700000,
+              "method": "bank_transfer",
+              "gatewayReference": "TXN-LS-0001",
+              "receiptNumber": "LS-RCP-2026-0001",
+              "receivedAt": "2026-09-12T10:15:00Z",
+              "status": "succeeded",
+              "deviceId": null
+            },
+            "institutionName": "Example School",
+            "lines": [
+              {
+                "invoiceNumber": "INV-000001",
+                "learnerNumber": "L-1",
+                "learnerName": "Example Learner",
+                "amount": 500
+              },
+              {
+                "invoiceNumber": "INV-000002",
+                "learnerNumber": "L-2",
+                "learnerName": null,
+                "amount": null
+              }
+            ],
+            "refunded": 0,
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "institutionName": "Example School",
+            "lines": [
+              {
+                "invoiceNumber": "INV-000001",
+                "learnerNumber": "L-1",
+                "learnerName": "Example Learner",
+                "amount": 500
+              },
+              {
+                "invoiceNumber": "INV-000002",
+                "learnerNumber": "L-2",
+                "learnerName": null,
+                "amount": null
+              }
+            ],
+            "refunded": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "payment": null,
+            "institutionName": "Example School",
+            "lines": [
+              {
+                "invoiceNumber": "INV-000001",
+                "learnerNumber": "L-1",
+                "learnerName": "Example Learner",
+                "amount": 500
+              },
+              {
+                "invoiceNumber": "INV-000002",
+                "learnerNumber": "L-2",
+                "learnerName": null,
+                "amount": null
+              }
+            ],
+            "refunded": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "payment": [],
+            "institutionName": "Example School",
+            "lines": [
+              {
+                "invoiceNumber": "INV-000001",
+                "learnerNumber": "L-1",
+                "learnerName": "Example Learner",
+                "amount": 500
+              },
+              {
+                "invoiceNumber": "INV-000002",
+                "learnerNumber": "L-2",
+                "learnerName": null,
+                "amount": null
+              }
+            ],
+            "refunded": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "payment": {
+              "id": "pay-ls-1",
+              "tenantId": "ten-ls",
+              "invoiceIds": [
+                "inv-ls-1"
+              ],
+              "payerPersonId": "per-ls-arjun",
+              "currency": "INR",
+              "amount": 700000,
+              "method": "bank_transfer",
+              "gatewayReference": "TXN-LS-0001",
+              "receiptNumber": "LS-RCP-2026-0001",
+              "receivedAt": "2026-09-12T10:15:00Z",
+              "status": "succeeded",
+              "deviceId": null
+            },
+            "lines": [
+              {
+                "invoiceNumber": "INV-000001",
+                "learnerNumber": "L-1",
+                "learnerName": "Example Learner",
+                "amount": 500
+              },
+              {
+                "invoiceNumber": "INV-000002",
+                "learnerNumber": "L-2",
+                "learnerName": null,
+                "amount": null
+              }
+            ],
+            "refunded": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "payment": {
+              "id": "pay-ls-1",
+              "tenantId": "ten-ls",
+              "invoiceIds": [
+                "inv-ls-1"
+              ],
+              "payerPersonId": "per-ls-arjun",
+              "currency": "INR",
+              "amount": 700000,
+              "method": "bank_transfer",
+              "gatewayReference": "TXN-LS-0001",
+              "receiptNumber": "LS-RCP-2026-0001",
+              "receivedAt": "2026-09-12T10:15:00Z",
+              "status": "succeeded",
+              "deviceId": null
+            },
+            "institutionName": null,
+            "lines": [
+              {
+                "invoiceNumber": "INV-000001",
+                "learnerNumber": "L-1",
+                "learnerName": "Example Learner",
+                "amount": 500
+              },
+              {
+                "invoiceNumber": "INV-000002",
+                "learnerNumber": "L-2",
+                "learnerName": null,
+                "amount": null
+              }
+            ],
+            "refunded": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "payment": {
+              "id": "pay-ls-1",
+              "tenantId": "ten-ls",
+              "invoiceIds": [
+                "inv-ls-1"
+              ],
+              "payerPersonId": "per-ls-arjun",
+              "currency": "INR",
+              "amount": 700000,
+              "method": "bank_transfer",
+              "gatewayReference": "TXN-LS-0001",
+              "receiptNumber": "LS-RCP-2026-0001",
+              "receivedAt": "2026-09-12T10:15:00Z",
+              "status": "succeeded",
+              "deviceId": null
+            },
+            "institutionName": 12345,
+            "lines": [
+              {
+                "invoiceNumber": "INV-000001",
+                "learnerNumber": "L-1",
+                "learnerName": "Example Learner",
+                "amount": 500
+              },
+              {
+                "invoiceNumber": "INV-000002",
+                "learnerNumber": "L-2",
+                "learnerName": null,
+                "amount": null
+              }
+            ],
+            "refunded": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "payment": {
+              "id": "pay-ls-1",
+              "tenantId": "ten-ls",
+              "invoiceIds": [
+                "inv-ls-1"
+              ],
+              "payerPersonId": "per-ls-arjun",
+              "currency": "INR",
+              "amount": 700000,
+              "method": "bank_transfer",
+              "gatewayReference": "TXN-LS-0001",
+              "receiptNumber": "LS-RCP-2026-0001",
+              "receivedAt": "2026-09-12T10:15:00Z",
+              "status": "succeeded",
+              "deviceId": null
+            },
+            "institutionName": "Example School",
+            "refunded": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "payment": {
+              "id": "pay-ls-1",
+              "tenantId": "ten-ls",
+              "invoiceIds": [
+                "inv-ls-1"
+              ],
+              "payerPersonId": "per-ls-arjun",
+              "currency": "INR",
+              "amount": 700000,
+              "method": "bank_transfer",
+              "gatewayReference": "TXN-LS-0001",
+              "receiptNumber": "LS-RCP-2026-0001",
+              "receivedAt": "2026-09-12T10:15:00Z",
+              "status": "succeeded",
+              "deviceId": null
+            },
+            "institutionName": "Example School",
+            "lines": null,
+            "refunded": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "payment": {
+              "id": "pay-ls-1",
+              "tenantId": "ten-ls",
+              "invoiceIds": [
+                "inv-ls-1"
+              ],
+              "payerPersonId": "per-ls-arjun",
+              "currency": "INR",
+              "amount": 700000,
+              "method": "bank_transfer",
+              "gatewayReference": "TXN-LS-0001",
+              "receiptNumber": "LS-RCP-2026-0001",
+              "receivedAt": "2026-09-12T10:15:00Z",
+              "status": "succeeded",
+              "deviceId": null
+            },
+            "institutionName": "Example School",
+            "lines": "not-a-list",
+            "refunded": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "payment": {
+              "id": "pay-ls-1",
+              "tenantId": "ten-ls",
+              "invoiceIds": [
+                "inv-ls-1"
+              ],
+              "payerPersonId": "per-ls-arjun",
+              "currency": "INR",
+              "amount": 700000,
+              "method": "bank_transfer",
+              "gatewayReference": "TXN-LS-0001",
+              "receiptNumber": "LS-RCP-2026-0001",
+              "receivedAt": "2026-09-12T10:15:00Z",
+              "status": "succeeded",
+              "deviceId": null
+            },
+            "institutionName": "Example School",
+            "lines": [
+              {
+                "invoiceNumber": "INV-000001",
+                "learnerNumber": "L-1",
+                "learnerName": "Example Learner",
+                "amount": 500
+              },
+              {
+                "invoiceNumber": "INV-000002",
+                "learnerNumber": "L-2",
+                "learnerName": null,
+                "amount": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "payment": {
+              "id": "pay-ls-1",
+              "tenantId": "ten-ls",
+              "invoiceIds": [
+                "inv-ls-1"
+              ],
+              "payerPersonId": "per-ls-arjun",
+              "currency": "INR",
+              "amount": 700000,
+              "method": "bank_transfer",
+              "gatewayReference": "TXN-LS-0001",
+              "receiptNumber": "LS-RCP-2026-0001",
+              "receivedAt": "2026-09-12T10:15:00Z",
+              "status": "succeeded",
+              "deviceId": null
+            },
+            "institutionName": "Example School",
+            "lines": [
+              {
+                "invoiceNumber": "INV-000001",
+                "learnerNumber": "L-1",
+                "learnerName": "Example Learner",
+                "amount": 500
+              },
+              {
+                "invoiceNumber": "INV-000002",
+                "learnerNumber": "L-2",
+                "learnerName": null,
+                "amount": null
+              }
+            ],
+            "refunded": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "payment": {
+              "id": "pay-ls-1",
+              "tenantId": "ten-ls",
+              "invoiceIds": [
+                "inv-ls-1"
+              ],
+              "payerPersonId": "per-ls-arjun",
+              "currency": "INR",
+              "amount": 700000,
+              "method": "bank_transfer",
+              "gatewayReference": "TXN-LS-0001",
+              "receiptNumber": "LS-RCP-2026-0001",
+              "receivedAt": "2026-09-12T10:15:00Z",
+              "status": "succeeded",
+              "deviceId": null
+            },
+            "institutionName": "Example School",
+            "lines": [
+              {
+                "invoiceNumber": "INV-000001",
+                "learnerNumber": "L-1",
+                "learnerName": "Example Learner",
+                "amount": 500
+              },
+              {
+                "invoiceNumber": "INV-000002",
+                "learnerNumber": "L-2",
+                "learnerName": null,
+                "amount": null
+              }
+            ],
+            "refunded": "12345"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "FeePlan",
       "samples": [
         {

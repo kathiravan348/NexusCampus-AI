@@ -16,6 +16,7 @@ import { useFeePayments, type PendingFeePayment } from "@nexus/services";
 import { Badge, Button, EmptyState, Skeleton, type BadgeProps } from "@nexus/ui-core";
 import { Receipt } from "lucide-react";
 import { useRuntime } from "../../app/TenantRuntime";
+import { PaymentActions } from "./PaymentActions";
 
 type BadgeTone = NonNullable<BadgeProps["tone"]>;
 
@@ -99,10 +100,12 @@ const PAYMENT_STATUS: Readonly<Record<FeePaymentStatus, readonly [MessageKey, Ba
 
 export interface PaymentsTabProps {
   readonly pendingPayments?: readonly PendingFeePayment[];
+  /** The viewer may ask for refunds. */
+  readonly canManage?: boolean;
 }
 
 /** Recorded fee payment receipts plus any offline-queued receipts waiting to sync. */
-export function PaymentsTab({ pendingPayments = [] }: PaymentsTabProps) {
+export function PaymentsTab({ pendingPayments = [], canManage = false }: PaymentsTabProps) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -199,6 +202,7 @@ export function PaymentsTab({ pendingPayments = [] }: PaymentsTabProps) {
                   })}
                 </span>
               </div>
+              <PaymentActions payment={payment} canManage={canManage} />
             </div>
             <p className="shrink-0 font-mono text-number font-semibold text-text-primary tabular-nums">
               {formatMoney(payment.amount, payment.currency, safeLocale)}

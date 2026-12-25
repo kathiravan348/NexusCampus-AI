@@ -103,6 +103,9 @@ class FeeInvoice(FeeRow, Base):
     __tablename__ = "fee_invoices"
     __table_args__ = (
         ForeignKeyConstraint(["learner_id", "tenant_id"], ["learners.id", "learners.tenant_id"]),
+        ForeignKeyConstraint(
+            ["fee_plan_id", "tenant_id"], ["fee_plans.id", "fee_plans.tenant_id"], name="fk_fee_invoices_plan"
+        ),
         UniqueConstraint("id", "tenant_id", name="uq_fee_invoices_ref_tenant"),
         UniqueConstraint("tenant_id", "invoice_number", name="uq_fee_invoices_number"),
     )
@@ -118,6 +121,9 @@ class FeeInvoice(FeeRow, Base):
     status: Mapped[str] = mapped_column(String(16))
     created_at: Mapped[datetime] = _now()
     updated_at: Mapped[datetime] = _now()
+    #: The instalment this invoice was made for (NEX-807); older invoices have none.
+    fee_plan_id: Mapped[str | None] = mapped_column(String(ID_LENGTH))
+    instalment_code: Mapped[str | None] = mapped_column(String(32))
 
 
 class FeePayment(FeeRow, Base):

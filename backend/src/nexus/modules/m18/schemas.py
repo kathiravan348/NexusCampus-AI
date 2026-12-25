@@ -289,3 +289,69 @@ class FeeRefundOut(Record):
         if self.decided_at is not None and self.decided_at < self.created_at:
             raise ValueError("decidedAt is before createdAt")
         return self
+
+
+class InvoiceRunIn(Contract):
+    """Who gets the invoice of one instalment: the learners of a class, or one learner (NEX-807)."""
+
+    fee_plan_id: Id
+    instalment_code: Code
+    class_group_id: Id | None
+    learner_id: Id | None
+
+
+def run_problems(raw: dict[str, Any]) -> list[tuple[str, str]]:
+    both = (raw["classGroupId"] is None) == (raw["learnerId"] is None)
+    return [("classGroupId", "Choose one class or one learner")] if both else []
+
+
+class InvoicePostIn(InvoiceRunIn):
+    #: What the preview showed; the server refuses another result.
+    count: Annotated[StrictInt, Field(ge=1, le=300)]
+    total: NonNegative
+
+
+class InvoiceRunRow(Contract):
+    learner_id: Id
+    learner_number: str
+    lines: list[FeeInvoiceLine]
+    total: NonNegative
+    billed: StrictBool
+
+
+class InvoiceRunOut(Contract):
+    currency: Currency
+    issued_on: date
+    due_on: date
+    rows: list[InvoiceRunRow]
+
+
+class InvoicePostOut(Contract):
+    invoices: list[FeeInvoiceOut]
+
+
+class RefundIn(Contract):
+    model_config = ConfigDict(hide_input_in_errors=True)
+
+    payment_id: Id
+    amount: Positive
+    reason: Reason
+
+
+class RefundDecisionIn(Contract):
+    status: Literal["approved", "rejected", "paid"]
+
+
+class ReceiptLine(Contract):
+    invoice_number: str
+    learner_number: str
+    learner_name: str | None
+    #: `None` for payments from before the split was kept (D287).
+    amount: Positive | None
+
+
+class ReceiptOut(Contract):
+    payment: FeePaymentOut
+    institution_name: Name
+    lines: list[ReceiptLine]
+    refunded: NonNegative
