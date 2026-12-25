@@ -9,7 +9,7 @@
 > Platform names come from `brand.config.ts` only. An institution's name, theme, fonts and texts are tenant data.
 
 ## 1. Current stage
-**None in build.** Stage 8 — Real records & papers was released on 2026-12-25 (D331). Next: Stage 9 (`docs/tasks/stage-9/BOARD.md`, D310), when the Owner says to start. Stages 1–8 are released; their contracts and screens change only through a task with the Owner's OK.
+**Stage 9 — Connected campus** is in build (`docs/tasks/stage-9/BOARD.md`, D332). Stages 1–8 are released; their contracts and screens change only through a task with the Owner's OK.
 Rules that stay in force: `docs/STANDARDS.md` (read the sections your task touches). Plan: `docs/PLAN.md`; modules:
 `docs/MODULES.md`. Never build a module or stage the Owner has not opened.
 v1 is archived at git tag `legacy-v1`: never read or copy it.
@@ -36,7 +36,8 @@ Three roles: **planner** (plans, architecture, task files), **implementer** (bui
   `Security pass: Claude` also gets Claude's security pass before the merge (`CLAUDE.md`). Claude (or Codex as
   backup lead) reviews in full instead only when the peer is out of quota or at its reserve, the peer's checks were
   not green, the diff changes files outside the task's `Files`, or the Owner says so.
-- **D237 (until the Owner says otherwise):** Claude plans, builds, self-reviews (security pass included) and merges, one
+- **D332 (Stage 9):** Codex plans, builds, self-reviews including security and merges locally. Run both full checks on main every five tasks and at stage close. The five-hour reserve is waived for this session.
+- **D237 (superseded for Stage 9, until the Owner says otherwise):** Claude plans, builds, self-reviews (security pass included) and merges, one
   task at a time. No Codex or Gemini work starts and the scheduled tick is paused.
 - **One planner at a time.** The planner checks the board index (`docs/tasks/BOARD.md`) first: if `Planning lock` names
   another agent, it does not plan. Otherwise it sets `Planning lock: <agent>` before editing plan docs or task scope,

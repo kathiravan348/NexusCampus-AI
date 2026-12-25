@@ -3,9 +3,9 @@
 > Read this first, then the current stage's board, when there is one. Task IDs `NEX-###` are global and never reused.
 
 **Planning lock:** —
-**Next builder:** Claude — plans, builds, self-reviews and merges, one task at a time (D237, in git)
-**Current stage:** none in build. Stage 8 was released 2026-12-25 (D331): [`stage-8/BOARD.md`](stage-8/BOARD.md). Next: [9](stage-9/BOARD.md), [10](stage-10/BOARD.md)
-**Next free task ID:** NEX-882 · **Next decision:** D332
+**Next builder:** Codex (D332)
+**Current stage:** [9 — Connected campus](stage-9/BOARD.md)
+**Next free task ID:** NEX-882 · **Next decision:** D333
 
 | Stage | Name | Tasks | Released |
 |---|---|---|---|
@@ -17,7 +17,7 @@
 | 6 | Campus life & services | NEX-495–655 | 2026-12-21 |
 | 7 | Enterprise & ecosystem | NEX-656–785 | 2026-12-23 |
 | 8 | Real records & papers | NEX-786–820, 874, 880–881 | 2026-12-25 |
-| 9 | Connected campus | NEX-821–850, 875 | approved, not started |
+| 9 | Connected campus | NEX-821–850, 875 | in build |
 | 10 | Dashboards & cameras | NEX-851–873 | approved, not started |
 
 Finished boards and task files are in git, for example

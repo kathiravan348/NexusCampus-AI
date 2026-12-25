@@ -4,9 +4,9 @@
 > `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5). **SP** = security pass (D168).
 > Ideas are in [`ENHANCEMENTS.md`](../../ENHANCEMENTS.md), without the `ENH-` prefix here. Rules: [`STANDARDS.md`](../../STANDARDS.md).
 
-**Step:** list and order approved by the Owner on 2026-12-24 (D310). Starts after Stage 8 is released.
+**Step:** In build from 2026-12-25 (D310, D332).
 **Goal:** buses, gates, trips and devices work with the real learners of Stage 8, and every child is accounted for from home to school and back.
-**Builder:** Claude, one task at a time (D237) · **Tasks:** 31 (NEX-821–850, 875), checked again when the stage opens
+**Builder:** Codex, one task at a time (D332) · **Tasks:** 31 (NEX-821–850, 875), checked again when the stage opens
 
 ## How this stage works
 - A person releases a child, never a device. Scans, roll calls and handovers are only added, never changed.
@@ -19,7 +19,6 @@
 
 | What | Before |
 |---|---|
-| OK for the new rights in NEX-821: bus attendance taker, student bus leader, reader in-charge | NEX-821 |
 | How long bus positions and door events are kept (open since Stage 7) | NEX-842, NEX-846 |
 | A real attendance reader and a bus tracker to test with, and the GPS company's details if one is used | NEX-848 |
 
@@ -27,8 +26,8 @@
 
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
-| NEX-821 | Rights for this stage: who may take bus attendance, lead a bus as a student, or be in charge of a reader — **SP** | draft | — | 820 | M52-011, M52-012, M80-006 |
-| NEX-822 | Bus trips (M52): make daily trips from the calendar, use a spare bus or driver | draft | — | 821 | M52-001 |
+| NEX-821 | Rights for this stage: who may take bus attendance, lead a bus as a student, or be in charge of a reader — **SP** | planned | — | 820 | M52-011, M52-012, M80-006 |
+| NEX-822 | Bus trips (M52): make daily trips from the calendar, use a spare bus or driver | planned | — | 821 | M52-001 |
 | NEX-823 | Attendance takers (M52): driver, cleaner or teacher on their own bus and day, with a backup person — **SP** | draft | — | 821, 822 | M52-011 |
 | NEX-824 | Student bus leader (M52): marks the list, staff on the bus confirm it — **SP** | draft | — | 823 | M52-012 |
 | NEX-825 | Driver and crew day (M52): trips, stops, safety checklist before leaving, SOS | draft | — | 823 | M52-004, M52-010 |
