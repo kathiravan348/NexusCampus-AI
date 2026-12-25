@@ -3,6 +3,7 @@
 from datetime import UTC, date, datetime
 from zoneinfo import ZoneInfo
 
+from pydantic import Field
 from sqlalchemy import or_, select
 
 from nexus.core.errors import ApiError
@@ -30,6 +31,7 @@ TAKE = "m52.attendance.take"
 
 
 class DutyIn(WriteInput):
+    dispatch_phone: str | None = Field(default=None, pattern=r"^\+[1-9]\d{6,14}$")
     taker_id: RecordId | None
     backup_id: RecordId | None
 
@@ -40,6 +42,7 @@ class Candidate(Contract):
 
 
 class DutyOut(Contract):
+    dispatch_phone: str | None
     id: str
     taker_id: str | None
     backup_id: str | None
@@ -60,6 +63,9 @@ class Rider(Contract):
 
 
 class Roster(Contract):
+    dispatch_phone: str | None
+    stops: list[str]
+    vehicle_id: str
     id: str
     date: date
     route: str
@@ -143,9 +149,16 @@ async def settings(auth: Authorized, trip: TransportTrip, change: DutyIn | None 
             raise not_found()
         if not change.taker_id:
             trip.leader_id = trip.leader_age = None
+        trip.dispatch_phone = change.dispatch_phone
         trip.taker_id = change.taker_id
         trip.backup_id = change.backup_id
-    return DutyOut(id=trip.id, taker_id=trip.taker_id, backup_id=trip.backup_id, candidates=choices)
+    return DutyOut(
+        dispatch_phone=trip.dispatch_phone,
+        id=trip.id,
+        taker_id=trip.taker_id,
+        backup_id=trip.backup_id,
+        candidates=choices,
+    )
 
 
 async def check_scan(writer: Writer, data: BoardingScanIn) -> None:
@@ -240,6 +253,15 @@ async def roster(auth: Authorized, page: PageQuery) -> Page[Roster]:
                     id=trip.id,
                     date=trip.date,
                     route=name,
+                    dispatch_phone=trip.dispatch_phone,
+                    vehicle_id=trip.vehicle_id,
+                    stops=list(
+                        await auth.ctx.db.scalars(
+                            select(RouteStop.name)
+                            .where(RouteStop.route_id == trip.route_id)
+                            .order_by(RouteStop.stop_order)
+                        )
+                    ),
                     running=trip.status == "running",
                     riders=await riders(auth, trip),
                 )

@@ -6,6 +6,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, apiError } from "../context";
 import { mockDb } from "../db";
+import { failed } from "./m52-crew";
 import { MANAGE, input, tenantRow, update, writeM52, type Context } from "./m52-trip-writes";
 import { json } from "./write";
 
@@ -44,6 +45,7 @@ export const m52TripStatusHandlers = [
     const old = tenantRow(mockDb.transportTrips, ctx.tenantId, ctx.id);
     const body = input(TripStatusInputSchema, ctx.raw);
     if (body.action !== "cancel" && replayed(ctx, old, body)) return json(old);
+    if (body.action === "start" && failed(old)) throw new ApiFailure("conflict");
     if (old.status !== (body.action === "end" ? "running" : "scheduled"))
       throw new ApiFailure("conflict");
     if (body.action === "start" && Date.parse(body.at) < Date.parse(old.date) - DAY)

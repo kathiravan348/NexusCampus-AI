@@ -1,8 +1,12 @@
 import { z } from "zod";
-import { IdSchema, IsoDateSchema } from "./common";
+import { PhoneE164Schema, IdSchema, IsoDateSchema } from "./common";
 import { BoardingEventSchema } from "./transport";
 
-const duty = z.strictObject({ takerId: IdSchema.nullable(), backupId: IdSchema.nullable() });
+const duty = z.strictObject({
+  dispatchPhone: PhoneE164Schema.nullable().optional(),
+  takerId: IdSchema.nullable(),
+  backupId: IdSchema.nullable(),
+});
 export const BusDutyInputSchema = duty.refine(
   (x) => !x.backupId || (x.takerId !== null && x.takerId !== x.backupId),
 );
@@ -16,6 +20,9 @@ export const BusRosterSchema = z.strictObject({
   date: IsoDateSchema,
   route: z.string(),
   running: z.boolean(),
+  dispatchPhone: PhoneE164Schema.nullable().optional(),
+  vehicleId: IdSchema,
+  stops: z.array(z.string()),
   riders: z.array(
     z.strictObject({
       learnerId: IdSchema,
