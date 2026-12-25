@@ -1,5 +1,7 @@
 """Rows a staff right reaches: the classes and learners of the group, institution, campus or class it was given for."""
 
+from datetime import UTC, datetime
+
 from sqlalchemy import Select, or_, select
 
 from nexus.core.permissions import Authorized
@@ -23,5 +25,9 @@ def offerings_at(auth: Authorized, permission: str) -> Select[str]:
 
 def learners_at(auth: Authorized, permission: str) -> Select[str]:
     place = in_places(auth, permission, Learner.institution_id, Learner.campus_id)
-    members = select(Enrolment.learner_id).where(Enrolment.class_group_id.in_(_own_classes(auth, permission)))
+    # A learner who left the class is no longer within a right given for that class.
+    members = select(Enrolment.learner_id).where(
+        Enrolment.class_group_id.in_(_own_classes(auth, permission)),
+        or_(Enrolment.effective_to.is_(None), Enrolment.effective_to >= datetime.now(UTC).date()),
+    )
     return select(Learner.id).where(or_(place, Learner.id.in_(members)))

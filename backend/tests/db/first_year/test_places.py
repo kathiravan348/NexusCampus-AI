@@ -1,8 +1,10 @@
 """Marks, exam and report lists show a staff member only the places of their own right (NEX-820)."""
 
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from fastapi.testclient import TestClient
+from sqlalchemy import create_engine, text
 
 from tests.db.conftest import DbUrls
 from tests.db.first_year.school import START, Body, School, provision, set_up
@@ -56,3 +58,13 @@ def test_only_the_own_places(client: TestClient, kc: FakeKeycloak, test_db: DbUr
             assert client.get(f"/api/v1/{path}", params={"learnerId": ids["a"]}).status_code == 404, path
         assert client.get("/api/v1/report-cards", params={"classGroupId": ids["class"]}).status_code == 404
         s.post(f"issued-documents/{document}/revoke", {"reason": "No"}, 404)
+
+    # A learner who left the class is out of the reach of that class's reader, but not of the campus.
+    engine = create_engine(test_db.owner_url)
+    ended = "UPDATE enrolments SET effective_from = :d, effective_to = :d, status = 'completed' WHERE learner_id = :l"
+    with engine.begin() as conn:
+        done = conn.execute(text(ended), {"d": datetime.now(UTC).date() - timedelta(days=1), "l": ids["a"]})
+        assert done.rowcount == 1
+    engine.dispose()
+    assert seen("class")["issued-documents"] == []
+    assert [row["id"] for row in seen("main")["issued-documents"]] == [document]

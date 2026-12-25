@@ -142,4 +142,6 @@ spec:
   `deploy/control/compose.yaml`; Keycloak keeps writable cache).
 - Default-deny `NetworkPolicy` allows only `web → api`, `api/worker/migrate → db/valkey/openbao/keycloak`,
   `keycloak → db`, DNS, and (only when `control.url` is set and `control.airGapped: false`) outbound HTTPS (`443`) for
-  the M84 install agent.
+  the `agent` job.
+- With `control.url` set and not air-gapped, a `CronJob` (`agent.schedule`, every six hours) sends the launch progress of
+  the institutions on this cell to Nexus Control: counts and days only, never names (D326).

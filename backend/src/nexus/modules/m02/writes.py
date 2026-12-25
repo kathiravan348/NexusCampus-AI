@@ -21,6 +21,7 @@ from nexus.modules.m02.granting import manages_account, may_define, may_give, ma
 from nexus.modules.m02.keycloak_admin import KeycloakAdmin
 from nexus.modules.m02.schemas import (
     AssignmentIn,
+    InvitedUserOut,
     InviteUserIn,
     RoleAssignmentOut,
     RoleIn,
@@ -28,7 +29,6 @@ from nexus.modules.m02.schemas import (
     RoleProfileOut,
     SessionOut,
     StaffProfileIn,
-    InvitedUserOut,
     UserOut,
     UserStatusIn,
     assignment_issues,

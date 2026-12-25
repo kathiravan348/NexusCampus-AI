@@ -6,13 +6,13 @@ from nexus.core.errors import ApiErrorEnvelope
 from nexus.core.events import DomainEvent
 from nexus.modules.m01.schemas import CalendarOut, CampusOut, GroupOut, InstitutionOut, LocaleSettings, TypeProfileOut
 from nexus.modules.m02.schemas import (
+    InvitedUserOut,
     PermissionOut,
     PersonOut,
     RoleAssignmentOut,
     RoleOut,
     RoleProfileOut,
     SessionOut,
-    InvitedUserOut,
     UserOut,
 )
 from nexus.modules.m02.sso import SsoProviderOut

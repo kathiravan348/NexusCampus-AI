@@ -8,7 +8,7 @@ export function RouteError() {
   const t = useText();
   const { needRefresh, update } = usePwaUpdate();
   return (
-    <main className="mx-auto max-w-xl px-4 py-10">
+    <div className="mx-auto max-w-xl px-4 py-10">
       <EmptyState
         tone="error"
         title={t("common.shell.screenFailedTitle")}
@@ -20,6 +20,6 @@ export function RouteError() {
           </Button>
         }
       />
-    </main>
+    </div>
   );
 }

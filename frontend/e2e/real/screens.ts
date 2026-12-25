@@ -67,3 +67,43 @@ export async function checkMenuScreens(
     return visible;
   });
 }
+
+/** `email` opens every tab of every screen in `paths`: the tabs opened, and each failed request or error shown. */
+export async function checkTabs(
+  browser: Browser,
+  baseURL: string,
+  email: string,
+  paths: ReadonlySet<string>,
+): Promise<{ opened: string[]; failed: string[] }> {
+  const opened: string[] = [];
+  const failed: string[] = [];
+  await withFreshPage(browser, { baseURL }, async (page) => {
+    let screen = "";
+    page.on("response", (response) => {
+      const { pathname } = new URL(response.url());
+      if (screen && pathname.startsWith("/api/") && response.status() >= 400) {
+        // An installation that never met Nexus Control has no status; one without a stated location has no report.
+        if (response.status() === 404 && /trust\/(status|residency-report)$/.test(pathname)) return;
+        failed.push(`${screen} → ${response.status()} ${response.request().method()} ${pathname}`);
+      }
+    });
+    await realSignIn(page, email);
+    for (const path of (await menuPaths(page)).filter((item) => paths.has(item))) {
+      screen = path;
+      await page.goto(path);
+      await expectScreenReady(page);
+      const tabs = page.locator("#main-content").getByRole("tab");
+      for (let index = 0; index < (await tabs.count()); index += 1) {
+        const tab = tabs.nth(index);
+        screen = `${path} [${await tab.innerText()}]`;
+        await tab.click();
+        await page.waitForLoadState("networkidle");
+        await expect(page.locator("#main-content [aria-busy=true]")).toHaveCount(0);
+        const alerts = await page.locator("#main-content [role=alert]").allInnerTexts();
+        for (const alert of alerts) failed.push(`${screen} shows: ${alert}`);
+        opened.push(screen);
+      }
+    }
+  });
+  return { opened, failed };
+}

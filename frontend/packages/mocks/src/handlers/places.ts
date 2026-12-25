@@ -44,9 +44,14 @@ export function offeringsAt(viewer: Viewer, permission: string): ReadonlySet<str
 
 export function learnersAt(viewer: Viewer, permission: string): ReadonlySet<string> {
   const own = ownClasses(viewer, permission);
+  const today = new Date().toISOString().slice(0, 10);
+  // A learner who left the class is no longer within a right given for that class.
   const members = new Set(
     ofTenant(mockDb.enrolments, viewer.tenantId)
-      .filter((row) => own.has(row.classGroupId))
+      .filter(
+        (row) =>
+          own.has(row.classGroupId) && (row.effectiveTo === null || row.effectiveTo >= today),
+      )
       .map((row) => row.learnerId),
   );
   return new Set(

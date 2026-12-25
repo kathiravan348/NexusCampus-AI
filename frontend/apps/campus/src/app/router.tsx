@@ -4,6 +4,7 @@ import { createBrowserRouter, type RouteObject } from "react-router";
 import { Home } from "../pages/Home";
 import { NotFound } from "../pages/NotFound";
 import { PublicEnquiry } from "../pages/PublicEnquiry";
+import { PageError } from "../pages/PageError";
 import { RouteError } from "../pages/RouteError";
 import { PublicTrust } from "../pages/PublicTrust";
 import { SignIn } from "../pages/SignIn";
@@ -38,12 +39,12 @@ function moduleRoute(entry: ModuleEntry): RouteObject {
 /** Sign-in, then the shell with home, one lazy route per module, and not found. */
 export function appRoutes(modules: readonly ModuleEntry[] = MODULES): RouteObject[] {
   return [
-    { path: "/sign-in", element: <SignIn />, errorElement: <RouteError /> },
-    { path: "/apply/:formId", element: <PublicEnquiry />, errorElement: <RouteError /> },
-    { path: "/trust", element: <PublicTrust />, errorElement: <RouteError /> },
+    { path: "/sign-in", element: <SignIn />, errorElement: <PageError /> },
+    { path: "/apply/:formId", element: <PublicEnquiry />, errorElement: <PageError /> },
+    { path: "/trust", element: <PublicTrust />, errorElement: <PageError /> },
     {
       path: "/",
-      errorElement: <RouteError />,
+      errorElement: <PageError />,
       element: (
         <RouteGuard>
           <Shell modules={modules} />

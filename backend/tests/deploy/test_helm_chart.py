@@ -141,6 +141,8 @@ def _compose_images() -> dict[str, str]:
 
 
 def _pod_spec(doc: dict[str, Any]) -> dict[str, Any] | None:
+    if doc.get("kind") == "CronJob":
+        return doc["spec"]["jobTemplate"]["spec"]["template"]["spec"]  # type: ignore[no-any-return]
     if doc.get("kind") in ("Deployment", "StatefulSet", "Job"):
         return doc["spec"]["template"]["spec"]  # type: ignore[no-any-return]
     return None
@@ -282,7 +284,13 @@ def test_external_services_ingress_and_air_gapped_control_egress(tmp_path: Path)
     assert res.returncode == 0, res.stderr
     docs = _load_k8s_docs(res.stdout)
     comps = {d["metadata"]["labels"]["app.kubernetes.io/component"]: d for d in docs if _pod_spec(d) is not None}
-    assert set(comps) == {"api", "worker", "web", "migrate"}
+    assert set(comps) == {"api", "worker", "web", "migrate", "agent"}
+    # The launch progress goes out on a schedule, with the same limits as every other pod (D326).
+    agent = _pod_spec(comps["agent"])
+    assert agent is not None and agent["restartPolicy"] == "Never"
+    assert agent["containers"][0]["command"] == ["nexus-agent", "launch"]
+    assert agent["containers"][0]["securityContext"]["readOnlyRootFilesystem"] is True
+    assert "NEXUS_CONTROL_URL" in {row["name"] for row in agent["containers"][0]["env"]}
     _assert_storage_env(comps, "http://127.0.0.1:8333", "https://campus.example.org", "campus-media", "ap-south-1")
 
     # Ingress uses the named TLS Secret.
@@ -300,6 +308,8 @@ def test_external_services_ingress_and_air_gapped_control_egress(tmp_path: Path)
     # Air-gapped=true -> outbound 443 removed even if control.url is set.
     res_air = _run_helm("template", "campus", str(CHART), "-f", str(ext), "--set", "control.airGapped=true")
     assert res_air.returncode == 0, res_air.stderr
-    air_netpols = {d["metadata"]["name"]: d for d in _load_k8s_docs(res_air.stdout) if d.get("kind") == "NetworkPolicy"}
+    air_docs = _load_k8s_docs(res_air.stdout)
+    assert not any(d.get("kind") == "CronJob" for d in air_docs)
+    air_netpols = {d["metadata"]["name"]: d for d in air_docs if d.get("kind") == "NetworkPolicy"}
     air_ports = [p["port"] for rule in air_netpols["campus-nexuscampus-api"]["spec"]["egress"] for p in rule["ports"]]
     assert 443 not in air_ports
