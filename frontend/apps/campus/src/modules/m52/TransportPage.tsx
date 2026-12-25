@@ -8,6 +8,7 @@ import { Forbidden } from "../../pages/Forbidden";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { LearnerNamesProvider } from "../m61/usePatientName";
 import { AssignmentsTab, StopAssignmentsList } from "./AssignmentsTab";
+import { FamilyMessages } from "./FamilyMessages";
 import { LeaderRoster } from "./LeaderRoster";
 import { DispatchInbox } from "./CrewChecklist";
 import { BusRoster } from "./BusRoster";
@@ -56,6 +57,8 @@ export function TransportPage() {
   if (leader)
     items.push({ value: "leader", label: t("m52.leader.title"), content: <LeaderRoster /> });
   if (duty) items.push({ value: "duty", label: t("m52.duty.mine"), content: <BusRoster /> });
+  if (me.data.roleProfiles.some((p) => p.kind === "guardian" && p.status === "active"))
+    items.push({ value: "messages", label: t("m52.family.title"), content: <FamilyMessages /> });
   if (!isCrew) {
     items.push({
       value: "my-stops",

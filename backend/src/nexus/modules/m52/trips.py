@@ -8,6 +8,7 @@ from sqlalchemy.exc import IntegrityError
 
 from nexus.modules.m13.models import Learner
 from nexus.modules.m47.service import conflict
+from nexus.modules.m52 import family
 from nexus.modules.m52.crew import Report
 from nexus.modules.m52.models import BoardingScan, StopAssignment, TransportRoute, TransportTrip
 from nexus.modules.m52.schemas import BoardingScanIn, BoardingScanOut, TripCancelIn, TripEndIn, TripStartIn
@@ -141,4 +142,5 @@ async def scan(writer: Writer, data: BoardingScanIn) -> tuple[BoardingScan, bool
         raise
     fields = BoardingScanOut.model_validate(row, from_attributes=True).model_dump(by_alias=True)
     await writer.audit("boardingScan", row.id, *fields)
+    await family.notify(writer, row)
     return row, True

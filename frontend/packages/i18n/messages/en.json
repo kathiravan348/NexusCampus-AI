@@ -25943,6 +25943,22 @@
     "message": "Offline copy. Reconnect to check for later scans.",
     "description": "Transport: Offline copy. Reconnect to check for later scans."
   },
+  "m52.family.title": {
+    "message": "Bus messages",
+    "description": "Transport: Bus messages"
+  },
+  "m52.family.arrived": {
+    "message": "Reached school",
+    "description": "Transport: Reached school"
+  },
+  "m52.family.alighted": {
+    "message": "Got off",
+    "description": "Transport: Got off"
+  },
+  "m52.family.boarded": {
+    "message": "Boarded",
+    "description": "Transport: Boarded"
+  },
   "m52.nav.title": {
     "message": "Transport",
     "description": "Navigation and page title for the M52 Transport module."

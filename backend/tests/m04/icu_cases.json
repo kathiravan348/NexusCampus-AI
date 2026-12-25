@@ -4992,6 +4992,10 @@
     "valid": true
   },
   {
+    "text": "Bus messages",
+    "valid": true
+  },
+  {
     "text": "Buyer",
     "valid": true
   },
@@ -12705,6 +12709,10 @@
   },
   {
     "text": "Google Workspace",
+    "valid": true
+  },
+  {
+    "text": "Got off",
     "valid": true
   },
   {
@@ -22197,6 +22205,10 @@
   },
   {
     "text": "Re-evaluation requests",
+    "valid": true
+  },
+  {
+    "text": "Reached school",
     "valid": true
   },
   {
@@ -55068,7 +55080,15 @@
     "valid": true
   },
   {
+    "text": "बस में चढ़ गए",
+    "valid": true
+  },
+  {
     "text": "बस या चालक बदलें",
+    "valid": true
+  },
+  {
+    "text": "बस संदेश",
     "valid": true
   },
   {
@@ -55077,6 +55097,10 @@
   },
   {
     "text": "बस से आने वालों की जाँच करें",
+    "valid": true
+  },
+  {
+    "text": "बस से उतर गए",
     "valid": true
   },
   {
@@ -64861,6 +64885,10 @@
   },
   {
     "text": "सौर ऊर्जा",
+    "valid": true
+  },
+  {
+    "text": "स्कूल पहुँच गए",
     "valid": true
   },
   {
@@ -87644,6 +87672,10 @@
     "valid": true
   },
   {
+    "text": "பள்ளியை அடைந்தார்",
+    "valid": true
+  },
+  {
     "text": "பழுது",
     "valid": true
   },
@@ -89104,6 +89136,14 @@
     "valid": true
   },
   {
+    "text": "பேருந்திலிருந்து இறங்கினார்",
+    "valid": true
+  },
+  {
+    "text": "பேருந்தில் ஏறினார்",
+    "valid": true
+  },
+  {
     "text": "பேருந்தில் வந்தவர்களைச் சரிபார்க்கவும்",
     "valid": true
   },
@@ -89121,6 +89161,10 @@
   },
   {
     "text": "பேருந்து காலியாக இருப்பது உறுதியானது",
+    "valid": true
+  },
+  {
+    "text": "பேருந்து செய்திகள்",
     "valid": true
   },
   {

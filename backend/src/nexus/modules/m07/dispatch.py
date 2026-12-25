@@ -121,6 +121,11 @@ async def already_sent(db: AsyncSession, event_id: str, person: str, channel: st
 async def dispatch(db: AsyncSession, event: Event, channels: dict[str, Channel], now: datetime | None = None) -> int:
     """Delivers `event`; returns how many new delivery rows were written."""
     recipients = event.payload.get("recipientPersonIds") or []
+    if event.event_type == "m52.busMessage.sent":
+        from nexus.modules.m52.family import recipients as current_recipients
+
+        eligible = await current_recipients(db, event.event_id)
+        recipients = [p for p in recipients if p in eligible]
     if not recipients:
         return 0
     at = now or datetime.now(UTC)
