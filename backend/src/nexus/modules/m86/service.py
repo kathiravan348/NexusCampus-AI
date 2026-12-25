@@ -5,23 +5,25 @@ it changed, so a roll-back inside the 14-day window restores enrolments and lear
 """
 
 from collections import Counter
-from datetime import UTC, datetime, timedelta
+from datetime import timedelta
 from typing import Any
 
 from pydantic import BaseModel, ValidationError
 from pydantic.alias_generators import to_camel
-from sqlalchemy import delete, func, insert, select, update
+from sqlalchemy import func, insert, select, update
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.ids import new_id
 from nexus.core.permissions import Authorized
-from nexus.modules.m01.models import AcademicCalendar, Institution
-from nexus.modules.m13.models import Enrolment, Learner
+from nexus.modules.m01.models import AcademicCalendar
+from nexus.modules.m01.places import allowed_at
+from nexus.modules.m13.models import Enrolment
 from nexus.modules.m15.models import ClassGroup, YearLevel
 from nexus.modules.m86.models import PromotionDecision, RolloverRun
 from nexus.modules.m86.schemas import PromotionDecisionIn, PromotionDecisionOut, RolloverRunIn, RolloverRunOut
 
+READ, MANAGE = "m86.rollover.read", "m86.rollover.manage"
 ROLLBACK_WINDOW = timedelta(days=14)
 OPEN = ("draft", "dry_run_ready", "running")
 ACTIONS = ("promote", "detain", "graduate", "transfer", "skip")
@@ -69,7 +71,7 @@ def parse[In: BaseModel](schema: type[In], body: bytes, message: str) -> In:
     )
 
 
-async def _audit(auth: Authorized, action: str, target: str, *fields: str) -> None:
+async def audit_run(auth: Authorized, action: str, target: str, *fields: str) -> None:
     await record_audit(
         auth.ctx.db,
         auth.ctx.tenant,
@@ -84,14 +86,24 @@ async def _audit(auth: Authorized, action: str, target: str, *fields: str) -> No
     )
 
 
-async def run_of(auth: Authorized, run_id: str) -> RolloverRun:
-    run = await auth.ctx.db.get(RolloverRun, run_id)
-    if run is None:
+async def run_at(auth: Authorized, run_id: str, permission: str, *, lock: bool = False) -> RolloverRun:
+    """The run when the caller holds the right at its institution; `lock` keeps two writes apart."""
+    query = select(RolloverRun).where(RolloverRun.id == run_id)
+    run = await auth.ctx.db.scalar(query.with_for_update() if lock else query)
+    if run is None or not await allowed_at(auth, permission, run.institution_id, None):
         raise not_found()
     return run
 
 
-async def _recount(auth: Authorized, run: RolloverRun) -> None:
+async def check_target(auth: Authorized, run: RolloverRun, class_group_id: str | None) -> None:
+    if class_group_id is None:
+        return
+    group = await auth.ctx.db.get(ClassGroup, class_group_id)
+    if group is None or group.academic_year_id != run.to_academic_year_id or group.institution_id != run.institution_id:
+        raise invalid("toClassGroupId", "Choose a class group of the next academic year")
+
+
+async def recount(auth: Authorized, run: RolloverRun) -> None:
     db = auth.ctx.db
     counts = Counter(await db.scalars(select(PromotionDecision.action).where(PromotionDecision.run_id == run.id)))
     await db.execute(
@@ -105,7 +117,9 @@ async def _recount(auth: Authorized, run: RolloverRun) -> None:
     )
 
 
-async def _plan(auth: Authorized, run_id: str, institution: str, from_year: str, to_year: str) -> list[dict[str, Any]]:
+async def plan_decisions(
+    auth: Authorized, run_id: str, institution: str, from_year: str, to_year: str
+) -> list[dict[str, Any]]:
     """D84 dry run: one decision per learner with an active enrolment in the institution's from-year groups."""
     db = auth.ctx.db
     groups = {
@@ -127,6 +141,13 @@ async def _plan(auth: Authorized, run_id: str, institution: str, from_year: str,
         seen.add(enrolment.learner_id)
         level = levels.get(group.year_level_id) if group.year_level_id else None
         upcoming = by_order.get((level.program_id, level.order + 1)) if level else None
+        siblings = sorted(
+            (row.code, row.id)
+            for row in groups.values()
+            if row.academic_year_id == from_year
+            and row.program_id == group.program_id
+            and row.year_level_id == group.year_level_id
+        )
         targets = sorted(
             (
                 row
@@ -146,7 +167,9 @@ async def _plan(auth: Authorized, run_id: str, institution: str, from_year: str,
         elif upcoming is None:
             action, reason = "graduate", None
         elif targets:
-            action, target, reason = "promote", targets[0].id, None
+            # The second class of this level goes to the second class of the next one.
+            place = siblings.index((group.code, group.id))
+            action, target, reason = "promote", targets[min(place, len(targets) - 1)].id, None
         plans.append(
             {
                 "id": new_id("pd").replace("_", "-", 1),
@@ -165,11 +188,16 @@ async def _plan(auth: Authorized, run_id: str, institution: str, from_year: str,
 async def create_run(auth: Authorized, staff_id: str, body: bytes) -> RolloverRunOut:
     db = auth.ctx.db
     data = parse(RolloverRunIn, body, "Invalid rollover run")
-    if await db.get(Institution, data.institution_id) is None:
+    if not await allowed_at(auth, MANAGE, data.institution_id, None):
         raise invalid("institutionId", "Invalid institution")
+    starts = []
     for key in ("from_academic_year_id", "to_academic_year_id"):
-        if await db.get(AcademicCalendar, getattr(data, key)) is None:
+        year = await db.get(AcademicCalendar, getattr(data, key))
+        if year is None or year.institution_id != data.institution_id:
             raise invalid(to_camel(key), "Invalid academic year")
+        starts.append(year.starts_on)
+    if starts[0] >= starts[1]:
+        raise invalid("toAcademicYearId", "The next year starts after this one")
     open_run = await db.scalar(
         select(RolloverRun.id).where(
             RolloverRun.institution_id == data.institution_id,
@@ -180,7 +208,9 @@ async def create_run(auth: Authorized, staff_id: str, body: bytes) -> RolloverRu
     if open_run is not None:
         raise conflict("fromAcademicYearId", "A rollover run is already open for this year")
     run_id = new_id("roll").replace("_", "-", 1)
-    plans = await _plan(auth, run_id, data.institution_id, data.from_academic_year_id, data.to_academic_year_id)
+    plans = await plan_decisions(
+        auth, run_id, data.institution_id, data.from_academic_year_id, data.to_academic_year_id
+    )
     counts = Counter(plan["action"] for plan in plans)
     await db.execute(
         insert(RolloverRun).values(
@@ -198,13 +228,13 @@ async def create_run(auth: Authorized, staff_id: str, body: bytes) -> RolloverRu
     )
     if plans:
         await db.execute(insert(PromotionDecision), plans)
-    await _audit(auth, "m86.rolloverRun.created", run_id, *(to_camel(key) for key in RolloverRunIn.model_fields))
-    return run_out(await run_of(auth, run_id))
+    await audit_run(auth, "m86.rolloverRun.created", run_id, *(to_camel(key) for key in RolloverRunIn.model_fields))
+    return run_out(await run_at(auth, run_id, MANAGE))
 
 
 async def override(auth: Authorized, staff_id: str, run_id: str, decision_id: str, body: bytes) -> PromotionDecisionOut:
     db = auth.ctx.db
-    run = await run_of(auth, run_id)
+    run = await run_at(auth, run_id, MANAGE, lock=True)
     decision = await db.scalar(
         select(PromotionDecision).where(PromotionDecision.id == decision_id, PromotionDecision.run_id == run.id)
     )
@@ -213,14 +243,7 @@ async def override(auth: Authorized, staff_id: str, run_id: str, decision_id: st
     if run.status != "dry_run_ready":
         raise conflict("status", "The dry run is not open for changes")
     data = parse(PromotionDecisionIn, body, "Invalid decision")
-    if data.to_class_group_id is not None:
-        group = await db.get(ClassGroup, data.to_class_group_id)
-        if (
-            group is None
-            or group.academic_year_id != run.to_academic_year_id
-            or group.institution_id != run.institution_id
-        ):
-            raise invalid("toClassGroupId", "Choose a class group of the next academic year")
+    await check_target(auth, run, data.to_class_group_id)
     await db.execute(
         update(PromotionDecision)
         .where(PromotionDecision.id == decision.id)
@@ -232,122 +255,7 @@ async def override(auth: Authorized, staff_id: str, run_id: str, decision_id: st
         )
         .execution_options(synchronize_session=False)
     )
-    await _recount(auth, run)
+    await recount(auth, run)
     await db.refresh(decision)
-    await _audit(auth, "m86.rolloverRun.decisionOverridden", run.id, "action", "toClassGroupId", "reasonKey")
+    await audit_run(auth, "m86.rolloverRun.decisionOverridden", run.id, "action", "toClassGroupId", "reasonKey")
     return decision_out(decision)
-
-
-async def confirm(auth: Authorized, run_id: str) -> RolloverRunOut:
-    db = auth.ctx.db
-    run = await run_of(auth, run_id)
-    if run.status != "dry_run_ready":
-        raise conflict("status", "The dry run is not ready to confirm")
-    to_year = await db.get(AcademicCalendar, run.to_academic_year_id)
-    if to_year is None:
-        raise invalid("toAcademicYearId", "Invalid academic year")
-    closes_on = to_year.starts_on - timedelta(days=1)
-    decisions = (await db.scalars(select(PromotionDecision).where(PromotionDecision.run_id == run.id))).all()
-    for decision in decisions:
-        if decision.action == "skip" or decision.previous_enrolment_id is None:
-            continue
-        previous = await db.get(Enrolment, decision.previous_enrolment_id)
-        learner = await db.get(Learner, decision.learner_id)
-        if previous is None or learner is None or previous.status != "active":
-            continue  # changed since the dry run: leave it alone
-        await db.execute(
-            update(Enrolment)
-            .where(Enrolment.id == previous.id)
-            .values(status="completed", effective_to=max(closes_on, previous.effective_from))
-            .execution_options(synchronize_session=False)
-        )
-        new_enrolment = None
-        if decision.action in {"promote", "detain"} and decision.to_class_group_id is not None:
-            group = await db.get(ClassGroup, decision.to_class_group_id)
-            if group is not None:
-                new_enrolment = new_id("enr").replace("_", "-", 1)
-                await db.execute(
-                    insert(Enrolment).values(
-                        id=new_enrolment,
-                        tenant_id=run.tenant_id,
-                        learner_id=decision.learner_id,
-                        academic_year_id=run.to_academic_year_id,
-                        program_id=group.program_id,
-                        year_level_id=group.year_level_id,
-                        class_group_id=group.id,
-                        roll_number=None,
-                        status="active",
-                        effective_from=to_year.starts_on,
-                    )
-                )
-        leaving = LEAVING_STATUS.get(decision.action)
-        if leaving is not None:
-            await db.execute(
-                update(Learner)
-                .where(Learner.id == learner.id)
-                .values(status=leaving, left_on=max(closes_on, learner.admission_date))
-                .execution_options(synchronize_session=False)
-            )
-        await db.execute(
-            update(PromotionDecision)
-            .where(PromotionDecision.id == decision.id)
-            .values(
-                new_enrolment_id=new_enrolment,
-                previous_learner_status=learner.status if leaving else None,
-                previous_left_on=learner.left_on if leaving else None,
-            )
-            .execution_options(synchronize_session=False)
-        )
-    await db.execute(
-        update(RolloverRun)
-        .where(RolloverRun.id == run.id)
-        .values(
-            status="completed",
-            rollback_until=datetime.now(UTC) + ROLLBACK_WINDOW,
-            updated_at=func.greatest(func.now(), RolloverRun.updated_at),
-        )
-        .execution_options(synchronize_session=False)
-    )
-    await _audit(auth, "m86.rolloverRun.confirmed", run.id, "status")
-    await db.refresh(run)
-    return run_out(run)
-
-
-async def rollback(auth: Authorized, run_id: str) -> RolloverRunOut:
-    db = auth.ctx.db
-    run = await run_of(auth, run_id)
-    if run.status != "completed" or run.rollback_until is None or run.rollback_until <= datetime.now(UTC):
-        raise conflict("rollbackUntil", "The roll-back window has closed")
-    decisions = (await db.scalars(select(PromotionDecision).where(PromotionDecision.run_id == run.id))).all()
-    for decision in decisions:
-        if decision.new_enrolment_id is not None:
-            await db.execute(delete(Enrolment).where(Enrolment.id == decision.new_enrolment_id))
-        if decision.previous_enrolment_id is not None and decision.action != "skip":
-            await db.execute(
-                update(Enrolment)
-                .where(Enrolment.id == decision.previous_enrolment_id, Enrolment.status == "completed")
-                .values(status="active", effective_to=None)
-                .execution_options(synchronize_session=False)
-            )
-        if decision.previous_learner_status is not None:
-            await db.execute(
-                update(Learner)
-                .where(Learner.id == decision.learner_id)
-                .values(status=decision.previous_learner_status, left_on=decision.previous_left_on)
-                .execution_options(synchronize_session=False)
-            )
-        await db.execute(
-            update(PromotionDecision)
-            .where(PromotionDecision.id == decision.id)
-            .values(new_enrolment_id=None, previous_learner_status=None, previous_left_on=None)
-            .execution_options(synchronize_session=False)
-        )
-    await db.execute(
-        update(RolloverRun)
-        .where(RolloverRun.id == run.id)
-        .values(status="rolled_back", rollback_until=None, updated_at=func.greatest(func.now(), RolloverRun.updated_at))
-        .execution_options(synchronize_session=False)
-    )
-    await _audit(auth, "m86.rolloverRun.rolledBack", run.id, "status")
-    await db.refresh(run)
-    return run_out(run)

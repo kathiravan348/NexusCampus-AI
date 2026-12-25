@@ -32,7 +32,7 @@ class RolloverRunOut(Record):
     institution_id: Id
     from_academic_year_id: Id
     to_academic_year_id: Id
-    status: Literal["draft", "dry_run_ready", "running", "completed", "rolled_back", "failed"]
+    status: Literal["draft", "dry_run_ready", "running", "completed", "rolled_back", "failed", "discarded"]
     counts: RolloverCounts
     carry_forward_fees: StrictBool
     rollback_until: datetime | None
@@ -81,3 +81,33 @@ class PromotionDecisionIn(Contract):
 
     def rule_path(self) -> str | None:
         return None if _target_rule(self.action, self.to_class_group_id) else "toClassGroupId"
+
+
+class DecisionsChangeIn(PromotionDecisionIn):
+    decision_ids: Annotated[list[Id], Field(min_length=1, max_length=200)]
+
+
+class DecisionsChangedOut(Contract):
+    changed: Count
+
+
+class RolloverClassOut(Contract):
+    class_group_id: Id
+    name: str
+    counts: RolloverCounts
+
+
+class RolloverTargetOut(Contract):
+    """A class of the next year: learners of this run, learners who are there already, and its places."""
+
+    class_group_id: Id
+    name: str
+    incoming: Count
+    enrolled: Count
+    capacity: int | None
+
+
+class RolloverClassesOut(Contract):
+    classes: list[RolloverClassOut]
+    targets: list[RolloverTargetOut]
+    changed_since: Count

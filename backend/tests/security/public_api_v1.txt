@@ -215,6 +215,7 @@
 /api/v1/resume-reviews m67.placement.read
 /api/v1/risk-assessments m66.trips.read
 /api/v1/rollover-runs m86.rollover.read
+/api/v1/rollover-runs/{run_id}/classes m86.rollover.read
 /api/v1/rollover-runs/{run_id}/decisions m86.rollover.read
 /api/v1/rooms m16.timetable.read
 /api/v1/route-suggestions m52.transport.manage
