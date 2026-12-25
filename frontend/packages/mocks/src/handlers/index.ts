@@ -8,6 +8,7 @@ import { m06Handlers } from "./m06";
 import { m07Handlers } from "./m07";
 import { m08Handlers } from "./m08";
 import { m09Handlers } from "./m09";
+import { m86Handlers } from "./m86";
 import { m10Handlers } from "./m10";
 import { m11Handlers } from "./m11";
 import { m12Handlers } from "./m12";
@@ -187,6 +188,7 @@ export const handlers: HttpHandler[] = [
   ...m07Handlers,
   ...m08Handlers,
   ...m09Handlers,
+  ...m86Handlers,
   ...m10Handlers,
   ...m11Handlers,
   ...m12Handlers,

@@ -27,11 +27,19 @@ from nexus.modules.m86.service import (
 )
 
 
+async def _hold(auth: Authorized, run: RolloverRun) -> None:
+    """Locks the learners of the run and their placements, so nothing changes between the check and the write."""
+    learners = select(PromotionDecision.learner_id).where(PromotionDecision.run_id == run.id)
+    for model, key in ((Learner, Learner.id), (Enrolment, Enrolment.learner_id)):
+        await auth.ctx.db.execute(select(model.id).where(key.in_(learners)).order_by(model.id).with_for_update())
+
+
 async def confirm(auth: Authorized, run_id: str) -> RolloverRunOut:
     db = auth.ctx.db
     run = await run_at(auth, run_id, MANAGE, lock=True)
     if run.status != "dry_run_ready":
         raise conflict("status", "The dry run is not ready to confirm")
+    await _hold(auth, run)
     if await changed_since(auth, run):
         raise conflict("decisions", "Learners changed since the dry run")
     to_year = await db.get(AcademicCalendar, run.to_academic_year_id)
@@ -109,6 +117,7 @@ async def rollback(auth: Authorized, run_id: str) -> RolloverRunOut:
     run = await run_at(auth, run_id, MANAGE, lock=True)
     if run.status != "completed" or run.rollback_until is None or run.rollback_until <= datetime.now(UTC):
         raise conflict("rollbackUntil", "The roll-back window has closed")
+    await _hold(auth, run)
     if await blocked_rollback(auth, run):
         raise conflict("learners", "Learners changed after the run")
     decisions = (await db.scalars(select(PromotionDecision).where(PromotionDecision.run_id == run.id))).all()

@@ -22,6 +22,8 @@ async function openSubjects() {
 
 describe("class groups, their subjects and teachers (M15, NEX-791)", () => {
   beforeEach(() => {
+    // This test brings its own next year instead of the demo one.
+    mockDb.calendars = mockDb.calendars.filter((row) => !row.id.startsWith("cal-next"));
     (mockDb.calendars as AcademicCalendar[]).push({
       id: "cal-rv-2027",
       tenantId: TENANT.riverside,

@@ -67,6 +67,8 @@ describe("CalendarTab", () => {
   });
 
   it("copies last year's terms, shows the new year and refuses a repeated name", async () => {
+    // The demo already has a next year; here it is still to be made.
+    mockDb.calendars = mockDb.calendars.filter((row) => !row.id.startsWith("cal-next"));
     await openCalendar();
     fireEvent.click(await screen.findByRole("button", { name: "New academic year" }));
     const dialog = await screen.findByRole("dialog", { name: "New academic year" });

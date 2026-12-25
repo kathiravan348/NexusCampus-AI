@@ -5,6 +5,7 @@ import {
   useAiSettings,
   useEntitlements,
   useMe,
+  useRolloverClasses,
   useRolloverDecisions,
   useRolloverRuns,
 } from "@nexus/services";
@@ -17,6 +18,7 @@ import { Forbidden } from "../../pages/Forbidden";
 import { AssistPanel } from "../m11/AssistPanel";
 import { ChangeDecisionDialog } from "./ChangeDecisionDialog";
 import { PromotionDecisions } from "./PromotionDecisions";
+import { RolloverClasses } from "./RolloverClasses";
 import { RolloverRunList } from "./RolloverRunList";
 import { RunActions } from "./RunActions";
 import { StartRolloverDialog } from "./StartRolloverDialog";
@@ -35,7 +37,7 @@ export function RolloverPage() {
   // D84: the write flow is for `m86.rollover.manage` only; read-only viewers see the same page as before.
   const canManage = canRead && !!me.data?.permissions.includes("m86.rollover.manage");
   const [starting, setStarting] = useState(false);
-  const [changing, setChanging] = useState<PromotionDecision | null>(null);
+  const [changing, setChanging] = useState<readonly PromotionDecision[]>([]);
   const canAsk =
     canRead &&
     online &&
@@ -51,7 +53,9 @@ export function RolloverPage() {
   const selected = items.find((run) => run.id === requested) ?? items[0];
   const selectedId =
     canRead && !forbidden(me.error) && !forbidden(runs.error) ? selected?.id : undefined;
-  const decisions = useRolloverDecisions(selectedId ?? null);
+  const classes = useRolloverClasses(selectedId ?? null);
+  const classGroupId = params.get("class") ?? "";
+  const decisions = useRolloverDecisions(selectedId ?? null, classGroupId);
   const filter = PromotionActionSchema.safeParse(params.get("action"));
 
   useEffect(() => {
@@ -71,8 +75,9 @@ export function RolloverPage() {
     return <Forbidden />;
   }
 
-  const change = (key: "run" | "action", value: string) => {
+  const change = (key: "run" | "action" | "class", value: string) => {
     const next = new URLSearchParams(params);
+    if (key === "run") next.delete("class");
     if (value) next.set(key, value);
     else next.delete(key);
     setParams(next);
@@ -133,9 +138,25 @@ export function RolloverPage() {
             selectedId={selected.id}
             onSelect={(id) => change("run", id)}
           />
-          {canManage && <RunActions run={selected} online={online} />}
+          {canManage && (
+            <RunActions
+              key={selected.id}
+              run={selected}
+              online={online}
+              changedSince={classes.data?.changedSince}
+            />
+          )}
+          {classes.data && (
+            <RolloverClasses
+              data={classes.data}
+              classGroupId={classGroupId}
+              onSelect={(id) => change("class", id)}
+            />
+          )}
           {decisions.data ? (
             <PromotionDecisions
+              key={`${selected.id}:${classGroupId}`}
+              total={decisions.data.total}
               decisions={decisions.data.items}
               action={filter.success ? filter.data : ""}
               onAction={(value) => change("action", value)}
@@ -160,8 +181,8 @@ export function RolloverPage() {
       {canManage && selected && (
         <ChangeDecisionDialog
           run={selected}
-          decision={changing}
-          onClose={() => setChanging(null)}
+          decisions={changing}
+          onClose={() => setChanging([])}
           online={online}
         />
       )}

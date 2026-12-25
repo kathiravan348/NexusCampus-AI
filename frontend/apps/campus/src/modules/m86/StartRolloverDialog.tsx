@@ -2,6 +2,7 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import { ApiRequestError, useCalendars, useStartRollover, useTenant } from "@nexus/services";
 import { Button, Checkbox, Modal, Select, useToast } from "@nexus/ui-core";
 import { useEffect, useState } from "react";
+import { yearPair } from "./dates";
 
 interface Props {
   readonly open: boolean;
@@ -37,8 +38,9 @@ export function StartRolloverDialog({ open, onOpenChange, online, onStarted }: P
     setInstitutionId((current) => current || firstInstitution);
   }, [open, firstInstitution]);
 
-  const firstYear = years[0]?.id ?? "";
-  const secondYear = years[1]?.id ?? "";
+  const proposed = yearPair(years);
+  const firstYear = proposed.from?.id ?? "";
+  const secondYear = proposed.to?.id ?? "";
   useEffect(() => {
     if (!open) return;
     setFromYear((current) => current || firstYear);
@@ -56,6 +58,11 @@ export function StartRolloverDialog({ open, onOpenChange, online, onStarted }: P
     }
     if (fromYear === toYear) {
       setErrors({ toAcademicYearId: "m86.start.sameYear" });
+      return;
+    }
+    const startOf = (id: string) => years.find((row) => row.id === id)?.startsOn ?? "";
+    if (startOf(fromYear) >= startOf(toYear)) {
+      setErrors({ toAcademicYearId: "m86.start.laterYear" });
       return;
     }
     setErrors({});
@@ -80,7 +87,8 @@ export function StartRolloverDialog({ open, onOpenChange, online, onStarted }: P
             detail.path === "fromAcademicYearId" ||
             detail.path === "toAcademicYearId"
           ) {
-            next[detail.path] = "common.required";
+            next[detail.path] =
+              detail.path === "toAcademicYearId" ? "m86.start.laterYear" : "common.required";
           }
         }
         setErrors(Object.keys(next).length ? next : { root: "m86.actionFailed" });

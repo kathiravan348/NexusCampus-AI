@@ -8,11 +8,14 @@ import {
   ImportJobSchema,
   ImportRowIssueSchema,
   PAGE_SIZE_MAX,
+  DecisionsChangedSchema,
   PromotionDecisionSchema,
+  RolloverClassesSchema,
   RolloverRunSchema,
   pageSchema,
   type ImportJob,
   type ImportJobInput,
+  type DecisionsChangeInput,
   type PromotionDecision,
   type PromotionDecisionInput,
   type RolloverRun,
@@ -126,14 +129,29 @@ export function useRolloverRuns() {
   );
 }
 
-export function useRolloverDecisions(runId: string | null) {
+export function useRolloverDecisions(runId: string | null, classGroupId = "") {
   return useScopedQuery(
-    (s) => queryKeys.m86.rolloverDecisions(s, runId),
+    (s) => queryKeys.m86.rolloverDecisions(s, runId, classGroupId),
     (c, signal) =>
       c.get(
         `/rollover-runs/${encodeURIComponent(runId ?? "")}/decisions`,
         PromotionDecisionPage,
-        all,
+        classGroupId ? { ...all, classGroupId } : all,
+        { signal },
+      ),
+    runId !== null,
+  );
+}
+
+/** A run by class, the places of the next year and what changed since the dry run (NEX-815). */
+export function useRolloverClasses(runId: string | null) {
+  return useScopedQuery(
+    (s) => queryKeys.m86.rolloverClasses(s, runId),
+    (c, signal) =>
+      c.get(
+        `/rollover-runs/${encodeURIComponent(runId ?? "")}/classes`,
+        RolloverClassesSchema,
+        undefined,
         { signal },
       ),
     runId !== null,
@@ -180,27 +198,36 @@ export function useChangeDecision(runId: string) {
   });
 }
 
-function useRunAction(action: "confirm" | "rollback") {
+/** Changes many learners of a dry run together: all or none (NEX-815). */
+export function useChangeDecisions(runId: string) {
   const { client } = useServices();
   const invalidate = useInvalidateRollover();
-  return useMutation<RolloverRun, Error, string>({
-    mutationFn: (runId) =>
+  return useMutation<{ changed: number }, Error, DecisionsChangeInput>({
+    mutationFn: (body) =>
       client.send(
         "POST",
-        `/rollover-runs/${encodeURIComponent(runId)}/${action}`,
-        {},
-        RolloverRunSchema,
+        `/rollover-runs/${encodeURIComponent(runId)}/decisions/change`,
+        body,
+        DecisionsChangedSchema,
       ),
     onSuccess: invalidate,
   });
 }
 
-/** Applies a ready dry run (M86, D84): enrolments move, roll back stays possible for 14 days. */
-export function useConfirmRollover() {
-  return useRunAction("confirm");
-}
+export type RolloverStep = "refresh" | "discard" | "confirm" | "rollback";
 
-/** Reverses a completed run inside its roll-back window (M86, D84). */
-export function useRollBackRollover() {
-  return useRunAction("rollback");
+/** Updates, discards, applies or reverses a run (M86; D84, D324). A refused step loads the run again. */
+export function useRolloverStep() {
+  const { client } = useServices();
+  const invalidate = useInvalidateRollover();
+  return useMutation<RolloverRun, Error, { runId: string; step: RolloverStep }>({
+    mutationFn: ({ runId, step }) =>
+      client.send(
+        "POST",
+        `/rollover-runs/${encodeURIComponent(runId)}/${step}`,
+        {},
+        RolloverRunSchema,
+      ),
+    onSettled: invalidate,
+  });
 }

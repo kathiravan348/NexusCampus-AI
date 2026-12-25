@@ -1,5 +1,11 @@
-import type { CertificateContent, FinancialYear } from "@nexus/contracts";
+import type {
+  CertificateContent,
+  FinancialYear,
+  LearnerStatus,
+  PromotionAction,
+} from "@nexus/contracts";
 import * as F from "./fixtures";
+import { nextYearCalendars } from "./fixtures/stage3-data";
 import { ALUMNI, ALUMNI_EVENTS, ENDOWMENT_FUNDS } from "./fixtures/alumni";
 import { APPEAL_DRAFTS, CAMPAIGNS, DONATIONS, DONOR_SEGMENTS } from "./fixtures/alumni-2";
 import { CAMPUS_EVENTS, CLUBS, CLUB_MEMBERSHIPS } from "./fixtures/activities";
@@ -81,7 +87,8 @@ function createDb() {
     >,
     campuses: clone(F.CAMPUSES),
     typeProfiles: clone(F.INSTITUTION_TYPE_PROFILES),
-    calendars: clone(F.ACADEMIC_CALENDARS),
+    /** With the next year, so that the year-end can be tried (NEX-815). */
+    calendars: clone([...F.ACADEMIC_CALENDARS, ...nextYearCalendars()]),
     people: clone(F.PEOPLE),
     roleProfiles: clone(F.ROLE_PROFILES),
     guardianLinks: clone(F.GUARDIAN_LINKS),
@@ -183,6 +190,15 @@ function createDb() {
     revaluationRequests: clone(F.REVALUATION_REQUESTS),
     reportCards: clone(F.REPORT_CARDS),
     issuedDocuments: clone(F.ISSUED_DOCUMENTS),
+    /** What each confirmed year-end run moved, for its roll-back (NEX-815). */
+    rolloverMoves: [] as {
+      runId: string;
+      learnerId: string;
+      oldId: string;
+      newId: string | null;
+      action: PromotionAction;
+      status: LearnerStatus;
+    }[],
     /** Facts of the certificates made in this demo (NEX-814). */
     certificateContents: [] as { documentId: string; content: CertificateContent }[],
     messageThreads: clone(F.MESSAGE_THREADS),

@@ -18,6 +18,7 @@ const statusLabels: Record<RolloverRun["status"], MessageKey> = {
   completed: "m86.status.completed",
   rolled_back: "m86.status.rolledBack",
   failed: "m86.status.failed",
+  discarded: "m86.status.discarded",
 };
 
 interface Props {

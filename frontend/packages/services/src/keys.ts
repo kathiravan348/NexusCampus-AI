@@ -602,8 +602,10 @@ export const queryKeys = {
   },
   m86: {
     rolloverRuns: (s: KeyScope) => scoped(s, "m86", "rollover-runs"),
-    rolloverDecisions: (s: KeyScope, runId: string | null) =>
-      scoped(s, "m86", "rollover-runs", runId, "decisions"),
+    rolloverDecisions: (s: KeyScope, runId: string | null, classGroupId: string) =>
+      scoped(s, "m86", "rollover-runs", runId, "decisions", classGroupId),
+    rolloverClasses: (s: KeyScope, runId: string | null) =>
+      scoped(s, "m86", "rollover-runs", runId, "classes"),
   },
   m87: {
     aidSponsors: (s: KeyScope) => scoped(s, "m87", "aid-sponsors"),

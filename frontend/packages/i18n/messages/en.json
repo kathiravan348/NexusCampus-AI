@@ -10851,6 +10851,122 @@
     "message": "Age eligibility",
     "description": "Reason a learner stays in the level."
   },
+  "m86.status.discarded": {
+    "message": "Discarded",
+    "description": "Status of a dry run that staff threw away."
+  },
+  "m86.classes.heading": {
+    "message": "Classes in this run",
+    "description": "Heading above the two class tables of a year-end run."
+  },
+  "m86.classes.current": {
+    "message": "This year: what happens to each class",
+    "description": "Caption of the table with learner counts per current class."
+  },
+  "m86.classes.next": {
+    "message": "Next year: how full each class gets",
+    "description": "Caption of the table with places per class of the next year."
+  },
+  "m86.classes.incoming": {
+    "message": "Coming from this run",
+    "description": "Column: learners this run places in the class."
+  },
+  "m86.classes.enrolled": {
+    "message": "Already there",
+    "description": "Column: learners who are in the class without this run."
+  },
+  "m86.classes.places": {
+    "message": "Places left",
+    "description": "Column: capacity minus learners in the class."
+  },
+  "m86.classes.noLimit": {
+    "message": "No limit",
+    "description": "Shown when a class has no capacity set."
+  },
+  "m86.classes.noNext": {
+    "message": "The next year has no classes yet. Add them under Academic structure, then update the dry run.",
+    "description": "Shown when no class exists in the next academic year."
+  },
+  "m86.classes.over": {
+    "message": "{count, number} too many",
+    "description": "Badge when more learners come than the class has places."
+  },
+  "m86.classes.show": {
+    "message": "Show learners of",
+    "description": "Label of the list that picks one class or all classes."
+  },
+  "m86.classes.all": {
+    "message": "All classes",
+    "description": "Choice that shows the learners of every class."
+  },
+  "m86.decision.more": {
+    "message": "{shown, number} of {total, number} learners are shown. Choose a class to see the others.",
+    "description": "Shown when the run has more learners than one list can hold."
+  },
+  "m86.start.laterYear": {
+    "message": "Choose a year that starts after the first one.",
+    "description": "Error when the next academic year does not start later."
+  },
+  "m86.confirm.stale": {
+    "message": "Learners changed since the dry run. Update it, check the changes, then confirm.",
+    "description": "Error when a year-end run is confirmed with old data."
+  },
+  "m86.confirm.early": {
+    "message": "This academic year has not ended yet. Learners leave their current class as soon as you confirm.",
+    "description": "Warning before confirming while the old year still runs."
+  },
+  "m86.refresh.open": {
+    "message": "Update dry run",
+    "description": "Button that plans the dry run again with today's data."
+  },
+  "m86.refresh.done": {
+    "message": "Dry run updated. Changes made by staff were kept.",
+    "description": "Success message after a dry run was planned again."
+  },
+  "m86.refresh.needed": {
+    "message": "{count, plural, one {# learner} other {# learners}} changed since this dry run. Update it before you confirm.",
+    "description": "Notice above the run buttons when the dry run is out of date."
+  },
+  "m86.discard.open": {
+    "message": "Discard dry run",
+    "description": "Button that throws a dry run away."
+  },
+  "m86.discard.description": {
+    "message": "No learner moves. The decisions of this dry run can no longer be used, and you can start a new one.",
+    "description": "Explains what discarding a dry run does."
+  },
+  "m86.discard.done": {
+    "message": "Dry run discarded.",
+    "description": "Success message after a dry run was thrown away."
+  },
+  "m86.rollback.changed": {
+    "message": "Some learners were changed after this rollover, so it can no longer be rolled back as a whole. Correct those learners one by one.",
+    "description": "Error when later changes block the roll-back."
+  },
+  "m86.rollback.closed": {
+    "message": "The time to roll back has ended.",
+    "description": "Error when the 14 days are over."
+  },
+  "m86.rollback.daysLeft": {
+    "message": "{count, plural, one {# day} other {# days}} left to roll back.",
+    "description": "Days that remain to undo a completed run."
+  },
+  "m86.change.many": {
+    "message": "Change {count, number} decisions",
+    "description": "Title of the dialog that changes many learners together."
+  },
+  "m86.change.selected": {
+    "message": "Change selected ({count, number})",
+    "description": "Button that changes the ticked learners together."
+  },
+  "m86.change.selectAll": {
+    "message": "Select all shown",
+    "description": "Checkbox that ticks every learner in the list."
+  },
+  "m86.promotion.placementChanged": {
+    "message": "No longer in this class",
+    "description": "Reason: the learner left the class after the dry run."
+  },
   "m86.permission.rolloverRead": {
     "message": "View year-end rollover",
     "description": "Permission description: View year-end rollover runs and promotion decisions."

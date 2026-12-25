@@ -2984,6 +2984,10 @@
     "valid": true
   },
   {
+    "text": "All classes",
+    "valid": true
+  },
+  {
     "text": "All contrast pairs meet WCAG 2.2 AA requirements.",
     "valid": true
   },
@@ -5492,6 +5496,10 @@
     "valid": true
   },
   {
+    "text": "Change selected ({count, number})",
+    "valid": true
+  },
+  {
     "text": "Change status",
     "valid": true
   },
@@ -5517,6 +5525,10 @@
   },
   {
     "text": "Change weights",
+    "valid": true
+  },
+  {
+    "text": "Change {count, number} decisions",
     "valid": true
   },
   {
@@ -6288,6 +6300,10 @@
     "valid": true
   },
   {
+    "text": "Choose a year that starts after the first one.",
+    "valid": true
+  },
+  {
     "text": "Choose active accounts for all lines.",
     "valid": true
   },
@@ -6616,6 +6632,10 @@
     "valid": true
   },
   {
+    "text": "Classes in this run",
+    "valid": true
+  },
+  {
     "text": "Classes, fees and exams all need an academic year. Start here.",
     "valid": true
   },
@@ -6933,6 +6953,10 @@
   },
   {
     "text": "Comfortable",
+    "valid": true
+  },
+  {
+    "text": "Coming from this run",
     "valid": true
   },
   {
@@ -8860,6 +8884,10 @@
     "valid": true
   },
   {
+    "text": "Discard dry run",
+    "valid": true
+  },
+  {
     "text": "Discard this bundle? It will never be sent.",
     "valid": true
   },
@@ -9300,11 +9328,19 @@
     "valid": true
   },
   {
+    "text": "Dry run discarded.",
+    "valid": true
+  },
+  {
     "text": "Dry run ready",
     "valid": true
   },
   {
     "text": "Dry run ready. Check the decisions before you confirm.",
+    "valid": true
+  },
+  {
+    "text": "Dry run updated. Changes made by staff were kept.",
     "valid": true
   },
   {
@@ -14664,6 +14700,10 @@
     "valid": true
   },
   {
+    "text": "Learners changed since the dry run. Update it, check the changes, then confirm.",
+    "valid": true
+  },
+  {
     "text": "Learners could not be loaded.",
     "valid": true
   },
@@ -16944,6 +16984,10 @@
     "valid": true
   },
   {
+    "text": "Next year: how full each class gets",
+    "valid": true
+  },
+  {
     "text": "Next: {time}",
     "valid": true
   },
@@ -17860,6 +17904,10 @@
     "valid": true
   },
   {
+    "text": "No learner moves. The decisions of this dry run can no longer be used, and you can start a new one.",
+    "valid": true
+  },
+  {
     "text": "No learners are assigned to this route for the trip date",
     "valid": true
   },
@@ -17917,6 +17965,10 @@
   },
   {
     "text": "No logbook entries to show",
+    "valid": true
+  },
+  {
+    "text": "No longer in this class",
     "valid": true
   },
   {
@@ -20877,6 +20929,10 @@
   },
   {
     "text": "Placement drive",
+    "valid": true
+  },
+  {
+    "text": "Places left",
     "valid": true
   },
   {
@@ -25096,6 +25152,10 @@
     "valid": true
   },
   {
+    "text": "Select all shown",
+    "valid": true
+  },
+  {
     "text": "Select an active faculty mentor",
     "valid": true
   },
@@ -25672,6 +25732,10 @@
     "valid": true
   },
   {
+    "text": "Show learners of",
+    "valid": true
+  },
+  {
     "text": "Show lines",
     "valid": true
   },
@@ -25965,6 +26029,10 @@
   },
   {
     "text": "Some file or outcome choices could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Some learners were changed after this rollover, so it can no longer be rolled back as a whole. Correct those learners one by one.",
     "valid": true
   },
   {
@@ -27856,6 +27924,10 @@
     "valid": true
   },
   {
+    "text": "The next year has no classes yet. Add them under Academic structure, then update the dry run.",
+    "valid": true
+  },
+  {
     "text": "The old one stops working at once. The other system needs the new one.",
     "valid": true
   },
@@ -28060,6 +28132,10 @@
     "valid": true
   },
   {
+    "text": "The time to roll back has ended.",
+    "valid": true
+  },
+  {
     "text": "The timetable slot could not be added. Check your entries and try again.",
     "valid": true
   },
@@ -28177,6 +28253,10 @@
   },
   {
     "text": "This academic year already has an exam with this name.",
+    "valid": true
+  },
+  {
+    "text": "This academic year has not ended yet. Learners leave their current class as soon as you confirm.",
     "valid": true
   },
   {
@@ -28889,6 +28969,10 @@
   },
   {
     "text": "This year has not ended yet. You can close it after its last day.",
+    "valid": true
+  },
+  {
+    "text": "This year: what happens to each class",
     "valid": true
   },
   {
@@ -29629,6 +29713,10 @@
   },
   {
     "text": "Update club details, leaders or active status.",
+    "valid": true
+  },
+  {
+    "text": "Update dry run",
     "valid": true
   },
   {
@@ -32412,6 +32500,26 @@
     "valid": true
   },
   {
+    "text": "{count, number} too many",
+    "valid": true
+  },
+  {
+    "text": "{count, number} अधिक",
+    "valid": true
+  },
+  {
+    "text": "{count, number} निर्णय बदलें",
+    "valid": true
+  },
+  {
+    "text": "{count, number} பேர் அதிகம்",
+    "valid": true
+  },
+  {
+    "text": "{count, number} முடிவுகளை மாற்று",
+    "valid": true
+  },
+  {
     "text": "{count, plural, =0 {Add} one {Add # item} other {Add # items}}",
     "valid": true
   },
@@ -32584,6 +32692,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# day} other {# days}} left to roll back.",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# draft card made} other {# draft cards made}}",
     "valid": true
   },
@@ -32633,6 +32745,10 @@
   },
   {
     "text": "{count, plural, one {# learner} other {# learners}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# learner} other {# learners}} changed since this dry run. Update it before you confirm.",
     "valid": true
   },
   {
@@ -35660,6 +35776,10 @@
     "valid": true
   },
   {
+    "text": "{shown, number} of {total, number} learners are shown. Choose a class to see the others.",
+    "valid": true
+  },
+  {
     "text": "{signed} {kind}",
     "valid": true
   },
@@ -35972,6 +36092,10 @@
     "valid": true
   },
   {
+    "text": "{total, number} में से {shown, number} शिक्षार्थी दिख रहे हैं। बाकी देखने के लिए कक्षा चुनें।",
+    "valid": true
+  },
+  {
     "text": "{total, number} में से {start, number}–{end, number} दिखाए जा रहे हैं",
     "valid": true
   },
@@ -35985,6 +36109,10 @@
   },
   {
     "text": "{total, number} இல் {start, number}–{end, number} காட்டப்படுகிறது",
+    "valid": true
+  },
+  {
+    "text": "{total, number} கற்பவர்களில் {shown, number} பேர் காட்டப்படுகிறார்கள். மற்றவர்களைப் பார்க்க ஒரு வகுப்பைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -36528,6 +36656,10 @@
     "valid": true
   },
   {
+    "text": "अगला वर्ष: प्रत्येक कक्षा कितनी भरेगी",
+    "valid": true
+  },
+  {
     "text": "अगला: {time}",
     "valid": true
   },
@@ -36569,6 +36701,10 @@
   },
   {
     "text": "अगले वर्ष के प्रारंभिक शेष इन राशियों से अलग हैं।",
+    "valid": true
+  },
+  {
+    "text": "अगले वर्ष में अभी कोई कक्षा नहीं है। उन्हें शैक्षणिक संरचना में जोड़ें, फिर ड्राई रन अपडेट करें।",
     "valid": true
   },
   {
@@ -37461,6 +37597,10 @@
   },
   {
     "text": "अप्रत्यक्ष खर्च",
+    "valid": true
+  },
+  {
+    "text": "अब इस कक्षा में नहीं",
     "valid": true
   },
   {
@@ -40180,6 +40320,10 @@
     "valid": true
   },
   {
+    "text": "इस कक्षा के शिक्षार्थी दिखाएँ",
+    "valid": true
+  },
+  {
     "text": "इस कक्षा के सभी दिखाए गए मसौदे प्रकाशित करें? परिवार नए समय देख सकेंगे।",
     "valid": true
   },
@@ -40376,6 +40520,10 @@
     "valid": true
   },
   {
+    "text": "इस ड्राई रन के बाद {count, plural, one {# शिक्षार्थी} other {# शिक्षार्थियों}} में बदलाव हुआ है। पुष्टि से पहले इसे अपडेट करें।",
+    "valid": true
+  },
+  {
     "text": "इस ढाँचे में अभी कोई अधिगम परिणाम नहीं है।",
     "valid": true
   },
@@ -40501,6 +40649,14 @@
   },
   {
     "text": "इस प्रकार दिखेगा: {amount}",
+    "valid": true
+  },
+  {
+    "text": "इस प्रक्रिया की कक्षाएँ",
+    "valid": true
+  },
+  {
+    "text": "इस प्रक्रिया से आने वाले",
     "valid": true
   },
   {
@@ -40721,6 +40877,10 @@
   },
   {
     "text": "इस रोजगार की स्थिति इस तरह नहीं बदली जा सकती। पृष्ठ ताज़ा कर वर्तमान स्थिति जाँचें।",
+    "valid": true
+  },
+  {
+    "text": "इस रोलओवर के बाद कुछ शिक्षार्थियों में बदलाव हुआ है, इसलिए इसे पूरा वापस नहीं लिया जा सकता। उन शिक्षार्थियों को एक-एक करके ठीक करें।",
     "valid": true
   },
   {
@@ -42297,6 +42457,10 @@
   },
   {
     "text": "ऐप रिलीज़ सबमिट करें",
+    "valid": true
+  },
+  {
+    "text": "ऐसा वर्ष चुनें जो पहले वर्ष के बाद शुरू हो।",
     "valid": true
   },
   {
@@ -43973,6 +44137,10 @@
   },
   {
     "text": "किसी शिक्षार्थी का इसी समय दूसरा परीक्षा पत्र है।",
+    "valid": true
+  },
+  {
+    "text": "किसी शिक्षार्थी की कक्षा नहीं बदलेगी। इस ड्राई रन के निर्णय फिर उपयोग नहीं हो सकेंगे और आप नया शुरू कर सकते हैं।",
     "valid": true
   },
   {
@@ -46688,6 +46856,10 @@
     "valid": true
   },
   {
+    "text": "चुने हुए बदलें ({count, number})",
+    "valid": true
+  },
+  {
     "text": "चुनें कि Nexus Assist चालू हो या नहीं, यह कहाँ मदद कर सकता है और डिफ़ॉल्ट रूप से किस गुणवत्ता का उत्तर दे।",
     "valid": true
   },
@@ -48188,7 +48360,27 @@
     "valid": true
   },
   {
+    "text": "ड्राई रन अपडेट करें",
+    "valid": true
+  },
+  {
+    "text": "ड्राई रन अपडेट हुआ। कर्मचारियों के बदलाव रखे गए।",
+    "valid": true
+  },
+  {
+    "text": "ड्राई रन के बाद शिक्षार्थियों में बदलाव हुआ है। इसे अपडेट करें, बदलाव जाँचें, फिर पुष्टि करें।",
+    "valid": true
+  },
+  {
     "text": "ड्राई रन तैयार है। पुष्टि से पहले निर्णय जाँच लें।",
+    "valid": true
+  },
+  {
+    "text": "ड्राई रन रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "ड्राई रन रद्द किया गया।",
     "valid": true
   },
   {
@@ -48669,6 +48861,10 @@
   },
   {
     "text": "दान वापसी की पुष्टि करें।",
+    "valid": true
+  },
+  {
+    "text": "दिख रहे सभी चुनें",
     "valid": true
   },
   {
@@ -54064,6 +54260,10 @@
     "valid": true
   },
   {
+    "text": "बची हुई सीटें",
+    "valid": true
+  },
+  {
     "text": "बच्चा",
     "valid": true
   },
@@ -57208,6 +57408,10 @@
     "valid": true
   },
   {
+    "text": "यह वर्ष: प्रत्येक कक्षा का क्या होगा",
+    "valid": true
+  },
+  {
     "text": "यह वही डिवाइस है जिसका आप अभी उपयोग कर रहे हैं। आप साइन आउट हो जाएँगे और इसका डेटा हटा दिया जाएगा।",
     "valid": true
   },
@@ -57273,6 +57477,10 @@
   },
   {
     "text": "यह शुल्क शीर्ष दो बार इस्तेमाल हुआ है।",
+    "valid": true
+  },
+  {
+    "text": "यह शैक्षणिक वर्ष अभी समाप्त नहीं हुआ है। पुष्टि करते ही शिक्षार्थी अपनी वर्तमान कक्षा से हट जाएँगे।",
     "valid": true
   },
   {
@@ -59125,6 +59333,14 @@
   },
   {
     "text": "वापस लें",
+    "valid": true
+  },
+  {
+    "text": "वापस लेने का समय समाप्त हो गया है।",
+    "valid": true
+  },
+  {
+    "text": "वापस लेने के लिए {count, plural, one {# दिन} other {# दिन}} बाकी।",
     "valid": true
   },
   {
@@ -61993,6 +62209,10 @@
   },
   {
     "text": "सभी कक्षा समूह",
+    "valid": true
+  },
+  {
+    "text": "सभी कक्षाएँ",
     "valid": true
   },
   {
@@ -65352,11 +65572,19 @@
     "valid": true
   },
   {
+    "text": "அடுத்த ஆண்டில் இன்னும் வகுப்புகள் இல்லை. கல்விக் கட்டமைப்பில் அவற்றைச் சேர்த்து, பிறகு சோதனை ஓட்டத்தைப் புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "அடுத்த ஆண்டில் தொடக்க இருப்புகள் ஏற்கெனவே உள்ளன. அவை இவற்றுக்குச் சமமாக இருக்க வேண்டும்.",
     "valid": true
   },
   {
     "text": "அடுத்த ஆண்டு வகுப்பு",
+    "valid": true
+  },
+  {
+    "text": "அடுத்த ஆண்டு: ஒவ்வொரு வகுப்பும் எவ்வளவு நிரம்பும்",
     "valid": true
   },
   {
@@ -68772,6 +69000,14 @@
     "valid": true
   },
   {
+    "text": "இந்த ஆண்டு மாற்றத்துக்குப் பிறகு சில கற்பவர்கள் மாற்றப்பட்டுள்ளனர்; எனவே முழுவதையும் திரும்பப் பெற முடியாது. அந்தக் கற்பவர்களை ஒவ்வொருவராகச் சரிசெய்யவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த ஆண்டு: ஒவ்வொரு வகுப்புக்கும் என்ன ஆகும்",
+    "valid": true
+  },
+  {
     "text": "இந்த ஆண்டுக்கு ஏற்கனவே ஒரு ஆண்டு மாற்ற ஓட்டம் திறந்துள்ளது.",
     "valid": true
   },
@@ -69308,6 +69544,10 @@
     "valid": true
   },
   {
+    "text": "இந்த வகுப்பின் கற்பவர்களைக் காட்டு",
+    "valid": true
+  },
+  {
     "text": "இந்த வகுப்பில் இன்னும் பாடங்கள் இல்லை.",
     "valid": true
   },
@@ -69664,6 +69904,10 @@
     "valid": true
   },
   {
+    "text": "இந்தக் கல்வியாண்டு இன்னும் முடியவில்லை. நீங்கள் உறுதிசெய்தவுடன் கற்பவர்கள் தற்போதைய வகுப்பிலிருந்து விலகுவார்கள்.",
+    "valid": true
+  },
+  {
     "text": "இந்தக் கல்வியாண்டுக்கு",
     "valid": true
   },
@@ -69912,6 +70156,14 @@
     "valid": true
   },
   {
+    "text": "இந்தச் செயலாக்கத்தின் வகுப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் செயலாக்கத்தில் வருபவர்கள்",
+    "valid": true
+  },
+  {
     "text": "இந்தச் செயலில் உள்ள நிகழ்விற்காகத் தேர்ந்தெடுத்த வழிகள் மற்றும் குழுக்களுக்கு அறிவிப்பை அனுப்பவும்.",
     "valid": true
   },
@@ -69961,6 +70213,10 @@
   },
   {
     "text": "இந்தச் சொத்தை அகற்றப்பட்டதாகச் சேமிக்கவா? அதன் நிலை இறுதியானது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் சோதனை ஓட்டத்துக்குப் பிறகு {count, plural, one {# கற்பவர்} other {# கற்பவர்கள்}} மாறியுள்ளனர். உறுதிசெய்வதற்கு முன் புதுப்பிக்கவும்.",
     "valid": true
   },
   {
@@ -70409,6 +70665,10 @@
   },
   {
     "text": "இந்தியா (IN)",
+    "valid": true
+  },
+  {
+    "text": "இனி இந்த வகுப்பில் இல்லை",
     "valid": true
   },
   {
@@ -73172,6 +73432,10 @@
     "valid": true
   },
   {
+    "text": "எந்தக் கற்பவரும் மாறமாட்டார். இந்தச் சோதனை ஓட்டத்தின் முடிவுகளை இனி பயன்படுத்த முடியாது; புதிதாக ஒன்றைத் தொடங்கலாம்.",
+    "valid": true
+  },
+  {
     "text": "எந்தச் சேவையும் இணைக்கப்படவில்லை.",
     "valid": true
   },
@@ -73273,6 +73537,10 @@
   },
   {
     "text": "எல்லா நிலைகளும்",
+    "valid": true
+  },
+  {
+    "text": "எல்லா வகுப்புகளும்",
     "valid": true
   },
   {
@@ -73433,6 +73701,10 @@
   },
   {
     "text": "ஏற்கனவே உள்ளது",
+    "valid": true
+  },
+  {
+    "text": "ஏற்கனவே உள்ளவர்கள்",
     "valid": true
   },
   {
@@ -75873,6 +76145,10 @@
   },
   {
     "text": "காட்ட மதிப்பெண் மாற்றங்கள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "காட்டப்படும் அனைவரையும் தேர்ந்தெடு",
     "valid": true
   },
   {
@@ -79724,11 +80000,31 @@
     "valid": true
   },
   {
+    "text": "சோதனை ஓட்டத்துக்குப் பிறகு கற்பவர்கள் மாறியுள்ளனர். அதைப் புதுப்பித்து, மாற்றங்களைச் சரிபார்த்து, பிறகு உறுதிசெய்யவும்.",
+    "valid": true
+  },
+  {
+    "text": "சோதனை ஓட்டத்தை நிராகரி",
+    "valid": true
+  },
+  {
     "text": "சோதனை ஓட்டத்தைத் தொடங்கு",
     "valid": true
   },
   {
+    "text": "சோதனை ஓட்டத்தைப் புதுப்பி",
+    "valid": true
+  },
+  {
     "text": "சோதனை ஓட்டம் தயார். உறுதிசெய்வதற்கு முன் முடிவுகளைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "சோதனை ஓட்டம் நிராகரிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "சோதனை ஓட்டம் புதுப்பிக்கப்பட்டது. பணியாளர் செய்த மாற்றங்கள் அப்படியே உள்ளன.",
     "valid": true
   },
   {
@@ -81028,6 +81324,10 @@
     "valid": true
   },
   {
+    "text": "திரும்பப் பெற இன்னும் {count, plural, one {# நாள்} other {# நாட்கள்}} உள்ளன.",
+    "valid": true
+  },
+  {
     "text": "திரும்பப் பெற இயலாதது",
     "valid": true
   },
@@ -81061,6 +81361,10 @@
   },
   {
     "text": "திரும்பப் பெறும் காலக்கெடு",
+    "valid": true
+  },
+  {
+    "text": "திரும்பப் பெறுவதற்கான காலம் முடிந்துவிட்டது.",
     "valid": true
   },
   {
@@ -81545,6 +81849,10 @@
   },
   {
     "text": "தேர்ந்தெடுத்த வளாகம் இந்த நிறுவனத்திற்குச் செல்லாது.",
+    "valid": true
+  },
+  {
+    "text": "தேர்ந்தெடுத்தவற்றை மாற்று ({count, number})",
     "valid": true
   },
   {
@@ -89528,6 +89836,10 @@
     "valid": true
   },
   {
+    "text": "மீதமுள்ள இடங்கள்",
+    "valid": true
+  },
+  {
     "text": "மீதமுள்ள நேரம்: {minutes} நிமி {seconds} வி",
     "valid": true
   },
@@ -90145,6 +90457,10 @@
   },
   {
     "text": "முதல் (%)",
+    "valid": true
+  },
+  {
+    "text": "முதல் ஆண்டுக்குப் பிறகு தொடங்கும் ஆண்டைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
