@@ -1,15 +1,25 @@
 """Guarded M16 timetable endpoints (order, errors and visibility as `m16.ts`)."""
 
-from typing import Annotated
+from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Body, Depends, Query, Request
 from sqlalchemy import select
 
+from nexus.core.bodies import parse_body
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m15.service import read_page
+from nexus.modules.m16 import setup
 from nexus.modules.m16.models import BellSchedule, Room
-from nexus.modules.m16.schemas import BellScheduleOut, RoomOut, TeacherLoadOut, TimetableSlotIn, TimetableSlotOut
+from nexus.modules.m16.schemas import (
+    BellScheduleIn,
+    BellScheduleOut,
+    RoomIn,
+    RoomOut,
+    TeacherLoadOut,
+    TimetableSlotIn,
+    TimetableSlotOut,
+)
 from nexus.modules.m16.service import create_slot, parse_slot, slot_page, teacher_loads
 
 router = APIRouter(prefix="/api/v1", tags=["m16 timetable"])
@@ -65,3 +75,16 @@ async def teacher_load(
     auth: StaffReader, page: Paging, academic_year_id: Annotated[str | None, Query(alias="academicYearId")] = None
 ) -> Page[TeacherLoadOut]:
     return await teacher_loads(auth, page, _param(academic_year_id))
+
+
+Setup = Annotated[Authorized, Depends(require("m16.timetable.manage", "M16", people_only=True), scope="function")]
+
+
+@router.post("/rooms", status_code=201)
+async def add_room(auth: Setup, body: Annotated[Any, Body()]) -> RoomOut:
+    return await setup.room(auth, parse_body(RoomIn, body))
+
+
+@router.post("/bell-schedules", status_code=201)
+async def add_bells(auth: Setup, body: Annotated[Any, Body()]) -> BellScheduleOut:
+    return await setup.bells(auth, parse_body(BellScheduleIn, body))

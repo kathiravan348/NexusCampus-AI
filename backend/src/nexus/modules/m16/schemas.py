@@ -26,13 +26,18 @@ class Timestamped(Record):
         return self
 
 
-class RoomOut(Timestamped):
+class RoomIn(Contract):
+    model_config = ConfigDict(validate_by_name=False, validate_by_alias=True)
     institution_id: Id
     campus_id: Id | None
     code: Code
     name: Name
     kind: RoomKind
     capacity: Annotated[StrictInt, Field(ge=1, le=5000)] | None
+
+
+class RoomOut(RoomIn, Timestamped):
+    model_config = ConfigDict(validate_by_name=True, validate_by_alias=True)
     active: StrictBool
 
 
@@ -50,7 +55,7 @@ class BellPeriod(Contract):
         return self
 
 
-class BellScheduleOut(Timestamped):
+class BellFields(Contract):
     institution_id: Id
     name: Name
     periods: Annotated[list[BellPeriod], Field(min_length=1, max_length=20)]
@@ -60,6 +65,20 @@ class BellScheduleOut(Timestamped):
         for prev, curr in zip(self.periods, self.periods[1:], strict=False):
             if curr.start <= prev.start or curr.start < prev.end:
                 raise ValueError("Periods must ascend without overlap")
+        return self
+
+
+class BellScheduleOut(BellFields, Timestamped):
+    pass
+
+
+class BellScheduleIn(BellFields):
+    model_config = ConfigDict(validate_by_name=False, validate_by_alias=True)
+
+    @model_validator(mode="after")
+    def distinct(self) -> Self:
+        if len({p.code.lower() for p in self.periods}) != len(self.periods) or all(p.is_break for p in self.periods):
+            raise ValueError("Distinct codes and a teaching period required")
         return self
 
 

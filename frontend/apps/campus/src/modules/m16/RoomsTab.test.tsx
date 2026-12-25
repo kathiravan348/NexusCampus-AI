@@ -1,6 +1,6 @@
 import { INSTITUTION, TENANT, mockDb } from "@nexus/mocks";
 import { server } from "@nexus/mocks/node";
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { describe, expect, it } from "vitest";
 import { MODULES } from "../../app/modules";
@@ -78,4 +78,34 @@ describe("RoomsTab (M16)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(await screen.findByText("North Science Lab")).toBeInTheDocument();
   });
+});
+
+it("adds a room and a daily schedule after checking overlaps", async () => {
+  await openRoomsTab();
+  fireEvent.click(await screen.findByRole("button", { name: "Add room" }));
+  const form = () => within(screen.getByRole("dialog"));
+  const fill = (label: RegExp, value: string) =>
+    fireEvent.change(form().getByLabelText(label), { target: { value } });
+  fill(/^Code/, "NX802");
+  fill(/^Name/, "Example lab");
+  fireEvent.click(form().getByRole("button", { name: "Save" }));
+  expect(await screen.findByText("Example lab")).toBeVisible();
+  fireEvent.click(await screen.findByRole("button", { name: "Add bell schedule" }));
+  fill(/^Name/, "Early day");
+  fill(/^Code/, "B1");
+  fill(/^Period name/, "Morning");
+  fill(/^Start time/, "08:30");
+  fill(/^End time/, "09:00");
+  fireEvent.click(form().getByRole("button", { name: "Add period" }));
+  const change = (label: RegExp, value: string) =>
+    fireEvent.change(form().getAllByLabelText(label)[1]!, { target: { value } });
+  change(/^Code/, "B2");
+  change(/^Period name/, "Second");
+  change(/^Start time/, "08:55");
+  change(/^End time/, "09:30");
+  const save = form().getByRole("button", { name: "Save" });
+  expect(save).toBeDisabled();
+  change(/^Start time/, "09:00");
+  fireEvent.click(save);
+  expect(await screen.findByText("Early day")).toBeVisible();
 });

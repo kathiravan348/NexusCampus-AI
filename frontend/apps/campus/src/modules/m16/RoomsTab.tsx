@@ -1,10 +1,14 @@
 import type { RoomKind } from "@nexus/contracts";
 import { formatNumber, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
-import { useBellSchedules, useRooms } from "@nexus/services";
+import { useMe, useTenant, useBellSchedules, useRooms } from "@nexus/services";
 import { Badge, Button, Card, EmptyState, Skeleton } from "@nexus/ui-core";
 import { Clock, DoorOpen } from "lucide-react";
 import { useRuntime } from "../../app/TenantRuntime";
 
+import { RoomSetup } from "./RoomSetup";
+import { BellSetup } from "./BellSetup";
+import { Select } from "@nexus/ui-core";
+import { useState } from "react";
 const ROOM_KIND_KEY: Readonly<Record<RoomKind, MessageKey>> = {
   classroom: "m16.roomKind.classroom",
   lab: "m16.roomKind.lab",
@@ -21,6 +25,10 @@ export function RoomsTab() {
   const { locale } = useRuntime();
   const rooms = useRooms();
   const schedules = useBellSchedules();
+  const manage = useMe().data?.permissions.includes("m16.timetable.manage");
+  const institutions = useTenant().data?.institutions ?? [];
+  const [selected, choose] = useState("");
+  const id = institutions.find((i) => i.id === selected)?.id ?? institutions[0]?.id;
 
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const loading = (rooms.isPending && !rooms.data) || (schedules.isPending && !schedules.data);
@@ -60,6 +68,18 @@ export function RoomsTab() {
 
   return (
     <div className="space-y-6">
+      {manage && id && (
+        <div key={id} className="space-y-3">
+          <Select
+            label={t("m15.write.institution")}
+            value={id}
+            onChange={(e) => choose(e.target.value)}
+            options={institutions.map((i) => ({ value: i.id, label: i.name }))}
+          />
+          <RoomSetup institutionId={id} labels={ROOM_KIND_KEY} />
+          <BellSetup institutionId={id} />
+        </div>
+      )}
       <Card title={t("m16.rooms.title")}>
         {roomList.length === 0 ? (
           <EmptyState icon={<DoorOpen className="h-6 w-6" />} title={t("m16.rooms.empty")} />

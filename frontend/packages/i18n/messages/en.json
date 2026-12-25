@@ -6679,6 +6679,38 @@
     "message": "Class group",
     "description": "Select label for choosing which class group's weekly timetable to view."
   },
+  "m16.setup.room": {
+    "message": "Add room",
+    "description": "Rooms and daily periods. Add room"
+  },
+  "m16.setup.bells": {
+    "message": "Add bell schedule",
+    "description": "Rooms and daily periods. Add bell schedule"
+  },
+  "m16.setup.kind": {
+    "message": "Room type",
+    "description": "Rooms and daily periods. Room type"
+  },
+  "m16.setup.add": {
+    "message": "Add period",
+    "description": "Rooms and daily periods. Add period"
+  },
+  "m16.setup.drop": {
+    "message": "Remove last period",
+    "description": "Rooms and daily periods. Remove last period"
+  },
+  "m16.setup.label": {
+    "message": "Period name",
+    "description": "Rooms and daily periods. Period name"
+  },
+  "m16.setup.check": {
+    "message": "Use unique codes, include a teaching period and put times in order without overlap.",
+    "description": "Rooms and daily periods. Use unique codes, include a teaching period and put times in order without overlap."
+  },
+  "m16.setup.saved": {
+    "message": "Timetable settings saved.",
+    "description": "Rooms and daily periods. Timetable settings saved."
+  },
   "m16.week.addSlot": {
     "message": "Add slot",
     "description": "Button label opening the dialog to add a timetable slot."
