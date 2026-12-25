@@ -88,7 +88,7 @@
 │     │                 modules/m13/ (LearnersPage, LearnerProfile, ChangeDialog, NEX-877),
 │     │                 modules/m14/ (FamiliesPage, GuardianList, HouseholdDialog, GuardianDialog, PickupDialog, LiftDialog, FamilyPrint, NEX-878),
 │     │                 modules/m15/ (StructurePage, ProgramsTab, SubjectsTab, AddClassGroupDialog, NEX-160),
-│     │                 modules/m16/ (TimetablePage, WeekTab, RoomsTab, RoomSetup, BellSetup, LoadTab, AddSlotDialog, NEX-165/802),
+│     │                 modules/m16/ (TimetablePage, WeekTab, RoomsTab, RoomSetup, BellSetup, LoadTab, AddSlotDialog, BellChoice, Publication, NEX-165/802/803),
 │     │                 modules/m17/ (AttendancePage, SessionList, RollCall, NEX-166),
 │     │                 modules/m18/ (FeesPage, InvoicesTab, PaymentsTab, PlansTab, RecordPaymentDialog, NEX-167),
 │     │                 modules/m19/ (AccountingPage, AccountsTab, JournalTab, BudgetsTab, PostJournalDialog, NEX-168),

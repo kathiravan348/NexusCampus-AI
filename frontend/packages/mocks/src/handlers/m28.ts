@@ -109,6 +109,7 @@ function staffCards(viewer: Viewer, staffIds: ReadonlySet<string>, now: Date): H
   );
   const slots = new Set(
     ofTenant(mockDb.timetableSlots, tenantId)
+      .filter((row) => !mockDb.draftSlots.includes(row.id))
       .filter((row) => row.staffProfileIds.some((id) => staffIds.has(id)))
       .map((row) => row.id),
   );

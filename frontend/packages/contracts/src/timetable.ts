@@ -205,3 +205,12 @@ export const BellScheduleInputSchema = z
     { path: ["periods"] },
   );
 export type BellScheduleInput = z.infer<typeof BellScheduleInputSchema>;
+
+export const TimetableDraftsSchema = z.strictObject({ ids: z.array(IdSchema) });
+export const TimetablePublishSchema = z.strictObject({ ids: z.array(IdSchema).min(1).max(500) });
+export const TimetablePrintSchema = z.strictObject({
+  kind: z.enum(["class", "room", "staff"]),
+  id: IdSchema,
+});
+export type TimetablePrint = z.infer<typeof TimetablePrintSchema>;
+export const TimetablePaperSchema = z.array(TimetableSlotSchema).min(1).max(500);

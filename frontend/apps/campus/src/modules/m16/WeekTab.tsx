@@ -11,13 +11,11 @@ import { Badge, Button, Card, EmptyState, Select, Skeleton } from "@nexus/ui-cor
 import { CalendarClock, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
+import { Publication } from "./Publication";
 import { AddSlotDialog } from "./AddSlotDialog";
-
 const TH_BASE = "border-e border-border-default px-3 py-2 text-start text-label font-semibold";
 const SLOT_CARD = "min-w-0 space-y-1 rounded-md border border-border-default bg-bg-raised";
-
 const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
-
 /** Formats ISO weekday (1 = Monday … 7 = Sunday) using `Intl` in the active locale. */
 export function formatWeekday(weekday: number, locale: string): string {
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -25,17 +23,14 @@ export function formatWeekday(weekday: number, locale: string): string {
     new Date(Date.UTC(2024, 0, weekday, 12, 0, 0)),
   );
 }
-
 export function buildWeekdayOptions(locale: string) {
   return WEEKDAYS.map((day) => ({ value: String(day), label: formatWeekday(day, locale) }));
 }
-
 export interface WeekTabProps {
   readonly canManage: boolean;
   readonly online: boolean;
   readonly isStaff: boolean;
 }
-
 /** Class group weekly schedule: weekday × time grid at ≥ 768 px, stacked day lists below. */
 export function WeekTab({ canManage, online, isStaff }: WeekTabProps) {
   const t = useText();
@@ -47,7 +42,6 @@ export function WeekTab({ canManage, online, isStaff }: WeekTabProps) {
   const allSlots = useTimetableSlots();
   const [chosenGroupId, setChosenGroupId] = useState("");
   const [addOpen, setAddOpen] = useState(false);
-
   const maps = useMemo(
     () => ({
       offerings: new Map((offerings.data?.items ?? []).map((o) => [o.id, o])),
@@ -57,7 +51,6 @@ export function WeekTab({ canManage, online, isStaff }: WeekTabProps) {
     }),
     [offerings.data?.items, subjects.data?.items, rooms.data?.items, classGroups.data?.items],
   );
-
   const visibleGroups = useMemo(() => {
     const groups = classGroups.data?.items ?? [];
     if (isStaff) return groups;
@@ -68,12 +61,10 @@ export function WeekTab({ canManage, online, isStaff }: WeekTabProps) {
     }
     return groups.filter((group) => allowedIds.has(group.id));
   }, [classGroups.data?.items, isStaff, allSlots.data?.items, maps.offerings]);
-
   const effectiveGroupId = visibleGroups.some((group) => group.id === chosenGroupId)
     ? chosenGroupId
     : (visibleGroups[0]?.id ?? null);
   const slots = useTimetableSlots(effectiveGroupId);
-
   const loading =
     (classGroups.isPending && !classGroups.data) ||
     (offerings.isPending && !offerings.data) ||
@@ -83,7 +74,6 @@ export function WeekTab({ canManage, online, isStaff }: WeekTabProps) {
     (classGroups.isError && !classGroups.data) ||
     (offerings.isError && !offerings.data) ||
     (subjects.isError && !subjects.data);
-
   const slotList = useMemo(
     () => (effectiveGroupId === null ? [] : (slots.data?.items ?? [])),
     [effectiveGroupId, slots.data?.items],
@@ -99,7 +89,6 @@ export function WeekTab({ canManage, online, isStaff }: WeekTabProps) {
       (a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end),
     );
   }, [slotList]);
-
   const renderSlotBody = (slot: TimetableSlot) => {
     const off = maps.offerings.get(slot.subjectOfferingId);
     const subjectName = (off && maps.subjects.get(off.subjectId)?.name) ?? slot.subjectOfferingId;
@@ -118,7 +107,6 @@ export function WeekTab({ canManage, online, isStaff }: WeekTabProps) {
       </>
     );
   };
-
   if (loading) {
     return (
       <div className="space-y-4" role="status" aria-label={t("common.loading")}>
@@ -147,7 +135,6 @@ export function WeekTab({ canManage, online, isStaff }: WeekTabProps) {
       />
     );
   }
-
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -179,7 +166,14 @@ export function WeekTab({ canManage, online, isStaff }: WeekTabProps) {
           </div>
         )}
       </div>
-
+      {isStaff && effectiveGroupId && (
+        <Publication
+          key={effectiveGroupId}
+          group={effectiveGroupId}
+          manage={canManage}
+          slots={slotList}
+        />
+      )}
       {visibleGroups.length === 0 ? (
         <EmptyState icon={<CalendarClock className="h-6 w-6" />} title={t("m16.week.noGroups")} />
       ) : slots.isPending && !slots.data ? (
@@ -261,7 +255,6 @@ export function WeekTab({ canManage, online, isStaff }: WeekTabProps) {
               </tbody>
             </table>
           </div>
-
           <div className="space-y-4 md:hidden" data-testid="week-mobile-list">
             {weekdays.map((day) => (
               <Card key={day} title={formatWeekday(day, locale)}>
@@ -280,7 +273,6 @@ export function WeekTab({ canManage, online, isStaff }: WeekTabProps) {
           </div>
         </>
       )}
-
       {canManage && (
         <AddSlotDialog
           open={addOpen}

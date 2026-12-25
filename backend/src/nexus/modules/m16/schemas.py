@@ -136,3 +136,16 @@ class TeacherLoadOut(Contract):
     weekly_minutes: Annotated[StrictInt, Field(ge=0)]
     max_weekly_periods: Annotated[StrictInt, Field(ge=1)] | None
     overloaded: StrictBool
+
+
+class Drafts(Contract):
+    ids: list[Id]
+
+
+class PublishIn(Contract):
+    ids: Annotated[list[Id], Field(min_length=1, max_length=500)]
+
+
+class PrintIn(Contract):
+    kind: Literal["class", "room", "staff"]
+    id: Id

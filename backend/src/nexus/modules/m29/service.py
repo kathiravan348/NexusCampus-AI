@@ -153,7 +153,9 @@ async def validated(auth: Authorized, staff_id: str, body: bytes) -> LessonPlanI
     if data.timetable_slot_id is not None:
         slot = await db.scalar(
             select(TimetableSlot.id).where(
-                TimetableSlot.id == data.timetable_slot_id, TimetableSlot.subject_offering_id == offering.id
+                TimetableSlot.published,
+                TimetableSlot.id == data.timetable_slot_id,
+                TimetableSlot.subject_offering_id == offering.id,
             )
         )
         if slot is None:

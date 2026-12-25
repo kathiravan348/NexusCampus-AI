@@ -15,11 +15,10 @@ import { useEffect, type ChangeEvent } from "react";
 import { useForm, type UseFormSetError } from "react-hook-form";
 import { useRuntime } from "../../app/TenantRuntime";
 import { useStaffOptions } from "./LoadTab";
+import { BellChoice } from "./BellChoice";
 import { buildWeekdayOptions } from "./WeekTab";
-
 type SlotField = keyof TimetableSlotInput;
 type FieldMap = Partial<Readonly<Record<SlotField, MessageKey>>>;
-
 const CONFLICT_KEYS: FieldMap = {
   roomId: "m16.addDialog.roomClash",
   staffProfileIds: "m16.addDialog.teacherClash",
@@ -45,12 +44,10 @@ const EMPTY_DEFAULTS: TimetableSlotInput = {
   effectiveFrom: "",
   effectiveTo: null,
 };
-
 const nullableId = (v: unknown): string | null =>
   typeof v === "string" && v.trim() !== "" ? v : null;
 const reqOr = (v: string, key: MessageKey): MessageKey =>
   v.trim() === "" ? "common.required" : key;
-
 function applyDetails(
   details: readonly ApiErrorDetail[] | undefined,
   map: FieldMap,
@@ -66,7 +63,6 @@ function applyDetails(
   }
   if (!matched) setError("root", { type: "server", message: fallback });
 }
-
 export interface AddSlotDialogProps {
   readonly open: boolean;
   readonly onOpenChange: (open: boolean) => void;
@@ -77,7 +73,6 @@ export interface AddSlotDialogProps {
   readonly classGroupsById: ReadonlyMap<string, ClassGroup>;
   readonly rooms: readonly Room[];
 }
-
 /** Modal form for scheduling a new timetable slot (M16, L1: online save, Zod validated). */
 export function AddSlotDialog(props: AddSlotDialogProps) {
   const { open, onOpenChange, online, selectedClassGroupId, offerings, rooms } = props;
@@ -94,13 +89,11 @@ export function AddSlotDialog(props: AddSlotDialogProps) {
   });
   const { register, handleSubmit, reset, watch, getValues, setValue, setError } = form;
   const { errors } = form.formState;
-
   const cals = calendars.data?.items ?? [];
   const defaultOffering =
     offerings.find((o) => o.classGroupId === selectedClassGroupId) ?? offerings[0];
   const defaultDate =
     (cals.find((c) => c.id === defaultOffering?.academicYearId) ?? cals[0])?.startsOn ?? "";
-
   useEffect(() => {
     if (open) reset(EMPTY_DEFAULTS);
   }, [open, reset]);
@@ -113,7 +106,6 @@ export function AddSlotDialog(props: AddSlotDialogProps) {
     }
     if (defaultDate && !getValues("effectiveFrom")) setValue("effectiveFrom", defaultDate);
   }, [open, defaultOffering, defaultDate, getValues, setValue]);
-
   const offeringOptions = offerings.map((o) => {
     const subject = props.subjectsById.get(o.subjectId)?.name ?? o.subjectId;
     const group = props.classGroupsById.get(o.classGroupId);
@@ -150,7 +142,6 @@ export function AddSlotDialog(props: AddSlotDialogProps) {
       }
     }
   });
-
   const endKey: MessageKey =
     values.end.trim() === ""
       ? "common.required"
@@ -174,7 +165,6 @@ export function AddSlotDialog(props: AddSlotDialogProps) {
     setValue("academicYearId", chosen.academicYearId);
     setValue("periodId", chosen.periodId);
   };
-
   return (
     <Modal
       open={open}
@@ -224,6 +214,15 @@ export function AddSlotDialog(props: AddSlotDialogProps) {
           options={offeringOptions}
           error={err(errors.subjectOfferingId, "common.required")}
           {...register("subjectOfferingId", { onChange: onOfferingChange })}
+        />
+        <BellChoice
+          group={props.classGroupsById.get(
+            offerings.find((o) => o.id === values.subjectOfferingId)?.classGroupId ?? "",
+          )}
+          choose={(start, end) => {
+            setValue("start", start);
+            setValue("end", end);
+          }}
         />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Select

@@ -87,6 +87,7 @@ class TimetableSlot(TimetableRow, Base):
     weekday: Mapped[int] = mapped_column(SmallInteger())
     start: Mapped[str] = mapped_column(String(5))
     end: Mapped[str] = mapped_column(String(5))
+    published: Mapped[bool] = mapped_column(Boolean(), server_default=text("true"))
     room_id: Mapped[str | None] = mapped_column(String(ID_LENGTH))
     staff_profile_ids: Mapped[list[str]] = mapped_column(ARRAY(String(ID_LENGTH)))
     effective_from: Mapped[date] = mapped_column(Date())
