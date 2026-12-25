@@ -235,7 +235,7 @@ def test_rls_grants_and_models(test_db: DbUrls, rollover: Engine) -> None:
     try:
         for statement in (
             "UPDATE enrolments SET class_group_id = 'm86-g2' WHERE id = 'm86-a-en'",
-            "UPDATE learners SET learner_number = 'x' WHERE id = 'm86-a'",
+            "UPDATE learners SET person_id = 'x' WHERE id = 'm86-a'",
             "UPDATE rollover_runs SET institution_id = 'x'",
             "DELETE FROM learners WHERE id = 'm86-a'",
         ):
@@ -245,6 +245,7 @@ def test_rls_grants_and_models(test_db: DbUrls, rollover: Engine) -> None:
     finally:
         app.dispose()
     with rollover.connect() as conn:
+        assert conn.scalar(text("SELECT has_column_privilege('nexus_app','learners','learner_number','UPDATE')"))
         inspector = inspect(conn)
         for model in (RolloverRun, PromotionDecision):
             name = str(model.__tablename__)

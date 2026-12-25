@@ -237,7 +237,7 @@ export function LearnerDialog({
                 <li key={row.learnerId}>
                   <Link
                     to={`/learners?learner=${encodeURIComponent(row.learnerId)}`}
-                    className="text-body-sm font-medium text-text-link underline"
+                    className="text-body-sm font-medium text-text-primary underline"
                     onClick={onClose}
                   >
                     {row.name} ({row.learnerNumber})
