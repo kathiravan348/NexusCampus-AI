@@ -25,6 +25,10 @@ export function TripClearance({
   }, [online, refetch]);
   if (state.isError || !state.data) return <TimeQueryState query={state} />;
   const { remaining, scanCount, cleared } = state.data;
+  const queued =
+    inspect.data?.queued &&
+    inspect.variables?.scanCount === scanCount &&
+    inspect.variables.tripId === id;
   return (
     <section className="space-y-2" aria-live="polite">
       {!online && <p>{t("m52.clear.offline")}</p>}
@@ -41,7 +45,7 @@ export function TripClearance({
         <p>{t("m52.clear.done")}</p>
       ) : completed && !cleared ? (
         <Button
-          disabled={inspect.isPending || inspect.data?.queued}
+          disabled={inspect.isPending || queued}
           onClick={() =>
             inspect.mutate({
               tripId: id,
@@ -55,7 +59,7 @@ export function TripClearance({
           {t("m52.clear.confirm")}
         </Button>
       ) : null}
-      {inspect.data?.queued && !cleared && <p>{t("m52.clear.waiting")}</p>}
+      {queued && !cleared && <p>{t("m52.clear.waiting")}</p>}
       {inspect.isError && (
         <p role="alert">{t(m52ErrorKey(inspect.error, { allowOffline: true }))}</p>
       )}
