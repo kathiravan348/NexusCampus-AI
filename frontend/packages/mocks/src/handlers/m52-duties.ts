@@ -9,7 +9,7 @@ import {
 import { ApiFailure, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { allowedAt } from "./m02Granting";
-import { scheduled } from "./m52-daily";
+import { leaders, scheduled } from "./m52-daily";
 import { MANAGE, tenantRow, writeM52, dutyStaff, input, recordScan } from "./m52-trip-writes";
 import { get, ok, list } from "./route";
 
@@ -66,7 +66,7 @@ function settings(viewer: Viewer, id: string | undefined) {
     row: { id: trip.id, takerId: null, backupId: null, ...dutyStaff.get(trip), candidates },
   };
 }
-function mine(viewer: Viewer, trip: TransportTrip) {
+export function mine(viewer: Viewer, trip: TransportTrip) {
   const duty = dutyStaff.get(trip);
   if (!duty) return;
   const { candidates, route } = options(viewer, trip);
@@ -129,7 +129,10 @@ export const dutyHandlers = [
       status: 200,
       targetType: "transportTrip",
       fields: ["takerId", "backupId"],
-      apply: () => dutyStaff.set(trip, change),
+      apply: () => {
+        dutyStaff.set(trip, change);
+        if (!change.takerId) leaders.delete(trip);
+      },
     };
   }),
   get("/bus-duties", { module: "M52", permission: TAKE }, (ctx) => {

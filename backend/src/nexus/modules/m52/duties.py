@@ -78,7 +78,12 @@ async def place(auth: Authorized, trip: TransportTrip, right: str) -> tuple[Reso
         )
     ).one()
     campus, school, route = row
-    resource = Resource(group_id=school.group_id, institution_id=school.id, campus_id=campus.id)
+    resource = Resource(
+        group_id=school.group_id,
+        institution_id=school.id,
+        campus_id=campus.id,
+        owner_user_id=auth.ctx.user_id if right == "m52.leader.mark" else None,
+    )
     if not auth.grants.allows(right, resource):
         raise not_found()
     return resource, ZoneInfo(school.time_zone), route.name
@@ -136,6 +141,8 @@ async def settings(auth: Authorized, trip: TransportTrip, change: DutyIn | None 
             raise conflict()
         if {change.taker_id, change.backup_id} - {None, *(c.id for c in choices)}:
             raise not_found()
+        if not change.taker_id:
+            trip.leader_id = trip.leader_age = None
         trip.taker_id = change.taker_id
         trip.backup_id = change.backup_id
     return DutyOut(id=trip.id, taker_id=trip.taker_id, backup_id=trip.backup_id, candidates=choices)

@@ -8,6 +8,7 @@ import { Forbidden } from "../../pages/Forbidden";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { LearnerNamesProvider } from "../m61/usePatientName";
 import { AssignmentsTab, StopAssignmentsList } from "./AssignmentsTab";
+import { LeaderRoster } from "./LeaderRoster";
 import { BusRoster } from "./BusRoster";
 import { RoutesTab } from "./RoutesTab";
 import { SuggestionsTab } from "./SuggestionsTab";
@@ -33,7 +34,10 @@ export function TransportPage() {
   const canManage = permissions.includes("m52.transport.manage");
   const isCrew = canManage || permissions.includes("m52.boarding.record");
   const duty = permissions.includes("m52.attendance.take");
-  if (!canRead) return duty ? <BusRoster /> : <Forbidden />;
+  const leader =
+    permissions.includes("m52.leader.mark") &&
+    me.data.roleProfiles.some((p) => p.kind === "learner" && p.status === "active");
+  if (!canRead) return leader ? <LeaderRoster /> : duty ? <BusRoster /> : <Forbidden />;
 
   const canReadLearners = permissions.includes("m13.learner.read");
   const items = [
@@ -48,6 +52,8 @@ export function TransportPage() {
       content: <TripsTab />,
     },
   ];
+  if (leader)
+    items.push({ value: "leader", label: t("m52.leader.title"), content: <LeaderRoster /> });
   if (duty) items.push({ value: "duty", label: t("m52.duty.mine"), content: <BusRoster /> });
   if (!isCrew) {
     items.push({

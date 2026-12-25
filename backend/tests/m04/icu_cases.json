@@ -4028,6 +4028,10 @@
     "valid": true
   },
   {
+    "text": "Assign staff first. Choose a rider with the student marking permission, or clear the selection to stop access.",
+    "valid": true
+  },
+  {
     "text": "Assign this period to the suggested staff member?",
     "valid": true
   },
@@ -7309,6 +7313,10 @@
   },
   {
     "text": "Confirm your guardian approval for this out-pass request.",
+    "valid": true
+  },
+  {
+    "text": "Confirm {event} for {name}",
     "valid": true
   },
   {
@@ -16412,6 +16420,10 @@
     "valid": true
   },
   {
+    "text": "Minimum age",
+    "valid": true
+  },
+  {
     "text": "Minimum annual CTC (minor units)",
     "valid": true
   },
@@ -17313,6 +17325,10 @@
   },
   {
     "text": "No active stores are available.",
+    "valid": true
+  },
+  {
+    "text": "No active student list",
     "valid": true
   },
   {
@@ -25556,6 +25572,10 @@
     "valid": true
   },
   {
+    "text": "Sent for staff confirmation",
+    "valid": true
+  },
+  {
     "text": "Sent home",
     "valid": true
   },
@@ -26428,6 +26448,10 @@
     "valid": true
   },
   {
+    "text": "Staff must confirm these marks before they count.",
+    "valid": true
+  },
+  {
     "text": "Staff only",
     "valid": true
   },
@@ -26841,6 +26865,10 @@
   },
   {
     "text": "Student",
+    "valid": true
+  },
+  {
+    "text": "Student bus leader",
     "valid": true
   },
   {
@@ -35260,6 +35288,10 @@
     "valid": true
   },
   {
+    "text": "{name} के लिए {event} की पुष्टि करें",
+    "valid": true
+  },
+  {
     "text": "{name} के लिए नया कोड बनाएँ?",
     "valid": true
   },
@@ -35657,6 +35689,10 @@
   },
   {
     "text": "{name} — {date} க்குள்",
+    "valid": true
+  },
+  {
+    "text": "{name} — {event} என்பதை உறுதிப்படுத்துக",
     "valid": true
   },
   {
@@ -40472,6 +40508,10 @@
     "valid": true
   },
   {
+    "text": "इन प्रविष्टियों की पुष्टि कर्मचारी करेंगे, तभी ये मान्य होंगी।",
+    "valid": true
+  },
+  {
     "text": "इनकार किया",
     "valid": true
   },
@@ -43708,6 +43748,10 @@
     "valid": true
   },
   {
+    "text": "कर्मचारी की पुष्टि के लिए भेजा गया",
+    "valid": true
+  },
+  {
     "text": "कर्मचारी चुनें",
     "valid": true
   },
@@ -45477,6 +45521,10 @@
   },
   {
     "text": "कोई सक्रिय कार्डधारक चुनें",
+    "valid": true
+  },
+  {
+    "text": "कोई सक्रिय छात्र सूची नहीं है",
     "valid": true
   },
   {
@@ -47297,6 +47345,10 @@
   },
   {
     "text": "छात्र",
+    "valid": true
+  },
+  {
+    "text": "छात्र बस प्रमुख",
     "valid": true
   },
   {
@@ -50624,6 +50676,10 @@
     "valid": true
   },
   {
+    "text": "न्यूनतम आयु",
+    "valid": true
+  },
+  {
     "text": "न्यूनतम ग्रेड (%)",
     "valid": true
   },
@@ -51525,6 +51581,10 @@
   },
   {
     "text": "पहले एक उत्तर चुनें।",
+    "valid": true
+  },
+  {
+    "text": "पहले कर्मचारी नियुक्त करें। अनुमति वाले विद्यार्थी को चुनें या पहुँच रोकने के लिए चयन हटाएँ।",
     "valid": true
   },
   {
@@ -77688,6 +77748,10 @@
     "valid": true
   },
   {
+    "text": "குறைந்தபட்ச வயது",
+    "valid": true
+  },
+  {
     "text": "குறைந்தபட்சம்",
     "valid": true
   },
@@ -79761,6 +79825,10 @@
   },
   {
     "text": "செயலில் உள்ள போக்குவரத்து வழித்தடத்தின் நிறுத்தத்திற்கு மாணவரை ஒதுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "செயலில் உள்ள மாணவர் பட்டியல் இல்லை",
     "valid": true
   },
   {
@@ -85928,6 +85996,10 @@
     "valid": true
   },
   {
+    "text": "பணியாளரின் உறுதிப்படுத்தலுக்கு அனுப்பப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "பணியாளரைத் தேர்ந்தெடு",
     "valid": true
   },
@@ -85945,6 +86017,10 @@
   },
   {
     "text": "பணியாளர் ஆர்டர்",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் உறுதிப்படுத்திய பிறகே இப்பதிவுகள் கணக்கில் சேரும்.",
     "valid": true
   },
   {
@@ -89892,6 +89968,10 @@
     "valid": true
   },
   {
+    "text": "மாணவர் பேருந்துத் தலைவர்",
+    "valid": true
+  },
+  {
     "text": "மாணவர் முன்னேற்ற அறிக்கைகளை வெளியிடு",
     "valid": true
   },
@@ -91073,6 +91153,10 @@
   },
   {
     "text": "முதலில் நிறுவன அமைப்பில் மற்றொரு கல்வியாண்டைச் சேர்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "முதலில் பணியாளரை நியமிக்கவும். வருகையைப் பதிவு செய்ய அனுமதியுள்ள மாணவரைத் தேர்ந்தெடுக்கவும் அல்லது அணுகலை நிறுத்தத் தேர்வை நீக்கவும்.",
     "valid": true
   },
   {

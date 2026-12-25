@@ -17,6 +17,7 @@ import { useOnline } from "../../app/RouteGuard";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { useM52Permission } from "./actionError";
+import { LeaderSetup } from "./LeaderSetup";
 import { BusDutyDialog } from "./BusDutyDialog";
 import { DailyTripsDialog } from "./DailyTripsDialog";
 import { DelayAlertDialog } from "./DelayAlertDialog";
@@ -188,7 +189,10 @@ function TripCard({
         <div className="flex flex-wrap items-center gap-2">
           {canManage && trip.status === "scheduled" && <DailyTripsDialog trip={trip} />}
           {canManage && ["scheduled", "running"].includes(trip.status) && (
-            <BusDutyDialog id={trip.id} />
+            <>
+              <BusDutyDialog id={trip.id} />
+              <LeaderSetup id={trip.id} />
+            </>
           )}
           <TripActions trip={trip} onNotice={(key) => onNotice({ key })} />
           <DelayAlertDialog
