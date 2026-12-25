@@ -84,7 +84,7 @@
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
 | NEX-815 | Year-end run on screen (M86): dry run, change, confirm, roll back | done | Claude | 793 | M86-001 |
-| NEX-816 | Whole-year rehearsal (M86): placement, fees, staffing, promotion lists — **SP** | draft | — | 808, 813, 815 | M86-002 |
+| NEX-816 | Whole-year rehearsal (M86): placement, fees, staffing, promotion lists — **SP** | in-progress | Claude | 808, 813, 815 | M86-002 |
 | NEX-817 | Launch checklist (P15): counts and sign-off dates only reach Nexus Control — **SP** | draft | — | 792, 799 | P15-001 |
 | NEX-818 | First-year test: an empty installation runs one full year, for each institution type | draft | — | 786–817 | First acceptance test |
 | NEX-819 | Owner review build: walkthrough and feedback | draft | — | 818 | — |
