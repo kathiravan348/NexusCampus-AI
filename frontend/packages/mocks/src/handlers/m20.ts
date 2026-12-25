@@ -22,6 +22,7 @@ import {
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
 import { familyLearnerIds } from "./m18";
+import { m20PaperHandler } from "./m20Papers";
 import { rosterFor } from "./m20Roster";
 import { classOf, m20SetupHandlers } from "./m20Setup";
 import { API_BASE, found, get, list, param } from "./route";
@@ -65,6 +66,7 @@ function validRubricScores(rubric: Rubric, scores: Record<string, number> | null
 
 export const m20Handlers = [
   ...m20SetupHandlers,
+  m20PaperHandler,
   get("/grading-schemes", staff, (ctx) =>
     list(
       ctx,

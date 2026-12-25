@@ -1,9 +1,11 @@
 import {
   AssessmentSchema,
+  GradebookPaperSchema,
   GradingSchemeSchema,
   WeightsPreviewSchema,
   type AssessmentInput,
   type AssessmentStatus,
+  type GradebookPaperInput,
   type GradingSchemeInput,
   type WeightsInput,
   type WeightsSaveInput,
@@ -99,4 +101,14 @@ export function useSaveWeights() {
     }),
     WeightsPreviewSchema,
   );
+}
+
+/** Fresh, authorised and audited each time; never cached on the device (NEX-811). */
+export function useGradebookPaper() {
+  const { client } = useServices();
+  return useMutation({
+    mutationFn: (input: GradebookPaperInput) =>
+      client.send("POST", "/gradebook-papers", input, GradebookPaperSchema),
+    gcTime: 0,
+  });
 }

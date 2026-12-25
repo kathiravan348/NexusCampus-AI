@@ -49675,6 +49675,656 @@
       ]
     },
     {
+      "contract": "GradebookPaper",
+      "samples": [
+        {
+          "sample": {
+            "className": "Ten A",
+            "openAssessments": 1,
+            "assessments": [
+              {
+                "id": "asm-1",
+                "name": "Unit 1",
+                "maxMarks": 20.5,
+                "weightPercent": 40,
+                "dueOn": null
+              }
+            ],
+            "subjects": [
+              {
+                "subjectOfferingId": "sof-1",
+                "name": "Science"
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "rollNumber": null,
+                "cells": [
+                  {
+                    "state": "marked",
+                    "marks": 0
+                  }
+                ],
+                "results": [
+                  {
+                    "percent": 0,
+                    "grade": "B",
+                    "incomplete": false
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "className": "Ten A",
+            "openAssessments": 1,
+            "assessments": [
+              {
+                "id": "asm-1",
+                "name": "Unit 1",
+                "maxMarks": 20.5,
+                "weightPercent": 40,
+                "dueOn": null
+              }
+            ],
+            "subjects": [
+              {
+                "subjectOfferingId": "sof-1",
+                "name": "Science"
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "rollNumber": null,
+                "cells": [
+                  {
+                    "state": "marked",
+                    "marks": 0
+                  }
+                ],
+                "results": [
+                  {
+                    "percent": 0,
+                    "grade": "B",
+                    "incomplete": false
+                  }
+                ]
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "openAssessments": 1,
+            "assessments": [
+              {
+                "id": "asm-1",
+                "name": "Unit 1",
+                "maxMarks": 20.5,
+                "weightPercent": 40,
+                "dueOn": null
+              }
+            ],
+            "subjects": [
+              {
+                "subjectOfferingId": "sof-1",
+                "name": "Science"
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "rollNumber": null,
+                "cells": [
+                  {
+                    "state": "marked",
+                    "marks": 0
+                  }
+                ],
+                "results": [
+                  {
+                    "percent": 0,
+                    "grade": "B",
+                    "incomplete": false
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": null,
+            "openAssessments": 1,
+            "assessments": [
+              {
+                "id": "asm-1",
+                "name": "Unit 1",
+                "maxMarks": 20.5,
+                "weightPercent": 40,
+                "dueOn": null
+              }
+            ],
+            "subjects": [
+              {
+                "subjectOfferingId": "sof-1",
+                "name": "Science"
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "rollNumber": null,
+                "cells": [
+                  {
+                    "state": "marked",
+                    "marks": 0
+                  }
+                ],
+                "results": [
+                  {
+                    "percent": 0,
+                    "grade": "B",
+                    "incomplete": false
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": 12345,
+            "openAssessments": 1,
+            "assessments": [
+              {
+                "id": "asm-1",
+                "name": "Unit 1",
+                "maxMarks": 20.5,
+                "weightPercent": 40,
+                "dueOn": null
+              }
+            ],
+            "subjects": [
+              {
+                "subjectOfferingId": "sof-1",
+                "name": "Science"
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "rollNumber": null,
+                "cells": [
+                  {
+                    "state": "marked",
+                    "marks": 0
+                  }
+                ],
+                "results": [
+                  {
+                    "percent": 0,
+                    "grade": "B",
+                    "incomplete": false
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Ten A",
+            "assessments": [
+              {
+                "id": "asm-1",
+                "name": "Unit 1",
+                "maxMarks": 20.5,
+                "weightPercent": 40,
+                "dueOn": null
+              }
+            ],
+            "subjects": [
+              {
+                "subjectOfferingId": "sof-1",
+                "name": "Science"
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "rollNumber": null,
+                "cells": [
+                  {
+                    "state": "marked",
+                    "marks": 0
+                  }
+                ],
+                "results": [
+                  {
+                    "percent": 0,
+                    "grade": "B",
+                    "incomplete": false
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Ten A",
+            "openAssessments": null,
+            "assessments": [
+              {
+                "id": "asm-1",
+                "name": "Unit 1",
+                "maxMarks": 20.5,
+                "weightPercent": 40,
+                "dueOn": null
+              }
+            ],
+            "subjects": [
+              {
+                "subjectOfferingId": "sof-1",
+                "name": "Science"
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "rollNumber": null,
+                "cells": [
+                  {
+                    "state": "marked",
+                    "marks": 0
+                  }
+                ],
+                "results": [
+                  {
+                    "percent": 0,
+                    "grade": "B",
+                    "incomplete": false
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Ten A",
+            "openAssessments": "12345",
+            "assessments": [
+              {
+                "id": "asm-1",
+                "name": "Unit 1",
+                "maxMarks": 20.5,
+                "weightPercent": 40,
+                "dueOn": null
+              }
+            ],
+            "subjects": [
+              {
+                "subjectOfferingId": "sof-1",
+                "name": "Science"
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "rollNumber": null,
+                "cells": [
+                  {
+                    "state": "marked",
+                    "marks": 0
+                  }
+                ],
+                "results": [
+                  {
+                    "percent": 0,
+                    "grade": "B",
+                    "incomplete": false
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Ten A",
+            "openAssessments": 1,
+            "subjects": [
+              {
+                "subjectOfferingId": "sof-1",
+                "name": "Science"
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "rollNumber": null,
+                "cells": [
+                  {
+                    "state": "marked",
+                    "marks": 0
+                  }
+                ],
+                "results": [
+                  {
+                    "percent": 0,
+                    "grade": "B",
+                    "incomplete": false
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Ten A",
+            "openAssessments": 1,
+            "assessments": null,
+            "subjects": [
+              {
+                "subjectOfferingId": "sof-1",
+                "name": "Science"
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "rollNumber": null,
+                "cells": [
+                  {
+                    "state": "marked",
+                    "marks": 0
+                  }
+                ],
+                "results": [
+                  {
+                    "percent": 0,
+                    "grade": "B",
+                    "incomplete": false
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Ten A",
+            "openAssessments": 1,
+            "assessments": "not-a-list",
+            "subjects": [
+              {
+                "subjectOfferingId": "sof-1",
+                "name": "Science"
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "rollNumber": null,
+                "cells": [
+                  {
+                    "state": "marked",
+                    "marks": 0
+                  }
+                ],
+                "results": [
+                  {
+                    "percent": 0,
+                    "grade": "B",
+                    "incomplete": false
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Ten A",
+            "openAssessments": 1,
+            "assessments": [
+              {
+                "id": "asm-1",
+                "name": "Unit 1",
+                "maxMarks": 20.5,
+                "weightPercent": 40,
+                "dueOn": null
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "rollNumber": null,
+                "cells": [
+                  {
+                    "state": "marked",
+                    "marks": 0
+                  }
+                ],
+                "results": [
+                  {
+                    "percent": 0,
+                    "grade": "B",
+                    "incomplete": false
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Ten A",
+            "openAssessments": 1,
+            "assessments": [
+              {
+                "id": "asm-1",
+                "name": "Unit 1",
+                "maxMarks": 20.5,
+                "weightPercent": 40,
+                "dueOn": null
+              }
+            ],
+            "subjects": null,
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "rollNumber": null,
+                "cells": [
+                  {
+                    "state": "marked",
+                    "marks": 0
+                  }
+                ],
+                "results": [
+                  {
+                    "percent": 0,
+                    "grade": "B",
+                    "incomplete": false
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Ten A",
+            "openAssessments": 1,
+            "assessments": [
+              {
+                "id": "asm-1",
+                "name": "Unit 1",
+                "maxMarks": 20.5,
+                "weightPercent": 40,
+                "dueOn": null
+              }
+            ],
+            "subjects": "not-a-list",
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "rollNumber": null,
+                "cells": [
+                  {
+                    "state": "marked",
+                    "marks": 0
+                  }
+                ],
+                "results": [
+                  {
+                    "percent": 0,
+                    "grade": "B",
+                    "incomplete": false
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Ten A",
+            "openAssessments": 1,
+            "assessments": [
+              {
+                "id": "asm-1",
+                "name": "Unit 1",
+                "maxMarks": 20.5,
+                "weightPercent": 40,
+                "dueOn": null
+              }
+            ],
+            "subjects": [
+              {
+                "subjectOfferingId": "sof-1",
+                "name": "Science"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Ten A",
+            "openAssessments": 1,
+            "assessments": [
+              {
+                "id": "asm-1",
+                "name": "Unit 1",
+                "maxMarks": 20.5,
+                "weightPercent": 40,
+                "dueOn": null
+              }
+            ],
+            "subjects": [
+              {
+                "subjectOfferingId": "sof-1",
+                "name": "Science"
+              }
+            ],
+            "rows": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Ten A",
+            "openAssessments": 1,
+            "assessments": [
+              {
+                "id": "asm-1",
+                "name": "Unit 1",
+                "maxMarks": 20.5,
+                "weightPercent": 40,
+                "dueOn": null
+              }
+            ],
+            "subjects": [
+              {
+                "subjectOfferingId": "sof-1",
+                "name": "Science"
+              }
+            ],
+            "rows": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "ImportComparison",
       "samples": [
         {

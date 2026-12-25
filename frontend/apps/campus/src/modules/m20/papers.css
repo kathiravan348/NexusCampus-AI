@@ -1,0 +1,25 @@
+.gradebook-paper table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.65rem;
+}
+.gradebook-paper th,
+.gradebook-paper td {
+  border: 1px solid;
+  padding: 0.2rem 0.3rem;
+  text-align: start;
+  vertical-align: top;
+}
+/* Room to write by hand. */
+.gradebook-paper-blank td {
+  padding-block: 0.45rem;
+}
+.gradebook-paper-blank td:nth-child(3) {
+  inline-size: 28%;
+}
+.gradebook-paper-blank th {
+  overflow-wrap: normal;
+}
+.gradebook-paper-blank td:last-child {
+  inline-size: 25%;
+}

@@ -74,7 +74,7 @@
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
 | NEX-810 | Assessments and grading schemes (M20) | done | Claude | 791, 793 | M20-001 |
-| NEX-811 | Marksheets and class result sheets (M20), Excel and PDF — **SP** | in-progress | Claude | 800, 810 | M20-001 |
+| NEX-811 | Marksheets and class result sheets (M20), Excel and PDF — **SP** | done | Claude | 800, 810 | M20-001 |
 | NEX-812 | Exams (M21): exams, papers, hall tickets and seating lists | draft | — | 800, 802, 810 | M21-001 |
 | NEX-813 | Report cards and transcripts (M22): make, approve, publish, replace — **SP** | draft | — | 811 | M22-001 |
 | NEX-814 | Certificates and ID cards (M23) — **SP** | draft | — | 793, 800 | M23-001 |

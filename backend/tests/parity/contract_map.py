@@ -63,6 +63,7 @@ from nexus.modules.m19.schemas import (
     LedgerAccountOut,
 )
 from nexus.modules.m20.schemas import AssessmentOut, GradingSchemeOut, MarkEntryOut, RubricOut, WeightsOut
+from nexus.modules.m20.schemas import PaperOut as GradebookPaperOut
 from nexus.modules.m21.schemas import ExamOut, ExamPaperOut, HallTicketOut, RevaluationRequestOut, SeatAssignmentOut
 from nexus.modules.m22.schemas import IssuedDocumentOut, IssuedDocumentReadOut, ReportCardOut
 from nexus.modules.m24.schemas import MeetingBookingOut, MeetingSlotOut, MessageThreadOut, NoticeOut, ThreadMessageOut
@@ -556,6 +557,7 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "LedgerAccount": LedgerAccountOut,
     "JournalEntry": JournalEntryOut,
     "WeightsPreview": WeightsOut,
+    "GradebookPaper": GradebookPaperOut,
     "ImportComparison": ImportComparisonOut,
     "FinancialYear": FinancialYearOut,
     "FinancialYearClosing": FinancialYearClosingOut,

@@ -302,6 +302,16 @@ These steps need a connection.
 
 A result is the weighted average of the assessments that are not drafts. An absence counts as 0. A missing mark does not count and the result shows as **incomplete**. Work that was due before a learner joined the class is left out.
 
+### Mark sheets and result sheets
+
+Under **Marksheets and results**, choose a **Paper**, then **Print or save as PDF** or **Download Excel**. This needs a connection and permission to view marks and learners.
+
+- **Blank mark sheet**: the learners of the class with empty columns for marks, absences and remarks. Drafts are possible too.
+- **Marksheet of a subject**: every assessment of the subject and the result. **AB** is absent, **NM** is not marked and **NE** means the learner was not yet in the class. A zero is shown as 0.
+- **Class result sheet**: the result of each learner in each subject. There is no total over subjects and no rank. An asterisk (*) marks an incomplete result.
+
+The paper says when marks can still change. Remarks are never printed.
+
 ## Exams
 
 Open **Exams** to check exam arrangements. **Last synced** shows when the hall ticket list was last updated. Lists you have already opened remain available offline.

@@ -246,3 +246,70 @@ class WeightsRow(Contract):
 class WeightsOut(Contract):
     rows: list[WeightsRow]
     changed: Annotated[StrictInt, Field(ge=0)]
+
+
+class PaperIn(Contract):
+    kind: Literal["blank", "marks", "result"]
+    output: Literal["print", "xlsx"]
+    class_group_id: Id
+    #: Set iff `kind` is `blank`.
+    assessment_id: Id | None
+    #: Set iff `kind` is `marks`.
+    subject_offering_id: Id | None
+    grading_scheme_id: Id | None
+
+    @model_validator(mode="after")
+    def fields_of_kind(self) -> Self:
+        if (self.assessment_id is not None) != (self.kind == "blank"):
+            raise ValueError("assessmentId belongs to a blank sheet")
+        if (self.subject_offering_id is not None) != (self.kind == "marks"):
+            raise ValueError("subjectOfferingId belongs to a marksheet")
+        if self.kind == "blank" and self.grading_scheme_id is not None:
+            raise ValueError("a blank sheet has no grades")
+        return self
+
+
+class PaperAssessmentOut(Contract):
+    id: Id
+    name: str
+    max_marks: Annotated[float, BeforeValidator(_number)]
+    weight_percent: Percent
+    due_on: date | None
+
+
+class PaperSubjectOut(Contract):
+    subject_offering_id: Id
+    name: str
+
+
+class PaperCellOut(Contract):
+    #: `not_enrolled`: due before the learner joined the class.
+    state: Literal["marked", "absent", "unmarked", "not_enrolled"]
+    marks: float | None
+
+
+class PaperRowOut(Contract):
+    learner_id: Id
+    name: str
+    learner_number: str
+    roll_number: str | None
+    #: One per assessment on a marksheet, else empty.
+    cells: list[PaperCellOut]
+    #: One per subject, empty on a blank sheet.
+    results: list[ResultOut]
+
+
+class PaperOut(Contract):
+    class_name: str
+    #: Assessments on the paper whose marks can still change.
+    open_assessments: Annotated[int, Field(ge=0)]
+    assessments: list[PaperAssessmentOut]
+    subjects: list[PaperSubjectOut]
+    rows: list[PaperRowOut]
+
+    @model_validator(mode="after")
+    def columns_match(self) -> Self:
+        for row in self.rows:
+            if len(row.cells) not in (0, len(self.assessments)) or len(row.results) not in (0, len(self.subjects)):
+                raise ValueError("cells match the assessments and results the subjects")
+        return self
