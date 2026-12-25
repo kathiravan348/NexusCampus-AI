@@ -18,3 +18,8 @@ it for a new institution. `nexus-sync-roles` runs after the migrations of every 
 built-in roles of every institution equal to that list: it adds missing roles and rights and removes rights that are not
 in the list, one transaction and at most one `m02.roles.synced` audit entry per institution. Custom roles, assignments
 and module switches are not touched. A migration that adds permissions therefore needs no role rows of its own.
+
+**Plans and everyday modules (NEX-818, D327).** `provisioning/plans.py` holds the plans of the release and `ALWAYS_ON`, the
+modules a year needs (M01–M09, M12–M28, M83, M84, M86). `nexus-sync-roles` adds a missing plan and missing everyday modules;
+it never changes a plan or a switch that exists. The other modules of the plan start switched off, except those of the
+institution type's profile. A self-hosted site creates its institution with `nexus-first-institution`.

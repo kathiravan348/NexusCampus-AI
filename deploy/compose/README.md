@@ -26,6 +26,20 @@ runs the demo seed when requested, and prints
 `priya.raman@littlesteps.example.edu` with `NEXUS_DEMO_USER_PASSWORD` from `.env`. Demo data is for trying the
 product only; do not use it for a real school.
 
+**First institution (without demo data).** Set a mail server first, because the administrator chooses a password from an
+e-mail: Keycloak admin console (`http://127.0.0.1:8089/admin`, realm `nexus`) → Realm settings → Email. Then:
+
+```bash
+cd deploy/compose
+docker compose run --rm migrate nexus-first-institution --id ten-greenfield --name "Greenfield School" --type k12 \
+  --admin-name "Asha Verma" --admin-email head@greenfield.example
+```
+
+Types: `ey`, `k12`, `he`, `voc`, `tp`, `sk`, `onl`, `grp`; `--plan` is `enterprise` unless given. It is safe to run again and
+prints no name or address. The administrator signs in, adds an own staff profile (Users) and starts with campus and year.
+No mail server, or the e-mail did not arrive: open the account in the Keycloak admin console, set a temporary password
+under Credentials and remove **Verify email** from its required actions. On cloud cells Nexus Control does this instead.
+
 **Back up `deploy/compose/.secrets/vault-init.json` offline right away.** It holds OpenBao's unseal key; without it,
 OpenBao cannot be unsealed after a restart and encrypted data cannot be recovered. The install script never overwrites
 it, denies `transit/export/*` in the `nexus-app` policy, and **revokes the OpenBao root token immediately after setup**
