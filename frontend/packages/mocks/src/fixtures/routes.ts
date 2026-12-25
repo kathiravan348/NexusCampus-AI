@@ -108,6 +108,7 @@ import { m54Handlers } from "../handlers/m54";
 import { m55TillWriteHandlers } from "../handlers/m55-till-writes";
 import { m55WriteHandlers } from "../handlers/m55-writes";
 import { m55Handlers } from "../handlers/m55";
+import { dutyHandlers } from "../handlers/m52-duties";
 import { dailyTripsHandler } from "../handlers/m52-daily";
 import { m52TripStatusHandlers } from "../handlers/m52-trip-status";
 import { m52TripWriteHandlers } from "../handlers/m52-trip-writes";
@@ -201,6 +202,7 @@ const MODULE_HANDLERS = {
   M54: [...m54TillWriteHandlers, ...m54RefundHandlers, ...m54WriteHandlers, ...m54Handlers],
   M55: [...m55TillWriteHandlers, ...m55WriteHandlers, ...m55Handlers],
   M52: [
+    ...dutyHandlers,
     dailyTripsHandler,
     ...m52TripStatusHandlers,
     ...m52TripWriteHandlers,

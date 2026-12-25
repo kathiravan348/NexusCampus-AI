@@ -163,3 +163,4 @@
 - NEX-814 · M23 `m22/{issue,document_prints,document_schemas}.py`, migration `0175_certificates`, handlers `m23{Issue,Prints}.ts`, campus `m23/{IssueDialog,CertificatePrint,IdCardsDialog}.tsx`, `papers.css`.
 
 M52 trip scheduling (NEX-822) connects `frontend/apps/campus/src/modules/m52/DailyTripsDialog.tsx` through `useScheduleTrips` to `backend/src/nexus/modules/m52/daily.py`.
+M52 assigned staff lists (NEX-823) use backend `m52/duties.py`, `bus-duty.ts` contracts and the Campus `BusDutyDialog` and `BusRoster`.

@@ -82,7 +82,14 @@ async def scan(writer: Writer, data: BoardingScanIn) -> tuple[BoardingScan, bool
 
     async def saved() -> BoardingScan | None:
         existing = await db.scalar(select(BoardingScan).where(BoardingScan.client_id == data.client_id))
-        if existing is not None and existing.device_id != data.device_id:
+        if existing is not None and (
+            existing.device_id != data.device_id
+            or existing.recorded_by_staff_profile_id != writer.staff_id
+            or existing.trip_id != data.trip_id
+            or existing.learner_id != data.learner_id
+            or existing.event != data.event
+            or existing.stop_id != data.stop_id
+        ):
             raise conflict()
         return existing
 
@@ -96,6 +103,17 @@ async def scan(writer: Writer, data: BoardingScanIn) -> tuple[BoardingScan, bool
     assignment = valid_learners(trip).where(StopAssignment.learner_id == data.learner_id).limit(1)
     if not _takes_scan(trip, data.at) or await db.scalar(assignment) is None:
         raise conflict()
+    if trip.taker_id is not None:
+        # The locked trip serializes all devices, including the legacy manager scan route.
+        events = set(
+            await db.scalars(
+                select(BoardingScan.event).where(
+                    BoardingScan.trip_id == trip.id, BoardingScan.learner_id == data.learner_id
+                )
+            )
+        )
+        if data.event in events or "absent" in events or (data.event == "absent" and events):
+            raise conflict()
     row = BoardingScan(
         id=f"boarding-scan-{uuid4()}",
         tenant_id=writer.tenant_id,

@@ -2,11 +2,19 @@ import { DailyTripsInputSchema, type TransportTrip } from "@nexus/contracts";
 import { ApiFailure } from "../context";
 import { mockDb } from "../db";
 import { allowedAt } from "./m02Granting";
-import { type Context, type Result, MANAGE, input, tenantRow, writeM52 } from "./m52-trip-writes";
+import {
+  dutyStaff,
+  type Context,
+  type Result,
+  MANAGE,
+  input,
+  tenantRow,
+  writeM52,
+} from "./m52-trip-writes";
 import { found } from "./route";
 import { newId } from "./write";
 
-const scheduled = new WeakMap<TransportTrip, { driver: string; riders: Set<string> }>();
+export const scheduled = new WeakMap<TransportTrip, { driver: string; riders: Set<string> }>();
 function scheduleTrips(ctx: Context): Result {
   const { tenantId } = ctx;
   const body = input(DailyTripsInputSchema, ctx.raw);
@@ -68,6 +76,8 @@ function scheduleTrips(ctx: Context): Result {
       const original = scheduled.get(old)?.riders ?? riders;
       missing = [...original].filter((id) => !riders.has(id)).length;
       changes.push(() => {
+        if (old.vehicleId !== vehicle.id || scheduled.get(old)?.driver !== driver.id)
+          dutyStaff.delete(old);
         old.vehicleId = vehicle.id;
         scheduled.set(old, { driver: driver.id, riders: original });
       });

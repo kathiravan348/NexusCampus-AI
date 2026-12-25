@@ -1,4 +1,6 @@
 import {
+  BusDutySchema,
+  BusRosterSchema,
   BoardingScanSchema,
   DelayAlertSchema,
   DriverAssignmentSchema,
@@ -139,5 +141,25 @@ export function useRouteSuggestions(filters: RouteSuggestionFilters = {}) {
     (s) => queryKeys.m52.routeSuggestions(s, filters),
     (c, signal) =>
       c.get("/route-suggestions", RouteSuggestionPage, { ...all, ...filters }, { signal }),
+  );
+}
+
+const RosterPage = pageSchema(BusRosterSchema);
+export function useBusDuties() {
+  return useScopedQuery(queryKeys.m52.duties, (client, signal) =>
+    client.get("/bus-duties", RosterPage, all, { signal }),
+  );
+}
+export function useBusDuty(id: string | null) {
+  return useScopedQuery(
+    (s) => queryKeys.m52.duty(s, id),
+    (client, signal) =>
+      client.get(
+        "/transport-trips/" + encodeURIComponent(id ?? "") + "/duty",
+        BusDutySchema,
+        {},
+        { signal },
+      ),
+    Boolean(id),
   );
 }

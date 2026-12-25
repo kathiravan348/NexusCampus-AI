@@ -181,44 +181,62 @@ function takesScan(trip: TransportTrip, at: string): boolean {
   );
 }
 
+export const dutyStaff = new WeakMap<
+  TransportTrip,
+  { takerId: string | null; backupId: string | null }
+>();
+export function recordScan(ctx: Context) {
+  const body = input(BoardingScanInputSchema, ctx.raw);
+  const existing = mockDb.boardingScans.find(
+    (row) => row.tenantId === ctx.tenantId && row.clientId === body.clientId,
+  );
+  if (existing) {
+    if (
+      existing.deviceId !== body.deviceId ||
+      existing.recordedByStaffProfileId !== ctx.staffId ||
+      existing.tripId !== body.tripId ||
+      existing.learnerId !== body.learnerId ||
+      existing.stopId !== body.stopId ||
+      existing.event !== body.event
+    )
+      throw new ApiFailure("conflict");
+    return json(input(BoardingScanSchema, existing));
+  }
+  const trip = tenantRow(mockDb.transportTrips, ctx.tenantId, body.tripId);
+  const route = tenantRow(mockDb.transportRoutes, ctx.tenantId, trip.routeId);
+  tenantRow(mockDb.learners, ctx.tenantId, body.learnerId);
+  found(route.stops.find((stop) => stop.id === body.stopId));
+  if (
+    !takesScan(trip, body.at) ||
+    !mockDb.stopAssignments.some(
+      (row) => validForTrip(row, trip) && row.learnerId === body.learnerId,
+    )
+  )
+    throw new ApiFailure("conflict");
+  if (
+    dutyStaff.get(trip)?.takerId &&
+    mockDb.boardingScans.some(
+      (x) =>
+        x.tenantId === ctx.tenantId &&
+        x.tripId === trip.id &&
+        x.learnerId === body.learnerId &&
+        (x.event === body.event || x.event === "absent" || body.event === "absent"),
+    )
+  )
+    throw new ApiFailure("conflict");
+  return create(
+    mockDb.boardingScans,
+    input(BoardingScanSchema, {
+      ...body,
+      id: newId("boarding-scan"),
+      tenantId: ctx.tenantId,
+      recordedByStaffProfileId: ctx.staffId,
+    }),
+    "boardingScan",
+  );
+}
 export const m52TripWriteHandlers = [
-  writeM52(
-    "post",
-    "/boarding-scans",
-    "m52.boarding.record",
-    (ctx) => {
-      const body = input(BoardingScanInputSchema, ctx.raw);
-      const existing = mockDb.boardingScans.find(
-        (row) => row.tenantId === ctx.tenantId && row.clientId === body.clientId,
-      );
-      if (existing) {
-        if (existing.deviceId !== body.deviceId) throw new ApiFailure("conflict");
-        return json(input(BoardingScanSchema, existing));
-      }
-      const trip = tenantRow(mockDb.transportTrips, ctx.tenantId, body.tripId);
-      const route = tenantRow(mockDb.transportRoutes, ctx.tenantId, trip.routeId);
-      tenantRow(mockDb.learners, ctx.tenantId, body.learnerId);
-      found(route.stops.find((stop) => stop.id === body.stopId));
-      if (
-        !takesScan(trip, body.at) ||
-        !mockDb.stopAssignments.some(
-          (row) => validForTrip(row, trip) && row.learnerId === body.learnerId,
-        )
-      )
-        throw new ApiFailure("conflict");
-      return create(
-        mockDb.boardingScans,
-        input(BoardingScanSchema, {
-          ...body,
-          id: newId("boarding-scan"),
-          tenantId: ctx.tenantId,
-          recordedByStaffProfileId: ctx.staffId,
-        }),
-        "boardingScan",
-      );
-    },
-    true,
-  ),
+  writeM52("post", "/boarding-scans", "m52.boarding.record", recordScan, true),
   writeM52("post", "/delay-alerts", MANAGE, (ctx) => {
     const body = input(DelayAlertInputSchema, ctx.raw);
     const trip = tenantRow(mockDb.transportTrips, ctx.tenantId, body.tripId);

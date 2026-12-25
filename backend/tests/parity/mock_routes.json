@@ -1217,6 +1217,11 @@
   {
     "module": "M52",
     "method": "GET",
+    "path": "/bus-duties"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
     "path": "/delay-alerts"
   },
   {
@@ -1247,6 +1252,11 @@
   {
     "module": "M52",
     "method": "GET",
+    "path": "/transport-trips/{id}/duty"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
     "path": "/transport-trips/{id}/positions"
   },
   {
@@ -1268,6 +1278,11 @@
     "module": "M52",
     "method": "POST",
     "path": "/boarding-scans"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/bus-duty-scans"
   },
   {
     "module": "M52",
@@ -1303,6 +1318,11 @@
     "module": "M52",
     "method": "POST",
     "path": "/transport-trips"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/transport-trips/{id}/duty"
   },
   {
     "module": "M52",
