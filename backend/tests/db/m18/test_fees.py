@@ -312,4 +312,5 @@ def test_storage_rls_grants_and_models(test_db: DbUrls, fees: Engine) -> None:
             "fee_heads": ["active", "code", "name", "refundable", "tax_rate_basis_points"],
             "fee_invoices": ["paid", "status", "updated_at"],
             "fee_plans": plan.split(),
+            "fee_refunds": ["decided_at", "decided_by_staff_profile_id", "status"],
         }

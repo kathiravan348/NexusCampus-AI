@@ -1,4 +1,4 @@
-import type { FeePlan, FeeRefundStatus } from "@nexus/contracts";
+import type { FeePlan } from "@nexus/contracts";
 import {
   formatDate,
   formatMoney,
@@ -6,7 +6,6 @@ import {
   isPseudoLocale,
   SOURCE_LOCALE,
   useText,
-  type MessageKey,
 } from "@nexus/i18n";
 import {
   useConcessions,
@@ -17,7 +16,7 @@ import {
   useLocaleSettings,
   useTenant,
 } from "@nexus/services";
-import { Badge, Button, Card, EmptyState, Skeleton, type BadgeProps } from "@nexus/ui-core";
+import { Badge, Button, Card, EmptyState, Skeleton } from "@nexus/ui-core";
 import { Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
@@ -25,15 +24,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { ConcessionsCard } from "./ConcessionsCard";
 import { HeadsCard } from "./HeadsCard";
 import { PlanDialog } from "./PlanDialog";
-
-type BadgeTone = NonNullable<BadgeProps["tone"]>;
-
-const REFUND_STATUS: Readonly<Record<FeeRefundStatus, readonly [MessageKey, BadgeTone]>> = {
-  requested: ["m18.refundStatus.requested", "warning"],
-  approved: ["m18.refundStatus.approved", "info"],
-  paid: ["m18.refundStatus.paid", "success"],
-  rejected: ["m18.refundStatus.rejected", "danger"],
-};
+import { RefundsCard } from "./RefundsCard";
 
 export interface PlansTabProps {
   /** The viewer may change heads, plans and concessions (`m18.fees.manage`). */
@@ -62,8 +53,8 @@ export function PlansTab({ canManage = false }: PlansTabProps) {
     () => new Map((heads.data?.items ?? []).map((head) => [head.id, head])),
     [heads.data],
   );
-  const paymentCurrencies = useMemo(
-    () => new Map((payments.data?.items ?? []).map((row) => [row.id, row.currency])),
+  const paymentsById = useMemo(
+    () => new Map((payments.data?.items ?? []).map((row) => [row.id, row])),
     [payments.data],
   );
 
@@ -226,31 +217,12 @@ export function PlansTab({ canManage = false }: PlansTabProps) {
           canManage={canManage}
         />
 
-        <Card title={t("m18.plans.refundsTitle")}>
-          {refundList.length === 0 ? (
-            <p className="text-body-sm text-text-muted">{t("m18.plans.refundsEmpty")}</p>
-          ) : (
-            <ul className="space-y-2">
-              {refundList.map((refund) => {
-                const [statusKey, statusTone] = REFUND_STATUS[refund.status];
-                const currency = paymentCurrencies.get(refund.paymentId) ?? fallbackCurrency;
-                return (
-                  <li
-                    key={refund.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border-default bg-bg-raised p-3"
-                  >
-                    <span className="font-mono text-number-sm font-semibold text-text-primary tabular-nums">
-                      {currency
-                        ? formatMoney(refund.amount, currency, safeLocale)
-                        : formatNumber(refund.amount, safeLocale)}
-                    </span>
-                    <Badge tone={statusTone}>{t(statusKey)}</Badge>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </Card>
+        <RefundsCard
+          refunds={refundList}
+          payments={paymentsById}
+          fallbackCurrency={fallbackCurrency}
+          canManage={canManage}
+        />
       </div>
 
       {plan !== null && (

@@ -94,6 +94,7 @@ export * from "./modules/m15";
 export * from "./modules/m16";
 export * from "./modules/m17";
 export * from "./modules/m18";
+export * from "./modules/m18Work";
 export * from "./modules/m19";
 export * from "./modules/m20";
 export * from "./modules/m21";

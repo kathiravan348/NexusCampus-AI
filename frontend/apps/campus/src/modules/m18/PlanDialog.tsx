@@ -60,6 +60,8 @@ export function PlanDialog({ plan, heads, institutions, online, onClose }: PlanD
       const refused = refusedPath(error);
       if (refused?.conflict && refused.path === "currency") setAlert("m18.setup.currencyUsed");
       else if (refused?.conflict && refused.path === "lines") setAlert("m18.setup.totalUsed");
+      else if (refused?.conflict && refused.path === "instalments")
+        setAlert("m18.setup.instalmentUsed");
       else setAlert("m15.write.saveFailed");
     }
   });

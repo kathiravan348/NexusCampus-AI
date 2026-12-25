@@ -238,6 +238,46 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
   ],
   ["LeaveRequest", C.LeaveRequestSchema, F.LEAVE_REQUESTS],
   ["FeeHead", C.FeeHeadSchema, F.FEE_HEADS],
+  [
+    "FeeInvoiceRun",
+    C.FeeInvoiceRunSchema,
+    [
+      {
+        currency: "INR",
+        issuedOn: "2026-06-02",
+        dueOn: "2026-06-10",
+        rows: [
+          {
+            learnerId: "lrn-1",
+            learnerNumber: "L-1",
+            lines: F.FEE_INVOICES[0]!.lines,
+            total: F.FEE_INVOICES[0]!.total,
+            billed: false,
+          },
+        ],
+      },
+    ],
+  ],
+  [
+    "FeeReceipt",
+    C.FeeReceiptSchema,
+    [
+      {
+        payment: F.FEE_PAYMENTS[0]!,
+        institutionName: "Example School",
+        lines: [
+          {
+            invoiceNumber: "INV-000001",
+            learnerNumber: "L-1",
+            learnerName: "Example Learner",
+            amount: 500,
+          },
+          { invoiceNumber: "INV-000002", learnerNumber: "L-2", learnerName: null, amount: null },
+        ],
+        refunded: 0,
+      },
+    ],
+  ],
   ["FeePlan", C.FeePlanSchema, F.FEE_PLANS],
   ["Concession", C.ConcessionSchema, F.CONCESSIONS],
   ["FeeInvoice", C.FeeInvoiceSchema, F.FEE_INVOICES],

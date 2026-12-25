@@ -1,0 +1,22 @@
+.fee-receipt dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1.5rem;
+  margin-block: 1rem;
+}
+.fee-receipt dt {
+  font-weight: 600;
+}
+.fee-receipt table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+.fee-receipt th,
+.fee-receipt td {
+  border: 1px solid;
+  padding: 0.35rem 0.5rem;
+  text-align: start;
+}
+.fee-receipt tr > :last-child {
+  text-align: end;
+}

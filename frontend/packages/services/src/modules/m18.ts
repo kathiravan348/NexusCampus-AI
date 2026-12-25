@@ -73,8 +73,8 @@ export function useFeeRefunds() {
   );
 }
 
-/** An online fee setup write; every M18 list reads again after it. */
-function useSetupWrite<Input, Output>(
+/** An online fee write; every M18 list reads again after it. */
+export function useFeeWrite<Input, Output>(
   request: (input: Input) => { method: "POST" | "PUT"; path: string; body: unknown },
   schema: Parser<Output>,
 ) {
@@ -99,28 +99,28 @@ const saveAt = <T>(leaf: string, { id, input }: { id: string | null; input: T })
     : ({ method: "PUT", path: `${leaf}/${encodeURIComponent(id)}`, body: input } as const);
 
 export function useSaveFeeHead() {
-  return useSetupWrite(
+  return useFeeWrite(
     (save: { id: string | null; input: FeeHeadInput }) => saveAt("/fee-heads", save),
     FeeHeadSchema,
   );
 }
 
 export function useSaveFeePlan() {
-  return useSetupWrite(
+  return useFeeWrite(
     (save: { id: string | null; input: FeePlanInput }) => saveAt("/fee-plans", save),
     FeePlanSchema,
   );
 }
 
 export function useGiveConcession() {
-  return useSetupWrite(
+  return useFeeWrite(
     (body: ConcessionInput) => ({ method: "POST", path: "/concessions", body }),
     ConcessionSchema,
   );
 }
 
 export function useEndConcession() {
-  return useSetupWrite(
+  return useFeeWrite(
     ({ id, input }: { id: string; input: ConcessionEndInput }) => ({
       method: "POST",
       path: `/concessions/${encodeURIComponent(id)}/end`,

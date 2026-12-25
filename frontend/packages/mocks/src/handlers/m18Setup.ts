@@ -19,11 +19,26 @@ import { appendAudit, json, newId, readBody, writeRoute } from "./write";
 
 /* Fee heads, plans and concessions (NEX-806): the same order and errors as `m18/setup.py`. */
 
-const MANAGE = { module: "M18", permission: "m18.fees.manage" } as const;
+export const MANAGE = { module: "M18", permission: "m18.fees.manage" } as const;
 
-function clash(path: string, message: string): never {
+export function clash(path: string, message: string): never {
   throw new ApiFailure("conflict", [{ path, message }]);
 }
+
+/** The instalment each invoice of this demo was made for (NEX-807); the code in lower case. */
+export const billedAs = new Map<string, { readonly planId: string; readonly code: string }>();
+
+/** An invoice in force for this instalment: of one learner, or of anybody. */
+export const isBilled = (planId: string, code: string, learnerId?: string) =>
+  mockDb.feeInvoices.some((row) => {
+    const made = billedAs.get(row.id);
+    return (
+      made?.planId === planId &&
+      made.code === code.toLowerCase() &&
+      row.status !== "void" &&
+      (learnerId === undefined || row.learnerId === learnerId)
+    );
+  });
 
 /** The staff profile the viewer acts with today; without one, fee money and setup stay closed. */
 export function activeStaffId(viewer: Viewer): string {
@@ -40,7 +55,7 @@ export function activeStaffId(viewer: Viewer): string {
   return profile.id;
 }
 
-const manages = (viewer: Viewer, institutionId: string) =>
+export const manages = (viewer: Viewer, institutionId: string) =>
   allowedAt(viewer, MANAGE.permission, institutionId, null);
 
 /** The row to change (`null` for a new one), at a place where the viewer manages fees. */
@@ -127,6 +142,12 @@ function checkPlan(input: FeePlanInput, old: FeePlan | null) {
   }
   if (Math.max(0, ...fixed) > totalOf(input))
     clash("lines", "A concession is larger than this plan");
+  const codes = new Set(input.instalments.map((item) => item.code.toLowerCase()));
+  if (
+    old.instalments.some(({ code }) => !codes.has(code.toLowerCase()) && isBilled(old.id, code))
+  ) {
+    clash("instalments", "An instalment that has invoices stays in the plan");
+  }
 }
 
 async function savePlan(viewer: Viewer, input: FeePlanInput, id: string | null) {
@@ -153,7 +174,7 @@ async function savePlan(viewer: Viewer, input: FeePlanInput, id: string | null) 
 }
 
 /** The plan when the viewer manages fees at its institution. */
-const planOf = (viewer: Viewer, id: string) =>
+export const planOf = (viewer: Viewer, id: string) =>
   ofTenant(mockDb.feePlans, viewer.tenantId).find(
     (row) => row.id === id && manages(viewer, row.institutionId),
   );

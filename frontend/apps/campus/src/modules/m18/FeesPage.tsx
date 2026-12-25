@@ -85,12 +85,14 @@ export function FeesPage() {
     {
       value: "invoices",
       label: t("m18.page.tabInvoices"),
-      content: <InvoicesTab pendingInvoiceIds={pendingInvoiceIds} />,
+      content: <InvoicesTab pendingInvoiceIds={pendingInvoiceIds} canManage={canManage} />,
     },
     {
       value: "payments",
       label: t("m18.page.tabPayments"),
-      content: <PaymentsTab pendingPayments={recordPayment.pendingPayments} />,
+      content: (
+        <PaymentsTab pendingPayments={recordPayment.pendingPayments} canManage={canManage} />
+      ),
     },
     ...(canReadPlans
       ? [

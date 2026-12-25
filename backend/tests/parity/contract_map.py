@@ -45,7 +45,16 @@ from nexus.modules.m17.schemas import (
     PaperOut,
     RosterEntryOut,
 )
-from nexus.modules.m18.schemas import ConcessionOut, FeeHeadOut, FeeInvoiceOut, FeePaymentOut, FeePlanOut, FeeRefundOut
+from nexus.modules.m18.schemas import (
+    ConcessionOut,
+    FeeHeadOut,
+    FeeInvoiceOut,
+    FeePaymentOut,
+    FeePlanOut,
+    FeeRefundOut,
+    InvoiceRunOut,
+    ReceiptOut,
+)
 from nexus.modules.m19.schemas import BudgetOut, JournalEntryOut, LedgerAccountOut
 from nexus.modules.m20.schemas import AssessmentOut, GradingSchemeOut, MarkEntryOut, RubricOut
 from nexus.modules.m21.schemas import ExamOut, ExamPaperOut, HallTicketOut, RevaluationRequestOut, SeatAssignmentOut
@@ -531,6 +540,8 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "AttendancePaper": PaperOut,
     "LeaveRequest": LeaveRequestOut,
     "FeeHead": FeeHeadOut,
+    "FeeInvoiceRun": InvoiceRunOut,
+    "FeeReceipt": ReceiptOut,
     "FeePlan": FeePlanOut,
     "Concession": ConcessionOut,
     "FeeInvoice": FeeInvoiceOut,
