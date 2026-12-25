@@ -1,3 +1,5 @@
+import { placementRoute } from "./m12Placement";
+import { reservations } from "./m12Seats";
 import { ApplyInputSchema, DecisionInputSchema, type ApplicationStatus } from "@nexus/contracts";
 import { ApiFailure, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb as db } from "../db";
@@ -22,6 +24,7 @@ async function audit(v: Viewer, id: string, action: string, body: object) {
   });
 }
 export const m12Writes = [
+  placementRoute,
   writeRoute("post", "/applications", manager, async ({ viewer: v, request }) => {
     const data = await readBody(request, ApplyInputSchema);
     const enquiry = own(db.enquiries, v, data.enquiryId);
@@ -176,11 +179,7 @@ export const m12Writes = [
         const used = ofTenant(db.enrolments, tenantId).filter(
           (r) => r.classGroupId === group.id && r.status === "active",
         ).length;
-        const reserved = ofTenant(db.admissionOffers, tenantId).filter(
-          (r) =>
-            r.classGroupId === group.id &&
-            (r.status === "accepted" || (r.status === "open" && r.expiresOn >= today)),
-        ).length;
+        const reserved = reservations(tenantId, group.id);
         if (group.capacity !== null && used + reserved >= group.capacity) conflict("classGroupId");
         id = newId("off");
         db.admissionOffers = upsert(db.admissionOffers, {

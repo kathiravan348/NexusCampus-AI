@@ -5,9 +5,11 @@ import {
   useApplications,
   useClassGroups,
   usePrograms,
+  usePeople,
   useWaitlist,
 } from "@nexus/services";
 import { Badge, Button, Card, EmptyState, Skeleton } from "@nexus/ui-core";
+import { PlacementDialog } from "./PlacementDialog";
 import { DecisionDialog } from "./DecisionDialog";
 import { useRuntime } from "../../app/TenantRuntime";
 
@@ -15,6 +17,7 @@ export function OffersTab() {
   const t = useText();
   const { locale } = useRuntime();
   const displayLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
+  const people = usePeople();
   const offers = useAdmissionOffers();
   const waitlist = useWaitlist();
   const applications = useApplications();
@@ -72,6 +75,17 @@ export function OffersTab() {
                     })}
                   </p>
                   {application && <DecisionDialog row={application} offer={row} />}
+                  {application && group && (
+                    <PlacementDialog
+                      row={application}
+                      offer={row}
+                      group={group.name}
+                      name={
+                        people.data?.items.find((p) => p.id === application.applicantPersonId)
+                          ?.legalName
+                      }
+                    />
+                  )}
                 </li>
               );
             })}
@@ -83,20 +97,24 @@ export function OffersTab() {
           <EmptyState title={t("m12.waitlist.empty")} />
         ) : (
           <ol className="space-y-2">
-            {ordered.map((row) => (
-              <li
-                key={row.id}
-                className="min-w-0 space-y-2 break-words rounded-md border border-border-default bg-bg-raised p-4"
-              >
-                <p>
-                  {t("m12.waitlist.position", {
-                    position: formatNumber(row.position, displayLocale),
-                  })}
-                </p>
-                <p className="font-semibold">{numbers.get(row.applicationId)}</p>
-                <p>{programs.data?.items.find((item) => item.id === row.programId)?.name}</p>
-              </li>
-            ))}
+            {ordered.map((row) => {
+              const app = applications.data.items.find((a) => a.id === row.applicationId);
+              return (
+                <li
+                  key={row.id}
+                  className="min-w-0 space-y-2 break-words rounded-md border border-border-default bg-bg-raised p-4"
+                >
+                  <p>
+                    {t("m12.waitlist.position", {
+                      position: formatNumber(row.position, displayLocale),
+                    })}
+                  </p>
+                  <p className="font-semibold">{numbers.get(row.applicationId)}</p>
+                  <p>{programs.data?.items.find((item) => item.id === row.programId)?.name}</p>
+                  {app && <DecisionDialog row={app} />}
+                </li>
+              );
+            })}
           </ol>
         )}
       </Card>

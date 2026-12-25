@@ -52,4 +52,19 @@ it("converts an enquiry only once, offers a seat from the waitlist and records t
   const reply = { action: "accept", offerId: AdmissionSavedSchema.parse(await offer.json()).id };
   expect((await decide(reply)).status).toBe(200);
   expect((await decide(reply)).status).toBe(409);
+  const place = (body: unknown) => post(body, "/" + id + "/placement");
+  const base = { offerId: reply.offerId, classGroupId: group.id, confirmed: true };
+  const enrol = {
+    ...base,
+    action: "enrol",
+    expectedStatus: "accepted",
+    effectiveFrom: mockDb.calendars.find((c) => c.id === group.academicYearId)!.startsOn,
+    learnerNumber: "797",
+  };
+  expect((await place(enrol)).status).toBe(200);
+  expect((await place(enrol)).status).toBe(409);
+  const cancel = { ...base, action: "cancel", expectedStatus: "enrolled" };
+  expect((await place(cancel)).status).toBe(200);
+  expect((await place(cancel)).status).toBe(409);
+  expect(mockDb.learners.find((l) => l.learnerNumber === "797")?.status).toBe("withdrawn");
 });

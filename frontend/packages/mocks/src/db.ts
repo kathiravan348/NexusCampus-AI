@@ -141,6 +141,7 @@ function createDb() {
     workflowDefinitions: clone(F.WORKFLOW_DEFINITIONS),
     numberingFormats: clone(F.NUMBERING_FORMATS),
     enquiries: clone(F.ENQUIRIES),
+    placementLinks: new Map<string, string>(),
     applications: clone(F.APPLICATIONS),
     admissionOffers: clone(F.ADMISSION_OFFERS),
     waitlistEntries: clone(F.WAITLIST_ENTRIES),

@@ -124,6 +124,23 @@ async def apply(auth: Authorized, data: ApplyIn) -> str:
     return row.id
 
 
+async def reservations(auth: Authorized, group_id: str, today: date) -> int:
+    query = (
+        select(func.count())
+        .select_from(AdmissionOffer)
+        .join(Application, Application.id == AdmissionOffer.application_id)
+        .where(
+            AdmissionOffer.class_group_id == group_id,
+            Application.status != "enrolled",
+            or_(
+                AdmissionOffer.status == "accepted",
+                (AdmissionOffer.status == "open") & (AdmissionOffer.expires_on >= today),
+            ),
+        )
+    )
+    return await auth.ctx.db.scalar(query) or 0
+
+
 async def offer(
     auth: Authorized, app: Application, data: DecisionIn, today: date, now: datetime, campus: str | None
 ) -> str:
@@ -145,15 +162,7 @@ async def offer(
         occupied = await db.scalar(
             select(func.count()).where(Enrolment.class_group_id == group.id, Enrolment.status == "active")
         )
-        reserved = await db.scalar(
-            select(func.count()).where(
-                AdmissionOffer.class_group_id == group.id,
-                or_(
-                    AdmissionOffer.status == "accepted",
-                    (AdmissionOffer.status == "open") & (AdmissionOffer.expires_on >= today),
-                ),
-            )
-        )
+        reserved = await reservations(auth, group.id, today)
         if (occupied or 0) + (reserved or 0) >= group.capacity:
             raise conflict("classGroupId", "Class full")
     row = AdmissionOffer(

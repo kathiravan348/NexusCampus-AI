@@ -76,6 +76,27 @@ class ApplyIn(Contract):
     application_number: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=40)]
 
 
+class PlacementIn(Contract):
+    action: Literal["enrol", "cancel"]
+    offer_id: Id
+    class_group_id: Id
+    expected_status: Literal["accepted", "enrolled"]
+    confirmed: StrictBool
+    learner_number: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=40)] | None = None
+    effective_from: date | None = None
+
+    @model_validator(mode="after")
+    def complete(self) -> Self:
+        enrol = self.action == "enrol"
+        if (
+            not self.confirmed
+            or (self.learner_number is not None) != enrol
+            or (self.effective_from is not None) != enrol
+        ):
+            raise ValueError("Confirm the placement details")
+        return self
+
+
 class DecisionIn(Contract):
     action: Literal["waitlist", "offer", "accept", "decline", "expire"]
     class_group_id: Id | None = None
