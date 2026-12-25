@@ -153,6 +153,7 @@ export const queryKeys = {
     ledgerAccounts: (s: KeyScope) => scoped(s, "m19", "ledger-accounts"),
     journalEntries: (s: KeyScope) => scoped(s, "m19", "journal-entries"),
     budgets: (s: KeyScope) => scoped(s, "m19", "budgets"),
+    financialYears: (s: KeyScope) => scoped(s, "m19", "financial-years"),
   },
   m20: {
     gradingSchemes: (s: KeyScope) => scoped(s, "m20", "grading-schemes"),

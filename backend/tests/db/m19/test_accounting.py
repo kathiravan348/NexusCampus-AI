@@ -12,14 +12,14 @@ from sqlalchemy.exc import DBAPIError
 
 from nexus.core.models import Base
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
-from nexus.modules.m19.models import Budget, JournalEntry, LedgerAccount
+from nexus.modules.m19.models import Budget, FinancialYear, JournalEntry, LedgerAccount
 from tests.db.auth_fixtures import sign_in
 from tests.db.conftest import DbUrls
 from tests.fake_keycloak import FakeKeycloak
 
 API = "/api/v1/"
 TEACHER = {"email": "arjun.mehta@littlesteps.example.edu", "sub": "kc-arjun"}
-MODELS = (LedgerAccount, JournalEntry, Budget)
+MODELS = (LedgerAccount, JournalEntry, Budget, FinancialYear)
 ENTRY: dict[str, Any] = {
     "institutionId": "ins-ls",
     "postedOn": "2026-06-01",
@@ -72,9 +72,12 @@ def ledger(test_db: DbUrls) -> Iterator[Engine]:
         yield engine
     finally:
         with engine.begin() as conn:
-            conn.execute(text("DELETE FROM journal_entries WHERE lines::text LIKE '%m19-%'"))
+            conn.execute(
+                text("DELETE FROM journal_entries WHERE lines::text LIKE '%m19-%' OR lines::text LIKE '%acc\\_%'")
+            )
             conn.execute(text("DELETE FROM budgets WHERE id = 'm19-budget'"))
-            conn.execute(text("DELETE FROM ledger_accounts WHERE id LIKE 'm19-%'"))
+            conn.execute(text("DELETE FROM financial_years WHERE tenant_id = 'ten-ls'"))
+            conn.execute(text("DELETE FROM ledger_accounts WHERE id LIKE 'm19-%' OR id LIKE 'acc\\_%'"))
         engine.dispose()
 
 
@@ -210,6 +213,10 @@ def test_balance_check_rls_grants_and_models(test_db: DbUrls, ledger: Engine) ->
                 {"n": name},
             ).one()
             assert tuple(flags) == (True, True, name == "journal_entries", False)
+            assert (
+                conn.scalar(text("SELECT has_table_privilege('nexus_app', to_regclass(:n), 'DELETE')"), {"n": name})
+                is False
+            )
             assert conn.scalar(text("SELECT policyname FROM pg_policies WHERE tablename = :n"), {"n": name}) == (
                 "tenant_isolation"
             )

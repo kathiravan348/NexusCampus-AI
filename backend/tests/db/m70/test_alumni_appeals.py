@@ -1,6 +1,9 @@
 """Appeals reach only alumni who agree to be contacted, and a refund is posted to the ledger once (D281)."""
 
 from collections.abc import Iterator
+from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
+from zoneinfo import ZoneInfo
 
 import pytest
 from fastapi.testclient import TestClient
@@ -137,7 +140,7 @@ def test_appeal_needs_a_live_campaign(client: TestClient, alumni_db: Engine, cam
     post(client, SEND, EVERYONE, 409)
 
 
-def test_refund_entry(client: TestClient, alumni_db: Engine, campaign: str) -> None:
+def test_refund_entry(client: TestClient, alumni_db: Engine, campaign: str, monkeypatch: pytest.MonkeyPatch) -> None:
     gift = post(client, "donations", gift_input(campaign), 201)
     path = f"donations/{gift['id']}/refund-entry"
     post(client, path, ACCOUNTS, 409)  # not refunded
@@ -146,16 +149,34 @@ def test_refund_entry(client: TestClient, alumni_db: Engine, campaign: str) -> N
     post(client, path, {**ACCOUNTS, "incomeAccountId": "m70-bank"}, 422)  # wrong kind
     post(client, path, {**ACCOUNTS, "paidFromAccountId": "unknown"}, 422)
     post(client, "donations/unknown/refund-entry", ACCOUNTS, 404)
-    posted = post(client, path, ACCOUNTS, 200)
+    year = text(
+        "INSERT INTO financial_years (id, tenant_id, institution_id, name, starts_on, ends_on, status, closed_at) "
+        "SELECT :id, tenant_id, institution_id, :id, current_date + CAST(:a AS int), current_date + CAST(:b AS int), "
+        "CAST(:s AS text), CASE WHEN :s = 'closed' THEN now() END FROM ledger_accounts WHERE id = 'm70-gifts'"
+    )
+    try:
+        with alumni_db.begin() as conn:
+            conn.execute(year, {"id": "m70-year", "a": -100, "b": 1, "s": "closed"})
+        post(client, path, ACCOUNTS, 409)  # neither the day of the refund nor today is in an open year
+        with alumni_db.begin() as conn:
+            conn.execute(year, {"id": "m70-next", "a": 2, "b": 100, "s": "open"})
+        later = datetime.now(UTC) + timedelta(days=10)
+        monkeypatch.setattr("nexus.modules.m70.ledger.datetime", SimpleNamespace(now=lambda _zone: later))
+        posted = post(client, path, ACCOUNTS, 200)
+    finally:
+        with alumni_db.begin() as conn:
+            conn.execute(text("DELETE FROM financial_years WHERE id LIKE 'm70-%'"))
     post(client, path, ACCOUNTS, 409)
     with alumni_db.connect() as conn:
         entry = conn.execute(
             text("SELECT * FROM journal_entries WHERE id = :id"), {"id": posted["refundEntryId"]}
         ).one()
+        zone = conn.scalar(text("SELECT time_zone FROM institutions WHERE id = :id"), {"id": entry.institution_id})
     assert entry.lines == [
         {"accountId": "m70-gifts", "debit": 1234567, "credit": 0},
         {"accountId": "m70-bank", "debit": 0, "credit": 1234567},
     ]
+    assert entry.posted_on == later.astimezone(ZoneInfo(zone)).date()  # the day it is booked, at the institution
     assert entry.reference == f"REFUND-{gift['id']}" and entry.currency == "INR"
     assert "Private donor" not in str(entry)
     for change in ("refund_entry_id = NULL", "amount = 1"):

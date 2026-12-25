@@ -1,10 +1,20 @@
-import type { LedgerAccount } from "@nexus/contracts";
+import type { Institution, LedgerAccount } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import { Badge, EmptyState } from "@nexus/ui-core";
+import { Badge, Button, EmptyState } from "@nexus/ui-core";
+import { useState } from "react";
+import { AccountDialog } from "./AccountDialog";
 
-export function AccountsTab({ accounts }: { readonly accounts: readonly LedgerAccount[] }) {
+interface Props {
+  readonly accounts: readonly LedgerAccount[];
+  /** Institutions whose books the viewer may set up; none hides the buttons. */
+  readonly institutions?: readonly Institution[];
+  readonly online?: boolean;
+}
+
+export function AccountsTab({ accounts, institutions = [], online = true }: Props) {
   const t = useText();
-  if (!accounts.length) return <EmptyState title={t("m19.accounts.empty")} />;
+  const [open, setOpen] = useState<{ readonly account: LedgerAccount | null } | null>(null);
+  const canManage = institutions.length > 0;
   const byId = new Set(accounts.map((item) => item.id));
   const children = new Map<string | null, LedgerAccount[]>();
   for (const item of accounts) {
@@ -29,6 +39,18 @@ export function AccountsTab({ accounts }: { readonly accounts: readonly LedgerAc
                 <span className="text-body-sm text-text-secondary">
                   {t(`m19.kind.${item.kind}`)}
                 </span>
+                {canManage && (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="min-h-11 self-start md:order-last md:ms-auto"
+                    disabled={!online}
+                    aria-label={t("m19.accounts.editNamed", { name: item.name })}
+                    onClick={() => setOpen({ account: item })}
+                  >
+                    {t("common.edit")}
+                  </Button>
+                )}
                 {!item.active && (
                   <div>
                     <Badge tone="neutral">{t("common.inactive")}</Badge>
@@ -41,5 +63,25 @@ export function AccountsTab({ accounts }: { readonly accounts: readonly LedgerAc
       </ul>
     );
   };
-  return <>{renderList(null)}</>;
+  return (
+    <div className="space-y-3">
+      {canManage && (
+        <div className="flex justify-end">
+          <Button disabled={!online} onClick={() => setOpen({ account: null })}>
+            {t("m19.accounts.add")}
+          </Button>
+        </div>
+      )}
+      {accounts.length === 0 ? <EmptyState title={t("m19.accounts.empty")} /> : renderList(null)}
+      {open && (
+        <AccountDialog
+          account={open.account}
+          accounts={accounts}
+          institutions={institutions}
+          online={online}
+          onClose={() => setOpen(null)}
+        />
+      )}
+    </div>
+  );
 }

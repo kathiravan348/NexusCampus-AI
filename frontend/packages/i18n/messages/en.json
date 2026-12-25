@@ -8107,6 +8107,194 @@
     "message": "No ledger accounts yet.",
     "description": "Empty state for the account tree."
   },
+  "m19.accounts.add": {
+    "message": "Add account",
+    "description": "Button and dialog title to add a ledger account"
+  },
+  "m19.accounts.edit": {
+    "message": "Edit account",
+    "description": "Dialog title to change a ledger account"
+  },
+  "m19.accounts.editNamed": {
+    "message": "Edit {name}",
+    "description": "Button name to change the account with this name"
+  },
+  "m19.accounts.code": {
+    "message": "Account code",
+    "description": "Field label: account code"
+  },
+  "m19.accounts.codeHint": {
+    "message": "3 to 10 digits, free in this institution.",
+    "description": "Rule for an account code"
+  },
+  "m19.accounts.kind": {
+    "message": "Type",
+    "description": "Field label: type of a ledger account"
+  },
+  "m19.accounts.parent": {
+    "message": "Belongs under",
+    "description": "Field label: account above this one"
+  },
+  "m19.accounts.noParent": {
+    "message": "No account above",
+    "description": "Choice: the account has no account above it"
+  },
+  "m19.accounts.activeHint": {
+    "message": "An inactive account takes no new entries. Old entries keep it.",
+    "description": "Help text of the active box of an account"
+  },
+  "m19.accounts.kindUsed": {
+    "message": "The type stays once the account has entries or accounts under it.",
+    "description": "Error when the type of a used account is changed"
+  },
+  "m19.accounts.parentRefused": {
+    "message": "Choose another account above. It must not lie under this one.",
+    "description": "Error when the chosen upper account cannot be used"
+  },
+  "m19.years.title": {
+    "message": "Financial years",
+    "description": "Tab with the financial years"
+  },
+  "m19.years.add": {
+    "message": "Add financial year",
+    "description": "Button and dialog title to add a financial year"
+  },
+  "m19.years.edit": {
+    "message": "Edit financial year",
+    "description": "Dialog title to change a financial year"
+  },
+  "m19.years.addNote": {
+    "message": "Once a year exists, entries need a date in an open year.",
+    "description": "Note in the dialog that adds a financial year"
+  },
+  "m19.years.empty": {
+    "message": "No financial years yet",
+    "description": "Title when there is no financial year"
+  },
+  "m19.years.emptyText": {
+    "message": "Entries can have any date until the first year is added.",
+    "description": "Text when there is no financial year"
+  },
+  "m19.years.open": {
+    "message": "Open",
+    "description": "Badge: this financial year is open"
+  },
+  "m19.years.startsOn": {
+    "message": "First day",
+    "description": "Field label: first day of a financial year"
+  },
+  "m19.years.endsOn": {
+    "message": "Last day",
+    "description": "Field label: last day of a financial year"
+  },
+  "m19.years.endsOnInvalid": {
+    "message": "Choose a day after the first day, at most 550 days later.",
+    "description": "Error for the last day of a financial year"
+  },
+  "m19.years.datesFixed": {
+    "message": "The dates stay once the year has opening balances or is closed.",
+    "description": "Note when the dates of a year cannot change"
+  },
+  "m19.years.datesRefused": {
+    "message": "These dates overlap another year or lie before a closed one.",
+    "description": "Error when the dates of a financial year are refused"
+  },
+  "m19.years.openingIn": {
+    "message": "Opening balances: {currencies}",
+    "description": "Currencies in which a year has opening balances"
+  },
+  "m19.opening.button": {
+    "message": "Opening balances",
+    "description": "Button to enter the opening balances of a year"
+  },
+  "m19.opening.title": {
+    "message": "Opening balances for {name}",
+    "description": "Dialog title: opening balances of the year with this name"
+  },
+  "m19.opening.intro": {
+    "message": "Enter what each account holds on the first day. You enter them once per currency; correct them later with a journal entry.",
+    "description": "Text of the opening balances dialog"
+  },
+  "m19.opening.noAccounts": {
+    "message": "Add asset, liability or equity accounts first.",
+    "description": "Message when there is no account for opening balances"
+  },
+  "m19.opening.amountInvalid": {
+    "message": "Enter an amount, for example 1200.50.",
+    "description": "Error for a wrong amount"
+  },
+  "m19.opening.currencyUsed": {
+    "message": "This year already has opening balances in this currency.",
+    "description": "Error when the year has opening balances in this currency"
+  },
+  "m19.post.yearClosed": {
+    "message": "This date is not in an open financial year.",
+    "description": "Error when an entry has a date outside the open financial years"
+  },
+  "m19.close.button": {
+    "message": "Close year",
+    "description": "Button to close a financial year"
+  },
+  "m19.close.title": {
+    "message": "Close {name}",
+    "description": "Dialog title to close the year with this name"
+  },
+  "m19.close.intro": {
+    "message": "The balances go to the next year, and no more entries can be made in this one. You cannot undo this.",
+    "description": "Text of the dialog that closes a year"
+  },
+  "m19.close.entries": {
+    "message": "{count, plural, one {# entry in this year} other {# entries in this year}}",
+    "description": "Number of journal entries of the year"
+  },
+  "m19.close.unsettled": {
+    "message": "Still open under Fees: {invoices, plural, one {# invoice} other {# invoices}} and {refunds, plural, one {# refund} other {# refunds}}. You can close the year anyway.",
+    "description": "Fee work that still waits when a year is closed"
+  },
+  "m19.close.result": {
+    "message": "Result",
+    "description": "Label: income less expense of the year"
+  },
+  "m19.close.resultAccount": {
+    "message": "Account for the result",
+    "description": "Field label: equity account that takes the result"
+  },
+  "m19.close.resultHint": {
+    "message": "An active equity account, for example Reserves.",
+    "description": "Help text for the account that takes the result"
+  },
+  "m19.close.compared": {
+    "message": "The next year already has opening balances. They must equal these.",
+    "description": "Note when the next year has opening balances already"
+  },
+  "m19.close.earlierOpen": {
+    "message": "Close the earlier year first.",
+    "description": "Message when an earlier year is still open"
+  },
+  "m19.close.notEnded": {
+    "message": "This year has not ended yet. You can close it after its last day.",
+    "description": "Message when a financial year still runs"
+  },
+  "m19.close.noNextYear": {
+    "message": "Add the next year first. It starts the day after this one ends.",
+    "description": "Message when the next year is missing"
+  },
+  "m19.close.changed": {
+    "message": "There are new entries. Check the totals again.",
+    "description": "Message when new entries came in since the totals were shown"
+  },
+  "m19.close.differs": {
+    "message": "The opening balances of the next year differ from these totals.",
+    "description": "Error when the next year starts with other balances"
+  },
+  "m19.close.failed": {
+    "message": "The year could not be closed. Try again.",
+    "description": "Error when a year could not be closed"
+  },
+  "m19.close.done": {
+    "message": "{name} is closed",
+    "description": "Message after the year with this name was closed"
+  },
   "m19.kind.asset": {
     "message": "Asset",
     "description": "Account kind for assets."

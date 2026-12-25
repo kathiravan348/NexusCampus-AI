@@ -35,6 +35,7 @@ export * from "./fee-work";
 export * from "./aid";
 export * from "./aid-awards";
 export * from "./accounting";
+export * from "./financial-years";
 export * from "./assessment";
 export * from "./exams";
 export * from "./records";

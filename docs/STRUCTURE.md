@@ -91,7 +91,7 @@
 │     │                 modules/m16/ (TimetablePage, WeekTab, RoomsTab, RoomSetup, BellSetup, LoadTab, AddSlotDialog, BellChoice, Publication, NEX-165/802/803),
 │     │                 modules/m17/ (AttendancePage, SessionList, RollCall, NEX-166),
 │     │                 modules/m18/ (FeesPage, InvoicesTab, PaymentsTab, PlansTab, RecordPaymentDialog, HeadsCard, HeadDialog, PlanDialog, PlanLines, PlanInstalments, ConcessionsCard, ConcessionDialog, EndConcessionDialog, InvoiceRunDialog, VoidInvoice, PaymentActions, RefundsCard, ReceiptPaper, NEX-167/806/807),
-│     │                 modules/m19/ (AccountingPage, AccountsTab, JournalTab, BudgetsTab, PostJournalDialog, NEX-168),
+│     │                 modules/m19/ (AccountingPage, AccountsTab, JournalTab, BudgetsTab, PostJournalDialog, AccountDialog, YearsTab, YearDialog, OpeningDialog, CloseYearDialog, NEX-168/808),
 │     │                 modules/m20/ (GradebookPage, AssessmentList, MarkSheet, NEX-169),
 │     │                 modules/m21/ (ExamsPage, ScheduleTab, SeatingTab, TicketsTab, NEX-170),
 │     │                 modules/m22/ (ReportCardsPage, ReportCardList, ReportCardView, StatusDialog, NEX-171),
@@ -154,3 +154,4 @@
 - NEX-805 · M17 monthly papers in `m17/papers.py`, `m17Papers.ts` handler, campus `m17/{AttendancePapers.tsx,paperTables.ts}`; `campus/src/app/xlsx.ts` makes a small Excel file in the browser for any screen.
 - NEX-806 · M18 fee setup in `m18/setup.py`, migration 0169, `m18Setup.ts` handlers and campus `m18/` cards and dialogs.
 - NEX-807 · M18 invoices in `m18/billing.py`, refunds and receipts in `m18/refunds.py`, migration 0170, contracts `fee-work.ts`, services `m18Work.ts`, handlers `m18Billing.ts` and `m18Refunds.ts`.
+- NEX-808 · M19 `m19/{accounts,years,closing}.py`, migration 0171, contracts `financial-years.ts`, services `m19Years.ts`, handlers `m19Books.ts`, `m19Years.ts` and `m19Closing.ts`. Every writer of journal entries asks `may_book` first.

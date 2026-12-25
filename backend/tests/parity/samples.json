@@ -49532,6 +49532,1173 @@
       ]
     },
     {
+      "contract": "FinancialYear",
+      "samples": [
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z",
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": null,
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": 12345,
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": null,
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": 12345,
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": null,
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": 12345,
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": null,
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": 12345,
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": null,
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": 12345,
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": null,
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": 12345,
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": null,
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": 12345,
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": null,
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": "not-a-list",
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": null,
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": 12345,
+            "updatedAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "fyr-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "name": "2026-27",
+            "startsOn": "2026-04-01",
+            "endsOn": "2027-03-31",
+            "status": "open",
+            "openingCurrencies": [
+              "INR"
+            ],
+            "closedAt": null,
+            "createdAt": "2026-04-01T00:00:00Z",
+            "updatedAt": 12345
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "FinancialYearClosing",
+      "samples": [
+        {
+          "sample": {
+            "entryCount": 2,
+            "ended": true,
+            "earlierYearOpen": false,
+            "nextYearId": null,
+            "unsettled": {
+              "invoices": 1,
+              "refunds": 0
+            },
+            "currencies": [
+              {
+                "currency": "INR",
+                "debit": 500,
+                "credit": 500,
+                "income": 500,
+                "expense": 0,
+                "result": 500,
+                "accounts": [
+                  {
+                    "accountId": "acc-1",
+                    "balance": -500
+                  }
+                ],
+                "nextYearHasOpening": false
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "entryCount": 2,
+            "ended": true,
+            "earlierYearOpen": false,
+            "nextYearId": null,
+            "unsettled": {
+              "invoices": 1,
+              "refunds": 0
+            },
+            "currencies": [
+              {
+                "currency": "INR",
+                "debit": 500,
+                "credit": 500,
+                "income": 500,
+                "expense": 0,
+                "result": 500,
+                "accounts": [
+                  {
+                    "accountId": "acc-1",
+                    "balance": -500
+                  }
+                ],
+                "nextYearHasOpening": false
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "ended": true,
+            "earlierYearOpen": false,
+            "nextYearId": null,
+            "unsettled": {
+              "invoices": 1,
+              "refunds": 0
+            },
+            "currencies": [
+              {
+                "currency": "INR",
+                "debit": 500,
+                "credit": 500,
+                "income": 500,
+                "expense": 0,
+                "result": 500,
+                "accounts": [
+                  {
+                    "accountId": "acc-1",
+                    "balance": -500
+                  }
+                ],
+                "nextYearHasOpening": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entryCount": null,
+            "ended": true,
+            "earlierYearOpen": false,
+            "nextYearId": null,
+            "unsettled": {
+              "invoices": 1,
+              "refunds": 0
+            },
+            "currencies": [
+              {
+                "currency": "INR",
+                "debit": 500,
+                "credit": 500,
+                "income": 500,
+                "expense": 0,
+                "result": 500,
+                "accounts": [
+                  {
+                    "accountId": "acc-1",
+                    "balance": -500
+                  }
+                ],
+                "nextYearHasOpening": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entryCount": "12345",
+            "ended": true,
+            "earlierYearOpen": false,
+            "nextYearId": null,
+            "unsettled": {
+              "invoices": 1,
+              "refunds": 0
+            },
+            "currencies": [
+              {
+                "currency": "INR",
+                "debit": 500,
+                "credit": 500,
+                "income": 500,
+                "expense": 0,
+                "result": 500,
+                "accounts": [
+                  {
+                    "accountId": "acc-1",
+                    "balance": -500
+                  }
+                ],
+                "nextYearHasOpening": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entryCount": 2,
+            "earlierYearOpen": false,
+            "nextYearId": null,
+            "unsettled": {
+              "invoices": 1,
+              "refunds": 0
+            },
+            "currencies": [
+              {
+                "currency": "INR",
+                "debit": 500,
+                "credit": 500,
+                "income": 500,
+                "expense": 0,
+                "result": 500,
+                "accounts": [
+                  {
+                    "accountId": "acc-1",
+                    "balance": -500
+                  }
+                ],
+                "nextYearHasOpening": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entryCount": 2,
+            "ended": null,
+            "earlierYearOpen": false,
+            "nextYearId": null,
+            "unsettled": {
+              "invoices": 1,
+              "refunds": 0
+            },
+            "currencies": [
+              {
+                "currency": "INR",
+                "debit": 500,
+                "credit": 500,
+                "income": 500,
+                "expense": 0,
+                "result": 500,
+                "accounts": [
+                  {
+                    "accountId": "acc-1",
+                    "balance": -500
+                  }
+                ],
+                "nextYearHasOpening": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entryCount": 2,
+            "ended": "yes",
+            "earlierYearOpen": false,
+            "nextYearId": null,
+            "unsettled": {
+              "invoices": 1,
+              "refunds": 0
+            },
+            "currencies": [
+              {
+                "currency": "INR",
+                "debit": 500,
+                "credit": 500,
+                "income": 500,
+                "expense": 0,
+                "result": 500,
+                "accounts": [
+                  {
+                    "accountId": "acc-1",
+                    "balance": -500
+                  }
+                ],
+                "nextYearHasOpening": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entryCount": 2,
+            "ended": true,
+            "nextYearId": null,
+            "unsettled": {
+              "invoices": 1,
+              "refunds": 0
+            },
+            "currencies": [
+              {
+                "currency": "INR",
+                "debit": 500,
+                "credit": 500,
+                "income": 500,
+                "expense": 0,
+                "result": 500,
+                "accounts": [
+                  {
+                    "accountId": "acc-1",
+                    "balance": -500
+                  }
+                ],
+                "nextYearHasOpening": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entryCount": 2,
+            "ended": true,
+            "earlierYearOpen": null,
+            "nextYearId": null,
+            "unsettled": {
+              "invoices": 1,
+              "refunds": 0
+            },
+            "currencies": [
+              {
+                "currency": "INR",
+                "debit": 500,
+                "credit": 500,
+                "income": 500,
+                "expense": 0,
+                "result": 500,
+                "accounts": [
+                  {
+                    "accountId": "acc-1",
+                    "balance": -500
+                  }
+                ],
+                "nextYearHasOpening": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entryCount": 2,
+            "ended": true,
+            "earlierYearOpen": "yes",
+            "nextYearId": null,
+            "unsettled": {
+              "invoices": 1,
+              "refunds": 0
+            },
+            "currencies": [
+              {
+                "currency": "INR",
+                "debit": 500,
+                "credit": 500,
+                "income": 500,
+                "expense": 0,
+                "result": 500,
+                "accounts": [
+                  {
+                    "accountId": "acc-1",
+                    "balance": -500
+                  }
+                ],
+                "nextYearHasOpening": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entryCount": 2,
+            "ended": true,
+            "earlierYearOpen": false,
+            "unsettled": {
+              "invoices": 1,
+              "refunds": 0
+            },
+            "currencies": [
+              {
+                "currency": "INR",
+                "debit": 500,
+                "credit": 500,
+                "income": 500,
+                "expense": 0,
+                "result": 500,
+                "accounts": [
+                  {
+                    "accountId": "acc-1",
+                    "balance": -500
+                  }
+                ],
+                "nextYearHasOpening": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entryCount": 2,
+            "ended": true,
+            "earlierYearOpen": false,
+            "nextYearId": null,
+            "unsettled": {
+              "invoices": 1,
+              "refunds": 0
+            },
+            "currencies": [
+              {
+                "currency": "INR",
+                "debit": 500,
+                "credit": 500,
+                "income": 500,
+                "expense": 0,
+                "result": 500,
+                "accounts": [
+                  {
+                    "accountId": "acc-1",
+                    "balance": -500
+                  }
+                ],
+                "nextYearHasOpening": false
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "entryCount": 2,
+            "ended": true,
+            "earlierYearOpen": false,
+            "nextYearId": null,
+            "currencies": [
+              {
+                "currency": "INR",
+                "debit": 500,
+                "credit": 500,
+                "income": 500,
+                "expense": 0,
+                "result": 500,
+                "accounts": [
+                  {
+                    "accountId": "acc-1",
+                    "balance": -500
+                  }
+                ],
+                "nextYearHasOpening": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entryCount": 2,
+            "ended": true,
+            "earlierYearOpen": false,
+            "nextYearId": null,
+            "unsettled": null,
+            "currencies": [
+              {
+                "currency": "INR",
+                "debit": 500,
+                "credit": 500,
+                "income": 500,
+                "expense": 0,
+                "result": 500,
+                "accounts": [
+                  {
+                    "accountId": "acc-1",
+                    "balance": -500
+                  }
+                ],
+                "nextYearHasOpening": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entryCount": 2,
+            "ended": true,
+            "earlierYearOpen": false,
+            "nextYearId": null,
+            "unsettled": [],
+            "currencies": [
+              {
+                "currency": "INR",
+                "debit": 500,
+                "credit": 500,
+                "income": 500,
+                "expense": 0,
+                "result": 500,
+                "accounts": [
+                  {
+                    "accountId": "acc-1",
+                    "balance": -500
+                  }
+                ],
+                "nextYearHasOpening": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entryCount": 2,
+            "ended": true,
+            "earlierYearOpen": false,
+            "nextYearId": null,
+            "unsettled": {
+              "invoices": 1,
+              "refunds": 0
+            }
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entryCount": 2,
+            "ended": true,
+            "earlierYearOpen": false,
+            "nextYearId": null,
+            "unsettled": {
+              "invoices": 1,
+              "refunds": 0
+            },
+            "currencies": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entryCount": 2,
+            "ended": true,
+            "earlierYearOpen": false,
+            "nextYearId": null,
+            "unsettled": {
+              "invoices": 1,
+              "refunds": 0
+            },
+            "currencies": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "Budget",
       "samples": [
         {
