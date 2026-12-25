@@ -113,6 +113,7 @@ import { m52WriteHandlers } from "./m52-writes";
 import { clearanceHandlers } from "./m52-clearance";
 import { busMessageHandlers } from "./m52-family";
 import { pickupHandlers } from "./m52-pickup";
+import { transferHandlers } from "./m52-transfer";
 import { crewHandlers } from "./m52-crew";
 import { leaderHandlers } from "./m52-leaders";
 import { dutyHandlers } from "./m52-duties";
@@ -304,6 +305,7 @@ export const handlers: HttpHandler[] = [
   ...clearanceHandlers,
   ...busMessageHandlers,
   ...pickupHandlers,
+  ...transferHandlers,
   ...crewHandlers,
   ...leaderHandlers,
   ...dutyHandlers,

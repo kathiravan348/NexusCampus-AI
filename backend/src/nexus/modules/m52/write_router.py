@@ -14,7 +14,7 @@ from nexus.core import idempotency
 from nexus.core.errors import ApiError
 from nexus.core.permissions import Authorized, guard_of, require
 from nexus.modules.m47.service import conflict, own_active_staff
-from nexus.modules.m52 import alerts, clearance, crew, daily, duties, leaders, pickup, service, trips, writes
+from nexus.modules.m52 import alerts, clearance, crew, daily, duties, leaders, pickup, service, transfer, trips, writes
 from nexus.modules.m52.models import RouteSuggestion, StopAssignment, TransportRoute, TransportTrip, Vehicle
 from nexus.modules.m52.schemas import (
     BoardingScanIn,
@@ -263,3 +263,16 @@ async def post_bus_pickups(
     if not auth.grants.has(pickup.RIGHTS[desk]):
         raise ApiError(403, "forbidden", "Your role does not allow this.")
     return await pickup.record(auth, desk, _parse(pickup.Choice, await request.body()))
+
+
+@router.post("/transport-trips/{row_id}/breakdown")
+async def replace_bus(writer: Manager, row_id: str, request: Request) -> transfer.Manifest:
+    await _claim(writer, request)
+    return await transfer.replace(writer, row_id, _parse(transfer.Replace, await request.body()))
+
+
+@router.post("/bus-transfers")
+async def confirm_transfer(
+    writer: Annotated[writes.Writer, Depends(_guard(duties.TAKE), scope="function")], request: Request
+) -> transfer.Manifest:
+    return await transfer.confirm(writer, _parse(transfer.Confirm, await request.body()))

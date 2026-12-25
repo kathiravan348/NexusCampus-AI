@@ -26007,6 +26007,42 @@
     "message": "Call the bus and gate teams before handover. Check current pickup rights in person.",
     "description": "Transport: Call the bus and gate teams before handover. Check current pickup rights in person."
   },
+  "m52.transfer.title": {
+    "message": "Breakdown transfer",
+    "description": "Transport: Breakdown transfer"
+  },
+  "m52.transfer.replace": {
+    "message": "Assign replacement",
+    "description": "Transport: Assign replacement"
+  },
+  "m52.transfer.none": {
+    "message": "No eligible spare bus and driver available",
+    "description": "Transport: No eligible spare bus and driver available"
+  },
+  "m52.transfer.new": {
+    "message": "Replacement bus",
+    "description": "Transport: Replacement bus"
+  },
+  "m52.transfer.missing": {
+    "message": "Awaiting transfer confirmation: {count, number}",
+    "description": "Transport: Awaiting transfer confirmation: {count, number}"
+  },
+  "m52.transfer.done": {
+    "message": "Transfer confirmed",
+    "description": "Transport: Transfer confirmed"
+  },
+  "m52.transfer.waiting": {
+    "message": "Check this rider",
+    "description": "Transport: Check this rider"
+  },
+  "m52.transfer.saved": {
+    "message": "Saved on device, awaiting sync",
+    "description": "Transport: Saved on device, awaiting sync"
+  },
+  "m52.transfer.confirm": {
+    "message": "I checked this rider on the replacement bus",
+    "description": "Transport: I checked this rider on the replacement bus"
+  },
   "m52.nav.title": {
     "message": "Transport",
     "description": "Navigation and page title for the M52 Transport module."

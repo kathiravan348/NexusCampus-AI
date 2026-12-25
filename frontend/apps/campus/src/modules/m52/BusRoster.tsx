@@ -1,3 +1,4 @@
+import { TransferList } from "./TransferList";
 import { PickupChanges } from "../m52/PickupChanges";
 import { TripClearance } from "./TripClearance";
 import { CrewChecklist } from "./CrewChecklist";
@@ -43,7 +44,11 @@ export function BusRoster() {
           <h3 className="font-semibold">{trip.route}</h3>
           {!trip.completed && <CrewChecklist trip={trip} />}
           {(trip.running || trip.completed) && (
-            <TripClearance id={trip.id} completed={!!trip.completed} />
+            <>
+              {" "}
+              <TransferList id={trip.id} />{" "}
+              <TripClearance id={trip.id} completed={!!trip.completed} />
+            </>
           )}
           {trip.running && <Review id={trip.id} deviceId={deviceId} />}
           {trip.riders.map(({ learnerId, name, stopId, stop, marks }) => {

@@ -37,6 +37,7 @@ async def schedule(writer: Writer, data: ScheduleIn) -> ScheduleOut:
     span = (data.ends_on - data.starts_on).days
     if not 0 <= span <= 30 or (data.replace_trip_id and span):
         raise invalid_field("endsOn")
+    await writer.serialize("dispatch")
     db = writer.auth.ctx.db
     route = await writer.get(TransportRoute, data.route_id, lock=True)
     campus = await writer.get(Campus, route.campus_id)

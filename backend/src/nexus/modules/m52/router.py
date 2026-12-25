@@ -10,7 +10,7 @@ from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m47.service import not_found, read_page
 from nexus.modules.m52 import alerts as delay_alerts
-from nexus.modules.m52 import clearance, crew, duties, family, leaders, pickup, service
+from nexus.modules.m52 import clearance, crew, duties, family, leaders, pickup, service, transfer
 from nexus.modules.m52.models import (
     BoardingScan,
     DelayAlert,
@@ -250,3 +250,18 @@ async def get_bus_pickups(
     page: Paging,
 ) -> Page[pickup.Pickup]:
     return await pickup.listing(auth, desk, page)
+
+
+@router.get("/transport-trips/{row_id}/breakdown")
+async def breakdown(
+    auth: Annotated[Authorized, Depends(require(service.MANAGE, "M52", people_only=True), scope="function")],
+    row_id: str,
+) -> transfer.Manifest:
+    return await transfer.manifest(auth, row_id, True)
+
+
+@router.get("/transport-trips/{row_id}/transfer")
+async def transfer_list(
+    auth: Annotated[Authorized, Depends(require(duties.TAKE, "M52", people_only=True), scope="function")], row_id: str
+) -> transfer.Manifest:
+    return await transfer.manifest(auth, row_id, False)

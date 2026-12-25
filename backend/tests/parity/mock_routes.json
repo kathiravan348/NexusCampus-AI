@@ -1272,6 +1272,11 @@
   {
     "module": "M52",
     "method": "GET",
+    "path": "/transport-trips/{id}/breakdown"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
     "path": "/transport-trips/{id}/clearance"
   },
   {
@@ -1293,6 +1298,11 @@
     "module": "M52",
     "method": "GET",
     "path": "/transport-trips/{id}/positions"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
+    "path": "/transport-trips/{id}/transfer"
   },
   {
     "module": "M52",
@@ -1352,6 +1362,11 @@
   {
     "module": "M52",
     "method": "POST",
+    "path": "/bus-transfers"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
     "path": "/delay-alerts"
   },
   {
@@ -1383,6 +1398,11 @@
     "module": "M52",
     "method": "POST",
     "path": "/transport-trips"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/transport-trips/{id}/breakdown"
   },
   {
     "module": "M52",

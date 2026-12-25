@@ -13,6 +13,7 @@ import { leaders, scheduled } from "./m52-daily";
 import { MANAGE, tenantRow, writeM52, dutyStaff, input, recordScan } from "./m52-trip-writes";
 import { get, ok, list } from "./route";
 
+export const originalVehicles = new WeakMap<TransportTrip, string>();
 const TAKE = "m52.attendance.take";
 function options(viewer: Viewer, trip: TransportTrip) {
   const { tenantId } = viewer;
@@ -26,7 +27,7 @@ function options(viewer: Viewer, trip: TransportTrip) {
   for (const a of mockDb.driverAssignments) {
     if (
       a.tenantId !== tenantId ||
-      a.vehicleId !== trip.vehicleId ||
+      (a.vehicleId !== trip.vehicleId && a.vehicleId !== originalVehicles.get(trip)) ||
       a.validFrom > trip.date ||
       (a.validTo && a.validTo < trip.date)
     )

@@ -1,6 +1,7 @@
 import { ClearanceSchema, InspectionSchema, type TransportTrip } from "@nexus/contracts";
 import { ApiFailure, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
+import { passengers } from "./m52-transfer";
 import { mine } from "./m52-duties";
 import { tenantRow, writeM52, input } from "./m52-trip-writes";
 import { get, ok } from "./route";
@@ -21,6 +22,7 @@ export function snapshot(trip: TransportTrip) {
     }
     if (scan.event === "alighted" && onboard.delete(scan.learnerId)) arrived.add(scan.learnerId);
   }
+  for (const rider of passengers(trip)) if (!rider.transferred) onboard.add(rider.id);
   const cleared =
     !onboard.size &&
     [...(inspections.get(trip)?.values() ?? [])].some((x) => x.count === scans.length);

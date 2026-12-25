@@ -15,8 +15,9 @@ from nexus.core.schemas import Contract
 from nexus.modules.m02.models import Person
 from nexus.modules.m13.models import Learner
 from nexus.modules.m47.service import conflict, not_found, own_active_staff
-from nexus.modules.m52 import duties
+from nexus.modules.m52 import duties, transfer
 from nexus.modules.m52.models import BoardingScan, TransportRoute, TransportTrip
+from nexus.modules.m52.transfer_models import Replacement
 from nexus.modules.m52.writes import Writer
 from nexus.modules.m60.write_router import ClientId, RecordId, UtcInstant, WriteInput
 
@@ -80,6 +81,11 @@ async def snapshot(auth: Authorized, trip: TransportTrip) -> tuple[Summary, set[
             arrived.discard(mark.learner_id)
         elif mark.event == "alighted" and onboard.pop(mark.learner_id, None) is not None:
             arrived.add(mark.learner_id)
+    change = await db.get(Replacement, trip.id)
+    if change:
+        for rider in await transfer.passengers(auth, trip, change):
+            if not rider.transferred:
+                onboard[rider.id] = rider.name
     verified = await db.scalar(
         sa.select(Inspection.id).where(Inspection.trip_id == trip.id, Inspection.scan_count == count)
     )

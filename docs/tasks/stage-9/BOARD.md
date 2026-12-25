@@ -34,7 +34,7 @@
 | NEX-826 | End of trip (M52): who is still on board, empty bus check, suggestion for class attendance — **SP** | done | — | 823 | M52-005 |
 | NEX-827 | Family messages (M52): boarded, reached school, got off, own child only — **SP** | done | — | 826 | M52-003 |
 | NEX-828 | Change of pickup for one day (M25, M52, M60): request, school confirms, bus and gate are told — **SP** | done | — | 823 | M25-002, M52-006 |
-| NEX-829 | Bus breakdown (M52): move riders to another bus and check that nobody is missed — **SP** | planned | — | 826 | M52-007 |
+| NEX-829 | Bus breakdown (M52): move riders to another bus and check that nobody is missed — **SP** | ready-for-review | — | 826 | M52-007 |
 
 ## Trips and long journeys
 
