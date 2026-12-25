@@ -69,6 +69,7 @@ async function save(viewer: Viewer, p: RoleProfile, entity: string, v: Record<st
           ofTenant(db.classGroups, tenantId).filter(
             (g) =>
               g.institutionId === institutionId &&
+              allowedAt(viewer, "m09.import.manage", institutionId, g.campusId) &&
               g.code.toLowerCase() === v["classCode"]!.toLowerCase() &&
               years.some(
                 (y) => y.id === g.academicYearId && y.startsOn <= start && start <= y.endsOn,
@@ -98,6 +99,7 @@ async function save(viewer: Viewer, p: RoleProfile, entity: string, v: Record<st
       ofTenant(db.learners, tenantId).filter(
         (l) =>
           l.institutionId === institutionId &&
+          allowedAt(viewer, "m09.import.manage", institutionId, l.campusId) &&
           l.learnerNumber.toLowerCase() === v["learnerNumber"]!.toLowerCase(),
       ),
     );
@@ -125,6 +127,7 @@ async function save(viewer: Viewer, p: RoleProfile, entity: string, v: Record<st
       ofTenant(db.roleProfiles, tenantId).filter(
         (r) =>
           r.institutionId === institutionId &&
+          allowedAt(viewer, "m09.import.manage", institutionId, r.campusId) &&
           r.kind === "staff" &&
           r.status === "active" &&
           people.some((a) => a.id === r.personId),

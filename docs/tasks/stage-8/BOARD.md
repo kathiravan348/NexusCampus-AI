@@ -47,7 +47,7 @@
 |---|---|---|---|---|---|
 | NEX-798 | Import (M09): upload Excel or CSV, match columns, check rows before saving — **SP** | done | Codex | 793 | M09-001 |
 | NEX-879 | Stage 8 batch repair: link colours and integration expectations | done | Codex | 793 | — |
-| NEX-799 | Import (M09): save classes, staff, learners and guardians in the right order, retry failed rows — **SP** | ready-for-review | Codex | 790, 794, 798 | M09-002, M09-007 |
+| NEX-799 | Import (M09): save classes, staff, learners and guardians in the right order, retry failed rows — **SP** | done | Codex | 790, 794, 798 | M09-002, M09-007 |
 
 ## Papers and exports
 

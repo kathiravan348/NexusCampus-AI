@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.permissions import Authorized
 from nexus.modules.m01.models import AcademicCalendar
+from nexus.modules.m01.places import in_places
 from nexus.modules.m02.models import Person, RoleProfile
 from nexus.modules.m13.models import Learner
 from nexus.modules.m13.schemas import EnrolmentIn, LearnerIn
@@ -72,6 +73,7 @@ async def save_row(
                 .join(Person, Person.id == RoleProfile.person_id)
                 .where(
                     RoleProfile.institution_id == institution,
+                    in_places(auth, "m09.import.manage", RoleProfile.institution_id, RoleProfile.campus_id),
                     RoleProfile.kind == "staff",
                     RoleProfile.status == "active",
                     func.lower(Person.email) == v["staffEmail"].lower(),
@@ -102,6 +104,7 @@ async def save_row(
                     .join(AcademicCalendar, AcademicCalendar.id == ClassGroup.academic_year_id)
                     .where(
                         ClassGroup.institution_id == institution,
+                        in_places(auth, "m09.import.manage", ClassGroup.institution_id, ClassGroup.campus_id),
                         func.lower(ClassGroup.code) == v["classCode"].lower(),
                         AcademicCalendar.starts_on <= start,
                         AcademicCalendar.ends_on >= start,
@@ -131,6 +134,7 @@ async def save_row(
             await db.scalars(
                 select(Learner.person_id).where(
                     Learner.institution_id == institution,
+                    in_places(auth, "m09.import.manage", Learner.institution_id, Learner.campus_id),
                     func.lower(Learner.learner_number) == v["learnerNumber"].lower(),
                 )
             )
