@@ -108,6 +108,15 @@ class FeeInvoice(FeeRow, Base):
         ),
         UniqueConstraint("id", "tenant_id", name="uq_fee_invoices_ref_tenant"),
         UniqueConstraint("tenant_id", "invoice_number", name="uq_fee_invoices_number"),
+        Index(
+            "uq_fee_invoices_instalment",
+            "tenant_id",
+            "learner_id",
+            "fee_plan_id",
+            text("lower(instalment_code)"),
+            unique=True,
+            postgresql_where=text("status <> 'void'"),
+        ),
     )
 
     learner_id: Mapped[str] = mapped_column(String(ID_LENGTH))

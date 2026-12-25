@@ -79,6 +79,7 @@
 /api/v1/event-registrations m64.events.read
 /api/v1/extension-versions m76.marketplace.read
 /api/v1/facility-bookings m59.booking.read
+/api/v1/financial-years m19.accounts.read
 /api/v1/forms m08.config.read
 /api/v1/goods-receipts m58.procurement.manage
 /api/v1/governance-minutes-ai-summaries m90.governance.manage
