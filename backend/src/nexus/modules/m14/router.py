@@ -8,6 +8,7 @@ from sqlalchemy import Select, func, select
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
+from nexus.modules.m13.models import Learner
 from nexus.modules.m14.models import AuthorisedPickup, GuardianRelationship, Household
 from nexus.modules.m14.schemas import AuthorisedPickupOut, GuardianRelationshipOut, HouseholdOut
 from nexus.modules.m14.service import FamilyScope, family_scope, relationship_views, visible_people
@@ -38,10 +39,18 @@ People = Annotated[Select[str], Depends(learner_filter, scope="function")]
 
 @router.get("/households")
 async def households(scope: Scope, page: Paging) -> Page[HouseholdOut]:
-    query = select(Household).order_by(Household.id)
-    if scope.family_learners is not None:
-        query = query.where(Household.learner_person_ids.overlap(sorted(scope.family_learners)))
-    return await read_page(scope.auth.ctx.db, query, HouseholdOut, page)
+    here = Household.learner_person_ids.overlap(func.array(scope.learners.scalar_subquery()))
+    query = select(Household).where(here).order_by(Household.id)
+    db = scope.auth.ctx.db
+    found = await read_page(db, query, HouseholdOut, page)
+    named = {person for row in found.items for person in row.learner_person_ids}
+    near = set(await db.scalars(scope.learners.where(Learner.person_id.in_(named)))) if named else set()
+    # A brother or sister out of reach is not named (NEX-880).
+    rows = [
+        row.model_copy(update={"learner_person_ids": [who for who in row.learner_person_ids if who in near]})
+        for row in found.items
+    ]
+    return Page.of(rows, found.total, page)
 
 
 @router.get("/guardian-relationships")

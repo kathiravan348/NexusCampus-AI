@@ -49,6 +49,16 @@ export function allowedAt(
   return allows(viewer, permission, campusId === null ? place : { ...place, campus: campusId });
 }
 
+/** One of the viewer's roles gives `permission` for a campus, so a form without a campus names none of them. */
+export function holdsByCampus(viewer: Viewer, permission: string): boolean {
+  return ofTenant(mockDb.roleAssignments, viewer.tenantId).some(
+    (a) =>
+      a.userId === viewer.userId &&
+      a.scope.kind === "campus" &&
+      mockDb.roles.some((r) => r.id === a.roleId && r.permissions.includes(permission)),
+  );
+}
+
 /** The viewer holds `permission` in a scope that contains `place`. */
 function allows(viewer: Viewer, permission: string, place: Place): boolean {
   return ofTenant(mockDb.roleAssignments, viewer.tenantId).some((a) => {

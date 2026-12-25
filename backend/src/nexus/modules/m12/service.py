@@ -10,13 +10,16 @@ from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.core.vault import key_name
+from nexus.modules.m01.places import allowed_at
 from nexus.modules.m08.models import CustomFieldDefinition
 from nexus.modules.m12.models import Application, Enquiry
+from nexus.modules.m12.places import applications_at
 from nexus.modules.m12.schemas import ApplicationOut, EnquiryIn, EnquiryOut
 from nexus.modules.m13.schemas import CustomFields
 from nexus.modules.m15.models import Program
 from nexus.modules.m15.service import invalid
 
+READ, MANAGE = "m12.admissions.read", "m12.admissions.manage"
 _ANSWERS: TypeAdapter[CustomFields] = TypeAdapter(CustomFields)
 
 
@@ -49,6 +52,9 @@ async def create_enquiry(auth: Authorized, data: EnquiryIn) -> EnquiryOut:
     if institution_id is None:
         raise ApiError(400, "invalid_request", "The request is not valid.")
 
+    if not await allowed_at(auth, MANAGE, institution_id, data.campus_id):
+        by_campus = data.campus_id or any(scope.kind == "campus" for scope in auth.grants.scopes(MANAGE))
+        raise invalid("campusId" if by_campus else "programId", "Choose a place you work for")
     statement = (
         insert(Enquiry)
         .values(
@@ -81,9 +87,14 @@ async def create_enquiry(auth: Authorized, data: EnquiryIn) -> EnquiryOut:
 
 async def application_page(auth: Authorized, page: PageQuery, cipher: FieldCipher) -> Page[ApplicationOut]:
     db = auth.ctx.db
-    total = await db.scalar(select(func.count()).select_from(Application))
+    here = Application.id.in_(applications_at(auth, READ))
+    total = await db.scalar(select(func.count()).select_from(Application).where(here))
     query = (
-        select(Application).order_by(Application.list_order, Application.id).limit(page.page_size).offset(page.offset)
+        select(Application)
+        .where(here)
+        .order_by(Application.list_order, Application.id)
+        .limit(page.page_size)
+        .offset(page.offset)
     )
     items: list[ApplicationOut] = []
     rows = (await db.scalars(query)).all()

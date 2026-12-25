@@ -16,6 +16,7 @@ from nexus.modules.m01.places import allowed_at
 from nexus.modules.m02.models import Person
 from nexus.modules.m02.service import audit
 from nexus.modules.m13.models import Learner
+from nexus.modules.m15.places import learners_at
 from nexus.modules.m15.service import invalid
 from nexus.modules.m15.writes import conflict
 from nexus.modules.m18.models import FeeInvoice, FeePayment, FeePaymentAllocation, FeeRefund
@@ -27,7 +28,7 @@ from nexus.modules.m18.schemas import (
     RefundDecisionIn,
     RefundIn,
 )
-from nexus.modules.m18.service import MANAGE, active_staff_id, family_learner_ids, not_found, stored
+from nexus.modules.m18.service import MANAGE, READ, active_staff_id, family_learner_ids, not_found, stored
 
 NAMES = "m13.learner.read"
 NEXT = {"requested": ("approved", "rejected"), "approved": ("paid", "rejected")}
@@ -131,7 +132,13 @@ async def receipt(auth: Authorized, payment_id: str) -> ReceiptOut:
         )
     }
     rows = [found[key] for key in payment.invoice_ids if key in found]
-    if len(rows) != len(payment.invoice_ids) or (family is not None and any(r.learner_id not in family for r in rows)):
+    learners = {row.learner_id for row in rows}
+
+    async def all_at(right: str) -> bool:
+        return learners == set(await db.scalars(learners_at(auth, right).where(Learner.id.in_(learners))))
+
+    within = learners <= family if family is not None else await all_at(READ)
+    if len(rows) != len(payment.invoice_ids) or not within:
         raise not_found()
     if payment.status != "succeeded":
         raise conflict("status", "Only a received payment has a receipt")
@@ -146,7 +153,7 @@ async def receipt(auth: Authorized, payment_id: str) -> ReceiptOut:
             FeeRefund.payment_id == payment.id, FeeRefund.status == "paid"
         )
     )
-    named = family is not None or auth.grants.has(NAMES)
+    named = family is not None or await all_at(NAMES)
     await audit(auth, "m18.feeReceipt.printed", "feePayment", payment.id, [])
     return ReceiptOut(
         payment=stored(FeePaymentOut, payment),

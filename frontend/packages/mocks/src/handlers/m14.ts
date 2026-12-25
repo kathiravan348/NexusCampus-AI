@@ -6,6 +6,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, familyOf, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
+import { learnersAt } from "./places";
 import { found, get, list, param, type RouteContext } from "./route";
 
 import { m14WriteHandlers } from "./m14Writes";
@@ -18,15 +19,18 @@ function familyScope(viewer: Viewer) {
   const learners = ofTenant(mockDb.learners, viewer.tenantId);
   const canReadAll = viewer.permissions.has(READ);
   const family = familyOf(viewer);
+  const here = learnersAt(viewer, READ);
   const people = new Set(
-    learners.filter((row) => canReadAll || family.has(row.personId)).map((row) => row.personId),
+    learners
+      .filter((row) => here.has(row.id) || family.has(row.personId))
+      .map((row) => row.personId),
   );
   if (!canReadAll && people.size === 0) throw new ApiFailure("forbidden");
-  return { canReadAll, people };
+  return people;
 }
 
 function matchesLearner(ctx: RouteContext) {
-  const { people } = familyScope(ctx.viewer);
+  const people = familyScope(ctx.viewer);
   const learnerPersonId = param(ctx.url, "learnerPersonId");
   if (learnerPersonId !== null) {
     found(people.has(learnerPersonId) ? learnerPersonId : undefined);
@@ -39,20 +43,31 @@ function matchesLearner(ctx: RouteContext) {
 export const m14Handlers = [
   ...m14WriteHandlers,
   get("/households", M, (ctx) => {
-    const { canReadAll, people } = familyScope(ctx.viewer);
+    const people = familyScope(ctx.viewer);
     const households = ofTenant(mockDb.households, ctx.viewer.tenantId);
     return list(
       ctx,
-      households.filter((row) => canReadAll || row.learnerPersonIds.some((id) => people.has(id))),
+      // A brother or sister out of reach is not named.
+      households
+        .map((row) => ({
+          ...row,
+          learnerPersonIds: row.learnerPersonIds.filter((id) => people.has(id)),
+        }))
+        .filter((row) => row.learnerPersonIds.length > 0),
       pageSchema(HouseholdSchema),
     );
   }),
   get("/guardian-relationships", M, (ctx) => {
     const matches = matchesLearner(ctx);
-    const showNote = ctx.viewer.permissions.has(READ_RESTRICTED);
+    const restricted = learnersAt(ctx.viewer, READ_RESTRICTED);
+    const open = new Set(
+      ofTenant(mockDb.learners, ctx.viewer.tenantId)
+        .filter((row) => restricted.has(row.id))
+        .map((row) => row.personId),
+    );
     const relationships = ofTenant(mockDb.guardianRelationships, ctx.viewer.tenantId)
       .filter(matches)
-      .map((row) => (showNote ? row : { ...row, courtOrderNote: null }));
+      .map((row) => (open.has(row.learnerPersonId) ? row : { ...row, courtOrderNote: null }));
     return list(ctx, relationships, pageSchema(GuardianRelationshipViewSchema));
   }),
   get("/authorised-pickups", M, (ctx) => {

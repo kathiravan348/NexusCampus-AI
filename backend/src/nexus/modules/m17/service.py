@@ -21,7 +21,9 @@ from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m02.service import family_of
 from nexus.modules.m13.models import Enrolment, Learner
 from nexus.modules.m15.models import ClassGroup
+from nexus.modules.m15.places import classes_at, learners_at
 from nexus.modules.m17.models import AttendanceMark, AttendanceSession, LeaveRequest
+from nexus.modules.m17.places import sessions_at, within
 from nexus.modules.m17.roll import roll_marked
 from nexus.modules.m17.schemas import (
     AttendanceMarkIn,
@@ -67,9 +69,11 @@ async def family_learners(auth: Authorized) -> set[str]:
     return learners
 
 
-async def session_of(auth: Authorized, session_id: str, *, writing: bool = False) -> AttendanceSession:
+async def session_of(
+    auth: Authorized, session_id: str, *, writing: bool = False, right: str | None = None
+) -> AttendanceSession:
     session = await auth.ctx.db.get(AttendanceSession, session_id, with_for_update=writing, populate_existing=writing)
-    if session is None:
+    if session is None or (right and not await within(auth, session_id, right)):
         raise not_found()
     if writing and (session.class_group_id or session.status == "open"):
         group = await auth.ctx.db.get(ClassGroup, session.class_group_id) if session.class_group_id else None
@@ -82,12 +86,10 @@ async def session_page(auth: Authorized, page: PageQuery, class_group_id: str | 
     if not await is_staff(auth):
         raise forbidden()
     db = auth.ctx.db
-    if (
-        class_group_id is not None
-        and await db.scalar(select(ClassGroup.id).where(ClassGroup.id == class_group_id)) is None
-    ):
+    group = classes_at(auth, READ).where(ClassGroup.id == class_group_id)
+    if class_group_id is not None and await db.scalar(group) is None:
         raise not_found()
-    query = select(AttendanceSession)
+    query = select(AttendanceSession).where(AttendanceSession.id.in_(sessions_at(auth, READ)))
     if class_group_id is not None:
         query = query.where(AttendanceSession.class_group_id == class_group_id)
     total = await db.scalar(select(func.count()).select_from(query.subquery()))
@@ -129,7 +131,7 @@ async def roster_of(auth: Authorized, session: AttendanceSession) -> list[Roster
 async def roster_page(auth: Authorized, page: PageQuery, session_id: str) -> Page[RosterEntryOut]:
     if not await is_staff(auth):
         raise forbidden()
-    roster = await roster_of(auth, await session_of(auth, session_id))
+    roster = await roster_of(auth, await session_of(auth, session_id, right=READ))
     return Page.of(roster[page.offset : page.offset + page.page_size], len(roster), page)
 
 
@@ -160,8 +162,8 @@ async def mark_page(auth: Authorized, page: PageQuery, session_id: str, cipher: 
     db = auth.ctx.db
     read_all = auth.grants.has(READ) and await is_staff(auth)
     family = None if read_all else await family_learners(auth)
-    session = await session_of(auth, session_id)
-    show_note = auth.grants.has(MARK)
+    session = await session_of(auth, session_id, right=READ if read_all else None)
+    show_note = await within(auth, session_id, MARK)
     query = select(AttendanceMark).where(AttendanceMark.session_id == session.id)
     if family is not None:
         query = query.where(AttendanceMark.learner_id.in_(family))
@@ -183,10 +185,8 @@ async def leave_page(auth: Authorized, page: PageQuery, cipher: FieldCipher) -> 
     # Staff need the decision permission even if they also have a family link.
     if not can_decide and await is_staff(auth):
         raise forbidden()
-    family = None if can_decide else await family_learners(auth)
-    query = select(LeaveRequest)
-    if family is not None:
-        query = query.where(LeaveRequest.learner_id.in_(family))
+    reach = learners_at(auth, DECIDE) if can_decide else await family_learners(auth)
+    query = select(LeaveRequest).where(LeaveRequest.learner_id.in_(reach))
     total = await db.scalar(select(func.count()).select_from(query.subquery()))
     rows = (
         await db.scalars(

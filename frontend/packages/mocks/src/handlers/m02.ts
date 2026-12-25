@@ -11,8 +11,9 @@ import {
   pageSchema,
 } from "@nexus/contracts";
 import { z } from "zod";
-import { familyOf, maskPerson, ofTenant } from "../context";
+import { READ_RESTRICTED, familyOf, maskPerson, ofTenant } from "../context";
 import { mockDb } from "../db";
+import { familyPeopleAt, peopleAt } from "./peopleReach";
 import { found, get, list, ok } from "./route";
 import { hasStaffProfile, holdsStaffRole } from "./m02Store";
 import { m02WriteHandlers } from "./m02Writes";
@@ -38,7 +39,7 @@ export const m02Handlers = [
       user: found(mockDb.users.find((u) => u.id === userId)),
       person: maskPerson(
         found(ofTenant(mockDb.people, tenantId).find((p) => p.id === personId)),
-        ctx.viewer,
+        familyOf(ctx.viewer),
       ),
       roleProfiles: ofTenant(mockDb.roleProfiles, tenantId).filter((r) => r.personId === personId),
       assignments: ofTenant(mockDb.roleAssignments, tenantId).filter((a) => a.userId === userId),
@@ -50,19 +51,24 @@ export const m02Handlers = [
   get("/people", { module: M }, (ctx) => {
     const people = ofTenant(mockDb.people, ctx.viewer.tenantId);
     const family = familyOf(ctx.viewer);
-    const visible = ctx.viewer.permissions.has(USER_READ)
-      ? people
-      : people.filter((p) => family.has(p.id));
+    const reach = ctx.viewer.permissions.has(USER_READ) ? peopleAt(ctx.viewer, USER_READ) : family;
+    const openTo = new Set([...family, ...familyPeopleAt(ctx.viewer, READ_RESTRICTED)]);
     return list(
       ctx,
-      visible.map((p) => maskPerson(p, ctx.viewer)),
+      people.filter((p) => reach.has(p.id)).map((p) => maskPerson(p, openTo)),
       pageSchema(PersonSchema),
     );
   }),
 
-  get("/users", { module: M, permission: USER_READ }, (ctx) =>
-    list(ctx, ofTenant(mockDb.users, ctx.viewer.tenantId), pageSchema(UserSchema)),
-  ),
+  get("/users", { module: M, permission: USER_READ }, (ctx) => {
+    const reach = peopleAt(ctx.viewer, USER_READ);
+    const users = ofTenant(mockDb.users, ctx.viewer.tenantId);
+    return list(
+      ctx,
+      users.filter((row) => reach.has(row.personId)),
+      pageSchema(UserSchema),
+    );
+  }),
 
   /** Accounts with a role that staff hold and no staff profile (NEX-786). */
   get("/users/without-staff-profile", { module: M, permission: USER_MANAGE }, (ctx) => {

@@ -8,6 +8,7 @@ import {
 import { ApiFailure, familyOf, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { m13WriteHandlers } from "./m13Writes";
+import { learnersAt } from "./places";
 import { found, get, list, ok, type RouteContext } from "./route";
 
 const M = { module: "M13" } as const;
@@ -17,7 +18,13 @@ const READ_RESTRICTED = "m13.learner.read_restricted";
 export function learnerAccess(viewer: Viewer) {
   const learners = ofTenant(mockDb.learners, viewer.tenantId);
   const family = familyOf(viewer);
-  if (viewer.permissions.has(READ)) return { learners, family };
+  if (viewer.permissions.has(READ)) {
+    const here = learnersAt(viewer, READ);
+    return {
+      learners: learners.filter((row) => here.has(row.id) || family.has(row.personId)),
+      family,
+    };
+  }
 
   const visible = learners.filter((learner) => family.has(learner.personId));
   if (visible.length === 0) throw new ApiFailure("forbidden");
@@ -29,7 +36,10 @@ export function maskLearner(
   viewer: Viewer,
   family: ReadonlySet<string>,
 ): Learner {
-  if (viewer.permissions.has(READ_RESTRICTED) || family.has(learner.personId)) return learner;
+  // Health flags follow the place of their own right, which can be another place than the list's.
+  if (family.has(learner.personId) || learnersAt(viewer, READ_RESTRICTED).has(learner.id)) {
+    return learner;
+  }
 
   const sensitive = new Set(
     ofTenant(mockDb.customFieldDefinitions, viewer.tenantId)

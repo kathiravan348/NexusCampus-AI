@@ -6,14 +6,13 @@ import { freshDb, signInAs, startMockServer, wrapper } from "../test-utils";
 startMockServer();
 
 describe("M14 hooks", () => {
-  it("loads households and pickups and parses a masked court restriction", async () => {
+  it("loads households and parses a masked court restriction", async () => {
     const teacher = DEMO_PERSONAS.find((persona) => persona.userId === USER.rvTom)!;
     signInAs(teacher);
     const { result } = renderHook(
       () => ({
         households: useHouseholds(),
         relationships: useGuardianRelationships(PERSON.rvElla),
-        pickups: useAuthorisedPickups(PERSON.rvMia),
       }),
       { wrapper: wrapper({ db: freshDb() }) },
     );
@@ -25,7 +24,22 @@ describe("M14 hooks", () => {
       expect(result.current.relationships.data?.items).toMatchObject([
         { learnerPersonId: PERSON.rvElla, pickupRight: "court_restricted", courtOrderNote: null },
       ]);
-      expect(result.current.pickups.data?.items).toMatchObject([{ learnerPersonId: PERSON.rvMia }]);
     });
+  });
+
+  it("loads pickups for a teacher of the learner's campus, and none for another campus", async () => {
+    const tom = DEMO_PERSONAS.find((persona) => persona.userId === USER.rvTom)!;
+    signInAs({ ...tom, userId: USER.rvAmira });
+    const near = renderHook(() => useAuthorisedPickups(PERSON.rvMia), {
+      wrapper: wrapper({ db: freshDb() }),
+    });
+    await waitFor(() =>
+      expect(near.result.current.data?.items).toMatchObject([{ learnerPersonId: PERSON.rvMia }]),
+    );
+    signInAs(tom);
+    const far = renderHook(() => useAuthorisedPickups(PERSON.rvMia), {
+      wrapper: wrapper({ db: freshDb() }),
+    });
+    await waitFor(() => expect(far.result.current.error).toMatchObject({ status: 404 }));
   });
 });

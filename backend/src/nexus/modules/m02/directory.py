@@ -3,11 +3,13 @@
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends
-from sqlalchemy import text
+from sqlalchemy import Select, func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import CATALOGUE, Authorized, require
+from nexus.modules.m02.models import Person, User
+from nexus.modules.m02.reach import family_people_at, people_at
 from nexus.modules.m02.schemas import (
     PermissionOut,
     PersonOut,
@@ -20,7 +22,7 @@ from nexus.modules.m02.schemas import (
 from nexus.modules.m02.service import (
     HOLDS_STAFF_ROLE,
     NO_STAFF_PROFILE,
-    PEOPLE_SELECT,
+    READ_RESTRICTED,
     SESSIONS_SELECT,
     USERS_SELECT,
     family_of,
@@ -28,6 +30,7 @@ from nexus.modules.m02.service import (
     role_out,
 )
 
+READ = "m02.user.read"
 router = APIRouter(prefix="/api/v1", tags=["m02 users & access"])
 Paging = Annotated[PageQuery, Depends(page_query)]
 Anyone = Annotated[Authorized, Depends(require(None, "M02", any_of=("m02.user.read",)), scope="function")]
@@ -53,22 +56,38 @@ async def _page(
     return [dict(r) for r in rows], int(total)
 
 
+async def _rows(
+    db: AsyncSession, query: Select[Any], model: type[Person] | type[User], page: PageQuery
+) -> tuple[list[dict[str, Any]], int]:
+    total = await db.scalar(select(func.count()).select_from(query.subquery()))
+    rows = await db.execute(query.order_by(model.created_at, model.id).limit(page.page_size).offset(page.offset))
+    return [dict(row) for row in rows.mappings()], total or 0
+
+
 @router.get("/people", response_model=Page[PersonOut])
 async def people(auth: Anyone, page: Paging) -> Page[PersonOut]:
     """Everyone may list people; without `m02.user.read` only themselves and their linked learners."""
     db = auth.ctx.db
     family = await family_of(db, auth.ctx.person_id)
-    sql = PEOPLE_SELECT
-    if auth.grants.has("m02.user.read"):
-        rows, total = await _page(db, sql, "", {}, page)
+    query = select(*(getattr(Person, key) for key in PersonOut.model_fields))
+    if auth.grants.has(READ):
+        query = query.where(Person.id.in_(people_at(auth, READ, family)))
     else:
-        rows, total = await _page(db, sql, "WHERE id = ANY(:ids)", {"ids": sorted(family)}, page)
-    return Page.of([mask(r, auth, family) for r in rows], total, page)
+        query = query.where(Person.id.in_(family))
+    rows, total = await _rows(db, query, Person, page)
+    children = [row["id"] for row in rows if row["is_minor"]]
+    open_to = set(family)
+    for people in family_people_at(auth, READ_RESTRICTED) if children else ():
+        open_to |= set(await db.scalars(select(Person.id).where(Person.id.in_(children), Person.id.in_(people))))
+    return Page.of([mask(row, open_to) for row in rows], total, page)
 
 
 @router.get("/users", response_model=Page[UserOut])
 async def users(auth: UserReader, page: Paging) -> Page[UserOut]:
-    rows, total = await _page(auth.ctx.db, USERS_SELECT, "", {}, page)
+    family = await family_of(auth.ctx.db, auth.ctx.person_id)
+    query = select(*(getattr(User, key) for key in UserOut.model_fields))
+    query = query.where(User.person_id.in_(people_at(auth, READ, family)))
+    rows, total = await _rows(auth.ctx.db, query, User, page)
     return Page.of([UserOut.model_validate(r) for r in rows], total, page)
 
 

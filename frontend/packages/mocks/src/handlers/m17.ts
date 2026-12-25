@@ -23,6 +23,7 @@ import { API_BASE, found, get, list, param } from "./route";
 
 import { paperHandler } from "./m17Papers";
 import { access, sessionHandlers } from "./m17Sessions";
+import { classesAt, learnersAt, sessionsAt } from "./places";
 const M = { module: "M17" } as const;
 const READ = "m17.attendance.read";
 const MARK = "m17.attendance.mark";
@@ -84,10 +85,11 @@ export const m17Handlers = [
     const { tenantId } = ctx.viewer;
     const classGroupId = param(ctx.url, "classGroupId");
     if (classGroupId !== null) {
-      found(ofTenant(mockDb.classGroups, tenantId).find((row) => row.id === classGroupId));
+      found(classesAt(ctx.viewer, READ).has(classGroupId) ? classGroupId : undefined);
     }
+    const here = sessionsAt(ctx.viewer, READ);
     const sessions = ofTenant(mockDb.attendanceSessions, tenantId).filter(
-      (row) => classGroupId === null || row.classGroupId === classGroupId,
+      (row) => here.has(row.id) && (classGroupId === null || row.classGroupId === classGroupId),
     );
     return list(ctx, sessions, pageSchema(AttendanceSessionSchema));
   }),
@@ -97,7 +99,8 @@ export const m17Handlers = [
     const family = canReadAll ? null : familyLearners(viewer);
     const sessions = ofTenant(mockDb.attendanceSessions, viewer.tenantId);
     const session = found(sessions.find((row) => row.id === ctx.params["id"]));
-    const showNote = viewer.permissions.has(MARK);
+    if (canReadAll) found(sessionsAt(viewer, READ).has(session.id) ? session : undefined);
+    const showNote = sessionsAt(viewer, MARK).has(session.id);
     const marks = ofTenant(mockDb.attendanceMarks, viewer.tenantId)
       .filter(
         (row) => row.sessionId === session.id && (family === null || family.has(row.learnerId)),
@@ -107,11 +110,9 @@ export const m17Handlers = [
   }),
   get("/attendance-sessions/:id/roster", { ...M, permission: READ }, (ctx) => {
     if (!isStaff(ctx.viewer)) throw new ApiFailure("forbidden");
-    return list(
-      ctx,
-      rosterFor(sessionFor(ctx.viewer, ctx.params["id"])),
-      pageSchema(AttendanceRosterEntrySchema),
-    );
+    const session = sessionFor(ctx.viewer, ctx.params["id"]);
+    found(sessionsAt(ctx.viewer, READ).has(session.id) ? session : undefined);
+    return list(ctx, rosterFor(session), pageSchema(AttendanceRosterEntrySchema));
   }),
   http.post(`*${API_BASE}/attendance-sessions/:id/marks`, async ({ request, params }) => {
     const early = await applyScenario(readScenario(request));
@@ -185,9 +186,9 @@ export const m17Handlers = [
     const canDecide = viewer.permissions.has(DECIDE);
     // Staff need decision permission even if they also have a family link.
     if (!canDecide && isStaff(viewer)) throw new ApiFailure("forbidden");
-    const family = canDecide ? null : familyLearners(viewer);
-    const requests = ofTenant(mockDb.leaveRequests, viewer.tenantId).filter(
-      (row) => family === null || family.has(row.learnerId),
+    const reach = canDecide ? learnersAt(viewer, DECIDE) : familyLearners(viewer);
+    const requests = ofTenant(mockDb.leaveRequests, viewer.tenantId).filter((row) =>
+      reach.has(row.learnerId),
     );
     return list(ctx, requests, pageSchema(LeaveRequestSchema));
   }),
