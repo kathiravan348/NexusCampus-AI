@@ -2128,6 +2128,14 @@
     "valid": true
   },
   {
+    "text": "Acknowledge for bus",
+    "valid": true
+  },
+  {
+    "text": "Acknowledge for gate",
+    "valid": true
+  },
+  {
     "text": "Acknowledge institutional policies",
     "valid": true
   },
@@ -4996,6 +5004,10 @@
     "valid": true
   },
   {
+    "text": "Bus staff acknowledged",
+    "valid": true
+  },
+  {
     "text": "Buyer",
     "valid": true
   },
@@ -5089,6 +5101,10 @@
   },
   {
     "text": "Call dispatch",
+    "valid": true
+  },
+  {
+    "text": "Call the bus and gate teams before handover. Check current pickup rights in person.",
     "valid": true
   },
   {
@@ -7225,6 +7241,10 @@
   },
   {
     "text": "Confirm payment",
+    "valid": true
+  },
+  {
+    "text": "Confirm pickup change",
     "valid": true
   },
   {
@@ -12553,6 +12573,10 @@
   },
   {
     "text": "Gate log",
+    "valid": true
+  },
+  {
+    "text": "Gate staff acknowledged",
     "valid": true
   },
   {
@@ -21076,11 +21100,19 @@
     "valid": true
   },
   {
+    "text": "Pickup changes today",
+    "valid": true
+  },
+  {
     "text": "Pickup not allowed",
     "valid": true
   },
   {
     "text": "Pickup right",
+    "valid": true
+  },
+  {
+    "text": "Pickup today instead of the bus",
     "valid": true
   },
   {
@@ -25025,6 +25057,10 @@
   },
   {
     "text": "School",
+    "valid": true
+  },
+  {
+    "text": "School confirmed the change. This is not a release pass.",
     "valid": true
   },
   {
@@ -31244,11 +31280,23 @@
     "valid": true
   },
   {
+    "text": "Waiting for bus staff",
+    "valid": true
+  },
+  {
     "text": "Waiting for families",
     "valid": true
   },
   {
+    "text": "Waiting for gate staff",
+    "valid": true
+  },
+  {
     "text": "Waiting for payment",
+    "valid": true
+  },
+  {
+    "text": "Waiting for school confirmation",
     "valid": true
   },
   {
@@ -39464,7 +39512,15 @@
     "valid": true
   },
   {
+    "text": "आज के पिकअप बदलाव",
+    "valid": true
+  },
+  {
     "text": "आज बस की कोई ड्यूटी नहीं है",
+    "valid": true
+  },
+  {
+    "text": "आज बस की जगह खुद लेने आएँगे",
     "valid": true
   },
   {
@@ -46792,6 +46848,18 @@
     "valid": true
   },
   {
+    "text": "गेट कर्मचारी के जवाब का इंतज़ार है",
+    "valid": true
+  },
+  {
+    "text": "गेट कर्मचारी ने सूचना स्वीकार की",
+    "valid": true
+  },
+  {
+    "text": "गेट की ओर से सूचना स्वीकार करें",
+    "valid": true
+  },
+  {
     "text": "गेट चुनें।",
     "valid": true
   },
@@ -52164,6 +52232,10 @@
     "valid": true
   },
   {
+    "text": "पिकअप बदलाव की पुष्टि करें",
+    "valid": true
+  },
+  {
     "text": "पिकअप सत्यापित करें",
     "valid": true
   },
@@ -54888,6 +54960,10 @@
     "valid": true
   },
   {
+    "text": "बच्चे को सौंपने से पहले बस और गेट की टीमों को फ़ोन करें। लेने का अधिकार सामने जाँचें।",
+    "valid": true
+  },
+  {
     "text": "बच्चे को सौंपें",
     "valid": true
   },
@@ -55069,6 +55145,18 @@
   },
   {
     "text": "बस",
+    "valid": true
+  },
+  {
+    "text": "बस कर्मचारी के जवाब का इंतज़ार है",
+    "valid": true
+  },
+  {
+    "text": "बस कर्मचारी ने सूचना स्वीकार की",
+    "valid": true
+  },
+  {
+    "text": "बस की ओर से सूचना स्वीकार करें",
     "valid": true
   },
   {
@@ -64888,6 +64976,14 @@
     "valid": true
   },
   {
+    "text": "स्कूल की पुष्टि का इंतज़ार है",
+    "valid": true
+  },
+  {
+    "text": "स्कूल ने बदलाव की पुष्टि की। यह गेट पास नहीं है।",
+    "valid": true
+  },
+  {
     "text": "स्कूल पहुँच गए",
     "valid": true
   },
@@ -72004,6 +72100,10 @@
     "valid": true
   },
   {
+    "text": "இன்று பேருந்துக்குப் பதிலாக நேரில் அழைத்துச் செல்கிறேன்",
+    "valid": true
+  },
+  {
     "text": "இன்று பேருந்துப் பணி இல்லை",
     "valid": true
   },
@@ -72013,6 +72113,10 @@
   },
   {
     "text": "இன்று முதல் ஒரு நாளைத் தேர்வுசெய்க, தற்போதைய முடிவுக்குப் பின் அல்ல",
+    "valid": true
+  },
+  {
+    "text": "இன்றைய அழைத்துச் செல்லும் மாற்றங்கள்",
     "valid": true
   },
   {
@@ -74817,6 +74921,10 @@
   },
   {
     "text": "ஒப்படைக்கப்பட்டது: {time}",
+    "valid": true
+  },
+  {
+    "text": "ஒப்படைக்கும் முன் பேருந்து மற்றும் வாயில் ஊழியர்களை அழைக்கவும். அழைத்துச் செல்லும் உரிமையை நேரில் சரிபார்க்கவும்.",
     "valid": true
   },
   {
@@ -87672,6 +87780,14 @@
     "valid": true
   },
   {
+    "text": "பள்ளி மாற்றத்தை உறுதிசெய்தது. இது வெளியேறுவதற்கான அனுமதிச் சீட்டு அல்ல.",
+    "valid": true
+  },
+  {
+    "text": "பள்ளியின் உறுதிப்படுத்தலுக்காகக் காத்திருக்கிறது",
+    "valid": true
+  },
+  {
     "text": "பள்ளியை அடைந்தார்",
     "valid": true
   },
@@ -89160,6 +89276,14 @@
     "valid": true
   },
   {
+    "text": "பேருந்து ஊழியரின் பதிலுக்காகக் காத்திருக்கிறது",
+    "valid": true
+  },
+  {
+    "text": "பேருந்து ஊழியர் அறிவிப்பை ஏற்றார்",
+    "valid": true
+  },
+  {
     "text": "பேருந்து காலியாக இருப்பது உறுதியானது",
     "valid": true
   },
@@ -89173,6 +89297,10 @@
   },
   {
     "text": "பேருந்துக் கட்டுப்பாட்டு அறை",
+    "valid": true
+  },
+  {
+    "text": "பேருந்துக்கான அறிவிப்பை ஏற்கவும்",
     "valid": true
   },
   {
@@ -90525,6 +90653,10 @@
   },
   {
     "text": "மாற்றத்திற்கு ஒப்புதல் அளி",
+    "valid": true
+  },
+  {
+    "text": "மாற்றத்தை உறுதிசெய்",
     "valid": true
   },
   {
@@ -94128,6 +94260,10 @@
     "valid": true
   },
   {
+    "text": "வாயிலுக்கான அறிவிப்பை ஏற்கவும்",
+    "valid": true
+  },
+  {
     "text": "வாயிலைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -94137,6 +94273,14 @@
   },
   {
     "text": "வாயில் அனுமதிச் சீட்டு மாற்றப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வாயில் ஊழியரின் பதிலுக்காகக் காத்திருக்கிறது",
+    "valid": true
+  },
+  {
+    "text": "வாயில் ஊழியர் அறிவிப்பை ஏற்றார்",
     "valid": true
   },
   {

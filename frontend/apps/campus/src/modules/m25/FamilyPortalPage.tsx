@@ -1,3 +1,4 @@
+import { PickupChanges } from "../m52/PickupChanges";
 import { useText } from "@nexus/i18n";
 import {
   ApiRequestError,
@@ -59,6 +60,9 @@ export function FamilyPortalPage() {
           </Button>
         )}
       </header>
+      {home.data?.role === "family" &&
+        visibleModuleIds.has("M52") &&
+        me.data?.permissions.includes("m52.transport.read") && <PickupChanges desk="family" />}
       {(home.isError || !online) && !home.data ? (
         <EmptyState
           tone="error"
