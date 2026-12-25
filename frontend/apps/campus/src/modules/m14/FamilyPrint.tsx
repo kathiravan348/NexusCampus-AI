@@ -32,8 +32,19 @@ export function FamilyPrint({ learnerPersonId }: { learnerPersonId: string }) {
         return;
       }
       flushSync(() => setPaper({ ...result, kind }));
-      if (container.current && document.body.querySelector(":scope > .family-paper"))
+      if (
+        !container.current ||
+        document.body.querySelectorAll(":scope > .family-paper").length !== 1
+      ) {
+        setError("failed");
+        return;
+      }
+      document.body.classList.add("print-family");
+      try {
         window.print();
+      } finally {
+        document.body.classList.remove("print-family");
+      }
     } catch {
       setError("failed");
     } finally {

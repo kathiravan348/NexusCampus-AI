@@ -2,7 +2,7 @@
   display: none;
 }
 @media print {
-  body:has(> .family-paper) > :not(.family-paper) {
+  body.print-family > :not(.family-paper) {
     display: none !important;
   }
   body > .family-paper {
