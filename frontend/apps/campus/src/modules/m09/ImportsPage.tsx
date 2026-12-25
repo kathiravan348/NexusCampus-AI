@@ -14,6 +14,7 @@ import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { Forbidden } from "../../pages/Forbidden";
 import { AssistPanel } from "../m11/AssistPanel";
+import { ComparisonCard } from "./ComparisonCard";
 import { IMPORT_ENTITY_KEY, IMPORT_JOB_STATUS, ImportJobView } from "./ImportJobView";
 import { NewImportDialog } from "./NewImportDialog";
 
@@ -181,6 +182,8 @@ export function ImportsPage() {
           })}
         </ul>
       )}
+
+      {canManage && <ComparisonCard online={online} />}
 
       {canManage && <NewImportDialog open={newOpen} onOpenChange={setNewOpen} />}
       {showAssist && <AssistPanel open={assistOpen} onOpenChange={setAssistOpen} />}

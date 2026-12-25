@@ -13,6 +13,7 @@ from sqlalchemy import Integer, cast, func, or_, select, text
 
 from nexus.core.ids import new_id
 from nexus.core.permissions import Authorized
+from nexus.core.validation import is_currency
 from nexus.modules.m01.models import Institution
 from nexus.modules.m01.places import allowed_at
 from nexus.modules.m02.service import audit
@@ -205,6 +206,52 @@ async def post(auth: Authorized, data: InvoicePostIn) -> InvoicePostOut:
     await db.flush()
     await audit(auth, "m18.feeInvoices.created", "feePlan", plan.id, list(data.model_dump(by_alias=True)))
     return InvoicePostOut(invoices=[stored(FeeInvoiceOut, row) for row in made])
+
+
+async def opening_invoice(
+    auth: Authorized, learner: Learner, *, number: str, head_code: str, currency: str, amount: int, due_on: date
+) -> None:
+    """What a learner still owes from the old system (NEX-809): one issued invoice with the old number."""
+    db, now = auth.ctx.db, datetime.now(UTC)
+    if not await allowed_at(auth, MANAGE, learner.institution_id, None):
+        raise not_found()
+    if not is_currency(currency):
+        raise invalid("currency", "Use an ISO 4217 currency code")
+    head = await db.scalar(
+        select(FeeHead).where(
+            FeeHead.institution_id == learner.institution_id,
+            func.lower(FeeHead.code) == head_code.lower(),
+            FeeHead.active.is_(True),
+        )
+    )
+    if head is None:
+        raise invalid("feeHeadCode", "Choose an active fee head of the institution")
+    if await db.scalar(select(FeeInvoice.id).where(func.lower(FeeInvoice.invoice_number) == number.lower())):
+        raise conflict("invoiceNumber", "This invoice number exists already")
+    zone = await db.scalar(select(Institution.time_zone).where(Institution.id == learner.institution_id))
+    row = FeeInvoice(
+        id=new_id("inv"),
+        tenant_id=learner.tenant_id,
+        learner_id=learner.id,
+        invoice_number=number,
+        currency=currency,
+        issued_on=min(due_on, now.astimezone(ZoneInfo(zone or "UTC")).date()),
+        due_on=due_on,
+        lines=[
+            FeeInvoiceLine(
+                fee_head_id=head.id, description=head.name[:120], amount=amount, discount=0, tax=0
+            ).model_dump(by_alias=True, mode="json")
+        ],
+        total=amount,
+        paid=0,
+        status="issued",
+        created_at=now,
+        updated_at=now,
+    )
+    db.add(row)
+    await db.flush()
+    fields = ["learnerId", "invoiceNumber", "currency", "dueOn", "lines", "total"]
+    await audit(auth, "m18.feeInvoice.imported", "feeInvoice", row.id, fields)
 
 
 async def void(auth: Authorized, invoice_id: str) -> FeeInvoiceOut:

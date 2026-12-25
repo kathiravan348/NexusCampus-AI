@@ -286,6 +286,26 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
   ["LedgerAccount", C.LedgerAccountSchema, F.LEDGER_ACCOUNTS],
   ["JournalEntry", C.JournalEntrySchema, F.JOURNAL_ENTRIES],
   [
+    "ImportComparison",
+    C.ImportComparisonSchema,
+    [
+      {
+        academicYearId: "cal-1",
+        balancesShown: true,
+        classes: [
+          {
+            classGroupId: "cg-1",
+            code: "A",
+            name: "Class A",
+            learners: 2,
+            balances: [{ currency: "INR", amount: 500 }],
+          },
+          { classGroupId: null, code: null, name: null, learners: 1, balances: [] },
+        ],
+      },
+    ],
+  ],
+  [
     "FinancialYear",
     C.FinancialYearSchema,
     [

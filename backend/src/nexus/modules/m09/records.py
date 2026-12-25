@@ -17,6 +17,7 @@ from nexus.modules.m14.writes import guardian, place
 from nexus.modules.m15.models import ClassGroup, Program
 from nexus.modules.m15.schemas import ClassGroupIn
 from nexus.modules.m15.service import create_group
+from nexus.modules.m18.billing import opening_invoice
 from nexus.modules.m47.records import create_record
 from nexus.modules.m47.schemas import StaffRecordIn
 
@@ -25,6 +26,7 @@ RIGHTS = {
     "guardian": "m14.family.manage",
     "enrolment": "m15.structure.manage",
     "staff": "m47.staff.manage",
+    "fee_balance": "m18.fees.manage",
 }
 
 
@@ -157,6 +159,25 @@ async def save_row(
                 effective_to=None,
             ),
             cipher,
+        )
+    elif entity == "fee_balance":
+        owing = (
+            await db.scalars(
+                select(Learner).where(
+                    Learner.institution_id == institution,
+                    in_places(auth, "m09.import.manage", Learner.institution_id, Learner.campus_id),
+                    func.lower(Learner.learner_number) == v["learnerNumber"].lower(),
+                )
+            )
+        ).one()
+        await opening_invoice(
+            auth,
+            owing,
+            number=v["invoiceNumber"],
+            head_code=v["feeHeadCode"],
+            currency=v["currency"],
+            amount=int(v["amountMinor"]),
+            due_on=date.fromisoformat(v["dueOn"]),
         )
     else:
         raise ValueError("Unsupported destination")

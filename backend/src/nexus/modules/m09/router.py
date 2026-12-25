@@ -2,18 +2,20 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Request, Response
+from fastapi import APIRouter, Depends, Query, Request, Response
 from pydantic import ValidationError
 
 from nexus.core.errors import ApiError
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m09.apply import apply_job
+from nexus.modules.m09.comparison import compare
 from nexus.modules.m09.preview import preview
 from nexus.modules.m09.schemas import (
     ApplyIn,
     ApplyOut,
     ColumnMappingOut,
+    ImportComparisonOut,
     ImportJobIn,
     ImportJobOut,
     ImportRowIssueOut,
@@ -88,3 +90,10 @@ async def apply(auth: Staff, job_id: str, request: Request, response: Response) 
     profile = await staff_profile(auth)
     response.headers["Cache-Control"] = "private, no-store"
     return await apply_job(auth, profile, job_id, await upload(request, ApplyIn), cipher_of(request))
+
+
+@router.get("/import-comparison")
+async def comparison(
+    auth: Staff, year_id: Annotated[str, Query(alias="academicYearId", min_length=1, max_length=128)]
+) -> ImportComparisonOut:
+    return await compare(auth, await staff_profile(auth), year_id)

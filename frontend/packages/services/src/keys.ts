@@ -74,6 +74,7 @@ export const queryKeys = {
       scoped(s, "m09", "import-jobs", jobId, "mappings"),
     importJobIssues: (s: KeyScope, jobId: string | null) =>
       scoped(s, "m09", "import-jobs", jobId, "issues"),
+    comparison: (s: KeyScope, yearId: string | null) => scoped(s, "m09", "comparison", yearId),
   },
   m10: {
     all: (s: KeyScope) => scoped(s, "m10"),

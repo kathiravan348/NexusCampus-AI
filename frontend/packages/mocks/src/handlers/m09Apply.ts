@@ -15,6 +15,7 @@ import { parseFile } from "./m09Files";
 import { createGuardian } from "./m14Writes";
 import { saveGroup } from "./m15Classes";
 import { own } from "./m15Writes";
+import { openingInvoice } from "./m18Opening";
 import { createRecord } from "./m47-records";
 import { appendAudit, json, newId, readBody, writeRoute } from "./write";
 
@@ -23,6 +24,7 @@ const rights = {
   learner: ["M13", "m13.learner.manage"],
   guardian: ["M14", "m14.family.manage"],
   staff: ["M47", "m47.staff.manage"],
+  fee_balance: ["M18", "m18.fees.manage"],
 } as const;
 
 function one<T>(rows: T[]) {
@@ -119,6 +121,22 @@ async function save(viewer: Viewer, p: RoleProfile, entity: string, v: Record<st
         effectiveTo: null,
       }),
     );
+  } else if (entity === "fee_balance") {
+    const owing = one(
+      ofTenant(db.learners, tenantId).filter(
+        (l) =>
+          l.institutionId === institutionId &&
+          allowedAt(viewer, "m09.import.manage", institutionId, l.campusId) &&
+          l.learnerNumber.toLowerCase() === v["learnerNumber"]!.toLowerCase(),
+      ),
+    );
+    await openingInvoice(viewer, owing, {
+      number: v["invoiceNumber"]!,
+      headCode: v["feeHeadCode"]!,
+      currency: v["currency"]!,
+      amount: Number(v["amountMinor"]),
+      dueOn: v["dueOn"]!,
+    });
   } else {
     const people = ofTenant(db.people, tenantId).filter(
       (r) => r.email?.toLowerCase() === v["staffEmail"]!.toLowerCase(),
@@ -173,7 +191,6 @@ export const applyHandler = writeRoute(
     const data = await readBody(request, ImportApplyInputSchema);
     const hash = await fingerprint(data.content);
     if (
-      job.entity === "fee_balance" ||
       job.entity === "mark" ||
       job.status !== "dry_run_ready" ||
       hash !== fingerprints.get(job) ||
@@ -198,6 +215,7 @@ export const applyHandler = writeRoute(
       guardianRelationships: db.guardianRelationships,
       classGroups: db.classGroups,
       staffEmployments: db.staffEmployments,
+      feeInvoices: db.feeInvoices,
       auditEvents: db.auditEvents,
     };
     db.staffEmployments = [...db.staffEmployments];

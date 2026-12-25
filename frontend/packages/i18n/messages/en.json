@@ -5863,6 +5863,110 @@
     "message": "Score",
     "description": "Import mapping action or field. Score"
   },
+  "m09.column.invoiceNumber": {
+    "message": "Invoice number",
+    "description": "Import mapping field: the invoice number of the old system"
+  },
+  "m09.column.feeHeadCode": {
+    "message": "Fee head code",
+    "description": "Import mapping field: code of an active fee head"
+  },
+  "m09.column.dueOn": {
+    "message": "Due date",
+    "description": "Import mapping field: due date of an open invoice"
+  },
+  "m09.check.balances": {
+    "message": "Each row becomes one open invoice with its old number. Enter what is still owed, for example 150050 for 1,500.50.",
+    "description": "Help above a file of open fee balances"
+  },
+  "m09.compare.title": {
+    "message": "Compare with the old system",
+    "description": "Heading of the card that compares totals after an import"
+  },
+  "m09.compare.intro": {
+    "message": "Enter the class sizes and open balances of the old system. They stay in this browser and are not saved.",
+    "description": "Intro of the comparison card"
+  },
+  "m09.compare.pickYear": {
+    "message": "Select a year",
+    "description": "Empty option of the academic year list"
+  },
+  "m09.compare.offline": {
+    "message": "Connect to the internet to compare totals.",
+    "description": "Shown when offline"
+  },
+  "m09.compare.error": {
+    "message": "The totals could not be loaded.",
+    "description": "Shown when loading failed"
+  },
+  "m09.compare.file": {
+    "message": "Old totals (CSV, optional)",
+    "description": "Label of the file field for the old totals"
+  },
+  "m09.compare.fileHelp": {
+    "message": "Columns: classCode, learners, currency, balanceMinor. Leave the class code empty for learners without a class.",
+    "description": "Help of the old totals file; the column names are not translated"
+  },
+  "m09.compare.fileWrong": {
+    "message": "Check the columns and numbers of this file.",
+    "description": "Error for an unusable old totals file"
+  },
+  "m09.compare.unknown": {
+    "message": "Not found in this year, or found twice: {codes}",
+    "description": "Class codes of the file that do not match. {codes} is a list"
+  },
+  "m09.compare.noBalances": {
+    "message": "You cannot see fees here, so only class sizes are compared.",
+    "description": "Shown to staff without the fee permission"
+  },
+  "m09.compare.nothing": {
+    "message": "Nothing entered yet.",
+    "description": "Summary before any old total is entered"
+  },
+  "m09.compare.agree": {
+    "message": "All entered totals agree ({compared, number} of {all, number} entered).",
+    "description": "Summary when nothing differs"
+  },
+  "m09.compare.differences": {
+    "message": "{count, plural, =0 {No differences} one {# difference} other {# differences}}. Totals entered: {compared, number}.",
+    "description": "Summary of the comparison"
+  },
+  "m09.compare.noClasses": {
+    "message": "This year has no classes yet.",
+    "description": "Shown when the year has no classes"
+  },
+  "m09.compare.withoutClass": {
+    "message": "Without a class",
+    "description": "Row for learners who are in no class"
+  },
+  "m09.compare.differs": {
+    "message": "Differs",
+    "description": "Badge of a class whose totals differ"
+  },
+  "m09.compare.oldLearners": {
+    "message": "Learners in the old system",
+    "description": "Field label"
+  },
+  "m09.compare.oldBalance": {
+    "message": "Balance in the old system ({currency})",
+    "description": "Field label. {currency} is a currency code"
+  },
+  "m09.compare.now": {
+    "message": "Here: {value}",
+    "description": "The total in this app, under the field for the old total"
+  },
+  "m09.compare.wrongNumber": {
+    "message": "Enter a number, for example 1500 or 1500.50.",
+    "description": "Error for an unreadable number"
+  },
+  "m09.compare.fewer": {
+    "message": "{value} less here than in the old system",
+    "description": "Difference. {value} is a number or an amount"
+  },
+  "m09.compare.more": {
+    "message": "{value} more here than in the old system",
+    "description": "Difference. {value} is a number or an amount"
+  },
   "m09.nav.title": {
     "message": "Import data",
     "description": "Menu item and page title for the data import screen (M09)."

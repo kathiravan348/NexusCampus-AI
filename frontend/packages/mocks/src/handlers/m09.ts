@@ -20,6 +20,7 @@ import { applyScenario, readScenario } from "../scenarios";
 import { API_BASE, found, get, list, type RouteContext } from "./route";
 
 import { applyHandler } from "./m09Apply";
+import { comparisonHandler } from "./m09Comparison";
 import { previewHandler } from "./m09Preview";
 const IMPORT = { module: "M09", permission: "m09.import.read" } as const;
 const ROLLOVER = { module: "M86", permission: "m86.rollover.read" } as const;
@@ -179,6 +180,7 @@ async function readImportJobInput(request: Request): Promise<ImportJobInput> {
 export const m09Handlers = [
   previewHandler,
   applyHandler,
+  comparisonHandler,
   get("/import-jobs", IMPORT, (ctx) =>
     list(ctx, ofTenant(mockDb.importJobs, ctx.viewer.tenantId), pageSchema(ImportJobSchema)),
   ),

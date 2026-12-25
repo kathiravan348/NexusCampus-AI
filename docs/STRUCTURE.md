@@ -81,7 +81,7 @@
 │     │                 modules/m05/ (PlanPage, ModulesTab, UsageTab, NEX-018),
 │     │                 modules/m06/ (PrivacyPage, AuditTab, ChainCheck, ConsentsTab, DataRequestsTab, ComplianceTab, NEX-017),
 │     │                 modules/m07/ (NotificationsPage, TemplatesTab, TemplateEditor, DeliveryLogTab, PreferencesTab, NEX-024),
-│     │                 modules/m09/ (ImportsPage, ImportJobView, NewImportDialog, ImportPreview, ImportApply, NEX-798/799),
+│     │                 modules/m09/ (ImportsPage, ImportJobView, NewImportDialog, ImportPreview, ImportApply, ComparisonCard, oldTotals, NEX-798/799/809),
 │     │                 modules/m10/ (SyncCentrePage, ThisDeviceTab, DevicesTab, ConflictsTab, NEX-019),
 │     │                 modules/m11/ (AiSettingsPage, AssistButton, AssistPanel, AssistUnavailable, NEX-020),
 │     │                 modules/m12/ (AdmissionsPage, EnquiriesTab, ApplicationsTab, OffersTab, AddEnquiryDialog, ApplicationDialog, DecisionDialog, PlacementDialog, NEX-797),
@@ -155,3 +155,4 @@
 - NEX-806 · M18 fee setup in `m18/setup.py`, migration 0169, `m18Setup.ts` handlers and campus `m18/` cards and dialogs.
 - NEX-807 · M18 invoices in `m18/billing.py`, refunds and receipts in `m18/refunds.py`, migration 0170, contracts `fee-work.ts`, services `m18Work.ts`, handlers `m18Billing.ts` and `m18Refunds.ts`.
 - NEX-808 · M19 `m19/{accounts,years,closing}.py`, migration 0171, contracts `financial-years.ts`, services `m19Years.ts`, handlers `m19Books.ts`, `m19Years.ts` and `m19Closing.ts`. Every writer of journal entries asks `may_book` first.
+- NEX-809 · M09 `m09/comparison.py` and `m18/billing.py` `opening_invoice`, handlers `m09Comparison.ts` and `m18Opening.ts`, campus `m09/{ComparisonCard.tsx,oldTotals.ts}`.
