@@ -47,13 +47,13 @@
 |---|---|---|---|---|---|
 | NEX-798 | Import (M09): upload Excel or CSV, match columns, check rows before saving — **SP** | done | Codex | 793 | M09-001 |
 | NEX-879 | Stage 8 batch repair: link colours and integration expectations | done | Codex | 793 | — |
-| NEX-799 | Import (M09): save classes, staff, learners and guardians in the right order, retry failed rows — **SP** | draft | — | 790, 794, 798 | M09-002, M09-007 |
+| NEX-799 | Import (M09): save classes, staff, learners and guardians in the right order, retry failed rows — **SP** | planned | → Codex | 790, 794, 798 | M09-002, M09-007 |
 
 ## Papers and exports
 
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
-| NEX-800 | Shared paper maker: letterhead, three languages, A4 and receipts, private files — **SP** | draft | — | — | SHARED-015 |
+| NEX-800 | Shared paper maker: letterhead, three languages, A4 and receipts, private files — **SP** | planned | → Codex | — | SHARED-015 |
 | NEX-801 | **Export** action on lists (M74): Excel, CSV, PDF and print — **SP** | draft | — | 800 | M74-001 |
 
 ## Daily work
