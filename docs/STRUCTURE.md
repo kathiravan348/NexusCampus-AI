@@ -157,3 +157,4 @@
 - NEX-808 · M19 `m19/{accounts,years,closing}.py`, migration 0171, contracts `financial-years.ts`, services `m19Years.ts`, handlers `m19Books.ts`, `m19Years.ts` and `m19Closing.ts`. Every writer of journal entries asks `may_book` first.
 - NEX-809 · M09 `m09/comparison.py` and `m18/billing.py` `opening_invoice`, handlers `m09Comparison.ts` and `m18Opening.ts`, campus `m09/{ComparisonCard.tsx,oldTotals.ts}`.
 - NEX-810 · M20 `m20/{setup,weights,results}.py`, handlers `m20Setup.ts`, `m20Results.ts`, `m20Roster.ts`, hooks `m20Setup.ts`, migration `0172_gradebook_setup`.
+- NEX-811 · M20 `m20/papers.py`, handler `m20Papers.ts`, campus `m20/{GradebookPapers.tsx,paperTables.ts,papers.css}`, shared `app/PaperTables.tsx` (M17 uses it too).

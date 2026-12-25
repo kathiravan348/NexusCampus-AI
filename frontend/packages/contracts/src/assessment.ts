@@ -241,3 +241,75 @@ export const WeightsPreviewSchema = z.strictObject({
   changed: z.int().nonnegative(),
 });
 export type WeightsPreview = z.infer<typeof WeightsPreviewSchema>;
+
+/** Blank mark sheet, marksheet of a subject or results of a class (NEX-811). */
+export const GradebookPaperInputSchema = z
+  .strictObject({
+    kind: z.enum(["blank", "marks", "result"]),
+    output: z.enum(["print", "xlsx"]),
+    classGroupId: IdSchema,
+    /** Set iff `kind` is `blank`. */
+    assessmentId: IdSchema.nullable(),
+    /** Set iff `kind` is `marks`. */
+    subjectOfferingId: IdSchema.nullable(),
+    gradingSchemeId: IdSchema.nullable(),
+  })
+  .refine((input) => (input.assessmentId !== null) === (input.kind === "blank"), {
+    message: "assessmentId belongs to a blank sheet",
+    path: ["assessmentId"],
+  })
+  .refine((input) => (input.subjectOfferingId !== null) === (input.kind === "marks"), {
+    message: "subjectOfferingId belongs to a marksheet",
+    path: ["subjectOfferingId"],
+  })
+  .refine((input) => input.kind !== "blank" || input.gradingSchemeId === null, {
+    message: "a blank sheet has no grades",
+    path: ["gradingSchemeId"],
+  });
+export type GradebookPaperInput = z.infer<typeof GradebookPaperInputSchema>;
+
+/** Names and marks, never remarks (G-6). Not kept on the device. */
+export const GradebookPaperSchema = z
+  .strictObject({
+    className: z.string(),
+    /** Assessments on the paper whose marks can still change. */
+    openAssessments: z.int().nonnegative(),
+    assessments: z.array(
+      z.strictObject({
+        id: IdSchema,
+        name: z.string(),
+        maxMarks: z.number(),
+        weightPercent: PercentSchema,
+        dueOn: IsoDateSchema.nullable(),
+      }),
+    ),
+    subjects: z.array(z.strictObject({ subjectOfferingId: IdSchema, name: z.string() })),
+    rows: z.array(
+      z.strictObject({
+        learnerId: IdSchema,
+        name: z.string(),
+        learnerNumber: z.string(),
+        rollNumber: z.string().nullable(),
+        /** One per assessment on a marksheet, else empty. */
+        cells: z.array(
+          z.strictObject({
+            /** `not_enrolled`: due before the learner joined the class. */
+            state: z.enum(["marked", "absent", "unmarked", "not_enrolled"]),
+            marks: z.number().nullable(),
+          }),
+        ),
+        /** One per subject, empty on a blank sheet. */
+        results: z.array(SubjectResultSchema),
+      }),
+    ),
+  })
+  .refine(
+    ({ assessments, subjects, rows }) =>
+      rows.every(
+        ({ cells, results }) =>
+          [0, assessments.length].includes(cells.length) &&
+          [0, subjects.length].includes(results.length),
+      ),
+    { message: "cells match the assessments and results the subjects", path: ["rows"] },
+  );
+export type GradebookPaper = z.infer<typeof GradebookPaperSchema>;

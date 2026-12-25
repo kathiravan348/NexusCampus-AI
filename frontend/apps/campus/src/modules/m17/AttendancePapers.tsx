@@ -10,6 +10,7 @@ import { Button, Card, Input, Paper, printPaper, Select } from "@nexus/ui-core";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ActionResult, useOnlineAction } from "../../app/OnlineAction";
+import { PaperTables } from "../../app/PaperTables";
 import { useRuntime } from "../../app/TenantRuntime";
 import { downloadXlsx } from "../../app/xlsx";
 import { paperTables, STATUS_CODE, STATUS_LABEL, STATUSES } from "./paperTables";
@@ -201,28 +202,7 @@ export function AttendancePapers({
           {copy.input.kind === "register" && (
             <p>{STATUSES.map((s) => `${t(STATUS_CODE[s])} = ${t(STATUS_LABEL[s])}`).join(" · ")}</p>
           )}
-          {paperTables(copy.input.kind, copy.paper, t, formatDay, "print").map((table, i) => (
-            <table key={i}>
-              <thead>
-                <tr>
-                  {table.head.map((text, at) => (
-                    <th key={at} scope="col">
-                      {text}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {table.rows.map((row, at) => (
-                  <tr key={at}>
-                    {row.map((value, column) => (
-                      <td key={column}>{value ?? "–"}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          ))}
+          <PaperTables tables={paperTables(copy.input.kind, copy.paper, t, formatDay, "print")} />
         </Paper>
       )}
     </section>

@@ -1028,6 +1028,18 @@
     "valid": true
   },
   {
+    "text": "AB = absent · NM = not marked · NE = not yet in the class",
+    "valid": true
+  },
+  {
+    "text": "AB = अनुपस्थित · NM = अंक दर्ज नहीं · NE = तब कक्षा में नहीं",
+    "valid": true
+  },
+  {
+    "text": "AB = வரவில்லை · NM = மதிப்பெண் இல்லை · NE = அப்போது வகுப்பில் இல்லை",
+    "valid": true
+  },
+  {
     "text": "AI",
     "valid": true
   },
@@ -4600,6 +4612,10 @@
     "valid": true
   },
   {
+    "text": "Blank mark sheet",
+    "valid": true
+  },
+  {
     "text": "Blended",
     "valid": true
   },
@@ -6501,6 +6517,10 @@
   },
   {
     "text": "Class of {year}",
+    "valid": true
+  },
+  {
+    "text": "Class result sheet",
     "valid": true
   },
   {
@@ -9041,6 +9061,10 @@
   },
   {
     "text": "Draft accepted — approve the new risk assessment on the trip",
+    "valid": true
+  },
+  {
+    "text": "Draft assessments do not count. An absence counts as 0. A missing mark is left out and the result is marked incomplete (*).",
     "valid": true
   },
   {
@@ -13324,6 +13348,10 @@
     "valid": true
   },
   {
+    "text": "Incomplete",
+    "valid": true
+  },
+  {
     "text": "Inconsistent value",
     "valid": true
   },
@@ -15656,6 +15684,10 @@
     "valid": true
   },
   {
+    "text": "Marks (max {max})",
+    "valid": true
+  },
+  {
     "text": "Marks available: {points}",
     "valid": true
   },
@@ -15681,6 +15713,14 @@
   },
   {
     "text": "Marks unchanged",
+    "valid": true
+  },
+  {
+    "text": "Marksheet of a subject",
+    "valid": true
+  },
+  {
+    "text": "Marksheets and results",
     "valid": true
   },
   {
@@ -22648,6 +22688,10 @@
     "valid": true
   },
   {
+    "text": "Remark",
+    "valid": true
+  },
+  {
     "text": "Remark (optional)",
     "valid": true
   },
@@ -23221,6 +23265,10 @@
   },
   {
     "text": "Result",
+    "valid": true
+  },
+  {
+    "text": "Result (%)",
     "valid": true
   },
   {
@@ -26964,6 +27012,10 @@
     "valid": true
   },
   {
+    "text": "Teacher, signature and date",
+    "valid": true
+  },
+  {
     "text": "Teacher-assigned path",
     "valid": true
   },
@@ -27556,6 +27608,10 @@
     "valid": true
   },
   {
+    "text": "The paper is ready.",
+    "valid": true
+  },
+  {
     "text": "The person",
     "valid": true
   },
@@ -27805,6 +27861,10 @@
   },
   {
     "text": "There is not enough stock for this movement.",
+    "valid": true
+  },
+  {
+    "text": "There is nothing to show on this paper yet.",
     "valid": true
   },
   {
@@ -32504,6 +32564,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# मूल्यांकन के अंक अभी बदल सकते हैं।} other {# मूल्यांकनों के अंक अभी बदल सकते हैं।}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# वस्तु शामिल} other {# वस्तुएँ शामिल}}",
     "valid": true
   },
@@ -32744,6 +32808,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# மதிப்பீட்டின் மதிப்பெண்கள் இன்னும் மாறலாம்.} other {# மதிப்பீடுகளின் மதிப்பெண்கள் இன்னும் மாறலாம்.}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# மாணவர் ஆய்வாளர்} other {# மாணவர் ஆய்வாளர்கள்}}",
     "valid": true
   },
@@ -32817,6 +32885,10 @@
   },
   {
     "text": "{count, plural, one {Offline · # pending} other {Offline · # pending}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {The marks of # assessment can still change.} other {The marks of # assessments can still change.}}",
     "valid": true
   },
   {
@@ -34244,6 +34316,10 @@
     "valid": true
   },
   {
+    "text": "{name} (max {max}, weight {weight}%)",
+    "valid": true
+  },
+  {
     "text": "{name} (system role)",
     "valid": true
   },
@@ -34252,7 +34328,15 @@
     "valid": true
   },
   {
+    "text": "{name} (अधिकतम {max}, भारांक {weight}%)",
+    "valid": true
+  },
+  {
     "text": "{name} (सिस्टम भूमिका)",
+    "valid": true
+  },
+  {
+    "text": "{name} (அதிகபட்சம் {max}, எடை {weight}%)",
     "valid": true
   },
   {
@@ -35636,6 +35720,10 @@
     "valid": true
   },
   {
+    "text": "अंक (अधिकतम {max})",
+    "valid": true
+  },
+  {
     "text": "अंक {index}",
     "valid": true
   },
@@ -35721,6 +35809,10 @@
   },
   {
     "text": "अंक: {score}",
+    "valid": true
+  },
+  {
+    "text": "अंकपत्र और परिणाम",
     "valid": true
   },
   {
@@ -39624,6 +39716,10 @@
     "valid": true
   },
   {
+    "text": "इस कागज़ पर दिखाने के लिए अभी कुछ नहीं है।",
+    "valid": true
+  },
+  {
     "text": "इस कार्ड को खोया हुआ चिह्नित करें ताकि इसका सामान्य उपयोग न हो सके।",
     "valid": true
   },
@@ -41328,6 +41424,10 @@
     "valid": true
   },
   {
+    "text": "एक विषय का अंकपत्र",
+    "valid": true
+  },
+  {
     "text": "एक शिक्षार्थी",
     "valid": true
   },
@@ -42072,6 +42172,10 @@
     "valid": true
   },
   {
+    "text": "कक्षा परिणाम सूची",
+    "valid": true
+  },
+  {
     "text": "कक्षा परिवर्तन के निर्णय",
     "valid": true
   },
@@ -42665,6 +42769,10 @@
   },
   {
     "text": "कागज़",
+    "valid": true
+  },
+  {
+    "text": "कागज़ तैयार है।",
     "valid": true
   },
   {
@@ -45085,6 +45193,10 @@
   },
   {
     "text": "खारिज किया गया।",
+    "valid": true
+  },
+  {
+    "text": "खाली अंक सूची",
     "valid": true
   },
   {
@@ -49601,6 +49713,10 @@
   },
   {
     "text": "परिणाम",
+    "valid": true
+  },
+  {
+    "text": "परिणाम (%)",
     "valid": true
   },
   {
@@ -54501,6 +54617,10 @@
   },
   {
     "text": "मसौदा बनाएँ",
+    "valid": true
+  },
+  {
+    "text": "मसौदा मूल्यांकन नहीं गिने जाते। अनुपस्थिति 0 गिनी जाती है। जो अंक दर्ज नहीं है वह छोड़ दिया जाता है और परिणाम अधूरा (*) दिखता है।",
     "valid": true
   },
   {
@@ -59413,6 +59533,10 @@
   },
   {
     "text": "शिक्षक प्रतिक्रिया",
+    "valid": true
+  },
+  {
+    "text": "शिक्षक, हस्ताक्षर और तारीख",
     "valid": true
   },
   {
@@ -66228,6 +66352,10 @@
     "valid": true
   },
   {
+    "text": "ஆசிரியர், கையொப்பம், தேதி",
+    "valid": true
+  },
+  {
     "text": "ஆசிரியர்: {teacher} · {capacity, plural, one {# இடம்} other {# இடங்கள்}}",
     "valid": true
   },
@@ -66865,6 +66993,10 @@
   },
   {
     "text": "ஆவணம் கிடைக்கவில்லை",
+    "valid": true
+  },
+  {
+    "text": "ஆவணம் தயார்.",
     "valid": true
   },
   {
@@ -67773,6 +67905,10 @@
   },
   {
     "text": "இந்த ஆலோசனையை AI உருவாக்கியது. நீங்கள் மதிப்பாய்வு செய்ததாகக் குறிக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த ஆவணத்தில் காட்ட இன்னும் எதுவும் இல்லை.",
     "valid": true
   },
   {
@@ -72997,6 +73133,10 @@
   },
   {
     "text": "ஒரு பாடத்திட்டம் மற்றும் கல்வியாண்டின் கீழ் வகுப்புக் குழுவை உருவாக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு பாடத்தின் மதிப்பெண் தாள்",
     "valid": true
   },
   {
@@ -87140,6 +87280,10 @@
     "valid": true
   },
   {
+    "text": "மதிப்பெண் தாள்களும் முடிவுகளும்",
+    "valid": true
+  },
+  {
     "text": "மதிப்பெண் பட்டியல்",
     "valid": true
   },
@@ -87213,6 +87357,10 @@
   },
   {
     "text": "மதிப்பெண்கள்",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண்கள் (அதிகபட்சம் {max})",
     "valid": true
   },
   {
@@ -88500,6 +88648,10 @@
     "valid": true
   },
   {
+    "text": "முடிவு (%)",
+    "valid": true
+  },
+  {
     "text": "முடிவு (UTC)",
     "valid": true
   },
@@ -89272,6 +89424,10 @@
     "valid": true
   },
   {
+    "text": "முழுமையற்றவை",
+    "valid": true
+  },
+  {
     "text": "முழுமையானது",
     "valid": true
   },
@@ -89885,6 +90041,10 @@
   },
   {
     "text": "வகுப்பு மாற்றச் செயலாக்கங்கள்",
+    "valid": true
+  },
+  {
+    "text": "வகுப்பு முடிவுத் தாள்",
     "valid": true
   },
   {
@@ -90665,6 +90825,10 @@
   },
   {
     "text": "வரைவு நிலையில்",
+    "valid": true
+  },
+  {
+    "text": "வரைவு மதிப்பீடுகள் கணக்கிடப்படாது. வராமை 0 ஆகக் கணக்கிடப்படும். பதியாத மதிப்பெண் விடப்படும்; முடிவு முழுமையற்றது (*) எனக் குறிக்கப்படும்.",
     "valid": true
   },
   {
@@ -92553,6 +92717,10 @@
   },
   {
     "text": "வெற்று அல்லாத கோப்பைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "வெற்று மதிப்பெண் தாள்",
     "valid": true
   },
   {

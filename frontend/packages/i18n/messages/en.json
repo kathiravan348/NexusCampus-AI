@@ -8959,6 +8959,102 @@
     "message": "The results changed in the meantime. Show the effect again.",
     "description": "Error of the gradebook setup"
   },
+  "m20.paper.title": {
+    "message": "Marksheets and results",
+    "description": "Card title of the gradebook papers"
+  },
+  "m20.paper.kind": {
+    "message": "Paper",
+    "description": "Field: which paper to make"
+  },
+  "m20.paper.blank": {
+    "message": "Blank mark sheet",
+    "description": "Type of paper: empty sheet to write marks by hand"
+  },
+  "m20.paper.marks": {
+    "message": "Marksheet of a subject",
+    "description": "Type of paper"
+  },
+  "m20.paper.result": {
+    "message": "Class result sheet",
+    "description": "Type of paper"
+  },
+  "m20.paper.assessment": {
+    "message": "Assessment",
+    "description": "Field: assessment of the blank sheet"
+  },
+  "m20.paper.print": {
+    "message": "Print or save as PDF",
+    "description": "Button of the gradebook papers"
+  },
+  "m20.paper.excel": {
+    "message": "Download Excel",
+    "description": "Button for the file"
+  },
+  "m20.paper.rule": {
+    "message": "Draft assessments do not count. An absence counts as 0. A missing mark is left out and the result is marked incomplete (*).",
+    "description": "How the results on the paper are worked out"
+  },
+  "m20.paper.open": {
+    "message": "{count, plural, one {The marks of # assessment can still change.} other {The marks of # assessments can still change.}}",
+    "description": "Note on the paper"
+  },
+  "m20.paper.codes": {
+    "message": "AB = absent · NM = not marked · NE = not yet in the class",
+    "description": "Explains the codes AB, NM and NE; keep the codes"
+  },
+  "m20.paper.empty": {
+    "message": "There is nothing to show on this paper yet.",
+    "description": "Message instead of an empty paper"
+  },
+  "m20.paper.done": {
+    "message": "The paper is ready.",
+    "description": "Message after printing or the download"
+  },
+  "m20.paper.roll": {
+    "message": "Roll number",
+    "description": "Column heading"
+  },
+  "m20.paper.number": {
+    "message": "Learner number",
+    "description": "Column heading"
+  },
+  "m20.paper.learner": {
+    "message": "Learner",
+    "description": "Column heading"
+  },
+  "m20.paper.percent": {
+    "message": "Result (%)",
+    "description": "Column heading: result in percent"
+  },
+  "m20.paper.grade": {
+    "message": "Grade",
+    "description": "Column heading"
+  },
+  "m20.paper.incomplete": {
+    "message": "Incomplete",
+    "description": "Column heading: subjects without all marks"
+  },
+  "m20.paper.of": {
+    "message": "{name} (max {max}, weight {weight}%)",
+    "description": "Column heading: assessment with maximum marks and weight"
+  },
+  "m20.paper.marksOf": {
+    "message": "Marks (max {max})",
+    "description": "Column heading on a blank sheet"
+  },
+  "m20.paper.absent": {
+    "message": "Absent",
+    "description": "Column heading on a blank sheet"
+  },
+  "m20.paper.remark": {
+    "message": "Remark",
+    "description": "Column heading on a blank sheet"
+  },
+  "m20.paper.sign": {
+    "message": "Teacher, signature and date",
+    "description": "Line at the bottom of a blank sheet"
+  },
   "m20.permission.marksRead": {
     "message": "View assessments and marks",
     "description": "Permission description: View assessments and marks."

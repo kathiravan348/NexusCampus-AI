@@ -2,7 +2,7 @@
 
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Body, Depends, Query, Request
+from fastapi import APIRouter, Body, Depends, Query, Request, Response
 from sqlalchemy import select
 
 from nexus.core.bodies import parse_body
@@ -11,7 +11,7 @@ from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m15.service import read_page
 from nexus.modules.m17.schemas import RosterEntryOut
-from nexus.modules.m20 import setup, weights
+from nexus.modules.m20 import papers, setup, weights
 from nexus.modules.m20.models import GradingScheme, Rubric
 from nexus.modules.m20.schemas import (
     AssessmentIn,
@@ -21,6 +21,8 @@ from nexus.modules.m20.schemas import (
     GradingSchemeOut,
     MarkEntryIn,
     MarkEntryOut,
+    PaperIn,
+    PaperOut,
     RubricOut,
     WeightsIn,
     WeightsOut,
@@ -143,3 +145,12 @@ async def post_weights_preview(auth: Setup, offering_id: str, body: Input) -> We
 @router.post("/subject-offerings/{offering_id}/weights")
 async def post_weights(auth: Setup, offering_id: str, body: Input) -> WeightsOut:
     return await weights.save(auth, offering_id, parse_body(WeightsSaveIn, body, weight_problems))
+
+
+PaperMaker = Annotated[Authorized, Depends(require(READ, "M20", people_only=True), scope="function")]
+
+
+@router.post("/gradebook-papers")
+async def post_gradebook_paper(auth: PaperMaker, body: Input, response: Response) -> PaperOut:
+    response.headers["Cache-Control"] = "private, no-store"
+    return await papers.paper(auth, parse_body(PaperIn, body))

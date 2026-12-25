@@ -1,5 +1,6 @@
 import type { AttendancePaper, AttendancePaperInput, AttendanceStatus } from "@nexus/contracts";
 import type { MessageKey } from "@nexus/i18n";
+import type { PaperTable } from "../../app/PaperTables";
 import type { XlsxCell } from "../../app/xlsx";
 
 export const STATUS_LABEL: Record<AttendanceStatus, MessageKey> = {
@@ -23,10 +24,6 @@ export const STATUSES = Object.keys(STATUS_LABEL) as AttendanceStatus[];
 /** Session columns that fit beside the names on an A4 page. */
 const PER_TABLE = 16;
 
-export interface PaperTable {
-  readonly head: readonly string[];
-  readonly rows: readonly (readonly XlsxCell[])[];
-}
 type Row = AttendancePaper["rows"][number];
 
 /** One decimal, rounded down: 74.96 must not read as 75 on a list of learners below 75. */

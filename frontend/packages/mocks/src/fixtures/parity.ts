@@ -303,6 +303,30 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
     ],
   ],
   [
+    "GradebookPaper",
+    C.GradebookPaperSchema,
+    [
+      {
+        className: "Ten A",
+        openAssessments: 1,
+        assessments: [
+          { id: "asm-1", name: "Unit 1", maxMarks: 20.5, weightPercent: 40, dueOn: null },
+        ],
+        subjects: [{ subjectOfferingId: "sof-1", name: "Science" }],
+        rows: [
+          {
+            learnerId: "lrn-1",
+            name: "Meena",
+            learnerNumber: "N1",
+            rollNumber: null,
+            cells: [{ state: "marked", marks: 0 }],
+            results: [{ percent: 0, grade: "B", incomplete: false }],
+          },
+        ],
+      },
+    ],
+  ],
+  [
     "ImportComparison",
     C.ImportComparisonSchema,
     [

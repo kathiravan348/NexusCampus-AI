@@ -20,6 +20,7 @@ import { Forbidden } from "../../pages/Forbidden";
 import { AssessmentDialog } from "./AssessmentDialog";
 import { AssessmentList } from "./AssessmentList";
 import { AssessmentSteps } from "./AssessmentSteps";
+import { GradebookPapers } from "./GradebookPapers";
 import { MarkSheet } from "./MarkSheet";
 import { SchemesCard } from "./SchemesCard";
 import { WeightsDialog } from "./WeightsDialog";
@@ -82,6 +83,9 @@ export function GradebookPage() {
       name: subjects.data?.items.find((item) => item.id === row.subjectId)?.name ?? row.id,
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
+  const ownSchemes = (schemes.data?.items ?? []).filter(
+    (row) => row.institutionId === institutionId,
+  );
   const needsRubric = selected?.rubricId != null && !rubrics.data;
 
   return (
@@ -140,6 +144,15 @@ export function GradebookPage() {
               writer={writer}
             />
           )}
+          {groupId && permissions.includes("m13.learner.read") && (
+            <GradebookPapers
+              key={groupId}
+              group={groupId}
+              subjects={choices}
+              assessments={visibleAssessments}
+              schemes={ownSchemes}
+            />
+          )}
           {isHead && <SchemesCard online={online} />}
           {editing !== null && (
             <AssessmentDialog
@@ -159,9 +172,7 @@ export function GradebookPage() {
               subjects={choices}
               startWith={selected?.subjectOfferingId}
               assessments={visibleAssessments}
-              schemes={(schemes.data?.items ?? []).filter(
-                (row) => row.institutionId === institutionId,
-              )}
+              schemes={ownSchemes}
               online={online}
               onClose={() => setWeighing(false)}
             />

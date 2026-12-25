@@ -22,7 +22,7 @@ async function send(method: string, path: string, body: unknown, user: string = 
 }
 const offering = () =>
   mockDb.subjectOfferings.find((row) => row.tenantId === TEN && rosterFor(row).length >= 2)!;
-const paper = (name = "Unit 1", more: object = {}) => ({
+const paperOf = (name = "Unit 1", more: object = {}) => ({
   subjectOfferingId: offering().id,
   name,
   kind: "test",
@@ -72,17 +72,17 @@ describe("M20 gradebook setup", () => {
   });
 
   it("takes an assessment through its steps", async () => {
-    const row = (await send("POST", "/assessments", paper())).data;
+    const row = (await send("POST", "/assessments", paperOf())).data;
     expect(row.status).toBe("draft");
-    expect((await send("POST", "/assessments", paper("UNIT 1"))).path).toBe("name");
+    expect((await send("POST", "/assessments", paperOf("UNIT 1"))).path).toBe("name");
     expect((await step(row.id, "published")).path).toBe("status");
     await step(row.id, "open");
     const [first, ...rest] = rosterFor(offering()).map((item) => item.learnerId);
     expect((await mark(row.id, first!, 20)).status).toBe(200);
     expect((await step(row.id, "draft")).path).toBe("marks");
     const at = `/assessments/${row.id}`;
-    expect((await send("PUT", at, paper("Unit 1", { maxMarks: 19 }))).path).toBe("maxMarks");
-    expect((await send("PUT", at, paper("Unit 1", { weightPercent: 1 }))).path).toBe(
+    expect((await send("PUT", at, paperOf("Unit 1", { maxMarks: 19 }))).path).toBe("maxMarks");
+    expect((await send("PUT", at, paperOf("Unit 1", { weightPercent: 1 }))).path).toBe(
       "weightPercent",
     );
     await step(row.id, "marking");
@@ -90,7 +90,7 @@ describe("M20 gradebook setup", () => {
     for (const learnerId of rest) await mark(row.id, learnerId, null);
     expect((await step(row.id, "moderated")).status).toBe(200);
     expect((await mark(row.id, first!, 21)).status).toBe(409);
-    expect((await send("PUT", at, paper())).path).toBe("status");
+    expect((await send("PUT", at, paperOf())).path).toBe("status");
     expect((await step(row.id, "published")).data.status).toBe("published");
   });
 
@@ -106,7 +106,7 @@ describe("M20 gradebook setup", () => {
       ["early", "1990-01-01"],
       ["draft", null],
     ] as const) {
-      ids[name] = (await send("POST", "/assessments", paper(name, { dueOn }))).data.id;
+      ids[name] = (await send("POST", "/assessments", paperOf(name, { dueOn }))).data.id;
       if (name !== "draft") await step(ids[name]!, "open");
     }
     const [a, b] = rosterFor(offering()).map((item) => item.learnerId) as [string, string];
@@ -134,5 +134,35 @@ describe("M20 gradebook setup", () => {
     expect((await send("POST", at, { ...changed, changed: 0 })).path).toBe("changed");
     expect((await send("POST", at, { ...changed, changed: 1 })).status).toBe(200);
     expect(mockDb.assessments.find((row) => row.id === ids["one"])!.weightPercent).toBe(80);
+  });
+
+  it("makes papers of one class only", async () => {
+    const { classGroupId } = offering();
+    const base = {
+      kind: "result",
+      output: "print",
+      classGroupId,
+      assessmentId: null,
+      subjectOfferingId: null,
+      gradingSchemeId: null,
+    };
+    const paper = (body: object, user?: string) => send("POST", "/gradebook-papers", body, user);
+    const row = (await send("POST", "/assessments", paperOf("Paper test"))).data;
+    const blank = await paper({ ...base, kind: "blank", assessmentId: row.id });
+    expect(blank.data.assessments).toHaveLength(1);
+    expect(blank.data.rows).toHaveLength(rosterFor(offering()).length);
+    await step(row.id, "open");
+    const [first] = rosterFor(offering());
+    await mark(row.id, first!.learnerId, 0);
+    const marks = { ...base, kind: "marks", subjectOfferingId: offering().id };
+    const sheet = (await paper(marks)).data;
+    const at = sheet.assessments.findIndex((item: { id: string }) => item.id === row.id);
+    expect(sheet.rows[0].cells[at]).toEqual({ state: "marked", marks: 0 });
+    expect(JSON.stringify(sheet)).not.toContain("remark");
+    const result = (await paper(base)).data;
+    expect(result.rows[0].results).toHaveLength(result.subjects.length);
+    expect((await paper({ ...marks, subjectOfferingId: null })).status).toBe(400);
+    expect((await paper({ ...base, gradingSchemeId: "none" })).path).toBe("gradingSchemeId");
+    expect((await paper({ ...base, classGroupId: "none" })).status).toBe(404);
   });
 });
