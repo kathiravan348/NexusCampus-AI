@@ -16,7 +16,6 @@ from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.core.vault import key_name
-from nexus.modules.m01.places import allowed_at
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m02.service import family_of
 from nexus.modules.m13.models import Enrolment, Learner
@@ -75,10 +74,9 @@ async def session_of(
     session = await auth.ctx.db.get(AttendanceSession, session_id, with_for_update=writing, populate_existing=writing)
     if session is None or (right and not await within(auth, session_id, right)):
         raise not_found()
-    if writing and (session.class_group_id or session.status == "open"):
-        group = await auth.ctx.db.get(ClassGroup, session.class_group_id) if session.class_group_id else None
-        if not await allowed_at(auth, MARK, session.institution_id, group.campus_id if group else None):
-            raise forbidden()
+    checked = writing and (session.class_group_id or session.status == "open")
+    if checked and not await within(auth, session_id, MARK):
+        raise forbidden()
     return session
 
 

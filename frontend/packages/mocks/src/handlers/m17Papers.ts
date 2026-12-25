@@ -23,7 +23,9 @@ export function paperHandler(roster: (row: AttendanceSession) => { learnerId: st
     async ({ viewer, request }) => {
       const input = await readBody(request, AttendancePaperInputSchema);
       const { g } = access(viewer, input.classGroupId, "not_found", READ);
-      if (!allowedAt(viewer, "m13.learner.read", g.institutionId, g.campusId))
+      if (
+        ![READ, "m13.learner.read"].every((p) => allowedAt(viewer, p, g.institutionId, g.campusId))
+      )
         throw new ApiFailure("not_found");
       const { tenantId } = viewer;
       const slots = new Map(ofTenant(db.timetableSlots, tenantId).map((s) => [s.id, s.start]));

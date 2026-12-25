@@ -13,10 +13,13 @@ import {
 import { ApiFailure, tenantDate } from "../context";
 import { mockDb } from "../db";
 import { checkPiaFile, m62FileHandlers } from "./m62-files";
+import { learnersWithin } from "./m61Places";
 import { found, get, ok } from "./route";
 import { appendAudit } from "./write";
 import {
   SAFEGUARDING,
+  checkLearnerAt,
+  reachableRow,
   writeM62,
   wellbeingInput,
   wellbeingId,
@@ -40,7 +43,7 @@ export function riskSetting(tenantId: string) {
 
 function openCase(ctx: WellbeingWriteContext) {
   const input = wellbeingInput(SafeguardingCaseInputSchema, ctx.raw);
-  found(ownWellbeingRow(mockDb.learners, ctx, input.learnerId));
+  checkLearnerAt(ctx, SAFEGUARDING, input.learnerId);
   const now = ctx.now.toISOString();
   const row = wellbeingInput(SafeguardingCaseSchema, {
     ...input,
@@ -64,6 +67,8 @@ function openCase(ctx: WellbeingWriteContext) {
 
 function escalate(ctx: WellbeingWriteContext, id: string | undefined) {
   const incident = found(ownWellbeingRow(mockDb.behaviourIncidents, ctx, id));
+  const reach = learnersWithin(ctx.viewer, SAFEGUARDING);
+  if (!incident.learnerIds.some((learner) => reach.has(learner))) throw new ApiFailure("not_found");
   if (incident.escalatedCaseId !== null) throw new ApiFailure("conflict");
   const input = wellbeingInput(BehaviourIncidentEscalateInputSchema, ctx.raw);
   if (!incident.learnerIds.includes(input.learnerId)) throw invalidWellbeingInput("learnerId");
@@ -79,7 +84,7 @@ function escalate(ctx: WellbeingWriteContext, id: string | undefined) {
 }
 
 function updateCase(ctx: WellbeingWriteContext, id: string | undefined) {
-  const previous = found(ownWellbeingRow(mockDb.safeguardingCases, ctx, id));
+  const previous = reachableRow(mockDb.safeguardingCases, ctx, SAFEGUARDING, id);
   if (previous.status === "closed") throw new ApiFailure("conflict");
   const input = wellbeingInput(SafeguardingCaseUpdateInputSchema, ctx.raw);
   if (input.leadStaffProfileId !== undefined) {
@@ -116,7 +121,7 @@ function updateCase(ctx: WellbeingWriteContext, id: string | undefined) {
 }
 
 function chronology(ctx: WellbeingWriteContext, id: string | undefined) {
-  const previous = found(ownWellbeingRow(mockDb.safeguardingCases, ctx, id));
+  const previous = reachableRow(mockDb.safeguardingCases, ctx, SAFEGUARDING, id);
   if (previous.status === "closed") throw new ApiFailure("conflict");
   const input = wellbeingInput(SafeguardingChronologyInputSchema, ctx.raw);
   if (Date.parse(input.at) > ctx.now.getTime() + 300_000) throw invalidWellbeingInput("at");
@@ -138,7 +143,7 @@ function chronology(ctx: WellbeingWriteContext, id: string | undefined) {
 
 function decide(ctx: WellbeingWriteContext, id: string | undefined) {
   if (!riskSetting(ctx.tenantId).enabled) throw new ApiFailure("not_found");
-  const previous = found(ownWellbeingRow(mockDb.riskSignals, ctx, id));
+  const previous = reachableRow(mockDb.riskSignals, ctx, SAFEGUARDING, id);
   if (previous.decision !== "pending") throw new ApiFailure("conflict");
   const input = wellbeingInput(RiskDecisionInputSchema, ctx.raw);
   const row = wellbeingInput(RiskSignalSchema, {

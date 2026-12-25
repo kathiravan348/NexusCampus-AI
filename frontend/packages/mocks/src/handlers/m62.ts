@@ -15,6 +15,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant, tenantDate } from "../context";
 import { mockDb } from "../db";
+import { learnersWithin } from "./m61Places";
 import { found, get, list, ok, param, type RouteContext } from "./route";
 import { appendAudit } from "./write";
 import { riskSetting } from "./m62-case-writes";
@@ -29,8 +30,6 @@ import { riskSetting } from "./m62-case-writes";
 const BEHAVIOUR = { module: "M62", permission: "m62.behaviour.read" } as const;
 const COUNSELLING = { module: "M62", permission: "m62.counselling.manage" } as const;
 const SAFEGUARDING = { module: "M62", permission: "m62.safeguarding.manage" } as const;
-
-type Row = { readonly id: string; readonly tenantId: string };
 
 /** Sends `response` after appending one sensitive-read audit event (no values, E-3). */
 async function audited(
@@ -47,15 +46,6 @@ async function audited(
     fields: [],
   });
   return response;
-}
-
-/** A filter id that must belong to the viewer's tenant: another tenant's (or an unknown) id → 404. */
-function ownId(rows: readonly Row[], tenantId: string, url: URL, key: string): string | null {
-  const id = param(url, key);
-  if (id !== null && !ofTenant(rows, tenantId).some((row) => row.id === id)) {
-    throw new ApiFailure("not_found");
-  }
-  return id;
 }
 
 function oneOf<T extends string>(
@@ -77,12 +67,30 @@ const newestFirst =
   (a: T, b: T) =>
     Date.parse(time(b)) - Date.parse(time(a));
 
-const learnerOf = (ctx: RouteContext) =>
-  ownId(mockDb.learners, ctx.viewer.tenantId, ctx.url, "learnerId");
+/** The learners in reach and the learner filter: one outside the places of the right → 404 (NEX-881). */
+function learnersOf(ctx: RouteContext, right: string, ...filterRights: string[]) {
+  const reach = learnersWithin(ctx.viewer, right);
+  const learnerId = param(ctx.url, "learnerId");
+  if (learnerId !== null && !learnersWithin(ctx.viewer, right, ...filterRights).has(learnerId)) {
+    throw new ApiFailure("not_found");
+  }
+  return { reach, learnerId };
+}
+
+/** An incident shows when one of its learners is in reach, and names only those. */
+const incidentsOf = (ctx: RouteContext, reach: ReadonlySet<string>) =>
+  ofTenant(mockDb.behaviourIncidents, ctx.viewer.tenantId).flatMap((row) => {
+    const learnerIds = row.learnerIds.filter((id) => reach.has(id));
+    return learnerIds.length ? [{ ...row, learnerIds }] : [];
+  });
 
 const caseOf = (ctx: RouteContext) =>
   found(
-    ofTenant(mockDb.safeguardingCases, ctx.viewer.tenantId).find((r) => r.id === ctx.params["id"]),
+    ofTenant(mockDb.safeguardingCases, ctx.viewer.tenantId).find(
+      (r) =>
+        r.id === ctx.params["id"] &&
+        learnersWithin(ctx.viewer, SAFEGUARDING.permission).has(r.learnerId),
+    ),
   );
 
 export const m62Handlers = [
@@ -103,12 +111,20 @@ export const m62Handlers = [
           (row.effectiveTo === null || row.effectiveTo >= today),
       );
       if (!fullRead && !staff) throw new ApiFailure("forbidden");
-      const learnerId = learnerOf(ctx);
+      const { reach, learnerId } = learnersOf(ctx, "m62.behaviour.read", "m62.behaviour.record");
+      const mine = new Set(
+        mockDb.roleProfiles
+          .filter((row) => row.tenantId === tenantId && row.personId === personId)
+          .map((row) => row.id),
+      );
+      const records = permissions.has("m62.behaviour.record");
       const kind = oneOf(ctx.url, "kind", BehaviourKindSchema);
       const rows = ofTenant(mockDb.behaviourPoints, ctx.viewer.tenantId)
         .filter(
           (row) =>
-            (fullRead || row.awardedByStaffProfileId === staff?.id) &&
+            (fullRead
+              ? reach.has(row.learnerId) || (records && mine.has(row.awardedByStaffProfileId))
+              : row.awardedByStaffProfileId === staff?.id) &&
             (learnerId === null || row.learnerId === learnerId) &&
             (kind === null || row.kind === kind),
         )
@@ -122,9 +138,9 @@ export const m62Handlers = [
     },
   ),
   get("/behaviour-incidents", BEHAVIOUR, (ctx) => {
-    const learnerId = learnerOf(ctx);
+    const { reach, learnerId } = learnersOf(ctx, BEHAVIOUR.permission);
     const severity = oneOf(ctx.url, "severity", BehaviourSeveritySchema);
-    const rows = ofTenant(mockDb.behaviourIncidents, ctx.viewer.tenantId)
+    const rows = incidentsOf(ctx, reach)
       .filter(
         (row) =>
           (learnerId === null || row.learnerIds.includes(learnerId)) &&
@@ -140,16 +156,18 @@ export const m62Handlers = [
   }),
   get("/behaviour-incidents/:id", BEHAVIOUR, (ctx) => {
     const row = found(
-      ofTenant(mockDb.behaviourIncidents, ctx.viewer.tenantId).find(
+      incidentsOf(ctx, learnersWithin(ctx.viewer, BEHAVIOUR.permission)).find(
         (r) => r.id === ctx.params["id"],
       ),
     );
     return audited(ctx, "behaviourIncident", row.id, ok(BehaviourIncidentSchema, row));
   }),
   get("/counselling-sessions", COUNSELLING, (ctx) => {
-    const learnerId = learnerOf(ctx);
+    const { reach, learnerId } = learnersOf(ctx, COUNSELLING.permission);
     const rows = ofTenant(mockDb.counsellingSessions, ctx.viewer.tenantId)
-      .filter((row) => learnerId === null || row.learnerId === learnerId)
+      .filter(
+        (row) => reach.has(row.learnerId) && (learnerId === null || row.learnerId === learnerId),
+      )
       .sort(newestFirst((row) => row.startsAt));
     return audited(
       ctx,
@@ -159,12 +177,13 @@ export const m62Handlers = [
     );
   }),
   get("/safeguarding-cases", SAFEGUARDING, (ctx) => {
-    const learnerId = learnerOf(ctx);
+    const { reach, learnerId } = learnersOf(ctx, SAFEGUARDING.permission);
     const status = oneOf(ctx.url, "status", SafeguardingStatusSchema);
     const level = oneOf(ctx.url, "level", SafeguardingLevelSchema);
     const rows = ofTenant(mockDb.safeguardingCases, ctx.viewer.tenantId)
       .filter(
         (row) =>
+          reach.has(row.learnerId) &&
           (learnerId === null || row.learnerId === learnerId) &&
           (status === null || row.status === status) &&
           (level === null || row.level === level),
@@ -196,11 +215,13 @@ export const m62Handlers = [
   get("/risk-signals", SAFEGUARDING, (ctx) => {
     const decision = oneOf(ctx.url, "decision", RiskDecisionSchema);
     const level = oneOf(ctx.url, "level", RiskSignalLevelSchema);
+    const reach = learnersWithin(ctx.viewer, SAFEGUARDING.permission);
     const enabled = riskSetting(ctx.viewer.tenantId).enabled;
     const rows = ofTenant(mockDb.riskSignals, ctx.viewer.tenantId)
       .filter(
         (row) =>
           enabled &&
+          reach.has(row.learnerId) &&
           (decision === null || row.decision === decision) &&
           (level === null || row.level === level),
       )

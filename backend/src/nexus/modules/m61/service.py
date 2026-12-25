@@ -18,6 +18,7 @@ from nexus.modules.m01.models import Institution
 from nexus.modules.m47.service import conflict, forbidden, not_found
 from nexus.modules.m60.service import JS_WHITESPACE
 from nexus.modules.m61.models import Allergy, ClinicVisit, HealthFile, HealthIncident, MedicationOrder
+from nexus.modules.m61.places import reaches
 
 READ = "m61.health.read"
 RECORD = "m61.health.record"
@@ -51,11 +52,14 @@ async def tenant_date(auth: Authorized, instant: datetime) -> date:
 
 
 async def own_row[Row: (ClinicVisit, Allergy, HealthFile, HealthIncident, MedicationOrder)](
-    auth: Authorized, model: type[Row], row_id: str, *, lock: bool = False
+    auth: Authorized, model: type[Row], row_id: str, *rights: str, lock: bool = False
 ) -> Row:
+    """The record at a place of one of `rights`; elsewhere `404`."""
     if "\x00" in row_id:
         raise not_found()
-    stmt = select(model).where(model.id == row_id, model.tenant_id == auth.ctx.tenant.tenant_id)
+    stmt = select(model).where(
+        model.id == row_id, model.tenant_id == auth.ctx.tenant.tenant_id, reaches(auth, model, *rights)
+    )
     if lock:
         stmt = stmt.with_for_update()
     row = await auth.ctx.db.scalar(stmt)

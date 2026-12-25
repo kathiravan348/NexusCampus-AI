@@ -6,8 +6,9 @@ import {
   MedicationAdministrationSchema,
 } from "@nexus/contracts";
 import type { ZodType } from "zod";
-import { ApiFailure, apiError, tenantDate } from "../context";
+import { ApiFailure, apiError, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
+import { campusesWithin, healthPlaces, learnersWithin } from "./m61Places";
 import { found, type RouteContext } from "./route";
 import { appendAudit, json, writeRoute } from "./write";
 
@@ -15,6 +16,7 @@ export const RECORD_HEALTH = "m61.health.record";
 const ADMINISTER = "m61.medication.administer";
 
 export interface HealthWriteContext {
+  readonly viewer: Viewer;
   readonly tenantId: string;
   readonly staffProfileId: string;
   readonly now: Date;
@@ -60,6 +62,26 @@ export function ownHealthRow<T extends { readonly id: string; readonly tenantId:
 ): T | undefined {
   return rows.find((row) => row.tenantId === ctx.tenantId && row.id === id);
 }
+
+/** A record of a learner at a place of the right to record. */
+export function reachableHealthRow<T extends { id: string; tenantId: string; learnerId: string }>(
+  rows: readonly T[],
+  ctx: HealthWriteContext,
+  id: unknown,
+  ...rights: string[]
+): T | undefined {
+  const row = ownHealthRow(rows, ctx, id);
+  const within = learnersWithin(ctx.viewer, RECORD_HEALTH, ...rights);
+  return row && within.has(row.learnerId) ? row : undefined;
+}
+
+export const healthLearner = (ctx: HealthWriteContext, id: string) =>
+  learnersWithin(ctx.viewer, RECORD_HEALTH).has(id)
+    ? ownHealthRow(mockDb.learners, ctx, id)
+    : undefined;
+
+export const healthCampus = (ctx: HealthWriteContext, id: string) =>
+  campusesWithin(ctx.viewer, RECORD_HEALTH).has(id);
 
 export const healthId = (prefix: string) => `${prefix}-${globalThis.crypto.randomUUID()}`;
 
@@ -128,7 +150,7 @@ export function writeM61(
       }
 
       const result = action(
-        { tenantId, staffProfileId: staff.id, now: new Date(), raw },
+        { viewer, tenantId, staffProfileId: staff.id, now: new Date(), raw },
         params["id"],
       );
       if (result instanceof Response) return result;
@@ -177,7 +199,7 @@ function openVisit(ctx: HealthWriteContext): WriteResult | Response {
   const replay = ownReplay(visits, ctx, body.clientId, (visit) => visit.seenByStaffProfileId);
   if (replay) return replay;
 
-  if (!ownHealthRow(mockDb.campuses, ctx, body.campusId)) throw invalidHealthInput("campusId");
+  if (!healthCampus(ctx, body.campusId)) throw invalidHealthInput("campusId");
   const profile = ownHealthRow(mockDb.roleProfiles, ctx, body.patientRefId);
   if (profile?.kind !== body.patientKind) throw invalidHealthInput("patientRefId");
   if (Date.parse(body.arrivedAt) > ctx.now.getTime() + 5 * 60_000) {
@@ -208,7 +230,9 @@ function openVisit(ctx: HealthWriteContext): WriteResult | Response {
 
 function closeVisit(ctx: HealthWriteContext, id: string | undefined): WriteResult {
   const visits = mockDb.clinicVisits;
-  const visit = found(ownHealthRow(visits, ctx, id));
+  const places = healthPlaces(ctx.viewer, RECORD_HEALTH);
+  const own = ownHealthRow(visits, ctx, id);
+  const visit = found(own && places.visit(own) ? own : undefined);
   if (visit.leftAt !== null) throw new ApiFailure("conflict");
 
   const body = healthInput(ClinicVisitCloseInputSchema, ctx.raw);
@@ -234,7 +258,7 @@ function recordDose(ctx: HealthWriteContext): WriteResult | Response {
   const replay = ownReplay(doses, ctx, body.clientId, (dose) => dose.givenByStaffProfileId);
   if (replay) return replay;
 
-  const order = ownHealthRow(mockDb.medicationOrders, ctx, body.orderId);
+  const order = reachableHealthRow(mockDb.medicationOrders, ctx, body.orderId, ADMINISTER);
   if (!order) throw invalidHealthInput("orderId");
   const givenOn = tenantDate(ctx.tenantId, new Date(body.givenAt));
   if (givenOn < order.startsOn || (order.endsOn !== null && givenOn > order.endsOn)) {

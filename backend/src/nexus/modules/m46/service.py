@@ -3,10 +3,10 @@ No model is called: scores are read only (scoring through the M11 gateway comes 
 and plans every intervention (A-4).
 
 Visibility is the mock's `m46Access`, counting only staff profiles active on the institution's date (D103):
-`m46.intervention.manage` holders with such a profile see every tenant learner; everyone else only learners enrolled
-(M13 enrolment: class group and academic year) in course spaces one of those profiles teaches. Guardians and learners
-hold no M46 permission and get `403` from the guard (A-3). Review notes, plans, titles and outcomes are never logged,
-audited or echoed in errors (V-7)."""
+`m46.intervention.manage` holders with such a profile see the learners at the places of that right (NEX-881);
+everyone also sees learners enrolled (M13 enrolment: class group and academic year) in course spaces
+one of those profiles teaches. Guardians and learners hold no M46 permission and get `403` from the guard (A-3).
+Review notes, plans, titles and outcomes are never logged, audited or echoed in errors (V-7)."""
 
 import json
 from dataclasses import dataclass
@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ValidationError
 from pydantic.alias_generators import to_camel
-from sqlalchemy import ColumnElement, Select, and_, exists, false, func, or_, select, true
+from sqlalchemy import ColumnElement, Select, and_, exists, false, func, or_, select
 from sqlalchemy.dialects.postgresql import array
 from sqlalchemy.orm import InstrumentedAttribute
 
@@ -31,6 +31,7 @@ from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m01.models import Institution
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m13.models import Enrolment, Learner
+from nexus.modules.m15.places import learners_at
 from nexus.modules.m30.models import CourseSpace
 from nexus.modules.m30.service import not_found
 from nexus.modules.m34.service import require_key
@@ -105,25 +106,28 @@ async def _staff_profiles(auth: Authorized, today: date) -> list[str]:
 class Access:
     """The mock's `m46Access` for one caller."""
 
-    manage: bool
+    #: Learners at the places of `m46.intervention.manage`; `None` without that right or an active staff profile.
+    managed: Select[str] | None
     staff_ids: list[str]
     today: date
 
     def learners(self, column: InstrumentedAttribute[str]) -> ColumnElement[bool]:
-        """`column` is a learner the caller may see: any tenant learner (manage), else one in a space they teach."""
-        if self.manage:
-            return true()
+        """`column` is a learner the caller may see: one they manage or one in a space they teach."""
         if not self.staff_ids:
             return false()
         taught = CourseSpace.staff_profile_ids.overlap(
             array(self.staff_ids, type_=CourseSpace.staff_profile_ids.type.item_type)
         )
-        return exists().where(
+        in_space = exists().where(
             Enrolment.learner_id == column,
             Enrolment.class_group_id == func.any(CourseSpace.class_group_ids),
             or_(CourseSpace.academic_year_id.is_(None), Enrolment.academic_year_id == CourseSpace.academic_year_id),
             taught,
         )
+        return or_(in_space, self.manages(column))
+
+    def manages(self, column: InstrumentedAttribute[str]) -> ColumnElement[bool]:
+        return false() if self.managed is None else column.in_(self.managed)
 
 
 async def access(auth: Authorized) -> Access:
@@ -131,14 +135,15 @@ async def access(auth: Authorized) -> Access:
     anyone who is not staff today, whatever role a tenant builds (A-3, deny by default)."""
     today = await _today(auth)
     staff = await _staff_profiles(auth, today)
-    return Access(auth.grants.has(MANAGE) and bool(staff), staff, today)
+    return Access(learners_at(auth, MANAGE) if auth.grants.has(MANAGE) and staff else None, staff, today)
 
 
-async def _check_learner(auth: Authorized, view: Access, learner_id: str | None) -> None:
-    """`404` for an unknown, foreign (RLS) or inaccessible learner."""
+async def _check_learner(auth: Authorized, view: Access, learner_id: str | None, *, manage: bool = False) -> None:
+    """`404` for an unknown, foreign (RLS) or inaccessible learner; `manage` for a write that needs that right there."""
     if learner_id is None:
         return
-    found = await auth.ctx.db.scalar(select(Learner.id).where(Learner.id == learner_id, view.learners(Learner.id)))
+    here = view.manages(Learner.id) if manage else view.learners(Learner.id)
+    found = await auth.ctx.db.scalar(select(Learner.id).where(Learner.id == learner_id, here))
     if found is None:
         raise not_found()
 
@@ -298,7 +303,7 @@ class Writer:
 
 async def _writer(auth: Authorized, needs_manage: bool) -> Writer:
     view = await access(auth)
-    if not view.staff_ids or (needs_manage and not view.manage):
+    if not view.staff_ids or (needs_manage and view.managed is None):
         raise _forbidden()
     return Writer(view, view.staff_ids[0], _now())
 
@@ -363,7 +368,7 @@ async def create_intervention(
     db = auth.ctx.db
     learner = _learner_id(body)
     if learner is not None:
-        await _check_learner(auth, w.view, learner)
+        await _check_learner(auth, w.view, learner, manage=True)
     replay = _replay_key(auth, "c", require_key(key))
     stored = await db.scalar(select(Intervention).where(Intervention.request_keys.any_() == replay))
     if stored is not None:
@@ -428,7 +433,7 @@ async def update_intervention(
     row = await db.scalar(select(Intervention).where(Intervention.id == intervention_id).with_for_update())
     if row is None:
         raise not_found()
-    await _check_learner(auth, w.view, row.learner_id)
+    await _check_learner(auth, w.view, row.learner_id, manage=True)
     replay = _replay_key(auth, "u", require_key(key))
     if replay in row.request_keys:
         return await _unseal_intervention(row, cipher)

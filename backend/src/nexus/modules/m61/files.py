@@ -9,11 +9,11 @@ from starlette.concurrency import run_in_threadpool
 
 from nexus.core.errors import ApiError
 from nexus.core.storage import ObjectStore, S3Store
-from nexus.modules.m13.models import Learner
 from nexus.modules.m47.service import conflict, forbidden, not_found
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m61 import service
 from nexus.modules.m61.models import Allergy, HealthFile, Immunisation, MedicationOrder
+from nexus.modules.m61.places import learner_within
 from nexus.modules.m61.schemas import FetchOut, HealthFileOut, HealthFileUploadIn, UploadForm, UploadOut
 from nexus.modules.m61.writes import Writer
 from nexus.settings import Settings
@@ -29,7 +29,7 @@ def _source(row: HealthFile) -> str:
 
 async def initiate(writer: Writer, data: HealthFileUploadIn, request: Request) -> UploadOut:
     ctx = writer.auth.ctx
-    if await ctx.db.scalar(select(Learner.id).where(Learner.id == data.learner_id)) is None:
+    if not await learner_within(writer.auth, data.learner_id, service.RECORD):
         raise invalid_field("learnerId")
     store = await run_in_threadpool(object_store, request.app.state.settings)
     tenant = ctx.tenant.tenant_id
@@ -122,6 +122,8 @@ async def link(writer: Writer, row: HealthFile, request: Request, response: Resp
     permission = service.READ if referenced else service.RECORD
     if not auth.grants.has(permission):
         raise forbidden()
+    if not await learner_within(auth, row.learner_id, permission):
+        raise not_found()
     signed = await run_in_threadpool(
         store.presign_fetch, row.tenant_id, row.object_key, row.content_type, "health-file"
     )

@@ -105,7 +105,7 @@ async def incident(writer: Recorder, request: Request) -> IncidentOut:
     await _claim(writer, request)
     cipher = request.app.state.field_cipher
     row = await writes.incident(writer, _parse(IncidentIn, await request.body()), cipher)
-    return await service.reveal(writer.auth, row, IncidentOut, cipher)
+    return await service.reveal(writer.auth, row, IncidentOut, cipher, right=service.RECORD)
 
 
 @router.post("/counselling-sessions", status_code=201)
@@ -118,7 +118,7 @@ async def session(writer: Counselling, request: Request) -> SessionOut:
 
 @router.patch("/counselling-sessions/{row_id}")
 async def update_session(writer: Counselling, request: Request, row_id: str) -> SessionOut:
-    row = await service.own_row(writer.auth, CounsellingSession, row_id, lock=True)
+    row = await service.own_row(writer.auth, CounsellingSession, row_id, service.COUNSELLING, lock=True)
     if row.counsellor_staff_profile_id != writer.staff_id:
         raise forbidden()
     await _claim(writer, request)
@@ -136,7 +136,7 @@ async def open_case(writer: Safeguarding, request: Request) -> CaseOut:
 
 @router.post("/behaviour-incidents/{row_id}/escalate", status_code=201)
 async def escalate(writer: Safeguarding, request: Request, row_id: str) -> CaseOut:
-    incident = await service.own_row(writer.auth, BehaviourIncident, row_id, lock=True)
+    incident = await service.own_row(writer.auth, BehaviourIncident, row_id, service.SAFEGUARDING, lock=True)
     await _claim(writer, request)
     if incident.escalated_case_id is not None:
         raise conflict()
@@ -146,7 +146,7 @@ async def escalate(writer: Safeguarding, request: Request, row_id: str) -> CaseO
 
 @router.patch("/safeguarding-cases/{row_id}")
 async def update_case(writer: Safeguarding, request: Request, row_id: str) -> CaseOut:
-    row = await service.own_row(writer.auth, SafeguardingCase, row_id, lock=True)
+    row = await service.own_row(writer.auth, SafeguardingCase, row_id, service.SAFEGUARDING, lock=True)
     await _claim(writer, request)
     if row.status == "closed":
         raise conflict()
@@ -156,7 +156,7 @@ async def update_case(writer: Safeguarding, request: Request, row_id: str) -> Ca
 
 @router.post("/safeguarding-cases/{row_id}/chronology", status_code=201)
 async def chronology(writer: Safeguarding, request: Request, row_id: str) -> ChronologyOut:
-    case = await service.own_row(writer.auth, SafeguardingCase, row_id, lock=True)
+    case = await service.own_row(writer.auth, SafeguardingCase, row_id, service.SAFEGUARDING, lock=True)
     await _claim(writer, request)
     if case.status == "closed":
         raise conflict()
@@ -170,7 +170,7 @@ async def decide(writer: Safeguarding, request: Request, row_id: str) -> RiskOut
     await service.setting_lock(writer.auth)
     if not (await service.setting(writer.auth)).enabled:
         raise not_found()
-    row = await service.own_row(writer.auth, RiskSignal, row_id, lock=True)
+    row = await service.own_row(writer.auth, RiskSignal, row_id, service.SAFEGUARDING, lock=True)
     await _claim(writer, request)
     if row.decision != "pending":
         raise conflict()

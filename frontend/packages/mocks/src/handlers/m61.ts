@@ -13,6 +13,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant } from "../context";
 import { mockDb } from "../db";
+import { healthPlaces, learnersWithin } from "./m61Places";
 import { found, get, list, ok, param, type RouteContext } from "./route";
 import { appendAudit } from "./write";
 
@@ -107,8 +108,13 @@ const newestFirst =
   (a: T, b: T) =>
     Date.parse(time(b)) - Date.parse(time(a));
 
-const learnerOf = (ctx: RouteContext) =>
-  ownId(mockDb.learners, ctx.viewer.tenantId, ctx.url, "learnerId");
+/** The learners in reach and the learner filter: one outside the places of the right → 404. */
+function learnersOf(ctx: RouteContext, ...rights: string[]) {
+  const reach = learnersWithin(ctx.viewer, ...rights);
+  const learnerId = param(ctx.url, "learnerId");
+  if (learnerId !== null && !reach.has(learnerId)) throw new ApiFailure("not_found");
+  return { reach, learnerId };
+}
 
 export const m61Handlers = [
   get("/clinic-visits", HEALTH, (ctx) => {
@@ -117,9 +123,11 @@ export const m61Handlers = [
     const patientKind = oneOf(ctx.url, "patientKind", PatientKindSchema);
     const open = flag(ctx.url, "open");
     const span = window(ctx.url);
+    const places = healthPlaces(ctx.viewer, HEALTH.permission);
     const rows = ofTenant(mockDb.clinicVisits, tenantId)
       .filter(
         (row) =>
+          places.visit(row) &&
           (campusId === null || row.campusId === campusId) &&
           (patientKind === null || row.patientKind === patientKind) &&
           (!open || row.leftAt === null) &&
@@ -130,36 +138,41 @@ export const m61Handlers = [
   }),
   get("/clinic-visits/:id", HEALTH, (ctx) => {
     const row = found(
-      ofTenant(mockDb.clinicVisits, ctx.viewer.tenantId).find((r) => r.id === ctx.params["id"]),
+      ofTenant(mockDb.clinicVisits, ctx.viewer.tenantId).find(
+        (r) => r.id === ctx.params["id"] && healthPlaces(ctx.viewer, HEALTH.permission).visit(r),
+      ),
     );
     return audited(ctx, "clinicVisit", row.id, ok(ClinicVisitSchema, row));
   }),
   get("/allergies", HEALTH, (ctx) => {
-    const learnerId = learnerOf(ctx);
+    const { reach, learnerId } = learnersOf(ctx, HEALTH.permission);
     const severity = oneOf(ctx.url, "severity", AllergySeveritySchema);
     const rows = ofTenant(mockDb.allergies, ctx.viewer.tenantId).filter(
       (row) =>
+        reach.has(row.learnerId) &&
         (learnerId === null || row.learnerId === learnerId) &&
         (severity === null || row.severity === severity),
     );
     return audited(ctx, "allergy", null, list(ctx, rows, pageSchema(AllergySchema)));
   }),
   get("/immunisations", HEALTH, (ctx) => {
-    const learnerId = learnerOf(ctx);
+    const { reach, learnerId } = learnersOf(ctx, HEALTH.permission);
     const rows = ofTenant(mockDb.immunisations, ctx.viewer.tenantId).filter(
-      (row) => learnerId === null || row.learnerId === learnerId,
+      (row) => reach.has(row.learnerId) && (learnerId === null || row.learnerId === learnerId),
     );
     return audited(ctx, "immunisation", null, list(ctx, rows, pageSchema(ImmunisationSchema)));
   }),
   get("/health-incidents", HEALTH, (ctx) => {
     const tenantId = ctx.viewer.tenantId;
-    const learnerId = learnerOf(ctx);
+    const { learnerId } = learnersOf(ctx, HEALTH.permission);
+    const places = healthPlaces(ctx.viewer, HEALTH.permission);
     const eventId = ownId(mockDb.emergencyEvents, tenantId, ctx.url, "emergencyEventId");
     const injury = oneOf(ctx.url, "injury", InjuryLevelSchema);
     const rows = ofTenant(mockDb.healthIncidents, tenantId)
       .filter(
         (row) =>
           (learnerId === null || row.learnerId === learnerId) &&
+          places.incident(row) &&
           (eventId === null || row.emergencyEventId === eventId) &&
           (injury === null || row.injury === injury),
       )
@@ -168,16 +181,19 @@ export const m61Handlers = [
   }),
   get("/health-incidents/:id", HEALTH, (ctx) => {
     const row = found(
-      ofTenant(mockDb.healthIncidents, ctx.viewer.tenantId).find((r) => r.id === ctx.params["id"]),
+      ofTenant(mockDb.healthIncidents, ctx.viewer.tenantId).find(
+        (r) => r.id === ctx.params["id"] && healthPlaces(ctx.viewer, HEALTH.permission).incident(r),
+      ),
     );
     return audited(ctx, "healthIncident", row.id, ok(HealthIncidentSchema, row));
   }),
   get("/medication-orders", MEDICATION, (ctx) => {
-    const learnerId = learnerOf(ctx);
+    const { reach, learnerId } = learnersOf(ctx, ...MEDICATION.permission);
     const active = flag(ctx.url, "active");
     const today = new Date().toISOString().slice(0, 10);
     const rows = ofTenant(mockDb.medicationOrders, ctx.viewer.tenantId).filter(
       (row) =>
+        reach.has(row.learnerId) &&
         (learnerId === null || row.learnerId === learnerId) &&
         (!active || row.endsOn === null || row.endsOn >= today),
     );
@@ -190,9 +206,12 @@ export const m61Handlers = [
   }),
   get("/medication-administrations", MEDICATION, (ctx) => {
     const tenantId = ctx.viewer.tenantId;
-    const orderId = ownId(mockDb.medicationOrders, tenantId, ctx.url, "orderId");
+    const reach = learnersWithin(ctx.viewer, ...MEDICATION.permission);
+    const orders = mockDb.medicationOrders.filter((row) => reach.has(row.learnerId));
+    const orderIds = new Set(orders.map((row) => row.id));
+    const orderId = ownId(orders, tenantId, ctx.url, "orderId");
     const rows = ofTenant(mockDb.medicationAdministrations, tenantId)
-      .filter((row) => orderId === null || row.orderId === orderId)
+      .filter((row) => orderIds.has(row.orderId) && (orderId === null || row.orderId === orderId))
       .sort((a, b) => Date.parse(a.givenAt) - Date.parse(b.givenAt));
     return audited(
       ctx,

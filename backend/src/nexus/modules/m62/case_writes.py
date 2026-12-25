@@ -7,8 +7,8 @@ from sqlalchemy import or_, select
 
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.modules.m02.models import RoleProfile
-from nexus.modules.m60.service import require_learner
 from nexus.modules.m60.writes import invalid_field
+from nexus.modules.m61.places import require_learner_at
 from nexus.modules.m62 import files, service
 from nexus.modules.m62.models import (
     BehaviourIncident,
@@ -34,7 +34,7 @@ from nexus.settings import Settings
 
 async def open_case(writer: Writer, data: CaseIn) -> SafeguardingCase:
     ctx = writer.auth.ctx
-    await require_learner(writer.auth, data.learner_id)
+    await require_learner_at(writer.auth, data.learner_id, service.SAFEGUARDING)
     now = service.now()
     row = SafeguardingCase(
         id=f"case-{uuid4()}",

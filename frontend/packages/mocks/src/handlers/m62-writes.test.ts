@@ -33,7 +33,7 @@ function request(
 }
 
 const point = {
-  learnerId: LEARNER.rvLeo,
+  learnerId: LEARNER.rvElla,
   kind: "positive",
   category: "Helping",
   points: 5,
@@ -69,7 +69,7 @@ it("awards once and restricts a teacher to their own points", async () => {
 it("requires high incident notice and replays an authorized report without another audit", async () => {
   const logs = [vi.spyOn(console, "log"), vi.spyOn(console, "warn"), vi.spyOn(console, "error")];
   const input = {
-    learnerIds: [LEARNER.rvLeo],
+    learnerIds: [LEARNER.rvElla],
     occurredAt: point.awardedAt,
     place: "Private place",
     severity: "high",
@@ -98,7 +98,7 @@ it("requires high incident notice and replays an authorized report without anoth
 
 it("allows only the session's counsellor to edit it", async () => {
   const input = {
-    learnerId: LEARNER.rvLeo,
+    learnerId: LEARNER.rvElla,
     startsAt: point.awardedAt,
     durationMinutes: 30,
     mode: "phone",

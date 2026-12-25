@@ -115,3 +115,7 @@ def test_dependencies(client: TestClient, kc: FakeKeycloak, imports: Engine) -> 
     submit("guardian", "learnerNumber,legalName,phone", "NX790,Example Guardian,+919812340001")
     assert email
     submit("staff", "staffEmail,employeeNumber,employmentType,startDate", f"{email},NX799,permanent,2025-01-01")
+    # The year-end tests count every learner of this school in the same database.
+    leave = text("DELETE FROM enrolments WHERE learner_id IN (SELECT id FROM learners WHERE learner_number = 'NX790')")
+    with imports.begin() as conn:
+        assert conn.execute(leave).rowcount == 1

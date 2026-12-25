@@ -8,8 +8,9 @@ import {
   CounsellingSessionSchema,
 } from "@nexus/contracts";
 import type { ZodType } from "zod";
-import { ApiFailure, apiError, tenantDate } from "../context";
+import { ApiFailure, apiError, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
+import { learnersWithin } from "./m61Places";
 import { found, type RouteContext } from "./route";
 import { appendAudit, json, writeRoute } from "./write";
 
@@ -18,6 +19,7 @@ export const COUNSELLING = "m62.counselling.manage";
 export const SAFEGUARDING = "m62.safeguarding.manage";
 
 export interface WellbeingWriteContext {
+  readonly viewer: Viewer;
   readonly tenantId: string;
   readonly staffProfileId: string;
   readonly now: Date;
@@ -62,6 +64,23 @@ export function ownWellbeingRow<T extends { readonly id: string; readonly tenant
   id: unknown,
 ): T | undefined {
   return rows.find((row) => row.tenantId === ctx.tenantId && row.id === id);
+}
+
+/** 404 for a learner outside the places of `right`, as for an unknown one (NEX-881). */
+export function checkLearnerAt(ctx: WellbeingWriteContext, right: string, id: string): void {
+  if (!learnersWithin(ctx.viewer, right).has(id)) throw new ApiFailure("not_found");
+}
+
+/** A record of a learner at a place of `right`. */
+export function reachableRow<T extends { id: string; tenantId: string; learnerId: string }>(
+  rows: readonly T[],
+  ctx: WellbeingWriteContext,
+  right: string,
+  id: unknown,
+): T {
+  const row = found(ownWellbeingRow(rows, ctx, id));
+  checkLearnerAt(ctx, right, row.learnerId);
+  return row;
 }
 
 export const wellbeingId = (prefix: string) => `${prefix}-${globalThis.crypto.randomUUID()}`;
@@ -122,7 +141,7 @@ export function writeM62(
       if (cached) return json(cached);
 
       const result = action(
-        { tenantId, staffProfileId: staff.id, now: new Date(), raw },
+        { viewer, tenantId, staffProfileId: staff.id, now: new Date(), raw },
         params["id"],
       );
       if (result instanceof Response) return result;
@@ -168,7 +187,7 @@ function award(ctx: WellbeingWriteContext): WriteResult | Response {
     (row) => row.awardedByStaffProfileId,
   );
   if (replay) return replay;
-  found(ownWellbeingRow(mockDb.learners, ctx, input.learnerId));
+  checkLearnerAt(ctx, RECORD, input.learnerId);
   if (Date.parse(input.awardedAt) > ctx.now.getTime() + 300_000)
     throw invalidWellbeingInput("awardedAt");
   const row = wellbeingInput(BehaviourPointSchema, {
@@ -188,7 +207,7 @@ function award(ctx: WellbeingWriteContext): WriteResult | Response {
 
 function incident(ctx: WellbeingWriteContext): WriteResult {
   const input = wellbeingInput(BehaviourIncidentInputSchema, ctx.raw);
-  for (const id of input.learnerIds) found(ownWellbeingRow(mockDb.learners, ctx, id));
+  for (const id of input.learnerIds) checkLearnerAt(ctx, RECORD, id);
   const now = ctx.now.toISOString();
   const row = wellbeingInput(BehaviourIncidentSchema, {
     ...input,
@@ -210,7 +229,7 @@ function incident(ctx: WellbeingWriteContext): WriteResult {
 
 function session(ctx: WellbeingWriteContext): WriteResult {
   const input = wellbeingInput(CounsellingSessionInputSchema, ctx.raw);
-  found(ownWellbeingRow(mockDb.learners, ctx, input.learnerId));
+  checkLearnerAt(ctx, COUNSELLING, input.learnerId);
   const now = ctx.now.toISOString();
   const row = wellbeingInput(CounsellingSessionSchema, {
     ...input,
@@ -230,7 +249,7 @@ function session(ctx: WellbeingWriteContext): WriteResult {
 }
 
 function updateSession(ctx: WellbeingWriteContext, id: string | undefined): WriteResult {
-  const previous = found(ownWellbeingRow(mockDb.counsellingSessions, ctx, id));
+  const previous = reachableRow(mockDb.counsellingSessions, ctx, COUNSELLING, id);
   if (previous.counsellorStaffProfileId !== ctx.staffProfileId) throw new ApiFailure("forbidden");
   const input = wellbeingInput(CounsellingSessionUpdateInputSchema, ctx.raw);
   const row = wellbeingInput(CounsellingSessionSchema, {

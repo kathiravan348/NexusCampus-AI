@@ -7,7 +7,7 @@ import { ApiFailure, ofTenant, type Viewer } from "../context";
 import { mockDb as db } from "../db";
 import { found } from "./route";
 import { appendAudit, writeRoute, readBody, json } from "./write";
-import { allowedAt } from "./m02Granting";
+import { classesAt } from "./places";
 
 const guard = { module: "M17", permission: "m17.attendance.mark" } as const;
 export function access(
@@ -27,7 +27,7 @@ export function access(
   );
   if (!staff) throw new ApiFailure("forbidden");
   const g = found(ofTenant(db.classGroups, v.tenantId).find((g) => g.id === id));
-  if (!allowedAt(v, permission, g.institutionId, g.campusId)) throw new ApiFailure(denied);
+  if (!classesAt(v, permission).has(g.id)) throw new ApiFailure(denied);
   return { staff, g };
 }
 
