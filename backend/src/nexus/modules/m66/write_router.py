@@ -20,7 +20,19 @@ from nexus.modules.m56.writes import Writer
 from nexus.modules.m60.write_router import _parse
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m61.schemas import FetchOut, UploadOut
-from nexus.modules.m66 import family, files, groups, journey_leaders, journey_writes, refunds, service, stays, writes
+from nexus.modules.m66 import (
+    family,
+    files,
+    groups,
+    journey_leaders,
+    journey_writes,
+    missing,
+    movements,
+    refunds,
+    service,
+    stays,
+    writes,
+)
 from nexus.modules.m66.journey_group_schemas import (
     StudentLeaderConfirmIn,
     StudentLeaderMarkIn,
@@ -37,6 +49,13 @@ from nexus.modules.m66.journey_schemas import (
     JourneyViewOut,
 )
 from nexus.modules.m66.models import Trip, TripConsentFile
+from nexus.modules.m66.movement_schemas import (
+    MissingSettingIn,
+    TripMissingActionIn,
+    TripMissingEscalateIn,
+    TripMovementIn,
+    TripMovementsViewOut,
+)
 from nexus.modules.m66.schemas import (
     ConsentIn,
     CreateIn,
@@ -267,6 +286,37 @@ async def trip_stays_plan(writer: Recorder, request: Request, row_id: str) -> Tr
 async def trip_room_placement(writer: Recorder, request: Request, row_id: str) -> TripStaysViewOut:
     await claim(writer, request)
     return await stays.record_room_placement(writer, row_id, _parse(TripRoomPlacementIn, await request.body()))
+
+
+@router.post("/trips/{row_id}/missing-setting")
+async def trip_missing_setting(writer: Recorder, request: Request, row_id: str) -> TripMovementsViewOut:
+    await claim(writer, request)
+    return await missing.update_missing_setting(writer, row_id, _parse(MissingSettingIn, await request.body()))
+
+
+@router.post("/trip-movements", status_code=201)
+async def trip_movement(writer: Recorder, request: Request, response: Response) -> TripMovementsViewOut:
+    row, created = await movements.record_movement(writer, _parse(TripMovementIn, await request.body()))
+    if not created:
+        response.status_code = 200
+    return row
+
+
+@router.post("/trip-missing-cases/{case_id}/actions", status_code=201)
+async def trip_missing_action(
+    writer: Recorder, request: Request, response: Response, case_id: str
+) -> TripMovementsViewOut:
+    body = _parse(TripMissingActionIn, await request.body())
+    row, created = await missing.record_missing_action(writer, case_id, body)
+    if not created:
+        response.status_code = 200
+    return row
+
+
+@router.post("/trip-missing-cases/{case_id}/escalate")
+async def trip_missing_escalate(writer: Recorder, request: Request, case_id: str) -> TripMovementsViewOut:
+    await claim(writer, request)
+    return await missing.escalate_missing_case(writer, case_id, _parse(TripMissingEscalateIn, await request.body()))
 
 
 @router.post("/trip-consent-files/uploads", status_code=201)

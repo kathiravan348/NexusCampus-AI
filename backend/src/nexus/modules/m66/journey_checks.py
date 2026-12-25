@@ -68,20 +68,23 @@ async def get_exceptions(auth: Authorized, trip_id: str, cipher: FieldCipher) ->
 async def departure_cleared(auth: Authorized, trip: Trip) -> bool:
     """Fail closed: a version without a planned departure count has not been counted."""
     db = auth.ctx.db
-    departures = list(
+    all_cps = list(
         await db.scalars(
             select(TripJourneyCheckpoint)
             .where(
                 TripJourneyCheckpoint.trip_id == trip.id,
                 TripJourneyCheckpoint.trip_version == trip.current_version,
-                TripJourneyCheckpoint.kind == "departure",
             )
             .order_by(TripJourneyCheckpoint.position)
         )
     )
+    departures = [cp for cp in all_cps if cp.kind == "departure"]
     if not departures:
         return False
+    from nexus.modules.m66 import movements
+
     roster, cp_ids = await journey.participants(auth, trip), [cp.id for cp in departures]
+    trip_movements = await movements.load_movements(auth, trip)
     marks = list(
         await db.scalars(
             select(TripJourneyMark)
@@ -97,4 +100,12 @@ async def departure_cleared(auth: Authorized, trip: Trip) -> bool:
         )
     )
     marks_map, clearances_map = journey.latest_marks(marks), journey.latest_clearances(clearances)
-    return all(journey.is_cleared(roster, cp.id, marks_map, clearances_map.get(cp.id)) for cp in departures)
+    return all(
+        journey.is_cleared(
+            movements.expected_at_checkpoint(roster, all_cps, trip_movements, cp, marks_map, clearances_map.get(cp.id)),
+            cp.id,
+            marks_map,
+            clearances_map.get(cp.id),
+        )
+        for cp in departures
+    )

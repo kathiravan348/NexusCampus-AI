@@ -9,7 +9,7 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m47.service import conflict, forbidden, not_found
 from nexus.modules.m56.writes import Writer
-from nexus.modules.m66 import journey, journey_checks, journey_groups, stays_view
+from nexus.modules.m66 import journey, journey_checks, journey_groups, missing, movements, stays_view
 from nexus.modules.m66.group_models import TripStudentLeaderMark
 from nexus.modules.m66.journey_models import (
     STAY_KINDS,
@@ -24,6 +24,7 @@ from nexus.modules.m66.journey_schemas import (
     JourneyPlanIn,
     JourneyViewOut,
 )
+from nexus.modules.m66.movement_models import TripMissingCase, TripMovement
 
 
 async def _seal_reason(cipher: FieldCipher, tenant_id: str, value: str) -> str:
@@ -58,6 +59,18 @@ async def save_plan(writer: Writer, trip_id: str, body: JourneyPlanIn) -> Journe
         or await db.scalar(
             select(TripStudentLeaderMark.id)
             .where(TripStudentLeaderMark.trip_id == trip.id, TripStudentLeaderMark.trip_version == trip.current_version)
+            .limit(1)
+        )
+        is not None
+        or await db.scalar(
+            select(TripMovement.id)
+            .where(TripMovement.trip_id == trip.id, TripMovement.trip_version == trip.current_version)
+            .limit(1)
+        )
+        is not None
+        or await db.scalar(
+            select(TripMissingCase.id)
+            .where(TripMissingCase.trip_id == trip.id, TripMissingCase.trip_version == trip.current_version)
             .limit(1)
         )
         is not None
@@ -173,7 +186,19 @@ async def record_mark(writer: Writer, body: JourneyMarkIn) -> tuple[JourneyViewO
         raise conflict()
     await stays_view.require_night_check_actor(auth, trip, resource, cp, writer.staff_id)
 
-    roster = {(p.kind, p.ref_id) for p in await journey.participants(auth, trip)}
+    full_roster = await journey.participants(auth, trip)
+    all_cps = list(
+        await db.scalars(
+            select(TripJourneyCheckpoint)
+            .where(TripJourneyCheckpoint.trip_id == trip.id, TripJourneyCheckpoint.trip_version == trip.current_version)
+            .order_by(TripJourneyCheckpoint.position)
+        )
+    )
+    trip_movements = await movements.load_movements(auth, trip)
+    expected_roster = movements.expected_at_checkpoint(
+        full_roster, all_cps, trip_movements, cp, {}, None, as_of=body.recorded_at
+    )
+    roster = {(p.kind, p.ref_id) for p in expected_roster}
     if (body.person_kind, body.person_ref_id) not in roster:
         raise conflict()
     await journey_groups.validate_mark_bus_group(
@@ -188,6 +213,8 @@ async def record_mark(writer: Writer, body: JourneyMarkIn) -> tuple[JourneyViewO
     )
     db.add(row)
     await db.flush()
+    if body.status == "missing":
+        await missing.ensure_case_for_short_mark(writer, trip, cp, body)
     await writer.audit(
         "tripJourneyMark", row.id, "tripId", "tripVersion", "checkpointId", "personKind", "status", "recordedAt"
     )
@@ -255,12 +282,14 @@ async def record_clearance(
     if body.excepted_people and writer.staff_id != trip.leader_staff_profile_id:
         raise forbidden()
 
-    roster = await journey.participants(auth, trip)
-    expected_keys = {(p.kind, p.ref_id) for p in roster}
-    excepted_keys = {(p.kind, p.ref_id) for p in body.excepted_people}
-    if not excepted_keys <= expected_keys:
-        raise conflict()
-
+    full_roster = await journey.participants(auth, trip)
+    all_cps = list(
+        await db.scalars(
+            select(TripJourneyCheckpoint)
+            .where(TripJourneyCheckpoint.trip_id == trip.id, TripJourneyCheckpoint.trip_version == trip.current_version)
+            .order_by(TripJourneyCheckpoint.position)
+        )
+    )
     marks = list(
         await db.scalars(
             select(TripJourneyMark)
@@ -269,6 +298,15 @@ async def record_clearance(
         )
     )
     latest = journey.latest_marks(marks)
+    trip_movements = await movements.load_movements(auth, trip)
+    roster = movements.expected_at_checkpoint(
+        full_roster, all_cps, trip_movements, cp, latest, None, as_of=body.cleared_at
+    )
+    expected_keys = {(p.kind, p.ref_id) for p in roster}
+    excepted_keys = {(p.kind, p.ref_id) for p in body.excepted_people}
+    if not excepted_keys <= expected_keys:
+        raise conflict()
+
     unconfirmed = {
         (p.kind, p.ref_id)
         for p in roster

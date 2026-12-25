@@ -2637,6 +2637,11 @@
   {
     "module": "M66",
     "method": "GET",
+    "path": "/trips/{id}/movements"
+  },
+  {
+    "module": "M66",
+    "method": "GET",
     "path": "/trips/{id}/stays"
   },
   {
@@ -2687,6 +2692,21 @@
   {
     "module": "M66",
     "method": "POST",
+    "path": "/trip-missing-cases/{id}/actions"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trip-missing-cases/{id}/escalate"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trip-movements"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
     "path": "/trip-payments"
   },
   {
@@ -2723,6 +2743,11 @@
     "module": "M66",
     "method": "POST",
     "path": "/trips/{id}/journey/plan"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trips/{id}/missing-setting"
   },
   {
     "module": "M66",

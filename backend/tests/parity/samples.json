@@ -296397,6 +296397,3758 @@
       ]
     },
     {
+      "contract": "TripMovementsView",
+      "samples": [
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": null,
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": 12345,
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": null,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": "12345",
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": null,
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": 12345,
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": null,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": "yes",
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": null,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": "yes",
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": null,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": "yes",
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": null,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": "12345",
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": null,
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": "not-a-list",
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": null,
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": "not-a-list",
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": null,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": "yes",
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": null,
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": "not-a-list",
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": null,
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": "not-a-list",
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": null,
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": "not-a-list",
+            "missingCases": [
+              {
+                "id": "trip-missing-case-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "status": "open",
+                "openedAt": "2026-12-12T10:20:00Z",
+                "openedByStaffProfileId": "rp-staff-1",
+                "openedByName": "Alex Morgan",
+                "lastConfirmedCheckpointId": "cp-0",
+                "lastConfirmedCheckpointName": "School gate",
+                "lastConfirmedAt": "2026-12-12T08:00:00Z",
+                "lastConfirmedByName": "Alex Morgan",
+                "familyCallStaffProfileId": null,
+                "familyCallStaffName": null,
+                "familyCallClaimedAt": null,
+                "familyCallMadeAt": null,
+                "emergencyEventId": null,
+                "closedAt": null,
+                "closedByName": null,
+                "foundCheckpointId": null,
+                "foundCheckpointName": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "tripStatus": "running",
+            "canManage": true,
+            "canRecord": true,
+            "isLeader": true,
+            "missingAlertMinutes": 15,
+            "steps": [
+              "recount_immediate_area",
+              "assign_family_caller"
+            ],
+            "staffCallList": [
+              {
+                "staffProfileId": "rp-staff-1",
+                "name": "Alex Morgan",
+                "role": "leader",
+                "phone": "+447700900001"
+              }
+            ],
+            "canStartEmergency": false,
+            "activeEmergencyEventId": null,
+            "learners": [
+              {
+                "learnerId": "lrn-1",
+                "isMinor": true
+              }
+            ],
+            "allowedCollectors": [
+              {
+                "learnerId": "lrn-1",
+                "collectorKind": "guardian",
+                "collectorRefId": "per-1",
+                "label": "Hannah Reed"
+              }
+            ],
+            "movements": [
+              {
+                "id": "trip-movement-1",
+                "checkpointId": "cp-1",
+                "checkpointName": "Museum arrival",
+                "personKind": "learner",
+                "personRefId": "lrn-1",
+                "personName": "Oliver Reed",
+                "kind": "hospital",
+                "collectorKind": null,
+                "verification": null,
+                "accompanyingStaffProfileId": "rp-staff-1",
+                "accompanyingStaffName": "Alex Morgan",
+                "recordedAt": "2026-12-12T10:15:00Z",
+                "recordedByStaffProfileId": "rp-staff-1",
+                "recordedByName": "Alex Morgan"
+              }
+            ],
+            "missingCases": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "TripStaysView",
       "samples": [
         {

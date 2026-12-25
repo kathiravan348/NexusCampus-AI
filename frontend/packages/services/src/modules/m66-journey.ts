@@ -83,6 +83,7 @@ export function useRecordJourneyMark() {
       if (scope) {
         qc.setQueryData(queryKeys.m66.tripJourney(scope, body.tripId), view);
         await qc.invalidateQueries({ queryKey: queryKeys.m66.tripStays(scope, body.tripId) });
+        await qc.invalidateQueries({ queryKey: queryKeys.m66.tripMovements(scope, body.tripId) });
       }
       return view;
     },

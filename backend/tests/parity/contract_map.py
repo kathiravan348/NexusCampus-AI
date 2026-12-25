@@ -380,6 +380,7 @@ from nexus.modules.m66.journey_group_schemas import (
     TripGroupsViewOut,
 )
 from nexus.modules.m66.journey_schemas import JourneyExceptionsOut, JourneyViewOut
+from nexus.modules.m66.movement_schemas import TripMovementsViewOut
 from nexus.modules.m66.schemas import (
     RiskAssessmentOut,
     TripAiDraftOut,
@@ -921,6 +922,7 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "JourneyExceptions": JourneyExceptionsOut,
     "TripGroupsView": TripGroupsViewOut,
     "TripStaysView": TripStaysViewOut,
+    "TripMovementsView": TripMovementsViewOut,
     "StudentBusList": StudentBusListOut,
     "StudentMarkReceipt": StudentMarkReceiptOut,
     "TripConsentFile": TripConsentFileOut,

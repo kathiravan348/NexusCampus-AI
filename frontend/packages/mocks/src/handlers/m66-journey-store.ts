@@ -11,6 +11,7 @@ import {
 import { ApiFailure, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { checkpointBreakdowns } from "./m66-groups-store";
+import { expectedAtCheckpoint } from "./m66-movements-store";
 import { allowedAt } from "./m02Granting";
 import { activeProfile, tenantRow } from "./m53-writes";
 
@@ -223,16 +224,17 @@ export function buildJourneyView(viewer: Viewer, trip: Trip): JourneyView {
     participants: roster,
     checkpoints: cps.map((cp) => {
       const cl = clearanceMap.get(cp.id);
-      const cpCleared = isCleared(roster, cp.id, marksMap, cl);
+      const cpRoster = expectedAtCheckpoint(trip, roster, cps, cp, marksMap, cl);
+      const cpCleared = isCleared(cpRoster, cp.id, marksMap, cl);
       const { assign, busCounts, groupCounts, unplacedCount } = checkpointBreakdowns(
         trip,
-        roster,
+        cpRoster,
         marksMap,
         cp.id,
         cpCleared && cl ? cl.clearedAt : null,
         cp.kind.endsWith("_check"),
       );
-      const people = roster.map((p) => {
+      const people = cpRoster.map((p) => {
         const m = marksMap.get(`${cp.id}:${p.kind}:${p.refId}`);
         const placed = assign.get(`${p.kind}:${p.refId}`);
         return {
@@ -259,9 +261,9 @@ export function buildJourneyView(viewer: Viewer, trip: Trip): JourneyView {
         place: cp.place,
         plannedAt: cp.plannedAt,
         stayNight: cp.stayNight ?? null,
-        expectedCount: roster.length,
+        expectedCount: cpRoster.length,
         confirmedCount: confirmed,
-        missingCount: roster.length - confirmed,
+        missingCount: cpRoster.length - confirmed,
         people,
         cleared: cpCleared,
         clearance: cl
@@ -284,14 +286,18 @@ export function buildJourneyView(viewer: Viewer, trip: Trip): JourneyView {
 
 export function departureCleared(trip: Trip): boolean {
   const s = journeyStore();
-  const departures = s.checkpoints.filter(
-    (c) => c.tripId === trip.id && c.tripVersion === trip.currentVersion && c.kind === "departure",
-  );
+  const allCps = s.checkpoints
+    .filter((c) => c.tripId === trip.id && c.tripVersion === trip.currentVersion)
+    .sort((a, b) => a.position - b.position);
+  const departures = allCps.filter((c) => c.kind === "departure");
   // Fail closed: a version without a planned departure count has not been counted.
   if (departures.length === 0) return false;
   const roster = journeyParticipants(trip);
   const ids = new Set(departures.map((d) => d.id));
   const marksMap = latestMarksMap(s.marks.filter((m) => ids.has(m.checkpointId)));
   const clMap = latestClearanceMap(s.clearances.filter((c) => ids.has(c.checkpointId)));
-  return departures.every((cp) => isCleared(roster, cp.id, marksMap, clMap.get(cp.id)));
+  return departures.every((cp) => {
+    const cpRoster = expectedAtCheckpoint(trip, roster, allCps, cp, marksMap, clMap.get(cp.id));
+    return isCleared(cpRoster, cp.id, marksMap, clMap.get(cp.id));
+  });
 }

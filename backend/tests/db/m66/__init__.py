@@ -42,10 +42,17 @@ def trips_db(activities_db: Engine) -> Iterator[Engine]:
                 "trip_placements",
                 "trip_student_leader_marks",
                 "trip_room_placements",
+                "trip_movements",
+                "trip_missing_cases",
+                "trip_missing_case_actions",
             )
             for table in append_only:
                 conn.execute(text(f"ALTER TABLE {table} DISABLE TRIGGER {table}_append_only"))
             for table in (
+                "trip_missing_case_actions",
+                "trip_missing_cases",
+                "trip_movements",
+                "trip_movement_settings",
                 "trip_journey_clearances",
                 "trip_journey_marks",
                 "trip_student_leader_marks",
@@ -70,6 +77,7 @@ def trips_db(activities_db: Engine) -> Iterator[Engine]:
                 "trips",
             ):
                 conn.execute(text(f"DELETE FROM {table}"))  # noqa: S608
+            conn.execute(text("DELETE FROM learners WHERE id = 'm66-lrn-2'"))
             for table in append_only:
                 conn.execute(text(f"ALTER TABLE {table} ENABLE TRIGGER {table}_append_only"))
 

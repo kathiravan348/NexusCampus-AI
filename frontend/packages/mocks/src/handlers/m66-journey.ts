@@ -7,6 +7,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure } from "../context";
 import { groupsStore, latestPlacements } from "./m66-groups-store";
+import { ensureMockMissingCase, expectedAtCheckpoint, movementsStore } from "./m66-movements-store";
 import { requireNightCheckActor } from "./m66-stays-store";
 import { input } from "./m53-writes";
 import {
@@ -39,6 +40,12 @@ function savePlan(ctx: Context): RunResult {
     // A student leader's waiting mark names a checkpoint of this plan too.
     groupsStore().studentMarks.some(
       (m) => m.tripId === trip.id && m.tripVersion === trip.currentVersion,
+    ) ||
+    movementsStore().movements.some(
+      (m) => m.tripId === trip.id && m.tripVersion === trip.currentVersion,
+    ) ||
+    movementsStore().cases.some(
+      (c) => c.tripId === trip.id && c.tripVersion === trip.currentVersion,
     )
   ) {
     throw new ApiFailure("conflict");
@@ -123,7 +130,19 @@ function recordMark(ctx: Context): RunResult | Response {
   if (!cp) throw new ApiFailure("not_found");
   if (cp.tripVersion !== trip.currentVersion) throw new ApiFailure("conflict");
   requireNightCheckActor(ctx.viewer, trip, cp, ctx.staffId!);
-  const roster = new Set(journeyParticipants(trip).map((p) => `${p.kind}:${p.refId}`));
+  const allCps = s.checkpoints
+    .filter((c) => c.tripId === trip.id && c.tripVersion === trip.currentVersion)
+    .sort((a, b) => a.position - b.position);
+  const expected = expectedAtCheckpoint(
+    trip,
+    journeyParticipants(trip),
+    allCps,
+    cp,
+    new Map(),
+    undefined,
+    body.recordedAt,
+  );
+  const roster = new Set(expected.map((p) => `${p.kind}:${p.refId}`));
   if (!roster.has(`${body.personKind}:${body.personRefId}`)) throw new ApiFailure("conflict");
   if (body.busId || body.groupId) {
     const gs = groupsStore();
@@ -171,6 +190,9 @@ function recordMark(ctx: Context): RunResult | Response {
     ...body,
   };
   s.marks.push(row);
+  if (body.status === "missing") {
+    ensureMockMissingCase(trip, ctx.staffId!, body);
+  }
   return {
     body: buildJourneyView(ctx.viewer, trip),
     status: 201,
@@ -228,11 +250,22 @@ function recordClearance(ctx: Context): RunResult | Response {
   if (body.exceptedPeople.length > 0 && ctx.staffId !== trip.leaderStaffProfileId) {
     throw new ApiFailure("forbidden");
   }
-  const roster = journeyParticipants(trip);
+  const allCps = s.checkpoints
+    .filter((c) => c.tripId === trip.id && c.tripVersion === trip.currentVersion)
+    .sort((a, b) => a.position - b.position);
+  const marksMap = latestMarksMap(s.marks.filter((m) => m.checkpointId === cp.id));
+  const roster = expectedAtCheckpoint(
+    trip,
+    journeyParticipants(trip),
+    allCps,
+    cp,
+    marksMap,
+    undefined,
+    body.clearedAt,
+  );
   const expected = new Set(roster.map((p) => `${p.kind}:${p.refId}`));
   const excepted = new Set(body.exceptedPeople.map((p) => `${p.kind}:${p.refId}`));
   if ([...excepted].some((k) => !expected.has(k))) throw new ApiFailure("conflict");
-  const marksMap = latestMarksMap(s.marks.filter((m) => m.checkpointId === cp.id));
   const unconfirmed = roster
     .map((p) => `${p.kind}:${p.refId}`)
     .filter((k) => marksMap.get(`${cp.id}:${k}`)?.status !== "present");

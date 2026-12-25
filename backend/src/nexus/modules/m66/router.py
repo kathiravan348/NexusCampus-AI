@@ -12,7 +12,16 @@ from nexus.modules.m52.service import own_learners
 from nexus.modules.m53.service import filter_value
 from nexus.modules.m54.service import mapped_page
 from nexus.modules.m60.service import invalid_query
-from nexus.modules.m66 import groups, journey, journey_checks, journey_leaders, medical, service, stays_view
+from nexus.modules.m66 import (
+    groups,
+    journey,
+    journey_checks,
+    journey_leaders,
+    medical,
+    movements,
+    service,
+    stays_view,
+)
 from nexus.modules.m66.journey_group_schemas import StudentBusListOut, TripGroupsViewOut
 from nexus.modules.m66.journey_schemas import JourneyExceptionsOut, JourneyViewOut
 from nexus.modules.m66.models import (
@@ -26,6 +35,7 @@ from nexus.modules.m66.models import (
     TripRollCallMark,
     TripVersion,
 )
+from nexus.modules.m66.movement_schemas import TripMovementsViewOut
 from nexus.modules.m66.schemas import (
     RiskAssessmentOut,
     TripAiDraftOut,
@@ -190,6 +200,11 @@ async def trip_groups(auth: Read, row_id: str) -> TripGroupsViewOut:
 @router.get("/trips/{row_id}/stays")
 async def trip_stays(auth: Read, row_id: str) -> TripStaysViewOut:
     return await stays_view.get_stays_view(auth, row_id)
+
+
+@router.get("/trips/{row_id}/movements")
+async def trip_movements(auth: Read, row_id: str) -> TripMovementsViewOut:
+    return await movements.get_movements_view(auth, row_id)
 
 
 @router.get("/trips/{row_id}/buses/{bus_id}/student-leader-list")

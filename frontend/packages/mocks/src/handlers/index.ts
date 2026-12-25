@@ -139,6 +139,7 @@ import { m66RefundHandlers } from "./m66-refunds";
 import { m66RiskWriteHandlers } from "./m66-risk-writes";
 import { m66GroupsHandlers } from "./m66-groups";
 import { m66StaysHandlers } from "./m66-stays";
+import { m66MovementsHandlers } from "./m66-movements";
 import { m66JourneyHandlers } from "./m66-journey";
 import { m66Handlers } from "./m66";
 import { m67Handlers } from "./m67";
@@ -334,6 +335,7 @@ export const handlers: HttpHandler[] = [
   ...m66RiskWriteHandlers,
   ...m66GroupsHandlers,
   ...m66StaysHandlers,
+  ...m66MovementsHandlers,
   ...m66JourneyHandlers,
   ...m66Handlers,
   ...m67WriteHandlers,
