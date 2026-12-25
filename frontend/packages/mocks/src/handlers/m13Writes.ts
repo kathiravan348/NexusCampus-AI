@@ -39,7 +39,7 @@ function shown(viewer: Viewer, row: Learner) {
   return maskLearner(row, viewer, learnerAccess(viewer).family);
 }
 
-async function create(viewer: Viewer, input: LearnerInput) {
+export async function create(viewer: Viewer, input: LearnerInput) {
   const { tenantId } = viewer;
   if (!ofTenant(mockDb.institutions, tenantId).some((row) => row.id === input.institutionId)) {
     invalid("institutionId", "Institution does not belong to this tenant");

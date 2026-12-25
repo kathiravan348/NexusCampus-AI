@@ -23,7 +23,7 @@ const rules: Record<string, RegExp> = {
   score: /^[0-9]{1,6}(?:\.[0-9]{1,3})?$/,
   learnerNumber: /^.{1,40}$/,
 };
-function issue(entity: ImportEntity, values: Record<string, string>, seen: Set<string>) {
+export function issue(entity: ImportEntity, values: Record<string, string>, seen: Set<string>) {
   for (const f of importFields[entity]) {
     const name = f.replace("?", ""),
       v = values[name];
@@ -61,6 +61,12 @@ function issue(entity: ImportEntity, values: Record<string, string>, seen: Set<s
   if (seen.has(key)) return [keys[0]!, "duplicate"] as const;
   seen.add(key);
   return null;
+}
+export const fingerprints = new WeakMap<object, string>();
+export async function fingerprint(content: string) {
+  return Array.from(
+    new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(content))),
+  ).join(".");
 }
 export const previewHandler = writeRoute(
   "post",
@@ -109,6 +115,7 @@ export const previewHandler = writeRoute(
         });
     });
     const errorRows = issues.length;
+    fingerprints.set(job, await fingerprint(data.content));
     db.importRowIssues[job.id] = issues;
     db.columnMappings = [
       ...db.columnMappings,
