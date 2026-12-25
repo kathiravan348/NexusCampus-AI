@@ -12,7 +12,7 @@ from nexus.modules.m52.service import own_learners
 from nexus.modules.m53.service import filter_value
 from nexus.modules.m54.service import mapped_page
 from nexus.modules.m60.service import invalid_query
-from nexus.modules.m66 import groups, journey, journey_checks, journey_leaders, medical, service
+from nexus.modules.m66 import groups, journey, journey_checks, journey_leaders, medical, service, stays_view
 from nexus.modules.m66.journey_group_schemas import StudentBusListOut, TripGroupsViewOut
 from nexus.modules.m66.journey_schemas import JourneyExceptionsOut, JourneyViewOut
 from nexus.modules.m66.models import (
@@ -37,6 +37,7 @@ from nexus.modules.m66.schemas import (
     TripRollCallOut,
     TripVersionOut,
 )
+from nexus.modules.m66.stay_schemas import TripStaysViewOut
 
 router = APIRouter(prefix="/api/v1", tags=["m66"])
 Read = Annotated[Authorized, Depends(require(service.READ, "M66"), scope="function")]
@@ -184,6 +185,11 @@ async def trip_journey_exceptions(
 @router.get("/trips/{row_id}/groups")
 async def trip_groups(auth: Read, row_id: str) -> TripGroupsViewOut:
     return await groups.get_groups_view(auth, row_id)
+
+
+@router.get("/trips/{row_id}/stays")
+async def trip_stays(auth: Read, row_id: str) -> TripStaysViewOut:
+    return await stays_view.get_stays_view(auth, row_id)
 
 
 @router.get("/trips/{row_id}/buses/{bus_id}/student-leader-list")

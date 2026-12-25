@@ -161,7 +161,12 @@ export const m66StudentLeaderHandlers = [
       (m) => m.busId === bus.id && m.tripVersion === trip.currentVersion,
     );
     const cps = journeyStore()
-      .checkpoints.filter((c) => c.tripId === trip.id && c.tripVersion === trip.currentVersion)
+      .checkpoints.filter(
+        (c) =>
+          c.tripId === trip.id &&
+          c.tripVersion === trip.currentVersion &&
+          !c.kind.endsWith("_check"),
+      )
       .sort((a, b) => a.position - b.position);
     return ok(StudentBusListSchema, {
       tripId: trip.id,
@@ -254,7 +259,8 @@ export const m66StudentLeaderHandlers = [
         throw new ApiFailure("conflict");
       }
       const cp = journeyStore().checkpoints.find(
-        (c) => c.id === body.checkpointId && c.tripId === trip.id,
+        // Night and morning checks belong to staff on duty; a bus list never reaches them.
+        (c) => c.id === body.checkpointId && c.tripId === trip.id && !c.kind.endsWith("_check"),
       );
       if (!cp) throw new ApiFailure("not_found");
       if (cp.tripVersion !== trip.currentVersion) throw new ApiFailure("conflict");

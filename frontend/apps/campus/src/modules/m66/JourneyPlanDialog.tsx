@@ -1,7 +1,7 @@
 import {
-  JourneyCheckpointKindSchema,
+  JourneyPlanCheckpointKindSchema,
   JourneyPlanInputSchema,
-  type JourneyCheckpointKind,
+  type JourneyPlanCheckpointKind,
   type JourneyView,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
@@ -13,7 +13,7 @@ import { isoToLocalInput, m66ErrorKey, parseLocalIso } from "./actionError";
 
 interface CheckpointDraft {
   id: string;
-  kind: JourneyCheckpointKind;
+  kind: JourneyPlanCheckpointKind;
   name: string;
   place: string;
   plannedAt: string;
@@ -24,10 +24,11 @@ interface HelperDraft {
   roleLabel: string;
 }
 function initialCheckpoints(view: JourneyView): CheckpointDraft[] {
-  return view.checkpoints.length > 0
-    ? view.checkpoints.map((cp) => ({
+  const planCps = view.checkpoints.filter((cp) => !cp.kind.endsWith("_check"));
+  return planCps.length > 0
+    ? planCps.map((cp) => ({
         id: cp.id,
-        kind: cp.kind,
+        kind: cp.kind as JourneyPlanCheckpointKind,
         name: cp.name,
         place: cp.place,
         plannedAt: cp.plannedAt ? isoToLocalInput(cp.plannedAt) : "",
@@ -59,7 +60,7 @@ export function JourneyPlanDialog({
 
   if (!view.canPlan || view.planLocked) return null;
 
-  const kindOptions = JourneyCheckpointKindSchema.options.map((value) => ({
+  const kindOptions = JourneyPlanCheckpointKindSchema.options.map((value) => ({
     value,
     label: t(`m66.journey.kind.${value}`),
   }));
@@ -159,7 +160,7 @@ export function JourneyPlanDialog({
                   value={cp.kind}
                   className="min-h-11"
                   onChange={(e) =>
-                    updateCp(index, { kind: e.target.value as JourneyCheckpointKind })
+                    updateCp(index, { kind: e.target.value as JourneyPlanCheckpointKind })
                   }
                 />
                 <Input

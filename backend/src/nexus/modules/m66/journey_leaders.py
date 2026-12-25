@@ -29,7 +29,7 @@ from nexus.modules.m66.journey_group_schemas import (
     StudentMarkReceiptOut,
     latest_placements,
 )
-from nexus.modules.m66.journey_models import TripJourneyCheckpoint, TripJourneyMark
+from nexus.modules.m66.journey_models import STAY_KINDS, TripJourneyCheckpoint, TripJourneyMark
 from nexus.modules.m66.models import Trip, TripLearner
 
 
@@ -162,7 +162,11 @@ async def student_list(auth: Authorized, trip_id: str, bus_id: str) -> StudentBu
     cps = list(
         await db.scalars(
             select(TripJourneyCheckpoint)
-            .where(TripJourneyCheckpoint.trip_id == tv[0], TripJourneyCheckpoint.trip_version == tv[1])
+            .where(
+                TripJourneyCheckpoint.trip_id == tv[0],
+                TripJourneyCheckpoint.trip_version == tv[1],
+                TripJourneyCheckpoint.kind.not_in(STAY_KINDS),
+            )
             .order_by(TripJourneyCheckpoint.position)
         )
     )
@@ -224,7 +228,10 @@ async def propose_student_mark(auth: Authorized, body: StudentLeaderMarkIn) -> t
         raise conflict()
     cp = await db.scalar(
         select(TripJourneyCheckpoint).where(
-            TripJourneyCheckpoint.id == body.checkpoint_id, TripJourneyCheckpoint.trip_id == trip.id
+            TripJourneyCheckpoint.id == body.checkpoint_id,
+            TripJourneyCheckpoint.trip_id == trip.id,
+            # Night and morning checks belong to staff on duty; a bus list never reaches them.
+            TripJourneyCheckpoint.kind.not_in(STAY_KINDS),
         )
     )
     if cp is None:

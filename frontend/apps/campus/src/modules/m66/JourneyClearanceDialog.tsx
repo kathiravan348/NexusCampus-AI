@@ -25,6 +25,8 @@ export function JourneyClearanceDialog({
   const [reason, setReason] = useState("");
   const [error, setError] = useState<MessageKey | null>(null);
 
+  // Nobody departs after a night or morning check, so it has its own words.
+  const words = checkpoint.kind.endsWith("_check") ? "m66.stays" : "m66.journey";
   const canAct =
     view.canRecord &&
     (view.tripStatus === "confirmed" || view.tripStatus === "running") &&
@@ -38,7 +40,7 @@ export function JourneyClearanceDialog({
     event.preventDefault();
     if (deviceId === null) return;
     if (!isFullCount && !reason.trim()) {
-      setError("m66.journey.clearReasonRequired");
+      setError(`${words}.clearReasonRequired`);
       return;
     }
     const parsed = JourneyClearanceInputSchema.safeParse({
@@ -62,7 +64,7 @@ export function JourneyClearanceDialog({
       const outcome = await clearMutation.mutateAsync(parsed.data);
       setOpen(false);
       setReason("");
-      onNotice(outcome.queued ? "m66.journey.clearQueued" : "m66.journey.clearSaved");
+      onNotice(outcome.queued ? `${words}.clearQueued` : `${words}.clearSaved`);
     } catch (err) {
       setError(m66ErrorKey(err, { allowOffline: true }));
     }
@@ -86,10 +88,10 @@ export function JourneyClearanceDialog({
           className="min-h-11"
           disabled={deviceId === null}
         >
-          {t("m66.journey.clearButton")}
+          {t(`${words}.clearButton`)}
         </Button>
       }
-      title={t("m66.journey.clearTitle")}
+      title={t(`${words}.clearTitle`)}
     >
       <form noValidate onSubmit={(e) => void handleSubmit(e)} className="space-y-3">
         {isFullCount ? (
@@ -118,7 +120,7 @@ export function JourneyClearanceDialog({
                 onChange={(e) => setReason(e.target.value)}
               />
             ) : (
-              <p className="text-body-sm text-text-secondary">{t("m66.journey.clearLeaderOnly")}</p>
+              <p className="text-body-sm text-text-secondary">{t(`${words}.clearLeaderOnly`)}</p>
             )}
           </div>
         )}

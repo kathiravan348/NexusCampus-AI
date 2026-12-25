@@ -90,7 +90,11 @@ async def links(auth: Authorized, row: Trip, body: TripIn) -> None:
 async def version(auth: Authorized, row: Trip, body: VersionIn) -> TripVersion:
     if row.current_version > 1 and body.change_summary is None:
         raise invalid_field("changeSummary")
-    zone = await auth.ctx.db.scalar(select(Institution.time_zone).order_by(Institution.id).limit(1))
+    zone = await auth.ctx.db.scalar(
+        select(Institution.time_zone)
+        .join(Campus, Campus.institution_id == Institution.id)
+        .where(Campus.id == row.campus_id)
+    )
     if zone is None:
         raise not_found()
     tz = ZoneInfo(zone)

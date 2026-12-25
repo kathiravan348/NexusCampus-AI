@@ -20,7 +20,7 @@ from nexus.modules.m56.writes import Writer
 from nexus.modules.m60.write_router import _parse
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m61.schemas import FetchOut, UploadOut
-from nexus.modules.m66 import family, files, groups, journey_leaders, journey_writes, refunds, service, writes
+from nexus.modules.m66 import family, files, groups, journey_leaders, journey_writes, refunds, service, stays, writes
 from nexus.modules.m66.journey_group_schemas import (
     StudentLeaderConfirmIn,
     StudentLeaderMarkIn,
@@ -58,6 +58,7 @@ from nexus.modules.m66.schemas import (
     UploadIn,
     VersionIn,
 )
+from nexus.modules.m66.stay_schemas import TripRoomPlacementIn, TripStaysPlanIn, TripStaysViewOut
 
 router = APIRouter(prefix="/api/v1", tags=["m66"])
 _HEADER = idempotency.HEADER.lower().encode()
@@ -254,6 +255,18 @@ async def trip_student_leader_confirm(writer: Recorder, request: Request, row_id
     return await journey_leaders.confirm_student_mark(
         writer, row_id, _parse(StudentLeaderConfirmIn, await request.body())
     )
+
+
+@router.post("/trips/{row_id}/stays/plan")
+async def trip_stays_plan(writer: Recorder, request: Request, row_id: str) -> TripStaysViewOut:
+    await claim(writer, request)
+    return await stays.save_stays_plan(writer, row_id, _parse(TripStaysPlanIn, await request.body()))
+
+
+@router.post("/trips/{row_id}/room-placements", status_code=201)
+async def trip_room_placement(writer: Recorder, request: Request, row_id: str) -> TripStaysViewOut:
+    await claim(writer, request)
+    return await stays.record_room_placement(writer, row_id, _parse(TripRoomPlacementIn, await request.body()))
 
 
 @router.post("/trip-consent-files/uploads", status_code=201)

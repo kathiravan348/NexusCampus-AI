@@ -123,6 +123,21 @@ def test_student_bus_leader_permissions_age_and_confirmation(
         sl_mark = jpost(client, "trip-student-leader-marks", sl_body, 201)
         assert jpost(client, "trip-student-leader-marks", sl_body, 200)["id"] == sl_mark["id"]
 
+        # A night check belongs to staff on duty: it is not in the bus list and takes no student mark.
+        with trips_db.begin() as conn:
+            conn.execute(
+                text(
+                    "INSERT INTO trip_journey_checkpoints(id, tenant_id, trip_id, trip_version, position, kind, name, "
+                    "place, stay_night, created_by_staff_profile_id, created_at) VALUES('m66-night-cp', :t, :trip, 1, "
+                    "100, 'night_check', 'Night check', 'Lodge', '2026-12-21', :s, now())"
+                ),
+                {"t": TENANT_A, "trip": trip_id, "s": ids["staff1"]},
+            )
+        listed = client.get(API + f"trips/{trip_id}/buses/{bus1}/student-leader-list").json()["checkpoints"]
+        assert dep_id in [c["id"] for c in listed] and "m66-night-cp" not in [c["id"] for c in listed]
+        night = {**sl_body, "checkpointId": "m66-night-cp", "clientId": str(uuid4())}
+        assert client.post(API + "trip-student-leader-marks", json=night, headers=key()).status_code == 404
+
         # The waiting mark names a checkpoint, so the plan can no longer be replaced.
         manager(client, kc)
         post(client, f"trips/{trip_id}/journey/plan", sample_plan(1), 409)

@@ -9,9 +9,10 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m47.service import conflict, forbidden, not_found
 from nexus.modules.m56.writes import Writer
-from nexus.modules.m66 import journey, journey_checks, journey_groups
+from nexus.modules.m66 import journey, journey_checks, journey_groups, stays_view
 from nexus.modules.m66.group_models import TripStudentLeaderMark
 from nexus.modules.m66.journey_models import (
+    STAY_KINDS,
     TripJourneyCheckpoint,
     TripJourneyClearance,
     TripJourneyHelper,
@@ -65,7 +66,9 @@ async def save_plan(writer: Writer, trip_id: str, body: JourneyPlanIn) -> Journe
 
     await db.execute(
         delete(TripJourneyCheckpoint).where(
-            TripJourneyCheckpoint.trip_id == trip.id, TripJourneyCheckpoint.trip_version == trip.current_version
+            TripJourneyCheckpoint.trip_id == trip.id,
+            TripJourneyCheckpoint.trip_version == trip.current_version,
+            TripJourneyCheckpoint.kind.not_in(STAY_KINDS),
         )
     )
     await db.execute(
@@ -168,6 +171,7 @@ async def record_mark(writer: Writer, body: JourneyMarkIn) -> tuple[JourneyViewO
         raise not_found()
     if cp.trip_version != trip.current_version:
         raise conflict()
+    await stays_view.require_night_check_actor(auth, trip, resource, cp, writer.staff_id)
 
     roster = {(p.kind, p.ref_id) for p in await journey.participants(auth, trip)}
     if (body.person_kind, body.person_ref_id) not in roster:
@@ -246,6 +250,7 @@ async def record_clearance(
         raise not_found()
     if cp.trip_version != trip.current_version:
         raise conflict()
+    await stays_view.require_night_check_actor(auth, trip, resource, cp, writer.staff_id)
 
     if body.excepted_people and writer.staff_id != trip.leader_staff_profile_id:
         raise forbidden()

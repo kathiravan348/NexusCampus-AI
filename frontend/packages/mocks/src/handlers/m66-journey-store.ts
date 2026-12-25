@@ -27,6 +27,7 @@ export interface StoredCheckpoint {
   name: string;
   place: string;
   plannedAt: string | null;
+  stayNight?: string | null;
 }
 export interface StoredHelper {
   id: string;
@@ -229,6 +230,7 @@ export function buildJourneyView(viewer: Viewer, trip: Trip): JourneyView {
         marksMap,
         cp.id,
         cpCleared && cl ? cl.clearedAt : null,
+        cp.kind.endsWith("_check"),
       );
       const people = roster.map((p) => {
         const m = marksMap.get(`${cp.id}:${p.kind}:${p.refId}`);
@@ -256,6 +258,7 @@ export function buildJourneyView(viewer: Viewer, trip: Trip): JourneyView {
         name: cp.name,
         place: cp.place,
         plannedAt: cp.plannedAt,
+        stayNight: cp.stayNight ?? null,
         expectedCount: roster.length,
         confirmedCount: confirmed,
         missingCount: roster.length - confirmed,

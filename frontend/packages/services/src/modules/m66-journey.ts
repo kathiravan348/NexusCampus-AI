@@ -82,6 +82,7 @@ export function useRecordJourneyMark() {
       });
       if (scope) {
         qc.setQueryData(queryKeys.m66.tripJourney(scope, body.tripId), view);
+        await qc.invalidateQueries({ queryKey: queryKeys.m66.tripStays(scope, body.tripId) });
       }
       return view;
     },
@@ -102,6 +103,7 @@ export function useRecordJourneyClearance() {
       });
       if (scope) {
         qc.setQueryData(queryKeys.m66.tripJourney(scope, body.tripId), view);
+        await qc.invalidateQueries({ queryKey: queryKeys.m66.tripStays(scope, body.tripId) });
         await qc.invalidateQueries({ queryKey: queryKeys.m66.trips(scope, null).slice(0, -2) });
       }
       return view;

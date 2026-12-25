@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { IdSchema, UtcDateTimeSchema } from "./common";
+import { IdSchema, IsoDateSchema, UtcDateTimeSchema } from "./common";
 import { TripStatusSchema } from "./trips";
 
 /**
@@ -11,12 +11,23 @@ import { TripStatusSchema } from "./trips";
 
 const trimmed = (max: number) => z.string().trim().min(1).max(max);
 
+export const JourneyPlanCheckpointKindSchema = z.enum([
+  "departure",
+  "bus",
+  "stop",
+  "activity",
+  "return",
+]);
+export type JourneyPlanCheckpointKind = z.infer<typeof JourneyPlanCheckpointKindSchema>;
+
 export const JourneyCheckpointKindSchema = z.enum([
   "departure",
   "bus",
   "stop",
   "activity",
   "return",
+  "night_check",
+  "morning_check",
 ]);
 export type JourneyCheckpointKind = z.infer<typeof JourneyCheckpointKindSchema>;
 
@@ -36,7 +47,7 @@ export const JourneyPersonRefSchema = z.strictObject({
 export type JourneyPersonRef = z.infer<typeof JourneyPersonRefSchema>;
 
 export const JourneyCheckpointInputSchema = z.strictObject({
-  kind: JourneyCheckpointKindSchema,
+  kind: JourneyPlanCheckpointKindSchema,
   name: trimmed(100),
   place: trimmed(100),
   plannedAt: UtcDateTimeSchema.nullable().default(null),
@@ -187,11 +198,12 @@ export type JourneyClearanceSummary = z.infer<typeof JourneyClearanceSummarySche
 
 export const JourneyCheckpointSchema = z.strictObject({
   id: IdSchema,
-  position: z.int().min(0).max(49),
+  position: z.int().min(0).max(199),
   kind: JourneyCheckpointKindSchema,
   name: trimmed(100),
   place: trimmed(100),
   plannedAt: UtcDateTimeSchema.nullable(),
+  stayNight: IsoDateSchema.nullable().optional(),
   expectedCount: z.int().min(0),
   confirmedCount: z.int().min(0),
   missingCount: z.int().min(0),

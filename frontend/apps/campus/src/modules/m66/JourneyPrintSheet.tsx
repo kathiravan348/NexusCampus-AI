@@ -3,6 +3,7 @@ import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i
 import { Button, Modal } from "@nexus/ui-core";
 import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
+import { camel } from "../m38/SupportPlanList";
 
 /**
  * Printable backup attendance sheet for the whole journey (`data-print-area`, light colours for paper).
@@ -49,7 +50,7 @@ export function JourneyPrintSheet({ view }: { readonly view: JourneyView }) {
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="font-semibold">
-                    {cp.position + 1}. {cp.name} ({t(`m66.journey.kind.${cp.kind}`)})
+                    {cp.position + 1}. {cp.name} ({t(`m66.journey.kind.${camel(cp.kind)}`)})
                   </span>
                   <span className="text-text-secondary">
                     {cp.place}
