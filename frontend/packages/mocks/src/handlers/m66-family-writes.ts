@@ -9,7 +9,7 @@ import {
 import { ApiFailure } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
-import { scopedTrip, staffedTripIds } from "./m66";
+import { maySign, scopedTrip, staffedTripIds } from "./m66";
 import { checkTripConsentFile, m66FileHandlers } from "./m66-files";
 import { currentVersion, FAMILY, MANAGE, RECORD, writeM66, type Context } from "./m66-writes";
 import { create, input, tenantRow } from "./m53-writes";
@@ -47,10 +47,27 @@ function consent(ctx: Context) {
   const body = input(TripConsentInputSchema, ctx.raw);
   const paper = body.signatureMethod === "paper_scan";
   if (!paper && body.signatureMethod !== "portal_click") throw new ApiFailure("not_found");
-  const trip = familyTrip(ctx, body.tripId, body.learnerId, paper);
+  const trip = paper
+    ? familyTrip(ctx, body.tripId, body.learnerId, true)
+    : scopedTrip(ctx.viewer, body.tripId);
+  if (
+    !trip.learnerIds.includes(body.learnerId) ||
+    trip.status === "planning" ||
+    (!paper && !maySign(ctx.viewer, body.learnerId))
+  )
+    throw new ApiFailure("not_found");
+  const learner = tenantRow(mockDb.learners, ctx.tenantId, body.learnerId);
+  const person = tenantRow(mockDb.people, ctx.tenantId, learner.personId);
+  if (paper && !person.isMinor) throw new ApiFailure("not_found");
+  if (
+    body.tripVersion !== trip.currentVersion &&
+    (body.tripVersion !== undefined || !person.isMinor)
+  )
+    throw new ApiFailure("conflict");
   if (!["open_for_consent", "confirmed"].includes(trip.status)) throw new ApiFailure("conflict");
   const guardianPersonId = body.guardianPersonId ?? ctx.viewer.personId;
-  if (!linked(ctx, body.learnerId, guardianPersonId)) throw new ApiFailure("not_found");
+  if (person.isMinor && !linked(ctx, body.learnerId, guardianPersonId))
+    throw new ApiFailure("not_found");
   if (paper) checkTripConsentFile(ctx.tenantId, trip.id, body.learnerId, body.paperFileId);
   const latest = mockDb.tripConsents
     .filter(

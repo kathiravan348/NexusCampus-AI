@@ -66,7 +66,12 @@ export function writeM66(
       );
       const staff = profiles.find((p) => p.kind === "staff");
       const guardian = profiles.some((p) => p.kind === "guardian");
-      if (used === FAMILY ? !guardian : !staff) throw new ApiFailure("forbidden");
+      if (
+        used === FAMILY
+          ? !guardian && !(path === "/trip-consents" && profiles.some((p) => p.kind === "learner"))
+          : !staff
+      )
+        throw new ApiFailure("forbidden");
       const key = request.headers.get("Idempotency-Key")?.trim();
       if (permission !== RECORD && !key)
         return apiError(422, "invalid_request", [

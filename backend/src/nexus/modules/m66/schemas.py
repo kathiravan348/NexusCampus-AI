@@ -57,6 +57,7 @@ class TripOut(Contract):
     updated_at: datetime
     staff_staff_profile_ids: list[str]
     learner_ids: list[str]
+    consent_learner_ids: list[str] = Field(default_factory=list)
 
 
 class TripVersionOut(Contract):
@@ -266,6 +267,7 @@ class DecideIn(WriteInput):
 
 
 class ConsentIn(WriteInput):
+    trip_version: int | None = Field(default=None, ge=1)
     trip_id: RecordId
     learner_id: RecordId
     guardian_person_id: RecordId | None

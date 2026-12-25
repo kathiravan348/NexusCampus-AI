@@ -62,7 +62,10 @@ def _guard(permission: str) -> Callable[..., AsyncIterator[Writer]]:
                 active = await profiles(auth)
                 staff = next((p.id for p in active if p.kind == "staff"), None)
                 if used == service.FAMILY:
-                    if not any(p.kind == "guardian" for p in active):
+                    if not any(
+                        p.kind == "guardian" or (p.kind == "learner" and request.url.path.endswith("/trip-consents"))
+                        for p in active
+                    ):
                         raise forbidden()
                 elif staff is None:
                     raise forbidden()

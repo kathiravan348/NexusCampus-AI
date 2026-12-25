@@ -194,3 +194,30 @@ it("requires a completed file for the same trip and learner, used only once", as
   expect((await post("/trip-consents", body, USER.rvHelen)).status).toBe(201);
   await rejected(file.fileId);
 });
+
+it("lets only the adult learner sign their current version", async () => {
+  const learner = mockDb.learners.find((x) => x.id === LEARNER.rvOliver)!;
+  const person = mockDb.people.find((x) => x.id === learner.personId)!;
+  const login = mockDb.users.find((x) => x.personId === person.id)!;
+  const trip = mockDb.trips.find((x) => x.learnerIds.includes(learner.id))!;
+  trip.status = "open_for_consent";
+  const body = {
+    tripId: trip.id,
+    learnerId: learner.id,
+    tripVersion: trip.currentVersion,
+    guardianPersonId: null,
+    decision: "given",
+    medicalNoteShared: false,
+    signatureMethod: "portal_click",
+    paperFileId: null,
+  };
+  expect((await post("/trip-consents", body, login.id)).status).toBe(404);
+  person.isMinor = false;
+  expect((await post("/trip-consents", body, USER.rvGrace)).status).toBe(404);
+  expect(
+    (await post("/trip-consents", { ...body, tripVersion: trip.currentVersion + 1 }, login.id))
+      .status,
+  ).toBe(409);
+  expect((await post("/trip-consents", body, login.id)).status).toBe(201);
+  expect(mockDb.tripConsents.at(-1)?.guardianPersonId).toBe(person.id);
+});

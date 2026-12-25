@@ -277,8 +277,19 @@ describe("M66 read handlers", () => {
     for (const user of [USER.rvGrace, learner]) {
       const trips = await read(get("/trips", user), TripPage);
       expect(trips).toEqual([
-        ...(user === USER.rvGrace ? [mockDb.trips.find((row) => row.id === TRIP.rv.camp)!] : []),
-        { ...trip, learnerIds: [LEARNER.rvOliver] },
+        ...(user === USER.rvGrace
+          ? [
+              {
+                ...mockDb.trips.find((row) => row.id === TRIP.rv.camp)!,
+                consentLearnerIds: [LEARNER.rvMia],
+              },
+            ]
+          : []),
+        {
+          ...trip,
+          learnerIds: [LEARNER.rvOliver],
+          consentLearnerIds: user === USER.rvGrace ? [LEARNER.rvOliver] : [],
+        },
       ]);
       expect((await get(`/trip-versions?tripId=${gallery.id}`, user)).status).toBe(404);
       expect(await read(get(`/trip-versions?tripId=${museum}`, user), VersionPage)).toHaveLength(1);

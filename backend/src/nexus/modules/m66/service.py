@@ -1,11 +1,14 @@
 """M66 tenant and trip scope."""
 
-from sqlalchemy import Select, or_, select
+from sqlalchemy import Select, false, or_, select
 
 from nexus.core.permissions import Authorized
+from nexus.modules.m02.models import Person
 from nexus.modules.m13.models import Learner
+from nexus.modules.m14.models import current_guardians
 from nexus.modules.m47.service import not_found
 from nexus.modules.m52.service import own_learners
+from nexus.modules.m53.service import profiles
 from nexus.modules.m54.service import values
 from nexus.modules.m64.service import staff_id
 from nexus.modules.m66.models import Trip, TripLearner, TripRollCall, TripRollCallMark, TripStaff, TripVersion
@@ -59,6 +62,23 @@ async def full_scope(auth: Authorized, trip_id: str) -> bool:
     )
 
 
+async def signable(auth: Authorized) -> Select[str]:
+    kinds = {p.kind for p in await profiles(auth)}
+    person = auth.ctx.person_id
+    linked = select(current_guardians.c.learner_person_id).where(current_guardians.c.guardian_person_id == person)
+    return (
+        select(Learner.id)
+        .join(Person, Person.id == Learner.person_id)
+        .where(
+            Person.retention_state == "active",
+            or_(
+                (Person.is_minor & Person.id.in_(linked)) if "guardian" in kinds else false(),
+                (~Person.is_minor & (Person.id == person)) if "learner" in kinds else false(),
+            ),
+        )
+    )
+
+
 async def trip_out(auth: Authorized, row: Trip) -> TripOut:
     db = auth.ctx.db
     learners = select(TripLearner.learner_id).where(TripLearner.trip_id == row.id)
@@ -66,7 +86,10 @@ async def trip_out(auth: Authorized, row: Trip) -> TripOut:
         learners = learners.where(TripLearner.learner_id.in_(own_learners(auth)))
     return TripOut.model_validate(
         {
-            **values(row, TripOut, "staff_staff_profile_ids", "learner_ids"),
+            **values(row, TripOut, "staff_staff_profile_ids", "learner_ids", "consent_learner_ids"),
+            "consent_learner_ids": list(await db.scalars((await signable(auth)).where(Learner.id.in_(learners))))
+            if auth.grants.has(FAMILY)
+            else [],
             "staff_staff_profile_ids": list(
                 await db.scalars(
                     select(TripStaff.staff_profile_id).where(TripStaff.trip_id == row.id).order_by(TripStaff.position)

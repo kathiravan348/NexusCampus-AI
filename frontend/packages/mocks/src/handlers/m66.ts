@@ -23,6 +23,30 @@ const MANAGE = { module: "M66", permission: "m66.trips.manage" } as const;
 const canManage = (viewer: Viewer) => viewer.permissions.has(MANAGE.permission);
 const allergySeverityRank = { anaphylaxis: 0, severe: 1, moderate: 2, mild: 3 } as const;
 
+export function maySign(viewer: Viewer, id: string) {
+  const { tenantId, personId } = viewer;
+  const day = tenantDate(tenantId);
+  const learner = ofTenant(mockDb.learners, tenantId).find((x) => x.id === id);
+  const person = ofTenant(mockDb.people, tenantId).find((x) => x.id === learner?.personId);
+  if (!person || person.retentionState !== "active" || !viewer.permissions.has("m66.consent.give"))
+    return false;
+  const kind = person.isMinor ? "guardian" : "learner";
+  if (
+    !ofTenant(mockDb.roleProfiles, tenantId).some(
+      (p) =>
+        p.kind === kind &&
+        p.personId === personId &&
+        p.status === "active" &&
+        p.effectiveFrom <= day &&
+        (!p.effectiveTo || p.effectiveTo >= day),
+    )
+  )
+    return false;
+  return person.isMinor
+    ? person.id !== personId && ownLearnerIds(viewer).has(id)
+    : person.id === personId;
+}
+
 function activeStaff(viewer: Viewer) {
   const today = tenantDate(viewer.tenantId);
   return ofTenant(mockDb.roleProfiles, viewer.tenantId).find(
@@ -125,6 +149,9 @@ export const m66Handlers = [
     for (const consent of ofTenant(mockDb.tripConsents, tenantId)
       .filter((row) => row.tripId === tripId && row.tripVersion === trip.currentVersion)
       .sort((a, b) => Date.parse(a.at) - Date.parse(b.at) || a.id.localeCompare(b.id))) {
+      const learner = ofTenant(mockDb.learners, tenantId).find((x) => x.id === consent.learnerId);
+      const person = ofTenant(mockDb.people, tenantId).find((x) => x.id === learner?.personId);
+      if (!person || person.isMinor === (person.id === consent.guardianPersonId)) continue;
       const guardians = latest.get(consent.learnerId) ?? new Map();
       guardians.set(consent.guardianPersonId, consent);
       latest.set(consent.learnerId, guardians);
@@ -195,7 +222,11 @@ export const m66Handlers = [
       .map((row) =>
         manage || staffed.has(row.id)
           ? row
-          : { ...row, learnerIds: row.learnerIds.filter((id) => own.has(id)) },
+          : {
+              ...row,
+              consentLearnerIds: row.learnerIds.filter((id) => maySign(viewer, id)),
+              learnerIds: row.learnerIds.filter((id) => own.has(id)),
+            },
       )
       .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
     return list(ctx, rows, pageSchema(TripSchema));

@@ -25,11 +25,13 @@ from tests.db.m60 import (
     tenant_ids,
 )
 from tests.db.m64 import activities_db as activities_db
+from tests.db.m66 import minor_participant as minor_participant
 from tests.db.m66 import trip_input, version_input
 from tests.db.m66 import trips_db as trips_db
 from tests.fake_keycloak import FakeKeycloak
 
 
+@pytest.mark.usefixtures("minor_participant")
 def test_medical_summary(
     client: TestClient, kc: FakeKeycloak, trips_db: Engine, monkeypatch: pytest.MonkeyPatch
 ) -> None:

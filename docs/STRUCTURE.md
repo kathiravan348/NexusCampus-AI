@@ -174,3 +174,5 @@ NEX-827 — m52/family.py filters the bus timeline and recipients for m07/dispat
 NEX-828 — m52/pickup.py and migration 0184 store pickup actions. PickupChanges.tsx and m52-pickup.ts serve family, school, gate and assigned bus staff.
 
 NEX-829 — m52/transfer.py and transfer_models.py handle breakdown changes and confirmations. TransferList.tsx uses m52-transfer.ts for dispatch and crew views.
+
+NEX-830 — m66/service.py scopes consentLearnerIds. m66/family.py validates adult and guardian decisions. stage6-access.ts supplies all-type demo entitlements.

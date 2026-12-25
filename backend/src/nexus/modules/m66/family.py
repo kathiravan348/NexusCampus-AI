@@ -7,6 +7,7 @@ from pydantic.alias_generators import to_camel
 from sqlalchemy import func, select
 
 from nexus.core.permissions import Authorized
+from nexus.modules.m02.models import Person
 from nexus.modules.m13.models import Learner
 from nexus.modules.m14.models import current_guardians
 from nexus.modules.m47.service import conflict, not_found
@@ -42,7 +43,9 @@ async def linked(auth: Authorized, learner_id: str, guardian_id: str) -> bool:
     )
 
 
-async def family_trip(writer: Writer, trip_id: str, learner_id: str, paper: bool, *, lock: bool = True) -> Trip:
+async def family_trip(
+    writer: Writer, trip_id: str, learner_id: str, paper: bool, *, lock: bool = True, signing: bool = False
+) -> Trip:
     auth = writer.auth
     trip = await service.scoped_trip(auth, trip_id, lock=lock)
     if (
@@ -54,6 +57,14 @@ async def family_trip(writer: Writer, trip_id: str, learner_id: str, paper: bool
         raise not_found()
     if paper:
         if writer.staff_id is None or not auth.grants.has(service.MANAGE):
+            raise not_found()
+    elif signing:
+        eligible = await service.signable(auth)
+        if (
+            not auth.grants.has(service.FAMILY)
+            or trip.status == "planning"
+            or await auth.ctx.db.scalar(eligible.where(Learner.id == learner_id)) is None
+        ):
             raise not_found()
     elif (
         not auth.grants.has(service.FAMILY)
@@ -72,12 +83,22 @@ async def consent(writer: Writer, body: ConsentIn) -> TripConsentOut:
     paper = body.signature_method == "paper_scan"
     if not paper and body.signature_method != "portal_click":
         raise not_found()
-    trip = await family_trip(writer, body.trip_id, body.learner_id, paper)
+    trip = await family_trip(writer, body.trip_id, body.learner_id, paper, signing=True)
     if trip.status not in ("open_for_consent", "confirmed"):
         raise conflict()
     guardian = body.guardian_person_id or auth.ctx.person_id
-    if not await linked(auth, body.learner_id, guardian):
+    person = await db.scalar(
+        select(Person).join(Learner, Learner.person_id == Person.id).where(Learner.id == body.learner_id)
+    )
+    if not person or person.retention_state != "active":
         raise not_found()
+    if person.is_minor:
+        if not await linked(auth, body.learner_id, guardian):
+            raise not_found()
+    elif paper or guardian != person.id:
+        raise not_found()
+    if body.trip_version != trip.current_version and (body.trip_version is not None or not person.is_minor):
+        raise conflict()
     if paper:
         file = await db.scalar(
             select(TripConsentFile).where(TripConsentFile.id == body.paper_file_id).with_for_update()
@@ -109,7 +130,7 @@ async def consent(writer: Writer, body: ConsentIn) -> TripConsentOut:
         trip_version=trip.current_version,
         guardian_person_id=guardian,
         at=datetime.now(UTC),
-        **body.model_dump(exclude={"guardian_person_id"}),
+        **body.model_dump(exclude={"guardian_person_id", "trip_version"}),
     )
     db.add(row)
     await writer.audit("tripConsent", row.id, *(to_camel(name) for name in TripConsentOut.model_fields))
