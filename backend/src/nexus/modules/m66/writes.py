@@ -15,7 +15,7 @@ from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m56.writes import Writer
 from nexus.modules.m60.service import tenant_today
 from nexus.modules.m60.writes import invalid_field
-from nexus.modules.m66 import service
+from nexus.modules.m66 import journey_checks, service
 from nexus.modules.m66.models import (
     RiskAssessment,
     Trip,
@@ -180,6 +180,8 @@ async def status(writer: Writer, row: Trip, body: StatusIn) -> TripOut:
                 is None
             ):
                 raise conflict()
+        if body.action == "start" and not await journey_checks.departure_cleared(writer.auth, row):
+            raise conflict()
         row.status = next_status
     row.updated_at = datetime.now(UTC)
     await writer.audit("trip", row.id, "status", "updatedAt")

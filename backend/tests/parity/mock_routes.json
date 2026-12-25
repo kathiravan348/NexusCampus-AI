@@ -2616,6 +2616,16 @@
   },
   {
     "module": "M66",
+    "method": "GET",
+    "path": "/trips/{id}/journey"
+  },
+  {
+    "module": "M66",
+    "method": "GET",
+    "path": "/trips/{id}/journey/exceptions"
+  },
+  {
+    "module": "M66",
     "method": "PATCH",
     "path": "/trips/{id}"
   },
@@ -2652,6 +2662,16 @@
   {
     "module": "M66",
     "method": "POST",
+    "path": "/trip-journey-clearances"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trip-journey-marks"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
     "path": "/trip-payments"
   },
   {
@@ -2663,6 +2683,11 @@
     "module": "M66",
     "method": "POST",
     "path": "/trips"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trips/{id}/journey/plan"
   },
   {
     "module": "M66",

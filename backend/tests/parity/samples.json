@@ -294305,6 +294305,2098 @@
       ]
     },
     {
+      "contract": "JourneyView",
+      "samples": [
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": null,
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": 12345,
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": null,
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": 12345,
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": null,
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": 12345,
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": null,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": "12345",
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": null,
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": 12345,
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": null,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": "yes",
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": null,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": "yes",
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": null,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": "yes",
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": null,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": "yes",
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": null,
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": "not-a-list",
+            "checkpoints": [
+              {
+                "id": "trip-checkpoint-sample",
+                "position": 0,
+                "kind": "departure",
+                "name": "Leaving campus",
+                "place": "North gate",
+                "plannedAt": "2026-12-20T07:00:00Z",
+                "expectedCount": 1,
+                "confirmedCount": 1,
+                "missingCount": 0,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample",
+                    "name": "Mia",
+                    "roleLabel": null,
+                    "status": "present",
+                    "recordedAt": "2026-12-20T07:01:00Z",
+                    "recordedByStaffProfileId": "rp-sample",
+                    "recordedByName": "Leader"
+                  }
+                ],
+                "cleared": true,
+                "clearance": {
+                  "id": "trip-journey-clearance-sample",
+                  "clearedAt": "2026-12-20T07:02:00Z",
+                  "clearedByStaffProfileId": "rp-sample",
+                  "clearedByName": "Leader",
+                  "exceptedPeople": [],
+                  "hasReason": false
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripTitle": "Museum visit",
+            "tripStatus": "confirmed",
+            "tripVersion": 1,
+            "leaderStaffProfileId": "rp-sample",
+            "canPlan": true,
+            "canRecord": true,
+            "isLeader": true,
+            "planLocked": false,
+            "participants": [
+              {
+                "kind": "learner",
+                "refId": "lrn-sample",
+                "name": "Mia",
+                "roleLabel": null
+              }
+            ],
+            "checkpoints": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "JourneyExceptions",
+      "samples": [
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "items": [
+              {
+                "clearanceId": "trip-journey-clearance-sample",
+                "checkpointId": "trip-checkpoint-sample",
+                "clearedAt": "2026-12-20T07:02:00Z",
+                "clearedByStaffProfileId": "rp-sample",
+                "clearedByName": "Leader",
+                "exceptedPeople": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample"
+                  }
+                ],
+                "reason": "Stayed with parent"
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "items": [
+              {
+                "clearanceId": "trip-journey-clearance-sample",
+                "checkpointId": "trip-checkpoint-sample",
+                "clearedAt": "2026-12-20T07:02:00Z",
+                "clearedByStaffProfileId": "rp-sample",
+                "clearedByName": "Leader",
+                "exceptedPeople": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample"
+                  }
+                ],
+                "reason": "Stayed with parent"
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripVersion": 1,
+            "items": [
+              {
+                "clearanceId": "trip-journey-clearance-sample",
+                "checkpointId": "trip-checkpoint-sample",
+                "clearedAt": "2026-12-20T07:02:00Z",
+                "clearedByStaffProfileId": "rp-sample",
+                "clearedByName": "Leader",
+                "exceptedPeople": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample"
+                  }
+                ],
+                "reason": "Stayed with parent"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": null,
+            "tripVersion": 1,
+            "items": [
+              {
+                "clearanceId": "trip-journey-clearance-sample",
+                "checkpointId": "trip-checkpoint-sample",
+                "clearedAt": "2026-12-20T07:02:00Z",
+                "clearedByStaffProfileId": "rp-sample",
+                "clearedByName": "Leader",
+                "exceptedPeople": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample"
+                  }
+                ],
+                "reason": "Stayed with parent"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": 12345,
+            "tripVersion": 1,
+            "items": [
+              {
+                "clearanceId": "trip-journey-clearance-sample",
+                "checkpointId": "trip-checkpoint-sample",
+                "clearedAt": "2026-12-20T07:02:00Z",
+                "clearedByStaffProfileId": "rp-sample",
+                "clearedByName": "Leader",
+                "exceptedPeople": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample"
+                  }
+                ],
+                "reason": "Stayed with parent"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "items": [
+              {
+                "clearanceId": "trip-journey-clearance-sample",
+                "checkpointId": "trip-checkpoint-sample",
+                "clearedAt": "2026-12-20T07:02:00Z",
+                "clearedByStaffProfileId": "rp-sample",
+                "clearedByName": "Leader",
+                "exceptedPeople": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample"
+                  }
+                ],
+                "reason": "Stayed with parent"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": null,
+            "items": [
+              {
+                "clearanceId": "trip-journey-clearance-sample",
+                "checkpointId": "trip-checkpoint-sample",
+                "clearedAt": "2026-12-20T07:02:00Z",
+                "clearedByStaffProfileId": "rp-sample",
+                "clearedByName": "Leader",
+                "exceptedPeople": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample"
+                  }
+                ],
+                "reason": "Stayed with parent"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": "12345",
+            "items": [
+              {
+                "clearanceId": "trip-journey-clearance-sample",
+                "checkpointId": "trip-checkpoint-sample",
+                "clearedAt": "2026-12-20T07:02:00Z",
+                "clearedByStaffProfileId": "rp-sample",
+                "clearedByName": "Leader",
+                "exceptedPeople": [
+                  {
+                    "kind": "learner",
+                    "refId": "lrn-sample"
+                  }
+                ],
+                "reason": "Stayed with parent"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "items": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "items": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "Recruiter",
       "samples": [
         {

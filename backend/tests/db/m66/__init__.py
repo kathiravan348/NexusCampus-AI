@@ -32,10 +32,21 @@ def trips_db(activities_db: Engine) -> Iterator[Engine]:
                     text("UPDATE entitlements SET enabled = :enabled WHERE tenant_id = 'ten-nb' AND module_id = 'M66'"),
                     {"enabled": enabled},
                 )
-            append_only = ("trip_consents", "trip_payments", "trip_roll_calls", "trip_roll_call_marks")
+            append_only = (
+                "trip_consents",
+                "trip_payments",
+                "trip_roll_calls",
+                "trip_roll_call_marks",
+                "trip_journey_marks",
+                "trip_journey_clearances",
+            )
             for table in append_only:
                 conn.execute(text(f"ALTER TABLE {table} DISABLE TRIGGER {table}_append_only"))
             for table in (
+                "trip_journey_clearances",
+                "trip_journey_marks",
+                "trip_journey_helpers",
+                "trip_journey_checkpoints",
                 "trip_roll_call_marks",
                 "trip_roll_calls",
                 "trip_consents",

@@ -92,6 +92,7 @@ export * from "./hostel";
 export * from "./activities";
 export * from "./sports";
 export * from "./trips";
+export * from "./journey";
 export * from "./placement";
 export * from "./placement-files";
 export * from "./internships";

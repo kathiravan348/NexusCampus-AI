@@ -20,7 +20,13 @@ from nexus.modules.m56.writes import Writer
 from nexus.modules.m60.write_router import _parse
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m61.schemas import FetchOut, UploadOut
-from nexus.modules.m66 import family, files, refunds, service, writes
+from nexus.modules.m66 import family, files, journey_writes, refunds, service, writes
+from nexus.modules.m66.journey_schemas import (
+    JourneyClearanceIn,
+    JourneyMarkIn,
+    JourneyPlanIn,
+    JourneyViewOut,
+)
 from nexus.modules.m66.models import Trip, TripConsentFile
 from nexus.modules.m66.schemas import (
     ConsentIn,
@@ -177,6 +183,30 @@ async def pay(writer: Family, request: Request) -> TripPaymentOut:
 @router.post("/trip-roll-calls", status_code=201)
 async def roll(writer: Recorder, request: Request, response: Response) -> TripRollCallOut:
     row, created = await family.roll(writer, _parse(RollIn, await request.body()))
+    if not created:
+        response.status_code = 200
+    return row
+
+
+@router.post("/trips/{row_id}/journey/plan")
+async def journey_plan(writer: Manager, request: Request, row_id: str) -> JourneyViewOut:
+    await claim(writer, request)
+    return await journey_writes.save_plan(writer, row_id, _parse(JourneyPlanIn, await request.body()))
+
+
+@router.post("/trip-journey-marks", status_code=201)
+async def journey_mark(writer: Recorder, request: Request, response: Response) -> JourneyViewOut:
+    row, created = await journey_writes.record_mark(writer, _parse(JourneyMarkIn, await request.body()))
+    if not created:
+        response.status_code = 200
+    return row
+
+
+@router.post("/trip-journey-clearances", status_code=201)
+async def journey_clearance(writer: Recorder, request: Request, response: Response) -> JourneyViewOut:
+    row, created = await journey_writes.record_clearance(
+        writer, _parse(JourneyClearanceIn, await request.body()), request.app.state.field_cipher
+    )
     if not created:
         response.status_code = 200
     return row

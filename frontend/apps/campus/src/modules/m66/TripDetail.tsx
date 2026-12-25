@@ -16,6 +16,7 @@ import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { useM66Permission } from "./actionError";
+import { JourneyCheckpointsSection } from "./JourneyCheckpointsSection";
 import { MedicalSummarySection } from "./MedicalSummarySection";
 import { RiskAssessmentsSection } from "./RiskAssessments";
 import { RollCallForm } from "./RollCallForm";
@@ -98,6 +99,8 @@ export function TripDetail({
       )}
 
       {canViewMedical && <MedicalSummarySection tripId={trip.id} />}
+
+      {canViewRisks && <JourneyCheckpointsSection tripId={trip.id} onNotice={onNotice} />}
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">

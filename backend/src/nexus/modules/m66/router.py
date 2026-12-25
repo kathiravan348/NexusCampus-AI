@@ -12,7 +12,8 @@ from nexus.modules.m52.service import own_learners
 from nexus.modules.m53.service import filter_value
 from nexus.modules.m54.service import mapped_page
 from nexus.modules.m60.service import invalid_query
-from nexus.modules.m66 import medical, service
+from nexus.modules.m66 import journey, journey_checks, medical, service
+from nexus.modules.m66.journey_schemas import JourneyExceptionsOut, JourneyViewOut
 from nexus.modules.m66.models import (
     RiskAssessment,
     Trip,
@@ -162,6 +163,20 @@ async def rolls(auth: Read, page: Paging, trip_id: TripId = None) -> Page[TripRo
             )
         )
     return await mapped_page(auth, stmt, page, service.roll_out)
+
+
+@router.get("/trips/{row_id}/journey")
+async def trip_journey(auth: Read, row_id: str) -> JourneyViewOut:
+    return await journey.get_view(auth, row_id)
+
+
+@router.get("/trips/{row_id}/journey/exceptions")
+async def trip_journey_exceptions(
+    auth: Read, row_id: str, request: Request, response: Response
+) -> JourneyExceptionsOut:
+    result = await journey_checks.get_exceptions(auth, row_id, request.app.state.field_cipher)
+    response.headers["Cache-Control"] = "no-store"
+    return result
 
 
 @router.get("/trip-ai-drafts")

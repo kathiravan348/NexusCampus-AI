@@ -35007,6 +35007,234 @@
     "message": "Available only on the trip's dates",
     "description": "Message shown when the trip leader opens the medical summary outside the trip's dates (M66)"
   },
+  "m66.journey.heading": {
+    "message": "Journey attendance checkpoints",
+    "description": "Section heading for planned journey attendance counts on a trip (M66)"
+  },
+  "m66.journey.empty": {
+    "message": "No journey checkpoints planned for this trip version yet.",
+    "description": "Empty state when a trip version has no planned journey attendance checkpoints (M66)"
+  },
+  "m66.journey.planButton": {
+    "message": "Plan checkpoints",
+    "description": "Button that opens the dialog to plan ordered journey checkpoints and helpers (M66)"
+  },
+  "m66.journey.planTitle": {
+    "message": "Plan journey checkpoints",
+    "description": "Modal title for planning ordered journey attendance checkpoints and helpers (M66)"
+  },
+  "m66.journey.planSaved": {
+    "message": "Journey checkpoints saved.",
+    "description": "Status notice after saving planned journey attendance checkpoints (M66)"
+  },
+  "m66.journey.checkpointsLabel": {
+    "message": "Checkpoints",
+    "description": "Heading and list label for ordered journey checkpoints (M66)"
+  },
+  "m66.journey.helpersLabel": {
+    "message": "Helpers",
+    "description": "Heading for planned trip helpers included in journey counts (M66)"
+  },
+  "m66.journey.addCheckpoint": {
+    "message": "Add checkpoint",
+    "description": "Button to append a new checkpoint row in the journey planner (M66)"
+  },
+  "m66.journey.removeCheckpoint": {
+    "message": "Remove checkpoint",
+    "description": "Button to remove a checkpoint row in the journey planner (M66)"
+  },
+  "m66.journey.moveUp": {
+    "message": "Move up",
+    "description": "Button to move a journey checkpoint earlier in order (M66)"
+  },
+  "m66.journey.moveDown": {
+    "message": "Move down",
+    "description": "Button to move a journey checkpoint later in order (M66)"
+  },
+  "m66.journey.addHelper": {
+    "message": "Add helper",
+    "description": "Button to add a helper to the trip version roster (M66)"
+  },
+  "m66.journey.removeHelper": {
+    "message": "Remove helper",
+    "description": "Button to remove a helper from the trip version roster (M66)"
+  },
+  "m66.journey.field.kind": {
+    "message": "Stage",
+    "description": "Form label for the checkpoint stage kind (M66)"
+  },
+  "m66.journey.field.name": {
+    "message": "Checkpoint name",
+    "description": "Form label for the name of a journey checkpoint (M66)"
+  },
+  "m66.journey.field.place": {
+    "message": "Place name",
+    "description": "Form label for the place name of a journey checkpoint, never coordinates (M66)"
+  },
+  "m66.journey.field.plannedAt": {
+    "message": "Planned time (optional)",
+    "description": "Form label for the optional planned timestamp of a journey checkpoint (M66)"
+  },
+  "m66.journey.field.helperName": {
+    "message": "Helper name",
+    "description": "Form label for a trip helper's name (M66)"
+  },
+  "m66.journey.field.helperRole": {
+    "message": "Helper role",
+    "description": "Form label for a trip helper's role label (M66)"
+  },
+  "m66.journey.kind.departure": {
+    "message": "Departure",
+    "description": "Journey checkpoint stage kind: leaving school (M66)"
+  },
+  "m66.journey.kind.bus": {
+    "message": "Bus boarding",
+    "description": "Journey checkpoint stage kind: boarding a bus (M66)"
+  },
+  "m66.journey.kind.stop": {
+    "message": "Rest or meal stop",
+    "description": "Journey checkpoint stage kind: rest or meal stop (M66)"
+  },
+  "m66.journey.kind.activity": {
+    "message": "Activity",
+    "description": "Journey checkpoint stage kind: venue or activity count (M66)"
+  },
+  "m66.journey.kind.return": {
+    "message": "Return",
+    "description": "Journey checkpoint stage kind: starting back or returning to school (M66)"
+  },
+  "m66.journey.personKind.learner": {
+    "message": "Learner",
+    "description": "Participant category badge for a learner in a journey checkpoint (M66)"
+  },
+  "m66.journey.personKind.staff": {
+    "message": "Staff",
+    "description": "Participant category badge for a staff member in a journey checkpoint (M66)"
+  },
+  "m66.journey.personKind.helper": {
+    "message": "Helper",
+    "description": "Participant category badge for a helper in a journey checkpoint (M66)"
+  },
+  "m66.journey.status.unmarked": {
+    "message": "Not checked",
+    "description": "Participant attendance status before any mark is recorded at a checkpoint (M66)"
+  },
+  "m66.journey.status.present": {
+    "message": "Present",
+    "description": "Participant attendance status when confirmed present at a checkpoint (M66)"
+  },
+  "m66.journey.status.missing": {
+    "message": "Missing",
+    "description": "Participant attendance status when marked missing at a checkpoint (M66)"
+  },
+  "m66.journey.counts": {
+    "message": "Expected: {expected} · Confirmed: {confirmed} · Missing: {missing}",
+    "description": "Summary counts for a journey checkpoint showing expected, confirmed and missing people (M66)"
+  },
+  "m66.journey.markPresent": {
+    "message": "Mark present",
+    "description": "Button to append a present attendance mark for a participant at a checkpoint (M66)"
+  },
+  "m66.journey.markMissing": {
+    "message": "Mark missing",
+    "description": "Button to append a missing attendance mark for a participant at a checkpoint (M66)"
+  },
+  "m66.journey.markSaved": {
+    "message": "Attendance mark recorded.",
+    "description": "Status notice after recording a journey checkpoint mark online (M66)"
+  },
+  "m66.journey.markQueued": {
+    "message": "Attendance mark saved offline to sync later.",
+    "description": "Status notice after queueing a journey checkpoint mark offline (M66)"
+  },
+  "m66.journey.cleared": {
+    "message": "Cleared to depart",
+    "description": "Badge showing a journey checkpoint has been cleared for departure (M66)"
+  },
+  "m66.journey.notCleared": {
+    "message": "Awaiting count clearance",
+    "description": "Badge showing a journey checkpoint still awaits departure clearance (M66)"
+  },
+  "m66.journey.clearButton": {
+    "message": "Clear departure",
+    "description": "Button to open the departure clearance dialog for a journey checkpoint (M66)"
+  },
+  "m66.journey.clearTitle": {
+    "message": "Clear checkpoint for departure",
+    "description": "Modal title for confirming departure clearance on a journey checkpoint (M66)"
+  },
+  "m66.journey.clearFullNotice": {
+    "message": "All expected learners, staff and helpers are confirmed present.",
+    "description": "Message shown when full count is confirmed before departure (M66)"
+  },
+  "m66.journey.clearFullSubmit": {
+    "message": "Confirm full count and clear",
+    "description": "Submit button for clearing departure when everyone is confirmed present (M66)"
+  },
+  "m66.journey.clearMissingNotice": {
+    "message": "{count, plural, one {# person is} other {# people are}} not yet confirmed present.",
+    "description": "Warning showing how many expected people are unconfirmed before departure (M66)"
+  },
+  "m66.journey.clearLeaderOnly": {
+    "message": "Only the trip leader may clear departure with missing people by recording a named exception and reason.",
+    "description": "Notice shown to non-leader staff when people are missing at a checkpoint (M66)"
+  },
+  "m66.journey.clearReasonLabel": {
+    "message": "Leader exception reason",
+    "description": "Form label for the leader's required reason when departing with named exceptions (M66)"
+  },
+  "m66.journey.clearReasonRequired": {
+    "message": "Enter a reason before clearing departure with missing people.",
+    "description": "Validation error when the trip leader submits a departure exception without a reason (M66)"
+  },
+  "m66.journey.clearExceptionSubmit": {
+    "message": "Record exception and clear",
+    "description": "Submit button for the trip leader to record named exceptions and clear departure (M66)"
+  },
+  "m66.journey.clearSaved": {
+    "message": "Checkpoint cleared for departure.",
+    "description": "Status notice after recording departure clearance online (M66)"
+  },
+  "m66.journey.clearQueued": {
+    "message": "Departure clearance saved offline to sync later.",
+    "description": "Status notice after queueing departure clearance offline (M66)"
+  },
+  "m66.journey.showReasons": {
+    "message": "Show exception reason",
+    "description": "Button to load and display recorded departure exception reasons online (M66)"
+  },
+  "m66.journey.hideReasons": {
+    "message": "Hide exception reason",
+    "description": "Button to hide recorded departure exception reasons (M66)"
+  },
+  "m66.journey.reasonLabel": {
+    "message": "Recorded reason: {reason}",
+    "description": "Displays the recorded leader exception reason for a departure clearance (M66)"
+  },
+  "m66.journey.reasonUnavailable": {
+    "message": "Recorded reason is unavailable.",
+    "description": "Fallback text when a sealed departure exception reason cannot be read (M66)"
+  },
+  "m66.journey.printButton": {
+    "message": "Printable list",
+    "description": "Button that opens the printable backup list for journey checkpoints (M66)"
+  },
+  "m66.journey.printTitle": {
+    "message": "Printable journey attendance list",
+    "description": "Modal title and print sheet heading for the journey attendance backup list (M66)"
+  },
+  "m66.journey.printAction": {
+    "message": "Print list",
+    "description": "Button that prints the journey attendance backup list (M66)"
+  },
+  "m66.journey.printVersion": {
+    "message": "Trip version {version}",
+    "description": "Trip version label shown on the printable journey attendance sheet (M66)"
+  },
+  "m66.journey.printRoster": {
+    "message": "Expected participants ({count})",
+    "description": "Total expected participants count shown on the printable journey sheet (M66)"
+  },
   "m67.permission.placementRead": {
     "message": "View placements",
     "description": "Permission description: View recruiters, drives and offers."
