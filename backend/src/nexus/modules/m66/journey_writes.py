@@ -9,7 +9,8 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m47.service import conflict, forbidden, not_found
 from nexus.modules.m56.writes import Writer
-from nexus.modules.m66 import journey, journey_checks
+from nexus.modules.m66 import journey, journey_checks, journey_groups
+from nexus.modules.m66.group_models import TripStudentLeaderMark
 from nexus.modules.m66.journey_models import (
     TripJourneyCheckpoint,
     TripJourneyClearance,
@@ -49,6 +50,13 @@ async def save_plan(writer: Writer, trip_id: str, body: JourneyPlanIn) -> Journe
         or await db.scalar(
             select(TripJourneyClearance.id)
             .where(TripJourneyClearance.trip_id == trip.id, TripJourneyClearance.trip_version == trip.current_version)
+            .limit(1)
+        )
+        is not None
+        # A student leader's waiting mark names a checkpoint of this plan too.
+        or await db.scalar(
+            select(TripStudentLeaderMark.id)
+            .where(TripStudentLeaderMark.trip_id == trip.id, TripStudentLeaderMark.trip_version == trip.current_version)
             .limit(1)
         )
         is not None
@@ -126,6 +134,8 @@ async def record_mark(writer: Writer, body: JourneyMarkIn) -> tuple[JourneyViewO
             existing.recorded_at,
             existing.recorded_by_staff_profile_id,
             existing.device_id,
+            existing.bus_id,
+            existing.group_id,
         ) != (
             trip.id,
             body.trip_version,
@@ -136,6 +146,8 @@ async def record_mark(writer: Writer, body: JourneyMarkIn) -> tuple[JourneyViewO
             body.recorded_at,
             writer.staff_id,
             body.device_id,
+            body.bus_id,
+            body.group_id,
         ):
             raise conflict()
         return await journey.build_view(auth, trip, resource, active_staff), False
@@ -160,6 +172,9 @@ async def record_mark(writer: Writer, body: JourneyMarkIn) -> tuple[JourneyViewO
     roster = {(p.kind, p.ref_id) for p in await journey.participants(auth, trip)}
     if (body.person_kind, body.person_ref_id) not in roster:
         raise conflict()
+    await journey_groups.validate_mark_bus_group(
+        auth, trip, body.person_kind, body.person_ref_id, body.bus_id, body.group_id, body.recorded_at
+    )
 
     row = TripJourneyMark(
         id=f"trip-journey-mark-{uuid4()}",

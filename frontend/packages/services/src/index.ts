@@ -165,6 +165,7 @@ export * from "./modules/m65";
 export * from "./modules/m65-writes";
 export * from "./modules/m66";
 export * from "./modules/m66-journey";
+export * from "./modules/m66-groups";
 export * from "./modules/m66-writes";
 export * from "./modules/m67";
 export * from "./modules/m67-writes";

@@ -11,7 +11,7 @@ from starlette.types import Message
 
 from nexus.core import idempotency
 from nexus.core.errors import ApiError
-from nexus.core.permissions import guard_of, require
+from nexus.core.permissions import Authorized, guard_of, require
 from nexus.modules.m13.models import Learner
 from nexus.modules.m47.service import forbidden, not_found
 from nexus.modules.m52.service import own_learners
@@ -20,7 +20,16 @@ from nexus.modules.m56.writes import Writer
 from nexus.modules.m60.write_router import _parse
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m61.schemas import FetchOut, UploadOut
-from nexus.modules.m66 import family, files, journey_writes, refunds, service, writes
+from nexus.modules.m66 import family, files, groups, journey_leaders, journey_writes, refunds, service, writes
+from nexus.modules.m66.journey_group_schemas import (
+    StudentLeaderConfirmIn,
+    StudentLeaderMarkIn,
+    StudentLeaderSetupIn,
+    StudentMarkReceiptOut,
+    TripGroupsPlanIn,
+    TripGroupsViewOut,
+    TripPlacementIn,
+)
 from nexus.modules.m66.journey_schemas import (
     JourneyClearanceIn,
     JourneyMarkIn,
@@ -86,6 +95,7 @@ def _guard(permission: str) -> Callable[..., AsyncIterator[Writer]]:
 Manager = Annotated[Writer, Depends(_guard(service.MANAGE), scope="function")]
 Family = Annotated[Writer, Depends(_guard(service.FAMILY), scope="function")]
 Recorder = Annotated[Writer, Depends(_guard(service.RECORD), scope="function")]
+StudentLead = Annotated[Authorized, Depends(journey_leaders.student_leader_guard(), scope="function")]
 
 
 async def claim(writer: Writer, request: Request, *, upload: bool = False) -> None:
@@ -210,6 +220,40 @@ async def journey_clearance(writer: Recorder, request: Request, response: Respon
     if not created:
         response.status_code = 200
     return row
+
+
+@router.post("/trips/{row_id}/groups/plan")
+async def trip_groups_plan(writer: Recorder, request: Request, row_id: str) -> TripGroupsViewOut:
+    await claim(writer, request)
+    return await groups.save_groups_plan(writer, row_id, _parse(TripGroupsPlanIn, await request.body()))
+
+
+@router.post("/trips/{row_id}/placements", status_code=201)
+async def trip_placement(writer: Recorder, request: Request, row_id: str) -> TripGroupsViewOut:
+    await claim(writer, request)
+    return await groups.record_placement(writer, row_id, _parse(TripPlacementIn, await request.body()))
+
+
+@router.post("/trips/{row_id}/buses/{bus_id}/student-leader")
+async def trip_bus_student_leader(writer: Recorder, request: Request, row_id: str, bus_id: str) -> TripGroupsViewOut:
+    await claim(writer, request)
+    return await groups.set_student_leader(writer, row_id, bus_id, _parse(StudentLeaderSetupIn, await request.body()))
+
+
+@router.post("/trip-student-leader-marks", status_code=201)
+async def trip_student_leader_mark(auth: StudentLead, request: Request, response: Response) -> StudentMarkReceiptOut:
+    row, created = await journey_leaders.propose_student_mark(auth, _parse(StudentLeaderMarkIn, await request.body()))
+    if not created:
+        response.status_code = 200
+    return row
+
+
+@router.post("/trip-student-leader-marks/{row_id}/confirm")
+async def trip_student_leader_confirm(writer: Recorder, request: Request, row_id: str) -> StudentMarkReceiptOut:
+    await claim(writer, request)
+    return await journey_leaders.confirm_student_mark(
+        writer, row_id, _parse(StudentLeaderConfirmIn, await request.body())
+    )
 
 
 @router.post("/trip-consent-files/uploads", status_code=201)

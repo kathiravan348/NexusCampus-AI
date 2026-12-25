@@ -85,7 +85,19 @@ class TripJourneyMark(Base):
         sa.ForeignKeyConstraint(
             ["recorded_by_staff_profile_id", "tenant_id"], ["role_profiles.id", "role_profiles.tenant_id"]
         ),
+        sa.ForeignKeyConstraint(
+            ["bus_id", "tenant_id"], ["trip_buses.id", "trip_buses.tenant_id"], name="fk_trip_journey_marks_bus"
+        ),
+        sa.ForeignKeyConstraint(
+            ["group_id", "tenant_id"], ["trip_groups.id", "trip_groups.tenant_id"], name="fk_trip_journey_marks_group"
+        ),
+        sa.ForeignKeyConstraint(
+            ["student_leader_mark_id", "tenant_id"],
+            ["trip_student_leader_marks.id", "trip_student_leader_marks.tenant_id"],
+            name="fk_trip_journey_marks_sl_mark",
+        ),
         sa.UniqueConstraint("tenant_id", "client_id", name="uq_trip_journey_marks_client"),
+        sa.UniqueConstraint("tenant_id", "student_leader_mark_id", name="uq_trip_journey_marks_sl_mark"),
         sa.CheckConstraint("person_kind IN ('learner','staff','helper')", name="rule_1"),
         sa.CheckConstraint("status IN ('present','missing')", name="rule_2"),
         sa.CheckConstraint(_label("device_id", 128), name="rule_3"),
@@ -104,6 +116,9 @@ class TripJourneyMark(Base):
     recorded_by_staff_profile_id: Mapped[str] = mapped_column(sa.String(128))
     client_id: Mapped[UUID] = mapped_column(sa.UUID(as_uuid=True))
     device_id: Mapped[str] = mapped_column(sa.String(128))
+    bus_id: Mapped[str | None] = mapped_column(sa.String(128))
+    group_id: Mapped[str | None] = mapped_column(sa.String(128))
+    student_leader_mark_id: Mapped[str | None] = mapped_column(sa.String(128))
 
 
 class TripJourneyClearance(Base):
