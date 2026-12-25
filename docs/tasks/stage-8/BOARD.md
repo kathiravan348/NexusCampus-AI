@@ -61,7 +61,7 @@
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
 | NEX-802 | Rooms and bell times (M16) | done | Codex | 787 | M16-001 |
-| NEX-803 | Timetable (M16): build, check clashes and publish | ready-for-review | Codex | 791, 802 | M16-003 |
+| NEX-803 | Timetable (M16): build, check clashes and publish | done | Codex | 791, 802 | M16-003 |
 | NEX-804 | Attendance (M17): create, submit and lock sessions — **SP** | planned | → Codex | 793, 803 | M17-001 |
 | NEX-805 | Attendance card, monthly register and shortage list (M17), Excel and PDF — **SP** | draft | — | 800, 804 | M17-003 |
 | NEX-806 | Fee setup (M18): fee heads, plans, instalments and concessions | draft | — | 789 | M18-001 |
