@@ -32,7 +32,7 @@ const codes = STAGE7_PERMISSIONS.map(({ code }) => code);
 
 describe("Stage 7 access fixtures (D216)", () => {
   it("defines unique new permission codes for exactly the Stage 7 modules", () => {
-    expect(codes).toHaveLength(37);
+    expect(codes).toHaveLength(38);
     expect(codes).toEqual([
       "m73.group.read",
       "m73.catalogue.manage",
@@ -65,6 +65,7 @@ describe("Stage 7 access fixtures (D216)", () => {
       "m80.devices.read",
       "m80.devices.manage",
       "m80.access.read",
+      "m80.reader.supervise",
       "m80.energy.decide",
       "m81.sustainability.read",
       "m81.sustainability.manage",
@@ -109,6 +110,7 @@ describe("Stage 7 access fixtures (D216)", () => {
         "m79.conflicts.resolve",
         "m80.devices.manage",
         "m80.access.read",
+        "m80.reader.supervise",
         "m82.residency.read",
       ],
     );
