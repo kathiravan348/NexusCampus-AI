@@ -4008,6 +4008,10 @@
     "valid": true
   },
   {
+    "text": "Assign attendance",
+    "valid": true
+  },
+  {
     "text": "Assign by hand",
     "valid": true
   },
@@ -4193,6 +4197,10 @@
   },
   {
     "text": "Attendance status",
+    "valid": true
+  },
+  {
+    "text": "Attendance taker",
     "valid": true
   },
   {
@@ -4509,6 +4517,10 @@
   },
   {
     "text": "Back to windows",
+    "valid": true
+  },
+  {
+    "text": "Backup",
     "valid": true
   },
   {
@@ -6473,6 +6485,10 @@
   },
   {
     "text": "Choose squad learners, optional positions and at most one captain.",
+    "valid": true
+  },
+  {
+    "text": "Choose staff travelling on this trip. Clear both selections to end the duty.",
     "valid": true
   },
   {
@@ -16676,6 +16692,10 @@
     "valid": true
   },
   {
+    "text": "My bus duties",
+    "valid": true
+  },
+  {
     "text": "My children's stops",
     "valid": true
   },
@@ -17453,6 +17473,10 @@
   },
   {
     "text": "No builds yet.",
+    "valid": true
+  },
+  {
+    "text": "No bus duties today",
     "valid": true
   },
   {
@@ -34332,6 +34356,10 @@
     "valid": true
   },
   {
+    "text": "{event} by {name}",
+    "valid": true
+  },
+  {
     "text": "{event} · {channel}",
     "valid": true
   },
@@ -35356,6 +35384,10 @@
     "valid": true
   },
   {
+    "text": "{name} ने दर्ज किया: {event}",
+    "valid": true
+  },
+  {
     "text": "{name} प्रकाशित करें?",
     "valid": true
   },
@@ -35561,6 +35593,10 @@
   },
   {
     "text": "{name} பதிவு செய்தது",
+    "valid": true
+  },
+  {
+    "text": "{name} பதிவு செய்தது: {event}",
     "valid": true
   },
   {
@@ -39284,6 +39320,10 @@
     "valid": true
   },
   {
+    "text": "आज बस की कोई ड्यूटी नहीं है",
+    "valid": true
+  },
+  {
     "text": "आज से 120 दिनों तक की वापसी तिथि चुनें।",
     "valid": true
   },
@@ -41080,6 +41120,10 @@
     "valid": true
   },
   {
+    "text": "इस यात्रा पर जाने वाले कर्मचारियों को चुनें। ड्यूटी समाप्त करने के लिए दोनों चयन हटाएँ।",
+    "valid": true
+  },
+  {
     "text": "इस रिकॉर्ड प्रकार के लिए कोई फ़ील्ड नहीं है",
     "valid": true
   },
@@ -41984,6 +42028,10 @@
     "valid": true
   },
   {
+    "text": "उपस्थिति की ड्यूटी दें",
+    "valid": true
+  },
+  {
     "text": "उपस्थिति के कागज़ात",
     "valid": true
   },
@@ -42005,6 +42053,10 @@
   },
   {
     "text": "उपस्थिति दर",
+    "valid": true
+  },
+  {
+    "text": "उपस्थिति दर्ज करने वाला",
     "valid": true
   },
   {
@@ -45173,6 +45225,10 @@
   },
   {
     "text": "कोई नियत तारीख नहीं",
+    "valid": true
+  },
+  {
+    "text": "कोई नियुक्त नहीं",
     "valid": true
   },
   {
@@ -56868,6 +56924,10 @@
     "valid": true
   },
   {
+    "text": "मेरी बस ड्यूटी",
+    "valid": true
+  },
+  {
     "text": "मेरी वेतन पर्चियाँ",
     "valid": true
   },
@@ -60513,6 +60573,10 @@
   },
   {
     "text": "वैकल्पिक",
+    "valid": true
+  },
+  {
+    "text": "वैकल्पिक कर्मचारी",
     "valid": true
   },
   {
@@ -70964,6 +71028,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பயணத்தில் வரும் பணியாளர்களைத் தேர்ந்தெடுக்கவும். பணியை முடிக்க இரு தேர்வுகளையும் நீக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பயணத்தை ரத்துசெய்ய விரும்புகிறீர்களா? இதைத் திரும்பப் பெற முடியாது.",
     "valid": true
   },
@@ -71649,6 +71717,10 @@
   },
   {
     "text": "இன்னும் வேலைவாய்ப்பு முகாம்கள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்று பேருந்துப் பணி இல்லை",
     "valid": true
   },
   {
@@ -73925,6 +73997,10 @@
   },
   {
     "text": "எனது பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "எனது பேருந்துப் பணிகள்",
     "valid": true
   },
   {
@@ -90180,6 +90256,10 @@
     "valid": true
   },
   {
+    "text": "மாற்றுப் பணியாளர்",
+    "valid": true
+  },
+  {
     "text": "மாற்றுப் பணியாளர் தேவை",
     "valid": true
   },
@@ -92652,6 +92732,10 @@
     "valid": true
   },
   {
+    "text": "வருகை பதிவு செய்பவர்",
+    "valid": true
+  },
+  {
     "text": "வருகை பதிவு செய்யப்படும்போது",
     "valid": true
   },
@@ -92749,6 +92833,10 @@
   },
   {
     "text": "வருகைப் பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "வருகைப் பதிவுப் பணியை ஒதுக்குக",
     "valid": true
   },
   {

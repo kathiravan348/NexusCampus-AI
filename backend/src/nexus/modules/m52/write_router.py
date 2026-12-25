@@ -14,7 +14,7 @@ from nexus.core import idempotency
 from nexus.core.errors import ApiError
 from nexus.core.permissions import guard_of, require
 from nexus.modules.m47.service import conflict, own_active_staff
-from nexus.modules.m52 import alerts, daily, service, trips, writes
+from nexus.modules.m52 import alerts, daily, duties, service, trips, writes
 from nexus.modules.m52.models import RouteSuggestion, StopAssignment, TransportRoute, TransportTrip, Vehicle
 from nexus.modules.m52.schemas import (
     BoardingScanIn,
@@ -184,3 +184,26 @@ async def scan(writer: Recorder, request: Request, response: Response) -> Boardi
 async def alert(writer: Manager, request: Request) -> DelayAlertOut:
     await _claim(writer, request)
     return await alerts.alert(writer, _parse(DelayAlertIn, await request.body()))
+
+
+@router.post("/transport-trips/{row_id}/duty")
+async def set_duty(writer: Manager, request: Request, row_id: str) -> duties.DutyOut:
+    await _claim(writer, request)
+    trip = await writer.get(TransportTrip, row_id, lock=True)
+    result = await duties.settings(writer.auth, trip, _parse(duties.DutyIn, await request.body()))
+    await writer.audit("transportTrip", row_id, "takerId", "backupId")
+    return result
+
+
+@router.post("/bus-duty-scans", status_code=201)
+async def duty_scan(
+    writer: Annotated[writes.Writer, Depends(_guard(duties.TAKE), scope="function")],
+    request: Request,
+    response: Response,
+) -> BoardingScanOut:
+    data = _parse(BoardingScanIn, await request.body())
+    await duties.check_scan(writer, data)
+    row, created = await trips.scan(writer, data)
+    if not created:
+        response.status_code = 200
+    return BoardingScanOut.model_validate(row, from_attributes=True)

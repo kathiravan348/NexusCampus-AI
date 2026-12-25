@@ -1,4 +1,6 @@
 import {
+  BusDutySchema,
+  type BusDutyInput,
   DailyTripsResultSchema,
   type DailyTripsInput,
   TransportRouteSchema,
@@ -211,19 +213,27 @@ export function useDecideRouteSuggestion() {
 export function useRecordBoardingScan() {
   const { scope } = useServices();
   const qc = useQueryClient();
-  return useOutboxMutation<BoardingScanInput, BoardingScan>({
+  return useOutboxMutation<BoardingScanInput & { assignedDuty?: boolean }, BoardingScan>({
     moduleId: "M52",
     operation: "boarding.scan",
     mergeRule: "append-only",
     priority: "high",
     send: async (client, body, key) => {
-      const result = await client.send("POST", "/boarding-scans", body, BoardingScanSchema, {
-        headers: idempotencyHeaders(key),
-      });
+      const { assignedDuty, ...input } = body;
+      const result = await client.send(
+        "POST",
+        assignedDuty ? "/bus-duty-scans" : "/boarding-scans",
+        input,
+        BoardingScanSchema,
+        {
+          headers: idempotencyHeaders(key),
+        },
+      );
       if (scope)
         await qc.invalidateQueries({
           queryKey: queryKeys.m52.boardingScans(scope, null).slice(0, -1),
         });
+      if (scope) await qc.invalidateQueries({ queryKey: queryKeys.m52.duties(scope) });
       return result;
     },
   });
@@ -235,5 +245,17 @@ export function useScheduleTrips() {
     (body: DailyTripsInput) => ({ path: "/transport-trips", body }),
     DailyTripsResultSchema,
     tripsPrefix,
+  );
+}
+
+export function useSetBusDuty(id: string) {
+  return useOnlineWrite(
+    "POST",
+    (body: BusDutyInput) => ({
+      path: "/transport-trips/" + encodeURIComponent(id) + "/duty",
+      body,
+    }),
+    BusDutySchema,
+    (s) => queryKeys.m52.duty(s, id).slice(0, -2),
   );
 }

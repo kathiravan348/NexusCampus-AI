@@ -25783,6 +25783,38 @@
     "message": "Bus",
     "description": "Select the vehicle for this trip."
   },
+  "m52.duty.mine": {
+    "message": "My bus duties",
+    "description": "Attendance tab for assigned staff."
+  },
+  "m52.duty.assign": {
+    "message": "Assign attendance",
+    "description": "Assign attendance to staff on a bus trip."
+  },
+  "m52.duty.help": {
+    "message": "Choose staff travelling on this trip. Clear both selections to end the duty.",
+    "description": "Choose eligible staff only."
+  },
+  "m52.duty.taker": {
+    "message": "Attendance taker",
+    "description": "Primary staff member."
+  },
+  "m52.duty.backup": {
+    "message": "Backup",
+    "description": "Second staff member who can take attendance."
+  },
+  "m52.duty.clear": {
+    "message": "Unassigned",
+    "description": "Remove this staff assignment."
+  },
+  "m52.duty.empty": {
+    "message": "No bus duties today",
+    "description": "No current assignments for the viewer."
+  },
+  "m52.duty.by": {
+    "message": "{event} by {name}",
+    "description": "A boarding mark and the staff member who made it."
+  },
   "m52.nav.title": {
     "message": "Transport",
     "description": "Navigation and page title for the M52 Transport module."

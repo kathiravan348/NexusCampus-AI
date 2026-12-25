@@ -38,50 +38,60 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-it("queues offline with high priority and sends once when online", async () => {
-  const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
-  let pending: unknown;
-  mocks.enqueue.mockImplementation(async (_db, _scope, entry) => {
-    pending = entry;
-    return { id: "entry" };
-  });
-  mocks.flush.mockImplementation(async (_db, _scope, transport) => {
-    if (pending) {
-      const entry = pending;
-      pending = undefined;
-      await transport(entry);
-    }
-  });
-  mocks.send.mockResolvedValue({});
-  const { result } = renderHook(() => useRecordBoardingScan(), { wrapper });
-  await act(async () => {
-    await result.current.mutateAsync(scan);
-  });
-  expect(mocks.enqueue).toHaveBeenCalledWith(
-    mocks.db,
-    mocks.scope,
-    expect.objectContaining({
-      moduleId: "M52",
-      operation: "boarding.scan",
-      mergeRule: "append-only",
-      priority: "high",
-      payload: scan,
-    }),
-  );
-  expect(mocks.send).not.toHaveBeenCalled();
-  online.mockReturnValue(true);
-  act(() => {
-    window.dispatchEvent(new Event("online"));
-  });
-  await waitFor(() => expect(mocks.send).toHaveBeenCalledTimes(1), { timeout: 5000 });
-  act(() => {
-    window.dispatchEvent(new Event("online"));
-  });
-  expect(mocks.send).toHaveBeenCalledTimes(1);
-  expect(mocks.send).toHaveBeenCalledWith("POST", "/boarding-scans", scan, expect.anything(), {
-    headers: expect.any(Object),
-  });
-});
+it.each([false, true])(
+  "queues offline with high priority and sends once when online (assigned %s)",
+  async (assigned) => {
+    const payload = assigned ? { ...scan, assignedDuty: true } : scan;
+    const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    let pending: unknown;
+    mocks.enqueue.mockImplementation(async (_db, _scope, entry) => {
+      pending = entry;
+      return { id: "entry" };
+    });
+    mocks.flush.mockImplementation(async (_db, _scope, transport) => {
+      if (pending) {
+        const entry = pending;
+        pending = undefined;
+        await transport(entry);
+      }
+    });
+    mocks.send.mockResolvedValue({});
+    const { result } = renderHook(() => useRecordBoardingScan(), { wrapper });
+    await act(async () => {
+      await result.current.mutateAsync(payload);
+    });
+    expect(mocks.enqueue).toHaveBeenCalledWith(
+      mocks.db,
+      mocks.scope,
+      expect.objectContaining({
+        moduleId: "M52",
+        operation: "boarding.scan",
+        mergeRule: "append-only",
+        priority: "high",
+        payload,
+      }),
+    );
+    expect(mocks.send).not.toHaveBeenCalled();
+    online.mockReturnValue(true);
+    act(() => {
+      window.dispatchEvent(new Event("online"));
+    });
+    await waitFor(() => expect(mocks.send).toHaveBeenCalledTimes(1), { timeout: 5000 });
+    act(() => {
+      window.dispatchEvent(new Event("online"));
+    });
+    expect(mocks.send).toHaveBeenCalledTimes(1);
+    expect(mocks.send).toHaveBeenCalledWith(
+      "POST",
+      assigned ? "/bus-duty-scans" : "/boarding-scans",
+      scan,
+      expect.anything(),
+      {
+        headers: expect.any(Object),
+      },
+    );
+  },
+);
 
 it("refuses online-only writes offline", async () => {
   vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);

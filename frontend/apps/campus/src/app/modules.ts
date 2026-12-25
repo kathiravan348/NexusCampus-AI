@@ -759,6 +759,7 @@ export const MODULES: readonly ModuleEntry[] = [
     summaryKey: "m52.nav.summary",
     icon: Bus,
     permission: "m52.transport.read",
+    alsoPermissions: ["m52.attendance.take"],
     offlineLevel: "L3",
     load: () => import("../modules/m52/TransportPage"),
   },

@@ -7,9 +7,9 @@ from sqlalchemy import func, select
 
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
-from nexus.modules.m47.service import read_page
+from nexus.modules.m47.service import not_found, read_page
 from nexus.modules.m52 import alerts as delay_alerts
-from nexus.modules.m52 import service
+from nexus.modules.m52 import duties, service
 from nexus.modules.m52.models import (
     BoardingScan,
     DelayAlert,
@@ -176,3 +176,18 @@ async def suggestions(
     if decision is not None:
         stmt = stmt.where(RouteSuggestion.decision == decision)
     return await read_page(auth, stmt, RouteSuggestionOut, page)
+
+
+@router.get("/transport-trips/{trip_id}/duty")
+async def trip_duty(auth: Manage, trip_id: str) -> duties.DutyOut:
+    trip = await auth.ctx.db.get(TransportTrip, trip_id)
+    if not trip:
+        raise not_found()
+    return await duties.settings(auth, trip)
+
+
+@router.get("/bus-duties")
+async def assigned(
+    auth: Annotated[Authorized, Depends(require(duties.TAKE, "M52"), scope="function")], page: Paging
+) -> Page[duties.Roster]:
+    return await duties.roster(auth, page)
