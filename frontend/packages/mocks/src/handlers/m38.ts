@@ -24,27 +24,26 @@ import {
 } from "../context";
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
+import { learnersAt } from "./places";
 import { API_BASE, found, get, list, ok, param } from "./route";
 
 const M = { module: "M38", permission: "m38.plan.read" } as const;
 
 function m38Access(viewer: Viewer) {
-  const { tenantId, personId, permissions } = viewer;
-  const manage = permissions.has("m38.plan.manage");
+  const { tenantId, personId } = viewer;
   const staffIds = new Set(
     ofTenant(mockDb.roleProfiles, tenantId)
       .filter((row) => row.kind === "staff" && row.personId === personId)
       .map((row) => row.id),
   );
+  const managed = learnersAt(viewer, "m38.plan.manage");
   const plans = ofTenant(mockDb.supportPlans, tenantId).filter(
     (plan) =>
-      manage ||
+      managed.has(plan.learnerId) ||
       staffIds.has(plan.coordinatorStaffProfileId) ||
       plan.teamStaffProfileIds.some((id) => staffIds.has(id)),
   );
-  const learnerIds = manage
-    ? new Set(ofTenant(mockDb.learners, tenantId).map((row) => row.id))
-    : new Set(plans.map((plan) => plan.learnerId));
+  const learnerIds = new Set([...managed, ...plans.map((plan) => plan.learnerId)]);
   const checkLearner = (id: string) => {
     if (!learnerIds.has(id)) throw new ApiFailure("not_found");
   };

@@ -30,11 +30,13 @@ import {
   healthId,
   healthInput,
   invalidHealthInput,
-  ownHealthRow,
+  healthLearner,
+  reachableHealthRow,
   RECORD_HEALTH,
   writeM61,
   type HealthWriteContext,
 } from "./m61-writes";
+import { learnersWithin } from "./m61Places";
 import { API_BASE, found } from "./route";
 import { appendAudit } from "./write";
 
@@ -111,9 +113,7 @@ function initiate(request: Request) {
       );
     }
     const input = parsed.data;
-    if (
-      !mockDb.learners.some((row) => row.tenantId === viewer.tenantId && row.id === input.learnerId)
-    ) {
+    if (!learnersWithin(viewer, RECORD_HEALTH).has(input.learnerId)) {
       throw invalidHealthInput("learnerId");
     }
     const pending = {
@@ -141,9 +141,11 @@ function complete(request: Request, id: string) {
   return run(request, [RECORD_HEALTH], async (viewer) => {
     const state = fileState();
     const existing = completedFile(viewer.tenantId, id);
-    if (existing) return HttpResponse.json(existing);
+    const reach = learnersWithin(viewer, RECORD_HEALTH);
+    if (existing && reach.has(existing.learnerId)) return HttpResponse.json(existing);
     const pending = state.pending.get(id);
-    if (!pending || pending.tenantId !== viewer.tenantId) throw new ApiFailure("not_found");
+    if (pending?.tenantId !== viewer.tenantId || !reach.has(pending.input.learnerId))
+      throw new ApiFailure("not_found");
     const key = objectKey(viewer.tenantId, id);
     const object = state.objects.get(key);
     if (!object) throw new ApiFailure("conflict");
@@ -181,9 +183,11 @@ function link(request: Request, id: string) {
       ) ||
       mockDb.immunisations.some((i) => i.tenantId === viewer.tenantId && i.evidenceFileId === id) ||
       mockDb.medicationOrders.some((o) => o.tenantId === viewer.tenantId && o.consentFileId === id);
-    if (!row) throw new ApiFailure("not_found");
+    if (!row || !learnersWithin(viewer, READ, RECORD_HEALTH).has(row.learnerId))
+      throw new ApiFailure("not_found");
     const permission = referenced ? READ : RECORD_HEALTH;
     if (!viewer.permissions.has(permission)) throw new ApiFailure("forbidden");
+    if (!learnersWithin(viewer, permission).has(row.learnerId)) throw new ApiFailure("not_found");
     await audit(viewer, permission, id, []);
     return HttpResponse.json(signedFetch(row), { headers: { "Cache-Control": "no-store" } });
   });
@@ -209,7 +213,7 @@ export function checkHealthFile(
 
 function addMedicationOrder(ctx: HealthWriteContext) {
   const body = healthInput(MedicationOrderInputSchema, ctx.raw);
-  if (!ownHealthRow(mockDb.learners, ctx, body.learnerId)) throw new ApiFailure("not_found");
+  if (!healthLearner(ctx, body.learnerId)) throw new ApiFailure("not_found");
   const earliest = new Date(tenantDate(ctx.tenantId, ctx.now));
   earliest.setUTCDate(earliest.getUTCDate() - 7);
   if (body.startsOn < earliest.toISOString().slice(0, 10)) throw invalidHealthInput("startsOn");
@@ -234,7 +238,7 @@ function addMedicationOrder(ctx: HealthWriteContext) {
 
 function endMedicationOrder(ctx: HealthWriteContext, id: string | undefined) {
   const orders = mockDb.medicationOrders;
-  const order = found(ownHealthRow(orders, ctx, id));
+  const order = found(reachableHealthRow(orders, ctx, id));
   const body = healthInput(MedicationOrderEndInputSchema, ctx.raw);
   const today = tenantDate(ctx.tenantId, ctx.now);
   if (order.endsOn !== null && order.endsOn < today) throw new ApiFailure("conflict");

@@ -11,8 +11,8 @@ from sqlalchemy.exc import IntegrityError
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.permissions import Authorized
 from nexus.modules.m47.service import conflict
-from nexus.modules.m60.service import require_learner
 from nexus.modules.m60.writes import _constraint_name, invalid_field
+from nexus.modules.m61.places import require_learner_at
 from nexus.modules.m62 import service
 from nexus.modules.m62.models import BehaviourIncident, BehaviourIncidentLearner, BehaviourPoint, CounsellingSession
 from nexus.modules.m62.schemas import IncidentIn, IncidentOut, PointIn, PointOut, SessionIn, SessionOut, SessionUpdateIn
@@ -44,7 +44,7 @@ async def award(writer: Writer, data: PointIn, cipher: FieldCipher) -> tuple[Beh
     if saved is not None:
         return saved, False
     ctx = writer.auth.ctx
-    await require_learner(writer.auth, data.learner_id)
+    await require_learner_at(writer.auth, data.learner_id, service.RECORD)
     if data.awarded_at > service.now() + timedelta(minutes=5):
         raise invalid_field("awardedAt")
     row = BehaviourPoint(
@@ -70,7 +70,7 @@ async def award(writer: Writer, data: PointIn, cipher: FieldCipher) -> tuple[Beh
 async def incident(writer: Writer, data: IncidentIn, cipher: FieldCipher) -> BehaviourIncident:
     ctx = writer.auth.ctx
     for learner_id in data.learner_ids:
-        await require_learner(writer.auth, learner_id)
+        await require_learner_at(writer.auth, learner_id, service.RECORD)
     now = service.now()
     values = await service.seal_values(data, ctx.tenant.tenant_id, "behaviour_incidents", cipher)
     del values["learner_ids"]
@@ -101,7 +101,7 @@ async def incident(writer: Writer, data: IncidentIn, cipher: FieldCipher) -> Beh
 
 async def session(writer: Writer, data: SessionIn, cipher: FieldCipher) -> CounsellingSession:
     ctx = writer.auth.ctx
-    await require_learner(writer.auth, data.learner_id)
+    await require_learner_at(writer.auth, data.learner_id, service.COUNSELLING)
     now = service.now()
     row = CounsellingSession(
         id=f"session-{uuid4()}",

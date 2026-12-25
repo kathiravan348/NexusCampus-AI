@@ -6,9 +6,9 @@ from sqlalchemy import func, or_, select
 
 from nexus.core.ids import new_id
 from nexus.core.permissions import Authorized
-from nexus.modules.m01.places import allowed_at
 from nexus.modules.m02.service import audit
 from nexus.modules.m15.models import ClassGroup, SubjectOffering
+from nexus.modules.m15.places import classes_at
 from nexus.modules.m15.service import invalid
 from nexus.modules.m15.writes import conflict
 from nexus.modules.m16.models import TimetableSlot
@@ -21,7 +21,7 @@ async def create(auth: Authorized, data: SessionIn) -> AttendanceSessionOut:
     db = auth.ctx.db
     staff = await active_staff(auth)
     group = await db.get(ClassGroup, data.class_group_id)
-    if not group or not await allowed_at(auth, MARK, group.institution_id, group.campus_id):
+    if not group or await db.scalar(classes_at(auth, MARK).where(ClassGroup.id == group.id)) is None:
         raise not_found()
     slot = data.timetable_slot_id
     if slot is not None and not await db.scalar(

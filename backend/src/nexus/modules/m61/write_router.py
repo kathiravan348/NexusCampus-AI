@@ -103,7 +103,7 @@ async def open_visit(writer: Recorder, request: Request, response: Response) -> 
 
 @router.post("/clinic-visits/{row_id}/close")
 async def close_visit(writer: Recorder, request: Request, row_id: str) -> ClinicVisitOut:
-    row = await service.own_row(writer.auth, ClinicVisit, row_id, lock=True)
+    row = await service.own_row(writer.auth, ClinicVisit, row_id, service.RECORD, lock=True)
     await _claim(writer, request)
     if row.left_at is not None:
         raise conflict()
@@ -133,7 +133,7 @@ async def add_medication_order(writer: Care, request: Request) -> MedicationOrde
 
 @router.post("/medication-orders/{row_id}/end")
 async def end_medication_order(writer: Care, request: Request, row_id: str) -> MedicationOrderOut:
-    row = await service.own_row(writer.auth, MedicationOrder, row_id, lock=True)
+    row = await service.own_row(writer.auth, MedicationOrder, row_id, service.RECORD, lock=True)
     await _claim(writer, request)
     await care_writes.end_medication_order(writer, row, _parse(MedicationOrderEndIn, await request.body()))
     return await service.reveal(row, MedicationOrderOut, request.app.state.field_cipher)
@@ -151,7 +151,7 @@ async def add_allergy(writer: Care, request: Request) -> AllergyOut:
 
 @router.patch("/allergies/{row_id}")
 async def update_allergy(writer: Care, request: Request, row_id: str) -> AllergyOut:
-    row = await service.own_row(writer.auth, Allergy, row_id, lock=True)
+    row = await service.own_row(writer.auth, Allergy, row_id, service.RECORD, lock=True)
     await _claim(writer, request)
     cipher = request.app.state.field_cipher
     await care_writes.update_allergy(
@@ -186,11 +186,11 @@ async def upload(writer: Care, request: Request) -> UploadOut:
 
 @router.post("/health-files/{row_id}/complete")
 async def complete(writer: Recorder, request: Request, row_id: str) -> HealthFileOut:
-    row = await service.own_row(writer.auth, HealthFile, row_id, lock=True)
+    row = await service.own_row(writer.auth, HealthFile, row_id, service.RECORD, lock=True)
     return await files.complete(writer, row, request)
 
 
 @router.get("/health-files/{row_id}/file")
 async def fetch(writer: LinkReader, request: Request, response: Response, row_id: str) -> FetchOut:
-    row = await service.own_row(writer.auth, HealthFile, row_id)
+    row = await service.own_row(writer.auth, HealthFile, row_id, service.READ, service.RECORD)
     return await files.link(writer, row, request, response)

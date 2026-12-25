@@ -11,10 +11,13 @@ import { tenantDate } from "../context";
 import { mockDb } from "../db";
 import {
   RECORD_HEALTH,
+  healthCampus,
   healthId,
   healthInput,
+  healthLearner,
   invalidHealthInput,
   ownHealthRow,
+  reachableHealthRow,
   writeM61,
   type HealthWriteContext,
 } from "./m61-writes";
@@ -23,7 +26,7 @@ import { checkHealthFile, m61FileHandlers } from "./m61-files";
 
 function addAllergy(ctx: HealthWriteContext) {
   const input = healthInput(AllergyInputSchema, ctx.raw);
-  if (!ownHealthRow(mockDb.learners, ctx, input.learnerId)) throw invalidHealthInput("learnerId");
+  if (!healthLearner(ctx, input.learnerId)) throw invalidHealthInput("learnerId");
 
   checkHealthFile(ctx.tenantId, input.learnerId, input.emergencyPlanFileId, "allergy_plan");
   const now = ctx.now.toISOString();
@@ -46,7 +49,7 @@ function addAllergy(ctx: HealthWriteContext) {
 
 function updateAllergy(ctx: HealthWriteContext, id: string | undefined) {
   const allergies = mockDb.allergies;
-  const allergy = found(ownHealthRow(allergies, ctx, id));
+  const allergy = found(reachableHealthRow(allergies, ctx, id));
   const input = healthInput(AllergyUpdateInputSchema, ctx.raw);
   if (input.emergencyPlanFileId !== allergy.emergencyPlanFileId) {
     checkHealthFile(ctx.tenantId, allergy.learnerId, input.emergencyPlanFileId, "allergy_plan");
@@ -70,7 +73,7 @@ function updateAllergy(ctx: HealthWriteContext, id: string | undefined) {
 
 function addImmunisation(ctx: HealthWriteContext) {
   const input = healthInput(ImmunisationInputSchema, ctx.raw);
-  if (!ownHealthRow(mockDb.learners, ctx, input.learnerId)) throw invalidHealthInput("learnerId");
+  if (!healthLearner(ctx, input.learnerId)) throw invalidHealthInput("learnerId");
   checkHealthFile(ctx.tenantId, input.learnerId, input.evidenceFileId, "immunisation_evidence");
   if (input.givenOn > tenantDate(ctx.tenantId, ctx.now)) throw invalidHealthInput("givenOn");
 
@@ -92,8 +95,8 @@ function addImmunisation(ctx: HealthWriteContext) {
 
 function reportIncident(ctx: HealthWriteContext) {
   const input = healthInput(HealthIncidentInputSchema, ctx.raw);
-  if (!ownHealthRow(mockDb.campuses, ctx, input.campusId)) throw invalidHealthInput("campusId");
-  const learner = ownHealthRow(mockDb.learners, ctx, input.learnerId);
+  if (!healthCampus(ctx, input.campusId)) throw invalidHealthInput("campusId");
+  const learner = healthLearner(ctx, input.learnerId);
   if (!learner) throw invalidHealthInput("learnerId");
   if (
     input.emergencyEventId !== null &&

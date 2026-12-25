@@ -7,13 +7,13 @@ from sqlalchemy import select
 from starlette.concurrency import run_in_threadpool
 
 from nexus.core.fieldcrypto import FieldCipher
-from nexus.modules.m01.models import Campus
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m13.models import Learner
 from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m61 import files, service
 from nexus.modules.m61.models import Allergy, ClinicVisit, HealthFile, HealthIncident, Immunisation, MedicationOrder
+from nexus.modules.m61.places import campus_within, learner_within
 from nexus.modules.m61.schemas import (
     AllergyIn,
     AllergyOut,
@@ -58,7 +58,7 @@ async def add_medication_order(
     writer: Writer, data: MedicationOrderIn, cipher: FieldCipher, settings: Settings
 ) -> MedicationOrder:
     ctx = writer.auth.ctx
-    if await ctx.db.scalar(select(Learner.id).where(Learner.id == data.learner_id)) is None:
+    if not await learner_within(writer.auth, data.learner_id, service.RECORD):
         raise not_found()
     now = service.now()
     if data.starts_on < await service.tenant_date(writer.auth, now) - timedelta(days=7):
@@ -91,7 +91,7 @@ async def end_medication_order(writer: Writer, row: MedicationOrder, data: Medic
 
 async def add_allergy(writer: Writer, data: AllergyIn, cipher: FieldCipher, settings: Settings) -> Allergy:
     ctx = writer.auth.ctx
-    if await ctx.db.scalar(select(Learner.id).where(Learner.id == data.learner_id)) is None:
+    if not await learner_within(writer.auth, data.learner_id, service.RECORD):
         raise invalid_field("learnerId")
     await check_file(writer, data.learner_id, data.emergency_plan_file_id, "allergy_plan", settings)
     now = service.now()
@@ -124,7 +124,7 @@ async def add_immunisation(
     writer: Writer, data: ImmunisationIn, cipher: FieldCipher, settings: Settings
 ) -> Immunisation:
     ctx = writer.auth.ctx
-    if await ctx.db.scalar(select(Learner.id).where(Learner.id == data.learner_id)) is None:
+    if not await learner_within(writer.auth, data.learner_id, service.RECORD):
         raise invalid_field("learnerId")
     await check_file(writer, data.learner_id, data.evidence_file_id, "immunisation_evidence", settings)
     now = service.now()
@@ -144,10 +144,10 @@ async def add_immunisation(
 
 async def report_incident(writer: Writer, data: IncidentIn, cipher: FieldCipher) -> HealthIncident:
     ctx = writer.auth.ctx
-    if await ctx.db.scalar(select(Campus.id).where(Campus.id == data.campus_id)) is None:
+    if not await campus_within(writer.auth, data.campus_id, service.RECORD):
         raise invalid_field("campusId")
     learner = await ctx.db.scalar(select(Learner).where(Learner.id == data.learner_id))
-    if learner is None:
+    if learner is None or not await learner_within(writer.auth, learner.id, service.RECORD):
         raise invalid_field("learnerId")
     if (
         data.emergency_event_id is not None

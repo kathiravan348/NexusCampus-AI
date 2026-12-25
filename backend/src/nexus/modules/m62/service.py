@@ -12,6 +12,7 @@ from nexus.core.models import Base
 from nexus.core.permissions import Authorized
 from nexus.core.schemas import Contract
 from nexus.core.vault import KeyDestroyed, key_name
+from nexus.modules.m15.places import learners_at
 from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m60.service import JS_WHITESPACE
 from nexus.modules.m61.service import audit as audit
@@ -27,6 +28,7 @@ from nexus.modules.m62.models import (
     SafeguardingCase,
     SafeguardingChronologyEntry,
 )
+from nexus.modules.m62.places import reaches
 from nexus.modules.m62.schemas import SettingOut
 
 READ = "m62.behaviour.read"
@@ -55,10 +57,13 @@ async def own_row[
         RiskSignal,
         SafeguardingChronologyEntry,
     )
-](auth: Authorized, model: type[Row], row_id: str, *, lock: bool = False) -> Row:
+](auth: Authorized, model: type[Row], row_id: str, right: str, *, lock: bool = False) -> Row:
+    """The record at a place of `right`; elsewhere `404`."""
     if "\x00" in row_id:
         raise not_found()
-    stmt = select(model).where(model.id == row_id, model.tenant_id == auth.ctx.tenant.tenant_id)
+    stmt = select(model).where(
+        model.id == row_id, model.tenant_id == auth.ctx.tenant.tenant_id, reaches(auth, model, right)
+    )
     if lock:
         stmt = stmt.with_for_update()
     row = await auth.ctx.db.scalar(stmt)
@@ -92,14 +97,20 @@ async def setting(auth: Authorized) -> SettingOut:
     return SettingOut.model_validate(row, from_attributes=True)
 
 
-async def reveal[Out: Contract](auth: Authorized, row: Base, schema: type[Out], cipher: FieldCipher) -> Out:
+async def reveal[Out: Contract](
+    auth: Authorized, row: Base, schema: type[Out], cipher: FieldCipher, *, right: str = READ
+) -> Out:
+    """`right` decides which learners of an incident are named."""
     values = {name: getattr(row, name) for name in schema.model_fields if name != "learner_ids"}
     table = cast(Table, row.__table__).name
     if isinstance(row, BehaviourIncident):
         values["learner_ids"] = list(
             await auth.ctx.db.scalars(
                 select(BehaviourIncidentLearner.learner_id)
-                .where(BehaviourIncidentLearner.incident_id == row.id)
+                .where(
+                    BehaviourIncidentLearner.incident_id == row.id,
+                    BehaviourIncidentLearner.learner_id.in_(learners_at(auth, right)),
+                )
                 .order_by(BehaviourIncidentLearner.position)
             )
         )

@@ -1,17 +1,17 @@
 """M38 reads and access checks as `m38.ts` (NEX-305). No model
 is called: AI goal drafts are read only (drafting and approval through the M11 gateway come later).
 
-Visibility is the mock's `m38Access` (need to know, G-6): `m38.plan.manage` holders see every tenant plan; everyone else
-only plans where one of their staff profiles active on the institution's date (D103) is the coordinator or on the team.
-Guardians and learners hold no M38 permission and get `403` from the guard. `needsSummary`, strengths and notes are
-never logged, audited or echoed in errors."""
+Visibility is the mock's `m38Access` (need to know, G-6): `m38.plan.manage` holders see the plans of the learners at the
+places of that right (NEX-881); everyone also sees plans where one of their staff profiles active on the
+institution's date (D103) is the coordinator or on the team. Guardians and learners hold no M38 permission and get
+`403` from the guard. `needsSummary`, strengths and notes are never logged, audited or echoed in errors."""
 
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from zoneinfo import ZoneInfo
 
 from pydantic import ValidationError
-from sqlalchemy import ColumnElement, Select, func, or_, select, true
+from sqlalchemy import ColumnElement, Select, func, or_, select
 from sqlalchemy.dialects.postgresql import array
 
 from nexus.core.audit import AuditInput, changes, record_audit
@@ -24,6 +24,7 @@ from nexus.core.vault import key_name
 from nexus.modules.m01.models import Institution
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m13.models import Learner
+from nexus.modules.m15.places import learners_at
 from nexus.modules.m30.service import not_found
 from nexus.modules.m38.models import (
     SupportAccommodation,
@@ -83,14 +84,14 @@ async def _staff_profiles(auth: Authorized, today: date) -> list[str]:
 class Access:
     """The mock's `m38Access` for one caller."""
 
-    manage: bool
+    #: Learners at the places of `m38.plan.manage`.
+    managed: Select[str]
     staff_ids: list[str]
 
     def plans(self) -> ColumnElement[bool]:
-        if self.manage:
-            return true()
         team = array(self.staff_ids, type_=SupportPlan.team_staff_profile_ids.type.item_type)
         return or_(
+            SupportPlan.learner_id.in_(self.managed),
             SupportPlan.coordinator_staff_profile_id.in_(self.staff_ids),
             SupportPlan.team_staff_profile_ids.overlap(team),
         )
@@ -98,16 +99,15 @@ class Access:
 
 async def access(auth: Authorized, today: date | None = None) -> Access:
     day = today if today is not None else await _today(auth)
-    return Access(auth.grants.has(MANAGE), await _staff_profiles(auth, day))
+    return Access(learners_at(auth, MANAGE), await _staff_profiles(auth, day))
 
 
 async def _check_learner(auth: Authorized, view: Access, learner_id: str | None) -> None:
     """`404` for an unknown, foreign (RLS) or inaccessible learner."""
     if learner_id is None:
         return
-    if view.manage:
-        found = await auth.ctx.db.scalar(select(Learner.id).where(Learner.id == learner_id))
-    else:
+    found = await auth.ctx.db.scalar(view.managed.where(Learner.id == learner_id))
+    if found is None:
         found = await auth.ctx.db.scalar(
             select(SupportPlan.id).where(SupportPlan.learner_id == learner_id, view.plans()).limit(1)
         )

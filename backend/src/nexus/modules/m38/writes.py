@@ -13,6 +13,7 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.ids import new_id
 from nexus.core.permissions import Authorized
 from nexus.core.vault import KeyDestroyed, Vault
+from nexus.modules.m15.places import learners_at
 from nexus.modules.m30.service import not_found
 from nexus.modules.m34.service import require_key
 from nexus.modules.m38.models import SupportGoal, SupportGoalProgress, SupportPlan, SupportSession
@@ -74,7 +75,7 @@ async def _writer(auth: Authorized, plan_id: str, key: str | None) -> Writer:
     own = await _staff_profiles(auth, today)
     if not own:
         raise _forbidden()
-    found = await _plan(auth, Access(auth.grants.has(MANAGE), own), plan_id)
+    found = await _plan(auth, Access(learners_at(auth, MANAGE), own), plan_id)
     checked = require_key(key)
     if found.status != "active":
         raise _conflict("This support plan is not active.")

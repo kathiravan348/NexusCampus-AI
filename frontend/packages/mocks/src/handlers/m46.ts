@@ -24,6 +24,7 @@ import {
 import { mockDb } from "../db";
 import { DEMO_NOW } from "../fixtures/compliance";
 import { applyScenario, readScenario } from "../scenarios";
+import { learnersAt } from "./places";
 import { API_BASE, found, get, list, ok, param } from "./route";
 
 const M = { module: "M46", permission: "m46.risk.read" } as const;
@@ -61,8 +62,7 @@ function isActiveStaff(row: (typeof mockDb.roleProfiles)[number], today: string)
 }
 
 function m46Access(viewer: Viewer, today?: string) {
-  const { tenantId, personId, permissions } = viewer;
-  const all = permissions.has(MANAGE);
+  const { tenantId, personId } = viewer;
   const staffIds = new Set(
     ofTenant(mockDb.roleProfiles, tenantId)
       .filter(
@@ -73,16 +73,15 @@ function m46Access(viewer: Viewer, today?: string) {
       )
       .map((row) => row.id),
   );
-  const spaces = ofTenant(mockDb.courseSpaces, tenantId).filter(
-    (space) => all || space.staffProfileIds.some((id) => staffIds.has(id)),
+  const spaces = ofTenant(mockDb.courseSpaces, tenantId).filter((space) =>
+    space.staffProfileIds.some((id) => staffIds.has(id)),
   );
-  const learnerIds = all
-    ? new Set(ofTenant(mockDb.learners, tenantId).map((row) => row.id))
-    : learnersOfSpaces(tenantId, spaces);
+  const managed = learnersAt(viewer, MANAGE);
+  const learnerIds = new Set([...managed, ...learnersOfSpaces(tenantId, spaces)]);
   const checkLearner = (id: string) => {
     if (!learnerIds.has(id)) throw new ApiFailure("not_found");
   };
-  return { learnerIds, checkLearner };
+  return { learnerIds, managed, checkLearner };
 }
 
 type WriteRow = RiskScore | Intervention;
@@ -146,7 +145,10 @@ async function writeM46(
       throw new ApiFailure("forbidden");
     }
     const raw: unknown = await request.json().catch(() => undefined);
-    const { checkLearner } = m46Access(viewer, today);
+    const { learnerIds, managed } = m46Access(viewer, today);
+    const checkLearner = (id: string) => {
+      if (!(needsManage ? managed : learnerIds).has(id)) throw new ApiFailure("not_found");
+    };
     const now = new Date().toISOString();
     return action({ viewer, staffId: staff.id, now, today, raw, checkLearner });
   } catch (error) {

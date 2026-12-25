@@ -10,12 +10,12 @@ from sqlalchemy.exc import IntegrityError
 
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.permissions import Authorized
-from nexus.modules.m01.models import Campus
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m47.service import conflict
 from nexus.modules.m60.writes import _constraint_name, invalid_field
 from nexus.modules.m61 import service
 from nexus.modules.m61.models import ClinicVisit, MedicationAdministration, MedicationOrder
+from nexus.modules.m61.places import campus_within, reaches
 from nexus.modules.m61.schemas import ClinicVisitOut, DoseIn, MedicationAdministrationOut, VisitCloseIn, VisitOpenIn
 
 
@@ -66,7 +66,7 @@ async def open_visit(writer: Writer, data: VisitOpenIn, cipher: FieldCipher) -> 
     if saved is not None:
         return saved, False
     ctx = writer.auth.ctx
-    if await ctx.db.scalar(select(Campus.id).where(Campus.id == data.campus_id)) is None:
+    if not await campus_within(writer.auth, data.campus_id, service.RECORD):
         raise invalid_field("campusId")
     if (
         await ctx.db.scalar(
@@ -116,7 +116,12 @@ async def record_dose(writer: Writer, data: DoseIn, cipher: FieldCipher) -> tupl
     if saved is not None:
         return saved, False
     ctx = writer.auth.ctx
-    order = await ctx.db.scalar(select(MedicationOrder).where(MedicationOrder.id == data.order_id))
+    order = await ctx.db.scalar(
+        select(MedicationOrder).where(
+            MedicationOrder.id == data.order_id,
+            reaches(writer.auth, MedicationOrder, service.ADMINISTER, service.RECORD),
+        )
+    )
     if order is None:
         raise invalid_field("orderId")
     day = await service.tenant_date(writer.auth, data.given_at)

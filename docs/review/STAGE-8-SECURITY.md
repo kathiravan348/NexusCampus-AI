@@ -1,6 +1,6 @@
-# Stage 8 security review (NEX-820, NEX-880)
+# Stage 8 security review (NEX-820, NEX-880, NEX-881)
 
-> 2026-12-25. Covers the writes and papers of the first school year (M01, M02, M09, M12–M23, M47, M54, M74, M86), the
+> 2026-12-25. Covers the writes and papers of the first school year (M01, M02, M09, M12–M23, M47, M54, M74, M86), four care modules (M38, M46, M61, M62), the
 > launch checklist (P15), the first institution of an installation, migrations `0155`–`0177` and `c0023`. Written and
 > checked by Claude. Test paths are below `backend/tests/`.
 
@@ -35,13 +35,16 @@
    M14, M17, M18 and the people and account lists. Health flags, court notes, attendance notes and hidden details of
    minors showed when the right was held anywhere; they now follow the learner's place. Recording a payment and creating
    an enquiry had no place check. Proof: `db/first_year/test_staff_lists.py`.
-3. **Invitations without an e-mail** looked sent. The screen now says so (`test_keycloak_invitation.py`).
+3. **Health, safeguarding, inclusion and early warning of other places** (NEX-881, D330): the same gap in M61, M62, M38 and
+   M46, for reading and for writing. Records now follow the learner, a clinic visit or health incident also its campus, and
+   an incident of several learners names only those in reach. Proof: `db/first_year/test_care_places.py`.
+4. **Invitations without an e-mail** looked sent. The screen now says so (`test_keycloak_invitation.py`).
 
 ## 4. Still open
 
-- **Staff lists of the modules from Stages 4 to 7** (M24 and M30 to M91, except M86) have no such place check. Staff with the
-  right of such a module at one campus can list its records of the whole customer. The most sensitive are health (M61), wellbeing and safeguarding (M62), inclusion
-  (M38) and early warning (M46). Families see only their own. Other customers are never visible (row security).
-- A teacher whose role is for one class only can read the roll of that class but not take it (`403`): the write checks the
-  campus. Give the role for the campus until this is changed.
+- **Staff lists of the other modules from Stages 4 to 7** (M24 and M30 to M91, except M38, M46, M61, M62 and M86) have no such
+  place check. Staff with the right of such a module at one campus can list its records of the whole customer. Families see
+  only their own. Other customers are never visible (row security).
+- The canteen till (M54, allergies) and the medical list of a trip (M66) read health records under their own rights.
+- A teacher whose role is for one class takes its roll, but the monthly attendance paper still needs a role for the campus.
 - No outside penetration test was done.
