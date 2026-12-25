@@ -25,9 +25,12 @@ from nexus.modules.m17.service import (
     create_mark,
     leave_page,
     mark_page,
+    roster_of,
     roster_page,
+    session_of,
     session_page,
 )
+from nexus.modules.m52 import clearance
 from nexus.modules.m83.keys import cipher_of
 
 router = APIRouter(prefix="/api/v1", tags=["m17 attendance"])
@@ -101,3 +104,12 @@ async def lock_session(auth: SessionWriter, session_id: str) -> AttendanceSessio
 async def attendance_paper(auth: StaffReader, body: Annotated[Any, Body()], response: Response) -> PaperOut:
     response.headers["Cache-Control"] = "private, no-store"
     return await papers.paper(auth, parse_body(PaperIn, body))
+
+
+@router.get("/attendance-sessions/{session_id}/bus-arrivals")
+async def bus_arrivals(auth: StaffReader, session_id: str, page: Paging) -> Page[clearance.Arrival]:
+    await active_staff(auth)
+    session = await session_of(auth, session_id, right="m17.attendance.mark")
+    await session_of(auth, session_id, right=READ)
+    roster = {entry.learner_id for entry in await roster_of(auth, session)}
+    return await clearance.suggestions(auth, session.date, roster, page)

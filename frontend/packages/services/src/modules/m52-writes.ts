@@ -234,6 +234,8 @@ export function useRecordBoardingScan() {
           queryKey: queryKeys.m52.boardingScans(scope, null).slice(0, -1),
         });
       if (scope) await qc.invalidateQueries({ queryKey: queryKeys.m52.duties(scope) });
+      if (scope)
+        await qc.invalidateQueries({ queryKey: queryKeys.m52.clearance(scope, body.tripId) });
       return result;
     },
   });

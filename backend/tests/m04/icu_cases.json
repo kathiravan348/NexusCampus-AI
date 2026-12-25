@@ -3848,6 +3848,10 @@
     "valid": true
   },
   {
+    "text": "Arrived by bus. Check before marking present.",
+    "valid": true
+  },
+  {
     "text": "Arrived {time}",
     "valid": true
   },
@@ -5641,6 +5645,10 @@
   },
   {
     "text": "Check a file",
+    "valid": true
+  },
+  {
+    "text": "Check bus arrivals",
     "valid": true
   },
   {
@@ -10016,6 +10024,10 @@
     "valid": true
   },
   {
+    "text": "Empty bus confirmed",
+    "valid": true
+  },
+  {
     "text": "Enable the AI tutor",
     "valid": true
   },
@@ -13380,6 +13392,10 @@
     "valid": true
   },
   {
+    "text": "I inspected the bus and it is empty",
+    "valid": true
+  },
+  {
     "text": "I reviewed related invoices and confirm the release of this seat.",
     "valid": true
   },
@@ -13677,6 +13693,10 @@
   },
   {
     "text": "Inspection",
+    "valid": true
+  },
+  {
+    "text": "Inspection saved on this device. Clearance awaits sync.",
     "valid": true
   },
   {
@@ -17624,6 +17644,10 @@
     "valid": true
   },
   {
+    "text": "No confirmed bus arrivals",
+    "valid": true
+  },
+  {
     "text": "No conflicts here.",
     "valid": true
   },
@@ -19433,6 +19457,10 @@
   },
   {
     "text": "Offline",
+    "valid": true
+  },
+  {
+    "text": "Offline copy. Reconnect to check for later scans.",
     "valid": true
   },
   {
@@ -26785,6 +26813,10 @@
   },
   {
     "text": "Step-parent",
+    "valid": true
+  },
+  {
+    "text": "Still on board",
     "valid": true
   },
   {
@@ -38708,6 +38740,10 @@
     "valid": true
   },
   {
+    "text": "अभी भी बस में",
+    "valid": true
+  },
+  {
     "text": "अभी यहाँ कुछ नहीं है",
     "valid": true
   },
@@ -43085,6 +43121,10 @@
   },
   {
     "text": "ऑफ़लाइन किया गया",
+    "valid": true
+  },
+  {
+    "text": "ऑफ़लाइन प्रति। नए स्कैन देखने के लिए फिर जुड़ें।",
     "valid": true
   },
   {
@@ -47737,6 +47777,10 @@
   },
   {
     "text": "जर्नल प्रविष्टि दर्ज हो गई।",
+    "valid": true
+  },
+  {
+    "text": "जाँच इस डिवाइस पर सहेजी गई। पुष्टि के लिए सिंक ज़रूरी है।",
     "valid": true
   },
   {
@@ -55016,11 +55060,27 @@
     "valid": true
   },
   {
+    "text": "बस खाली होने की पुष्टि हुई",
+    "valid": true
+  },
+  {
     "text": "बस नियंत्रण कक्ष",
     "valid": true
   },
   {
     "text": "बस या चालक बदलें",
+    "valid": true
+  },
+  {
+    "text": "बस से आने की कोई पुष्टि नहीं",
+    "valid": true
+  },
+  {
+    "text": "बस से आने वालों की जाँच करें",
+    "valid": true
+  },
+  {
+    "text": "बस से पहुँचे। उपस्थित दर्ज करने से पहले जाँचें।",
     "valid": true
   },
   {
@@ -57173,6 +57233,10 @@
   },
   {
     "text": "मैंने जाँच लिया है कि यह अलग वयस्क है",
+    "valid": true
+  },
+  {
+    "text": "मैंने बस की जाँच की है और वह खाली है",
     "valid": true
   },
   {
@@ -69172,6 +69236,10 @@
     "valid": true
   },
   {
+    "text": "இணையமில்லாப் பிரதி. புதிய பதிவுகளைச் சரிபார்க்க மீண்டும் இணையவும்.",
+    "valid": true
+  },
+  {
     "text": "இணையம் இல்லாதபோது வளாகச் சேவையகம் முக்கிய வேலைகளைத் தொடரவைத்து, மாற்றங்களைப் பின்னர் அனுப்பும்.",
     "valid": true
   },
@@ -71793,6 +71861,10 @@
   },
   {
     "text": "இன்னும் புகைப்படங்கள் அல்லது வீடியோக்கள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் பேருந்தில் உள்ளவர்கள்",
     "valid": true
   },
   {
@@ -80796,6 +80868,10 @@
     "valid": true
   },
   {
+    "text": "சோதனை இச்சாதனத்தில் சேமிக்கப்பட்டது. உறுதிப்படுத்த ஒத்திசைவு தேவை.",
+    "valid": true
+  },
+  {
     "text": "சோதனை ஓட்டத்துக்குப் பிறகு கற்பவர்கள் மாறியுள்ளனர். அதைப் புதுப்பித்து, மாற்றங்களைச் சரிபார்த்து, பிறகு உறுதிசெய்யவும்.",
     "valid": true
   },
@@ -89028,6 +89104,14 @@
     "valid": true
   },
   {
+    "text": "பேருந்தில் வந்தவர்களைச் சரிபார்க்கவும்",
+    "valid": true
+  },
+  {
+    "text": "பேருந்தில் வந்துள்ளார். வருகை பதிவு செய்யும் முன் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "பேருந்து",
     "valid": true
   },
@@ -89036,7 +89120,19 @@
     "valid": true
   },
   {
+    "text": "பேருந்து காலியாக இருப்பது உறுதியானது",
+    "valid": true
+  },
+  {
+    "text": "பேருந்து வருகைகள் உறுதியாகவில்லை",
+    "valid": true
+  },
+  {
     "text": "பேருந்துக் கட்டுப்பாட்டு அறை",
+    "valid": true
+  },
+  {
+    "text": "பேருந்தைச் சோதித்தேன். யாரும் இல்லை",
     "valid": true
   },
   {

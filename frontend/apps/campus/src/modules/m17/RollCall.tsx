@@ -1,6 +1,7 @@
 import type { AttendanceMark, AttendanceMarkInput, AttendanceSession } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
 import {
+  useBusArrivals,
   useAttendanceMarks,
   useAttendanceRoster,
   useLearners,
@@ -34,6 +35,8 @@ const blank: Draft = { status: null, minutesLate: null, note: null };
 
 export function RollCall({ session, canMark, writer }: RollCallProps) {
   const t = useText();
+  const [reviewId, review] = useState("");
+  const arrivals = useBusArrivals(session.id, canMark && reviewId === session.id);
   const roster = useAttendanceRoster(session.id);
   const marks = useAttendanceMarks(session.id);
   const learners = useLearners();
@@ -92,6 +95,25 @@ export function RollCall({ session, canMark, writer }: RollCallProps) {
   return (
     <section className="min-w-0 space-y-3">
       <h2 className="text-section-title font-semibold">{t("m17.rollCall.title")}</h2>
+      {editable && (
+        <Button
+          variant="secondary"
+          disabled={arrivals.isFetching}
+          onClick={() => {
+            if (reviewId === session.id) void arrivals.refetch();
+            else review(session.id);
+          }}
+        >
+          {t("m52.clear.review")}
+        </Button>
+      )}
+      {editable &&
+        reviewId === session.id &&
+        (arrivals.isError ? (
+          <p role="alert">{t("common.error")}</p>
+        ) : arrivals.data?.total === 0 ? (
+          <p role="status">{t("m52.clear.none")}</p>
+        ) : null)}
       {editable && entries.length > 0 && (
         <Button
           className="min-h-11"
@@ -141,6 +163,13 @@ export function RollCall({ session, canMark, writer }: RollCallProps) {
               <h3 id={`roll-name-${index}`} className="break-words font-semibold">
                 {name}
               </h3>
+              {editable &&
+                reviewId === session.id &&
+                !saved &&
+                !arrivals.isError &&
+                arrivals.data?.items.some((a) => a.learnerId === learnerId) && (
+                  <p>{t("m52.clear.hint")}</p>
+                )}
               <div className="flex flex-wrap gap-2" aria-live="polite">
                 <Badge tone="neutral">
                   {saved ? t(markLabels[saved.status]) : t("m17.rollCall.unmarked")}

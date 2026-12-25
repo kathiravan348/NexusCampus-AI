@@ -198,3 +198,4 @@ export * from "./modules/m82";
 export * from "./modules/m53-writes";
 export * from "./modules/m52-leaders";
 export * from "./modules/m52-crew";
+export * from "./modules/m52-clearance";

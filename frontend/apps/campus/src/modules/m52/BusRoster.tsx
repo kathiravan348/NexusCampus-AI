@@ -1,3 +1,4 @@
+import { TripClearance } from "./TripClearance";
 import { CrewChecklist } from "./CrewChecklist";
 import { BoardingEventSchema, type BoardingEvent } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
@@ -38,7 +39,10 @@ export function BusRoster() {
       {today.map((trip) => (
         <article key={trip.id} className="space-y-3">
           <h3 className="font-semibold">{trip.route}</h3>
-          <CrewChecklist trip={trip} />
+          {!trip.completed && <CrewChecklist trip={trip} />}
+          {(trip.running || trip.completed) && (
+            <TripClearance id={trip.id} completed={!!trip.completed} />
+          )}
           {trip.running && <Review id={trip.id} deviceId={deviceId} />}
           {trip.riders.map(({ learnerId, name, stopId, stop, marks }) => {
             const key = JSON.stringify([trip.id, learnerId]);
