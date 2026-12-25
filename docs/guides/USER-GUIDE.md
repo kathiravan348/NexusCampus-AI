@@ -291,6 +291,17 @@ Open the assessment while connected so its roster is cached offline. Entries sav
 
 Staff with permission to view assessments and marks can open **Gradebook**. Entering or changing marks requires mark-entry permission, and **Draft**, **Moderated**, and **Published** assessments are read-only. Parents, guardians, and learners do not see **Gradebook**.
 
+### Setting up assessments, grades and weights
+
+These steps need a connection.
+
+1. **Add assessment**: choose the subject, name, type, maximum marks and weight; the due date and rubric are optional. It starts as a **Draft**. Select it in the list to edit it or take it to its next step.
+2. The steps are **Open for marks**, **Start marking**, **Moderate and lock marks** and **Publish to families**. Moderating needs a mark or an absence for every learner. Staff who manage the academic structure moderate, publish and take these two steps back; teachers do the others. Once marks exist, an assessment cannot return to draft, and its rubric stays.
+3. **Change weights**: choose the subject and a grading scheme, enter the new weights and select **Show the effect**. Every learner's result appears as it is now and as it would be. **Save** is possible only after this. If marks change in between, show the effect again.
+4. **Grading schemes** (for staff who manage the academic structure): give each grade the percentage it starts from. It applies up to the next higher grade, and one grade starts at 0.
+
+A result is the weighted average of the assessments that are not drafts. An absence counts as 0. A missing mark does not count and the result shows as **incomplete**. Work that was due before a learner joined the class is left out.
+
 ## Exams
 
 Open **Exams** to check exam arrangements. **Last synced** shows when the hall ticket list was last updated. Lists you have already opened remain available offline.

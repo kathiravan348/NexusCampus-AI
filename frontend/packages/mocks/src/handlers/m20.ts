@@ -22,6 +22,8 @@ import {
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
 import { familyLearnerIds } from "./m18";
+import { rosterFor } from "./m20Roster";
+import { classOf, m20SetupHandlers } from "./m20Setup";
 import { API_BASE, found, get, list, param } from "./route";
 
 const M = { module: "M20" } as const;
@@ -44,34 +46,12 @@ function assessmentFor(viewer: Viewer, id: unknown): Assessment {
   return found(ofTenant(mockDb.assessments, viewer.tenantId).find((row) => row.id === id));
 }
 
-function rosterFor(assessment: Assessment) {
-  const offering = ofTenant(mockDb.subjectOfferings, assessment.tenantId).find(
-    (row) => row.id === assessment.subjectOfferingId,
+const rosterOf = (assessment: Assessment) =>
+  rosterFor(
+    ofTenant(mockDb.subjectOfferings, assessment.tenantId).find(
+      (row) => row.id === assessment.subjectOfferingId,
+    ),
   );
-  if (!offering) return [];
-  const today = new Date().toISOString().slice(0, 10);
-  const learners = new Set(ofTenant(mockDb.learners, assessment.tenantId).map((row) => row.id));
-  const placements = ofTenant(mockDb.enrolments, assessment.tenantId)
-    .filter(
-      (row) =>
-        learners.has(row.learnerId) &&
-        row.classGroupId === offering.classGroupId &&
-        row.effectiveFrom <= today &&
-        (row.effectiveTo === null || row.effectiveTo >= today),
-    )
-    .sort(
-      (a, b) =>
-        Number(a.rollNumber === null) - Number(b.rollNumber === null) ||
-        (a.rollNumber ?? "").localeCompare(b.rollNumber ?? "", "en", { numeric: true }) ||
-        a.learnerId.localeCompare(b.learnerId),
-    );
-  const seen = new Set<string>();
-  return placements.flatMap(({ learnerId, rollNumber }) => {
-    if (seen.has(learnerId)) return [];
-    seen.add(learnerId);
-    return [{ learnerId, rollNumber }];
-  });
-}
 
 function validRubricScores(rubric: Rubric, scores: Record<string, number> | null): boolean {
   if (scores === null) return false;
@@ -84,6 +64,7 @@ function validRubricScores(rubric: Rubric, scores: Record<string, number> | null
 }
 
 export const m20Handlers = [
+  ...m20SetupHandlers,
   get("/grading-schemes", staff, (ctx) =>
     list(
       ctx,
@@ -115,7 +96,7 @@ export const m20Handlers = [
   get("/assessments/:id/roster", staff, (ctx) =>
     list(
       ctx,
-      rosterFor(assessmentFor(ctx.viewer, ctx.params["id"])),
+      rosterOf(assessmentFor(ctx.viewer, ctx.params["id"])),
       pageSchema(AttendanceRosterEntrySchema),
     ),
   ),
@@ -155,6 +136,7 @@ export const m20Handlers = [
       if (!staffProfile) throw new ApiFailure("forbidden");
 
       const assessment = assessmentFor(viewer, params["id"]);
+      classOf(viewer, assessment.subjectOfferingId);
       const learnerId = typeof params["learnerId"] === "string" ? params["learnerId"] : "";
       const key = request.headers.get("Idempotency-Key")?.trim() || null;
       const receipt = key ? JSON.stringify([tenantId, key]) : null;
@@ -183,7 +165,7 @@ export const m20Handlers = [
       }
       const input = parsed.data;
 
-      if (!rosterFor(assessment).some((row) => row.learnerId === learnerId)) {
+      if (!rosterOf(assessment).some((row) => row.learnerId === learnerId)) {
         throw new ApiFailure("invalid_request", [
           { path: "learnerId", message: "Outside the assessment roster" },
         ]);

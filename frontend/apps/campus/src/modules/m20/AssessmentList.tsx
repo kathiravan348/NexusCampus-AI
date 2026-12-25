@@ -1,37 +1,14 @@
-import type { Assessment, AssessmentKind, AssessmentStatus } from "@nexus/contracts";
-import {
-  SOURCE_LOCALE,
-  formatDate,
-  formatNumber,
-  isPseudoLocale,
-  useText,
-  type MessageKey,
-} from "@nexus/i18n";
+import type { Assessment, AssessmentStatus } from "@nexus/contracts";
+import { SOURCE_LOCALE, formatDate, formatNumber, isPseudoLocale, useText } from "@nexus/i18n";
 import { Badge, EmptyState, type BadgeProps } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
+import { KIND_LABELS, STATUS_LABELS } from "./labels";
 
 interface AssessmentListProps {
   assessments: readonly Assessment[];
   selectedId: string | null;
   onSelect: (id: string) => void;
 }
-
-const kindLabels: Record<AssessmentKind, MessageKey> = {
-  test: "m20.kind.test",
-  assignment: "m20.kind.assignment",
-  project: "m20.kind.project",
-  practical: "m20.kind.practical",
-  oral: "m20.kind.oral",
-  observation: "m20.kind.observation",
-};
-
-const statusLabels: Record<AssessmentStatus, MessageKey> = {
-  draft: "m20.status.draft",
-  open: "m20.status.open",
-  marking: "m20.status.marking",
-  moderated: "m20.status.moderated",
-  published: "m20.status.published",
-};
 
 const statusTones: Record<AssessmentStatus, NonNullable<BadgeProps["tone"]>> = {
   draft: "neutral",
@@ -72,10 +49,10 @@ export function AssessmentList({ assessments, selectedId, onSelect }: Assessment
               >
                 <span className="flex w-full flex-wrap items-center justify-between gap-2">
                   <span className="break-words font-semibold">{row.name}</span>
-                  <Badge tone={statusTones[row.status]}>{t(statusLabels[row.status])}</Badge>
+                  <Badge tone={statusTones[row.status]}>{t(STATUS_LABELS[row.status])}</Badge>
                 </span>
                 <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-body-sm text-text-secondary">
-                  <span>{t(kindLabels[row.kind])}</span>
+                  <span>{t(KIND_LABELS[row.kind])}</span>
                   <span>
                     {t("m20.assessments.maxMarks", {
                       max: formatNumber(row.maxMarks, safeLocale),

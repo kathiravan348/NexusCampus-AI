@@ -1,10 +1,12 @@
 """Frozen M20 gradebook wire shapes (`frontend/packages/contracts/src/assessment.ts`)."""
 
+from collections.abc import Iterable
 from datetime import date, datetime
 from decimal import Decimal
-from typing import Annotated, Literal, Self
+from typing import Annotated, Any, Literal, Self
 
 from pydantic import (
+    AfterValidator,
     BeforeValidator,
     ConfigDict,
     Field,
@@ -30,6 +32,9 @@ def _number(value: object) -> object:
 
 Number = Annotated[StrictFloat, BeforeValidator(_number)]
 Percent = Annotated[Number, Field(ge=0, le=100)]
+SchemeKind = Literal["percent", "letter", "gpa", "descriptor", "competency"]
+AssessmentKind = Literal["test", "assignment", "project", "practical", "oral", "observation"]
+AssessmentStatus = Literal["draft", "open", "marking", "moderated", "published"]
 RubricCode = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=20)]
 
 
@@ -53,23 +58,26 @@ class GradeBand(Contract):
         return self
 
 
+def bands_cover(bands: Iterable[tuple[float, float]]) -> bool:
+    previous = 0.0
+    for low, high in sorted(bands):
+        if low != previous:
+            return False
+        previous = high
+    return previous == 100
+
+
 class GradingSchemeOut(Record):
     institution_id: Id
     name: Name
-    kind: Literal["percent", "letter", "gpa", "descriptor", "competency"]
+    kind: SchemeKind
     bands: Annotated[list[GradeBand], Field(min_length=1, max_length=20)]
     created_at: datetime
     updated_at: datetime
 
     @model_validator(mode="after")
     def rules(self) -> Self:
-        ordered = sorted(self.bands, key=lambda band: (band.min_percent, band.max_percent))
-        previous = 0.0
-        for band in ordered:
-            if band.min_percent != previous:
-                raise ValueError("Grade bands must cover 0 to 100 without gaps or overlaps")
-            previous = band.max_percent
-        if previous != 100:
+        if not bands_cover((band.min_percent, band.max_percent) for band in self.bands):
             raise ValueError("Grade bands must cover 0 to 100 without gaps or overlaps")
         if self.updated_at < self.created_at:
             raise ValueError("updatedAt is before createdAt")
@@ -79,12 +87,12 @@ class GradingSchemeOut(Record):
 class AssessmentOut(Record):
     subject_offering_id: Id
     name: Name
-    kind: Literal["test", "assignment", "project", "practical", "oral", "observation"]
+    kind: AssessmentKind
     max_marks: Annotated[Number, Field(ge=1, le=1000)]
     weight_percent: Percent
     rubric_id: Id | None
     due_on: date | None
-    status: Literal["draft", "open", "marking", "moderated", "published"]
+    status: AssessmentStatus
     created_at: datetime
     updated_at: datetime
 
@@ -148,3 +156,93 @@ class MarkEntryOut(MarkFields, Record):
         if not halves(self.marks):
             raise ValueError("marks must be a multiple of 0.5")
         return self
+
+
+class GradingSchemeIn(Contract):
+    institution_id: Id
+    name: Name
+    kind: SchemeKind
+    bands: Annotated[list[GradeBand], Field(min_length=1, max_length=20)]
+
+
+def scheme_problems(raw: dict[str, Any]) -> list[tuple[str, str]]:
+    found: list[tuple[str, str]] = []
+    bands = raw["bands"]
+    if not bands_cover((band["minPercent"], band["maxPercent"]) for band in bands):
+        found.append(("bands", "Grade bands must cover 0 to 100 without gaps or overlaps"))
+    codes = [band["code"].strip().lower() for band in bands]
+    for at, code in enumerate(codes):
+        if code in codes[:at]:
+            found.append((f"bands.{at}.code", "Grade codes must differ"))
+    return found
+
+
+def _two_decimals(value: float) -> float:
+    if abs(value * 100 - round(value * 100)) > 1e-6:
+        raise ValueError("Use at most two decimals")
+    return value
+
+
+Weight = Annotated[Percent, AfterValidator(_two_decimals)]
+
+
+class AssessmentIn(Contract):
+    subject_offering_id: Id
+    name: Name
+    kind: AssessmentKind
+    max_marks: Annotated[Number, Field(ge=1, le=1000)]
+    weight_percent: Weight
+    rubric_id: Id | None
+    due_on: date | None
+
+    @field_validator("max_marks")
+    @classmethod
+    def half_marks(cls, value: float) -> float:
+        if not halves(value):
+            raise ValueError("maxMarks must be a multiple of 0.5")
+        return value
+
+
+class AssessmentStatusIn(Contract):
+    status: AssessmentStatus
+
+
+class AssessmentWeight(Contract):
+    assessment_id: Id
+    weight_percent: Weight
+
+
+class WeightsIn(Contract):
+    #: Grades appear only with a scheme.
+    grading_scheme_id: Id | None
+    weights: Annotated[list[AssessmentWeight], Field(min_length=1, max_length=100)]
+
+
+class WeightsSaveIn(WeightsIn):
+    #: How many learners the preview showed as changed.
+    changed: Annotated[StrictInt, Field(ge=0)]
+
+
+def weight_problems(raw: dict[str, Any]) -> list[tuple[str, str]]:
+    ids = [item["assessmentId"] for item in raw["weights"]]
+    return [] if len(set(ids)) == len(ids) else [("weights", "Give each assessment once")]
+
+
+class ResultOut(Contract):
+    """`percent` is null when nothing counts yet; `incomplete` when a paper has neither a mark nor an absence."""
+
+    percent: Percent | None
+    grade: str | None
+    incomplete: StrictBool
+
+
+class WeightsRow(Contract):
+    learner_id: Id
+    roll_number: str | None
+    before: ResultOut
+    after: ResultOut
+
+
+class WeightsOut(Contract):
+    rows: list[WeightsRow]
+    changed: Annotated[StrictInt, Field(ge=0)]

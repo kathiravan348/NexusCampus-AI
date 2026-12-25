@@ -92,7 +92,7 @@
 │     │                 modules/m17/ (AttendancePage, SessionList, RollCall, NEX-166),
 │     │                 modules/m18/ (FeesPage, InvoicesTab, PaymentsTab, PlansTab, RecordPaymentDialog, HeadsCard, HeadDialog, PlanDialog, PlanLines, PlanInstalments, ConcessionsCard, ConcessionDialog, EndConcessionDialog, InvoiceRunDialog, VoidInvoice, PaymentActions, RefundsCard, ReceiptPaper, NEX-167/806/807),
 │     │                 modules/m19/ (AccountingPage, AccountsTab, JournalTab, BudgetsTab, PostJournalDialog, AccountDialog, YearsTab, YearDialog, OpeningDialog, CloseYearDialog, NEX-168/808),
-│     │                 modules/m20/ (GradebookPage, AssessmentList, MarkSheet, NEX-169),
+│     │                 modules/m20/ (GradebookPage, AssessmentList, MarkSheet, AssessmentDialog, AssessmentSteps, SchemesCard, SchemeDialog, WeightsDialog, NEX-169/810),
 │     │                 modules/m21/ (ExamsPage, ScheduleTab, SeatingTab, TicketsTab, NEX-170),
 │     │                 modules/m22/ (ReportCardsPage, ReportCardList, ReportCardView, StatusDialog, NEX-171),
 │     │                 modules/m23/ (DocumentsPage, DocumentList, DocumentView, RevokeDialog, NEX-172),
@@ -156,3 +156,4 @@
 - NEX-807 · M18 invoices in `m18/billing.py`, refunds and receipts in `m18/refunds.py`, migration 0170, contracts `fee-work.ts`, services `m18Work.ts`, handlers `m18Billing.ts` and `m18Refunds.ts`.
 - NEX-808 · M19 `m19/{accounts,years,closing}.py`, migration 0171, contracts `financial-years.ts`, services `m19Years.ts`, handlers `m19Books.ts`, `m19Years.ts` and `m19Closing.ts`. Every writer of journal entries asks `may_book` first.
 - NEX-809 · M09 `m09/comparison.py` and `m18/billing.py` `opening_invoice`, handlers `m09Comparison.ts` and `m18Opening.ts`, campus `m09/{ComparisonCard.tsx,oldTotals.ts}`.
+- NEX-810 · M20 `m20/{setup,weights,results}.py`, handlers `m20Setup.ts`, `m20Results.ts`, `m20Roster.ts`, hooks `m20Setup.ts`, migration `0172_gradebook_setup`.
