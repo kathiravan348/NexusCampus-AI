@@ -6,6 +6,7 @@ from nexus.core.errors import ApiErrorEnvelope
 from nexus.core.events import DomainEvent
 from nexus.modules.m01.schemas import CalendarOut, CampusOut, GroupOut, InstitutionOut, LocaleSettings, TypeProfileOut
 from nexus.modules.m02.schemas import (
+    InvitedUserOut,
     PermissionOut,
     PersonOut,
     RoleAssignmentOut,
@@ -505,6 +506,7 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "Person": PersonOut,
     "RoleProfile": RoleProfileOut,
     "User": UserOut,
+    "InvitedUser": InvitedUserOut,
     "Session": SessionOut,
     "SsoProvider": SsoProviderOut,
     "Permission": PermissionOut,

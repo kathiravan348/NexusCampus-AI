@@ -15,7 +15,9 @@ import {
   SessionSchema,
   SsoProtocolSchema,
   SsoProviderSchema,
+  InvitedUserSchema,
   UserSchema,
+  type InvitedUser,
   pageSchema,
   type Role,
   type RoleAssignment,
@@ -27,6 +29,7 @@ import {
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 import { queryKeys } from "../keys";
+import { collectPages } from "../pages";
 import { useScopedQuery, useServices } from "../query";
 import { useSession } from "../session";
 
@@ -113,7 +116,7 @@ export function useMe() {
 
 export function usePeople() {
   return useScopedQuery(queryKeys.m02.people, (c, signal) =>
-    c.get("/people", PeoplePage, all, { signal }),
+    collectPages((page) => c.get("/people", PeoplePage, { ...all, page }, { signal })),
   );
 }
 
@@ -186,8 +189,8 @@ function useM02Mutation<TVars, TResult>(send: (vars: TVars) => Promise<TResult>)
 
 export function useInviteUser() {
   const { client } = useServices();
-  return useM02Mutation<InviteUserInput, User>((body) =>
-    client.send("POST", "/users/invite", body, UserSchema),
+  return useM02Mutation<InviteUserInput, InvitedUser>((body) =>
+    client.send("POST", "/users/invite", body, InvitedUserSchema),
   );
 }
 

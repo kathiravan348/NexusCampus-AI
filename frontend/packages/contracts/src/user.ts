@@ -31,6 +31,10 @@ export const UserSchema = z
   });
 export type User = z.infer<typeof UserSchema>;
 
+/** The answer to an invitation: `invitationSent` is false when the sign-in service could not send its e-mail. */
+export const InvitedUserSchema = UserSchema.safeExtend({ invitationSent: z.boolean() });
+export type InvitedUser = z.infer<typeof InvitedUserSchema>;
+
 export const AuthMethodSchema = z.enum(["password", "sso", "passkey"]);
 export type AuthMethod = z.infer<typeof AuthMethodSchema>;
 

@@ -100,14 +100,22 @@ export function ImportApply({ job }: { job: ImportJob }) {
             </p>
             {report.issues.length > 0 && (
               <>
-                <ul className="max-h-48 overflow-auto">
-                  {report.issues.map((i) => (
-                    <li key={i.rowNumber}>
-                      {t("m09.job.issueRow", { row: number(i.rowNumber) })} ·{" "}
-                      {isKnownMessageKey(i.messageKey) ? t(i.messageKey) : t("m09.check.invalid")}
-                    </li>
-                  ))}
-                </ul>
+                <div
+                  role="region"
+                  aria-label={t("m09.job.errorRows")}
+                  // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Keyboard access for scrollable list
+                  tabIndex={0}
+                  className="max-h-48 overflow-auto"
+                >
+                  <ul>
+                    {report.issues.map((i) => (
+                      <li key={i.rowNumber}>
+                        {t("m09.job.issueRow", { row: number(i.rowNumber) })} ·{" "}
+                        {isKnownMessageKey(i.messageKey) ? t(i.messageKey) : t("m09.check.invalid")}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
                 <p>{t("m09.check.retry")}</p>
                 <Button
                   variant="secondary"

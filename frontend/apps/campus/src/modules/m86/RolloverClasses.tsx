@@ -24,7 +24,13 @@ export function RolloverClasses({ data, classGroupId, onSelect }: Props) {
         {t("m86.classes.heading")}
       </h2>
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="overflow-x-auto rounded-lg border border-border-default bg-bg-surface">
+        <div
+          role="region"
+          aria-label={t("m86.classes.current")}
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Keyboard access for scrollable table
+          tabIndex={0}
+          className="overflow-x-auto rounded-lg border border-border-default bg-bg-surface"
+        >
           <table className="w-full text-body-sm">
             <caption className="p-2 text-start text-text-secondary">
               {t("m86.classes.current")}
@@ -57,7 +63,13 @@ export function RolloverClasses({ data, classGroupId, onSelect }: Props) {
             </tbody>
           </table>
         </div>
-        <div className="overflow-x-auto rounded-lg border border-border-default bg-bg-surface">
+        <div
+          role="region"
+          aria-label={t("m86.classes.next")}
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Keyboard access for scrollable table
+          tabIndex={0}
+          className="overflow-x-auto rounded-lg border border-border-default bg-bg-surface"
+        >
           <table className="w-full text-body-sm">
             <caption className="p-2 text-start text-text-secondary">
               {t("m86.classes.next")}

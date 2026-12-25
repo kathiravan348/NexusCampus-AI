@@ -1,0 +1,62 @@
+{{- /* Launch progress of the institutions on this cell, as counts and days, to Nexus Control (D326). */ -}}
+{{- if and .Values.control.url (not .Values.control.airGapped) }}
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "nexuscampus.fullname" . }}-agent
+  labels:
+    {{- include "nexuscampus.labels" . | nindent 4 }}
+    app.kubernetes.io/component: agent
+spec:
+  schedule: {{ .Values.agent.schedule | quote }}
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 600
+      template:
+        metadata:
+          labels:
+            {{- include "nexuscampus.labels" . | nindent 12 }}
+            {{- include "nexuscampus.selectorLabels" (merge (dict "component" "agent") .) | nindent 12 }}
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          {{- with .Values.images.pullSecrets }}
+          imagePullSecrets:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: agent
+              image: {{ include "nexuscampus.image" .Values.images.api | quote }}
+              imagePullPolicy: {{ .Values.images.pullPolicy }}
+              command:
+                - nexus-agent
+                - launch
+              env:
+                {{- include "nexuscampus.appEnv" . | nindent 16 }}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                runAsNonRoot: true
+                capabilities:
+                  drop:
+                    - ALL
+              resources:
+                {{- toYaml .Values.agent.resources | nindent 16 }}
+              volumeMounts:
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: tmp
+              emptyDir: {}
+{{- end }}

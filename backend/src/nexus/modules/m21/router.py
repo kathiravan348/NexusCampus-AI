@@ -9,6 +9,7 @@ from nexus.core.bodies import parse_body
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
+from nexus.modules.m15.places import learners_at
 from nexus.modules.m15.service import read_page
 from nexus.modules.m21 import prints, setup
 from nexus.modules.m21.models import Exam, ExamPaper, SeatAssignment
@@ -57,7 +58,7 @@ async def seats(paper_id: str, auth: Reader, page: Paging) -> Page[SeatAssignmen
     paper = await found(auth, ExamPaper, paper_id)
     query = (
         select(SeatAssignment)
-        .where(SeatAssignment.exam_paper_id == paper.id)
+        .where(SeatAssignment.exam_paper_id == paper.id, SeatAssignment.learner_id.in_(learners_at(auth, READ)))
         .order_by(SeatAssignment.list_order, SeatAssignment.id)
     )
     return await read_page(auth.ctx.db, query, SeatAssignmentOut, page)

@@ -14,6 +14,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiRequestError } from "../client";
 import { queryKeys, type KeyScope } from "../keys";
 import { idempotencyHeaders, useOutboxMutation } from "../mutation";
+import { collectPages } from "../pages";
 import { useScopedQuery } from "../query";
 import { useSession } from "../session";
 
@@ -23,15 +24,6 @@ const AssessmentPage = pageSchema(AssessmentSchema);
 const RubricPage = pageSchema(RubricSchema);
 const RosterPage = pageSchema(AttendanceRosterEntrySchema);
 const MarkEntryPage = pageSchema(MarkEntrySchema);
-
-async function collectPages<T>(fetchPage: (page: number) => Promise<Page<T>>) {
-  const first = await fetchPage(1);
-  const items = [...first.items];
-  for (let page = 2; page <= Math.ceil(first.total / first.pageSize); page++) {
-    items.push(...(await fetchPage(page)).items);
-  }
-  return { ...first, items };
-}
 
 export function useGradingSchemes() {
   return useScopedQuery(queryKeys.m20.gradingSchemes, (c, signal) =>

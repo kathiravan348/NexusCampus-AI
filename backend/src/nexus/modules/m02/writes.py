@@ -21,6 +21,7 @@ from nexus.modules.m02.granting import manages_account, may_define, may_give, ma
 from nexus.modules.m02.keycloak_admin import KeycloakAdmin
 from nexus.modules.m02.schemas import (
     AssignmentIn,
+    InvitedUserOut,
     InviteUserIn,
     RoleAssignmentOut,
     RoleIn,
@@ -68,8 +69,8 @@ async def _role(auth: Authorized, role_id: str, *, lock: bool = False) -> RoleOu
     return role
 
 
-@router.post("/users/invite", status_code=201, response_model=UserOut)
-async def invite(auth: UserManager, kc: Admin, body: JsonBody) -> UserOut:
+@router.post("/users/invite", status_code=201, response_model=InvitedUserOut)
+async def invite(auth: UserManager, kc: Admin, body: JsonBody) -> InvitedUserOut:
     data = parse_body(InviteUserIn, body)
     db, tenant = auth.ctx.db, auth.ctx.tenant.tenant_id
     email = data.email.strip().lower()
@@ -121,10 +122,10 @@ async def invite(auth: UserManager, kc: Admin, body: JsonBody) -> UserOut:
         correlation_id=user_id,
         payload={"userId": user_id},
     )
-    await kc.invite(tenant_id=tenant, email=email, legal_name=name)
+    account = await kc.invite(tenant_id=tenant, email=email, legal_name=name)
     user = await user_out(db, user_id)
     assert user is not None
-    return user
+    return InvitedUserOut(**user.model_dump(), invitation_sent=account.sent)
 
 
 @router.post("/users/{user_id}/staff-profile", status_code=201, response_model=RoleProfileOut)

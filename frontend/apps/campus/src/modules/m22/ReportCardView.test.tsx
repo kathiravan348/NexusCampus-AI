@@ -1,4 +1,4 @@
-import { LEARNER, TENANT, mockDb } from "@nexus/mocks";
+import { CAMPUS, LEARNER, TENANT, mockDb } from "@nexus/mocks";
 import { screen, within } from "@testing-library/react";
 import { expect, it } from "vitest";
 import { MODULES } from "../../app/modules";
@@ -15,6 +15,11 @@ it("shows grades, zero and missing marks, and remarks to read-only staff", async
   ];
   card.overallRemark = "End of term comment.";
   const teacher = persona(TENANT.riverside, "teacher");
+  // The record is of the south campus, so the reader teaches there.
+  mockDb.roleAssignments.find((row) => row.userId === teacher.userId)!.scope = {
+    kind: "campus",
+    targetId: CAMPUS.riversideSouth,
+  };
   renderApp(`/report-cards?card=${card.id}`, {
     as: teacher,
     modules: MODULES,

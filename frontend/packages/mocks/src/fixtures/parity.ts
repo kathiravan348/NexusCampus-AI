@@ -100,6 +100,7 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
   ["Person", C.PersonSchema, PEOPLE],
   ["RoleProfile", C.RoleProfileSchema, ROLE_PROFILES],
   ["User", C.UserSchema, USERS],
+  ["InvitedUser", C.InvitedUserSchema, USERS.map((row) => ({ ...row, invitationSent: true }))],
   ["Session", C.SessionSchema, SESSIONS],
   ["SsoProvider", C.SsoProviderSchema, SSO_PROVIDERS],
   ["Permission", C.PermissionSchema, PERMISSIONS],

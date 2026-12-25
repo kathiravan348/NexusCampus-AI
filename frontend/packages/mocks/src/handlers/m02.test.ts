@@ -3,6 +3,7 @@ import {
   RoleSchema,
   SessionSchema,
   SsoProviderSchema,
+  InvitedUserSchema,
   UserSchema,
   pageSchema,
 } from "@nexus/contracts";
@@ -70,7 +71,7 @@ describe("m02 write handlers", () => {
       scope: campusScope,
     });
     expect(res.status).toBe(201);
-    const user = UserSchema.parse(await res.json());
+    const user = InvitedUserSchema.parse(await res.json());
     expect(user.status).toBe("invited");
     expect(user.email).toBe("neha.kapoor@littlesteps.example.in");
     expect(mockDb.roleAssignments.some((a) => a.userId === user.id)).toBe(true);
@@ -141,7 +142,7 @@ describe("m02 write handlers", () => {
         { legalName: "Test Person", email, roleId: roleId(TENANT.littleSteps, role), scope },
         as,
       );
-    const made = UserSchema.parse(
+    const made = InvitedUserSchema.parse(
       await (await invite("campus.admin@example.org", "admin", campusScope)).json(),
     );
     mockDb.users.find((u) => u.id === made.id)!.status = "active";
@@ -221,7 +222,7 @@ describe("m02 write handlers", () => {
     );
     expect(await missing()).toEqual([]);
     const res = await call("POST", "/users/invite", { ...invite, email: "later@example.org" });
-    const user = UserSchema.parse(await res.json());
+    const user = InvitedUserSchema.parse(await res.json());
     expect(await missing()).toEqual(["later@example.org"]);
 
     const path = `/users/${user.id}/staff-profile`;

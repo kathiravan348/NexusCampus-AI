@@ -5,7 +5,7 @@ Authenticates as the `nexus-backend` service account (client credentials); its s
 """
 
 import logging
-from typing import Any, Protocol
+from typing import Any, NamedTuple, Protocol
 
 import httpx2
 
@@ -17,10 +17,16 @@ _FIRST_STEPS = ["VERIFY_EMAIL", "UPDATE_PASSWORD"]
 _INVITATION_SECONDS = 3 * 24 * 3600
 
 
+class Invited(NamedTuple):
+    id: str
+    #: False only when a new account did not get its e-mail.
+    sent: bool
+
+
 class KeycloakAdmin(Protocol):
     async def ensure_organization(self, *, tenant_id: str, name: str, domain: str) -> str: ...
 
-    async def invite(self, *, tenant_id: str, email: str, legal_name: str) -> str: ...
+    async def invite(self, *, tenant_id: str, email: str, legal_name: str) -> Invited: ...
 
     async def set_enabled(self, *, email: str, enabled: bool) -> None: ...
 
@@ -89,7 +95,7 @@ class HttpKeycloakAdmin:
         except httpx2.HTTPError as exc:
             raise ApiError(503, "internal", "The sign-in service is not reachable.") from exc
 
-    async def invite(self, *, tenant_id: str, email: str, legal_name: str) -> str:
+    async def invite(self, *, tenant_id: str, email: str, legal_name: str) -> Invited:
         try:
             headers = await self._headers()
             first, _, last = legal_name.partition(" ")
@@ -115,13 +121,13 @@ class HttpKeycloakAdmin:
             member = await self._http.post(f"{self._admin}/organizations/{org_id}/members", headers=headers, json=kc_id)
             if member.status_code not in (201, 204, 409):
                 raise ApiError(503, "internal", "The sign-in service could not link the account.")
-            if res.status_code == 201:  # never again for an account that exists
-                await self._send_invitation(headers, kc_id)
-            return kc_id
+            # Never again for an account that exists.
+            sent = res.status_code != 201 or await self._send_invitation(headers, kc_id)
+            return Invited(kc_id, sent)
         except httpx2.HTTPError as exc:
             raise ApiError(503, "internal", "The sign-in service is not reachable.") from exc
 
-    async def _send_invitation(self, headers: dict[str, str], kc_id: str) -> None:
+    async def _send_invitation(self, headers: dict[str, str], kc_id: str) -> bool:
         """The e-mail with the link to verify the address and choose a password. The account stays without it: an
         operator can set a mail server later and send it from Keycloak (deploy/compose/README.md)."""
         try:
@@ -136,6 +142,7 @@ class HttpKeycloakAdmin:
             sent = False
         if not sent:
             log.warning("invitation e-mail not sent: check the mail server of the sign-in service")
+        return sent
 
     async def set_enabled(self, *, email: str, enabled: bool) -> None:
         try:
@@ -195,6 +202,7 @@ class FakeKeycloakAdmin:
         self.enabled: dict[str, bool] = {}
         self.providers: dict[str, dict[str, Any]] = {}
         self.fail = False
+        self.mail = True
 
     async def ensure_organization(self, *, tenant_id: str, name: str, domain: str) -> str:
         if self.fail:
@@ -202,11 +210,11 @@ class FakeKeycloakAdmin:
         self.organizations.setdefault(tenant_id, {"name": name, "domain": domain})
         return f"org-{tenant_id}"
 
-    async def invite(self, *, tenant_id: str, email: str, legal_name: str) -> str:
+    async def invite(self, *, tenant_id: str, email: str, legal_name: str) -> Invited:
         if self.fail:
             raise ApiError(503, "internal", "The sign-in service is not reachable.")
         self.invited.append((tenant_id, email))
-        return f"kc-{email}"
+        return Invited(f"kc-{email}", self.mail)
 
     async def set_enabled(self, *, email: str, enabled: bool) -> None:
         if self.fail:

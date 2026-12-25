@@ -88,15 +88,9 @@
 | NEX-817 | Launch checklist (P15): counts and sign-off dates only reach Nexus Control — **SP** | done | Claude | 792, 799 | P15-001 |
 | NEX-818 | First-year test: an empty installation runs one full year, for each institution type | done | Claude | 786–817 | First acceptance test |
 | NEX-819 | Owner review build: walkthrough and feedback | done | Claude | 818 | — |
-| NEX-820 | Harden and release: offline, languages, accessibility, security, install, upgrade, guides — **SP** | in-progress | Claude | 819 | — |
+| NEX-820 | Harden and release: offline, languages, accessibility, security, install, upgrade, guides — **SP** | done | Claude | 819 | — |
 
-**For NEX-820 (found while building 813–818):**
-
-- After an update, an open tab shows the raw "Failed to fetch dynamically imported module" error: offer a reload instead.
-- Staff lists of report cards, marks and issued documents (M20–M22) are not narrowed to the place of the viewer.
-- `useLearnerNames` reads only the first 200 learners.
-- Cloud cells send launch progress only when `nexus-agent launch` is scheduled there.
-- Invitation e-mail: try it with a real mail server; without one the account exists, but the screen does not say so.
+All tasks are done. The release waits for the Owner: [`STAGE-8-RELEASE.md`](../../review/STAGE-8-RELEASE.md).
 
 ## Not in this stage
 - Bus, gate, journeys, live map and connectors (Stage 9); dashboards and cameras (Stage 10).

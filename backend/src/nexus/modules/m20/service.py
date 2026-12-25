@@ -19,6 +19,7 @@ from nexus.core.vault import key_name
 from nexus.modules.m01.places import in_places
 from nexus.modules.m13.models import Enrolment, Learner
 from nexus.modules.m15.models import ClassGroup, SubjectOffering
+from nexus.modules.m15.places import classes_at, offerings_at
 from nexus.modules.m17.schemas import RosterEntryOut
 from nexus.modules.m17.service import _natural, active_staff
 from nexus.modules.m18.service import family_learner_ids
@@ -46,9 +47,9 @@ def _bad(path: str, message: str) -> ApiError:
 
 async def assessment_page(auth: Authorized, page: PageQuery, class_group_id: str | None) -> Page[AssessmentOut]:
     db = auth.ctx.db
-    query = select(Assessment)
+    query = select(Assessment).where(Assessment.subject_offering_id.in_(offerings_at(auth, READ)))
     if class_group_id is not None:
-        if await db.scalar(select(ClassGroup.id).where(ClassGroup.id == class_group_id)) is None:
+        if await db.scalar(classes_at(auth, READ).where(ClassGroup.id == class_group_id)) is None:
             raise not_found()
         offerings = select(SubjectOffering.id).where(SubjectOffering.class_group_id == class_group_id)
         query = query.where(Assessment.subject_offering_id.in_(offerings))
@@ -60,7 +61,12 @@ async def assessment_page(auth: Authorized, page: PageQuery, class_group_id: str
 
 
 async def assessment_of(auth: Authorized, assessment_id: str) -> Assessment:
-    assessment = await auth.ctx.db.get(Assessment, assessment_id)
+    """For staff: an assessment of a class at a place of their own right."""
+    assessment = await auth.ctx.db.scalar(
+        select(Assessment).where(
+            Assessment.id == assessment_id, Assessment.subject_offering_id.in_(offerings_at(auth, READ))
+        )
+    )
     if assessment is None:
         raise not_found()
     return assessment
@@ -108,7 +114,7 @@ async def _entry_out(row: MarkEntry, cipher: FieldCipher, show_remark: bool) -> 
 async def mark_page(auth: Authorized, page: PageQuery, assessment_id: str, cipher: FieldCipher) -> Page[MarkEntryOut]:
     db = auth.ctx.db
     family = await family_learner_ids_for(auth)
-    assessment = await db.get(Assessment, assessment_id)
+    assessment = await (assessment_of(auth, assessment_id) if family is None else db.get(Assessment, assessment_id))
     if assessment is None or (family is not None and assessment.status != "published"):
         raise not_found()
     query = select(MarkEntry).where(MarkEntry.assessment_id == assessment.id)

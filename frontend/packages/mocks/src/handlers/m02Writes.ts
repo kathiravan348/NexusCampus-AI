@@ -3,6 +3,7 @@ import {
   RoleSchema,
   SessionSchema,
   SsoProviderSchema,
+  InvitedUserSchema,
   UserSchema,
   type Person,
   type Role,
@@ -105,7 +106,7 @@ export const m02WriteHandlers = [
       "scope",
       ...(input.personId ? ["personId"] : []),
     ]);
-    return created(user);
+    return created(InvitedUserSchema.parse({ ...user, invitationSent: true }));
   }),
 
   /** For an account made without a staff profile, such as the first administrator (NEX-786). */

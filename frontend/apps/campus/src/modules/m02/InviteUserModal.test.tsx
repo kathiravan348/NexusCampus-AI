@@ -1,5 +1,7 @@
 import { CAMPUS, TENANT, PERSON, mockDb, roleId } from "@nexus/mocks";
+import { server } from "@nexus/mocks/node";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 import { MODULES } from "../../app/modules";
 import { persona, renderApp } from "../../test/renderApp";
@@ -42,6 +44,26 @@ describe("InviteUserModal", () => {
     const detail = await screen.findByRole("dialog", { name: "Neha Kapoor" });
     await within(detail).findByText("Teacher", { selector: "p" });
     expect(within(detail).queryByText("Staff profile")).not.toBeInTheDocument();
+  });
+
+  it("says when the account was made but its e-mail was not sent", async () => {
+    server.use(
+      http.post("*/api/v1/users/invite", () => {
+        const user = mockDb.users.find((row) => row.tenantId === TENANT.littleSteps)!;
+        return HttpResponse.json({ ...user, invitationSent: false }, { status: 201 });
+      }),
+    );
+    const dialog = await openInvite();
+    fireEvent.change(within(dialog).getByLabelText(/Full name/), { target: { value: "No Mail" } });
+    fireEvent.change(within(dialog).getByLabelText(/Email/), {
+      target: { value: "no.mail@littlesteps.example.in" },
+    });
+    await choose(dialog, /Role/, roleId(TENANT.littleSteps, "teacher"));
+    await choose(dialog, /Applies to/, "campus");
+    await choose(dialog, /Where/, CAMPUS.littleSteps);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Send invitation" }));
+    expect(await screen.findByText("Person added, but the e-mail was not sent")).toBeVisible();
+    expect(screen.queryByText("Invitation sent.")).toBeNull();
   });
 
   it("needs a start date for staff and hides the staff fields for a guardian", async () => {

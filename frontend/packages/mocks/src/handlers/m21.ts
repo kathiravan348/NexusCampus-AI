@@ -18,6 +18,7 @@ import { familyLearnerIds, readLearnerFilter } from "./m18";
 import { paperRoster } from "./m21Check";
 import { m21PrintHandler } from "./m21Prints";
 import { m21SetupHandlers } from "./m21Setup";
+import { learnersAt } from "./places";
 import { API_BASE, found, get, list } from "./route";
 
 const M = { module: "M21" } as const;
@@ -139,27 +140,28 @@ export const m21Handlers = [
     const paper = found(
       ofTenant(mockDb.examPapers, tenantId).find((row) => row.id === ctx.params["id"]),
     );
+    const reach = learnersAt(ctx.viewer, READ);
     const seats = ofTenant(mockDb.seatAssignments, tenantId).filter(
-      (row) => row.examPaperId === paper.id,
+      (row) => row.examPaperId === paper.id && reach.has(row.learnerId),
     );
     return list(ctx, seats, pageSchema(SeatAssignmentSchema));
   }),
   get("/hall-tickets", M, (ctx) => {
     const { viewer } = ctx;
     const family = viewer.permissions.has(READ) ? null : familyLearnerIds(viewer);
-    const learnerId = readLearnerFilter(ctx, family);
+    const reach = family ?? learnersAt(viewer, READ);
+    const learnerId = readLearnerFilter(ctx, reach);
     const tickets = ofTenant(mockDb.hallTickets, viewer.tenantId).filter(
-      (row) =>
-        (family === null || family.has(row.learnerId)) &&
-        (learnerId === null || row.learnerId === learnerId),
+      (row) => reach.has(row.learnerId) && (learnerId === null || row.learnerId === learnerId),
     );
     return list(ctx, tickets, pageSchema(HallTicketSchema));
   }),
   get("/revaluation-requests", M, (ctx) => {
     const { viewer } = ctx;
     const family = viewer.permissions.has(READ) ? null : familyLearnerIds(viewer);
-    const requests = ofTenant(mockDb.revaluationRequests, viewer.tenantId).filter(
-      (row) => family === null || family.has(row.learnerId),
+    const reach = family ?? learnersAt(viewer, READ);
+    const requests = ofTenant(mockDb.revaluationRequests, viewer.tenantId).filter((row) =>
+      reach.has(row.learnerId),
     );
     return list(ctx, requests, pageSchema(RevaluationRequestSchema));
   }),

@@ -40,7 +40,13 @@ export function ItemStatistics({ testId }: ItemStatisticsProps) {
       ) : rows.length === 0 ? (
         <p className="text-body-sm text-text-secondary">{t("m33.stats.empty")}</p>
       ) : (
-        <div className="overflow-x-auto">
+        <div
+          role="region"
+          aria-label={t("m33.stats.caption")}
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Keyboard access for scrollable table
+          tabIndex={0}
+          className="overflow-x-auto"
+        >
           <table className="w-full border-collapse text-start text-body-sm">
             <caption className="caption-top pb-3 text-start text-body-sm text-text-secondary">
               {t("m33.stats.caption")}

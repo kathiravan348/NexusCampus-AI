@@ -25,6 +25,7 @@ import { familyLearnerIds } from "./m18";
 import { m20PaperHandler } from "./m20Papers";
 import { rosterFor } from "./m20Roster";
 import { classOf, m20SetupHandlers } from "./m20Setup";
+import { classesAt, offeringsAt } from "./places";
 import { API_BASE, found, get, list, param } from "./route";
 
 const M = { module: "M20" } as const;
@@ -45,6 +46,15 @@ function receiptStore(): Map<string, MarkEntry> {
 
 function assessmentFor(viewer: Viewer, id: unknown): Assessment {
   return found(ofTenant(mockDb.assessments, viewer.tenantId).find((row) => row.id === id));
+}
+
+/** For a reading staff member: only at a place of their own right. */
+function assessmentAt(viewer: Viewer, id: unknown): Assessment {
+  const assessment = assessmentFor(viewer, id);
+  if (!offeringsAt(viewer, READ).has(assessment.subjectOfferingId)) {
+    throw new ApiFailure("not_found");
+  }
+  return assessment;
 }
 
 const rosterOf = (assessment: Assessment) =>
@@ -77,10 +87,13 @@ export const m20Handlers = [
   get("/assessments", staff, (ctx) => {
     const { tenantId } = ctx.viewer;
     const classGroupId = param(ctx.url, "classGroupId");
-    const assessments = ofTenant(mockDb.assessments, tenantId);
+    const offerings = offeringsAt(ctx.viewer, READ);
+    const assessments = ofTenant(mockDb.assessments, tenantId).filter((row) =>
+      offerings.has(row.subjectOfferingId),
+    );
     if (classGroupId === null) return list(ctx, assessments, pageSchema(AssessmentSchema));
 
-    found(ofTenant(mockDb.classGroups, tenantId).find((row) => row.id === classGroupId));
+    if (!classesAt(ctx.viewer, READ).has(classGroupId)) throw new ApiFailure("not_found");
     const offeringIds = new Set(
       ofTenant(mockDb.subjectOfferings, tenantId)
         .filter((row) => row.classGroupId === classGroupId)
@@ -98,7 +111,7 @@ export const m20Handlers = [
   get("/assessments/:id/roster", staff, (ctx) =>
     list(
       ctx,
-      rosterOf(assessmentFor(ctx.viewer, ctx.params["id"])),
+      rosterOf(assessmentAt(ctx.viewer, ctx.params["id"])),
       pageSchema(AttendanceRosterEntrySchema),
     ),
   ),
@@ -110,6 +123,7 @@ export const m20Handlers = [
         (row) => row.id === ctx.params["id"] && (family === null || row.status === "published"),
       ),
     );
+    if (family === null) assessmentAt(viewer, assessment.id);
     const entries = ofTenant(mockDb.markEntries, viewer.tenantId)
       .filter(
         (row) =>

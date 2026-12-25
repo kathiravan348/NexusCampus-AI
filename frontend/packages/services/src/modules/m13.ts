@@ -15,6 +15,7 @@ import {
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Parser } from "../client";
 import { queryKeys } from "../keys";
+import { collectPages } from "../pages";
 import { useScopedQuery, useServices } from "../query";
 import { useSession } from "../session";
 
@@ -25,7 +26,7 @@ const LearnerDocumentPage = pageSchema(LearnerDocumentSchema);
 
 export function useLearners() {
   return useScopedQuery(queryKeys.m13.learners, (c, signal) =>
-    c.get("/learners", LearnerPage, all, { signal }),
+    collectPages((page) => c.get("/learners", LearnerPage, { ...all, page }, { signal })),
   );
 }
 

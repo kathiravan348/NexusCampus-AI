@@ -20816,6 +20816,10 @@
     "valid": true
   },
   {
+    "text": "Person added, but the e-mail was not sent",
+    "valid": true
+  },
+  {
     "text": "Person on record",
     "valid": true
   },
@@ -27720,6 +27724,10 @@
     "valid": true
   },
   {
+    "text": "The app may have been updated. Reload to continue. If this happens again, check your internet connection.",
+    "valid": true
+  },
+  {
     "text": "The assigned rooms do not have enough seats.",
     "valid": true
   },
@@ -28384,6 +28392,10 @@
     "valid": true
   },
   {
+    "text": "They cannot sign in yet. Ask the person who runs your installation to check the mail server.",
+    "valid": true
+  },
+  {
     "text": "This AI suggestion has already been decided. Refresh to see the decision.",
     "valid": true
   },
@@ -28821,6 +28833,10 @@
   },
   {
     "text": "This pack cannot be recorded for this learner (not on sale, or a second trial).",
+    "valid": true
+  },
+  {
+    "text": "This page did not open",
     "valid": true
   },
   {
@@ -42629,6 +42645,10 @@
   },
   {
     "text": "ऐप ID:",
+    "valid": true
+  },
+  {
+    "text": "ऐप अपडेट हुआ हो सकता है। जारी रखने के लिए फिर से लोड करें। फिर भी ऐसा हो, तो अपना इंटरनेट कनेक्शन जाँचें।",
     "valid": true
   },
   {
@@ -57436,6 +57456,10 @@
     "valid": true
   },
   {
+    "text": "यह पृष्ठ नहीं खुला",
+    "valid": true
+  },
+  {
     "text": "यह पृष्ठ मौजूद नहीं है, या अभी ऑनलाइन नहीं है।",
     "valid": true
   },
@@ -60188,6 +60212,10 @@
     "valid": true
   },
   {
+    "text": "वे अभी साइन इन नहीं कर सकते। आपका इंस्टॉलेशन चलाने वाले व्यक्ति से मेल सर्वर जाँचने को कहें।",
+    "valid": true
+  },
+  {
     "text": "वे कौन से क्षेत्र देख सकते हैं",
     "valid": true
   },
@@ -60585,6 +60613,10 @@
   },
   {
     "text": "व्यक्ति चुनें",
+    "valid": true
+  },
+  {
+    "text": "व्यक्ति जोड़ा गया, लेकिन ईमेल नहीं भेजा गया",
     "valid": true
   },
   {
@@ -67660,6 +67692,10 @@
     "valid": true
   },
   {
+    "text": "அவர் இன்னும் உள்நுழைய முடியாது. உங்கள் நிறுவலை நிர்வகிப்பவரிடம் மின்னஞ்சல் சேவையகத்தைச் சரிபார்க்கச் சொல்லுங்கள்.",
+    "valid": true
+  },
+  {
     "text": "அவர்கள் செய்தவை",
     "valid": true
   },
@@ -70693,6 +70729,10 @@
   },
   {
     "text": "இந்தப் பக்கம் இல்லை, அல்லது இப்போது இணையத்தில் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பக்கம் திறக்கவில்லை",
     "valid": true
   },
   {
@@ -79456,6 +79496,10 @@
     "valid": true
   },
   {
+    "text": "செயலி புதுப்பிக்கப்பட்டிருக்கலாம். தொடர மீண்டும் ஏற்றவும். மீண்டும் இப்படி நடந்தால், உங்கள் இணைய இணைப்பைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "செயலி வெளியீடுகளைச் சமர்ப்பிக்க",
     "valid": true
   },
@@ -83233,6 +83277,10 @@
   },
   {
     "text": "நபர்",
+    "valid": true
+  },
+  {
+    "text": "நபர் சேர்க்கப்பட்டார், ஆனால் மின்னஞ்சல் அனுப்பப்படவில்லை",
     "valid": true
   },
   {

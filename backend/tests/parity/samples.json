@@ -6037,6 +6037,720 @@
       ]
     },
     {
+      "contract": "InvitedUser",
+      "samples": [
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "usr-ls-arjun",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-arjun",
+            "email": "arjun.mehta@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": false,
+            "passkeyCount": 0,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "usr-ls-sunita",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-sunita",
+            "email": "sunita.rao@family.test",
+            "status": "active",
+            "mfaEnabled": false,
+            "passkeyCount": 0,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true,
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": null,
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": 12345,
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": null,
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": 12345,
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": null,
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": 12345,
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": null,
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": 12345,
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": null,
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": 12345,
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": null,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": "yes",
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": null,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": "12345",
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": null,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": "yes",
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": null,
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": 12345,
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": null,
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": 12345,
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": null,
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": 12345,
+            "invitationSent": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "usr-ls-priya",
+            "tenantId": "ten-ls",
+            "personId": "per-ls-priya",
+            "email": "priya.raman@littlesteps.example.edu",
+            "status": "active",
+            "mfaEnabled": true,
+            "passkeyCount": 1,
+            "ssoOnly": false,
+            "lastSignInAt": "2026-09-14T07:45:00Z",
+            "createdAt": "2026-01-15T09:00:00Z",
+            "updatedAt": "2026-08-20T10:30:00Z",
+            "invitationSent": "yes"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "Session",
       "samples": [
         {
