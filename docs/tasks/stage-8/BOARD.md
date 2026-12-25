@@ -90,6 +90,14 @@
 | NEX-819 | Owner review build: walkthrough and feedback | draft | — | 818 | — |
 | NEX-820 | Harden and release: offline, languages, accessibility, security, install, upgrade, guides — **SP** | draft | — | 819 | — |
 
+**For NEX-820 (found while building 813–818):**
+
+- After an update, an open tab shows the raw "Failed to fetch dynamically imported module" error: offer a reload instead.
+- Staff lists of report cards, marks and issued documents (M20–M22) are not narrowed to the place of the viewer.
+- `useLearnerNames` reads only the first 200 learners.
+- Cloud cells send launch progress only when `nexus-agent launch` is scheduled there.
+- Invitation e-mail: try it with a real mail server; without one the account exists, but the screen does not say so.
+
 ## Not in this stage
 - Bus, gate, journeys, live map and connectors (Stage 9); dashboards and cameras (Stage 10).
 - Exception requests beyond the approvals each module already has; online payments; live AI; leave requests and notices from the P1 list.
