@@ -109,7 +109,7 @@ export function GoLiveCard({ institution, online }: GoLiveCardProps) {
                     )}
                   </Badge>
                   {!done && to && (
-                    <Link to={to} className="font-medium text-text-link underline">
+                    <Link to={to} className="font-medium text-text-primary underline">
                       {t("m01.goLive.open")}
                     </Link>
                   )}

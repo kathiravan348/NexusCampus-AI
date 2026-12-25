@@ -76,7 +76,7 @@ def test_gate_and_overdue(client: TestClient, kc: FakeKeycloak, hostel_db: Engin
                 "INSERT INTO guardian_relationships (id, tenant_id, guardian_person_id, learner_person_id, kind, "
                 "parental_responsibility, lives_with_learner, contact_priority, pickup_right, effective_from, "
                 "created_at, updated_at) SELECT 'gate-test-guardian', :t, rp.person_id, l.person_id, 'parent', "
-                "true, true, 1, 'allowed', current_date, now(), now() FROM role_profiles rp JOIN learners l "
+                "true, true, 1, 'allowed', current_date-1, now(), now() FROM role_profiles rp JOIN learners l "
                 "ON l.id=:learner WHERE rp.id=:staff"
             ),
             seed,
@@ -87,7 +87,7 @@ def test_gate_and_overdue(client: TestClient, kc: FakeKeycloak, hostel_db: Engin
                 "parental_responsibility, lives_with_learner, contact_priority, pickup_right, effective_from, "
                 "created_at, updated_at) SELECT 'gate-test-other-guardian', rp.tenant_id, rp.person_id, "
                 "l.person_id, 'parent', "
-                "true, true, 2, 'allowed', current_date, now(), now() FROM role_profiles rp JOIN learners l "
+                "true, true, 2, 'allowed', current_date-1, now(), now() FROM role_profiles rp JOIN learners l "
                 "ON l.id=:learner WHERE rp.tenant_id=:t AND rp.person_id<>l.person_id "
                 "AND rp.person_id<>(SELECT person_id FROM role_profiles WHERE id=:staff) ORDER BY rp.id LIMIT 1"
             ),
@@ -190,7 +190,13 @@ def test_gate_and_overdue(client: TestClient, kc: FakeKeycloak, hostel_db: Engin
                 "ON w.staff_profile_id=rp.id JOIN hostel_rooms r ON r.block_id=w.block_id "
                 "JOIN bed_allocations b ON b.room_id=r.id WHERE b.learner_id=:learner AND b.status='active' "
                 "UNION SELECT g.guardian_person_id FROM guardian_relationships g JOIN learners l "
-                "ON l.person_id=g.learner_person_id WHERE l.id=:learner"
+                "ON l.person_id=g.learner_person_id JOIN institutions i ON i.id=l.institution_id WHERE l.id=:learner "
+                "AND (now() AT TIME ZONE i.time_zone)::date BETWEEN g.effective_from "
+                "AND coalesce(g.effective_to,'infinity') "
+                "UNION SELECT x.guardian_person_id FROM guardian_links x JOIN learners l "
+                "ON l.person_id=x.learner_person_id WHERE l.id=:learner AND NOT EXISTS (SELECT 1 "
+                "FROM guardian_relationships r WHERE r.guardian_person_id=x.guardian_person_id "
+                "AND r.learner_person_id=x.learner_person_id)"
             ),
             {"learner": ids["learner"]},
         ).all()

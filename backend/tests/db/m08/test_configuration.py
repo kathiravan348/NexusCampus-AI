@@ -263,8 +263,18 @@ def test_models_policies_and_privileges(test_db: DbUrls) -> None:
                 {"name": name},
             ).one()
             assert tuple(state) == (True, True)
-            policy = conn.scalar(text("SELECT policyname FROM pg_policies WHERE tablename = :name"), {"name": name})
-            assert policy == "tenant_isolation"
+            policies: dict[str, str] = dict(
+                conn.execute(
+                    text("SELECT policyname,permissive FROM pg_policies WHERE tablename=:name"), {"name": name}
+                ).all()
+            )
+            expected = {"tenant_isolation": "PERMISSIVE"}
+            if model is FormDefinition:
+                expected["admissions_form_only"] = "RESTRICTIVE"
+                assert conn.scalar(
+                    text("SELECT has_column_privilege('nexus_app','form_definitions','entity','INSERT')")
+                )
+            assert policies == expected
             for privilege in ("SELECT", "INSERT", "UPDATE", "DELETE"):
                 granted = conn.scalar(
                     text("SELECT has_table_privilege('nexus_app', :name, :privilege)"),
