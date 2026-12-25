@@ -1186,6 +1186,73 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
     ],
   ],
   [
+    "TripStaysView",
+    C.TripStaysViewSchema,
+    [
+      {
+        tripId: "trip-sample",
+        tripVersion: 1,
+        overnight: true,
+        timeZone: "Asia/Kolkata",
+        canManage: true,
+        rooms: [
+          {
+            id: "room-1",
+            position: 0,
+            stayPlace: "Hill Lodge",
+            label: "Room 101",
+            beds: 4,
+            occupantKind: "learner",
+          },
+        ],
+        nights: [
+          {
+            night: "2026-12-21",
+            dutyStaff: [{ staffProfileId: "rp-1", name: "Elena Ruiz" }],
+            hasDuty: true,
+            canCheck: true,
+            rooms: [
+              {
+                roomId: "room-1",
+                stayPlace: "Hill Lodge",
+                label: "Room 101",
+                beds: 4,
+                occupantKind: "learner",
+                occupants: [{ personKind: "learner", personRefId: "lrn-1", name: "Mia Patel" }],
+              },
+            ],
+            unassignedLearners: [],
+            nightCheck: {
+              checkpointId: "cp-night-1",
+              kind: "night_check",
+              expectedCount: 1,
+              confirmedCount: 1,
+              missingCount: 0,
+              cleared: true,
+              roomCounts: [
+                {
+                  roomId: "room-1",
+                  stayPlace: "Hill Lodge",
+                  label: "Room 101",
+                  occupantKind: "learner",
+                  expectedCount: 1,
+                  confirmedCount: 1,
+                  missingCount: 0,
+                },
+              ],
+              unassignedExpected: 0,
+              unassignedConfirmed: 0,
+            },
+            morningCheck: null,
+          },
+        ],
+        nightsWithoutDuty: [],
+        uncheckedCount: 1,
+        changeReasons: ["rebalance", "supervision", "maintenance", "family_request", "other"],
+      },
+    ],
+  ],
+  [
     "TripGroupsView",
     C.TripGroupsViewSchema,
     [

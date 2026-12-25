@@ -4060,6 +4060,10 @@
     "valid": true
   },
   {
+    "text": "Assign or move room",
+    "valid": true
+  },
+  {
     "text": "Assign replacement",
     "valid": true
   },
@@ -11992,6 +11996,10 @@
     "valid": true
   },
   {
+    "text": "Family request",
+    "valid": true
+  },
+  {
     "text": "Fast",
     "valid": true
   },
@@ -12589,6 +12597,10 @@
   },
   {
     "text": "From date (optional)",
+    "valid": true
+  },
+  {
+    "text": "From night",
     "valid": true
   },
   {
@@ -16856,6 +16868,10 @@
     "valid": true
   },
   {
+    "text": "Morning check",
+    "valid": true
+  },
+  {
     "text": "Morning session",
     "valid": true
   },
@@ -17484,6 +17500,18 @@
     "valid": true
   },
   {
+    "text": "Night and morning checks",
+    "valid": true
+  },
+  {
+    "text": "Night check",
+    "valid": true
+  },
+  {
+    "text": "Night duty staff",
+    "valid": true
+  },
+  {
     "text": "No",
     "valid": true
   },
@@ -17997,6 +18025,10 @@
   },
   {
     "text": "No due date",
+    "valid": true
+  },
+  {
+    "text": "No duty staff",
     "valid": true
   },
   {
@@ -18769,6 +18801,10 @@
   },
   {
     "text": "No room — describe the place",
+    "valid": true
+  },
+  {
+    "text": "No rooms planned yet.",
     "valid": true
   },
   {
@@ -19884,6 +19920,10 @@
     "valid": true
   },
   {
+    "text": "Only night duty staff, the trip leader or managers can record this check.",
+    "valid": true
+  },
+  {
     "text": "Only row numbers, column names and issue types are shown — never cell values.",
     "valid": true
   },
@@ -20300,6 +20340,10 @@
     "valid": true
   },
   {
+    "text": "Other operational reason",
+    "valid": true
+  },
+  {
     "text": "Other plan",
     "valid": true
   },
@@ -20437,6 +20481,10 @@
   },
   {
     "text": "Overnight",
+    "valid": true
+  },
+  {
+    "text": "Overnight stays",
     "valid": true
   },
   {
@@ -21836,6 +21884,10 @@
     "valid": true
   },
   {
+    "text": "Print room list",
+    "valid": true
+  },
+  {
     "text": "Print this report?",
     "valid": true
   },
@@ -22613,6 +22665,10 @@
   },
   {
     "text": "Reason for rejection: {note}",
+    "valid": true
+  },
+  {
+    "text": "Reason for room change",
     "valid": true
   },
   {
@@ -24664,7 +24720,27 @@
     "valid": true
   },
   {
+    "text": "Room assignment saved.",
+    "valid": true
+  },
+  {
+    "text": "Room balance",
+    "valid": true
+  },
+  {
     "text": "Room bookings",
+    "valid": true
+  },
+  {
+    "text": "Room for",
+    "valid": true
+  },
+  {
+    "text": "Room list · {night}",
+    "valid": true
+  },
+  {
+    "text": "Room maintenance",
     "valid": true
   },
   {
@@ -24717,6 +24793,14 @@
   },
   {
     "text": "Rooms and invigilators are needed until {time}, because of approved extra time.",
+    "valid": true
+  },
+  {
+    "text": "Rooms and night duty",
+    "valid": true
+  },
+  {
+    "text": "Rooms and night duty saved.",
     "valid": true
   },
   {
@@ -26152,6 +26236,10 @@
     "valid": true
   },
   {
+    "text": "Set up rooms and duty",
+    "valid": true
+  },
+  {
     "text": "Set up trip buses and groups",
     "valid": true
   },
@@ -27164,6 +27252,10 @@
     "valid": true
   },
   {
+    "text": "Stay place",
+    "valid": true
+  },
+  {
     "text": "Step-parent",
     "valid": true
   },
@@ -27625,6 +27717,10 @@
   },
   {
     "text": "Supervise an assigned attendance reader",
+    "valid": true
+  },
+  {
+    "text": "Supervision cover",
     "valid": true
   },
   {
@@ -33256,6 +33352,18 @@
     "valid": true
   },
   {
+    "text": "{confirmed} / {expected} present · {missing} missing",
+    "valid": true
+  },
+  {
+    "text": "{confirmed} / {expected} उपस्थित · {missing} अनुपस्थित",
+    "valid": true
+  },
+  {
+    "text": "{confirmed} / {expected} உள்ளனர் · {missing} இல்லை",
+    "valid": true
+  },
+  {
     "text": "{count, number}",
     "valid": true
   },
@@ -33452,6 +33560,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# check not done} other {# checks not done}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# conflict} other {# conflicts}}",
     "valid": true
   },
@@ -33512,6 +33624,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# learner has no room} other {# learners have no room}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# learner} other {# learners}}",
     "valid": true
   },
@@ -33525,6 +33641,10 @@
   },
   {
     "text": "{count, plural, one {# lost} other {# lost}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# night has no duty staff} other {# nights have no duty staff}}",
     "valid": true
   },
   {
@@ -33756,6 +33876,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# जांच बाकी} other {# जांचें बाकी}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# जोड़ा गया} other {# जोड़े गए}}",
     "valid": true
   },
@@ -33856,6 +33980,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# रात में कोई ड्यूटी स्टाफ नहीं} other {# रातों में कोई ड्यूटी स्टाफ नहीं}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# वस्तु शामिल} other {# वस्तुएँ शामिल}}",
     "valid": true
   },
@@ -33881,6 +34009,10 @@
   },
   {
     "text": "{count, plural, one {# व्यक्ति} other {# लोग}} अभी तक उपस्थित पुष्ट नहीं हुए हैं।",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# शिक्षार्थी को कमरा नहीं मिला} other {# शिक्षार्थियों को कमरा नहीं मिला}}",
     "valid": true
   },
   {
@@ -33940,6 +34072,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# இரவில் பணி பணியாளர் இல்லை} other {# இரவுகளில் பணி பணியாளர் இல்லை}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# இருக்கை} other {# இருக்கைகள்}}",
     "valid": true
   },
@@ -33993,6 +34129,10 @@
   },
   {
     "text": "{count, plural, one {# கோரிக்கை காத்திருக்கிறது} other {# கோரிக்கைகள் காத்திருக்கின்றன}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# சரிபார்ப்பு முடிவடையவில்லை} other {# சரிபார்ப்புகள் முடிவடையவில்லை}}",
     "valid": true
   },
   {
@@ -34113,6 +34253,10 @@
   },
   {
     "text": "{count, plural, one {# மதிப்பீட்டின் மதிப்பெண்கள் இன்னும் மாறலாம்.} other {# மதிப்பீடுகளின் மதிப்பெண்கள் இன்னும் மாறலாம்.}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# மாணவருக்கு அறை இல்லை} other {# மாணவர்களுக்கு அறை இல்லை}}",
     "valid": true
   },
   {
@@ -36980,6 +37124,18 @@
     "valid": true
   },
   {
+    "text": "{used} / {beds} beds",
+    "valid": true
+  },
+  {
+    "text": "{used} / {beds} बिस्तर",
+    "valid": true
+  },
+  {
+    "text": "{used} / {beds} படுக்கைகள்",
+    "valid": true
+  },
+  {
     "text": "{used} of {cap}",
     "valid": true
   },
@@ -38184,6 +38340,10 @@
     "valid": true
   },
   {
+    "text": "अन्य परिचालन कारण",
+    "valid": true
+  },
+  {
     "text": "अन्य योजना",
     "valid": true
   },
@@ -38741,6 +38901,10 @@
   },
   {
     "text": "अभी कोई कक्षा नहीं",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई कमरा तय नहीं किया गया।",
     "valid": true
   },
   {
@@ -44216,6 +44380,18 @@
     "valid": true
   },
   {
+    "text": "कमरा आवंटन सहेजा गया।",
+    "valid": true
+  },
+  {
+    "text": "कमरा आवंटित करें या बदलें",
+    "valid": true
+  },
+  {
+    "text": "कमरा किसके लिए",
+    "valid": true
+  },
+  {
     "text": "कमरा जोड़ा गया",
     "valid": true
   },
@@ -44225,6 +44401,14 @@
   },
   {
     "text": "कमरा दूसरों के लिए खाली हो जाएगा। इसे वापस नहीं किया जा सकता।",
+    "valid": true
+  },
+  {
+    "text": "कमरा बदलने का कारण",
+    "valid": true
+  },
+  {
+    "text": "कमरा रखरखाव",
     "valid": true
   },
   {
@@ -44240,11 +44424,35 @@
     "valid": true
   },
   {
+    "text": "कमरा संतुलन",
+    "valid": true
+  },
+  {
     "text": "कमरा सहेजें",
     "valid": true
   },
   {
+    "text": "कमरा सूची · {night}",
+    "valid": true
+  },
+  {
+    "text": "कमरा सूची प्रिंट करें",
+    "valid": true
+  },
+  {
     "text": "कमरे",
+    "valid": true
+  },
+  {
+    "text": "कमरे और ड्यूटी तय करें",
+    "valid": true
+  },
+  {
+    "text": "कमरे और रात्रि ड्यूटी",
+    "valid": true
+  },
+  {
+    "text": "कमरे और रात्रि ड्यूटी सहेजे गए।",
     "valid": true
   },
   {
@@ -45040,6 +45248,10 @@
     "valid": true
   },
   {
+    "text": "किस रात से",
+    "valid": true
+  },
+  {
     "text": "किस वर्ष में",
     "valid": true
   },
@@ -45465,6 +45677,10 @@
   },
   {
     "text": "केवल रद्द की गई यात्रा का भुगतान लौटाया जा सकता है — रीफ़्रेश करके फिर से कोशिश करें",
+    "valid": true
+  },
+  {
+    "text": "केवल रात्रि ड्यूटी स्टाफ, यात्रा प्रमुख या प्रबंधक ही यह जांच दर्ज कर सकते हैं।",
     "valid": true
   },
   {
@@ -49100,6 +49316,10 @@
     "valid": true
   },
   {
+    "text": "ठहरने का स्थान",
+    "valid": true
+  },
+  {
     "text": "ठीक 4 अंक दर्ज करें",
     "valid": true
   },
@@ -49405,6 +49625,10 @@
   },
   {
     "text": "ड्यूटी समाप्त करें",
+    "valid": true
+  },
+  {
+    "text": "ड्यूटी स्टाफ नहीं",
     "valid": true
   },
   {
@@ -50948,6 +51172,10 @@
     "valid": true
   },
   {
+    "text": "निगरानी व्यवस्था",
+    "valid": true
+  },
+  {
     "text": "निगरानी सत्र लोड नहीं हो सके।",
     "valid": true
   },
@@ -51893,6 +52121,10 @@
   },
   {
     "text": "परिवार",
+    "valid": true
+  },
+  {
+    "text": "परिवार का अनुरोध",
     "valid": true
   },
   {
@@ -54601,6 +54833,10 @@
   },
   {
     "text": "प्रातः",
+    "valid": true
+  },
+  {
+    "text": "प्रातः जांच",
     "valid": true
   },
   {
@@ -59604,11 +59840,31 @@
     "valid": true
   },
   {
+    "text": "रात",
+    "valid": true
+  },
+  {
     "text": "रात का भोजन",
     "valid": true
   },
   {
     "text": "रात्रि",
+    "valid": true
+  },
+  {
+    "text": "रात्रि और प्रातः जांच",
+    "valid": true
+  },
+  {
+    "text": "रात्रि जांच",
+    "valid": true
+  },
+  {
+    "text": "रात्रि ड्यूटी स्टाफ",
+    "valid": true
+  },
+  {
+    "text": "रात्रि प्रवास",
     "valid": true
   },
   {
@@ -68608,6 +68864,22 @@
     "valid": true
   },
   {
+    "text": "அறை ஒதுக்கீடு சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "அறை ஒதுக்கு அல்லது மாற்று",
+    "valid": true
+  },
+  {
+    "text": "அறை சமநிலை",
+    "valid": true
+  },
+  {
+    "text": "அறை சேமி",
+    "valid": true
+  },
+  {
     "text": "அறை சேர்",
     "valid": true
   },
@@ -68616,11 +68888,27 @@
     "valid": true
   },
   {
+    "text": "அறை பட்டியலை அச்சிடு",
+    "valid": true
+  },
+  {
+    "text": "அறை பட்டியல் · {night}",
+    "valid": true
+  },
+  {
+    "text": "அறை பராமரிப்பு",
+    "valid": true
+  },
+  {
     "text": "அறை புதுப்பிக்கப்பட்டது",
     "valid": true
   },
   {
     "text": "அறை மற்றவர்களுக்குக் கிடைக்கும். இதைத் திரும்பப் பெற முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "அறை மாற்றக் காரணம்",
     "valid": true
   },
   {
@@ -68653,6 +68941,18 @@
   },
   {
     "text": "அறைகள் & மணிகள்",
+    "valid": true
+  },
+  {
+    "text": "அறைகள் மற்றும் இரவு பணி",
+    "valid": true
+  },
+  {
+    "text": "அறைகள் மற்றும் இரவு பணி சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "அறைகள் மற்றும் பணி அமை",
     "valid": true
   },
   {
@@ -72384,6 +72684,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் அறைகள் திட்டமிடப்படவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இன்னும் அலகுகள் இல்லை",
     "valid": true
   },
@@ -73096,7 +73400,27 @@
     "valid": true
   },
   {
+    "text": "இரவு சரிபார்ப்பு",
+    "valid": true
+  },
+  {
+    "text": "இரவு தங்குமிடம்",
+    "valid": true
+  },
+  {
     "text": "இரவு தங்கும் பயணம்",
+    "valid": true
+  },
+  {
+    "text": "இரவு பணி பணியாளர்கள்",
+    "valid": true
+  },
+  {
+    "text": "இரவு பணி பணியாளர்கள், பயணத் தலைவர் அல்லது மேலாளர்கள் மட்டுமே இந்தச் சரிபார்ப்பை பதிவு செய்ய முடியும்.",
+    "valid": true
+  },
+  {
+    "text": "இரவு மற்றும் காலை சரிபார்ப்புகள்",
     "valid": true
   },
   {
@@ -77280,6 +77604,10 @@
     "valid": true
   },
   {
+    "text": "கண்காணிப்பு ஏற்பாடு",
+    "valid": true
+  },
+  {
     "text": "கண்காணிப்பு மதிப்பாய்வு",
     "valid": true
   },
@@ -78384,6 +78712,10 @@
     "valid": true
   },
   {
+    "text": "காலை சரிபார்ப்பு",
+    "valid": true
+  },
+  {
     "text": "கி.",
     "valid": true
   },
@@ -78505,6 +78837,10 @@
   },
   {
     "text": "குடும்ப முகப்பை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "குடும்பக் கோரிக்கை",
     "valid": true
   },
   {
@@ -84276,6 +84612,10 @@
     "valid": true
   },
   {
+    "text": "தொடங்கும் இரவு",
+    "valid": true
+  },
+  {
     "text": "தொடங்கும் தேதி",
     "valid": true
   },
@@ -87144,6 +87484,10 @@
     "valid": true
   },
   {
+    "text": "பணி பணியாளர் இல்லை",
+    "valid": true
+  },
+  {
     "text": "பணி முடிந்ததாகப் பதிவு இல்லை",
     "valid": true
   },
@@ -89505,6 +89849,10 @@
   },
   {
     "text": "பிற திட்டம்",
+    "valid": true
+  },
+  {
+    "text": "பிற நிர்வாகக் காரணம்",
     "valid": true
   },
   {
@@ -93517,6 +93865,10 @@
   },
   {
     "text": "யாருக்கான அட்டைகள்",
+    "valid": true
+  },
+  {
+    "text": "யாருக்கான அறை",
     "valid": true
   },
   {

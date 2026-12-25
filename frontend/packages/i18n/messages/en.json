@@ -35415,6 +35415,158 @@
     "message": "Student leader mark confirmed.",
     "description": "Status notice after bus staff confirm a student bus leader's provisional mark (M66)"
   },
+  "m66.journey.kind.nightCheck": {
+    "message": "Night check",
+    "description": "Checkpoint kind label for an overnight night room check (M66)"
+  },
+  "m66.journey.kind.morningCheck": {
+    "message": "Morning check",
+    "description": "Checkpoint kind label for an overnight morning room check (M66)"
+  },
+  "m66.stays.heading": {
+    "message": "Overnight stays",
+    "description": "Heading for the overnight room list, night duty and checks section on a trip (M66)"
+  },
+  "m66.stays.planButton": {
+    "message": "Set up rooms and duty",
+    "description": "Button to open the rooms and night duty planning dialog (M66)"
+  },
+  "m66.stays.planTitle": {
+    "message": "Rooms and night duty",
+    "description": "Title of the rooms and night duty planning dialog (M66)"
+  },
+  "m66.stays.planSaved": {
+    "message": "Rooms and night duty saved.",
+    "description": "Status notice after saving overnight rooms and night duty staff (M66)"
+  },
+  "m66.stays.placementSaved": {
+    "message": "Room assignment saved.",
+    "description": "Status notice after assigning or moving a person to a room (M66)"
+  },
+  "m66.stays.stayPlace": {
+    "message": "Stay place",
+    "description": "Input label for the accommodation or lodge name (M66)"
+  },
+  "m66.stays.roomLabel": {
+    "message": "Room",
+    "description": "Input and column label for a room name or number (M66)"
+  },
+  "m66.stays.beds": {
+    "message": "Beds",
+    "description": "Input label for room bed capacity (M66)"
+  },
+  "m66.stays.occupantKind": {
+    "message": "Room for",
+    "description": "Select label choosing whether a room is for learners or staff (M66)"
+  },
+  "m66.stays.kind.learner": {
+    "message": "Learners",
+    "description": "Room occupant kind label for learner rooms (M66)"
+  },
+  "m66.stays.kind.staff": {
+    "message": "Staff",
+    "description": "Room occupant kind label for staff rooms (M66)"
+  },
+  "m66.stays.addRoom": {
+    "message": "Add room",
+    "description": "Button adding another room row in the stays plan dialog (M66)"
+  },
+  "m66.stays.nightDuty": {
+    "message": "Night duty staff",
+    "description": "Label for staff assigned to night duty on a night (M66)"
+  },
+  "m66.stays.noDuty": {
+    "message": "No duty staff",
+    "description": "Badge text when a night has no duty staff assigned (M66)"
+  },
+  "m66.stays.gaps.noDuty": {
+    "message": "{count, plural, one {# night has no duty staff} other {# nights have no duty staff}}",
+    "description": "Warning badge showing how many nights lack assigned duty staff (M66)"
+  },
+  "m66.stays.gaps.unassigned": {
+    "message": "{count, plural, one {# learner has no room} other {# learners have no room}}",
+    "description": "Warning badge showing learners without a room on the selected night (M66)"
+  },
+  "m66.stays.gaps.unchecked": {
+    "message": "{count, plural, one {# check not done} other {# checks not done}}",
+    "description": "Warning badge showing incomplete night or morning checks across the trip (M66)"
+  },
+  "m66.stays.nightSelect": {
+    "message": "Night",
+    "description": "Select label choosing which local night of the overnight trip to view (M66)"
+  },
+  "m66.stays.roomOccupancy": {
+    "message": "{used} / {beds} beds",
+    "description": "Badge showing occupied beds out of total beds in a room (M66)"
+  },
+  "m66.stays.assignHeading": {
+    "message": "Assign or move room",
+    "description": "Subheading for the form that places or moves a person into a room (M66)"
+  },
+  "m66.stays.person": {
+    "message": "Person",
+    "description": "Select label choosing a trip participant to place in a room (M66)"
+  },
+  "m66.stays.fromNight": {
+    "message": "From night",
+    "description": "Select label choosing the first night the room placement applies (M66)"
+  },
+  "m66.stays.changeReason": {
+    "message": "Reason for room change",
+    "description": "Select label choosing a fixed operational reason when moving a person's room (M66)"
+  },
+  "m66.stays.reason.rebalance": {
+    "message": "Room balance",
+    "description": "Fixed room change reason: rebalancing rooms (M66)"
+  },
+  "m66.stays.reason.supervision": {
+    "message": "Supervision cover",
+    "description": "Fixed room change reason: supervision cover (M66)"
+  },
+  "m66.stays.reason.maintenance": {
+    "message": "Room maintenance",
+    "description": "Fixed room change reason: room maintenance (M66)"
+  },
+  "m66.stays.reason.familyRequest": {
+    "message": "Family request",
+    "description": "Fixed room change reason: family request (M66)"
+  },
+  "m66.stays.reason.other": {
+    "message": "Other operational reason",
+    "description": "Fixed room change reason: other operational reason (M66)"
+  },
+  "m66.stays.assignButton": {
+    "message": "Save room",
+    "description": "Submit button for saving a room placement (M66)"
+  },
+  "m66.stays.checkHeading": {
+    "message": "Night and morning checks",
+    "description": "Heading for the room-by-room night and morning attendance checks (M66)"
+  },
+  "m66.stays.checkSummary": {
+    "message": "{confirmed} / {expected} present · {missing} missing",
+    "description": "Count summary for a night or morning check (M66)"
+  },
+  "m66.stays.printButton": {
+    "message": "Print room list",
+    "description": "Button to print the backup room list for the selected night (M66)"
+  },
+  "m66.stays.printTitle": {
+    "message": "Room list · {night}",
+    "description": "Heading on the printed room list backup sheet for a single night (M66)"
+  },
+  "m66.stays.printPerson": {
+    "message": "Name",
+    "description": "Column heading for participant name on the printed room list (M66)"
+  },
+  "m66.stays.emptyRooms": {
+    "message": "No rooms planned yet.",
+    "description": "Empty state text when no overnight rooms have been set up (M66)"
+  },
+  "m66.stays.noCheckRights": {
+    "message": "Only night duty staff, the trip leader or managers can record this check.",
+    "description": "Helper notice shown to non-duty trip staff viewing a night or morning check (M66)"
+  },
   "m67.permission.placementRead": {
     "message": "View placements",
     "description": "Permission description: View recruiters, drives and offers."

@@ -1,6 +1,6 @@
 """M66 journey attendance checkpoint contracts and write validation."""
 
-from datetime import datetime
+from datetime import date, datetime
 from itertools import pairwise
 from typing import Annotated, Literal, Self
 
@@ -11,7 +11,8 @@ from nexus.modules.m60.write_router import ClientId, RecordId, UtcInstant, Write
 from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m66.schemas import Short, Status, Summary
 
-CheckpointKind = Literal["departure", "bus", "stop", "activity", "return"]
+PlanCheckpointKind = Literal["departure", "bus", "stop", "activity", "return"]
+CheckpointKind = Literal["departure", "bus", "stop", "activity", "return", "night_check", "morning_check"]
 PersonKind = Literal["learner", "staff", "helper"]
 JourneyMarkStatus = Literal["present", "missing"]
 JourneyPersonStateStatus = Literal["unmarked", "present", "missing"]
@@ -31,7 +32,7 @@ class JourneyPersonRefOut(Contract):
 
 
 class JourneyCheckpointIn(WriteInput):
-    kind: CheckpointKind
+    kind: PlanCheckpointKind
     name: Short
     place: Short
     planned_at: UtcInstant | None = None
@@ -157,6 +158,7 @@ class JourneyCheckpointOut(Contract):
     name: str
     place: str
     planned_at: datetime | None
+    stay_night: date | None = None
     expected_count: int
     confirmed_count: int
     missing_count: int

@@ -21,6 +21,7 @@ import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
+import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { m66ErrorKey } from "./actionError";
 import { personKey, usePendingJourneyWrites, withPendingJourney } from "./journeyPending";
@@ -174,7 +175,7 @@ export function JourneyCheckpointsSection({
                     <span className="font-medium text-text-primary">
                       {cp.position + 1}. {cp.name}
                     </span>
-                    <Badge tone="info">{t(`m66.journey.kind.${cp.kind}`)}</Badge>
+                    <Badge tone="info">{t(`m66.journey.kind.${camel(cp.kind)}`)}</Badge>
                     <Badge tone={cp.cleared ? "success" : "warning"}>
                       {cp.cleared ? t("m66.journey.cleared") : t("m66.journey.notCleared")}
                     </Badge>

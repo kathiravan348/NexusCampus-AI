@@ -46,7 +46,11 @@ async def buses_in_transit(auth: Authorized, trip: Trip, bus_ids: set[str]) -> b
     cps = list(
         await db.scalars(
             select(TripJourneyCheckpoint)
-            .where(TripJourneyCheckpoint.trip_id == tv[0], TripJourneyCheckpoint.trip_version == tv[1])
+            .where(
+                TripJourneyCheckpoint.trip_id == tv[0],
+                TripJourneyCheckpoint.trip_version == tv[1],
+                TripJourneyCheckpoint.kind.not_in(("night_check", "morning_check")),
+            )
             .order_by(TripJourneyCheckpoint.position)
         )
     )

@@ -1,6 +1,6 @@
 """M66 journey attendance checkpoint mappings."""
 
-from datetime import datetime
+from datetime import date, datetime
 from uuid import UUID
 
 import sqlalchemy as sa
@@ -26,10 +26,16 @@ class TripJourneyCheckpoint(Base):
         sa.UniqueConstraint(
             "tenant_id", "trip_id", "trip_version", "position", name="uq_trip_journey_checkpoints_order"
         ),
-        sa.CheckConstraint("position BETWEEN 0 AND 49", name="rule_1"),
-        sa.CheckConstraint("kind IN ('departure','bus','stop','activity','return')", name="rule_2"),
+        sa.UniqueConstraint(
+            "tenant_id", "trip_id", "trip_version", "kind", "stay_night", name="uq_trip_journey_checkpoints_stay"
+        ),
+        sa.CheckConstraint("position BETWEEN 0 AND 199", name="rule_1"),
+        sa.CheckConstraint(
+            "kind IN ('departure','bus','stop','activity','return','night_check','morning_check')", name="rule_2"
+        ),
         sa.CheckConstraint(_label("name", 100), name="rule_3"),
         sa.CheckConstraint(_label("place", 100), name="rule_4"),
+        sa.CheckConstraint("(kind IN ('night_check','morning_check')) = (stay_night IS NOT NULL)", name="rule_5"),
         sa.Index("ix_trip_journey_checkpoints_trip_ver", "tenant_id", "trip_id", "trip_version"),
     )
 
@@ -42,6 +48,7 @@ class TripJourneyCheckpoint(Base):
     name: Mapped[str] = mapped_column(sa.Text())
     place: Mapped[str] = mapped_column(sa.Text())
     planned_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
+    stay_night: Mapped[date | None] = mapped_column(sa.Date())
     created_by_staff_profile_id: Mapped[str] = mapped_column(sa.String(128))
     created_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
 

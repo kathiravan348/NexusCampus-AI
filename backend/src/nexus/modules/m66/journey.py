@@ -253,6 +253,7 @@ async def build_view(auth: Authorized, trip: Trip, resource: Resource, active_st
                 name=cp.name,
                 place=cp.place,
                 planned_at=cp.planned_at,
+                stay_night=cp.stay_night,
                 expected_count=len(roster),
                 confirmed_count=confirmed,
                 missing_count=len(roster) - confirmed,

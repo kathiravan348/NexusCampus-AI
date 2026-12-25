@@ -143,7 +143,9 @@ export function busesInTransit(trip: Trip, busIds: ReadonlySet<string>): boolean
   const js = journeyStore();
   const current = (row: { tripId: string; tripVersion: number }) =>
     row.tripId === trip.id && row.tripVersion === trip.currentVersion;
-  const cps = js.checkpoints.filter(current).sort((a, b) => b.position - a.position);
+  const cps = js.checkpoints
+    .filter((c) => current(c) && !c.kind.endsWith("_check"))
+    .sort((a, b) => b.position - a.position);
   const marks = js.marks.filter(current);
   const marksMap = latestMarksMap(marks);
   const clMap = latestClearanceMap(js.clearances.filter(current));

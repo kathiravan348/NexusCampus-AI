@@ -2636,6 +2636,11 @@
   },
   {
     "module": "M66",
+    "method": "GET",
+    "path": "/trips/{id}/stays"
+  },
+  {
+    "module": "M66",
     "method": "PATCH",
     "path": "/trips/{id}"
   },
@@ -2732,7 +2737,17 @@
   {
     "module": "M66",
     "method": "POST",
+    "path": "/trips/{id}/room-placements"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
     "path": "/trips/{id}/status"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trips/{id}/stays/plan"
   },
   {
     "module": "M66",

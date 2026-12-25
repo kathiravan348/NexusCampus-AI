@@ -296397,6 +296397,2428 @@
       ]
     },
     {
+      "contract": "TripStaysView",
+      "samples": [
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": null,
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": 12345,
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": null,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": "12345",
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": null,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": "yes",
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": null,
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": 12345,
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": null,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": "yes",
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": null,
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": "not-a-list",
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": null,
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": "not-a-list",
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": null,
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": "not-a-list",
+            "uncheckedCount": 1,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": null,
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": "12345",
+            "changeReasons": [
+              "rebalance",
+              "supervision",
+              "maintenance",
+              "family_request",
+              "other"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "overnight": true,
+            "timeZone": "Asia/Kolkata",
+            "canManage": true,
+            "rooms": [
+              {
+                "id": "room-1",
+                "position": 0,
+                "stayPlace": "Hill Lodge",
+                "label": "Room 101",
+                "beds": 4,
+                "occupantKind": "learner"
+              }
+            ],
+            "nights": [
+              {
+                "night": "2026-12-21",
+                "dutyStaff": [
+                  {
+                    "staffProfileId": "rp-1",
+                    "name": "Elena Ruiz"
+                  }
+                ],
+                "hasDuty": true,
+                "canCheck": true,
+                "rooms": [
+                  {
+                    "roomId": "room-1",
+                    "stayPlace": "Hill Lodge",
+                    "label": "Room 101",
+                    "beds": 4,
+                    "occupantKind": "learner",
+                    "occupants": [
+                      {
+                        "personKind": "learner",
+                        "personRefId": "lrn-1",
+                        "name": "Mia Patel"
+                      }
+                    ]
+                  }
+                ],
+                "unassignedLearners": [],
+                "nightCheck": {
+                  "checkpointId": "cp-night-1",
+                  "kind": "night_check",
+                  "expectedCount": 1,
+                  "confirmedCount": 1,
+                  "missingCount": 0,
+                  "cleared": true,
+                  "roomCounts": [
+                    {
+                      "roomId": "room-1",
+                      "stayPlace": "Hill Lodge",
+                      "label": "Room 101",
+                      "occupantKind": "learner",
+                      "expectedCount": 1,
+                      "confirmedCount": 1,
+                      "missingCount": 0
+                    }
+                  ],
+                  "unassignedExpected": 0,
+                  "unassignedConfirmed": 0
+                },
+                "morningCheck": null
+              }
+            ],
+            "nightsWithoutDuty": [],
+            "uncheckedCount": 1,
+            "changeReasons": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "TripGroupsView",
       "samples": [
         {

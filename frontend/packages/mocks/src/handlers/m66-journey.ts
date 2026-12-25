@@ -7,6 +7,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure } from "../context";
 import { groupsStore, latestPlacements } from "./m66-groups-store";
+import { requireNightCheckActor } from "./m66-stays-store";
 import { input } from "./m53-writes";
 import {
   buildJourneyView,
@@ -61,7 +62,13 @@ function savePlan(ctx: Context): RunResult {
     roleLabel: h.roleLabel,
   }));
   s.checkpoints = s.checkpoints.filter(
-    (c) => !(c.tripId === trip.id && c.tripVersion === trip.currentVersion),
+    (c) =>
+      !(
+        c.tripId === trip.id &&
+        c.tripVersion === trip.currentVersion &&
+        c.kind !== "night_check" &&
+        c.kind !== "morning_check"
+      ),
   );
   s.helpers = s.helpers.filter(
     (h) => !(h.tripId === trip.id && h.tripVersion === trip.currentVersion),
@@ -115,6 +122,7 @@ function recordMark(ctx: Context): RunResult | Response {
   const cp = s.checkpoints.find((c) => c.id === body.checkpointId && c.tripId === trip.id);
   if (!cp) throw new ApiFailure("not_found");
   if (cp.tripVersion !== trip.currentVersion) throw new ApiFailure("conflict");
+  requireNightCheckActor(ctx.viewer, trip, cp, ctx.staffId!);
   const roster = new Set(journeyParticipants(trip).map((p) => `${p.kind}:${p.refId}`));
   if (!roster.has(`${body.personKind}:${body.personRefId}`)) throw new ApiFailure("conflict");
   if (body.busId || body.groupId) {
@@ -216,6 +224,7 @@ function recordClearance(ctx: Context): RunResult | Response {
   const cp = s.checkpoints.find((c) => c.id === body.checkpointId && c.tripId === trip.id);
   if (!cp) throw new ApiFailure("not_found");
   if (cp.tripVersion !== trip.currentVersion) throw new ApiFailure("conflict");
+  requireNightCheckActor(ctx.viewer, trip, cp, ctx.staffId!);
   if (body.exceptedPeople.length > 0 && ctx.staffId !== trip.leaderStaffProfileId) {
     throw new ApiFailure("forbidden");
   }
