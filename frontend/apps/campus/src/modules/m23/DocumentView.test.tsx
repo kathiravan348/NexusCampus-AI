@@ -1,5 +1,5 @@
 import { IssuedDocumentReadSchema, pageSchema } from "@nexus/contracts";
-import { LEARNER, TENANT, mockDb } from "@nexus/mocks";
+import { CAMPUS, LEARNER, TENANT, mockDb } from "@nexus/mocks";
 import { screen, within } from "@testing-library/react";
 import { expect, it } from "vitest";
 import { MODULES } from "../../app/modules";
@@ -14,6 +14,11 @@ it("shows details and signatures to read-only staff without a revoke button", as
     { ...sig, method: "otp" },
   ];
   const teacher = persona(TENANT.riverside, "teacher");
+  // The record is of the south campus, so the reader teaches there.
+  mockDb.roleAssignments.find((row) => row.userId === teacher.userId)!.scope = {
+    kind: "campus",
+    targetId: CAMPUS.riversideSouth,
+  };
   mockDb.roles.find((row) => row.id === teacher.roleId)!.permissions.push("m23.documents.read");
 
   renderApp(`/documents?document=${doc.id}`, { as: teacher, modules: MODULES });
@@ -44,6 +49,11 @@ it("shows the revocation reason to read-only staff on a revoked document", async
   doc.revoked = true;
   doc.revokedReason = "Issued in error";
   const teacher = persona(TENANT.riverside, "teacher");
+  // The record is of the south campus, so the reader teaches there.
+  mockDb.roleAssignments.find((row) => row.userId === teacher.userId)!.scope = {
+    kind: "campus",
+    targetId: CAMPUS.riversideSouth,
+  };
   mockDb.roles.find((row) => row.id === teacher.roleId)!.permissions.push("m23.documents.read");
 
   renderApp(`/documents?document=${doc.id}`, { as: teacher, modules: MODULES });

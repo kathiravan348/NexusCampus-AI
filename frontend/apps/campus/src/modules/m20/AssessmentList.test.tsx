@@ -1,4 +1,4 @@
-import { TENANT, mockDb } from "@nexus/mocks";
+import { CAMPUS, TENANT, mockDb } from "@nexus/mocks";
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { MODULES } from "../../app/modules";
@@ -12,8 +12,14 @@ describe("AssessmentList", () => {
     const offering = mockDb.subjectOfferings.find(
       (row) => row.id === assessment.subjectOfferingId,
     )!;
+    const teacher = persona(TENANT.riverside, "teacher");
+    // The record is of the south campus, so the reader teaches there.
+    mockDb.roleAssignments.find((row) => row.userId === teacher.userId)!.scope = {
+      kind: "campus",
+      targetId: CAMPUS.riversideSouth,
+    };
     renderApp(`/gradebook?group=${encodeURIComponent(offering.classGroupId)}`, {
-      as: persona(TENANT.riverside, "teacher"),
+      as: teacher,
       modules: MODULES,
     });
     const heading = await screen.findByRole("heading", { name: "Assessments" });

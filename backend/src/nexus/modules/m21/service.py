@@ -15,6 +15,7 @@ from nexus.core.vault import key_name
 from nexus.modules.m01.places import allowed_at
 from nexus.modules.m13.models import Learner
 from nexus.modules.m15.models import ClassGroup, SubjectOffering
+from nexus.modules.m15.places import learners_at
 from nexus.modules.m16.models import Room
 from nexus.modules.m17.service import active_staff
 from nexus.modules.m18.service import family_learner_ids
@@ -53,13 +54,12 @@ async def ticket_page(auth: Authorized, page: PageQuery, learner_id: str | None)
     db = auth.ctx.db
     family = await family_learner_ids(auth, read_permission=READ)
     if learner_id is not None and (
-        (family is not None and learner_id not in family)
-        or await db.scalar(select(Learner.id).where(Learner.id == learner_id)) is None
+        learner_id not in family
+        if family is not None
+        else await db.scalar(learners_at(auth, READ).where(Learner.id == learner_id)) is None
     ):
         raise not_found()
-    query = select(HallTicket)
-    if family is not None:
-        query = query.where(HallTicket.learner_id.in_(family))
+    query = select(HallTicket).where(HallTicket.learner_id.in_(learners_at(auth, READ) if family is None else family))
     if learner_id is not None:
         query = query.where(HallTicket.learner_id == learner_id)
     total = await db.scalar(select(func.count()).select_from(query.subquery()))
@@ -72,9 +72,8 @@ async def ticket_page(auth: Authorized, page: PageQuery, learner_id: str | None)
 async def revaluation_page(auth: Authorized, page: PageQuery, cipher: FieldCipher) -> Page[RevaluationRequestOut]:
     db = auth.ctx.db
     family = await family_learner_ids(auth, read_permission=READ)
-    query = select(RevaluationRequest)
-    if family is not None:
-        query = query.where(RevaluationRequest.learner_id.in_(family))
+    reach = learners_at(auth, READ) if family is None else family
+    query = select(RevaluationRequest).where(RevaluationRequest.learner_id.in_(reach))
     total = await db.scalar(select(func.count()).select_from(query.subquery()))
     rows = (
         await db.scalars(

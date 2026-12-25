@@ -4,7 +4,7 @@ import json
 from typing import Any
 
 from pydantic import BaseModel, ValidationError
-from sqlalchemy import func, select, update
+from sqlalchemy import and_, func, or_, select, update
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
@@ -14,6 +14,7 @@ from nexus.core.permissions import Authorized
 from nexus.core.vault import key_name
 from nexus.modules.m13.models import Enrolment, Learner
 from nexus.modules.m15.models import ClassGroup
+from nexus.modules.m15.places import classes_at, learners_at
 from nexus.modules.m18.service import family_learner_ids
 from nexus.modules.m22.models import IssuedDocument, ReportCard
 from nexus.modules.m22.schemas import (
@@ -59,11 +60,14 @@ async def _audit(
     )
 
 
-async def _learner_filter(auth: Authorized, family: set[str] | None, learner_id: str | None) -> None:
+async def _learner_filter(auth: Authorized, family: set[str] | None, learner_id: str | None, right: str) -> None:
     if learner_id is None:
         return
-    exists = await auth.ctx.db.scalar(select(Learner.id).where(Learner.id == learner_id))
-    if exists is None or (family is not None and learner_id not in family):
+    if family is not None:
+        found = learner_id in family
+    else:
+        found = await auth.ctx.db.scalar(learners_at(auth, right).where(Learner.id == learner_id)) is not None
+    if not found:
         raise not_found()
 
 
@@ -92,13 +96,17 @@ async def card_page(
 ) -> Page[ReportCardOut]:
     db = auth.ctx.db
     family = await family_learner_ids(auth, read_permission=REPORTS_READ)
-    await _learner_filter(auth, family, learner_id)
+    await _learner_filter(auth, family, learner_id, REPORTS_READ)
     query = select(ReportCard)
     if family is not None:
         query = query.where(ReportCard.learner_id.in_(family), ReportCard.status == "published")
-    elif class_group_id is not None:
+    else:
+        # A card made for a class belongs to the place of that class; older cards to the place of the learner.
+        old = and_(ReportCard.class_group_id.is_(None), ReportCard.learner_id.in_(learners_at(auth, REPORTS_READ)))
+        query = query.where(or_(ReportCard.class_group_id.in_(classes_at(auth, REPORTS_READ)), old))
+    if family is None and class_group_id is not None:
         group = await db.get(ClassGroup, class_group_id)
-        if group is None:
+        if group is None or await db.scalar(classes_at(auth, REPORTS_READ).where(ClassGroup.id == group.id)) is None:
             raise not_found()
         members = select(Enrolment.learner_id).where(Enrolment.class_group_id == group.id)
         query = query.where(ReportCard.academic_year_id == group.academic_year_id, ReportCard.learner_id.in_(members))
@@ -127,10 +135,13 @@ async def document_page(
 ) -> Page[IssuedDocumentReadOut]:
     db = auth.ctx.db
     family = await family_learner_ids(auth, read_permission=DOCUMENTS_READ)
-    await _learner_filter(auth, family, learner_id)
+    await _learner_filter(auth, family, learner_id, DOCUMENTS_READ)
     query = select(IssuedDocument)
     if family is not None:
         query = query.where(IssuedDocument.learner_id.in_(family))
+    else:
+        reach = IssuedDocument.learner_id.in_(learners_at(auth, DOCUMENTS_READ))
+        query = query.where(or_(IssuedDocument.learner_id.is_(None), reach))
     if learner_id is not None:
         query = query.where(IssuedDocument.learner_id == learner_id)
     total = await db.scalar(select(func.count()).select_from(query.subquery()))
@@ -157,7 +168,10 @@ async def document_page(
 async def revoke(auth: Authorized, document_id: str, body: bytes, cipher: FieldCipher) -> IssuedDocumentOut:
     db = auth.ctx.db
     document = await db.get(IssuedDocument, document_id)
-    if document is None:
+    if document is None or (
+        document.learner_id is not None
+        and await db.scalar(learners_at(auth, DOCUMENTS_ISSUE).where(Learner.id == document.learner_id)) is None
+    ):
         raise not_found()
     if document.revoked:
         raise ApiError(409, "conflict", "conflict", [ApiErrorDetail(path="revoked", message="conflict")])
