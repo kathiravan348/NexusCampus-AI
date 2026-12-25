@@ -81,7 +81,7 @@ export function InviteUserModal({ open, onOpenChange, online }: InviteUserModalP
     if (staffRole && isStaff && !isComplete(place)) return;
     if (family && !selected) return;
     try {
-      await invite.mutateAsync({
+      const { invitationSent } = await invite.mutateAsync({
         ...(family ? { personId: selected } : {}),
         legalName: values.legalName,
         email: values.email,
@@ -89,7 +89,15 @@ export function InviteUserModal({ open, onOpenChange, online }: InviteUserModalP
         scope: scopeOf(values.scopeKind as ScopeKind, values.targetId),
         staffProfile: staffRole && isStaff ? staffProfileOf(place) : null,
       });
-      toast.show({ tone: "success", title: t("m02.invite.sent") });
+      toast.show(
+        invitationSent
+          ? { tone: "success", title: t("m02.invite.sent") }
+          : {
+              tone: "warning",
+              title: t("m02.invite.notSentTitle"),
+              description: t("m02.invite.notSentBody"),
+            },
+      );
       onOpenChange(false);
     } catch (error) {
       if (

@@ -22,6 +22,10 @@ class UserOut(Contract):
     updated_at: datetime
 
 
+class InvitedUserOut(UserOut):
+    invitation_sent: bool
+
+
 class PersonOut(Contract):
     id: str
     tenant_id: str

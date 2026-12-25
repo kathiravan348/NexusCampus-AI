@@ -153,6 +153,7 @@ spec:
         values:
           - worker
           - migrate
+          - agent
   policyTypes:
     - Egress
   egress:
@@ -224,6 +225,7 @@ spec:
                   - api
                   - worker
                   - migrate
+                  - agent
                   - keycloak
       ports:
         - protocol: TCP

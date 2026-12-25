@@ -241,7 +241,7 @@ async def _step_invite_owner(
     now = datetime.now(UTC)
     person_id, user_id = new_id("per"), new_id("usr")
     inst_id = f"ins-{args.tenant_id}"
-    kc_id = await keycloak.invite(tenant_id=args.tenant_id, email=email, legal_name=args.owner.legal_name.strip())
+    account = await keycloak.invite(tenant_id=args.tenant_id, email=email, legal_name=args.owner.legal_name.strip())
     await session.execute(
         text(
             "INSERT INTO people (id, tenant_id, legal_name, is_minor, email, retention_state, created_at, updated_at) "
@@ -255,7 +255,7 @@ async def _step_invite_owner(
             "sso_only, created_at, updated_at) "
             "VALUES (:id, :t, :p, :e, :sub, 'invited', false, 0, false, :now, :now)"
         ),
-        {"id": user_id, "t": args.tenant_id, "p": person_id, "e": email, "sub": kc_id, "now": now},
+        {"id": user_id, "t": args.tenant_id, "p": person_id, "e": email, "sub": account.id, "now": now},
     )
     await session.execute(
         text(

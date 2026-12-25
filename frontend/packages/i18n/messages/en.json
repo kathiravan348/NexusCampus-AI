@@ -327,6 +327,14 @@
     "message": "This page works only online. Connect to the internet and try again.",
     "description": "Notice text: this page works only online and the device is offline."
   },
+  "common.shell.screenFailedTitle": {
+    "message": "This page did not open",
+    "description": "Title when a screen fails to load."
+  },
+  "common.shell.screenFailedBody": {
+    "message": "The app may have been updated. Reload to continue. If this happens again, check your internet connection.",
+    "description": "Text when a screen fails to load, often after an update."
+  },
   "m02.signIn.title": {
     "message": "Sign in to a demo institution",
     "description": "Sign-in page heading (prototype with demo data)."
@@ -538,6 +546,14 @@
   "m02.invite.sent": {
     "message": "Invitation sent.",
     "description": "Toast after an invitation is sent."
+  },
+  "m02.invite.notSentTitle": {
+    "message": "Person added, but the e-mail was not sent",
+    "description": "Toast title: the account exists, the invitation e-mail could not be sent."
+  },
+  "m02.invite.notSentBody": {
+    "message": "They cannot sign in yet. Ask the person who runs your installation to check the mail server.",
+    "description": "Toast text: what to do when the invitation e-mail could not be sent."
   },
   "m02.staff.worksHere": {
     "message": "Works here as staff",

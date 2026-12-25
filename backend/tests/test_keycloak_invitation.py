@@ -33,7 +33,8 @@ async def test_invitation(created: int, mail: int, sent: int, warned: int, caplo
     with caplog.at_level(logging.WARNING, logger="nexus.m02.keycloak"):
         async with httpx2.AsyncClient(transport=httpx2.MockTransport(handler)) as http:
             admin = HttpKeycloakAdmin(Settings(environment="test"), http)
-            assert await admin.invite(tenant_id="ten-1", email=EMAIL, legal_name="New Person") == "kc-1"
+            account = await admin.invite(tenant_id="ten-1", email=EMAIL, legal_name="New Person")
+            assert account == ("kc-1", not warned)
     assert len(mails) == sent
     if mails:
         assert mails[0].url.path.endswith("/users/kc-1/execute-actions-email")

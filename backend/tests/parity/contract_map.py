@@ -12,6 +12,7 @@ from nexus.modules.m02.schemas import (
     RoleOut,
     RoleProfileOut,
     SessionOut,
+    InvitedUserOut,
     UserOut,
 )
 from nexus.modules.m02.sso import SsoProviderOut
@@ -505,6 +506,7 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "Person": PersonOut,
     "RoleProfile": RoleProfileOut,
     "User": UserOut,
+    "InvitedUser": InvitedUserOut,
     "Session": SessionOut,
     "SsoProvider": SsoProviderOut,
     "Permission": PermissionOut,

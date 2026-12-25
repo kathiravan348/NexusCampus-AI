@@ -12,6 +12,7 @@
     "images",
     "api",
     "worker",
+    "agent",
     "web",
     "migrate",
     "db",
@@ -164,6 +165,15 @@
       "required": ["replicas", "resources"],
       "properties": {
         "replicas": { "type": "integer", "minimum": 1 },
+        "resources": { "$ref": "#/$defs/resources" }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schedule", "resources"],
+      "properties": {
+        "schedule": { "type": "string", "minLength": 9 },
         "resources": { "$ref": "#/$defs/resources" }
       }
     },

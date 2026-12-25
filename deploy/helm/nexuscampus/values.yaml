@@ -93,6 +93,17 @@ worker:
       cpu: "500m"
       memory: "256Mi"
 
+# Sends launch progress to Nexus Control; only with control.url and not air-gapped.
+agent:
+  schedule: "17 */6 * * *"
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "128Mi"
+    limits:
+      cpu: "250m"
+      memory: "256Mi"
+
 web:
   replicas: 2
   resources:

@@ -4,6 +4,7 @@ import { createBrowserRouter, type RouteObject } from "react-router";
 import { Home } from "../pages/Home";
 import { NotFound } from "../pages/NotFound";
 import { PublicEnquiry } from "../pages/PublicEnquiry";
+import { RouteError } from "../pages/RouteError";
 import { PublicTrust } from "../pages/PublicTrust";
 import { SignIn } from "../pages/SignIn";
 import { MODULES, type ModuleEntry } from "./modules";
@@ -23,6 +24,7 @@ function moduleRoute(entry: ModuleEntry): RouteObject {
   const Screen = lazy(entry.load);
   return {
     path: entry.path,
+    errorElement: <RouteError />,
     element: (
       <RouteGuard module={entry}>
         <Suspense fallback={<ScreenLoading />}>
@@ -36,11 +38,12 @@ function moduleRoute(entry: ModuleEntry): RouteObject {
 /** Sign-in, then the shell with home, one lazy route per module, and not found. */
 export function appRoutes(modules: readonly ModuleEntry[] = MODULES): RouteObject[] {
   return [
-    { path: "/sign-in", element: <SignIn /> },
-    { path: "/apply/:formId", element: <PublicEnquiry /> },
-    { path: "/trust", element: <PublicTrust /> },
+    { path: "/sign-in", element: <SignIn />, errorElement: <RouteError /> },
+    { path: "/apply/:formId", element: <PublicEnquiry />, errorElement: <RouteError /> },
+    { path: "/trust", element: <PublicTrust />, errorElement: <RouteError /> },
     {
       path: "/",
+      errorElement: <RouteError />,
       element: (
         <RouteGuard>
           <Shell modules={modules} />
