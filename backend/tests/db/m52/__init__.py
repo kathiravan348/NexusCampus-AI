@@ -85,9 +85,23 @@ def transport_db(test_db: DbUrls) -> Iterator[Engine]:
             ):
                 conn.execute(text(f"DELETE FROM {table}"))  # noqa: S608
             conn.execute(text("ALTER TABLE boarding_scans ENABLE TRIGGER boarding_scans_append_only"))
-            conn.execute(text("DELETE FROM notification_deliveries WHERE event_id LIKE 'delay-alert-%'"))
-            conn.execute(text("DELETE FROM domain_events_outbox WHERE event_type = 'm52.delayAlert.sent'"))
-            conn.execute(text("DELETE FROM notification_templates WHERE event_type = 'm52.delayAlert.sent'"))
+            conn.execute(
+                text(
+                    "DELETE FROM notification_deliveries WHERE event_id LIKE 'delay-alert-%' "
+                    "OR event_id LIKE 'boarding-scan-%'"
+                )
+            )
+            conn.execute(
+                text(
+                    "DELETE FROM domain_events_outbox WHERE event_type IN ('m52.delayAlert.sent','m52.busMessage.sent')"
+                )
+            )
+            conn.execute(
+                text(
+                    "DELETE FROM notification_templates "
+                    "WHERE event_type IN ('m52.delayAlert.sent','m52.busMessage.sent')"
+                )
+            )
             conn.execute(text("DELETE FROM guardian_relationships WHERE id = 'm52-trip-relationship'"))
             conn.execute(text("DELETE FROM learners WHERE id LIKE 'm60-lrn-%'"))
             conn.execute(text("DELETE FROM idempotency_keys WHERE tenant_id IN ('ten-nb', 'ten-rv')"))

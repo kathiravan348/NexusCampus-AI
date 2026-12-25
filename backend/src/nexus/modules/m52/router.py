@@ -10,7 +10,7 @@ from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m47.service import not_found, read_page
 from nexus.modules.m52 import alerts as delay_alerts
-from nexus.modules.m52 import clearance, crew, duties, leaders, service
+from nexus.modules.m52 import clearance, crew, duties, family, leaders, service
 from nexus.modules.m52.models import (
     BoardingScan,
     DelayAlert,
@@ -234,3 +234,10 @@ async def clearance_status(
     if not trip:
         raise not_found()
     return await clearance.check(auth, trip, datetime.now(UTC))
+
+
+@router.get("/bus-messages")
+async def bus_messages(
+    auth: Annotated[Authorized, Depends(require(service.READ, "M52", people_only=True), scope="function")], page: Paging
+) -> Page[family.BusMessage]:
+    return await family.timeline(auth, page)

@@ -111,6 +111,7 @@ import { m54TillWriteHandlers } from "./m54-till-writes";
 import { m54RefundHandlers } from "./m54-refunds";
 import { m52WriteHandlers } from "./m52-writes";
 import { clearanceHandlers } from "./m52-clearance";
+import { busMessageHandlers } from "./m52-family";
 import { crewHandlers } from "./m52-crew";
 import { leaderHandlers } from "./m52-leaders";
 import { dutyHandlers } from "./m52-duties";
@@ -300,6 +301,7 @@ export const handlers: HttpHandler[] = [
   ...m54Handlers,
   ...m52WriteHandlers,
   ...clearanceHandlers,
+  ...busMessageHandlers,
   ...crewHandlers,
   ...leaderHandlers,
   ...dutyHandlers,

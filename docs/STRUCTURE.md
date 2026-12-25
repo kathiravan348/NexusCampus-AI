@@ -168,3 +168,5 @@ M52 provisional lists (NEX-824) connect leaders.py and leader_models.py to m52-l
 M52 crew reports use crew.py, bus-crew.ts, m52-crew.ts and CrewChecklist.tsx (NEX-825).
 
 NEX-826 — m52/clearance.py and TripClearance.tsx handle inspection. M17 RollCall uses m52-clearance.ts for roster-scoped arrival suggestions.
+
+NEX-827 — m52/family.py filters the bus timeline and recipients for m07/dispatch.py. FamilyMessages.tsx reads m52-family.ts without device persistence.

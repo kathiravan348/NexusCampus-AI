@@ -109,6 +109,7 @@ import { m55TillWriteHandlers } from "../handlers/m55-till-writes";
 import { m55WriteHandlers } from "../handlers/m55-writes";
 import { m55Handlers } from "../handlers/m55";
 import { clearanceHandlers } from "../handlers/m52-clearance";
+import { busMessageHandlers } from "../handlers/m52-family";
 import { crewHandlers } from "../handlers/m52-crew";
 import { leaderHandlers } from "../handlers/m52-leaders";
 import { dutyHandlers } from "../handlers/m52-duties";
@@ -206,6 +207,7 @@ const MODULE_HANDLERS = {
   M55: [...m55TillWriteHandlers, ...m55WriteHandlers, ...m55Handlers],
   M52: [
     ...clearanceHandlers,
+    ...busMessageHandlers,
     ...crewHandlers,
     ...leaderHandlers,
     ...dutyHandlers,
