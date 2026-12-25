@@ -33,6 +33,7 @@ LEARNERS = {
     "m21-b": ("rp-ls-anaya-learner", "2"),
     "m21-c": ("rp-ls-kavya-learner", "1"),
 }
+REMOVABLE = {"seat_assignments", "exam_papers"}
 REASON = "Test reason value"
 # id, exam, rooms
 PAPERS = [
@@ -256,7 +257,7 @@ def test_storage_rls_grants_and_models(test_db: DbUrls, exams: Engine) -> None:
         with app.begin() as conn:
             conn.execute(text("SELECT set_config('app.tenant_id', 'ten-rv', true)"))
             assert conn.scalar(text("SELECT count(*) FROM exams WHERE id LIKE 'm21-%'")) == 0
-        for statement in ("UPDATE exams SET status = 'planned'", "UPDATE seat_assignments SET seat_label = 'X'"):
+        for statement in ("UPDATE exams SET academic_year_id = 'x'", "UPDATE seat_assignments SET seat_label = 'X'"):
             with pytest.raises(DBAPIError), app.begin() as conn:
                 conn.execute(text("SELECT set_config('app.tenant_id', 'ten-ls', true)"))
                 conn.execute(text(statement))
@@ -289,5 +290,5 @@ def test_storage_rls_grants_and_models(test_db: DbUrls, exams: Engine) -> None:
                 ),
                 {"n": name},
             ).one()
-            seats = name == "seat_assignments"
-            assert tuple(flags) == (True, True, seats, seats, False)
+            # Exams, papers and tickets have rights on single columns only (NEX-812).
+            assert tuple(flags) == (True, True, name == "seat_assignments", name in REMOVABLE, False)

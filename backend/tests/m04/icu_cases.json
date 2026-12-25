@@ -896,6 +896,10 @@
     "valid": true
   },
   {
+    "text": "A learner has another exam paper at this time.",
+    "valid": true
+  },
+  {
     "text": "A learner, going in",
     "valid": true
   },
@@ -2412,6 +2416,14 @@
     "valid": true
   },
   {
+    "text": "Add exam",
+    "valid": true
+  },
+  {
+    "text": "Add exam paper",
+    "valid": true
+  },
+  {
     "text": "Add exchange agreement",
     "valid": true
   },
@@ -3349,6 +3361,10 @@
   },
   {
     "text": "Anonymous — no names are stored",
+    "valid": true
+  },
+  {
+    "text": "Another exam paper needs the same room at this time.",
     "valid": true
   },
   {
@@ -4424,6 +4440,10 @@
     "valid": true
   },
   {
+    "text": "Back to planned",
+    "valid": true
+  },
+  {
     "text": "Back to plans",
     "valid": true
   },
@@ -4433,6 +4453,14 @@
   },
   {
     "text": "Back to report cards",
+    "valid": true
+  },
+  {
+    "text": "Back to results pending",
+    "valid": true
+  },
+  {
+    "text": "Back to running",
     "valid": true
   },
   {
@@ -5952,6 +5980,10 @@
     "valid": true
   },
   {
+    "text": "Choose a day of the exam.",
+    "valid": true
+  },
+  {
     "text": "Choose a due date from today up to 120 days ahead.",
     "valid": true
   },
@@ -6213,6 +6245,14 @@
   },
   {
     "text": "Choose active accounts for all lines.",
+    "valid": true
+  },
+  {
+    "text": "Choose active rooms of the institution.",
+    "valid": true
+  },
+  {
+    "text": "Choose active rooms.",
     "valid": true
   },
   {
@@ -9444,6 +9484,14 @@
     "valid": true
   },
   {
+    "text": "Edit exam",
+    "valid": true
+  },
+  {
+    "text": "Edit exam paper",
+    "valid": true
+  },
+  {
     "text": "Edit exchange agreement",
     "valid": true
   },
@@ -11336,7 +11384,15 @@
     "valid": true
   },
   {
+    "text": "Exam attendance sheet",
+    "valid": true
+  },
+  {
     "text": "Exam papers",
+    "valid": true
+  },
+  {
+    "text": "Exam papers to print",
     "valid": true
   },
   {
@@ -11844,6 +11900,10 @@
     "valid": true
   },
   {
+    "text": "Finish the exam",
+    "valid": true
+  },
+  {
     "text": "Fire",
     "valid": true
   },
@@ -12305,6 +12365,10 @@
   },
   {
     "text": "Generate seating plan",
+    "valid": true
+  },
+  {
+    "text": "Generate the seating plan: not every learner has a seat.",
     "valid": true
   },
   {
@@ -13644,6 +13708,10 @@
     "valid": true
   },
   {
+    "text": "Invigilator, name and signature",
+    "valid": true
+  },
+  {
     "text": "Invitation sent.",
     "valid": true
   },
@@ -13745,6 +13813,10 @@
   },
   {
     "text": "Issue documents",
+    "valid": true
+  },
+  {
+    "text": "Issue hall tickets",
     "valid": true
   },
   {
@@ -15180,6 +15252,10 @@
     "valid": true
   },
   {
+    "text": "Make the schedule final",
+    "valid": true
+  },
+  {
     "text": "Make this menu visible for viewing and pre-orders?",
     "valid": true
   },
@@ -15605,6 +15681,10 @@
   },
   {
     "text": "Mark refused",
+    "valid": true
+  },
+  {
+    "text": "Mark results as published",
     "valid": true
   },
   {
@@ -22792,6 +22872,10 @@
     "valid": true
   },
   {
+    "text": "Remove this paper and its seats from the exam?",
+    "valid": true
+  },
+  {
     "text": "Remove unavailable sources",
     "valid": true
   },
@@ -23217,6 +23301,14 @@
   },
   {
     "text": "Restock suggestions",
+    "valid": true
+  },
+  {
+    "text": "Restore",
+    "valid": true
+  },
+  {
+    "text": "Restore hall ticket {number}",
     "valid": true
   },
   {
@@ -23664,6 +23756,10 @@
     "valid": true
   },
   {
+    "text": "Revoke hall ticket {number}",
+    "valid": true
+  },
+  {
     "text": "Revoke now",
     "valid": true
   },
@@ -23913,6 +24009,10 @@
   },
   {
     "text": "Rooms and bell schedules could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Rooms and invigilators are needed until {time}, because of approved extra time.",
     "valid": true
   },
   {
@@ -24416,6 +24516,10 @@
     "valid": true
   },
   {
+    "text": "Saving removes the seating plan of this paper. Generate it again afterwards.",
+    "valid": true
+  },
+  {
     "text": "Saving settings needs a connection",
     "valid": true
   },
@@ -24596,7 +24700,15 @@
     "valid": true
   },
   {
+    "text": "Seat",
+    "valid": true
+  },
+  {
     "text": "Seating",
+    "valid": true
+  },
+  {
+    "text": "Seating chart",
     "valid": true
   },
   {
@@ -24605,6 +24717,10 @@
   },
   {
     "text": "Seats",
+    "valid": true
+  },
+  {
+    "text": "Seats are given room by room, in the order you choose. You can choose the rooms later.",
     "valid": true
   },
   {
@@ -25596,6 +25712,10 @@
     "valid": true
   },
   {
+    "text": "Signature",
+    "valid": true
+  },
+  {
     "text": "Signature not valid — do not install",
     "valid": true
   },
@@ -26097,6 +26217,10 @@
   },
   {
     "text": "Start test",
+    "valid": true
+  },
+  {
+    "text": "Start the exam",
     "valid": true
   },
   {
@@ -27388,6 +27512,10 @@
     "valid": true
   },
   {
+    "text": "The days must be inside the academic year and include every exam paper.",
+    "valid": true
+  },
+  {
     "text": "The demo institutions could not be loaded.",
     "valid": true
   },
@@ -27412,11 +27540,19 @@
     "valid": true
   },
   {
+    "text": "The document is ready.",
+    "valid": true
+  },
+  {
     "text": "The draft is made. Someone with the right must approve it.",
     "valid": true
   },
   {
     "text": "The earlier one stops working. The new one is valid for a year.",
+    "valid": true
+  },
+  {
+    "text": "The end must be after the start.",
     "valid": true
   },
   {
@@ -27433,6 +27569,10 @@
   },
   {
     "text": "The entry could not be saved. Try again.",
+    "valid": true
+  },
+  {
+    "text": "The exam is final. Change it back to planned first.",
     "valid": true
   },
   {
@@ -27728,6 +27868,14 @@
     "valid": true
   },
   {
+    "text": "The schedule can be final when every paper is ready: rooms, a seat for each learner and no clash.",
+    "valid": true
+  },
+  {
+    "text": "The schedule is not ready. Add papers and solve what each paper shows.",
+    "valid": true
+  },
+  {
     "text": "The selected academic year is not valid for this institution.",
     "valid": true
   },
@@ -27864,6 +28012,10 @@
     "valid": true
   },
   {
+    "text": "There is nothing to print yet. Issue hall tickets or generate the seating plan first.",
+    "valid": true
+  },
+  {
     "text": "There is nothing to show on this paper yet.",
     "valid": true
   },
@@ -27893,6 +28045,10 @@
   },
   {
     "text": "This AI suggestion has already been decided. Refresh to see the decision.",
+    "valid": true
+  },
+  {
+    "text": "This academic year already has an exam with this name.",
     "valid": true
   },
   {
@@ -27973,6 +28129,10 @@
   },
   {
     "text": "This class group is full.",
+    "valid": true
+  },
+  {
+    "text": "This class has no subjects yet.",
     "valid": true
   },
   {
@@ -28280,6 +28440,10 @@
     "valid": true
   },
   {
+    "text": "This paper has re-evaluation requests, so it can no longer be changed or removed.",
+    "valid": true
+  },
+  {
     "text": "This pay run changed. Refresh and try again",
     "valid": true
   },
@@ -28480,6 +28644,10 @@
     "valid": true
   },
   {
+    "text": "This subject of the class already has a paper in the exam.",
+    "valid": true
+  },
+  {
     "text": "This survey is closed or you have already answered it.",
     "valid": true
   },
@@ -28581,6 +28749,10 @@
   },
   {
     "text": "Ticket details",
+    "valid": true
+  },
+  {
+    "text": "Ticket number",
     "valid": true
   },
   {
@@ -32048,6 +32220,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, =0 {Every learner has a hall ticket already.} one {# hall ticket issued.} other {# hall tickets issued.}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, =0 {No captions} one {# caption track} other {# caption tracks}}",
     "valid": true
   },
@@ -32124,6 +32300,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, =0 {हर शिक्षार्थी के पास पहले से प्रवेश पत्र है।} one {# प्रवेश पत्र जारी हुआ।} other {# प्रवेश पत्र जारी हुए।}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, =0 {இந்தச் சாதனத்தில் எந்த மாற்றமும் காத்திருக்கவில்லை.} one {இந்தச் சாதனத்தில் காத்திருக்கும் # மாற்றம் இழக்கப்படும்.} other {இந்தச் சாதனத்தில் காத்திருக்கும் # மாற்றங்கள் இழக்கப்படும்.}}",
     "valid": true
   },
@@ -32133,6 +32313,10 @@
   },
   {
     "text": "{count, plural, =0 {எந்த முடிவும் மாறாது} one {# முடிவு மாறும்} other {# முடிவுகள் மாறும்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, =0 {எல்லாக் கற்பவர்களுக்கும் ஏற்கனவே நுழைவுச்சீட்டு உள்ளது.} one {# நுழைவுச்சீட்டு வழங்கப்பட்டது.} other {# நுழைவுச்சீட்டுகள் வழங்கப்பட்டன.}}",
     "valid": true
   },
   {
@@ -34325,6 +34509,18 @@
   },
   {
     "text": "{name} ({number})",
+    "valid": true
+  },
+  {
+    "text": "{name} ({seats, plural, one {# seat} other {# seats}})",
+    "valid": true
+  },
+  {
+    "text": "{name} ({seats, plural, one {# सीट} other {# सीटें}})",
+    "valid": true
+  },
+  {
+    "text": "{name} ({seats, plural, one {# இருக்கை} other {# இருக்கைகள்}})",
     "valid": true
   },
   {
@@ -37696,6 +37892,10 @@
     "valid": true
   },
   {
+    "text": "अभी प्रिंट करने के लिए कुछ नहीं है। पहले प्रवेश पत्र जारी करें या बैठक योजना बनाएँ।",
+    "valid": true
+  },
+  {
     "text": "अभी बदलाव भेजे नहीं जा सकते।",
     "valid": true
   },
@@ -37725,6 +37925,10 @@
   },
   {
     "text": "अभी शुरू नहीं हुआ",
+    "valid": true
+  },
+  {
+    "text": "अभी शुरू नहीं हुई",
     "valid": true
   },
   {
@@ -39672,6 +39876,10 @@
     "valid": true
   },
   {
+    "text": "इस कक्षा में अभी कोई विषय नहीं है।",
+    "valid": true
+  },
+  {
     "text": "इस कक्षा समूह का इस दिन और समय पर पहले से एक स्लॉट है।",
     "valid": true
   },
@@ -39909,6 +40117,14 @@
   },
   {
     "text": "इस पंक्ति में सत्यापन समस्या है।",
+    "valid": true
+  },
+  {
+    "text": "इस पत्र और इसकी सीटों को परीक्षा से हटाएँ?",
+    "valid": true
+  },
+  {
+    "text": "इस पत्र के पुनर्मूल्यांकन अनुरोध हैं, इसलिए इसे अब बदला या हटाया नहीं जा सकता।",
     "valid": true
   },
   {
@@ -40300,6 +40516,10 @@
     "valid": true
   },
   {
+    "text": "इस शैक्षणिक वर्ष में इस नाम की परीक्षा पहले से है।",
+    "valid": true
+  },
+  {
     "text": "इस संकेत पर निर्णय पहले ही हो चुका है। पृष्ठ ताज़ा करें और फिर से प्रयास करें",
     "valid": true
   },
@@ -40537,6 +40757,10 @@
   },
   {
     "text": "इससे लक्ष्य हटाया गया के रूप में चिह्नित होगा।",
+    "valid": true
+  },
+  {
+    "text": "इसी समय दूसरे परीक्षा पत्र को यही कमरा चाहिए।",
     "valid": true
   },
   {
@@ -42164,6 +42388,10 @@
     "valid": true
   },
   {
+    "text": "कक्षा के इस विषय का पत्र परीक्षा में पहले से है।",
+    "valid": true
+  },
+  {
     "text": "कक्षा के परिवार",
     "valid": true
   },
@@ -43385,6 +43613,10 @@
   },
   {
     "text": "किसी व्यक्ति को गेट पर रोकें या शिक्षार्थी को लेने की अनुमति सीमित करें।",
+    "valid": true
+  },
+  {
+    "text": "किसी शिक्षार्थी का इसी समय दूसरा परीक्षा पत्र है।",
     "valid": true
   },
   {
@@ -48000,6 +48232,10 @@
     "valid": true
   },
   {
+    "text": "दस्तावेज़ तैयार है।",
+    "valid": true
+  },
+  {
     "text": "दस्तावेज़ निरस्त करें",
     "valid": true
   },
@@ -48153,6 +48389,10 @@
   },
   {
     "text": "दिन",
+    "valid": true
+  },
+  {
+    "text": "दिन शैक्षणिक वर्ष के भीतर हों और हर परीक्षा पत्र को शामिल करें।",
     "valid": true
   },
   {
@@ -49104,6 +49344,10 @@
     "valid": true
   },
   {
+    "text": "निरीक्षक, नाम और हस्ताक्षर",
+    "valid": true
+  },
+  {
     "text": "निरीक्षण",
     "valid": true
   },
@@ -49752,6 +49996,10 @@
     "valid": true
   },
   {
+    "text": "परिणाम प्रकाशित चिह्नित करें",
+    "valid": true
+  },
+  {
     "text": "परिणाम लंबित",
     "valid": true
   },
@@ -50100,7 +50348,19 @@
     "valid": true
   },
   {
+    "text": "परीक्षा अंतिम है। पहले उसे वापस नियोजित करें।",
+    "valid": true
+  },
+  {
     "text": "परीक्षा इस डिवाइस पर सहेजी गई — कनेक्शन मिलने पर जमा होगी",
+    "valid": true
+  },
+  {
+    "text": "परीक्षा उपस्थिति सूची",
+    "valid": true
+  },
+  {
+    "text": "परीक्षा का कोई दिन चुनें।",
     "valid": true
   },
   {
@@ -50120,6 +50380,10 @@
     "valid": true
   },
   {
+    "text": "परीक्षा जोड़ें",
+    "valid": true
+  },
+  {
     "text": "परीक्षा तैयारी और कोचिंग",
     "valid": true
   },
@@ -50136,6 +50400,14 @@
     "valid": true
   },
   {
+    "text": "परीक्षा पत्र जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "परीक्षा पत्र संपादित करें",
+    "valid": true
+  },
+  {
     "text": "परीक्षा में",
     "valid": true
   },
@@ -50149,6 +50421,14 @@
   },
   {
     "text": "परीक्षा शुरू नहीं हो सकी। फिर कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "परीक्षा संपादित करें",
+    "valid": true
+  },
+  {
+    "text": "परीक्षा समाप्त करें",
     "valid": true
   },
   {
@@ -52156,7 +52436,23 @@
     "valid": true
   },
   {
+    "text": "प्रवेश पत्र {number} फिर मान्य करें",
+    "valid": true
+  },
+  {
+    "text": "प्रवेश पत्र {number} रद्द करें",
+    "valid": true
+  },
+  {
     "text": "प्रवेश पत्र और पुनर्मूल्यांकन",
+    "valid": true
+  },
+  {
+    "text": "प्रवेश पत्र जारी करें",
+    "valid": true
+  },
+  {
+    "text": "प्रवेश पत्र संख्या",
     "valid": true
   },
   {
@@ -52656,6 +52952,10 @@
     "valid": true
   },
   {
+    "text": "प्रिंट के लिए परीक्षा कागज़ात",
+    "valid": true
+  },
+  {
     "text": "प्रिंट तैयार नहीं हुआ। अनुमति जाँचकर फिर प्रयास करें।",
     "valid": true
   },
@@ -53145,6 +53445,10 @@
   },
   {
     "text": "फ़्रैंचाइज़ी",
+    "valid": true
+  },
+  {
+    "text": "फिर मान्य करें",
     "valid": true
   },
   {
@@ -53868,6 +54172,10 @@
     "valid": true
   },
   {
+    "text": "बैठक चार्ट",
+    "valid": true
+  },
+  {
     "text": "बैठक निर्धारित करें",
     "valid": true
   },
@@ -53893,6 +54201,10 @@
   },
   {
     "text": "बैठक योजना बनाएँ",
+    "valid": true
+  },
+  {
+    "text": "बैठक योजना बनाएँ: हर शिक्षार्थी के पास सीट नहीं है।",
     "valid": true
   },
   {
@@ -58312,6 +58624,18 @@
     "valid": true
   },
   {
+    "text": "वापस जारी करें",
+    "valid": true
+  },
+  {
+    "text": "वापस नियोजित करें",
+    "valid": true
+  },
+  {
+    "text": "वापस परिणाम लंबित करें",
+    "valid": true
+  },
+  {
     "text": "वापस मसौदे में",
     "valid": true
   },
@@ -60668,6 +60992,10 @@
     "valid": true
   },
   {
+    "text": "संस्था के सक्रिय कमरे चुनें।",
+    "valid": true
+  },
+  {
     "text": "संस्था द्वारा वित्तपोषित",
     "valid": true
   },
@@ -60781,6 +61109,10 @@
   },
   {
     "text": "सक्रिय",
+    "valid": true
+  },
+  {
+    "text": "सक्रिय कमरे चुनें।",
     "valid": true
   },
   {
@@ -61464,6 +61796,10 @@
     "valid": true
   },
   {
+    "text": "समय-सारणी अंतिम करें",
+    "valid": true
+  },
+  {
     "text": "समय-सारणी अनुभाग",
     "valid": true
   },
@@ -61477,6 +61813,14 @@
   },
   {
     "text": "समय-सारणी घोषित की जाएगी",
+    "valid": true
+  },
+  {
+    "text": "समय-सारणी तब अंतिम हो सकती है जब हर पत्र तैयार हो: कमरे, हर शिक्षार्थी की सीट और कोई टकराव नहीं।",
+    "valid": true
+  },
+  {
+    "text": "समय-सारणी तैयार नहीं है। पत्र जोड़ें और हर पत्र पर दिखी समस्या हल करें।",
     "valid": true
   },
   {
@@ -61705,6 +62049,10 @@
   },
   {
     "text": "समाप्ति तिथि: {date}",
+    "valid": true
+  },
+  {
+    "text": "समाप्ति शुरुआत के बाद होनी चाहिए।",
     "valid": true
   },
   {
@@ -62173,6 +62521,10 @@
   },
   {
     "text": "सहेजने तक केवल इस पूर्वावलोकन पर लागू होता है।",
+    "valid": true
+  },
+  {
+    "text": "सहेजने पर इस पत्र की बैठक योजना हट जाती है। बाद में उसे फिर बनाएँ।",
     "valid": true
   },
   {
@@ -62648,7 +63000,15 @@
     "valid": true
   },
   {
+    "text": "सीट",
+    "valid": true
+  },
+  {
     "text": "सीटें",
+    "valid": true
+  },
+  {
+    "text": "सीटें कमरे-दर-कमरे, आपके चुने क्रम में दी जाती हैं। कमरे बाद में भी चुन सकते हैं।",
     "valid": true
   },
   {
@@ -63752,6 +64112,10 @@
     "valid": true
   },
   {
+    "text": "स्वीकृत अतिरिक्त समय के कारण कमरे और निरीक्षक {time} तक चाहिए।",
+    "valid": true
+  },
+  {
     "text": "स्वीकृत उत्तर प्रारूप",
     "valid": true
   },
@@ -64444,7 +64808,15 @@
     "valid": true
   },
   {
+    "text": "அச்சிட இன்னும் எதுவும் இல்லை. முதலில் நுழைவுச்சீட்டுகளை வழங்கவும் அல்லது இருக்கைத் திட்டத்தை உருவாக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "அச்சிட முடியவில்லை. அனுமதியைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "அச்சிட வேண்டிய தேர்வு ஆவணங்கள்",
     "valid": true
   },
   {
@@ -64628,11 +65000,19 @@
     "valid": true
   },
   {
+    "text": "அட்டவணை தயாராக இல்லை. தாள்களைச் சேர்த்து, ஒவ்வொரு தாளும் காட்டும் சிக்கல்களைத் தீர்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "அட்டவணை வகை",
     "valid": true
   },
   {
     "text": "அட்டவணையிடப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "அட்டவணையை இறுதி செய்",
     "valid": true
   },
   {
@@ -65145,6 +65525,10 @@
   },
   {
     "text": "அனுமதிக்கப்பட்ட எண்ணிக்கை",
+    "valid": true
+  },
+  {
+    "text": "அனுமதிக்கப்பட்ட கூடுதல் நேரத்தால், அறைகளும் கண்காணிப்பாளர்களும் {time} வரை தேவை.",
     "valid": true
   },
   {
@@ -67620,6 +68004,10 @@
     "valid": true
   },
   {
+    "text": "இதே நேரத்தில் வேறொரு தேர்வுத் தாளுக்கு இதே அறை தேவை.",
+    "valid": true
+  },
+  {
     "text": "இதே பாதையில் இப்போது ஒரு பக்கம் இருந்தால், இது அதன் இடத்தைப் பிடிக்கும்.",
     "valid": true
   },
@@ -68412,6 +68800,10 @@
     "valid": true
   },
   {
+    "text": "இந்த வகுப்பில் இன்னும் பாடங்கள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்த வகுப்பில் எந்தக் கற்பவருக்கும் இந்தத் திட்டம் பொருந்தாது.",
     "valid": true
   },
@@ -68733,6 +69125,10 @@
   },
   {
     "text": "இந்தக் கலந்துரையாடல் பூட்டப்பட்டுள்ளது; புதிய பதில்களை ஏற்க முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கல்வி ஆண்டில் இந்தப் பெயரில் ஏற்கனவே ஒரு தேர்வு உள்ளது.",
     "valid": true
   },
   {
@@ -69061,6 +69457,14 @@
   },
   {
     "text": "இந்தத் தலையீடு மூடப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தாளுக்கு மறுமதிப்பீட்டு விண்ணப்பங்கள் உள்ளதால், இனி அதை மாற்றவோ நீக்கவோ முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தாளையும் அதன் இருக்கைகளையும் தேர்விலிருந்து நீக்கவா?",
     "valid": true
   },
   {
@@ -70224,6 +70628,14 @@
     "valid": true
   },
   {
+    "text": "இருக்கை",
+    "valid": true
+  },
+  {
+    "text": "இருக்கை அட்டவணை",
+    "valid": true
+  },
+  {
     "text": "இருக்கை ஏற்பாடு",
     "valid": true
   },
@@ -70237,6 +70649,10 @@
   },
   {
     "text": "இருக்கைகள் எதுவும் ஒதுக்கப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இருக்கைத் திட்டத்தை உருவாக்கவும்: எல்லாக் கற்பவர்களுக்கும் இருக்கை இல்லை.",
     "valid": true
   },
   {
@@ -73012,6 +73428,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு கற்பவருக்கு இதே நேரத்தில் வேறொரு தேர்வுத் தாள் உள்ளது.",
+    "valid": true
+  },
+  {
     "text": "ஒரு கற்பவர்",
     "valid": true
   },
@@ -73425,6 +73845,10 @@
   },
   {
     "text": "ஒவ்வொரு தவணைக்கும் தனிக் குறியீடு வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வொரு தாளும் தயாரானதும் அட்டவணையை இறுதி செய்யலாம்: அறைகள், ஒவ்வொரு கற்பவருக்கும் இருக்கை, மோதல் எதுவும் இல்லை.",
     "valid": true
   },
   {
@@ -74216,6 +74640,10 @@
     "valid": true
   },
   {
+    "text": "கண்காணிப்பாளர், பெயர், கையொப்பம்",
+    "valid": true
+  },
+  {
     "text": "கண்காணிப்பில்",
     "valid": true
   },
@@ -74637,6 +75065,10 @@
   },
   {
     "text": "கல்வி அமைப்பை நிர்வகிக்கும் பணியாளர்கள் மதிப்பெண்களைச் சீராய்வு செய்து வெளியிடுவார்கள்.",
+    "valid": true
+  },
+  {
+    "text": "கல்வி ஆண்டு",
     "valid": true
   },
   {
@@ -76260,6 +76692,10 @@
     "valid": true
   },
   {
+    "text": "கையொப்பம்",
+    "valid": true
+  },
+  {
     "text": "கையொப்பம் செல்லாது — நிறுவ வேண்டாம்",
     "valid": true
   },
@@ -77860,6 +78296,10 @@
     "valid": true
   },
   {
+    "text": "செயலில் உள்ள அறைகளைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "செயலில் உள்ள ஆசிரியர் வழிகாட்டியைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -78373,6 +78813,10 @@
   },
   {
     "text": "சேமிக்கும் வரை இந்த முன்னோட்டத்துக்கு மட்டுமே பொருந்தும்.",
+    "valid": true
+  },
+  {
+    "text": "சேமித்தால் இந்தத் தாளின் இருக்கைத் திட்டம் நீக்கப்படும். பிறகு அதை மீண்டும் உருவாக்கவும்.",
     "valid": true
   },
   {
@@ -80544,6 +80988,10 @@
     "valid": true
   },
   {
+    "text": "தேர்வு இறுதி செய்யப்பட்டது. முதலில் அதை மீண்டும் திட்டமிடல் நிலைக்கு மாற்றவும்.",
+    "valid": true
+  },
+  {
     "text": "தேர்வு எழுதும் வசதி பின்னர் வரும்",
     "valid": true
   },
@@ -80564,11 +81012,19 @@
     "valid": true
   },
   {
+    "text": "தேர்வு நாட்களில் ஒன்றைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "தேர்வு நாட்கள், நுழைவுச்சீட்டுகள் மற்றும் மறுமதிப்பீட்டு நிலையைப் பார்க்கவும்.",
     "valid": true
   },
   {
     "text": "தேர்வு நுழைவுச்சீட்டுகள்",
+    "valid": true
+  },
+  {
+    "text": "தேர்வு வருகைத் தாள்",
     "valid": true
   },
   {
@@ -80596,6 +81052,14 @@
     "valid": true
   },
   {
+    "text": "தேர்வுத் தாளைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "தேர்வுத் தாளைத் திருத்து",
+    "valid": true
+  },
+  {
     "text": "தேர்வுத் தாள்",
     "valid": true
   },
@@ -80620,7 +81084,19 @@
     "valid": true
   },
   {
+    "text": "தேர்வை முடி",
+    "valid": true
+  },
+  {
     "text": "தேர்வைச் சமர்ப்பி",
+    "valid": true
+  },
+  {
+    "text": "தேர்வைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "தேர்வைத் திருத்து",
     "valid": true
   },
   {
@@ -81552,6 +82028,10 @@
     "valid": true
   },
   {
+    "text": "நாட்கள் கல்வி ஆண்டுக்குள் இருக்க வேண்டும்; எல்லாத் தேர்வுத் தாள்களையும் உள்ளடக்க வேண்டும்.",
+    "valid": true
+  },
+  {
     "text": "நாட்கள்: {days}",
     "valid": true
   },
@@ -82340,6 +82820,10 @@
     "valid": true
   },
   {
+    "text": "நிறுவனத்தின் செயலில் உள்ள அறைகளைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "நிறுவனத்தின் பெயரை உள்ளிடவும்",
     "valid": true
   },
@@ -82804,6 +83288,10 @@
     "valid": true
   },
   {
+    "text": "நீங்கள் தேர்ந்தெடுக்கும் வரிசையில் அறை வாரியாக இருக்கைகள் ஒதுக்கப்படும். அறைகளைப் பிறகும் தேர்ந்தெடுக்கலாம்.",
+    "valid": true
+  },
+  {
     "text": "நீங்கள் படிக்க அனுமதியுள்ள தரவின் அறிக்கைகள் மட்டுமே தெரியும்.",
     "valid": true
   },
@@ -82892,11 +83380,27 @@
     "valid": true
   },
   {
+    "text": "நுழைவுச்சீட்டு {number} ஐ மீண்டும் செல்லுபடியாக்கு",
+    "valid": true
+  },
+  {
+    "text": "நுழைவுச்சீட்டு {number} ஐ ரத்து செய்",
+    "valid": true
+  },
+  {
+    "text": "நுழைவுச்சீட்டு எண்",
+    "valid": true
+  },
+  {
     "text": "நுழைவுச்சீட்டு எண்: {number}",
     "valid": true
   },
   {
     "text": "நுழைவுச்சீட்டு விலை ({currency})",
+    "valid": true
+  },
+  {
+    "text": "நுழைவுச்சீட்டுகளை வழங்கு",
     "valid": true
   },
   {
@@ -88340,6 +88844,14 @@
     "valid": true
   },
   {
+    "text": "மீண்டும் செல்லுபடியாக்கு",
+    "valid": true
+  },
+  {
+    "text": "மீண்டும் திட்டமிடலுக்கு",
+    "valid": true
+  },
+  {
     "text": "மீண்டும் திற",
     "valid": true
   },
@@ -88376,7 +88888,15 @@
     "valid": true
   },
   {
+    "text": "மீண்டும் நடைபெறும் நிலைக்கு",
+    "valid": true
+  },
+  {
     "text": "மீண்டும் பார்க்கக் குறிக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "மீண்டும் முடிவு நிலுவைக்கு",
     "valid": true
   },
   {
@@ -88692,6 +89212,10 @@
     "valid": true
   },
   {
+    "text": "முடிவு தொடக்கத்திற்குப் பிறகு இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
     "text": "முடிவு நிலுவையில்",
     "valid": true
   },
@@ -88749,6 +89273,10 @@
   },
   {
     "text": "முடிவுகள் நிலுவையில் உள்ளன",
+    "valid": true
+  },
+  {
+    "text": "முடிவுகள் வெளியிடப்பட்டதாகக் குறி",
     "valid": true
   },
   {
@@ -89989,6 +90517,10 @@
   },
   {
     "text": "வகுப்பறை",
+    "valid": true
+  },
+  {
+    "text": "வகுப்பின் இந்தப் பாடத்திற்குத் தேர்வில் ஏற்கனவே தாள் உள்ளது.",
     "valid": true
   },
   {

@@ -169,6 +169,7 @@ export const queryKeys = {
   m21: {
     exams: (s: KeyScope) => scoped(s, "m21", "exams"),
     examPapers: (s: KeyScope, examId: string | null) => scoped(s, "m21", "exams", examId, "papers"),
+    examCheck: (s: KeyScope, examId: string | null) => scoped(s, "m21", "exams", examId, "check"),
     examSeats: (s: KeyScope, paperId: string | null) =>
       scoped(s, "m21", "exam-papers", paperId, "seats"),
     hallTickets: (s: KeyScope, learnerId: string | null) =>

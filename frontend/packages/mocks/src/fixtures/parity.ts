@@ -327,6 +327,46 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
     ],
   ],
   [
+    "ExamCheck",
+    C.ExamCheckSchema,
+    [
+      {
+        papers: [
+          { examPaperId: "exp-1", lateEnd: "11:30", problems: ["rooms", "learnerClash"] },
+          { examPaperId: "exp-2", lateEnd: null, problems: [] },
+        ],
+      },
+    ],
+  ],
+  [
+    "ExamPrint",
+    C.ExamPrintSchema,
+    [
+      {
+        examName: "Half-yearly",
+        papers: [
+          {
+            id: "exp-1",
+            subjectName: "Science",
+            className: "Ten A",
+            date: "2026-09-07",
+            start: "09:00",
+            end: "11:00",
+          },
+        ],
+        rows: [
+          {
+            learnerId: "lrn-1",
+            name: "Meena",
+            learnerNumber: "N1",
+            ticketNumber: null,
+            seats: [{ examPaperId: "exp-1", roomName: "Hall", seatLabel: null }],
+          },
+        ],
+      },
+    ],
+  ],
+  [
     "ImportComparison",
     C.ImportComparisonSchema,
     [

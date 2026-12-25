@@ -50325,6 +50325,359 @@
       ]
     },
     {
+      "contract": "ExamCheck",
+      "samples": [
+        {
+          "sample": {
+            "papers": [
+              {
+                "examPaperId": "exp-1",
+                "lateEnd": "11:30",
+                "problems": [
+                  "rooms",
+                  "learnerClash"
+                ]
+              },
+              {
+                "examPaperId": "exp-2",
+                "lateEnd": null,
+                "problems": []
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "papers": [
+              {
+                "examPaperId": "exp-1",
+                "lateEnd": "11:30",
+                "problems": [
+                  "rooms",
+                  "learnerClash"
+                ]
+              },
+              {
+                "examPaperId": "exp-2",
+                "lateEnd": null,
+                "problems": []
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {},
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "papers": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "papers": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "ExamPrint",
+      "samples": [
+        {
+          "sample": {
+            "examName": "Half-yearly",
+            "papers": [
+              {
+                "id": "exp-1",
+                "subjectName": "Science",
+                "className": "Ten A",
+                "date": "2026-09-07",
+                "start": "09:00",
+                "end": "11:00"
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "ticketNumber": null,
+                "seats": [
+                  {
+                    "examPaperId": "exp-1",
+                    "roomName": "Hall",
+                    "seatLabel": null
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "examName": "Half-yearly",
+            "papers": [
+              {
+                "id": "exp-1",
+                "subjectName": "Science",
+                "className": "Ten A",
+                "date": "2026-09-07",
+                "start": "09:00",
+                "end": "11:00"
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "ticketNumber": null,
+                "seats": [
+                  {
+                    "examPaperId": "exp-1",
+                    "roomName": "Hall",
+                    "seatLabel": null
+                  }
+                ]
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "papers": [
+              {
+                "id": "exp-1",
+                "subjectName": "Science",
+                "className": "Ten A",
+                "date": "2026-09-07",
+                "start": "09:00",
+                "end": "11:00"
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "ticketNumber": null,
+                "seats": [
+                  {
+                    "examPaperId": "exp-1",
+                    "roomName": "Hall",
+                    "seatLabel": null
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "examName": null,
+            "papers": [
+              {
+                "id": "exp-1",
+                "subjectName": "Science",
+                "className": "Ten A",
+                "date": "2026-09-07",
+                "start": "09:00",
+                "end": "11:00"
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "ticketNumber": null,
+                "seats": [
+                  {
+                    "examPaperId": "exp-1",
+                    "roomName": "Hall",
+                    "seatLabel": null
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "examName": 12345,
+            "papers": [
+              {
+                "id": "exp-1",
+                "subjectName": "Science",
+                "className": "Ten A",
+                "date": "2026-09-07",
+                "start": "09:00",
+                "end": "11:00"
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "ticketNumber": null,
+                "seats": [
+                  {
+                    "examPaperId": "exp-1",
+                    "roomName": "Hall",
+                    "seatLabel": null
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "examName": "Half-yearly",
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "ticketNumber": null,
+                "seats": [
+                  {
+                    "examPaperId": "exp-1",
+                    "roomName": "Hall",
+                    "seatLabel": null
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "examName": "Half-yearly",
+            "papers": null,
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "ticketNumber": null,
+                "seats": [
+                  {
+                    "examPaperId": "exp-1",
+                    "roomName": "Hall",
+                    "seatLabel": null
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "examName": "Half-yearly",
+            "papers": "not-a-list",
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Meena",
+                "learnerNumber": "N1",
+                "ticketNumber": null,
+                "seats": [
+                  {
+                    "examPaperId": "exp-1",
+                    "roomName": "Hall",
+                    "seatLabel": null
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "examName": "Half-yearly",
+            "papers": [
+              {
+                "id": "exp-1",
+                "subjectName": "Science",
+                "className": "Ten A",
+                "date": "2026-09-07",
+                "start": "09:00",
+                "end": "11:00"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "examName": "Half-yearly",
+            "papers": [
+              {
+                "id": "exp-1",
+                "subjectName": "Science",
+                "className": "Ten A",
+                "date": "2026-09-07",
+                "start": "09:00",
+                "end": "11:00"
+              }
+            ],
+            "rows": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "examName": "Half-yearly",
+            "papers": [
+              {
+                "id": "exp-1",
+                "subjectName": "Science",
+                "className": "Ten A",
+                "date": "2026-09-07",
+                "start": "09:00",
+                "end": "11:00"
+              }
+            ],
+            "rows": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "ImportComparison",
       "samples": [
         {

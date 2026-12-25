@@ -5,8 +5,11 @@ import {
   useHallTickets,
   useLearners,
   useRevaluationRequests,
+  useRevokeHallTicket,
 } from "@nexus/services";
-import { Badge, Card } from "@nexus/ui-core";
+import { Badge, Button, Card } from "@nexus/ui-core";
+import { useOnline } from "../../app/RouteGuard";
+import { FormAlert } from "../m15/structureForm";
 import { useLearnerNames } from "../m18/InvoicesTab";
 import { readState, useExamFormats } from "./ScheduleTab";
 
@@ -18,8 +21,16 @@ const statusKeys: Record<RevaluationRequestStatus, MessageKey> = {
   rejected: "m21.status.rejected",
 };
 
-export function TicketsTab({ staff }: { readonly staff: boolean }) {
+export function TicketsTab({
+  staff,
+  canManage,
+}: {
+  readonly staff: boolean;
+  readonly canManage: boolean;
+}) {
   const t = useText();
+  const online = useOnline();
+  const revoke = useRevokeHallTicket();
   const tickets = useHallTickets();
   const requests = useRevaluationRequests();
   const learnerNames = useLearnerNames();
@@ -32,6 +43,7 @@ export function TicketsTab({ staff }: { readonly staff: boolean }) {
   return (
     <div className="min-w-0 space-y-4 break-words">
       <Card title={t("m21.tickets.heading")}>
+        {revoke.isError && <FormAlert messageKey="m15.write.saveFailed" />}
         {ticketState || !tickets.data?.items.length ? (
           <p role="status">{t(ticketState ?? "m21.tickets.empty")}</p>
         ) : (
@@ -50,6 +62,22 @@ export function TicketsTab({ staff }: { readonly staff: boolean }) {
                 <p>{t("m21.tickets.number", { number: ticket.ticketNumber })}</p>
                 <p>{t("m21.tickets.issued", { date: issued(ticket.issuedAt) })}</p>
                 {ticket.revoked && <Badge tone="danger">{t("m21.tickets.revoked")}</Badge>}
+                {canManage && (
+                  <div>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      disabled={!online || revoke.isPending}
+                      aria-label={t(
+                        ticket.revoked ? "m21.tickets.restoreNamed" : "m21.tickets.revokeNamed",
+                        { number: ticket.ticketNumber },
+                      )}
+                      onClick={() => revoke.mutate({ id: ticket.id, revoked: !ticket.revoked })}
+                    >
+                      {t(ticket.revoked ? "m21.tickets.restore" : "m21.tickets.revoke")}
+                    </Button>
+                  </div>
+                )}
               </li>
             ))}
           </ul>

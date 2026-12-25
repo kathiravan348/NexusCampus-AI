@@ -3,7 +3,7 @@
 from typing import Any
 
 from pydantic import BaseModel, ValidationError
-from sqlalchemy import delete, func, insert, select
+from sqlalchemy import delete, func, insert, select, text
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
@@ -12,7 +12,9 @@ from nexus.core.ids import new_id
 from nexus.core.pagination import PAGE_SIZE_MAX, Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.core.vault import key_name
+from nexus.modules.m01.places import allowed_at
 from nexus.modules.m13.models import Learner
+from nexus.modules.m15.models import ClassGroup, SubjectOffering
 from nexus.modules.m16.models import Room
 from nexus.modules.m17.service import active_staff
 from nexus.modules.m18.service import family_learner_ids
@@ -40,6 +42,11 @@ async def found[Row](auth: Authorized, model: type[Row], row_id: str) -> Row:
     if row is None:
         raise not_found()
     return row
+
+
+async def lock(auth: Authorized, key: str) -> None:
+    """Changes of one exam wait for each other until the transaction ends."""
+    await auth.ctx.db.execute(text("SELECT pg_advisory_xact_lock(hashtext('m21:' || :key))"), {"key": key})
 
 
 async def ticket_page(auth: Authorized, page: PageQuery, learner_id: str | None) -> Page[HallTicketOut]:
@@ -113,7 +120,16 @@ async def generate_seat_plan(auth: Authorized, paper_id: str) -> Page[SeatAssign
     db = auth.ctx.db
     await active_staff(auth)  # `m21.exams.manage` is checked by the guard; both refusals are `403 forbidden`
     paper = await found(auth, ExamPaper, paper_id)
+    await lock(auth, paper.exam_id)
+    await db.refresh(paper)
     exam = await found(auth, Exam, paper.exam_id)
+    sitting = await db.scalar(
+        select(ClassGroup)
+        .join(SubjectOffering, SubjectOffering.class_group_id == ClassGroup.id)
+        .where(SubjectOffering.id == paper.subject_offering_id)
+    )
+    if sitting is None or not await allowed_at(auth, MANAGE, sitting.institution_id, sitting.campus_id):
+        raise not_found()
     if exam.status not in {"planned", "scheduled"}:
         raise ApiError(
             409,

@@ -9243,6 +9243,278 @@
     "message": "Rejected",
     "description": "Rejected re-evaluation request."
   },
+  "m21.setup.addExam": {
+    "message": "Add exam",
+    "description": "Button and dialog title"
+  },
+  "m21.setup.editExam": {
+    "message": "Edit exam",
+    "description": "Button and dialog title"
+  },
+  "m21.setup.addPaper": {
+    "message": "Add exam paper",
+    "description": "Button and dialog title"
+  },
+  "m21.setup.editPaper": {
+    "message": "Edit exam paper",
+    "description": "Button and dialog title"
+  },
+  "m21.setup.year": {
+    "message": "Academic year",
+    "description": "Field of the exam dialog"
+  },
+  "m21.setup.startsOn": {
+    "message": "First day",
+    "description": "Field: first day of an exam"
+  },
+  "m21.setup.endsOn": {
+    "message": "Last day",
+    "description": "Field: last day of an exam"
+  },
+  "m21.setup.endBeforeStart": {
+    "message": "The end must be after the start.",
+    "description": "Error for dates or times"
+  },
+  "m21.setup.nameTaken": {
+    "message": "This academic year already has an exam with this name.",
+    "description": "Error of the exam documents"
+  },
+  "m21.setup.datesWrong": {
+    "message": "The days must be inside the academic year and include every exam paper.",
+    "description": "Error of the exam documents"
+  },
+  "m21.setup.notPlanned": {
+    "message": "The exam is final. Change it back to planned first.",
+    "description": "Error: the exam can no longer be changed"
+  },
+  "m21.setup.hasRequests": {
+    "message": "This paper has re-evaluation requests, so it can no longer be changed or removed.",
+    "description": "Error when changing or removing an exam paper"
+  },
+  "m21.setup.group": {
+    "message": "Class",
+    "description": "Field: class group of an exam paper"
+  },
+  "m21.setup.subject": {
+    "message": "Subject",
+    "description": "Field and column heading"
+  },
+  "m21.setup.noSubject": {
+    "message": "This class has no subjects yet.",
+    "description": "Error under the subject field"
+  },
+  "m21.setup.subjectTaken": {
+    "message": "This subject of the class already has a paper in the exam.",
+    "description": "Error of the exam documents"
+  },
+  "m21.setup.date": {
+    "message": "Date",
+    "description": "Field and column heading"
+  },
+  "m21.setup.dayWrong": {
+    "message": "Choose a day of the exam.",
+    "description": "Error under the date field"
+  },
+  "m21.setup.start": {
+    "message": "Start",
+    "description": "Field: start time"
+  },
+  "m21.setup.end": {
+    "message": "End",
+    "description": "Field: end time of the exam documents"
+  },
+  "m21.setup.maxMarks": {
+    "message": "Maximum marks",
+    "description": "Field of an exam paper"
+  },
+  "m21.setup.maxInvalid": {
+    "message": "Enter 1 to 1000, in 0.5 steps.",
+    "description": "Error under maximum marks"
+  },
+  "m21.setup.rooms": {
+    "message": "Rooms",
+    "description": "Group of room checkboxes"
+  },
+  "m21.setup.roomsHint": {
+    "message": "Seats are given room by room, in the order you choose. You can choose the rooms later.",
+    "description": "Help for the rooms"
+  },
+  "m21.setup.roomSeats": {
+    "message": "{name} ({seats, plural, one {# seat} other {# seats}})",
+    "description": "Room with its number of seats"
+  },
+  "m21.setup.roomsWrong": {
+    "message": "Choose active rooms of the institution.",
+    "description": "Error of the exam documents"
+  },
+  "m21.setup.seatsLost": {
+    "message": "Saving removes the seating plan of this paper. Generate it again afterwards.",
+    "description": "Note in the dialog that changes a paper"
+  },
+  "m21.setup.remove": {
+    "message": "Remove",
+    "description": "Button: remove an exam paper"
+  },
+  "m21.setup.removeNamed": {
+    "message": "Remove {name}",
+    "description": "Accessible name of the remove button"
+  },
+  "m21.setup.removeAsk": {
+    "message": "Remove this paper and its seats from the exam?",
+    "description": "Question before removing a paper"
+  },
+  "m21.steps.finalise": {
+    "message": "Make the schedule final",
+    "description": "Button: planned to scheduled"
+  },
+  "m21.steps.start": {
+    "message": "Start the exam",
+    "description": "Button: scheduled to running"
+  },
+  "m21.steps.replan": {
+    "message": "Back to planned",
+    "description": "Button: scheduled to planned"
+  },
+  "m21.steps.finish": {
+    "message": "Finish the exam",
+    "description": "Button: running to results pending"
+  },
+  "m21.steps.notStarted": {
+    "message": "Not started yet",
+    "description": "Button: running back to scheduled"
+  },
+  "m21.steps.publish": {
+    "message": "Mark results as published",
+    "description": "Button: results pending to published"
+  },
+  "m21.steps.resume": {
+    "message": "Back to running",
+    "description": "Button: results pending back to running"
+  },
+  "m21.steps.withdraw": {
+    "message": "Back to results pending",
+    "description": "Button: published back to results pending"
+  },
+  "m21.steps.tickets": {
+    "message": "Issue hall tickets",
+    "description": "Button of the exam documents"
+  },
+  "m21.steps.issued": {
+    "message": "{count, plural, =0 {Every learner has a hall ticket already.} one {# hall ticket issued.} other {# hall tickets issued.}}",
+    "description": "Result of issuing hall tickets"
+  },
+  "m21.steps.rule": {
+    "message": "The schedule can be final when every paper is ready: rooms, a seat for each learner and no clash.",
+    "description": "Help for the exam office"
+  },
+  "m21.steps.notReady": {
+    "message": "The schedule is not ready. Add papers and solve what each paper shows.",
+    "description": "Error of the exam documents"
+  },
+  "m21.check.ready": {
+    "message": "Ready",
+    "description": "Badge: an exam paper has no problem"
+  },
+  "m21.check.rooms": {
+    "message": "Choose active rooms.",
+    "description": "Problem of an exam paper"
+  },
+  "m21.check.seats": {
+    "message": "Generate the seating plan: not every learner has a seat.",
+    "description": "Problem of an exam paper"
+  },
+  "m21.check.roomClash": {
+    "message": "Another exam paper needs the same room at this time.",
+    "description": "Problem of an exam paper"
+  },
+  "m21.check.learnerClash": {
+    "message": "A learner has another exam paper at this time.",
+    "description": "Problem of an exam paper"
+  },
+  "m21.check.lateEnd": {
+    "message": "Rooms and invigilators are needed until {time}, because of approved extra time.",
+    "description": "Note on an exam paper; never says who has extra time"
+  },
+  "m21.print.title": {
+    "message": "Exam papers to print",
+    "description": "Card title: tickets, seating charts and attendance sheets"
+  },
+  "m21.print.kind": {
+    "message": "Document",
+    "description": "Field: which document to print"
+  },
+  "m21.print.tickets": {
+    "message": "Hall tickets",
+    "description": "Type of document of the exam documents"
+  },
+  "m21.print.seating": {
+    "message": "Seating chart",
+    "description": "Type of document of the exam documents"
+  },
+  "m21.print.attendance": {
+    "message": "Exam attendance sheet",
+    "description": "Type of document of the exam documents"
+  },
+  "m21.print.print": {
+    "message": "Print or save as PDF",
+    "description": "Button of the exam documents"
+  },
+  "m21.print.excel": {
+    "message": "Download Excel",
+    "description": "Button for the file"
+  },
+  "m21.print.empty": {
+    "message": "There is nothing to print yet. Issue hall tickets or generate the seating plan first.",
+    "description": "Message instead of an empty document"
+  },
+  "m21.print.done": {
+    "message": "The document is ready.",
+    "description": "Message after printing or the download"
+  },
+  "m21.print.time": {
+    "message": "Time",
+    "description": "Column heading of the exam documents"
+  },
+  "m21.print.seat": {
+    "message": "Seat",
+    "description": "Column heading of the exam documents"
+  },
+  "m21.print.ticket": {
+    "message": "Ticket number",
+    "description": "Column heading of the exam documents"
+  },
+  "m21.print.number": {
+    "message": "Learner number",
+    "description": "Column heading of the exam documents"
+  },
+  "m21.print.learner": {
+    "message": "Learner",
+    "description": "Column heading of the exam documents"
+  },
+  "m21.print.signature": {
+    "message": "Signature",
+    "description": "Column heading: the learner signs here"
+  },
+  "m21.print.invigilator": {
+    "message": "Invigilator, name and signature",
+    "description": "Line at the bottom of an attendance sheet"
+  },
+  "m21.tickets.revoke": {
+    "message": "Revoke",
+    "description": "Button: revoke a hall ticket"
+  },
+  "m21.tickets.revokeNamed": {
+    "message": "Revoke hall ticket {number}",
+    "description": "Accessible name of the button"
+  },
+  "m21.tickets.restore": {
+    "message": "Restore",
+    "description": "Button: make a revoked hall ticket valid again"
+  },
+  "m21.tickets.restoreNamed": {
+    "message": "Restore hall ticket {number}",
+    "description": "Accessible name of the button"
+  },
   "m21.permission.examsRead": {
     "message": "View exams and exam records",
     "description": "Permission description: View exams and exam records."

@@ -1,4 +1,4 @@
-import type { ExamPaper, ExamStatus } from "@nexus/contracts";
+import type { Exam, ExamPaper, ExamStatus } from "@nexus/contracts";
 import {
   formatDate,
   formatNumber,
@@ -9,15 +9,25 @@ import {
 } from "@nexus/i18n";
 import {
   ApiRequestError,
+  useClassGroups,
+  useExamCheck,
   useExams,
   useExamPapers,
   useRooms,
   useSubjectOfferings,
   useSubjects,
+  useTenant,
 } from "@nexus/services";
-import { Badge, Card, Select } from "@nexus/ui-core";
+import { Badge, Button, Card, Select } from "@nexus/ui-core";
+import { useState } from "react";
 import { useSearchParams } from "react-router";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
+import { ExamActions } from "./ExamActions";
+import { ExamDialog } from "./ExamDialog";
+import { ExamPrints } from "./ExamPrints";
+import { PaperActions } from "./PaperActions";
+import { PaperDialog } from "./PaperDialog";
 
 const statusKeys: Record<ExamStatus, MessageKey> = {
   planned: "m21.status.planned",
@@ -71,7 +81,7 @@ export function useExamFormats() {
   };
 }
 
-export function paperTime(paper: ExamPaper, t: ReturnType<typeof useText>) {
+export function paperTime(paper: Pick<ExamPaper, "start" | "end">, t: ReturnType<typeof useText>) {
   return t("m21.schedule.times", {
     startHour: Number(paper.start.slice(0, 2)),
     startMinute: Number(paper.start.slice(3, 5)),
@@ -80,20 +90,68 @@ export function paperTime(paper: ExamPaper, t: ReturnType<typeof useText>) {
   });
 }
 
-export function ScheduleTab() {
+export interface ScheduleTabProps {
+  readonly canManage: boolean;
+  readonly canPrint: boolean;
+}
+
+export function ScheduleTab({ canManage, canPrint }: ScheduleTabProps) {
   const t = useText();
+  const online = useOnline();
+  const institutions = useTenant().data?.institutions ?? [];
+  const [examForm, setExamForm] = useState<Exam | "new" | null>(null);
+  const [paperForm, setPaperForm] = useState<ExamPaper | "new" | null>(null);
   const { exams, items, selected, choose } = useExamSelection();
   const papers = useExamPapers(selected?.id ?? null);
   const names = usePaperNames();
+  const check = useExamCheck(canManage && online ? (selected?.id ?? null) : null);
+  const offerings = useSubjectOfferings(null);
+  const groups = useClassGroups();
   const rooms = useRooms();
   const roomNames = new Map(rooms.data?.items.map((room) => [room.id, room.name]));
   const { day, number } = useExamFormats();
   const examState = readState(exams);
-  if (examState || !selected) return <p role="status">{t(examState ?? "m21.schedule.empty")}</p>;
+  const groupNames = new Map(groups.data?.items.map((row) => [row.id, row.name]));
+  const classOf = new Map(
+    offerings.data?.items.map((row) => [row.id, groupNames.get(row.classGroupId)]),
+  );
+  const nameOf = (paper: ExamPaper) =>
+    names.get(paper.subjectOfferingId) ?? t("m21.revaluation.paper");
+  const labelOf = (paper: ExamPaper) =>
+    [classOf.get(paper.subjectOfferingId), nameOf(paper), day(paper.date)]
+      .filter(Boolean)
+      .join(" · ");
+  const addExam = canManage && (
+    <Button disabled={!online} onClick={() => setExamForm("new")}>
+      {t("m21.setup.addExam")}
+    </Button>
+  );
+  const examDialog = examForm !== null && (
+    <ExamDialog
+      exam={examForm === "new" ? null : examForm}
+      institutions={institutions}
+      online={online}
+      onClose={() => setExamForm(null)}
+      onSaved={(row) => {
+        setExamForm(null);
+        choose(row.id);
+      }}
+    />
+  );
+  if (examState || !selected) {
+    return (
+      <div className="space-y-4">
+        <p role="status">{t(examState ?? "m21.schedule.empty")}</p>
+        {!examState && addExam}
+        {examDialog}
+      </div>
+    );
+  }
   const paperState = readState(papers);
 
   return (
     <section className="min-w-0 space-y-4 break-words">
+      {addExam}
       <Select
         className="min-h-11"
         label={t("m21.tickets.exam")}
@@ -107,6 +165,15 @@ export function ScheduleTab() {
         </span>
         <Badge tone="info">{t(statusKeys[selected.status])}</Badge>
       </div>
+      {canManage && (
+        <ExamActions
+          key={`${selected.id}.${selected.status}`}
+          exam={selected}
+          online={online}
+          onEdit={() => setExamForm(selected)}
+          onAddPaper={() => setPaperForm("new")}
+        />
+      )}
       <Card title={t("m21.schedule.papers")}>
         {paperState || !papers.data?.items.length ? (
           <p role="status">{t(paperState ?? "m21.schedule.noPapers")}</p>
@@ -117,9 +184,10 @@ export function ScheduleTab() {
                 key={paper.id}
                 className="min-w-0 space-y-1 rounded-md border border-border-default p-3"
               >
-                <h3 className="font-semibold">
-                  {names.get(paper.subjectOfferingId) ?? t("m21.revaluation.paper")}
-                </h3>
+                <h3 className="font-semibold">{nameOf(paper)}</h3>
+                {classOf.get(paper.subjectOfferingId) && (
+                  <p>{classOf.get(paper.subjectOfferingId)}</p>
+                )}
                 <p>
                   {day(paper.date)} · {paperTime(paper, t)}
                 </p>
@@ -132,11 +200,40 @@ export function ScheduleTab() {
                   })}
                 </p>
                 <p>{t("m21.schedule.maxMarks", { marks: number(paper.maxMarks) })}</p>
+                {canManage &&
+                  (selected.status === "planned" || selected.status === "scheduled") && (
+                    <PaperActions
+                      paper={paper}
+                      name={labelOf(paper)}
+                      check={check.data?.papers.find((row) => row.examPaperId === paper.id)}
+                      planned={selected.status === "planned"}
+                      online={online}
+                      onEdit={() => setPaperForm(paper)}
+                    />
+                  )}
               </li>
             ))}
           </ul>
         )}
       </Card>
+      {canPrint && (
+        <ExamPrints
+          key={selected.id}
+          exam={selected}
+          papers={papers.data?.items ?? []}
+          labelOf={labelOf}
+          day={day}
+        />
+      )}
+      {examDialog}
+      {paperForm !== null && (
+        <PaperDialog
+          exam={selected}
+          paper={paperForm === "new" ? null : paperForm}
+          online={online}
+          onClose={() => setPaperForm(null)}
+        />
+      )}
     </section>
   );
 }

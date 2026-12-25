@@ -13,7 +13,11 @@ import { HttpResponse, http } from "msw";
 import { ApiFailure, entitled, failureResponse, ofTenant, readViewer } from "../context";
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
+import { allowedAt } from "./m02Granting";
 import { familyLearnerIds, readLearnerFilter } from "./m18";
+import { paperRoster } from "./m21Check";
+import { m21PrintHandler } from "./m21Prints";
+import { m21SetupHandlers } from "./m21Setup";
 import { API_BASE, found, get, list } from "./route";
 
 const M = { module: "M21" } as const;
@@ -22,30 +26,6 @@ const staff = { ...M, permission: READ };
 
 const SeatPage = pageSchema(SeatAssignmentSchema);
 const receipts = new Map<string, ReturnType<typeof SeatPage.parse>>();
-
-function paperRoster(paper: ExamPaper) {
-  const { tenantId, subjectOfferingId, date } = paper;
-  const offering = found(
-    ofTenant(mockDb.subjectOfferings, tenantId).find((row) => row.id === subjectOfferingId),
-  );
-  if (!offering.classGroupId) return [];
-  const learners = new Set(ofTenant(mockDb.learners, tenantId).map((row) => row.id));
-  const placements = ofTenant(mockDb.enrolments, tenantId)
-    .filter(
-      (row) =>
-        learners.has(row.learnerId) &&
-        row.classGroupId === offering.classGroupId &&
-        row.effectiveFrom <= date &&
-        (row.effectiveTo === null || row.effectiveTo >= date),
-    )
-    .sort(
-      (a, b) =>
-        Number(a.rollNumber === null) - Number(b.rollNumber === null) ||
-        (a.rollNumber ?? "").localeCompare(b.rollNumber ?? "", "en", { numeric: true }) ||
-        a.learnerId.localeCompare(b.learnerId),
-    );
-  return [...new Set(placements.map((row) => row.learnerId))];
-}
 
 /** Room index → A, B, …, Z, AA, AB, … (spreadsheet style). */
 function roomLetters(index: number): string {
@@ -98,6 +78,8 @@ function generatePlan(paper: ExamPaper) {
 }
 
 export const m21Handlers = [
+  ...m21SetupHandlers,
+  m21PrintHandler,
   http.post(`*${API_BASE}/exam-papers/:id/seat-plan`, async ({ request, params }) => {
     const early = await applyScenario(readScenario(request));
     if (early) return early;
@@ -120,6 +102,11 @@ export const m21Handlers = [
       const paper = found(
         ofTenant(mockDb.examPapers, tenantId).find((row) => row.id === params["id"]),
       );
+      const offering = mockDb.subjectOfferings.find((row) => row.id === paper.subjectOfferingId);
+      const group = found(mockDb.classGroups.find((row) => row.id === offering?.classGroupId));
+      if (!allowedAt(viewer, "m21.exams.manage", group.institutionId, group.campusId)) {
+        throw new ApiFailure("not_found");
+      }
       const key = request.headers.get("Idempotency-Key");
       const receipt = key ? JSON.stringify([tenantId, key]) : null;
       const previous = receipt && receipts.get(receipt);
