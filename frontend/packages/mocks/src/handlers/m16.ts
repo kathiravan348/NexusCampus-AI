@@ -23,6 +23,7 @@ import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
 import { API_BASE, found, get, list, param } from "./route";
 
+import { setupHandlers } from "./m16Setup";
 const M = { module: "M16", permission: "m16.timetable.read" } as const;
 
 function isStaff(viewer: Viewer): boolean {
@@ -103,6 +104,7 @@ function teacherLoads(slots: readonly TimetableSlot[]): TeacherLoad[] {
 }
 
 export const m16Handlers = [
+  ...setupHandlers,
   get("/rooms", M, (ctx) =>
     list(ctx, ofTenant(mockDb.rooms, ctx.viewer.tenantId), pageSchema(RoomSchema)),
   ),

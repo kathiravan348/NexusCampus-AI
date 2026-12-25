@@ -181,3 +181,27 @@ export const TeacherLoadSchema = z
     path: ["overloaded"],
   });
 export type TeacherLoad = z.infer<typeof TeacherLoadSchema>;
+
+export const RoomInputSchema = z.strictObject({
+  institutionId: IdSchema,
+  campusId: IdSchema.nullable(),
+  code: AcademicCodeSchema,
+  name: NameSchema,
+  kind: RoomKindSchema,
+  capacity: z.int().min(1).max(5000).nullable(),
+});
+export type RoomInput = z.infer<typeof RoomInputSchema>;
+export const BellScheduleInputSchema = z
+  .strictObject({
+    institutionId: IdSchema,
+    name: NameSchema,
+    periods: z.array(BellPeriodSchema).min(1).max(20),
+  })
+  .refine(
+    ({ periods }) =>
+      periods.some((p) => !p.isBreak) &&
+      hasUniqueIds(periods.map((p) => p.code.toLowerCase())) &&
+      periods.every((p, i) => !i || p.start >= periods[i - 1]!.end),
+    { path: ["periods"] },
+  );
+export type BellScheduleInput = z.infer<typeof BellScheduleInputSchema>;

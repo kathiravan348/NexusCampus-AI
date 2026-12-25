@@ -1,5 +1,7 @@
 import {
   BellScheduleSchema,
+  type RoomInput,
+  type BellScheduleInput,
   PAGE_SIZE_MAX,
   RoomSchema,
   TeacherLoadSchema,
@@ -9,6 +11,7 @@ import {
   type TimetableSlotInput,
 } from "@nexus/contracts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useOnlineWrite } from "./online-write";
 import { queryKeys } from "../keys";
 import { useScopedQuery, useServices } from "../query";
 import { useSession } from "../session";
@@ -66,4 +69,18 @@ export function useCreateTimetableSlot() {
       await qc.invalidateQueries({ queryKey: queryKeys.m16.rooms(session).slice(0, -1) });
     },
   });
+}
+
+export function useCreateRoom() {
+  return useOnlineWrite("POST", (body: RoomInput) => ({ path: "/rooms", body }), RoomSchema, [
+    queryKeys.m16.rooms,
+  ]);
+}
+export function useCreateBells() {
+  return useOnlineWrite(
+    "POST",
+    (body: BellScheduleInput) => ({ path: "/bell-schedules", body }),
+    BellScheduleSchema,
+    [queryKeys.m16.bellSchedules],
+  );
 }
