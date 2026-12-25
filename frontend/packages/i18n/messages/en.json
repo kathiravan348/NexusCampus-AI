@@ -37331,6 +37331,26 @@
     "message": "Export",
     "description": "Button that makes a file of a report."
   },
+  "m74.export.print": {
+    "message": "Print",
+    "description": "Report print action. Print"
+  },
+  "m74.export.printBody": {
+    "message": "Run the report again and print up to 500 rows. Use PDF for larger reports.",
+    "description": "Report print action. Run the report again and print up to 500 rows. Use PDF for larger reports."
+  },
+  "m74.export.printed": {
+    "message": "Print dialog closed.",
+    "description": "Report print action. Print dialog closed."
+  },
+  "m74.export.printTitle": {
+    "message": "Print this report?",
+    "description": "Report print action. Print this report?"
+  },
+  "m74.export.printLimit": {
+    "message": "More than 500 rows. Choose PDF or narrow the report.",
+    "description": "Report print action. More than 500 rows. Choose PDF or narrow the report."
+  },
   "m74.export.title": {
     "message": "Make a file?",
     "description": "Question before making a file of a report."

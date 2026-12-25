@@ -63,7 +63,7 @@ export function RunReport({
   );
 }
 
-function ResultTable({
+export function ResultTable({
   result,
   name,
   chart,
@@ -117,9 +117,9 @@ function ResultTable({
         aria-label={t("m74.result.of", { name })}
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Keyboard access for scrollable table
         tabIndex={0}
-        className="max-h-96 overflow-auto rounded-md border border-border-default"
+        className="max-h-96 overflow-auto rounded-md border border-border-default print:max-h-none print:overflow-visible"
       >
-        <table className="w-full border-collapse text-body-sm">
+        <table className="w-full border-collapse text-body-sm print:table-fixed">
           <thead>
             <tr className="border-b border-border-default">
               {columns.map(({ field, fn, type }) => (
