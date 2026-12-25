@@ -187,6 +187,22 @@ class PickupIn(Contract):
         return self
 
 
+class PaperIn(Contract):
+    learner_person_id: Id
+    kind: Literal["contacts", "cards"]
+
+
+class PaperRow(Contract):
+    name: Name
+    phone: Phone | None
+
+
+class PaperOut(Contract):
+    learner: Name
+    as_of: date
+    rows: list[PaperRow]
+
+
 class PickupEnd(Contract):
     valid_to: date
 

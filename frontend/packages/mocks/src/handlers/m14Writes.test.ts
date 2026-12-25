@@ -1,5 +1,6 @@
 import {
   FamilySavedSchema,
+  FamilyPaperSchema,
   GuardianInputSchema,
   HouseholdInputSchema,
   PickupInputSchema,
@@ -28,6 +29,13 @@ function send(path: string, body: unknown, user: string = USER.rvHelen, method =
   });
 }
 const child = PERSON.rvElla;
+it("prepares current cards without phone numbers or notes", async () => {
+  const body = { learnerPersonId: child, kind: "cards" };
+  const response = await send("family-print", body);
+  const paper = FamilyPaperSchema.parse(await response.json());
+  expect(paper.rows.every((r) => r.phone === null)).toBe(true);
+  expect((await send("family-print", { ...body, learnerPersonId: "unknown" })).status).toBe(404);
+});
 it("hides a child outside the relationship window even with a legacy link", async () => {
   const row = mockDb.guardianRelationships.find(
     (r) => r.learnerPersonId === child && r.guardianPersonId === PERSON.rvDaniel,

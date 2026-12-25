@@ -117,6 +117,14 @@ def test_create(client: TestClient, kc: FakeKeycloak, clean: Engine) -> None:
         "validTo": None,
     }
     assert client.post(PICK, json=pickup, headers=headers).status_code == 409
+
+    def paper(kind: str) -> list[dict[str, str | None]]:
+        reply = client.post("/api/v1/family-print", json={"learnerPersonId": child, "kind": kind}, headers=headers)
+        assert reply.status_code == 200, reply.text
+        assert "no-store" in reply.headers["cache-control"] and base.NOTE not in reply.text
+        return list(reply.json()["rows"])
+
+    assert PHONE not in str(paper("contacts"))
     with clean.connect() as conn:
         guardian_id = conn.scalar(text("SELECT id FROM people WHERE phone=:phone"), {"phone": PHONE})
     assert (
@@ -138,6 +146,19 @@ def test_create(client: TestClient, kc: FakeKeycloak, clean: Engine) -> None:
         conn.execute(text("DELETE FROM court_restriction_ends WHERE relationship_id=:id"), {"id": created.json()["id"]})
     added = client.post(PICK, json=pickup, headers=headers)
     assert added.status_code == 201, added.text
+    assert PHONE in str(paper("contacts"))
+    assert all(r["phone"] is None and r["name"] != "Test" for r in paper("cards"))
+    with clean.begin() as conn:
+        conn.execute(
+            text("UPDATE authorised_pickups SET phone='+919999999991' WHERE id=:id"), {"id": added.json()["id"]}
+        )
+    try:
+        assert {"name": "Test", "phone": None} in paper("cards")
+    finally:
+        with clean.begin() as conn:
+            conn.execute(
+                text("UPDATE authorised_pickups SET phone=:p WHERE id=:id"), {"id": added.json()["id"], "p": PHONE}
+            )
     assert (
         client.put(PICK + "/" + added.json()["id"], json={"validTo": "2026-01-02"}, headers=headers).status_code == 200
     )
@@ -159,6 +180,8 @@ def test_scope(client: TestClient, kc: FakeKeycloak, clean: Engine) -> None:
             {"ids": [r.id for r in kept]},
         )
     try:
+        payload = {"learnerPersonId": "m13-person", "kind": "cards"}
+        assert client.post("/api/v1/family-print", json=payload, headers=headers).status_code == 404
         assert client.put(REL + "/m13-b", headers=headers, json=FIELDS).status_code == 404
     finally:
         with clean.begin() as conn:

@@ -1,0 +1,17 @@
+.family-paper {
+  display: none;
+}
+@media print {
+  body:has(> .family-paper) > :not(.family-paper) {
+    display: none !important;
+  }
+  body > .family-paper {
+    display: block;
+    color: CanvasText;
+    background: Canvas;
+    color-scheme: light;
+  }
+  .family-paper section {
+    break-inside: avoid;
+  }
+}

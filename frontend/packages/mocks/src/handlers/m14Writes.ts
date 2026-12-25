@@ -1,5 +1,6 @@
 import {
   GuardianInputSchema,
+  FamilyPaperInputSchema,
   GuardianEditSchema,
   HouseholdInputSchema,
   PickupInputSchema,
@@ -14,6 +15,7 @@ import { allowedAt } from "./m02Granting";
 import { invalid, own, upsert } from "./m15Writes";
 import { appendAudit, json, newId, readBody, writeRoute } from "./write";
 
+import { familyPaper } from "./m14Paper";
 const manage = { module: "M14", permission: "m14.family.manage" } as const;
 const blocked = "court_restricted";
 function conflict(path: string): never {
@@ -108,6 +110,19 @@ function check(v: Viewer, row: GuardianRelationship, person: Person) {
   }
 }
 export const m14WriteHandlers = [
+  writeRoute("post", "/family-print", manage, async ({ viewer: v, request }) => {
+    const data = await readBody(request, FamilyPaperInputSchema);
+    const learner = place(v, data.learnerPersonId);
+    const paper = familyPaper(v, learner, data.kind);
+    await appendAudit(v, {
+      module: "M14",
+      action: "m14.print." + data.kind,
+      targetId: learner.id,
+      targetType: "learner",
+      fields: Object.keys(data),
+    });
+    return json(paper, 200);
+  }),
   writeRoute("post", "/households", manage, ({ viewer, request }) => house(viewer, request)),
   writeRoute("put", "/households/:id", manage, ({ viewer, request, params }) =>
     house(viewer, request, params["id"]),

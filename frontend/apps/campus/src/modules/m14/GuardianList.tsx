@@ -11,6 +11,7 @@ import {
 import { ApiRequestError, useAuthorisedPickups, useGuardianRelationships } from "@nexus/services";
 import { Badge, Button, EmptyState, Skeleton, type BadgeProps } from "@nexus/ui-core";
 import { Phone, TriangleAlert } from "lucide-react";
+import { FamilyPrint } from "./FamilyPrint";
 import { GuardianDialog } from "./GuardianDialog";
 import { LiftDialog } from "./LiftDialog";
 import { PickupDialog } from "./PickupDialog";
@@ -178,11 +179,17 @@ export function GuardianList({
           </Heading>
         )}
 
-        {showPickups && <GuardianDialog {...props} />}
+        {showPickups && (
+          <>
+            <GuardianDialog {...props} />
+            <FamilyPrint learnerPersonId={learnerPersonId} />
+          </>
+        )}
         {showPickups &&
           relationships.data &&
           !sorted.some(
             (r) =>
+              r.pickupRight !== "court_restricted" &&
               r.effectiveFrom <= today &&
               (!r.effectiveTo || r.effectiveTo >= today) &&
               peopleById.get(r.guardianPersonId)?.phone,
