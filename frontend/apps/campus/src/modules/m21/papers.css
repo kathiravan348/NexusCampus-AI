@@ -1,0 +1,29 @@
+.exam-paper table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+.exam-paper th,
+.exam-paper td {
+  border: 1px solid;
+  padding: 0.3rem 0.4rem;
+  text-align: start;
+  vertical-align: top;
+}
+.exam-paper-block {
+  break-inside: avoid;
+  padding-block: 0.75rem;
+}
+.exam-paper-block + .exam-paper-block {
+  border-block-start: 1px dashed;
+}
+/* Room to sign. */
+.exam-paper-attendance td {
+  padding-block: 0.6rem;
+}
+.exam-paper-attendance td:last-child {
+  inline-size: 30%;
+}
+.exam-paper-attendance .exam-paper-block {
+  break-inside: auto;
+}

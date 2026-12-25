@@ -19,10 +19,15 @@ export function ExamsPage() {
 
   const staff = me.data?.permissions.includes("m21.exams.read") ?? false;
   const manage = me.data?.permissions.includes("m21.exams.manage") ?? false;
+  const canPrint = me.data?.permissions.includes("m13.learner.read") ?? false;
   const tabs: TabItem[] = [];
   if (staff) {
     tabs.push(
-      { value: "schedule", label: t("m21.page.schedule"), content: <ScheduleTab /> },
+      {
+        value: "schedule",
+        label: t("m21.page.schedule"),
+        content: <ScheduleTab canManage={manage} canPrint={canPrint} />,
+      },
       {
         value: "seating",
         label: t("m21.page.seating"),
@@ -33,7 +38,7 @@ export function ExamsPage() {
   tabs.push({
     value: "tickets",
     label: t("m21.page.tickets"),
-    content: <TicketsTab staff={staff} />,
+    content: <TicketsTab staff={staff} canManage={manage} />,
   });
   return (
     <div className="min-w-0 space-y-6 break-words">
