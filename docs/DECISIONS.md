@@ -22,6 +22,7 @@
 | D321 | 2026-12-25 | An exam is final (scheduled) only when every paper has active rooms and a seat for each learner, and no room or learner is needed twice, approved extra time included; one paper at a time uses a room; screens never say who has extra time (NEX-812). | A clash found on the exam day cannot be repaired. |
 | D322 | 2026-12-25 | **Report cards are made from closed marks (NEX-813).** All counting assessments of the term (or year) must be moderated or published, and a learner with an unmarked paper waits: no half card. A changed result never changes a published card: a new draft is made, and publishing it marks the old one superseded. A changed approved card goes back to draft. | A family must be able to rely on the paper it holds, and staff must see what changed before it is replaced. |
 | D323 | 2026-12-25 | **A certificate keeps the facts of its issue day (NEX-814).** Names, class, dates and amounts are stored encrypted with the document, and a reprint shows exactly those. A mistake is corrected by revoking it and issuing a new one. | The paper and the record must never disagree. |
+| D324 | 2026-12-25 | **A year-end run is confirmed or undone only when nothing changed in between (NEX-815).** Learners who changed since the dry run block the confirmation until it is updated; later changes block the roll-back. | Skipping or overwriting learners without a word would lose records. |
 
 ## Requests
 _(implementers note new dependencies or decision requests here; the planner moves them into the table)_
