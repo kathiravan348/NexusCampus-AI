@@ -1217,6 +1217,11 @@
   {
     "module": "M52",
     "method": "GET",
+    "path": "/bus-crew-reports"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
     "path": "/bus-duties"
   },
   {
@@ -1293,6 +1298,16 @@
     "module": "M52",
     "method": "POST",
     "path": "/boarding-scans"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/bus-crew-reports"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/bus-crew-reports/{id}/acknowledge"
   },
   {
     "module": "M52",

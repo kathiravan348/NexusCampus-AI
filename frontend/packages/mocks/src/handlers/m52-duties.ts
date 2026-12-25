@@ -107,6 +107,9 @@ export function mine(viewer: Viewer, trip: TransportTrip) {
       };
     });
   return {
+    vehicleId: trip.vehicleId,
+    stops: route.stops.map((x) => x.name),
+    dispatchPhone: (duty as { dispatchPhone?: string | null }).dispatchPhone ?? null,
     id: trip.id,
     date: trip.date,
     route: route.name,

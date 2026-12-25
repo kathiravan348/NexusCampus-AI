@@ -9,6 +9,7 @@ import { TimeQueryState } from "../m49/StaffPicker";
 import { LearnerNamesProvider } from "../m61/usePatientName";
 import { AssignmentsTab, StopAssignmentsList } from "./AssignmentsTab";
 import { LeaderRoster } from "./LeaderRoster";
+import { DispatchInbox } from "./CrewChecklist";
 import { BusRoster } from "./BusRoster";
 import { RoutesTab } from "./RoutesTab";
 import { SuggestionsTab } from "./SuggestionsTab";
@@ -68,6 +69,7 @@ export function TransportPage() {
     content: <VehiclesTab canManage={canManage} />,
   });
   if (canManage) {
+    items.push({ value: "dispatch", label: t("m52.crew.inbox"), content: <DispatchInbox /> });
     items.push(
       {
         value: "assignments",

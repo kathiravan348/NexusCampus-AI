@@ -14,7 +14,7 @@ from nexus.core import idempotency
 from nexus.core.errors import ApiError
 from nexus.core.permissions import Authorized, guard_of, require
 from nexus.modules.m47.service import conflict, own_active_staff
-from nexus.modules.m52 import alerts, daily, duties, leaders, service, trips, writes
+from nexus.modules.m52 import alerts, crew, daily, duties, leaders, service, trips, writes
 from nexus.modules.m52.models import RouteSuggestion, StopAssignment, TransportRoute, TransportTrip, Vehicle
 from nexus.modules.m52.schemas import (
     BoardingScanIn,
@@ -191,7 +191,7 @@ async def set_duty(writer: Manager, request: Request, row_id: str) -> duties.Dut
     await _claim(writer, request)
     trip = await writer.get(TransportTrip, row_id, lock=True)
     result = await duties.settings(writer.auth, trip, _parse(duties.DutyIn, await request.body()))
-    await writer.audit("transportTrip", row_id, "takerId", "backupId")
+    await writer.audit("transportTrip", row_id, "takerId", "backupId", "dispatchPhone")
     return result
 
 
@@ -232,3 +232,16 @@ async def confirm_leader_mark(
 ) -> leaders.ResponseId:
     await _claim(writer, request)
     return await leaders.confirm(writer, row_id, _parse(leaders.Confirm, await request.body()))
+
+
+@router.post("/bus-crew-reports")
+async def report(
+    writer: Annotated[writes.Writer, Depends(_guard(duties.TAKE), scope="function")], request: Request
+) -> crew.Receipt:
+    return await crew.send(writer, _parse(crew.CrewIn, await request.body()))
+
+
+@router.post("/bus-crew-reports/{row_id}/acknowledge")
+async def acknowledge(writer: Manager, row_id: str, request: Request) -> crew.Receipt:
+    await _claim(writer, request)
+    return await crew.acknowledge(writer, row_id)

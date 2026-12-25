@@ -4832,6 +4832,10 @@
     "valid": true
   },
   {
+    "text": "Brakes checked",
+    "valid": true
+  },
+  {
     "text": "Brand",
     "valid": true
   },
@@ -4980,6 +4984,10 @@
     "valid": true
   },
   {
+    "text": "Bus dispatch",
+    "valid": true
+  },
+  {
     "text": "Buyer",
     "valid": true
   },
@@ -5069,6 +5077,10 @@
   },
   {
     "text": "Calibration",
+    "valid": true
+  },
+  {
+    "text": "Call dispatch",
     "valid": true
   },
   {
@@ -5873,6 +5885,10 @@
   },
   {
     "text": "Checklist dismissed",
+    "valid": true
+  },
+  {
+    "text": "Checks passed",
     "valid": true
   },
   {
@@ -8688,6 +8704,10 @@
     "valid": true
   },
   {
+    "text": "Delivery unconfirmed. Call for help.",
+    "valid": true
+  },
+  {
     "text": "Demo",
     "valid": true
   },
@@ -9028,6 +9048,10 @@
     "valid": true
   },
   {
+    "text": "Dispatch phone (+ country code)",
+    "valid": true
+  },
+  {
     "text": "Display calendar",
     "valid": true
   },
@@ -9141,6 +9165,10 @@
   },
   {
     "text": "Door readers, sensors and meters",
+    "valid": true
+  },
+  {
+    "text": "Doors checked",
     "valid": true
   },
   {
@@ -12057,6 +12085,10 @@
   },
   {
     "text": "Fire",
+    "valid": true
+  },
+  {
+    "text": "First aid kit checked",
     "valid": true
   },
   {
@@ -19020,6 +19052,10 @@
     "valid": true
   },
   {
+    "text": "Not ready. Maintenance report submitted.",
+    "valid": true
+  },
+  {
     "text": "Not released",
     "valid": true
   },
@@ -22828,6 +22864,10 @@
     "valid": true
   },
   {
+    "text": "Refresh",
+    "valid": true
+  },
+  {
     "text": "Refund",
     "valid": true
   },
@@ -24500,6 +24540,14 @@
     "valid": true
   },
   {
+    "text": "SOS",
+    "valid": true
+  },
+  {
+    "text": "SOS received by dispatch. Awaiting acknowledgement.",
+    "valid": true
+  },
+  {
     "text": "Safe",
     "valid": true
   },
@@ -25453,6 +25501,10 @@
   },
   {
     "text": "Semesters",
+    "valid": true
+  },
+  {
+    "text": "Send SOS",
     "valid": true
   },
   {
@@ -26945,6 +26997,10 @@
   },
   {
     "text": "Submit app releases",
+    "valid": true
+  },
+  {
+    "text": "Submit checks",
     "valid": true
   },
   {
@@ -29781,6 +29837,10 @@
   },
   {
     "text": "Unassigned",
+    "valid": true
+  },
+  {
+    "text": "Unchecked items report a defect. Do not depart with a defect.",
     "valid": true
   },
   {
@@ -39892,6 +39952,14 @@
     "valid": true
   },
   {
+    "text": "आपात संदेश",
+    "valid": true
+  },
+  {
+    "text": "आपात संदेश भेजें",
+    "valid": true
+  },
+  {
     "text": "आपात स्थितियाँ देखें",
     "valid": true
   },
@@ -47680,6 +47748,10 @@
     "valid": true
   },
   {
+    "text": "जाँच भेजें",
+    "valid": true
+  },
+  {
     "text": "जाँच में पास",
     "valid": true
   },
@@ -47689,6 +47761,10 @@
   },
   {
     "text": "जाँच लें कि सर्वर पर कोड के अंतिम अक्षर {hint} हैं। अगर यह कोड आपने माँगा था, तो निर्णय किसी और को लेना होगा।",
+    "valid": true
+  },
+  {
+    "text": "जाँच सफल",
     "valid": true
   },
   {
@@ -48880,6 +48956,10 @@
     "valid": true
   },
   {
+    "text": "ताज़ा करें",
+    "valid": true
+  },
+  {
     "text": "ताज़ा माप",
     "valid": true
   },
@@ -48953,6 +49033,10 @@
   },
   {
     "text": "तैयार चिह्नित करें",
+    "valid": true
+  },
+  {
+    "text": "तैयार नहीं। रखरखाव रिपोर्ट भेजी गई।",
     "valid": true
   },
   {
@@ -49041,6 +49125,10 @@
   },
   {
     "text": "दरवाज़ा रीडर, सेंसर और मीटर",
+    "valid": true
+  },
+  {
+    "text": "दरवाज़े जाँचे गए",
     "valid": true
   },
   {
@@ -50237,6 +50325,14 @@
   },
   {
     "text": "नियंत्रण उपाय: {text}",
+    "valid": true
+  },
+  {
+    "text": "नियंत्रण कक्ष का फ़ोन (+ देश कोड)",
+    "valid": true
+  },
+  {
+    "text": "नियंत्रण कक्ष को कॉल करें",
     "valid": true
   },
   {
@@ -52264,6 +52360,10 @@
     "valid": true
   },
   {
+    "text": "पुष्टि नहीं हुई। सहायता के लिए कॉल करें।",
+    "valid": true
+  },
+  {
     "text": "पुष्टि से पहले कमरे में टकराव की फिर से जाँच होती है।",
     "valid": true
   },
@@ -53776,6 +53876,10 @@
     "valid": true
   },
   {
+    "text": "प्राथमिक उपचार किट जाँची गई",
+    "valid": true
+  },
+  {
     "text": "प्राथमिक छँटाई",
     "valid": true
   },
@@ -54912,6 +55016,10 @@
     "valid": true
   },
   {
+    "text": "बस नियंत्रण कक्ष",
+    "valid": true
+  },
+  {
     "text": "बस या चालक बदलें",
     "valid": true
   },
@@ -55041,6 +55149,10 @@
   },
   {
     "text": "बिना कक्षा अध्यापक वाली अगली कक्षाएँ",
+    "valid": true
+  },
+  {
+    "text": "बिना जाँच के मद खराब माने जाएँगे। खराबी होने पर न चलें।",
     "valid": true
   },
   {
@@ -55369,6 +55481,10 @@
   },
   {
     "text": "ब्राउज़र टैब में दिखने वाला चौकोर आइकन (https:// URL या / से शुरू होने वाला पथ)।",
+    "valid": true
+  },
+  {
+    "text": "ब्रेक जाँचे गए",
     "valid": true
   },
   {
@@ -61820,6 +61936,10 @@
     "valid": true
   },
   {
+    "text": "संदेश नियंत्रण कक्ष में पहुँचा। पुष्टि बाकी है।",
+    "valid": true
+  },
+  {
     "text": "संदेश भेजें",
     "valid": true
   },
@@ -67845,6 +67965,10 @@
   },
   {
     "text": "அவசர நிகழ்வைத் தொடங்கு",
+    "valid": true
+  },
+  {
+    "text": "அவசரச் செய்தி அனுப்புக",
     "valid": true
   },
   {
@@ -75952,6 +76076,14 @@
     "valid": true
   },
   {
+    "text": "கட்டுப்பாட்டு அறை எண் (+ நாட்டுக் குறியீடு)",
+    "valid": true
+  },
+  {
+    "text": "கட்டுப்பாட்டு அறையை அழைக்கவும்",
+    "valid": true
+  },
+  {
     "text": "கட்டுப்பாட்டு நடவடிக்கைகள்",
     "valid": true
   },
@@ -76157,6 +76289,10 @@
   },
   {
     "text": "கதவு ரீடர்கள், உணரிகள், மீட்டர்கள்",
+    "valid": true
+  },
+  {
+    "text": "கதவுகள் சரிபார்க்கப்பட்டன",
     "valid": true
   },
   {
@@ -79940,6 +80076,10 @@
     "valid": true
   },
   {
+    "text": "செய்தி கட்டுப்பாட்டு அறையை அடைந்தது. ஏற்புக்காகக் காத்திருக்கிறது.",
+    "valid": true
+  },
+  {
     "text": "செய்தி காலியாக இருக்கக்கூடாது",
     "valid": true
   },
@@ -80700,7 +80840,15 @@
     "valid": true
   },
   {
+    "text": "சோதனைகளைச் சமர்ப்பிக்கவும்",
+    "valid": true
+  },
+  {
     "text": "சோதனைகள்",
+    "valid": true
+  },
+  {
+    "text": "சோதனைகள் முடிந்தன",
     "valid": true
   },
   {
@@ -81085,6 +81233,10 @@
   },
   {
     "text": "தன்னிறைவு",
+    "valid": true
+  },
+  {
+    "text": "தயாராக இல்லை. பராமரிப்பு அறிக்கை அனுப்பப்பட்டது.",
     "valid": true
   },
   {
@@ -82553,6 +82705,10 @@
   },
   {
     "text": "தேர்வு செய்யவும்…",
+    "valid": true
+  },
+  {
+    "text": "தேர்வு செய்யாதவை குறையாகப் பதிவாகும். குறை இருந்தால் புறப்பட வேண்டாம்.",
     "valid": true
   },
   {
@@ -88148,6 +88304,10 @@
     "valid": true
   },
   {
+    "text": "பிரேக்குகள் சரிபார்க்கப்பட்டன",
+    "valid": true
+  },
+  {
     "text": "பிற",
     "valid": true
   },
@@ -88489,6 +88649,10 @@
   },
   {
     "text": "புதுப்பி",
+    "valid": true
+  },
+  {
+    "text": "புதுப்பிக்கவும்",
     "valid": true
   },
   {
@@ -88869,6 +89033,10 @@
   },
   {
     "text": "பேருந்து அல்லது ஓட்டுநரை மாற்றுக",
+    "valid": true
+  },
+  {
+    "text": "பேருந்துக் கட்டுப்பாட்டு அறை",
     "valid": true
   },
   {
@@ -91173,6 +91341,10 @@
   },
   {
     "text": "முதலில் விசாரணையைச் சேர்க்கவும். நேரில் வருவோருக்கு நேரடி வருகையைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "முதலுதவிப் பெட்டி சரிபார்க்கப்பட்டது",
     "valid": true
   },
   {
@@ -94485,6 +94657,10 @@
   },
   {
     "text": "விநியோகம்",
+    "valid": true
+  },
+  {
+    "text": "விநியோகம் உறுதியாகவில்லை. உதவிக்கு அழைக்கவும்.",
     "valid": true
   },
   {

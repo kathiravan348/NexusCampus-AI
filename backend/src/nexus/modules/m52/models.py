@@ -187,6 +187,7 @@ class TransportTrip(Base):
     ended_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
     delay_minutes: Mapped[int | None] = mapped_column(sa.Integer())
     driver_staff_profile_id: Mapped[str | None] = mapped_column(sa.String(128))
+    dispatch_phone: Mapped[str | None] = mapped_column(sa.String(16))
     leader_id: Mapped[str | None] = mapped_column(sa.String(128))
     leader_age: Mapped[int | None] = mapped_column(sa.Integer())
     taker_id: Mapped[str | None] = mapped_column(sa.String(128))

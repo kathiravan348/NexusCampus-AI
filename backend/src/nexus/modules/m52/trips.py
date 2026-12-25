@@ -8,6 +8,7 @@ from sqlalchemy.exc import IntegrityError
 
 from nexus.modules.m13.models import Learner
 from nexus.modules.m47.service import conflict
+from nexus.modules.m52.crew import Report
 from nexus.modules.m52.models import BoardingScan, StopAssignment, TransportRoute, TransportTrip
 from nexus.modules.m52.schemas import BoardingScanIn, BoardingScanOut, TripCancelIn, TripEndIn, TripStartIn
 from nexus.modules.m52.writes import Writer, require_stop
@@ -46,6 +47,14 @@ async def status(writer: Writer, row: TransportTrip, data: TripStartIn | TripEnd
         row.ended_by_staff_profile_id = writer.staff_id
         fields = ("status", "endedAt", "delayMinutes", "endedClientId", "endedByStaffProfileId")
     elif isinstance(data, TripStartIn):
+        latest = await writer.auth.ctx.db.scalar(
+            select(Report.kind)
+            .where(Report.trip_id == row.id, Report.vehicle_id == row.vehicle_id, Report.kind != "sos")
+            .order_by(Report.at.desc())
+            .limit(1)
+        )
+        if latest == "defect":
+            raise conflict()
         if data.at.date() < row.date - timedelta(days=1):
             raise invalid_field("at")
         row.started_at = min(data.at, datetime.now(UTC))

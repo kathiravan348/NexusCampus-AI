@@ -762,6 +762,7 @@ export const queryKeys = {
     accessTaps: (s: KeyScope, filters: unknown) => scoped(s, "m56", "access-taps", filters),
   },
   m52: {
+    reports: (s: KeyScope) => scoped(s, "m52", "crew"),
     leader: (s: KeyScope, id: string | null) => scoped(s, "m52", "leader", id),
     reviews: (s: KeyScope, id: string) => scoped(s, "m52", "reviews", id),
     lists: (s: KeyScope) => scoped(s, "m52", "lists"),

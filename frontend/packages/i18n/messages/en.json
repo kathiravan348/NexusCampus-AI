@@ -25843,6 +25843,74 @@
     "message": "Sent for staff confirmation",
     "description": "Student mark submitted."
   },
+  "m52.crew.phone": {
+    "message": "Dispatch phone (+ country code)",
+    "description": "Bus crew checklist and dispatch: Dispatch phone (+ country code)"
+  },
+  "m52.crew.call": {
+    "message": "Call dispatch",
+    "description": "Bus crew checklist and dispatch: Call dispatch"
+  },
+  "m52.crew.inbox": {
+    "message": "Bus dispatch",
+    "description": "Bus crew checklist and dispatch: Bus dispatch"
+  },
+  "m52.crew.brakes": {
+    "message": "Brakes checked",
+    "description": "Bus crew checklist and dispatch: Brakes checked"
+  },
+  "m52.crew.doors": {
+    "message": "Doors checked",
+    "description": "Bus crew checklist and dispatch: Doors checked"
+  },
+  "m52.crew.kit": {
+    "message": "First aid kit checked",
+    "description": "Bus crew checklist and dispatch: First aid kit checked"
+  },
+  "m52.crew.check": {
+    "message": "Submit checks",
+    "description": "Bus crew checklist and dispatch: Submit checks"
+  },
+  "m52.crew.defect": {
+    "message": "Not ready. Maintenance report submitted.",
+    "description": "Bus crew checklist and dispatch: Not ready. Maintenance report submitted."
+  },
+  "m52.crew.ready": {
+    "message": "Checks passed",
+    "description": "Bus crew checklist and dispatch: Checks passed"
+  },
+  "m52.crew.sos": {
+    "message": "Send SOS",
+    "description": "Bus crew checklist and dispatch: Send SOS"
+  },
+  "m52.crew.warning": {
+    "message": "SOS received by dispatch. Awaiting acknowledgement.",
+    "description": "Bus crew checklist and dispatch: SOS received by dispatch. Awaiting acknowledgement."
+  },
+  "m52.crew.failed": {
+    "message": "Delivery unconfirmed. Call for help.",
+    "description": "Bus crew checklist and dispatch: Delivery unconfirmed. Call for help."
+  },
+  "m52.crew.ack": {
+    "message": "Acknowledged",
+    "description": "Bus crew checklist and dispatch: Acknowledged"
+  },
+  "m52.crew.take": {
+    "message": "Acknowledge",
+    "description": "Bus crew checklist and dispatch: Acknowledge"
+  },
+  "m52.crew.emergency": {
+    "message": "SOS",
+    "description": "Bus crew checklist and dispatch: SOS"
+  },
+  "m52.crew.refresh": {
+    "message": "Refresh",
+    "description": "Bus crew checklist and dispatch: Refresh"
+  },
+  "m52.crew.hint": {
+    "message": "Unchecked items report a defect. Do not depart with a defect.",
+    "description": "Bus crew checklist and dispatch: Unchecked items report a defect. Do not depart with a defect."
+  },
   "m52.nav.title": {
     "message": "Transport",
     "description": "Navigation and page title for the M52 Transport module."

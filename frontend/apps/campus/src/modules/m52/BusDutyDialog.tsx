@@ -1,7 +1,7 @@
 import { BusDutyInputSchema } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
 import { useBusDuty, useSetBusDuty } from "@nexus/services";
-import { Button, Modal, Select } from "@nexus/ui-core";
+import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -13,6 +13,7 @@ export function BusDutyDialog({ id }: { readonly id: string }) {
   const [open, setOpen] = useState(false);
   const duty = useBusDuty(open ? id : null);
   const save = useSetBusDuty(id);
+  const [phone, setPhone] = useState<string>();
   const [primary, setPrimary] = useState<string>();
   const [backup, setBackup] = useState<string>();
   const options = [
@@ -22,6 +23,7 @@ export function BusDutyDialog({ id }: { readonly id: string }) {
   const takerId = primary ?? duty.data?.takerId ?? "";
   const backupId = backup ?? duty.data?.backupId ?? "";
   const change = BusDutyInputSchema.safeParse({
+    dispatchPhone: (phone ?? duty.data?.dispatchPhone) || null,
     takerId: takerId || null,
     backupId: backupId || null,
   });
@@ -30,6 +32,7 @@ export function BusDutyDialog({ id }: { readonly id: string }) {
       open={open}
       onOpenChange={(value) => {
         setOpen(value);
+        setPhone(undefined);
         setPrimary(undefined);
         setBackup(undefined);
         save.reset();
@@ -58,6 +61,12 @@ export function BusDutyDialog({ id }: { readonly id: string }) {
               value={backupId}
               label={t("m52.duty.backup")}
               onChange={(e) => setBackup(e.target.value)}
+            />
+            <Input
+              type="tel"
+              label={t("m52.crew.phone")}
+              value={phone ?? duty.data?.dispatchPhone ?? ""}
+              onChange={(e) => setPhone(e.target.value)}
             />
             {!change.success && <p role="alert">{t("m52.action.invalid")}</p>}
             {save.isError && <p role="alert">{t(m52ErrorKey(save.error))}</p>}
