@@ -32,6 +32,7 @@
 - Nobody gives, takes or defines more than they hold: a role is given only at a place the caller manages, with rights the caller holds there (D314).
 - Deny by default. A record the viewer may not see answers 404. Permission codes, system-role grants and module entitlements join the export, the backend catalogue and the database together (D80).
 - Built-in roles are part of the release: `nexus-sync-roles` makes them equal to `system_roles.json` after migrations; custom roles, assignments and module switches are never touched (D285).
+- An empty installation must complete a year without demo data: `tests/db/first_year` walks it for every institution type. A new everyday module joins `ALWAYS_ON` in `provisioning/plans.py`, an optional one a plan there (D327).
 - A menu entry shows only screens the user can open, by permission or audience (D77). A module entry may list further permissions that open it (D202, D203).
 - Own-profile rules use the viewer's active profile on the institution's date (D103). Guardian rights need parental responsibility in effect that day (D93, D105).
 - Day rules use the institution's time zone, never UTC or the machine's date; tests freeze the clock (D103).

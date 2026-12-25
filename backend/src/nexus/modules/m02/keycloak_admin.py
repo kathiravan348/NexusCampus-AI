@@ -4,12 +4,17 @@ Authenticates as the `nexus-backend` service account (client credentials); its s
 (`.env` / Vault). Tests replace it with `FakeKeycloakAdmin`.
 """
 
+import logging
 from typing import Any, Protocol
 
 import httpx2
 
 from nexus.core.errors import ApiError
 from nexus.settings import Settings
+
+log = logging.getLogger("nexus.m02.keycloak")
+_FIRST_STEPS = ["VERIFY_EMAIL", "UPDATE_PASSWORD"]
+_INVITATION_SECONDS = 3 * 24 * 3600
 
 
 class KeycloakAdmin(Protocol):
@@ -98,7 +103,7 @@ class HttpKeycloakAdmin:
                     "emailVerified": False,
                     "firstName": first,
                     "lastName": last,
-                    "requiredActions": ["VERIFY_EMAIL", "UPDATE_PASSWORD"],
+                    "requiredActions": _FIRST_STEPS,
                 },
             )
             if res.status_code not in (201, 409):
@@ -110,9 +115,27 @@ class HttpKeycloakAdmin:
             member = await self._http.post(f"{self._admin}/organizations/{org_id}/members", headers=headers, json=kc_id)
             if member.status_code not in (201, 204, 409):
                 raise ApiError(503, "internal", "The sign-in service could not link the account.")
+            if res.status_code == 201:  # never again for an account that exists
+                await self._send_invitation(headers, kc_id)
             return kc_id
         except httpx2.HTTPError as exc:
             raise ApiError(503, "internal", "The sign-in service is not reachable.") from exc
+
+    async def _send_invitation(self, headers: dict[str, str], kc_id: str) -> None:
+        """The e-mail with the link to verify the address and choose a password. The account stays without it: an
+        operator can set a mail server later and send it from Keycloak (deploy/compose/README.md)."""
+        try:
+            res = await self._http.put(
+                f"{self._admin}/users/{kc_id}/execute-actions-email",
+                params={"lifespan": _INVITATION_SECONDS},
+                headers=headers,
+                json=_FIRST_STEPS,
+            )
+            sent = res.status_code in (200, 204)
+        except httpx2.HTTPError:
+            sent = False
+        if not sent:
+            log.warning("invitation e-mail not sent: check the mail server of the sign-in service")
 
     async def set_enabled(self, *, email: str, enabled: bool) -> None:
         try:

@@ -26,9 +26,10 @@ from nexus.core.errors import ApiError
 from nexus.core.ids import new_id
 from nexus.core.tenancy import TENANT_SETTING, TenantContext
 from nexus.core.vault import HttpVault, Vault
-from nexus.modules.m01.profiles import CORE, PROFILES
+from nexus.modules.m01.profiles import PROFILES
 from nexus.modules.m02.keycloak_admin import HttpKeycloakAdmin, KeycloakAdmin
 from nexus.modules.m83.keys import provision_key
+from nexus.provisioning.plans import ALWAYS_ON, apply_always_on
 from nexus.provisioning.roles import apply_system_roles
 from nexus.settings import Settings
 
@@ -181,18 +182,11 @@ async def _step_apply_profile(
         {"t": args.tenant_id, "p": plan_id},
     )
     profile = PROFILES.get(args.institution_type)
-    profile_mods = set(profile.default_modules) if profile else set(CORE)
+    profile_mods = set(profile.default_modules) if profile else set()
     expires = (datetime.now(UTC) + timedelta(days=args.trial_days)) if args.trial_days else None
     src = "trial" if args.trial_days else "plan"
-    for mod in sorted(set(CORE)):
-        await session.execute(
-            text(
-                "INSERT INTO entitlements (tenant_id, module_id, enabled, source, expires_at) "
-                "VALUES (:t, :m, true, 'core', NULL) ON CONFLICT (tenant_id, module_id) DO NOTHING"
-            ),
-            {"t": args.tenant_id, "m": mod},
-        )
-    for mod in sorted(set(plan_modules) - set(CORE)):
+    await apply_always_on(session, args.tenant_id)
+    for mod in sorted(set(plan_modules) - set(ALWAYS_ON)):
         await session.execute(
             text(
                 "INSERT INTO entitlements (tenant_id, module_id, enabled, source, expires_at) "

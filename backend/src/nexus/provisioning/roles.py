@@ -22,6 +22,7 @@ from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.permissions import CODES
 from nexus.core.tenancy import TenantContext, bind_tenant
 from nexus.core.timing import utf8_console
+from nexus.provisioning.plans import apply_always_on, ensure_plans
 from nexus.settings import Settings, get_settings
 
 log = logging.getLogger("nexus.provisioning.roles")
@@ -109,13 +110,23 @@ async def sync_system_roles(owner_url: str) -> tuple[int, int]:
     engine = create_async_engine(owner_url)
     maker = async_sessionmaker(engine, expire_on_commit=False)
     try:
-        async with maker() as session:
+        async with maker() as session, session.begin():
+            await ensure_plans(session)
             tenants = list(await session.scalars(text("SELECT DISTINCT tenant_id FROM roles WHERE system ORDER BY 1")))
         changed = 0
         for tenant_id in tenants:
             ctx = TenantContext(tenant_id)
             async with maker() as session, session.begin():
                 await bind_tenant(session, ctx)
+                if await apply_always_on(session, tenant_id):
+                    modules = AuditInput(
+                        action="m05.plan.applied",
+                        actor_kind="system",
+                        target_type="tenant",
+                        target_id=tenant_id,
+                        changes=changes("entitlements"),
+                    )
+                    await record_audit(session, ctx, modules)
                 if not await apply_system_roles(session, tenant_id):
                     continue
                 changed += 1
