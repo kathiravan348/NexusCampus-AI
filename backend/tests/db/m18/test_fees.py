@@ -298,11 +298,18 @@ def test_storage_rls_grants_and_models(test_db: DbUrls, fees: Engine) -> None:
                 {"n": name},
             ).one()
             assert tuple(flags) == (True, True, name == "fee_payments", False)
-        updatable = conn.scalars(
+        updatable = conn.execute(
             text(
-                "SELECT column_name FROM information_schema.column_privileges WHERE grantee = 'nexus_app' "
-                "AND privilege_type = 'UPDATE' AND table_name LIKE 'fee%' OR (grantee = 'nexus_app' "
-                "AND privilege_type = 'UPDATE' AND table_name = 'concessions')"
+                "SELECT table_name, column_name FROM information_schema.column_privileges "
+                "WHERE grantee = 'nexus_app' AND privilege_type = 'UPDATE' "
+                "AND (table_name LIKE 'fee%' OR table_name = 'concessions')"
             )
         ).all()
-        assert sorted(updatable) == ["paid", "status", "updated_at"]
+        # NEX-806: fee setup may change heads and plans and end a concession; money rows stay as narrow as before.
+        plan = "academic_year_id currency instalments lines name program_id updated_at year_level_id"
+        assert {table: sorted(c for t, c in updatable if t == table) for table, _ in updatable} == {
+            "concessions": ["valid_to"],
+            "fee_heads": ["active", "code", "name", "refundable", "tax_rate_basis_points"],
+            "fee_invoices": ["paid", "status", "updated_at"],
+            "fee_plans": plan.split(),
+        }

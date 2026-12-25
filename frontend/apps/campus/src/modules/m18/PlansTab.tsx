@@ -1,4 +1,4 @@
-import type { ConcessionKind, ConcessionMode, FeeRefundStatus } from "@nexus/contracts";
+import type { FeePlan, FeeRefundStatus } from "@nexus/contracts";
 import {
   formatDate,
   formatMoney,
@@ -15,27 +15,18 @@ import {
   useFeePlans,
   useFeeRefunds,
   useLocaleSettings,
+  useTenant,
 } from "@nexus/services";
 import { Badge, Button, Card, EmptyState, Skeleton, type BadgeProps } from "@nexus/ui-core";
-import { useMemo } from "react";
+import { Plus } from "lucide-react";
+import { useMemo, useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
+import { ConcessionsCard } from "./ConcessionsCard";
+import { HeadsCard } from "./HeadsCard";
+import { PlanDialog } from "./PlanDialog";
 
 type BadgeTone = NonNullable<BadgeProps["tone"]>;
-
-const CONCESSION_KIND_KEY: Readonly<Record<ConcessionKind, MessageKey>> = {
-  sibling: "m18.concessionKind.sibling",
-  merit: "m18.concessionKind.merit",
-  need_based: "m18.concessionKind.needBased",
-  staff_child: "m18.concessionKind.staffChild",
-  scholarship: "m18.concessionKind.scholarship",
-  award_credit: "m18.concessionKind.awardCredit",
-  other: "m18.concessionKind.other",
-};
-
-const CONCESSION_MODE_KEY: Readonly<Record<ConcessionMode, MessageKey>> = {
-  percent: "m18.concessionMode.percent",
-  fixed: "m18.concessionMode.fixed",
-};
 
 const REFUND_STATUS: Readonly<Record<FeeRefundStatus, readonly [MessageKey, BadgeTone]>> = {
   requested: ["m18.refundStatus.requested", "warning"],
@@ -44,12 +35,20 @@ const REFUND_STATUS: Readonly<Record<FeeRefundStatus, readonly [MessageKey, Badg
   rejected: ["m18.refundStatus.rejected", "danger"],
 };
 
+export interface PlansTabProps {
+  /** The viewer may change heads, plans and concessions (`m18.fees.manage`). */
+  readonly canManage?: boolean;
+}
+
 /**
  * Staff-only overview of fee heads, plans, concessions and refunds.
  * Personal reason fields on concessions and refunds are intentionally omitted (V-7).
  */
-export function PlansTab() {
+export function PlansTab({ canManage = false }: PlansTabProps) {
   const t = useText();
+  const online = useOnline();
+  const tenant = useTenant();
+  const [plan, setPlan] = useState<FeePlan | "new" | null>(null);
   const { locale } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const heads = useFeeHeads();
@@ -62,10 +61,6 @@ export function PlansTab() {
   const headsById = useMemo(
     () => new Map((heads.data?.items ?? []).map((head) => [head.id, head])),
     [heads.data],
-  );
-  const plansById = useMemo(
-    () => new Map((plans.data?.items ?? []).map((plan) => [plan.id, plan])),
-    [plans.data],
   );
   const paymentCurrencies = useMemo(
     () => new Map((payments.data?.items ?? []).map((row) => [row.id, row.currency])),
@@ -125,54 +120,50 @@ export function PlansTab() {
   const concessionList = concessions.data?.items ?? [];
   const refundList = refunds.data?.items ?? [];
 
+  const institutions = tenant.data?.institutions ?? [];
   return (
     <div className="space-y-4">
-      <Card title={t("m18.plans.headsTitle")}>
-        {headList.length === 0 ? (
-          <p className="text-body-sm text-text-muted">{t("m18.plans.headsEmpty")}</p>
-        ) : (
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {headList.map((head) => (
-              <li
-                key={head.id}
-                className="min-w-0 space-y-1.5 rounded-md border border-border-default bg-bg-raised p-3"
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  <p className="break-words text-body font-medium text-text-primary">{head.name}</p>
-                  <Badge tone="neutral">{head.code}</Badge>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge tone="info">
-                    {t("m18.plans.taxRate", { rate: formatBps(head.taxRateBasisPoints) })}
-                  </Badge>
-                  <Badge tone={head.refundable ? "success" : "neutral"}>
-                    {t(head.refundable ? "m18.plans.refundable" : "m18.plans.nonRefundable")}
-                  </Badge>
-                  <Badge tone={head.active ? "success" : "neutral"}>
-                    {t(head.active ? "common.active" : "common.inactive")}
-                  </Badge>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Card>
+      <HeadsCard heads={headList} institutions={institutions} canManage={canManage} />
 
       <Card title={t("m18.plans.plansTitle")}>
+        {canManage && (
+          <Button
+            size="sm"
+            variant="secondary"
+            className="mb-3"
+            disabled={!online || institutions.length === 0}
+            onClick={() => setPlan("new")}
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            {t("m18.setup.addPlan")}
+          </Button>
+        )}
         {planList.length === 0 ? (
           <p className="text-body-sm text-text-muted">{t("m18.plans.plansEmpty")}</p>
         ) : (
           <div className="space-y-4">
-            {planList.map((plan) => (
+            {planList.map((row) => (
               <section
-                key={plan.id}
+                key={row.id}
                 className="space-y-3 rounded-md border border-border-default bg-bg-raised p-3"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="break-words text-body font-semibold text-text-primary">
-                    {plan.name}
+                    {row.name}
                   </h3>
-                  <Badge tone="brand">{plan.currency}</Badge>
+                  <Badge tone="brand">{row.currency}</Badge>
+                  {canManage && (
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="ms-auto"
+                      disabled={!online}
+                      aria-label={t("m15.write.editNamed", { name: row.name })}
+                      onClick={() => setPlan(row)}
+                    >
+                      {t("common.edit")}
+                    </Button>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -181,7 +172,7 @@ export function PlansTab() {
                       {t("m18.plans.planLines")}
                     </h4>
                     <ul className="space-y-1">
-                      {plan.lines.map((line) => (
+                      {row.lines.map((line) => (
                         <li
                           key={line.feeHeadId}
                           className="flex items-center justify-between gap-2 text-body-sm"
@@ -190,7 +181,7 @@ export function PlansTab() {
                             {headsById.get(line.feeHeadId)?.name ?? line.feeHeadId}
                           </span>
                           <span className="shrink-0 font-mono text-number-sm text-text-secondary tabular-nums">
-                            {formatMoney(line.amount, plan.currency, safeLocale)}
+                            {formatMoney(line.amount, row.currency, safeLocale)}
                           </span>
                         </li>
                       ))}
@@ -202,7 +193,7 @@ export function PlansTab() {
                       {t("m18.plans.instalments")}
                     </h4>
                     <ul className="space-y-1">
-                      {plan.instalments.map((inst) => (
+                      {row.instalments.map((inst) => (
                         <li
                           key={inst.code}
                           className="flex flex-wrap items-center justify-between gap-2 text-body-sm"
@@ -228,38 +219,12 @@ export function PlansTab() {
       </Card>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Card title={t("m18.plans.concessionsTitle")}>
-          {concessionList.length === 0 ? (
-            <p className="text-body-sm text-text-muted">{t("m18.plans.concessionsEmpty")}</p>
-          ) : (
-            <ul className="space-y-2">
-              {concessionList.map((concession) => {
-                const planCurrency =
-                  plansById.get(concession.feePlanId)?.currency ?? fallbackCurrency;
-                const valueText =
-                  concession.mode === "percent"
-                    ? formatBps(concession.value)
-                    : planCurrency
-                      ? formatMoney(concession.value, planCurrency, safeLocale)
-                      : formatNumber(concession.value, safeLocale);
-                return (
-                  <li
-                    key={concession.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border-default bg-bg-raised p-3"
-                  >
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge tone="brand">{t(CONCESSION_KIND_KEY[concession.kind])}</Badge>
-                      <Badge tone="neutral">{t(CONCESSION_MODE_KEY[concession.mode])}</Badge>
-                    </div>
-                    <span className="font-mono text-number-sm font-semibold text-text-primary tabular-nums">
-                      {valueText}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </Card>
+        <ConcessionsCard
+          concessions={concessionList}
+          plans={planList}
+          fallbackCurrency={fallbackCurrency}
+          canManage={canManage}
+        />
 
         <Card title={t("m18.plans.refundsTitle")}>
           {refundList.length === 0 ? (
@@ -287,6 +252,16 @@ export function PlansTab() {
           )}
         </Card>
       </div>
+
+      {plan !== null && (
+        <PlanDialog
+          plan={plan === "new" ? null : plan}
+          heads={headList}
+          institutions={institutions}
+          online={online}
+          onClose={() => setPlan(null)}
+        />
+      )}
     </div>
   );
 }

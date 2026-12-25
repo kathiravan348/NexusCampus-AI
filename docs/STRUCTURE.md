@@ -90,7 +90,7 @@
 │     │                 modules/m15/ (StructurePage, ProgramsTab, SubjectsTab, AddClassGroupDialog, NEX-160),
 │     │                 modules/m16/ (TimetablePage, WeekTab, RoomsTab, RoomSetup, BellSetup, LoadTab, AddSlotDialog, BellChoice, Publication, NEX-165/802/803),
 │     │                 modules/m17/ (AttendancePage, SessionList, RollCall, NEX-166),
-│     │                 modules/m18/ (FeesPage, InvoicesTab, PaymentsTab, PlansTab, RecordPaymentDialog, NEX-167),
+│     │                 modules/m18/ (FeesPage, InvoicesTab, PaymentsTab, PlansTab, RecordPaymentDialog, HeadsCard, HeadDialog, PlanDialog, PlanLines, PlanInstalments, ConcessionsCard, ConcessionDialog, EndConcessionDialog, NEX-167/806),
 │     │                 modules/m19/ (AccountingPage, AccountsTab, JournalTab, BudgetsTab, PostJournalDialog, NEX-168),
 │     │                 modules/m20/ (GradebookPage, AssessmentList, MarkSheet, NEX-169),
 │     │                 modules/m21/ (ExamsPage, ScheduleTab, SeatingTab, TicketsTab, NEX-170),
@@ -152,3 +152,4 @@
 
 - NEX-804 · M17 session lifecycle in `m17/sessions.py`, migration 0168, `m17Sessions.ts` handlers and campus `m17/SessionSetup.tsx`.
 - NEX-805 · M17 monthly papers in `m17/papers.py`, `m17Papers.ts` handler, campus `m17/{AttendancePapers.tsx,paperTables.ts}`; `campus/src/app/xlsx.ts` makes a small Excel file in the browser for any screen.
+- NEX-806 · M18 fee setup in `m18/setup.py`, migration 0169, `m18Setup.ts` handlers and campus `m18/` cards and dialogs.

@@ -259,6 +259,6 @@ def test_rls_grants_checks_and_models(test_db: DbUrls, imports: Engine) -> None:
                 {"n": name},
             ).one()
             assert tuple(flags) == (True, True, True, name == "import_jobs", False, False)
-            assert conn.scalar(text("SELECT policyname FROM pg_policies WHERE tablename = :n"), {"n": name}) == (
-                "tenant_isolation"
-            )
+            policies = conn.scalars(text("SELECT policyname FROM pg_policies WHERE tablename = :n"), {"n": name})
+            # `preview_only` (0164) narrows what the app may update on top of the tenant rule.
+            assert set(policies) == {"tenant_isolation"} | ({"preview_only"} if name == "import_jobs" else set())

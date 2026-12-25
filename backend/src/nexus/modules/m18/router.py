@@ -1,23 +1,31 @@
 """Guarded M18 fee endpoints (order, errors and family scope as `m18.ts`; payments replay via `Idempotency-Key`)."""
 
-from typing import Annotated
+from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Body, Depends, Query, Request
 from sqlalchemy import select
 
+from nexus.core.bodies import parse_body
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m15.service import read_page
+from nexus.modules.m18 import setup
 from nexus.modules.m18.models import Concession, FeeHead, FeePlan, FeeRefund
 from nexus.modules.m18.schemas import (
+    ConcessionEndIn,
+    ConcessionIn,
     ConcessionOut,
+    FeeHeadIn,
     FeeHeadOut,
     FeeInvoiceOut,
     FeePaymentIn,
     FeePaymentOut,
+    FeePlanIn,
     FeePlanOut,
     FeeRefundOut,
+    concession_problems,
+    plan_problems,
 )
 from nexus.modules.m18.service import (
     MANAGE,
@@ -94,3 +102,37 @@ async def post_fee_payment(auth: Manager, request: Request) -> FeePaymentOut:
     # The mock's order: module → permission (guard) → active staff profile → body → invoices → amount.
     await active_staff(auth)
     return await record_payment(auth, parse_payment(await request.body()))
+
+
+SetupManager = Annotated[Authorized, Depends(require(MANAGE, "M18", people_only=True), scope="function")]
+Input = Annotated[Any, Body()]
+
+
+@router.post("/fee-heads", status_code=201)
+async def post_fee_head(auth: SetupManager, body: Input) -> FeeHeadOut:
+    return await setup.save_head(auth, parse_body(FeeHeadIn, body))
+
+
+@router.put("/fee-heads/{head_id}")
+async def put_fee_head(auth: SetupManager, head_id: str, body: Input) -> FeeHeadOut:
+    return await setup.save_head(auth, parse_body(FeeHeadIn, body), head_id)
+
+
+@router.post("/fee-plans", status_code=201)
+async def post_fee_plan(auth: SetupManager, body: Input) -> FeePlanOut:
+    return await setup.save_plan(auth, parse_body(FeePlanIn, body, plan_problems))
+
+
+@router.put("/fee-plans/{plan_id}")
+async def put_fee_plan(auth: SetupManager, plan_id: str, body: Input) -> FeePlanOut:
+    return await setup.save_plan(auth, parse_body(FeePlanIn, body, plan_problems), plan_id)
+
+
+@router.post("/concessions", status_code=201)
+async def post_concession(auth: SetupManager, body: Input, cipher: Cipher) -> ConcessionOut:
+    return await setup.add_concession(auth, parse_body(ConcessionIn, body, concession_problems), cipher)
+
+
+@router.post("/concessions/{concession_id}/end")
+async def post_concession_end(auth: SetupManager, concession_id: str, body: Input, cipher: Cipher) -> ConcessionOut:
+    return await setup.end_concession(auth, concession_id, parse_body(ConcessionEndIn, body), cipher)

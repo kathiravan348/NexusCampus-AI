@@ -155,9 +155,15 @@ async def reason_page[Out: BaseModel](
     return Page.of(items, total or 0, page)
 
 
-async def active_staff(auth: Authorized) -> None:
-    if not await _staff_ids(auth, active_today=True):
+async def active_staff_id(auth: Authorized) -> str:
+    ids = await _staff_ids(auth, active_today=True)
+    if not ids:
         raise forbidden()
+    return ids[0]
+
+
+async def active_staff(auth: Authorized) -> None:
+    await active_staff_id(auth)
 
 
 def parse_payment(body: bytes) -> FeePaymentIn:

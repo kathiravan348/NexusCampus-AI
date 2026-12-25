@@ -3,7 +3,7 @@
 import itertools
 import re
 from datetime import UTC, date, datetime
-from typing import Annotated, Literal, Self
+from typing import Annotated, Any, Literal, Self
 
 from pydantic import (
     AfterValidator,
@@ -103,6 +103,72 @@ class ConcessionOut(Record):
         if self.valid_to is not None and self.valid_to < self.valid_from:
             raise ValueError("validTo is before validFrom")
         return self
+
+
+class FeeHeadIn(Contract):
+    institution_id: Id
+    code: Code
+    name: Name
+    tax_rate_basis_points: BasisPoints
+    refundable: StrictBool
+    active: StrictBool
+
+
+class FeePlanIn(Contract):
+    institution_id: Id
+    academic_year_id: Id
+    program_id: Id | None
+    year_level_id: Id | None
+    name: Name
+    currency: Currency
+    lines: Annotated[list[FeePlanLine], Field(min_length=1, max_length=30)]
+    instalments: Annotated[list[FeePlanInstalment], Field(min_length=1, max_length=24)]
+
+
+def plan_problems(raw: dict[str, Any]) -> list[tuple[str, str]]:
+    """The rules between fields of a plan, each with the field it belongs to (as the mock's schema)."""
+    heads = [line["feeHeadId"] for line in raw["lines"]]
+    codes = [str(item["code"]).lower() for item in raw["instalments"]]
+    dues = [str(item["dueOn"]) for item in raw["instalments"]]
+    found = []
+    if len(set(heads)) != len(heads):
+        found.append(("lines", "lines has duplicate feeHeadId"))
+    if len(set(codes)) != len(codes):
+        found.append(("instalments", "instalment codes must differ"))
+    if any(later <= earlier for earlier, later in itertools.pairwise(dues)):
+        found.append(("instalments", "instalment dueOn dates must be strictly ascending"))
+    if sum(item["sharePercentBasisPoints"] for item in raw["instalments"]) != 10_000:
+        found.append(("instalments", "instalment sharePercentBasisPoints must sum to 10000"))
+    if raw["yearLevelId"] is not None and raw["programId"] is None:
+        found.append(("yearLevelId", "A year level needs its program"))
+    return found
+
+
+class ConcessionIn(Contract):
+    model_config = ConfigDict(hide_input_in_errors=True)
+
+    learner_id: Id
+    fee_plan_id: Id
+    #: `award_credit` comes only from an award (M87).
+    kind: Literal["sibling", "merit", "need_based", "staff_child", "scholarship", "other"]
+    mode: Literal["percent", "fixed"]
+    value: Positive
+    reason: Reason
+    valid_from: date
+    valid_to: date | None
+
+
+def concession_problems(raw: dict[str, Any]) -> list[tuple[str, str]]:
+    found = []
+    if raw["mode"] == "percent" and raw["value"] > 10_000:
+        found.append(("value", "percent concession value must be between 1 and 10000 basis points"))
+    if raw["validTo"] is not None and str(raw["validTo"]) < str(raw["validFrom"]):
+        found.append(("validTo", "validTo is before validFrom"))
+    return found
+
+
+class ConcessionEndIn(Contract):
+    valid_to: date
 
 
 class FeeInvoiceLine(Contract):

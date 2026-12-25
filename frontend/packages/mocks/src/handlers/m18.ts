@@ -22,6 +22,7 @@ import {
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
 import { hiddenFrom } from "./live";
+import { activeStaffId, m18SetupHandlers } from "./m18Setup";
 import { API_BASE, found, get, list, param, type RouteContext } from "./route";
 
 const M = { module: "M18" } as const;
@@ -34,18 +35,6 @@ const paymentReceipts = new Map<string, string>();
 function isStaff(viewer: Viewer): boolean {
   return ofTenant(mockDb.roleProfiles, viewer.tenantId).some(
     (row) => row.kind === "staff" && row.personId === viewer.personId,
-  );
-}
-
-function hasActiveStaffProfile(viewer: Viewer): boolean {
-  const today = new Date().toISOString().slice(0, 10);
-  return ofTenant(mockDb.roleProfiles, viewer.tenantId).some(
-    (row) =>
-      row.kind === "staff" &&
-      row.personId === viewer.personId &&
-      row.status === "active" &&
-      row.effectiveFrom <= today &&
-      (row.effectiveTo === null || row.effectiveTo >= today),
   );
 }
 
@@ -89,6 +78,7 @@ export function readLearnerFilter(ctx: RouteContext, family: ReadonlySet<string>
 }
 
 export const m18Handlers = [
+  ...m18SetupHandlers,
   get("/fee-heads", staff, (ctx) =>
     list(ctx, ofTenant(mockDb.feeHeads, ctx.viewer.tenantId), pageSchema(FeeHeadSchema)),
   ),
@@ -140,7 +130,7 @@ export const m18Handlers = [
       const { tenantId } = viewer;
       if (!entitled(tenantId, "M18")) throw new ApiFailure("module_disabled");
       if (!viewer.permissions.has(MANAGE)) throw new ApiFailure("forbidden");
-      if (!hasActiveStaffProfile(viewer)) throw new ApiFailure("forbidden");
+      activeStaffId(viewer);
 
       const idempotencyKey = request.headers.get("Idempotency-Key")?.trim() || null;
       const receiptKey = idempotencyKey ? JSON.stringify([tenantId, idempotencyKey]) : null;
