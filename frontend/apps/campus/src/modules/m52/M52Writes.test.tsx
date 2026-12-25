@@ -95,6 +95,14 @@ describe("M52 writes (Transport)", () => {
     await MODULES.find((m) => m.moduleId === "M52")?.load();
   }, 20_000);
 
+  it("opens the online schedule and requires a bus and driver", async () => {
+    renderApp(route, { as: persona(TENANT.northbridge, "admin"), modules: MODULES });
+    fireEvent.mouseDown(await screen.findByRole("tab", { name: "Trips" }, T));
+    fireEvent.click(await screen.findByRole("button", { name: "Schedule trips" }, T));
+    const dialog = await screen.findByRole("dialog", { name: "Schedule trips" }, T);
+    expect(within(dialog).getByRole("button", { name: "Schedule trips" })).toBeDisabled();
+  }, 15000);
+
   it("lets a Northbridge admin add routes (409 on duplicate), add a vehicle and assign a driver, manage stop assignments, start a trip, send a delay alert, record a scan and accept a suggestion", async () => {
     const { nbRoute, nbVehicle, nbStopAssign, nbLearnerName, nbStopName } = nbFixtures();
     pushNbTrip(

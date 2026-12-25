@@ -1,4 +1,6 @@
 import {
+  DailyTripsResultSchema,
+  type DailyTripsInput,
   TransportRouteSchema,
   VehicleSchema,
   DriverAssignmentSchema,
@@ -225,4 +227,13 @@ export function useRecordBoardingScan() {
       return result;
     },
   });
+}
+
+export function useScheduleTrips() {
+  return useOnlineWrite(
+    "POST",
+    (body: DailyTripsInput) => ({ path: "/transport-trips", body }),
+    DailyTripsResultSchema,
+    tripsPrefix,
+  );
 }

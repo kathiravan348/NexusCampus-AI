@@ -14,7 +14,7 @@ from nexus.core import idempotency
 from nexus.core.errors import ApiError
 from nexus.core.permissions import guard_of, require
 from nexus.modules.m47.service import conflict, own_active_staff
-from nexus.modules.m52 import alerts, service, trips, writes
+from nexus.modules.m52 import alerts, daily, service, trips, writes
 from nexus.modules.m52.models import RouteSuggestion, StopAssignment, TransportRoute, TransportTrip, Vehicle
 from nexus.modules.m52.schemas import (
     BoardingScanIn,
@@ -81,6 +81,12 @@ async def _claim(writer: writes.Writer, request: Request) -> None:
 
     scoped = Request({**request.scope, "headers": headers}, receive)
     await idempotency.claim(ctx.db, scoped, ctx.tenant.tenant_id, ctx.user_id, module="M52")
+
+
+@router.post("/transport-trips", status_code=201)
+async def schedule(writer: Manager, request: Request) -> daily.ScheduleOut:
+    await _claim(writer, request)
+    return await daily.schedule(writer, _parse(daily.ScheduleIn, await request.body()))
 
 
 @router.post("/transport-routes", status_code=201)

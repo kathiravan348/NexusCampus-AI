@@ -25755,6 +25755,34 @@
     "message": "Record boarding",
     "description": "Permission description: Record learners boarding and leaving a vehicle."
   },
+  "m52.daily.create": {
+    "message": "Schedule trips",
+    "description": "Open or submit the trip schedule."
+  },
+  "m52.daily.change": {
+    "message": "Change bus or driver",
+    "description": "Change only this scheduled trip."
+  },
+  "m52.daily.help": {
+    "message": "Choose up to 31 calendar days. Holidays and dates outside the academic calendar are skipped.",
+    "description": "Trip scheduling range and closure rules."
+  },
+  "m52.daily.spare": {
+    "message": "Select the bus and driver for this trip only. Check the missing rider count after saving.",
+    "description": "One-day replacement instructions."
+  },
+  "m52.daily.result": {
+    "message": "Trips saved: {scheduled, number}. Dates skipped: {skipped, number}. Riders missing from the original list: {missing, number}.",
+    "description": "Counts after scheduling or replacing a trip."
+  },
+  "m52.daily.conflict": {
+    "message": "Check for an existing trip, insufficient seats or an unavailable driver or vehicle.",
+    "description": "Cannot schedule this route."
+  },
+  "m52.daily.bus": {
+    "message": "Bus",
+    "description": "Select the vehicle for this trip."
+  },
   "m52.nav.title": {
     "message": "Transport",
     "description": "Navigation and page title for the M52 Transport module."

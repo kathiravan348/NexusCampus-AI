@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  DailyTripsInputSchema,
+  DailyTripsResultSchema,
   BoardingScanSchema,
   BoardingScanInputSchema,
   TransportRouteInputSchema,
@@ -296,4 +298,26 @@ describe("M52 strict write inputs", () => {
       false,
     );
   });
+});
+
+it("limits daily trips to 31 days and replacements to one", () => {
+  const body = {
+    routeId: "route",
+    vehicleId: "bus",
+    driverStaffProfileId: "driver",
+    startsOn: "2026-12-01",
+    endsOn: "2026-12-31",
+    replaceTripId: null,
+  };
+  expect(DailyTripsInputSchema.safeParse(body).success).toBe(true);
+  for (const change of [
+    { replaceTripId: "trip" },
+    { endsOn: "2027-01-01" },
+    { endsOn: "2026-11-30" },
+  ])
+    expect(DailyTripsInputSchema.safeParse({ ...body, ...change }).success).toBe(false);
+  expect(
+    DailyTripsResultSchema.safeParse({ id: "route", scheduled: 1, skipped: 0, missing: -1 })
+      .success,
+  ).toBe(false);
 });

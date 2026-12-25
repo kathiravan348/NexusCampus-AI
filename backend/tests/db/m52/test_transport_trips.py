@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 
+from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
 from tests.db.auth_fixtures import sign_in
 from tests.db.m52 import manager, post, tap
 from tests.db.m52 import transport_db as transport_db
@@ -171,3 +172,72 @@ def test_trips(client: TestClient, kc: FakeKeycloak, transport_db: Engine) -> No
                 grant_role_permission(conn, TENANT_A, "role-nb-teacher", "m52.boarding.record")
             else:
                 revoke_role_permission(conn, TENANT_A, "role-nb-teacher", "m52.boarding.record")
+
+
+def test_daily_trips(client: TestClient, kc: FakeKeycloak, transport_db: Engine) -> None:
+    manager(client, kc)
+    with transport_db.begin() as conn:
+        ids = tenant_ids(conn, TENANT_A)
+        conn.execute(
+            text("""
+            INSERT INTO academic_calendars
+                (id,tenant_id,institution_id,academic_year,starts_on,ends_on,display_calendar,periods,holidays)
+            SELECT 'bus-year',tenant_id,institution_id,'2035','2035-01-01','2035-12-31','gregory','[]',
+                '[{"date":"2035-01-02","name":"Closed"}]' FROM campuses WHERE id=:campus
+        """),
+            {"campus": ids["campus"]},
+        )
+    try:
+        path = "transport-trips"
+        body = {
+            "routeId": "route-ten-nb",
+            "vehicleId": "vehicle-ten-nb",
+            "driverStaffProfileId": ids["staff1"],
+            "startsOn": "2035-01-01",
+            "endsOn": "2035-01-03",
+            "replaceTripId": None,
+        }
+        post(client, path, {**body, "endsOn": "2035-03-01"}, 422)
+        post(client, path, {**body, "vehicleId": "vehicle-ten-rv"}, 404)
+        post(
+            client,
+            "stop-assignments",
+            {
+                "routeId": body["routeId"],
+                "learnerId": ids["learner"],
+                "stopId": "a",
+                "validFrom": "2034-01-01",
+                "validTo": None,
+            },
+            201,
+        )
+        assert post(client, path, body, 201) == {"id": "route-ten-nb", "scheduled": 2, "skipped": 1, "missing": 0}
+        post(client, path, body, 409)
+        with transport_db.begin() as conn:
+            trip = conn.scalar(
+                text("SELECT id FROM transport_trips WHERE route_id='route-ten-nb' AND date='2035-01-01'")
+            )
+            conn.execute(text("UPDATE stop_assignments SET valid_to='2034-12-31' WHERE route_id='route-ten-nb'"))
+            conn.execute(
+                text("""
+                INSERT INTO vehicles (id,tenant_id,plate,seats,kind,active)
+                VALUES ('spare', 'ten-nb','SP12',4,'bus',true)
+            """)
+            )
+        replacement = {**body, "vehicleId": "spare", "endsOn": "2035-01-01", "replaceTripId": trip}
+        assert post(client, path, replacement, 201)["missing"] == 1
+        with transport_db.begin() as conn:
+            assert list(
+                conn.scalars(
+                    text("""
+                SELECT vehicle_id FROM transport_trips WHERE route_id='route-ten-nb'
+                AND date BETWEEN '2035-01-01' AND '2035-01-03' ORDER BY date
+            """)
+                )
+            ) == ["spare", "vehicle-ten-nb"]
+        sign_in(client, kc, **TEACHER)
+        client.headers[CSRF_HEADER] = client.cookies[CSRF_COOKIE]
+        post(client, path, body, 403)
+    finally:
+        with transport_db.begin() as conn:
+            conn.execute(text("DELETE FROM academic_calendars WHERE id='bus-year'"))

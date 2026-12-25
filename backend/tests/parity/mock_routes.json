@@ -1302,6 +1302,11 @@
   {
     "module": "M52",
     "method": "POST",
+    "path": "/transport-trips"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
     "path": "/transport-trips/{id}/status"
   },
   {

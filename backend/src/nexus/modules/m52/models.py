@@ -144,6 +144,7 @@ class StopAssignment(Base):
 class TransportTrip(Base):
     __tablename__ = "transport_trips"
     __table_args__ = (
+        sa.ForeignKeyConstraint(["driver_staff_profile_id", "tenant_id"], _STAFF, name="fk_trip_driver"),
         sa.ForeignKeyConstraint(["route_id", "tenant_id"], ["transport_routes.id", "transport_routes.tenant_id"]),
         sa.ForeignKeyConstraint(["vehicle_id", "tenant_id"], ["vehicles.id", "vehicles.tenant_id"]),
         *(sa.ForeignKeyConstraint([f"{step}_by_staff_profile_id", "tenant_id"], _STAFF) for step in _TRIP_STEPS),
@@ -170,6 +171,8 @@ class TransportTrip(Base):
     started_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
     ended_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
     delay_minutes: Mapped[int | None] = mapped_column(sa.Integer())
+    driver_staff_profile_id: Mapped[str | None] = mapped_column(sa.String(128))
+    scheduled_riders: Mapped[list[str] | None] = mapped_column(ARRAY(sa.String(128)))
     started_client_id: Mapped[UUID | None] = mapped_column(sa.UUID(as_uuid=True))
     started_device_id: Mapped[str | None] = mapped_column(sa.String(128))
     started_by_staff_profile_id: Mapped[str | None] = mapped_column(sa.String(128))
