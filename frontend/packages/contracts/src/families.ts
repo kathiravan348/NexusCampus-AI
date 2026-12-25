@@ -10,6 +10,18 @@ import {
 } from "./common";
 import { AddressSchema } from "./tenancy";
 
+export const FamilyPaperInputSchema = z.strictObject({
+  learnerPersonId: IdSchema,
+  kind: z.enum(["contacts", "cards"]),
+});
+export type FamilyPaperInput = z.infer<typeof FamilyPaperInputSchema>;
+export const FamilyPaperSchema = z.strictObject({
+  learner: NameSchema,
+  asOf: IsoDateSchema,
+  rows: z.array(z.strictObject({ name: NameSchema, phone: PhoneE164Schema.nullable() })),
+});
+export type FamilyPaper = z.infer<typeof FamilyPaperSchema>;
+
 const validTimestampOrder = ({ createdAt, updatedAt }: { createdAt: string; updatedAt: string }) =>
   Date.parse(updatedAt) >= Date.parse(createdAt);
 const timestampOrderIssue = {

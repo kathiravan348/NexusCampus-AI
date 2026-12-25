@@ -3,6 +3,8 @@ import {
   GuardianRelationshipViewSchema,
   HouseholdSchema,
   FamilySavedSchema,
+  FamilyPaperSchema,
+  type FamilyPaperInput,
   type FamilyWrite,
   PAGE_SIZE_MAX,
   pageSchema,
@@ -12,6 +14,14 @@ import { useScopedQuery, useServices } from "../query";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "../session";
 
+/** Keep print-only contact information out of query and mutation caches. */
+export function useFamilyPaper() {
+  const { client } = useServices();
+  return async (body: FamilyPaperInput) => {
+    if (!navigator.onLine) throw new Error("Offline");
+    return client.send("POST", "/family-print", body, FamilyPaperSchema);
+  };
+}
 export function useFamilyWrite() {
   const { client } = useServices();
   const qc = useQueryClient();

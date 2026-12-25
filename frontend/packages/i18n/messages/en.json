@@ -4647,6 +4647,38 @@
     "message": "Manage learner records",
     "description": "Permission description: Manage learner records across the institution."
   },
+  "m14.print.contacts": {
+    "message": "Print contact list",
+    "description": "Family print action or field. Print contact list"
+  },
+  "m14.print.cards": {
+    "message": "Print pickup cards",
+    "description": "Family print action or field. Print pickup cards"
+  },
+  "m14.print.list": {
+    "message": "Emergency contacts",
+    "description": "Family print action or field. Emergency contacts"
+  },
+  "m14.print.card": {
+    "message": "Pickup card",
+    "description": "Family print action or field. Pickup card"
+  },
+  "m14.print.collector": {
+    "message": "Collector",
+    "description": "Family print action or field. Collector"
+  },
+  "m14.print.verify": {
+    "message": "Check identity and current permission before release. This card alone is insufficient.",
+    "description": "Family print action or field. Check identity and current permission before release. This card alone is insufficient."
+  },
+  "m14.print.empty": {
+    "message": "No current entries to print.",
+    "description": "Family print action or field. No current entries to print."
+  },
+  "m14.print.failed": {
+    "message": "Could not prepare the printout. Check access and try again.",
+    "description": "Family print action or field. Could not prepare the printout. Check access and try again."
+  },
   "m14.nav.title": {
     "message": "Families",
     "description": "Menu item and page title of the families and guardians screen (M14)."

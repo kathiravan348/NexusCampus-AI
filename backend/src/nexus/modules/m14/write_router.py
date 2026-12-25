@@ -2,18 +2,24 @@
 
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Body, Depends
+from fastapi import APIRouter, Body, Depends, Response
 
 from nexus.core.bodies import parse_body
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.permissions import Authorized, require
-from nexus.modules.m14 import schemas, writes
+from nexus.modules.m14 import paper, schemas, writes
 from nexus.modules.m83.keys import cipher_of
 
 router = APIRouter(prefix="/api/v1", tags=["m14 families"])
 Manager = Annotated[Authorized, Depends(require(writes.MANAGE, "M14", people_only=True), scope="function")]
 Cipher = Annotated[FieldCipher, Depends(cipher_of)]
 Raw = Annotated[Any, Body()]
+
+
+@router.post("/family-print")
+async def prepare(auth: Manager, body: Raw, response: Response) -> schemas.PaperOut:
+    response.headers["Cache-Control"] = "private, no-store"
+    return await paper.prepare(auth, parse_body(schemas.PaperIn, body))
 
 
 @router.post("/households", status_code=201)
