@@ -1,6 +1,6 @@
 import { PickupChanges } from "../m52/PickupChanges";
 import { getDirection, useText } from "@nexus/i18n";
-import { useMe, useServices } from "@nexus/services";
+import { useEntitlements, useMe, useServices } from "@nexus/services";
 import { Tabs } from "@nexus/ui-core";
 import { useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
@@ -18,6 +18,7 @@ export function VisitorsGatePage() {
   const { scope } = useServices();
   const online = useOnline();
   const me = useMe();
+  const transport = useEntitlements().data?.items.some((e) => e.moduleId === "M52" && e.enabled);
   const [tab, setTab] = useState("passes");
   if (!me.data) return <TimeQueryState query={me} />;
 
@@ -48,7 +49,7 @@ export function VisitorsGatePage() {
         <h1 className="text-page-title font-semibold text-text-primary">{t("m60.nav.title")}</h1>
         <p className="text-body text-text-secondary">{t("m60.page.intro")}</p>
       </header>
-      {permissions.includes("m60.pickup.verify") && <PickupChanges desk="gate" />}
+      {transport && permissions.includes("m60.pickup.verify") && <PickupChanges desk="gate" />}
       {!online && (
         <p role="status" className="text-body-sm text-text-secondary">
           {t("m60.page.offline")}
