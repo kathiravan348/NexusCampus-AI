@@ -87,8 +87,8 @@
 | NEX-816 | Whole-year rehearsal (M86): placement, fees, staffing, promotion lists — **SP** | done | Claude | 808, 813, 815 | M86-002 |
 | NEX-817 | Launch checklist (P15): counts and sign-off dates only reach Nexus Control — **SP** | done | Claude | 792, 799 | P15-001 |
 | NEX-818 | First-year test: an empty installation runs one full year, for each institution type | done | Claude | 786–817 | First acceptance test |
-| NEX-819 | Owner review build: walkthrough and feedback | in-progress | Claude | 818 | — |
-| NEX-820 | Harden and release: offline, languages, accessibility, security, install, upgrade, guides — **SP** | draft | — | 819 | — |
+| NEX-819 | Owner review build: walkthrough and feedback | done | Claude | 818 | — |
+| NEX-820 | Harden and release: offline, languages, accessibility, security, install, upgrade, guides — **SP** | in-progress | Claude | 819 | — |
 
 **For NEX-820 (found while building 813–818):**
 
