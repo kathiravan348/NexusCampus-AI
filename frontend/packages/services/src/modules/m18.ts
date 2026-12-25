@@ -7,16 +7,21 @@ import {
   FeeRefundSchema,
   PAGE_SIZE_MAX,
   pageSchema,
+  type ConcessionEndInput,
+  type ConcessionInput,
+  type FeeHeadInput,
   type FeeInvoiceStatus,
   type FeePayment,
   type FeePaymentInput,
+  type FeePlanInput,
 } from "@nexus/contracts";
 import { listOutbox, subscribeOutbox, type OutboxEntry } from "@nexus/offline";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { queryKeys } from "../keys";
 import { idempotencyHeaders, useOutboxMutation } from "../mutation";
 import { useScopedQuery, useServices } from "../query";
+import type { Parser } from "../client";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const FeeHeadPage = pageSchema(FeeHeadSchema);
@@ -65,6 +70,63 @@ export function useFeePayments(invoiceId: string | null = null) {
 export function useFeeRefunds() {
   return useScopedQuery(queryKeys.m18.feeRefunds, (c, signal) =>
     c.get("/fee-refunds", FeeRefundPage, all, { signal }),
+  );
+}
+
+/** An online fee setup write; every M18 list reads again after it. */
+function useSetupWrite<Input, Output>(
+  request: (input: Input) => { method: "POST" | "PUT"; path: string; body: unknown },
+  schema: Parser<Output>,
+) {
+  const { client, scope } = useServices();
+  const qc = useQueryClient();
+  return useMutation<Output, Error, Input>({
+    mutationFn: (input) => {
+      const { method, path, body } = request(input);
+      return client.send(method, path, body, schema);
+    },
+    onSuccess: async () => {
+      if (!scope) return;
+      await qc.invalidateQueries({ queryKey: queryKeys.m18.feeHeads(scope).slice(0, -1) });
+    },
+  });
+}
+
+/** `id` null adds; else the row with that id is replaced. */
+const saveAt = <T>(leaf: string, { id, input }: { id: string | null; input: T }) =>
+  id === null
+    ? ({ method: "POST", path: leaf, body: input } as const)
+    : ({ method: "PUT", path: `${leaf}/${encodeURIComponent(id)}`, body: input } as const);
+
+export function useSaveFeeHead() {
+  return useSetupWrite(
+    (save: { id: string | null; input: FeeHeadInput }) => saveAt("/fee-heads", save),
+    FeeHeadSchema,
+  );
+}
+
+export function useSaveFeePlan() {
+  return useSetupWrite(
+    (save: { id: string | null; input: FeePlanInput }) => saveAt("/fee-plans", save),
+    FeePlanSchema,
+  );
+}
+
+export function useGiveConcession() {
+  return useSetupWrite(
+    (body: ConcessionInput) => ({ method: "POST", path: "/concessions", body }),
+    ConcessionSchema,
+  );
+}
+
+export function useEndConcession() {
+  return useSetupWrite(
+    ({ id, input }: { id: string; input: ConcessionEndInput }) => ({
+      method: "POST",
+      path: `/concessions/${encodeURIComponent(id)}/end`,
+      body: input,
+    }),
+    ConcessionSchema,
   );
 }
 

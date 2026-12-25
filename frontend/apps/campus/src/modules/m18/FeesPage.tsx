@@ -97,7 +97,7 @@ export function FeesPage() {
           {
             value: "plans",
             label: t("m18.page.tabPlans"),
-            content: <PlansTab />,
+            content: <PlansTab canManage={canManage} />,
           },
         ]
       : []),

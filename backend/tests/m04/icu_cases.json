@@ -284,6 +284,14 @@
     "valid": true
   },
   {
+    "text": "0 या उससे अधिक राशि दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "0 से 100 तक की संख्या दर्ज करें, अधिकतम 2 दशमलव के साथ।",
+    "valid": true
+  },
+  {
     "text": "0 से 200 के बीच पूर्ण संख्या दर्ज करें",
     "valid": true
   },
@@ -316,11 +324,23 @@
     "valid": true
   },
   {
+    "text": "0 से अधिक राशि दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "0 அல்லது அதற்கு மேற்பட்ட எண்ணை உள்ளிடவும்",
     "valid": true
   },
   {
+    "text": "0 அல்லது அதற்கு மேற்பட்ட தொகையை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "0 அல்லது அதற்கு மேற்பட்ட முழு எண்ணை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "0 முதல் 100 வரையிலான எண்ணை, அதிகபட்சம் 2 தசம இலக்கங்களுடன் உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -357,6 +377,18 @@
   },
   {
     "text": "0 முதல் {max} வரை, 0.5 படிகளில்",
+    "valid": true
+  },
+  {
+    "text": "0-ஐவிட அதிகமான தொகையை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "0.01 से 100 तक दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "0.01 முதல் 100 வரை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -797,6 +829,14 @@
   },
   {
     "text": "A field with this key already exists for this record type.",
+    "valid": true
+  },
+  {
+    "text": "A fixed concession is larger than the new total of this plan.",
+    "valid": true
+  },
+  {
+    "text": "A fixed concession uses the currency of this plan, so it cannot change.",
     "valid": true
   },
   {
@@ -2312,6 +2352,18 @@
     "valid": true
   },
   {
+    "text": "Add fee head",
+    "valid": true
+  },
+  {
+    "text": "Add fee line",
+    "valid": true
+  },
+  {
+    "text": "Add fee plan",
+    "valid": true
+  },
+  {
     "text": "Add fixture",
     "valid": true
   },
@@ -2349,6 +2401,10 @@
   },
   {
     "text": "Add immunisation",
+    "valid": true
+  },
+  {
+    "text": "Add instalment",
     "valid": true
   },
   {
@@ -2892,6 +2948,10 @@
     "valid": true
   },
   {
+    "text": "All programs",
+    "valid": true
+  },
+  {
     "text": "All purposes",
     "valid": true
   },
@@ -2949,6 +3009,10 @@
   },
   {
     "text": "All types",
+    "valid": true
+  },
+  {
+    "text": "All year levels",
     "valid": true
   },
   {
@@ -5732,6 +5796,10 @@
     "valid": true
   },
   {
+    "text": "Choose a day from the first day to the last day of the concession.",
+    "valid": true
+  },
+  {
     "text": "Choose a day from today, not after the current end",
     "valid": true
   },
@@ -5741,6 +5809,10 @@
   },
   {
     "text": "Choose a due date from today up to 120 days ahead.",
+    "valid": true
+  },
+  {
+    "text": "Choose a fee head",
     "valid": true
   },
   {
@@ -5988,6 +6060,10 @@
     "valid": true
   },
   {
+    "text": "Choose a year",
+    "valid": true
+  },
+  {
     "text": "Choose active accounts for all lines.",
     "valid": true
   },
@@ -6164,6 +6240,10 @@
     "valid": true
   },
   {
+    "text": "Choose the last day it counts. You cannot move this day later afterwards.",
+    "valid": true
+  },
+  {
     "text": "Choose the nappy state.",
     "valid": true
   },
@@ -6313,6 +6393,10 @@
   },
   {
     "text": "Clear the filters to check the chain.",
+    "valid": true
+  },
+  {
+    "text": "Clear this to keep it out of new plans. Old plans and invoices stay.",
     "valid": true
   },
   {
@@ -7405,6 +7489,10 @@
   },
   {
     "text": "Count or value",
+    "valid": true
+  },
+  {
+    "text": "Counted as",
     "valid": true
   },
   {
@@ -9032,6 +9120,14 @@
     "valid": true
   },
   {
+    "text": "Each due date must be later than the one before.",
+    "valid": true
+  },
+  {
+    "text": "Each instalment needs its own code.",
+    "valid": true
+  },
+  {
     "text": "Each learner can appear only once in a squad",
     "valid": true
   },
@@ -9133,6 +9229,14 @@
   },
   {
     "text": "Edit exchange agreement",
+    "valid": true
+  },
+  {
+    "text": "Edit fee head",
+    "valid": true
+  },
+  {
+    "text": "Edit fee plan",
     "valid": true
   },
   {
@@ -9524,6 +9628,14 @@
     "valid": true
   },
   {
+    "text": "End concession",
+    "valid": true
+  },
+  {
+    "text": "End concession {name}",
+    "valid": true
+  },
+  {
     "text": "End date",
     "valid": true
   },
@@ -9724,6 +9836,10 @@
     "valid": true
   },
   {
+    "text": "Enter 0.01 to 100.",
+    "valid": true
+  },
+  {
     "text": "Enter 1 to 20,000 characters for the section.",
     "valid": true
   },
@@ -9769,6 +9885,10 @@
   },
   {
     "text": "Enter a comment (up to 500 characters)",
+    "valid": true
+  },
+  {
+    "text": "Enter a currency code of three letters.",
     "valid": true
   },
   {
@@ -9884,6 +10004,10 @@
     "valid": true
   },
   {
+    "text": "Enter a number from 0 to 100, with up to 2 decimals.",
+    "valid": true
+  },
+  {
     "text": "Enter a number from 0 to 60, in steps of 0.5.",
     "valid": true
   },
@@ -9949,6 +10073,10 @@
   },
   {
     "text": "Enter a reason of 1 to 300 characters.",
+    "valid": true
+  },
+  {
+    "text": "Enter a reason of up to 300 characters.",
     "valid": true
   },
   {
@@ -10304,7 +10432,15 @@
     "valid": true
   },
   {
+    "text": "Enter an amount above 0.",
+    "valid": true
+  },
+  {
     "text": "Enter an amount in figures, such as 1250.50.",
+    "valid": true
+  },
+  {
+    "text": "Enter an amount of 0 or more.",
     "valid": true
   },
   {
@@ -11268,6 +11404,10 @@
     "valid": true
   },
   {
+    "text": "Fee plan",
+    "valid": true
+  },
+  {
     "text": "Fee plans",
     "valid": true
   },
@@ -11905,6 +12045,10 @@
   },
   {
     "text": "Give a comment so the learner knows what to update.",
+    "valid": true
+  },
+  {
+    "text": "Give concession",
     "valid": true
   },
   {
@@ -13264,6 +13408,10 @@
     "valid": true
   },
   {
+    "text": "Invoices that already exist do not change.",
+    "valid": true
+  },
+  {
     "text": "Invoices, payment receipts, fee plans and refunds.",
     "valid": true
   },
@@ -13736,6 +13884,10 @@
     "valid": true
   },
   {
+    "text": "Kept encrypted and not shown in the list. Write only what is needed.",
+    "valid": true
+  },
+  {
     "text": "Key metrics",
     "valid": true
   },
@@ -14133,6 +14285,10 @@
   },
   {
     "text": "Leave empty for no limit.",
+    "valid": true
+  },
+  {
+    "text": "Leave empty if there is no last day yet.",
     "valid": true
   },
   {
@@ -19872,6 +20028,10 @@
     "valid": true
   },
   {
+    "text": "Percentage (%)",
+    "valid": true
+  },
+  {
     "text": "Percentile {percentile}",
     "valid": true
   },
@@ -20157,6 +20317,10 @@
   },
   {
     "text": "Plan status",
+    "valid": true
+  },
+  {
+    "text": "Plan total: {amount}",
     "valid": true
   },
   {
@@ -20969,6 +21133,10 @@
   },
   {
     "text": "Put online",
+    "valid": true
+  },
+  {
+    "text": "Put the due dates in order. The shares together make 100%.",
     "valid": true
   },
   {
@@ -22080,6 +22248,10 @@
     "valid": true
   },
   {
+    "text": "Remove fee line {place}",
+    "valid": true
+  },
+  {
     "text": "Remove file {index}",
     "valid": true
   },
@@ -22089,6 +22261,10 @@
   },
   {
     "text": "Remove holiday {name}",
+    "valid": true
+  },
+  {
+    "text": "Remove instalment {place}",
     "valid": true
   },
   {
@@ -24644,6 +24820,10 @@
     "valid": true
   },
   {
+    "text": "Share (%)",
+    "valid": true
+  },
+  {
     "text": "Share medical note with the trip leader",
     "valid": true
   },
@@ -24689,6 +24869,10 @@
   },
   {
     "text": "Shared.",
+    "valid": true
+  },
+  {
+    "text": "Shares together: {percent}%",
     "valid": true
   },
   {
@@ -26280,6 +26464,10 @@
     "valid": true
   },
   {
+    "text": "Tax rate (%)",
+    "valid": true
+  },
+  {
     "text": "Tax {rate}",
     "valid": true
   },
@@ -26812,6 +27000,14 @@
     "valid": true
   },
   {
+    "text": "The last day is before the first day.",
+    "valid": true
+  },
+  {
+    "text": "The learner already has this type of concession on some of these days.",
+    "valid": true
+  },
+  {
     "text": "The learner asked to cancel",
     "valid": true
   },
@@ -26985,6 +27181,10 @@
   },
   {
     "text": "The service is not working.",
+    "valid": true
+  },
+  {
+    "text": "The shares must make exactly 100%.",
     "valid": true
   },
   {
@@ -27272,6 +27472,14 @@
     "valid": true
   },
   {
+    "text": "This fee can be paid back.",
+    "valid": true
+  },
+  {
+    "text": "This fee head is used twice.",
+    "valid": true
+  },
+  {
     "text": "This field is required",
     "valid": true
   },
@@ -27365,6 +27573,10 @@
   },
   {
     "text": "This is exactly what Nexus support receives if you approve it. Personal data has been removed. Nothing leaves your install until you approve, and neither choice can be undone.",
+    "valid": true
+  },
+  {
+    "text": "This is more than the plan total of {amount}.",
     "valid": true
   },
   {
@@ -27721,6 +27933,10 @@
   },
   {
     "text": "Thread unavailable",
+    "valid": true
+  },
+  {
+    "text": "Three letters, for example INR.",
     "valid": true
   },
   {
@@ -34864,7 +35080,15 @@
     "valid": true
   },
   {
+    "text": "अंतिम दिन अभी तय न हो तो खाली छोड़ें।",
+    "valid": true
+  },
+  {
     "text": "अंतिम दिन पहले दिन से पहले है, या पहला दिन बहुत पुराना है",
+    "valid": true
+  },
+  {
+    "text": "अंतिम दिन पहले दिन से पहले है।",
     "valid": true
   },
   {
@@ -35173,6 +35397,10 @@
   },
   {
     "text": "अधिकतम 30 विद्यार्थी चुनें।",
+    "valid": true
+  },
+  {
+    "text": "अधिकतम 300 अक्षरों का कारण दर्ज करें।",
     "valid": true
   },
   {
@@ -39380,6 +39608,10 @@
     "valid": true
   },
   {
+    "text": "इसे नई योजनाओं से बाहर रखने के लिए चिह्न हटाएँ। पुरानी योजनाएँ और चालान बने रहते हैं।",
+    "valid": true
+  },
+  {
     "text": "इसे पहला प्रमाणपत्र मिलेगा, जो एक साल मान्य है, और फिर यह जुड़ सकेगा।",
     "valid": true
   },
@@ -40100,6 +40332,14 @@
     "valid": true
   },
   {
+    "text": "एक निश्चित रियायत इस योजना की मुद्रा का उपयोग करती है, इसलिए यह नहीं बदल सकती।",
+    "valid": true
+  },
+  {
+    "text": "एक निश्चित रियायत इस योजना के नए कुल योग से बड़ी है।",
+    "valid": true
+  },
+  {
     "text": "एक परिसर",
     "valid": true
   },
@@ -40389,6 +40629,10 @@
   },
   {
     "text": "एनाफ़िलैक्सिस एलर्जी के लिए इसकी आपातकालीन योजना आवश्यक है",
+    "valid": true
+  },
+  {
+    "text": "एन्क्रिप्ट करके रखा जाता है और सूची में नहीं दिखता। केवल ज़रूरी बात लिखें।",
     "valid": true
   },
   {
@@ -41332,6 +41576,10 @@
     "valid": true
   },
   {
+    "text": "कर की दर (%)",
+    "valid": true
+  },
+  {
     "text": "कर: {amount}",
     "valid": true
   },
@@ -42032,6 +42280,14 @@
     "valid": true
   },
   {
+    "text": "किश्त {place} हटाएँ",
+    "valid": true
+  },
+  {
+    "text": "किश्त जोड़ें",
+    "valid": true
+  },
+  {
     "text": "किश्तें",
     "valid": true
   },
@@ -42261,6 +42517,10 @@
   },
   {
     "text": "कुल सक्रिय",
+    "valid": true
+  },
+  {
+    "text": "कुल हिस्से: {percent}%",
     "valid": true
   },
   {
@@ -44077,6 +44337,10 @@
   },
   {
     "text": "गणना करें",
+    "valid": true
+  },
+  {
+    "text": "गणना का तरीका",
     "valid": true
   },
   {
@@ -46364,6 +46628,14 @@
     "valid": true
   },
   {
+    "text": "तीन अक्षर, जैसे INR।",
+    "valid": true
+  },
+  {
+    "text": "तीन अक्षरों का मुद्रा कोड दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "तीन अक्षरों वाला मुद्रा कोड दर्ज करें।",
     "valid": true
   },
@@ -46948,6 +47220,10 @@
     "valid": true
   },
   {
+    "text": "देय तिथि",
+    "valid": true
+  },
+  {
     "text": "देय तिथि {date}",
     "valid": true
   },
@@ -46957,6 +47233,10 @@
   },
   {
     "text": "देय तिथि: {date}",
+    "valid": true
+  },
+  {
+    "text": "देय तिथियाँ क्रम में रखें। सभी हिस्से मिलकर 100% होते हैं।",
     "valid": true
   },
   {
@@ -48916,6 +49196,10 @@
     "valid": true
   },
   {
+    "text": "पहले से मौजूद चालान नहीं बदलते।",
+    "valid": true
+  },
+  {
     "text": "पहले से सदस्य हैं या क्लब भर चुका है",
     "valid": true
   },
@@ -50249,6 +50533,10 @@
   },
   {
     "text": "प्रतिशत",
+    "valid": true
+  },
+  {
+    "text": "प्रतिशत (%)",
     "valid": true
   },
   {
@@ -54828,6 +55116,10 @@
     "valid": true
   },
   {
+    "text": "यह योजना के कुल योग {amount} से अधिक है।",
+    "valid": true
+  },
+  {
     "text": "यह योजना पहले ही साझा की जा चुकी है।",
     "valid": true
   },
@@ -54957,6 +55249,14 @@
   },
   {
     "text": "यह शिक्षार्थी रिकॉर्ड मौजूद नहीं है या आपकी पहुँच से बाहर है।",
+    "valid": true
+  },
+  {
+    "text": "यह शुल्क वापस किया जा सकता है।",
+    "valid": true
+  },
+  {
+    "text": "यह शुल्क शीर्ष दो बार इस्तेमाल हुआ है।",
     "valid": true
   },
   {
@@ -55352,6 +55652,10 @@
     "valid": true
   },
   {
+    "text": "योजना का कुल योग: {amount}",
+    "valid": true
+  },
+  {
     "text": "योजना का नाम",
     "valid": true
   },
@@ -55557,6 +55861,10 @@
   },
   {
     "text": "रात्रिकालीन",
+    "valid": true
+  },
+  {
+    "text": "राशि",
     "valid": true
   },
   {
@@ -55821,6 +56129,22 @@
   },
   {
     "text": "रिफ़ंड: {amount}",
+    "valid": true
+  },
+  {
+    "text": "रियायत के पहले दिन से अंतिम दिन के बीच का दिन चुनें।",
+    "valid": true
+  },
+  {
+    "text": "रियायत दें",
+    "valid": true
+  },
+  {
+    "text": "रियायत समाप्त करें",
+    "valid": true
+  },
+  {
+    "text": "रियायत समाप्त करें: {name}",
     "valid": true
   },
   {
@@ -56532,6 +56856,10 @@
     "valid": true
   },
   {
+    "text": "वर्ष चुनें",
+    "valid": true
+  },
+  {
     "text": "वर्ष शुरू होता है",
     "valid": true
   },
@@ -56597,6 +56925,10 @@
   },
   {
     "text": "वसूले गए शुल्क का {rate}",
+    "valid": true
+  },
+  {
+    "text": "वह अंतिम दिन चुनें जब तक यह मान्य है। बाद में इस दिन को आगे नहीं बढ़ाया जा सकता।",
     "valid": true
   },
   {
@@ -57940,6 +58272,10 @@
     "valid": true
   },
   {
+    "text": "शिक्षार्थी के पास इनमें से कुछ दिनों के लिए इसी प्रकार की रियायत पहले से है।",
+    "valid": true
+  },
+  {
     "text": "शिक्षार्थी के लिए नया सुरक्षा मामला खोलें।",
     "valid": true
   },
@@ -58172,6 +58508,14 @@
     "valid": true
   },
   {
+    "text": "शुल्क मद {place} हटाएँ",
+    "valid": true
+  },
+  {
+    "text": "शुल्क मद जोड़ें",
+    "valid": true
+  },
+  {
     "text": "शुल्क मदें",
     "valid": true
   },
@@ -58188,6 +58532,18 @@
     "valid": true
   },
   {
+    "text": "शुल्क योजना",
+    "valid": true
+  },
+  {
+    "text": "शुल्क योजना जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "शुल्क योजना संपादित करें",
+    "valid": true
+  },
+  {
     "text": "शुल्क योजनाएँ",
     "valid": true
   },
@@ -58201,6 +58557,18 @@
   },
   {
     "text": "शुल्क शीर्ष",
+    "valid": true
+  },
+  {
+    "text": "शुल्क शीर्ष चुनें",
+    "valid": true
+  },
+  {
+    "text": "शुल्क शीर्ष जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "शुल्क शीर्ष संपादित करें",
     "valid": true
   },
   {
@@ -59537,6 +59905,10 @@
   },
   {
     "text": "सभी वर्ष",
+    "valid": true
+  },
+  {
+    "text": "सभी वर्ष स्तर",
     "valid": true
   },
   {
@@ -62152,6 +62524,10 @@
     "valid": true
   },
   {
+    "text": "हर किश्त का अपना कोड होना चाहिए।",
+    "valid": true
+  },
+  {
     "text": "हर जगह",
     "valid": true
   },
@@ -62169,6 +62545,10 @@
   },
   {
     "text": "हर दिन सुरक्षित खाली पीरियड: {count, number}",
+    "valid": true
+  },
+  {
+    "text": "हर देय तिथि पिछली तिथि के बाद की होनी चाहिए।",
     "valid": true
   },
   {
@@ -62485,6 +62865,14 @@
   },
   {
     "text": "हिब्रू",
+    "valid": true
+  },
+  {
+    "text": "हिस्सा (%)",
+    "valid": true
+  },
+  {
+    "text": "हिस्सों का योग ठीक 100% होना चाहिए।",
     "valid": true
   },
   {
@@ -63092,6 +63480,10 @@
     "valid": true
   },
   {
+    "text": "அதிகபட்சம் 300 எழுத்துகளில் காரணத்தை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "அதிகபட்சம் 5 ஆதாரக் கோப்புகளை இணைக்கவும்",
     "valid": true
   },
@@ -63356,6 +63748,10 @@
     "valid": true
   },
   {
+    "text": "அனைத்து ஆண்டு நிலைகள்",
+    "valid": true
+  },
+  {
     "text": "அனைத்து ஆண்டுகளும்",
     "valid": true
   },
@@ -63505,6 +63901,10 @@
   },
   {
     "text": "அனைத்துப் பாடங்களும் காட்டப்படவில்லை. ஒரு வகுப்புக் குழுவின் எல்லாப் பாடங்களையும் காண அதைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "அனைத்துப் பாடத்திட்டங்கள்",
     "valid": true
   },
   {
@@ -64684,6 +65084,10 @@
     "valid": true
   },
   {
+    "text": "ஆண்டைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "ஆதரவாளர்",
     "valid": true
   },
@@ -65656,6 +66060,14 @@
     "valid": true
   },
   {
+    "text": "இது செல்லுபடியாகும் கடைசி நாளைத் தேர்ந்தெடுக்கவும். பின்னர் இந்த நாளைத் தள்ளிவைக்க முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இது திட்டத்தின் மொத்தமான {amount}-ஐவிட அதிகம்.",
+    "valid": true
+  },
+  {
     "text": "இது நீங்கள் இப்போது பயன்படுத்தும் சாதனம். நீங்கள் வெளியேற்றப்படுவீர்கள், அதன் தரவு நீக்கப்படும்.",
     "valid": true
   },
@@ -66196,6 +66608,10 @@
     "valid": true
   },
   {
+    "text": "இந்த நாட்களில் சிலவற்றுக்கு கற்பவருக்கு இதே வகைச் சலுகை ஏற்கெனவே உள்ளது.",
+    "valid": true
+  },
+  {
     "text": "இந்த நாணயத்தில் அனைவருக்கும் ஏற்கனவே பணப்பை உள்ளது",
     "valid": true
   },
@@ -66717,6 +67133,14 @@
   },
   {
     "text": "இந்தக் கட்டண வழங்குநருக்குத் திருப்பித் தருதல் இன்னும் கிடைக்கவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கட்டணத் தலைப்பு இருமுறை பயன்படுத்தப்பட்டுள்ளது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கட்டணத்தைத் திருப்பிச் செலுத்தலாம்.",
     "valid": true
   },
   {
@@ -70528,6 +70952,10 @@
     "valid": true
   },
   {
+    "text": "ஏற்கெனவே உள்ள கட்டணப் பட்டியல்கள் மாறாது.",
+    "valid": true
+  },
+  {
     "text": "ஏற்கெனவே ஏற்றப்பட்ட ஆய்வகத் தகவல் இணையமின்றிக் கிடைக்கும்.",
     "valid": true
   },
@@ -71028,6 +71456,14 @@
     "valid": true
   },
   {
+    "text": "ஒரு நிலையான சலுகை இந்தத் திட்டத்தின் நாணயத்தைப் பயன்படுத்துவதால், அதை மாற்ற முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு நிலையான சலுகை இந்தத் திட்டத்தின் புதிய மொத்தத்தைவிட அதிகமாக உள்ளது.",
+    "valid": true
+  },
+  {
     "text": "ஒரு நிலையைத் தேர்ந்தெடு",
     "valid": true
   },
@@ -71364,6 +71800,14 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு தவணைக்கும் தனிக் குறியீடு வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வொரு தேதியும் அதற்கு முந்தைய தேதிக்குப் பிறகு இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு தேவையான புலத்தையும் ஒருமுறை பொருத்தி மற்ற நிரல்களைத் தவிர்க்கவும்.",
     "valid": true
   },
@@ -71600,7 +72044,15 @@
     "valid": true
   },
   {
+    "text": "கடைசி நாள் இன்னும் முடிவாகவில்லை என்றால் காலியாக விடவும்.",
+    "valid": true
+  },
+  {
     "text": "கடைசி நாள் முதல் நாளுக்கு முன் உள்ளது, அல்லது முதல் நாள் மிகப் பழையது",
+    "valid": true
+  },
+  {
+    "text": "கடைசி நாள் முதல் நாளுக்கு முன்னதாக உள்ளது.",
     "valid": true
   },
   {
@@ -71696,6 +72148,14 @@
     "valid": true
   },
   {
+    "text": "கட்டண இனத்தைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "கட்டண இனம் {place}-ஐ நீக்கு",
+    "valid": true
+  },
+  {
     "text": "கட்டண நினைவூட்டல்களுக்கு இடையிலான நாட்கள்",
     "valid": true
   },
@@ -71784,7 +72244,23 @@
     "valid": true
   },
   {
+    "text": "கட்டணத் தலைப்பு",
+    "valid": true
+  },
+  {
     "text": "கட்டணத் தலைப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "கட்டணத் தலைப்பைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "கட்டணத் தலைப்பைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "கட்டணத் தலைப்பைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -71793,6 +72269,18 @@
   },
   {
     "text": "கட்டணத் திட்டங்கள்",
+    "valid": true
+  },
+  {
+    "text": "கட்டணத் திட்டத்தைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "கட்டணத் திட்டத்தைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "கட்டணத் திட்டம்",
     "valid": true
   },
   {
@@ -71953,6 +72441,10 @@
   },
   {
     "text": "கணக்கிடு",
+    "valid": true
+  },
+  {
+    "text": "கணக்கிடும் முறை",
     "valid": true
   },
   {
@@ -72201,6 +72693,10 @@
   },
   {
     "text": "கற்பவரைத் தேர்ந்தெடு",
+    "valid": true
+  },
+  {
+    "text": "கற்பவரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -74504,6 +75000,10 @@
     "valid": true
   },
   {
+    "text": "சதவீதம் (%)",
+    "valid": true
+  },
+  {
     "text": "சந்தா",
     "valid": true
   },
@@ -74996,6 +75496,10 @@
     "valid": true
   },
   {
+    "text": "சலுகை வழங்கு",
+    "valid": true
+  },
+  {
     "text": "சலுகைகள்",
     "valid": true
   },
@@ -75009,6 +75513,18 @@
   },
   {
     "text": "சலுகையின் கடைசி நாள்",
+    "valid": true
+  },
+  {
+    "text": "சலுகையின் முதல் நாளுக்கும் கடைசி நாளுக்கும் இடைப்பட்ட ஒரு நாளைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "சலுகையை முடி",
+    "valid": true
+  },
+  {
+    "text": "சலுகையை முடி: {name}",
     "valid": true
   },
   {
@@ -75893,6 +76409,10 @@
   },
   {
     "text": "செலுத்த வேண்டிய தேதி: {date}",
+    "valid": true
+  },
+  {
+    "text": "செலுத்த வேண்டிய தேதிகளை வரிசையாக இடவும். பங்குகள் அனைத்தும் சேர்ந்து 100% ஆகும்.",
     "valid": true
   },
   {
@@ -77172,6 +77692,10 @@
     "valid": true
   },
   {
+    "text": "தவணை {place}-ஐ நீக்கு",
+    "valid": true
+  },
+  {
     "text": "தவணை எண்",
     "valid": true
   },
@@ -77181,6 +77705,10 @@
   },
   {
     "text": "தவணைகள்",
+    "valid": true
+  },
+  {
+    "text": "தவணையைச் சேர்",
     "valid": true
   },
   {
@@ -77389,6 +77917,10 @@
   },
   {
     "text": "திட்டத்தின் பெயர்",
+    "valid": true
+  },
+  {
+    "text": "திட்டத்தின் மொத்தம்: {amount}",
     "valid": true
   },
   {
@@ -78501,6 +79033,10 @@
   },
   {
     "text": "தொகுப்பைப் புதுப்பிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "தொகை",
     "valid": true
   },
   {
@@ -80976,6 +81512,10 @@
     "valid": true
   },
   {
+    "text": "பங்கு (%)",
+    "valid": true
+  },
+  {
     "text": "பங்கு ஒதுக்கீடுகள்",
     "valid": true
   },
@@ -80989,6 +81529,14 @@
   },
   {
     "text": "பங்கு நீக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "பங்குகளின் மொத்தம் சரியாக 100% ஆக இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "பங்குகளின் மொத்தம்: {percent}%",
     "valid": true
   },
   {
@@ -83876,6 +84424,10 @@
     "valid": true
   },
   {
+    "text": "புதிய திட்டங்களில் சேர்க்காமல் இருக்க இதன் தேர்வை நீக்கவும். பழைய திட்டங்களும் கட்டணப் பட்டியல்களும் அப்படியே இருக்கும்.",
+    "valid": true
+  },
+  {
     "text": "புதிய நாட்குறிப்புப் பதிவு",
     "valid": true
   },
@@ -85221,6 +85773,10 @@
   },
   {
     "text": "மறையாக்கச் சாவிகள்",
+    "valid": true
+  },
+  {
+    "text": "மறையாக்கம் செய்து வைக்கப்படும்; பட்டியலில் காட்டப்படாது. தேவையானதை மட்டும் எழுதவும்.",
     "valid": true
   },
   {
@@ -86936,6 +87492,14 @@
     "valid": true
   },
   {
+    "text": "மூன்று எழுத்துகள் கொண்ட நாணயக் குறியீட்டை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "மூன்று எழுத்துகள், எடுத்துக்காட்டாக INR.",
+    "valid": true
+  },
+  {
     "text": "மூன்று வழிப் பொருத்தம்",
     "valid": true
   },
@@ -87861,6 +88425,10 @@
   },
   {
     "text": "வரி மொத்தம்: {amount}",
+    "valid": true
+  },
+  {
+    "text": "வரி விகிதம் (%)",
     "valid": true
   },
   {

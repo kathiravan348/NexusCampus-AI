@@ -7523,6 +7523,242 @@
     "message": "No refunds recorded.",
     "description": "Empty text when there are no refunds."
   },
+  "m18.setup.addHead": {
+    "message": "Add fee head",
+    "description": "Button and dialog title to add a fee head"
+  },
+  "m18.setup.editHead": {
+    "message": "Edit fee head",
+    "description": "Dialog title to change a fee head"
+  },
+  "m18.setup.addPlan": {
+    "message": "Add fee plan",
+    "description": "Button and dialog title to add a fee plan"
+  },
+  "m18.setup.editPlan": {
+    "message": "Edit fee plan",
+    "description": "Dialog title to change a fee plan"
+  },
+  "m18.setup.taxRate": {
+    "message": "Tax rate (%)",
+    "description": "Field label: tax percentage of a fee head"
+  },
+  "m18.setup.taxRateInvalid": {
+    "message": "Enter a number from 0 to 100, with up to 2 decimals.",
+    "description": "Error for a wrong tax percentage"
+  },
+  "m18.setup.refundableHint": {
+    "message": "This fee can be paid back.",
+    "description": "Help text of the Refundable checkbox"
+  },
+  "m18.setup.activeHint": {
+    "message": "Clear this to keep it out of new plans. Old plans and invoices stay.",
+    "description": "Help text of the In use checkbox of a fee head"
+  },
+  "m18.setup.planNote": {
+    "message": "Invoices that already exist do not change.",
+    "description": "Note at the top of the dialog that changes a fee plan"
+  },
+  "m18.setup.currency": {
+    "message": "Currency",
+    "description": "Field label: currency code of a fee plan"
+  },
+  "m18.setup.currencyHint": {
+    "message": "Three letters, for example INR.",
+    "description": "Help text of the currency field"
+  },
+  "m18.setup.currencyInvalid": {
+    "message": "Enter a currency code of three letters.",
+    "description": "Error for an unknown currency code"
+  },
+  "m18.setup.currencyUsed": {
+    "message": "A fixed concession uses the currency of this plan, so it cannot change.",
+    "description": "Error when a plan with a fixed concession gets another currency"
+  },
+  "m18.setup.totalUsed": {
+    "message": "A fixed concession is larger than the new total of this plan.",
+    "description": "Error when the new plan total is below a fixed concession"
+  },
+  "m18.setup.chooseYear": {
+    "message": "Choose a year",
+    "description": "First choice of the academic year list"
+  },
+  "m18.setup.allPrograms": {
+    "message": "All programs",
+    "description": "Choice: the plan is for every program"
+  },
+  "m18.setup.allLevels": {
+    "message": "All year levels",
+    "description": "Choice: the plan is for every year level of the program"
+  },
+  "m18.setup.feeHead": {
+    "message": "Fee head",
+    "description": "Field label: fee head of a plan line"
+  },
+  "m18.setup.chooseHead": {
+    "message": "Choose a fee head",
+    "description": "First choice of the fee head list"
+  },
+  "m18.setup.headTwice": {
+    "message": "This fee head is used twice.",
+    "description": "Error when a plan has the same fee head twice"
+  },
+  "m18.setup.amount": {
+    "message": "Amount",
+    "description": "Field label: amount of a plan line"
+  },
+  "m18.setup.amountInvalid": {
+    "message": "Enter an amount of 0 or more.",
+    "description": "Error for a wrong amount of a plan line"
+  },
+  "m18.setup.addLine": {
+    "message": "Add fee line",
+    "description": "Button to add a fee line to a plan"
+  },
+  "m18.setup.removeLine": {
+    "message": "Remove fee line {place}",
+    "description": "Button name to remove a fee line; place is its number"
+  },
+  "m18.setup.planTotal": {
+    "message": "Plan total: {amount}",
+    "description": "Total of all fee lines of a plan"
+  },
+  "m18.setup.instalmentsHint": {
+    "message": "Put the due dates in order. The shares together make 100%.",
+    "description": "Help text above the instalments of a plan"
+  },
+  "m18.setup.dueOn": {
+    "message": "Due date",
+    "description": "Field label: due date of an instalment"
+  },
+  "m18.setup.share": {
+    "message": "Share (%)",
+    "description": "Field label: percentage of the plan total in an instalment"
+  },
+  "m18.setup.shareInvalid": {
+    "message": "Enter 0.01 to 100.",
+    "description": "Error for a wrong instalment share"
+  },
+  "m18.setup.shareTotal": {
+    "message": "Shares together: {percent}%",
+    "description": "Sum of the instalment shares"
+  },
+  "m18.setup.sharesWrong": {
+    "message": "The shares must make exactly 100%.",
+    "description": "Error when instalment shares are not 100 percent"
+  },
+  "m18.setup.datesWrong": {
+    "message": "Each due date must be later than the one before.",
+    "description": "Error when instalment dates are not in order"
+  },
+  "m18.setup.codesWrong": {
+    "message": "Each instalment needs its own code.",
+    "description": "Error when two instalments have the same code"
+  },
+  "m18.setup.addInstalment": {
+    "message": "Add instalment",
+    "description": "Button to add an instalment to a plan"
+  },
+  "m18.setup.removeInstalment": {
+    "message": "Remove instalment {place}",
+    "description": "Button name to remove an instalment; place is its number"
+  },
+  "m18.concession.give": {
+    "message": "Give concession",
+    "description": "Button and dialog title to give a learner a concession"
+  },
+  "m18.concession.plan": {
+    "message": "Fee plan",
+    "description": "Field label: the fee plan a concession is for"
+  },
+  "m18.concession.chooseLearner": {
+    "message": "Choose a learner",
+    "description": "First choice of the learner list"
+  },
+  "m18.concession.mode": {
+    "message": "Counted as",
+    "description": "Field label: percentage or fixed amount"
+  },
+  "m18.concession.percent": {
+    "message": "Percentage (%)",
+    "description": "Field label: percentage of a concession"
+  },
+  "m18.concession.percentInvalid": {
+    "message": "Enter 0.01 to 100.",
+    "description": "Error for a wrong concession percentage"
+  },
+  "m18.concession.amount": {
+    "message": "Amount ({currency})",
+    "description": "Field label: fixed amount of a concession; currency is a code such as INR"
+  },
+  "m18.concession.amountInvalid": {
+    "message": "Enter an amount above 0.",
+    "description": "Error for a wrong concession amount"
+  },
+  "m18.concession.tooLarge": {
+    "message": "This is more than the plan total of {amount}.",
+    "description": "Error when a fixed concession is above the plan total"
+  },
+  "m18.concession.reason": {
+    "message": "Reason",
+    "description": "Field label: why the learner gets the concession"
+  },
+  "m18.concession.reasonHint": {
+    "message": "Kept encrypted and not shown in the list. Write only what is needed.",
+    "description": "Help text of the reason field"
+  },
+  "m18.concession.reasonInvalid": {
+    "message": "Enter a reason of up to 300 characters.",
+    "description": "Error for a reason that is too long"
+  },
+  "m18.concession.firstDay": {
+    "message": "First day",
+    "description": "Field label: first day a concession counts"
+  },
+  "m18.concession.lastDay": {
+    "message": "Last day",
+    "description": "Field label: last day a concession counts"
+  },
+  "m18.concession.lastDayHint": {
+    "message": "Leave empty if there is no last day yet.",
+    "description": "Help text of the last day field"
+  },
+  "m18.concession.lastDayInvalid": {
+    "message": "The last day is before the first day.",
+    "description": "Error when the last day is before the first day"
+  },
+  "m18.concession.overlap": {
+    "message": "The learner already has this type of concession on some of these days.",
+    "description": "Error when the learner already has this concession in these days"
+  },
+  "m18.concession.end": {
+    "message": "End",
+    "description": "Button to end a concession"
+  },
+  "m18.concession.endNamed": {
+    "message": "End concession {name}",
+    "description": "Button name to end the concession of one learner"
+  },
+  "m18.concession.endTitle": {
+    "message": "End concession",
+    "description": "Dialog title and button to end a concession"
+  },
+  "m18.concession.endHint": {
+    "message": "Choose the last day it counts. You cannot move this day later afterwards.",
+    "description": "Text of the dialog that ends a concession"
+  },
+  "m18.concession.endInvalid": {
+    "message": "Choose a day from the first day to the last day of the concession.",
+    "description": "Error for a wrong last day when ending a concession"
+  },
+  "m18.concession.from": {
+    "message": "From {from}",
+    "description": "Dates of a concession without a last day"
+  },
+  "m18.concession.dates": {
+    "message": "{from} to {to}",
+    "description": "First and last day of a concession"
+  },
   "m18.concessionKind.sibling": {
     "message": "Sibling",
     "description": "Concession kind: sibling discount."

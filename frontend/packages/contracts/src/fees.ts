@@ -38,6 +38,10 @@ export const FeeHeadSchema = z.strictObject({
 });
 export type FeeHead = z.infer<typeof FeeHeadSchema>;
 
+/** `POST /fee-heads` and `PUT /fee-heads/{id}` (NEX-806). The code is unique in the institution, in any case. */
+export const FeeHeadInputSchema = FeeHeadSchema.omit({ id: true, tenantId: true });
+export type FeeHeadInput = z.infer<typeof FeeHeadInputSchema>;
+
 export const FeePlanLineSchema = z.strictObject({
   feeHeadId: IdSchema,
   amount: NonNegativeMinorUnitsSchema,
@@ -94,6 +98,38 @@ export const FeePlanSchema = z
   .refine(validTimestampOrder, timestampOrderIssue);
 export type FeePlan = z.infer<typeof FeePlanSchema>;
 
+/** `POST /fee-plans` and `PUT /fee-plans/{id}` (NEX-806): the plan's own rules, and instalment codes that differ. */
+export const FeePlanInputSchema = z
+  .strictObject({
+    institutionId: IdSchema,
+    academicYearId: IdSchema,
+    programId: IdSchema.nullable(),
+    yearLevelId: IdSchema.nullable(),
+    name: NameSchema,
+    currency: CurrencyCodeSchema,
+    lines: z.array(FeePlanLineSchema).min(1).max(30),
+    instalments: z.array(FeePlanInstalmentSchema).min(1).max(24),
+  })
+  .refine(hasUniqueFeeHeads, { message: "lines has duplicate feeHeadId", path: ["lines"] })
+  .refine(
+    ({ instalments }) =>
+      new Set(instalments.map((item) => item.code.toLowerCase())).size === instalments.length,
+    { message: "instalment codes must differ", path: ["instalments"] },
+  )
+  .refine(hasAscendingDueDates, {
+    message: "instalment dueOn dates must be strictly ascending",
+    path: ["instalments"],
+  })
+  .refine(hasFullInstalmentShare, {
+    message: "instalment sharePercentBasisPoints must sum to 10000",
+    path: ["instalments"],
+  })
+  .refine((plan) => plan.yearLevelId === null || plan.programId !== null, {
+    message: "A year level needs its program",
+    path: ["yearLevelId"],
+  });
+export type FeePlanInput = z.infer<typeof FeePlanInputSchema>;
+
 export const ConcessionKindSchema = z.enum([
   "sibling",
   "merit",
@@ -138,6 +174,33 @@ export const ConcessionSchema = z
     path: ["validTo"],
   });
 export type Concession = z.infer<typeof ConcessionSchema>;
+
+/** `POST /concessions` (NEX-806). `award_credit` comes only from an award (M87). */
+export const ConcessionInputSchema = z
+  .strictObject({
+    learnerId: IdSchema,
+    feePlanId: IdSchema,
+    kind: ConcessionKindSchema.exclude(["award_credit"]),
+    mode: ConcessionModeSchema,
+    value: PositiveMinorUnitsSchema,
+    /** Personal data (V-7); keep out of logs. */
+    reason: z.string().trim().min(1).max(300),
+    validFrom: IsoDateSchema,
+    validTo: IsoDateSchema.nullable(),
+  })
+  .refine((row) => row.mode !== "percent" || row.value <= 10_000, {
+    message: "percent concession value must be between 1 and 10000 basis points",
+    path: ["value"],
+  })
+  .refine((row) => row.validTo === null || row.validTo >= row.validFrom, {
+    message: "validTo is before validFrom",
+    path: ["validTo"],
+  });
+export type ConcessionInput = z.infer<typeof ConcessionInputSchema>;
+
+/** `POST /concessions/{id}/end` (NEX-806): the last day it counts; it never moves later. */
+export const ConcessionEndInputSchema = z.strictObject({ validTo: IsoDateSchema });
+export type ConcessionEndInput = z.infer<typeof ConcessionEndInputSchema>;
 
 export const FeeInvoiceLineSchema = z
   .strictObject({
