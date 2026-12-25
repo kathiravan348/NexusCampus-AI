@@ -8,8 +8,8 @@ import {
 import { ApiFailure, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { allowedAt } from "./m02Granting";
-import { scheduled } from "./m52-daily";
-import { mine, originalVehicles } from "./m52-duties";
+import { scheduled, originalVehicles } from "./m52-daily";
+import { mine } from "./m52-duties";
 import { MANAGE, tenantRow, dutyStaff, writeM52, input } from "./m52-trip-writes";
 import { get, ok } from "./route";
 import { json } from "./write";
@@ -87,6 +87,9 @@ function view(
         a.validFrom > trip.date ||
         (a.validTo && a.validTo < trip.date) ||
         a.vehicleId === trip.vehicleId ||
+        ofTenant(mockDb.transportTrips, tenantId).some(
+          (t) => t.date === trip.date && originalVehicles.get(t) === a.vehicleId,
+        ) ||
         busy.some(
           (t) => t.vehicleId === a.vehicleId || scheduled.get(t)?.driver === a.driverStaffProfileId,
         )

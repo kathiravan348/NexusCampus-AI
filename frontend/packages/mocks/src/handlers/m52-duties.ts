@@ -9,11 +9,10 @@ import {
 import { ApiFailure, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { allowedAt } from "./m02Granting";
-import { leaders, scheduled } from "./m52-daily";
+import { leaders, scheduled, originalVehicles } from "./m52-daily";
 import { MANAGE, tenantRow, writeM52, dutyStaff, input, recordScan } from "./m52-trip-writes";
 import { get, ok, list } from "./route";
 
-export const originalVehicles = new WeakMap<TransportTrip, string>();
 const TAKE = "m52.attendance.take";
 function options(viewer: Viewer, trip: TransportTrip) {
   const { tenantId } = viewer;
@@ -32,7 +31,7 @@ function options(viewer: Viewer, trip: TransportTrip) {
       (a.validTo && a.validTo < trip.date)
     )
       continue;
-    if (!driver) crew.add(a.driverStaffProfileId);
+    if (!driver || a.vehicleId === originalVehicles.get(trip)) crew.add(a.driverStaffProfileId);
     crew.add(a.attendantStaffProfileId);
   }
   const candidates = mockDb.roleProfiles.flatMap((p) => {

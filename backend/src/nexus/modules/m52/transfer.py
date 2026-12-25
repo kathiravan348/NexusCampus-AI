@@ -97,6 +97,11 @@ async def spares(auth: Authorized, trip: TransportTrip) -> list[Spare]:
     busy = sa.select(TransportTrip).where(
         TransportTrip.id != trip.id, TransportTrip.status.in_(("running", "scheduled")), TransportTrip.date == trip.date
     )
+    failed = (
+        sa.select(Replacement.original_id)
+        .join(TransportTrip, TransportTrip.id == Replacement.trip_id)
+        .where(TransportTrip.date == trip.date)
+    )
     busy_vehicles = busy.with_only_columns(TransportTrip.vehicle_id)
     busy_drivers = busy.with_only_columns(TransportTrip.driver_staff_profile_id).where(
         TransportTrip.driver_staff_profile_id.is_not(None)
@@ -115,6 +120,7 @@ async def spares(auth: Authorized, trip: TransportTrip) -> list[Spare]:
             Vehicle.id != trip.vehicle_id,
             Vehicle.seats >= len(assigned),
             Vehicle.id.not_in(busy_vehicles),
+            Vehicle.id.not_in(failed),
             RoleProfile.id.not_in(busy_drivers),
             DriverAssignment.valid_from <= trip.date,
             sa.or_(DriverAssignment.valid_to.is_(None), DriverAssignment.valid_to >= trip.date),

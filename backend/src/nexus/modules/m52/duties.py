@@ -113,7 +113,9 @@ async def eligible(
         )
     ):
         crew.add(assignment.attendant_staff_profile_id)
-        if not trip.driver_staff_profile_id:
+        if not trip.driver_staff_profile_id or (
+            change and not change.original_driver_id and assignment.vehicle_id == change.original_id
+        ):
             crew.add(assignment.driver_staff_profile_id)
     stmt = (
         select(RoleProfile, User.id, Person)

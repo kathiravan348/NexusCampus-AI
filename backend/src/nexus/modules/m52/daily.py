@@ -12,6 +12,7 @@ from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m52.models import StopAssignment, TransportRoute, TransportTrip, Vehicle
 from nexus.modules.m52.service import MANAGE
+from nexus.modules.m52.transfer_models import Replacement
 from nexus.modules.m52.writes import Writer
 from nexus.modules.m60.write_router import Day, RecordId, WriteInput
 from nexus.modules.m60.writes import invalid_field
@@ -72,6 +73,20 @@ async def schedule(writer: Writer, data: ScheduleIn) -> ScheduleOut:
             continue
         if driver.effective_from > day or (driver.effective_to and driver.effective_to < day):
             raise conflict("driverStaffProfileId")
+        reserved = (
+            select(Replacement.trip_id)
+            .join(TransportTrip, TransportTrip.id == Replacement.trip_id)
+            .where(
+                TransportTrip.date == day,
+                or_(
+                    Replacement.original_id == vehicle.id,
+                    (TransportTrip.status == "running")
+                    & or_(Replacement.vehicle_id == vehicle.id, Replacement.driver_id == driver.id),
+                ),
+            )
+        )
+        if await db.scalar(reserved):
+            raise conflict()
         existing = list(
             await db.scalars(
                 select(TransportTrip)
