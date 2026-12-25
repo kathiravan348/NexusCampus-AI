@@ -85,7 +85,7 @@
 │     │                 modules/m10/ (SyncCentrePage, ThisDeviceTab, DevicesTab, ConflictsTab, NEX-019),
 │     │                 modules/m11/ (AiSettingsPage, AssistButton, AssistPanel, AssistUnavailable, NEX-020),
 │     │                 modules/m12/ (AdmissionsPage, EnquiriesTab, ApplicationsTab, OffersTab, AddEnquiryDialog, ApplicationDialog, DecisionDialog, PlacementDialog, NEX-797),
-│     │                 modules/m13/ (LearnersPage, LearnerProfile, NEX-163),
+│     │                 modules/m13/ (LearnersPage, LearnerProfile, ChangeDialog, NEX-877),
 │     │                 modules/m14/ (FamiliesPage, GuardianList, HouseholdDialog, GuardianDialog, PickupDialog, LiftDialog, NEX-794),
 │     │                 modules/m15/ (StructurePage, ProgramsTab, SubjectsTab, AddClassGroupDialog, NEX-160),
 │     │                 modules/m16/ (TimetablePage, WeekTab, RoomsTab, LoadTab, AddSlotDialog, NEX-165),

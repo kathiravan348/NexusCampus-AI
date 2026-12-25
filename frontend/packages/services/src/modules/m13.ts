@@ -9,6 +9,7 @@ import {
   type DuplicateCheckInput,
   type EnrolmentInput,
   type LearnerInput,
+  type LearnerChange,
   type LearnerUpdate,
 } from "@nexus/contracts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -98,6 +99,12 @@ export const useCreateLearner = () =>
 export const useUpdateLearner = (id: string) =>
   useLearnerWrite(
     (input: LearnerUpdate) => ({ method: "PUT", path: pathOf(id), body: input }),
+    LearnerSchema,
+  );
+
+export const useLearnerChange = (id: string) =>
+  useLearnerWrite(
+    (input: LearnerChange) => ({ method: "POST", path: pathOf(id) + "/changes", body: input }),
     LearnerSchema,
   );
 

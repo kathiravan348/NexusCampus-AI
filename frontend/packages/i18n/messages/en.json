@@ -4215,6 +4215,46 @@
     "message": "Manage forms, fields and workflows",
     "description": "Permission description: Manage configuration for custom fields, forms, workflows and numbering formats."
   },
+  "m13.change.move": {
+    "message": "Change class",
+    "description": "Learner records action or field. Change class"
+  },
+  "m13.change.pause": {
+    "message": "Start leave",
+    "description": "Learner records action or field. Start leave"
+  },
+  "m13.change.resume": {
+    "message": "End leave",
+    "description": "Learner records action or field. End leave"
+  },
+  "m13.change.withdraw": {
+    "message": "Withdraw learner",
+    "description": "Learner records action or field. Withdraw learner"
+  },
+  "m13.change.return": {
+    "message": "Readmit learner",
+    "description": "Learner records action or field. Readmit learner"
+  },
+  "m13.change.source": {
+    "message": "Current class",
+    "description": "Learner records action or field. Current class"
+  },
+  "m13.change.verify": {
+    "message": "I checked the learner and the change.",
+    "description": "Learner records action or field. I checked the learner and the change."
+  },
+  "m13.change.end": {
+    "message": "I verified the learner and will close all active classes.",
+    "description": "Learner records action or field. I verified the learner and will close all active classes."
+  },
+  "m13.change.error": {
+    "message": "Check the dates and roll number, then reload the learner and try again.",
+    "description": "Learner records action or field. Check the dates and roll number, then reload the learner and try again."
+  },
+  "m13.change.empty": {
+    "message": "No matching class is available.",
+    "description": "Learner records action or field. No matching class is available."
+  },
   "m13.nav.title": {
     "message": "Learners",
     "description": "Menu item and page title of the learner records screen (M13)."

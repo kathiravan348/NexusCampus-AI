@@ -34,6 +34,7 @@ import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { Forbidden } from "../../pages/Forbidden";
 import { GuardianList } from "../m14/GuardianList";
+import { ChangeDialog } from "./ChangeDialog";
 import { EnrolDialog } from "./EnrolDialog";
 import { LearnerDialog } from "./LearnerDialog";
 
@@ -239,6 +240,15 @@ export function LearnerProfile({ learnerId, onBack }: LearnerProfileProps) {
             >
               {t("common.edit")}
             </Button>
+            {enrolments.data && (
+              <ChangeDialog
+                key={record.updatedAt + enrolments.data.items.map((e) => e.id + e.status).join()}
+                learner={record}
+                name={fullName}
+                rows={enrolments.data.items}
+                online={online}
+              />
+            )}
             {record.leftOn === null && (
               <Button size="sm" disabled={!online} onClick={() => setOpen("enrol")}>
                 {t("m13.enrol.open")}

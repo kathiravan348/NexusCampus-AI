@@ -82,6 +82,7 @@ export function enrolmentOf(
   input: EnrolmentInput,
   at: string,
   offerId?: string,
+  sourceId?: string,
 ) {
   if (learner.leftOn !== null) conflict("status", "The learner has left");
   const group = ofTenant(mockDb.classGroups, viewer.tenantId).find(
@@ -102,7 +103,9 @@ export function enrolmentOf(
   ) {
     invalid(`${at}effectiveFrom`, "The day is outside the academic year or before admission");
   }
-  const active = mockDb.enrolments.filter((row) => row.status === "active");
+  const active = ofTenant(mockDb.enrolments, viewer.tenantId).filter(
+    (row) => row.status === "active" && row.id !== sourceId,
+  );
   const twice = active.some(
     (row) =>
       row.learnerId === learner.id &&

@@ -48,7 +48,8 @@ def school(test_db: DbUrls, m13_vault: object) -> Iterator[Engine]:
         conn.execute(
             text(
                 "INSERT INTO class_groups (id, tenant_id, institution_id, academic_year_id, program_id, kind, code, "
-                "name, capacity) VALUES ('nex793-cg', 'ten-ls', 'ins-ls', :y, 'nex793-pr', 'group', 'N793', 'G', 1)"
+                "name, capacity) VALUES ('nex793-cg', 'ten-ls', 'ins-ls', :y, 'nex793-pr', 'group', 'N793', 'G', 1),"
+                "('nex877-cg', 'ten-ls', 'ins-ls', :y, 'nex793-pr', 'group', 'N877', 'H', 1)"
             ),
             {"y": YEAR},
         )
@@ -67,11 +68,11 @@ def school(test_db: DbUrls, m13_vault: object) -> Iterator[Engine]:
             new = [row for row in conn.scalars(text("SELECT id FROM people")) if row not in before]
             for sql in (
                 "DELETE FROM attendance_sessions WHERE class_group_id = 'nex793-cg'",
-                "DELETE FROM enrolments WHERE class_group_id = 'nex793-cg'",
+                "DELETE FROM enrolments WHERE program_id='nex793-pr'",
                 "DELETE FROM learners WHERE person_id = ANY(:new)",
                 "DELETE FROM role_profiles WHERE person_id = ANY(:new)",
                 "DELETE FROM people WHERE id = ANY(:new)",
-                "DELETE FROM class_groups WHERE id = 'nex793-cg'",
+                "DELETE FROM class_groups WHERE program_id='nex793-pr'",
                 "DELETE FROM programs WHERE id = 'nex793-pr'",
             ):
                 conn.execute(text(sql), {"new": new} if ":new" in sql else {})
@@ -259,6 +260,38 @@ def test_right_and_place(client: TestClient, kc: FakeKeycloak, school: Engine) -
         ("POST", "", NEW),
         ("PUT", f"/{learner['id']}", edit),
         ("POST", f"/{learner['id']}/enrolments", ENROL),
+        ("POST", f"/{learner['id']}/changes", {}),
         ("POST", "/duplicate-check", {"legalName": "A", "dateOfBirth": "2022-03-04"}),
     ):
         assert send(client, method, path, body)[0] == 403
+
+
+def test_changes(client: TestClient, kc: FakeKeycloak, school: Engine) -> None:
+    sign_in(client, kc)
+    saved = send(client, "POST", "", {**NEW, "enrolment": ENROL})[1]
+    row = saved["learner"]
+    path = "/" + row["id"] + "/changes"
+    active = [saved["enrolment"]["id"]]
+
+    def change(action: str, status: int = 200, **extra: Any) -> None:
+        body = {"action": action, "expectedAt": row["updatedAt"], "activeIds": active, **extra}
+        code, result, _ = send(client, "POST", path, body)
+        assert code == status, result
+        if code == 200:
+            row.update(result)
+
+    change("pause")
+    change("pause", 409)
+    change("resume")
+    dest = {**ENROL, "classGroupId": "nex877-cg", "effectiveFrom": "2026-07-01"}
+    change("move", 400, sourceId=active[0], enrolment={**dest, "rollNumber": "x", "effectiveFrom": "2026-06-01"})
+    change("move", sourceId=active[0], enrolment=dest)
+    change("withdraw", 409, lastDay="2026-07-10")
+    with school.connect() as conn:
+        active[:] = list(conn.scalars(text("SELECT id FROM enrolments WHERE class_group_id='nex877-cg'")))
+    change("withdraw", lastDay="2026-07-10")
+    active.clear()
+    change("return", 400, enrolment=ENROL)
+    change("return", 400, enrolment={**ENROL, "classGroupId": "missing", "effectiveFrom": "2026-08-01"})
+    change("return", enrolment={**ENROL, "effectiveFrom": "2026-08-01"})
+    assert row["status"] == "enrolled" and row["leftOn"] is None

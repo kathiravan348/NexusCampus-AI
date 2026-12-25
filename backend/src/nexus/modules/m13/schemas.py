@@ -116,6 +116,27 @@ class EnrolmentIn(Contract):
     effective_from: date
 
 
+class LearnerChangeIn(Contract):
+    action: Literal["pause", "resume", "withdraw", "return", "move"]
+    expected_at: datetime
+    active_ids: list[Id]
+    source_id: Id | None = None
+    enrolment: EnrolmentIn | None = None
+    last_day: date | None = None
+
+    @model_validator(mode="after")
+    def valid_change(self) -> Self:
+        if (
+            self.expected_at.tzinfo is None
+            or len(set(self.active_ids)) != len(self.active_ids)
+            or (self.action == "move") != (self.source_id is not None)
+            or (self.action in {"move", "return"}) != (self.enrolment is not None)
+            or (self.action == "withdraw") != (self.last_day is not None)
+        ):
+            raise ValueError("Check the change details")
+        return self
+
+
 class LearnerIn(Contract):
     institution_id: Id
     campus_id: Id | None
