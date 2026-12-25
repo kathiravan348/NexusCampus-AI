@@ -220,3 +220,4 @@ app `dev:real` on 3100, built app `pnpm --filter campus real:build` + `real:prev
 | 2026-12-25 | NEX-800 | Static Storybook build exceeded its 2m soft budget (over 3m). Five isolated paper stories passed Chrome layout and PDF checks. |
 | 2026-12-25 | NEX-821 | task:check 6m45.6s (3m budget), build 4m29.8s (3m), static Storybook 4m29.5s (2m). All passed. |
 | 2026-12-25 | NEX-822 | task:check 8m06.6s vs 3m, changed tests 6m51.5s vs 2m. Route export corrected and targeted tests passed. |
+| 2026-12-25 | NEX-821–825 | Sequential full reruns on main passed. backend-check 9m11.2s (3m), review:check 9m12.9s (7m), tests 5m29.1s (2m), build 3m22.7s (3m). Earlier parallel checks failed. |

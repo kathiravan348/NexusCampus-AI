@@ -307,9 +307,11 @@ def seed_stage6(conn: Connection, data: Row, tenant_id: str, sealer: Sealer) -> 
                     continue
                 conn.execute(insertion.on_conflict_do_nothing(index_elements=keys))
                 continue
+            # Only the trip scheduler can substitute vehicles. Preserve the existing bus on seed replay.
+            protected = (*keys, "tenant_id", "vehicle_id") if table_name == "transport_trips" else (*keys, "tenant_id")
             statement = insertion.on_conflict_do_update(
                 index_elements=keys,
-                set_={name: insertion.excluded[name] for name in record if name not in (*keys, "tenant_id")},
+                set_={name: insertion.excluded[name] for name in record if name not in protected},
                 where=destination.c.tenant_id == insertion.excluded.tenant_id,
             ).returning(destination.c.tenant_id)
             if conn.scalar(statement) is None:

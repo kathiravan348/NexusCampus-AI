@@ -35,6 +35,7 @@ from nexus.modules.m52.schemas import (
 
 router = APIRouter(prefix="/api/v1", tags=["m52"])
 Read = Annotated[Authorized, Depends(require(service.READ, "M52"), scope="function")]
+StaffManage = Annotated[Authorized, Depends(require(service.MANAGE, "M52", people_only=True), scope="function")]
 Manage = Annotated[Authorized, Depends(require(service.MANAGE, "M52"), scope="function")]
 Paging = Annotated[PageQuery, Depends(page_query)]
 RouteId = Annotated[str | None, Query(alias="routeId")]
@@ -179,7 +180,7 @@ async def suggestions(
 
 
 @router.get("/transport-trips/{trip_id}/duty")
-async def trip_duty(auth: Manage, trip_id: str) -> duties.DutyOut:
+async def trip_duty(auth: StaffManage, trip_id: str) -> duties.DutyOut:
     trip = await auth.ctx.db.get(TransportTrip, trip_id)
     if not trip:
         raise not_found()
@@ -194,7 +195,7 @@ async def assigned(
 
 
 @router.get("/transport-trips/{trip_id}/leader")
-async def leader_config(auth: Manage, trip_id: str) -> leaders.Choice:
+async def leader_config(auth: StaffManage, trip_id: str) -> leaders.Choice:
     trip = await auth.ctx.db.get(TransportTrip, trip_id)
     if not trip:
         raise not_found()
@@ -220,5 +221,5 @@ async def leader_review(
 
 
 @router.get("/bus-crew-reports")
-async def reports(auth: Manage, page: Paging) -> Page[crew.Alert]:
+async def reports(auth: StaffManage, page: Paging) -> Page[crew.Alert]:
     return await crew.inbox(auth, page)
