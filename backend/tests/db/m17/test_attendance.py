@@ -68,8 +68,10 @@ def attendance(test_db: DbUrls, m13_vault: Vault) -> Iterator[Engine]:
         )
         conn.execute(
             text(
-                "INSERT INTO class_groups (id, tenant_id, institution_id, academic_year_id, program_id, kind, code, "
-                "name) VALUES ('m17-cg', 'ten-ls', 'ins-ls', :y, 'm17-pr', 'group', 'M17', 'Group')"
+                "INSERT INTO class_groups (id, tenant_id, institution_id, campus_id, academic_year_id, program_id, "
+                "kind, code, "
+                "name) VALUES ('m17-cg', 'ten-ls', 'ins-ls', 'cmp-ls-main', :y, 'm17-pr', 'group', 'M17', "
+                "'Group')"
             ),
             {"y": YEAR},
         )
@@ -129,7 +131,13 @@ def attendance(test_db: DbUrls, m13_vault: Vault) -> Iterator[Engine]:
         yield engine
     finally:
         with engine.begin() as conn:
-            conn.execute(text("DELETE FROM attendance_marks WHERE session_id LIKE 'm17-%'"))
+            conn.execute(
+                text(
+                    "DELETE FROM attendance_marks WHERE session_id IN "
+                    "(SELECT id FROM attendance_sessions WHERE class_group_id='m17-cg')"
+                )
+            )
+            conn.execute(text("DELETE FROM attendance_sessions WHERE class_group_id='m17-cg'"))
             for table, ids in (
                 ("leave_requests", ["m17-l1", "m17-l2"]),
                 ("attendance_sessions", ["m17-s1", "m17-s2"]),

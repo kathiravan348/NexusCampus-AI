@@ -1,18 +1,21 @@
 """Guarded M17 attendance endpoints (order, errors and masking as `m17.ts`; marks replay via `Idempotency-Key`)."""
 
-from typing import Annotated
+from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Body, Depends, Query, Request
 
+from nexus.core.bodies import parse_body
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
+from nexus.modules.m17 import sessions
 from nexus.modules.m17.schemas import (
     AttendanceMarkIn,
     AttendanceMarkOut,
     AttendanceSessionOut,
     LeaveRequestOut,
     RosterEntryOut,
+    SessionIn,
 )
 from nexus.modules.m17.service import (
     READ,
@@ -70,3 +73,23 @@ async def post_mark(session_id: str, auth: Marker, request: Request, cipher: Cip
 @router.get("/leave-requests")
 async def leave_requests(auth: Member, page: Paging, cipher: Cipher) -> Page[LeaveRequestOut]:
     return await leave_page(auth, page, cipher)
+
+
+SessionWriter = Annotated[
+    Authorized, Depends(require("m17.attendance.mark", "M17", people_only=True), scope="function")
+]
+
+
+@router.post("/attendance-sessions", status_code=201)
+async def open_session(auth: SessionWriter, body: Annotated[Any, Body()]) -> AttendanceSessionOut:
+    return await sessions.create(auth, parse_body(SessionIn, body))
+
+
+@router.post("/attendance-sessions/{session_id}/submit")
+async def submit_session(auth: SessionWriter, session_id: str) -> AttendanceSessionOut:
+    return await sessions.advance(auth, session_id, lock=False)
+
+
+@router.post("/attendance-sessions/{session_id}/lock")
+async def lock_session(auth: SessionWriter, session_id: str) -> AttendanceSessionOut:
+    return await sessions.advance(auth, session_id, lock=True)

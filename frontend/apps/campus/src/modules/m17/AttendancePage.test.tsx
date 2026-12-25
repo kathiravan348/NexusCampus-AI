@@ -21,6 +21,33 @@ describe("AttendancePage", () => {
     expect(screen.getByTestId("last-synced")).toBeVisible();
   });
 
+  it("creates a dated roll and rejects submission before marking", async () => {
+    const example = mockDb.attendanceSessions.find(
+      (s) => s.tenantId === TENANT.riverside && s.classGroupId && s.status === "open",
+    )!;
+    const day = new Date(example.date);
+    day.setUTCDate(day.getUTCDate() + 14);
+    const date = day.toISOString().slice(0, 10);
+    renderApp("/attendance?group=" + example.classGroupId, {
+      as: persona(TENANT.riverside, "teacher"),
+      modules: MODULES,
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "New session" }));
+    fireEvent.change(await screen.findByLabelText("Session date"), { target: { value: date } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    const submit = await screen.findByRole("button", { name: "Submit roll call" });
+    fireEvent.click(submit);
+    fireEvent.click(
+      within(await screen.findByRole("dialog")).getByRole("button", { name: "Submit roll call" }),
+    );
+    expect(await screen.findByRole("alert")).toBeVisible();
+    expect(
+      mockDb.attendanceSessions.find(
+        (s) => s.classGroupId === example.classGroupId && s.date === date,
+      )?.status,
+    ).toBe("open");
+  });
+
   it("denies the attendance route to a guardian", async () => {
     renderApp("/attendance", { as: persona(TENANT.riverside, "guardian"), modules: MODULES });
     expect(await screen.findByRole("heading", { name: "No access" })).toBeVisible();

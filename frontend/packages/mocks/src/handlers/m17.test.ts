@@ -225,3 +225,51 @@ describe("Manual attendance handlers", () => {
     expect((await postMark(input)).status).toBe(403);
   });
 });
+
+describe("Attendance session lifecycle", () => {
+  const path = "/attendance-sessions";
+  const post = (to: string, body: unknown = {}, user: string = USER.lsArjun) =>
+    postMark(body, crypto.randomUUID(), user, path + to);
+
+  it("opens once, needs the whole roster, then submits and locks", async () => {
+    const past = mockDb.attendanceSessions.find((row) => row.id === sessionId)!;
+    const day = new Date(past.date);
+    day.setUTCDate(day.getUTCDate() + 21);
+    const input = {
+      classGroupId: past.classGroupId,
+      date: day.toISOString().slice(0, 10),
+      timetableSlotId: null,
+    };
+    const created = await post("", input);
+    expect(created.status).toBe(201);
+    const { id } = AttendanceSessionSchema.parse(await created.json());
+    expect((await post("", input)).status).toBe(409);
+    expect((await post(`/${id}/lock`)).status).toBe(409);
+    expect((await post(`/${id}/submit`)).status).toBe(409);
+    const roster = RosterPage.parse(
+      await (await get(`${path}/${id}/roster?pageSize=200`)).json(),
+    ).items;
+    const mark = { status: "present", minutesLate: null, note: null };
+    for (const { learnerId } of roster) {
+      expect((await post(`/${id}/marks`, { ...mark, learnerId })).status).toBe(201);
+    }
+    expect((await post(`/${id}/submit`)).status).toBe(200);
+    const locked = AttendanceSessionSchema.parse(await (await post(`/${id}/lock`)).json());
+    expect(locked.status).toBe("locked");
+    expect((await post(`/${id}/marks`, { ...mark, learnerId: roster[0]!.learnerId })).status).toBe(
+      409,
+    );
+  });
+
+  it("denies every write to staff whose role covers another place", async () => {
+    const row = mockDb.attendanceSessions.find((s) => s.id === sessionId)!;
+    for (const a of mockDb.roleAssignments) {
+      if (a.userId === USER.lsArjun) a.scope = { kind: "campus", targetId: "elsewhere" };
+    }
+    const input = { classGroupId: row.classGroupId, date: row.date, timetableSlotId: null };
+    expect((await post("", input)).status).toBe(404);
+    for (const action of ["submit", "lock", "marks"]) {
+      expect((await post(`/${sessionId}/${action}`)).status).toBe(403);
+    }
+  });
+});

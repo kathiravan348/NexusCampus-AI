@@ -1,4 +1,5 @@
 import {
+  type AttendanceSessionInput,
   AttendanceMarkSchema,
   AttendanceRosterEntrySchema,
   AttendanceSessionSchema,
@@ -14,6 +15,7 @@ import { ApiRequestError } from "../client";
 import { queryKeys, type KeyScope } from "../keys";
 import { idempotencyHeaders, useOutboxMutation } from "../mutation";
 import { useScopedQuery } from "../query";
+import { useOnlineWrite } from "./online-write";
 import { useSession } from "../session";
 
 const all = { pageSize: PAGE_SIZE_MAX };
@@ -193,7 +195,20 @@ export function useSaveAttendanceMark(sessionId: string | null) {
   const rows = pending.data ?? [];
   return {
     saveMark,
+    hasUnsyncedMarks: rows.length > 0,
     pendingMarks: rows.filter((row) => row.state === "queued"),
     replayFailed: rows.some((row) => row.state === "failed"),
   };
+}
+
+export function useWriteAttendanceSession() {
+  return useOnlineWrite(
+    "POST",
+    (input: AttendanceSessionInput | { id: string; action: "submit" | "lock" }) =>
+      "id" in input
+        ? { path: "/attendance-sessions/" + encodeURIComponent(input.id) + "/" + input.action }
+        : { path: "/attendance-sessions", body: input },
+    AttendanceSessionSchema,
+    [(s) => queryKeys.m17.attendanceSessions(s, null).slice(0, -1)],
+  );
 }

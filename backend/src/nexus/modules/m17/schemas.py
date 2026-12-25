@@ -29,6 +29,12 @@ class Timestamped(Record):
         return self
 
 
+class SessionIn(Contract):
+    class_group_id: Id
+    date: date
+    timetable_slot_id: Id | None
+
+
 class AttendanceSessionOut(Timestamped):
     institution_id: Id
     mode: Literal["daily", "period", "session", "event"]

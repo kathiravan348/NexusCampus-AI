@@ -191,3 +191,5 @@ control schema gains a field about an institution's learners, families or staff 
 | SubProcessor, Certification, SecurityIncident, DpaRecord | `control/trust.ts` | `validUntil` iff certified; breach deadline iff personal data affected, after detection; `reportAiDrafted` | NEX-070 | — | mock only (stage 2 build pending) |
 | ImplementationProject | `control/project.ts` | onboarding / migration / self_hosted_install / training; ≥ 1 task; live ⇒ go-live date and all tasks done | NEX-070 | — | mock only (stage 2 build pending) |
 | BusinessMetrics, AccountHealth | `control/metrics.ts` | Month `YYYY-MM`; ARR = 12 × MRR; new ≤ active; health is AI (`aiGenerated: true`) with 1–5 `p16.*` reason keys; high risk < 50, low risk ≥ 70 | NEX-070 | — | mock only (stage 2 build pending) |
+
+- M17 (NEX-804) · `AttendanceSessionInput` opens a daily or timetable session, submit and lock return `AttendanceSession`. See the [attendance API](guides/api/core/m17.md).

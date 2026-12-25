@@ -169,3 +169,8 @@ export const LeaveRequestSchema = z
   })
   .refine(timestampsInOrder, timestampIssue);
 export type LeaveRequest = z.infer<typeof LeaveRequestSchema>;
+
+export const AttendanceSessionInputSchema = z
+  .object({ classGroupId: IdSchema, date: IsoDateSchema, timetableSlotId: IdSchema.nullable() })
+  .strict();
+export type AttendanceSessionInput = z.infer<typeof AttendanceSessionInputSchema>;
