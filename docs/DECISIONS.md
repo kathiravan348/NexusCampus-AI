@@ -56,5 +56,6 @@ These describe how something was built or who built it. The working rules among 
 | D215 | Stage 6 released (Owner, release review) |
 | D231 | NEX-667 split (planner, D168 / D195 one module per task) |
 | D237 | Claude plans, builds, self-reviews and merges; no Codex or Gemini work; the tick is stopped (Owner; in force, `AGENTS.md` §2) |
+| D238 | Results of a subject: weighted mean of percentages; drafts do not count; absent counts as 0; an unmarked paper is left out and marks the result incomplete; work due before the learner joined the class is left out (NEX-810) |
 
 Only in git (agent roles, quotas, schedules, task splits, replaced choices): D6, D26, D27, D33, D34, D36, D65, D69, D72, D73, D74, D82, D88, D89, D90, D91, D92, D97, D101, D115, D116, D117, D119, D123, D124, D130, D141, D142, D145, D147, D148, D149, D150, D151, D152, D161, D169, D170, D186, D187, D193, D195, D198, D200, D201, D206, D207, D210, D217, D219, D220, D221, D222, D223, D224, D226, D232, D235, D249, D283.
