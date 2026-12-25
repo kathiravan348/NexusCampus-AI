@@ -28,6 +28,7 @@ vi.mock("@nexus/services", () => ({
     dataUpdatedAt: 42,
     refetch: state.retry,
   }),
+  useRehearsal: () => ({ data: undefined }),
   useRolloverClasses: () => ({ data: undefined }),
   useRolloverDecisions: (id: string | null) => {
     state.queried(id);

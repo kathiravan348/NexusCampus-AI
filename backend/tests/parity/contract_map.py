@@ -434,7 +434,15 @@ from nexus.modules.m85.schemas import (
     MusterEntryOut,
     ReunificationOut,
 )
-from nexus.modules.m86.schemas import DecisionsChangedOut, PromotionDecisionOut, RolloverClassesOut, RolloverRunOut
+from nexus.modules.m86.schemas import (
+    DecisionsChangedOut,
+    PromotionDecisionOut,
+    PromotionDecisionReadOut,
+    RehearsalOut,
+    RolloverClassesOut,
+    RolloverRunOut,
+    RunListOut,
+)
 from nexus.modules.m87.schemas import (
     AidApplicationOut,
     AidAwardOut,
@@ -605,6 +613,9 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "RolloverRun": RolloverRunOut,
     "PromotionDecision": PromotionDecisionOut,
     "DecisionsChanged": DecisionsChangedOut,
+    "PromotionDecisionRead": PromotionDecisionReadOut,
+    "Rehearsal": RehearsalOut,
+    "RunList": RunListOut,
     "RolloverClasses": RolloverClassesOut,
     # Stage 4 (NEX-299): M29-M38, M46, M91.
     "OutcomeFramework": OutcomeFrameworkOut,

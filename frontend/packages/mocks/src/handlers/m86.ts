@@ -1,10 +1,11 @@
 import {
   DecisionsChangeInputSchema,
   PromotionDecisionInputSchema,
-  PromotionDecisionSchema,
+  PromotionDecisionReadSchema,
   RolloverClassesSchema,
   RolloverRunInputSchema,
   RolloverRunSchema,
+  RunListInputSchema,
   pageSchema,
   type RolloverRun,
 } from "@nexus/contracts";
@@ -24,6 +25,7 @@ import {
   planAgain,
   undoRun,
 } from "./m86Plan";
+import { rehearsalOf, runList, withNames } from "./m86Rehearsal";
 import { found, get, list } from "./route";
 import { appendAudit, json, newId, readBody, writeRoute } from "./write";
 
@@ -119,11 +121,21 @@ export const m86Handlers = [
         .map((row) => row.learnerId),
     );
     const rows = decisionsOf(run).filter((row) => !classGroupId || members.has(row.learnerId));
-    return list(ctx, rows, pageSchema(PromotionDecisionSchema));
+    return list(ctx, withNames(ctx.viewer, run, rows), pageSchema(PromotionDecisionReadSchema));
   }),
   get("/rollover-runs/:id/classes", READER, (ctx) =>
     json(classesOf(runAt(ctx.viewer, ctx.params["id"], READ))),
   ),
+  get("/rollover-runs/:id/rehearsal", READER, (ctx) =>
+    json(rehearsalOf(ctx.viewer, runAt(ctx.viewer, ctx.params["id"], READ))),
+  ),
+  writeRoute("post", "/rollover-runs/:id/prints", READER, async ({ viewer, request, params }) => {
+    const input = await readBody(request, RunListInputSchema);
+    const run = runAt(viewer, params["id"], READ);
+    const printed = runList(viewer, run, input);
+    await audited(viewer, "listPrinted", run.id, ["name", "learnerNumber", "action"]);
+    return json(printed);
+  }),
   writeRoute("post", "/rollover-runs", MANAGER, async ({ viewer, request }) => {
     const createdByStaffProfileId = activeStaffId(viewer);
     const { tenantId } = viewer;

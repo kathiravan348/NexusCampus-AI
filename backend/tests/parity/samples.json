@@ -67328,6 +67328,561 @@
       ]
     },
     {
+      "contract": "PromotionDecisionRead",
+      "samples": [
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-ishaan",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-ishaan",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": "Learner"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-rohan",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-rohan",
+            "action": "graduate",
+            "toClassGroupId": null,
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": "Learner"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null,
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": null,
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": 12345,
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": null,
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": 12345,
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": null,
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": 12345,
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": null,
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": 12345,
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": null,
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": 12345,
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": null,
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": 12345,
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "learnerName": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "pmd-ls-kavya",
+            "tenantId": "ten-ls",
+            "runId": "rlv-ls",
+            "learnerId": "lrn-ls-kavya",
+            "action": "promote",
+            "toClassGroupId": "clg-ls-explorer",
+            "reasonKey": null,
+            "overriddenByStaffProfileId": null,
+            "learnerName": null
+          },
+          "valid": true,
+          "shapeValid": true
+        }
+      ]
+    },
+    {
+      "contract": "Rehearsal",
+      "samples": [
+        {
+          "sample": {
+            "checks": [
+              {
+                "key": "arrears",
+                "state": "attention",
+                "count": 1,
+                "classGroupIds": [
+                  "cg-1"
+                ],
+                "amounts": [
+                  {
+                    "currency": "INR",
+                    "amount": 5
+                  }
+                ]
+              },
+              {
+                "key": "hostel",
+                "state": "module_off",
+                "count": 0,
+                "classGroupIds": [],
+                "amounts": []
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "checks": [
+              {
+                "key": "arrears",
+                "state": "attention",
+                "count": 1,
+                "classGroupIds": [
+                  "cg-1"
+                ],
+                "amounts": [
+                  {
+                    "currency": "INR",
+                    "amount": 5
+                  }
+                ]
+              },
+              {
+                "key": "hostel",
+                "state": "module_off",
+                "count": 0,
+                "classGroupIds": [],
+                "amounts": []
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {},
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "checks": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "checks": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "RunList",
+      "samples": [
+        {
+          "sample": {
+            "rows": [
+              {
+                "name": "Learner",
+                "learnerNumber": "L-1",
+                "fromClass": "A",
+                "toClass": null,
+                "action": "graduate"
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "rows": [
+              {
+                "name": "Learner",
+                "learnerNumber": "L-1",
+                "fromClass": "A",
+                "toClass": null,
+                "action": "graduate"
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {},
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "rows": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "rows": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "DecisionsChanged",
       "samples": [
         {

@@ -1,7 +1,9 @@
 import {
   ApiErrorSchema,
+  RehearsalSchema,
   RolloverClassesSchema,
   RolloverRunSchema,
+  RunListSchema,
   type RolloverRun,
 } from "@nexus/contracts";
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it } from "vitest";
@@ -81,4 +83,40 @@ it("discards a dry run so that a new one can start, only for a later year", asyn
   };
   expect(await reason(await call("POST", "", turned))).toBe("toAcademicYearId");
   expect((await call("POST", "", input)).status).toBe(201);
+});
+
+it("rehearses a dry run by module and prints lists with names, within the viewer's rights", async () => {
+  const { id } = run();
+  await call("POST", `/${id}/refresh`);
+  const checks = async () =>
+    Object.fromEntries(
+      RehearsalSchema.parse(await (await call("GET", `/${id}/rehearsal`)).json()).checks.map(
+        (row) => [row.key, row],
+      ),
+    );
+  const mine = mockDb.promotionDecisions.filter((row) => row.runId === id);
+  const learners = new Set(mine.map((row) => row.learnerId));
+  const seen = await checks();
+  expect(seen["placement"]!.count).toBe(mine.filter((row) => row.action === "skip").length);
+  for (const row of mockDb.feeInvoices) {
+    if (learners.has(row.learnerId)) row.status = "void";
+  }
+  expect((await checks())["arrears"]).toMatchObject({ state: "ok", count: 0, amounts: [] });
+  for (const row of mockDb.entitlements) {
+    if (row.tenantId === TENANT.littleSteps && row.moduleId === "M30") row.enabled = false;
+  }
+  expect((await checks())["courses"]!.state).toBe("module_off");
+
+  await call("PUT", `/${id}/decisions/${mine[0]!.id}`, {
+    action: "graduate",
+    toClassGroupId: null,
+    reasonKey: null,
+  });
+  const printed = await call("POST", `/${id}/prints`, { kind: "promotion", classGroupId: null });
+  const { rows } = RunListSchema.parse(await printed.json());
+  expect(rows.some((row) => row.action === "graduate" && row.name !== "")).toBe(true);
+  const audit = mockDb.auditEvents.filter((row) => row.action === "m86.rolloverRun.listPrinted");
+  expect(JSON.stringify(audit)).not.toContain(rows[0]!.name);
+  await call("POST", `/${id}/discard`);
+  expect((await call("GET", `/${id}/rehearsal`)).status).toBe(409);
 });

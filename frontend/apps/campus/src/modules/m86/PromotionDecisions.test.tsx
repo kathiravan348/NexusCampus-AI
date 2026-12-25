@@ -1,4 +1,4 @@
-import type { PromotionDecision } from "@nexus/contracts";
+import type { PromotionDecisionRead } from "@nexus/contracts";
 import { I18nProvider } from "@nexus/i18n";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { PropsWithChildren } from "react";
@@ -8,36 +8,30 @@ import { PromotionDecisions } from "./PromotionDecisions";
 vi.mock("@nexus/services", () => ({
   useClassGroups: () => ({ data: { items: [{ id: "target", name: "Science" }] } }),
 }));
-vi.mock("../m18/InvoicesTab", () => ({
-  useLearnerNames: () =>
-    new Map([
-      ["known", "Sample learner"],
-      ["number-only", "L-001"],
-    ]),
-}));
-
 function English({ children }: PropsWithChildren) {
   return <I18nProvider locale="en">{children}</I18nProvider>;
 }
 
 afterEach(cleanup);
 
-const promotion: PromotionDecision = {
+const promotion: PromotionDecisionRead = {
   id: "first",
   tenantId: "tenant",
   runId: "run",
   learnerId: "known",
+  learnerName: "Sample learner",
   action: "promote",
   toClassGroupId: "target",
   reasonKey: "common.pending",
   overriddenByStaffProfileId: "private-staff",
 };
-const decisions: PromotionDecision[] = [
+const decisions: PromotionDecisionRead[] = [
   promotion,
   {
     ...promotion,
     id: "second",
     learnerId: "number-only",
+    learnerName: "L-001",
     action: "skip",
     toClassGroupId: null,
     reasonKey: "unlisted.reason",
@@ -47,6 +41,7 @@ const decisions: PromotionDecision[] = [
     ...promotion,
     id: "third",
     learnerId: "unknown",
+    learnerName: null,
     action: "graduate",
     toClassGroupId: null,
     reasonKey: null,

@@ -401,6 +401,9 @@ Open **Year-end rollover** from the menu. Owners and administrators with rollove
 
 - **Start dry run** plans the next class of every learner. The current and the next academic year are proposed; the next year needs its classes first. Nothing moves until you confirm. The second class of a level goes to the second class of the next level.
 - The newest run opens first. Select an entry under **Rollover runs** to see its status and the number of learners for each action.
+- **Ready for the next year?** lists what is still open before you confirm: learners without a next class, classes that are too full, missing class teachers, subjects, timetables and fee plans, unpaid fees, refunds, exams, report cards, bus stops and hostel beds of learners who leave, and courses to archive. Select a point to open its page. The list informs; it does not stop you. Modules you do not use, or may not see, say so.
+- **Promotion list** and **Detention list** print one page per class, or download as Excel, for the class you picked or for all. A list made from a dry run is marked **Draft**. You need the right to read learners.
+- Unpaid fees always stay on the learner’s account in the next year.
 - **Classes in this run** shows what happens to each current class, and for each class of the next year how many learners come, how many are already there and how many places are left. **Too many** marks a class that is over its limit.
 - **Show learners of** picks one class. Tick learners, or **Select all shown**, then use **Change selected** to give them the same decision; **Change** edits one learner. **Changed by staff** marks a decision a staff member changed.
 - When learners join, leave or change class after the dry run, the page says so and **Confirm rollover** waits until you use **Update dry run**. Decisions made by staff stay for learners who are still in the same class. **Discard dry run** throws the plan away.

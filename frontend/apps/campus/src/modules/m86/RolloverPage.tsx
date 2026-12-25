@@ -5,6 +5,7 @@ import {
   useAiSettings,
   useEntitlements,
   useMe,
+  useRehearsal,
   useRolloverClasses,
   useRolloverDecisions,
   useRolloverRuns,
@@ -18,9 +19,11 @@ import { Forbidden } from "../../pages/Forbidden";
 import { AssistPanel } from "../m11/AssistPanel";
 import { ChangeDecisionDialog } from "./ChangeDecisionDialog";
 import { PromotionDecisions } from "./PromotionDecisions";
+import { RehearsalPanel } from "./RehearsalPanel";
 import { RolloverClasses } from "./RolloverClasses";
 import { RolloverRunList } from "./RolloverRunList";
 import { RunActions } from "./RunActions";
+import { RunLists } from "./RunLists";
 import { StartRolloverDialog } from "./StartRolloverDialog";
 
 function forbidden(error: unknown) {
@@ -54,6 +57,12 @@ export function RolloverPage() {
   const selectedId =
     canRead && !forbidden(me.error) && !forbidden(runs.error) ? selected?.id : undefined;
   const classes = useRolloverClasses(selectedId ?? null);
+  const isDryRun = selected?.status === "dry_run_ready";
+  const rehearsal = useRehearsal(isDryRun ? (selectedId ?? null) : null);
+  const canList =
+    isDryRun || selected?.status === "completed"
+      ? !!me.data?.permissions.includes("m13.learner.read")
+      : false;
   const classGroupId = params.get("class") ?? "";
   const decisions = useRolloverDecisions(selectedId ?? null, classGroupId);
   const filter = PromotionActionSchema.safeParse(params.get("action"));
@@ -146,12 +155,27 @@ export function RolloverPage() {
               changedSince={classes.data?.changedSince}
             />
           )}
+          {isDryRun && rehearsal.data && (
+            <RehearsalPanel
+              data={rehearsal.data}
+              classNames={
+                new Map(
+                  [...(classes.data?.classes ?? []), ...(classes.data?.targets ?? [])].map(
+                    (row) => [row.classGroupId, row.name],
+                  ),
+                )
+              }
+            />
+          )}
           {classes.data && (
             <RolloverClasses
               data={classes.data}
               classGroupId={classGroupId}
               onSelect={(id) => change("class", id)}
             />
+          )}
+          {canList && (
+            <RunLists runId={selected.id} classGroupId={classGroupId} isDryRun={isDryRun} />
           )}
           {decisions.data ? (
             <PromotionDecisions

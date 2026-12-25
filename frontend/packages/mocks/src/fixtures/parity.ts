@@ -581,6 +581,46 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
   ],
   ["RolloverRun", C.RolloverRunSchema, F.ROLLOVER_RUNS],
   ["PromotionDecision", C.PromotionDecisionSchema, F.PROMOTION_DECISIONS],
+  [
+    "PromotionDecisionRead",
+    C.PromotionDecisionReadSchema,
+    F.PROMOTION_DECISIONS.map((row, i) => ({ ...row, learnerName: i === 0 ? null : "Learner" })),
+  ],
+  [
+    "Rehearsal",
+    C.RehearsalSchema,
+    [
+      {
+        checks: [
+          {
+            key: "arrears",
+            state: "attention",
+            count: 1,
+            classGroupIds: ["cg-1"],
+            amounts: [{ currency: "INR", amount: 5 }],
+          },
+          { key: "hostel", state: "module_off", count: 0, classGroupIds: [], amounts: [] },
+        ],
+      },
+    ],
+  ],
+  [
+    "RunList",
+    C.RunListSchema,
+    [
+      {
+        rows: [
+          {
+            name: "Learner",
+            learnerNumber: "L-1",
+            fromClass: "A",
+            toClass: null,
+            action: "graduate",
+          },
+        ],
+      },
+    ],
+  ],
   ["DecisionsChanged", C.DecisionsChangedSchema, [{ changed: 2 }]],
   [
     "RolloverClasses",

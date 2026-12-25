@@ -1,0 +1,16 @@
+.run-list-paper table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+.run-list-paper th,
+.run-list-paper td {
+  border: 1px solid;
+  padding: 0.35rem 0.45rem;
+  text-align: start;
+  vertical-align: top;
+}
+/* One class per page. */
+.run-list-paper section + section {
+  break-before: page;
+}
