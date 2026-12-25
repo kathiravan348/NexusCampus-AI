@@ -1,6 +1,6 @@
 # Stage 8 release checklist (NEX-820, NEX-880, NEX-881)
 
-> 2026-12-25. **Not released: waits for the Owner's approval.** Security: [STAGE-8-SECURITY.md](STAGE-8-SECURITY.md).
+> 2026-12-25. **Release approved by the Owner 2026-12-25 (D331).** Security: [STAGE-8-SECURITY.md](STAGE-8-SECURITY.md).
 
 ## 1. Results
 
@@ -35,7 +35,7 @@
 
 ## 3. For the Owner
 
-1. **Approve the release of Stage 8.**
+1. ~~Approve the release of Stage 8.~~ Approved 2026-12-25 (D331). The items below stay open.
 2. Decide when the staff lists of the other modules from Stages 4 to 7 follow the campus and class. Recommended: before a customer
    with more than one campus uses those modules.
 3. Try one invitation with a real mail server.

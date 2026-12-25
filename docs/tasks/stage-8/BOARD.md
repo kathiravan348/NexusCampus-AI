@@ -4,7 +4,7 @@
 > `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5). **SP** = security pass (D168).
 > Ideas are in [`ENHANCEMENTS.md`](../../ENHANCEMENTS.md), without the `ENH-` prefix here. Rules: [`STANDARDS.md`](../../STANDARDS.md).
 
-**Step:** list and order approved by the Owner on 2026-12-24 (D310). In build.
+**Step:** list and order approved by the Owner on 2026-12-24 (D310). Released 2026-12-25 (D331).
 **Goal:** a new institution starts empty and completes one academic year, with no demo data and no developer help.
 **Builder:** Claude, one task at a time (D237) · **Tasks:** 36 (NEX-786–820, 874) · **Migrations:** from `0155`, one at a time
 
@@ -92,7 +92,7 @@
 | NEX-880 | Staff lists of M12, M13, M14, M17, M18 and people follow the place of the right — **SP** | done | Claude | 820 | Owner |
 | NEX-881 | Health, safeguarding, inclusion and early warning follow the place of the right; class teachers take the roll — **SP** | done | Claude | 880 | Owner |
 
-The release waits for the Owner: [`STAGE-8-RELEASE.md`](../../review/STAGE-8-RELEASE.md).
+Released by the Owner on 2026-12-25 (D331): [`STAGE-8-RELEASE.md`](../../review/STAGE-8-RELEASE.md).
 
 ## Not in this stage
 - Bus, gate, journeys, live map and connectors (Stage 9); dashboards and cameras (Stage 10).

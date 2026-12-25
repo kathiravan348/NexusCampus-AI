@@ -9,7 +9,7 @@
 > Platform names come from `brand.config.ts` only. An institution's name, theme, fonts and texts are tenant data.
 
 ## 1. Current stage
-**Stage 8 — Real records & papers** (`docs/tasks/stage-8/BOARD.md`, D310). Stages 1–7 are released; their contracts and screens change only through a task with the Owner's OK.
+**None in build.** Stage 8 — Real records & papers was released on 2026-12-25 (D331). Next: Stage 9 (`docs/tasks/stage-9/BOARD.md`, D310), when the Owner says to start. Stages 1–8 are released; their contracts and screens change only through a task with the Owner's OK.
 Rules that stay in force: `docs/STANDARDS.md` (read the sections your task touches). Plan: `docs/PLAN.md`; modules:
 `docs/MODULES.md`. Never build a module or stage the Owner has not opened.
 v1 is archived at git tag `legacy-v1`: never read or copy it.
