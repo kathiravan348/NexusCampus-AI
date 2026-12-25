@@ -1,6 +1,6 @@
 import { useText, type MessageKey } from "@nexus/i18n";
 import { ApiRequestError, useCalendars, useStartRollover, useTenant } from "@nexus/services";
-import { Button, Checkbox, Modal, Select, useToast } from "@nexus/ui-core";
+import { Button, Modal, Select, useToast } from "@nexus/ui-core";
 import { useEffect, useState } from "react";
 import { yearPair } from "./dates";
 
@@ -23,7 +23,6 @@ export function StartRolloverDialog({ open, onOpenChange, online, onStarted }: P
   const [institutionId, setInstitutionId] = useState("");
   const [fromYear, setFromYear] = useState("");
   const [toYear, setToYear] = useState("");
-  const [carryFees, setCarryFees] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<Field | "root", MessageKey>>>({});
   const calendars = useCalendars(institutionId || null);
   const years = [...(calendars.data?.items ?? [])].sort((a, b) =>
@@ -34,7 +33,6 @@ export function StartRolloverDialog({ open, onOpenChange, online, onStarted }: P
   useEffect(() => {
     if (!open) return;
     setErrors({});
-    setCarryFees(false);
     setInstitutionId((current) => current || firstInstitution);
   }, [open, firstInstitution]);
 
@@ -71,7 +69,8 @@ export function StartRolloverDialog({ open, onOpenChange, online, onStarted }: P
         institutionId,
         fromAcademicYearId: fromYear,
         toAcademicYearId: toYear,
-        carryForwardFees: carryFees,
+        // Unpaid fees always stay on the learner's account (D325).
+        carryForwardFees: true,
       });
       toast.show({ tone: "success", title: t("m86.start.created") });
       onStarted(run.id);
@@ -169,11 +168,7 @@ export function StartRolloverDialog({ open, onOpenChange, online, onStarted }: P
             onChange={(event) => setToYear(event.target.value)}
           />
         </div>
-        <Checkbox
-          label={t("m86.start.carryFees")}
-          checked={carryFees}
-          onCheckedChange={(value) => setCarryFees(value === true)}
-        />
+        <p className="text-body-sm text-text-secondary">{t("m86.start.fees")}</p>
       </div>
     </Modal>
   );

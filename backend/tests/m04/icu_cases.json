@@ -5380,14 +5380,6 @@
     "valid": true
   },
   {
-    "text": "Carry fees forward",
-    "valid": true
-  },
-  {
-    "text": "Carry forward unpaid fees",
-    "valid": true
-  },
-  {
     "text": "Case lead",
     "valid": true
   },
@@ -7888,6 +7880,10 @@
     "valid": true
   },
   {
+    "text": "Courses of this year to archive",
+    "valid": true
+  },
+  {
     "text": "Court order note",
     "valid": true
   },
@@ -8765,6 +8761,10 @@
   },
   {
     "text": "Detected format: {format}",
+    "valid": true
+  },
+  {
+    "text": "Detention list",
     "valid": true
   },
   {
@@ -11497,6 +11497,10 @@
   },
   {
     "text": "Exams",
+    "valid": true
+  },
+  {
+    "text": "Exams without published results",
     "valid": true
   },
   {
@@ -14724,6 +14728,22 @@
     "valid": true
   },
   {
+    "text": "Learners who leave but still have a bus stop",
+    "valid": true
+  },
+  {
+    "text": "Learners who leave but still have a hostel bed",
+    "valid": true
+  },
+  {
+    "text": "Learners with unpaid fees",
+    "valid": true
+  },
+  {
+    "text": "Learners without a class next year",
+    "valid": true
+  },
+  {
     "text": "Learning",
     "valid": true
   },
@@ -15205,6 +15225,10 @@
   },
   {
     "text": "Long text",
+    "valid": true
+  },
+  {
+    "text": "Look at this",
     "valid": true
   },
   {
@@ -16444,6 +16468,10 @@
     "valid": true
   },
   {
+    "text": "Module not in use",
+    "valid": true
+  },
+  {
     "text": "Modules",
     "valid": true
   },
@@ -16953,6 +16981,26 @@
   },
   {
     "text": "Next",
+    "valid": true
+  },
+  {
+    "text": "Next classes with too many learners",
+    "valid": true
+  },
+  {
+    "text": "Next classes without a class teacher",
+    "valid": true
+  },
+  {
+    "text": "Next classes without a fee plan",
+    "valid": true
+  },
+  {
+    "text": "Next classes without a timetable",
+    "valid": true
+  },
+  {
+    "text": "Next classes without subjects",
     "valid": true
   },
   {
@@ -17917,6 +17965,10 @@
   },
   {
     "text": "No learners match",
+    "valid": true
+  },
+  {
+    "text": "No learners on this list.",
     "valid": true
   },
   {
@@ -21592,6 +21644,10 @@
     "valid": true
   },
   {
+    "text": "Promotion list",
+    "valid": true
+  },
+  {
     "text": "Proposal",
     "valid": true
   },
@@ -22065,6 +22121,10 @@
   },
   {
     "text": "Ready",
+    "valid": true
+  },
+  {
+    "text": "Ready for the next year?",
     "valid": true
   },
   {
@@ -22740,6 +22800,10 @@
     "valid": true
   },
   {
+    "text": "Refunds not paid yet",
+    "valid": true
+  },
+  {
     "text": "Refused",
     "valid": true
   },
@@ -23177,6 +23241,10 @@
   },
   {
     "text": "Report cards could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Report cards not published yet",
     "valid": true
   },
   {
@@ -26724,6 +26792,10 @@
     "valid": true
   },
   {
+    "text": "Subjects without a teacher next year",
+    "valid": true
+  },
+  {
     "text": "Submission recorded.",
     "valid": true
   },
@@ -28240,6 +28312,10 @@
     "valid": true
   },
   {
+    "text": "These points do not stop you. Open one to put it right, then come back.",
+    "valid": true
+  },
+  {
     "text": "Theses",
     "valid": true
   },
@@ -29641,6 +29717,10 @@
   },
   {
     "text": "Unpaid",
+    "valid": true
+  },
+  {
+    "text": "Unpaid fees stay on the learner's account in the next year.",
     "valid": true
   },
   {
@@ -31785,6 +31865,10 @@
   },
   {
     "text": "You cannot see fees here, so only class sizes are compared.",
+    "valid": true
+  },
+  {
+    "text": "You cannot see this",
     "valid": true
   },
   {
@@ -36668,6 +36752,10 @@
     "valid": true
   },
   {
+    "text": "अगली कक्षाएँ जिनमें बहुत अधिक शिक्षार्थी हैं",
+    "valid": true
+  },
+  {
     "text": "अगली नियत तारीख {date}",
     "valid": true
   },
@@ -36701,6 +36789,14 @@
   },
   {
     "text": "अगले वर्ष के प्रारंभिक शेष इन राशियों से अलग हैं।",
+    "valid": true
+  },
+  {
+    "text": "अगले वर्ष बिना कक्षा वाले शिक्षार्थी",
+    "valid": true
+  },
+  {
+    "text": "अगले वर्ष बिना शिक्षक वाले विषय",
     "valid": true
   },
   {
@@ -38312,6 +38408,14 @@
     "valid": true
   },
   {
+    "text": "अभी तक न दिए गए रिफ़ंड",
+    "valid": true
+  },
+  {
+    "text": "अभी तक प्रकाशित न हुए रिपोर्ट कार्ड",
+    "valid": true
+  },
+  {
     "text": "अभी तक वर्षांत कक्षा परिवर्तन की कोई प्रक्रिया नहीं है।",
     "valid": true
   },
@@ -39141,6 +39245,10 @@
   },
   {
     "text": "आप इस सर्वेक्षण का उत्तर नहीं दे सकते।",
+    "valid": true
+  },
+  {
+    "text": "आप इसे नहीं देख सकते",
     "valid": true
   },
   {
@@ -40884,6 +40992,10 @@
     "valid": true
   },
   {
+    "text": "इस वर्ष के पाठ्यक्रम जिन्हें संग्रहित करना है",
+    "valid": true
+  },
+  {
     "text": "इस वर्ष के लिए एक रोलओवर पहले से खुला है।",
     "valid": true
   },
@@ -41132,6 +41244,10 @@
     "valid": true
   },
   {
+    "text": "इस सूची में कोई शिक्षार्थी नहीं है।",
+    "valid": true
+  },
+  {
     "text": "इस सेवा का साइन-इन समाप्त हो गया है।",
     "valid": true
   },
@@ -41273,6 +41389,10 @@
   },
   {
     "text": "इसे देखने के लिए इंटरनेट से जुड़ें",
+    "valid": true
+  },
+  {
+    "text": "इसे देखें",
     "valid": true
   },
   {
@@ -41817,6 +41937,10 @@
   },
   {
     "text": "उसी परिसर में काम करते हैं",
+    "valid": true
+  },
+  {
+    "text": "उसी स्तर पर रहने वालों की सूची",
     "valid": true
   },
   {
@@ -45384,6 +45508,10 @@
     "valid": true
   },
   {
+    "text": "क्या अगला वर्ष तैयार है?",
+    "valid": true
+  },
+  {
     "text": "क्या आप वाकई इस यात्रा को रद्द करना चाहते हैं? इसे पूर्ववत नहीं किया जा सकता।",
     "valid": true
   },
@@ -47341,6 +47469,14 @@
   },
   {
     "text": "जाने की तारीख",
+    "valid": true
+  },
+  {
+    "text": "जाने वाले शिक्षार्थी जिनका छात्रावास बिस्तर अभी भी है",
+    "valid": true
+  },
+  {
+    "text": "जाने वाले शिक्षार्थी जिनका बस स्टॉप अभी भी है",
     "valid": true
   },
   {
@@ -50485,6 +50621,10 @@
   },
   {
     "text": "पदनाम",
+    "valid": true
+  },
+  {
+    "text": "पदोन्नति सूची",
     "valid": true
   },
   {
@@ -54252,11 +54392,15 @@
     "valid": true
   },
   {
-    "text": "बकाया शुल्क अगले वर्ष में ले जाएँ",
+    "text": "बकाया शुल्क अगले वर्ष भी शिक्षार्थी के खाते में रहता है।",
     "valid": true
   },
   {
     "text": "बकाया शुल्क बिल",
+    "valid": true
+  },
+  {
+    "text": "बकाया शुल्क वाले शिक्षार्थी",
     "valid": true
   },
   {
@@ -54592,7 +54736,15 @@
     "valid": true
   },
   {
+    "text": "बिना कक्षा अध्यापक वाली अगली कक्षाएँ",
+    "valid": true
+  },
+  {
     "text": "बिना प्याज़ और लहसुन",
+    "valid": true
+  },
+  {
+    "text": "बिना प्रकाशित परिणाम वाली परीक्षाएँ",
     "valid": true
   },
   {
@@ -54604,7 +54756,19 @@
     "valid": true
   },
   {
+    "text": "बिना विषय वाली अगली कक्षाएँ",
+    "valid": true
+  },
+  {
     "text": "बिना वॉलेट वाले लोग",
+    "valid": true
+  },
+  {
+    "text": "बिना शुल्क योजना वाली अगली कक्षाएँ",
+    "valid": true
+  },
+  {
+    "text": "बिना समय-सारणी वाली अगली कक्षाएँ",
     "valid": true
   },
   {
@@ -56680,6 +56844,10 @@
     "valid": true
   },
   {
+    "text": "मॉड्यूल उपयोग में नहीं",
+    "valid": true
+  },
+  {
     "text": "मॉड्यूल चालू या बंद करें",
     "valid": true
   },
@@ -57829,6 +57997,10 @@
   },
   {
     "text": "ये परिणाम केवल संबंधित स्टाफ़ सदस्य और उनके प्रबंधक देखते हैं।",
+    "valid": true
+  },
+  {
+    "text": "ये बातें आपको रोकती नहीं हैं। ठीक करने के लिए किसी एक को खोलें, फिर वापस आएँ।",
     "valid": true
   },
   {
@@ -60965,10 +61137,6 @@
   },
   {
     "text": "शुल्क शेष",
-    "valid": true
-  },
-  {
-    "text": "शुल्क शेष आगे ले जाएँ",
     "valid": true
   },
   {
@@ -65580,11 +65748,23 @@
     "valid": true
   },
   {
+    "text": "அடுத்த ஆண்டு ஆசிரியர் இல்லாத பாடங்கள்",
+    "valid": true
+  },
+  {
     "text": "அடுத்த ஆண்டு வகுப்பு",
     "valid": true
   },
   {
+    "text": "அடுத்த ஆண்டு வகுப்பு இல்லாத கற்பவர்கள்",
+    "valid": true
+  },
+  {
     "text": "அடுத்த ஆண்டு: ஒவ்வொரு வகுப்பும் எவ்வளவு நிரம்பும்",
+    "valid": true
+  },
+  {
+    "text": "அடுத்த ஆண்டுக்குத் தயாரா?",
     "valid": true
   },
   {
@@ -66117,6 +66297,10 @@
   },
   {
     "text": "அதே இரகசியக் குறியீட்டுடன் மீண்டும் API-ஐப் பயன்படுத்தலாம்.",
+    "valid": true
+  },
+  {
+    "text": "அதே நிலையில் இருப்பவர்களின் பட்டியல்",
     "valid": true
   },
   {
@@ -67197,6 +67381,10 @@
   },
   {
     "text": "அளவுகோல்கள் பூர்த்தியாகின",
+    "valid": true
+  },
+  {
+    "text": "அளவுக்கு அதிகமான கற்பவர்கள் உள்ள அடுத்த வகுப்புகள்",
     "valid": true
   },
   {
@@ -68752,6 +68940,10 @@
     "valid": true
   },
   {
+    "text": "இதை நீங்கள் பார்க்க முடியாது",
+    "valid": true
+  },
+  {
     "text": "இதை மீட்க முடியாது. அதன் அறிக்கைகள் அப்படியே இருக்கும்.",
     "valid": true
   },
@@ -68781,6 +68973,10 @@
   },
   {
     "text": "இதைப் பார்க்கக்கூடிய அனைவருக்கும் இது மாறும். நீங்கள் இப்போது திறக்க முடியாத அறிக்கைகள் இதில் அப்படியே இருக்கும்.",
+    "valid": true
+  },
+  {
+    "text": "இதைப் பார்க்கவும்",
     "valid": true
   },
   {
@@ -70384,6 +70580,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பட்டியலில் கற்பவர்கள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பட்டியலில் கற்பவர்கள் யாரும் இல்லை",
     "valid": true
   },
@@ -71148,6 +71348,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் வழங்கப்படாத பணத் திருப்பங்கள்",
+    "valid": true
+  },
+  {
     "text": "இன்னும் வழிகாட்டல் அமர்வுகள் இல்லை",
     "valid": true
   },
@@ -71181,6 +71385,10 @@
   },
   {
     "text": "இன்னும் வெளியிடப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் வெளியிடப்படாத மதிப்பெண் அறிக்கைகள்",
     "valid": true
   },
   {
@@ -71745,6 +71953,10 @@
   },
   {
     "text": "இவற்றில் ஒன்றை யாரோ இப்போது சேர்த்துள்ளார். பட்டியலைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "இவை உங்களைத் தடுக்காது. சரிசெய்ய ஒன்றைத் திறந்து, பிறகு திரும்பி வாருங்கள்.",
     "valid": true
   },
   {
@@ -75024,11 +75236,11 @@
     "valid": true
   },
   {
-    "text": "கட்டண நிலுவைகள்",
+    "text": "கட்டண நிலுவை உள்ள கற்பவர்கள்",
     "valid": true
   },
   {
-    "text": "கட்டண நிலுவையை அடுத்த ஆண்டுக்கு எடுத்துச் செல்லுதல்",
+    "text": "கட்டண நிலுவைகள்",
     "valid": true
   },
   {
@@ -75161,6 +75373,10 @@
   },
   {
     "text": "கட்டணத் திட்டம்",
+    "valid": true
+  },
+  {
+    "text": "கட்டணத் திட்டம் இல்லாத அடுத்த வகுப்புகள்",
     "valid": true
   },
   {
@@ -76260,6 +76476,10 @@
     "valid": true
   },
   {
+    "text": "காப்பகப்படுத்த வேண்டிய இந்த ஆண்டின் பாடநெறிகள்",
+    "valid": true
+  },
+  {
     "text": "காப்பகப்படுத்தப்பட்ட உருப்படிகளை வெளியிட முடியாது.",
     "valid": true
   },
@@ -76373,6 +76593,10 @@
   },
   {
     "text": "கால அட்டவணை அமைப்புகள் சேமிக்கப்பட்டன.",
+    "valid": true
+  },
+  {
+    "text": "கால அட்டவணை இல்லாத அடுத்த வகுப்புகள்",
     "valid": true
   },
   {
@@ -79420,7 +79644,7 @@
     "valid": true
   },
   {
-    "text": "செலுத்தப்படாத கட்டணங்களை அடுத்த ஆண்டுக்குக் கொண்டு செல்",
+    "text": "செலுத்தப்படாத கட்டணங்கள் அடுத்த ஆண்டிலும் கற்பவரின் கணக்கிலேயே இருக்கும்.",
     "valid": true
   },
   {
@@ -82073,6 +82297,10 @@
   },
   {
     "text": "தொகுதி சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "தொகுதி பயன்பாட்டில் இல்லை",
     "valid": true
   },
   {
@@ -86816,6 +87044,10 @@
     "valid": true
   },
   {
+    "text": "பாடங்கள் இல்லாத அடுத்த வகுப்புகள்",
+    "valid": true
+  },
+  {
     "text": "பாடத் தலைப்பு",
     "valid": true
   },
@@ -90200,6 +90432,10 @@
     "valid": true
   },
   {
+    "text": "முடிவுகள் வெளியிடப்படாத தேர்வுகள்",
+    "valid": true
+  },
+  {
     "text": "முடிவுகள் வெளியிடப்பட்டதாகக் குறி",
     "valid": true
   },
@@ -91492,11 +91728,19 @@
     "valid": true
   },
   {
+    "text": "வகுப்பு ஆசிரியர் இல்லாத அடுத்த வகுப்புகள்",
+    "valid": true
+  },
+  {
     "text": "வகுப்பு ஆசிரியர் இல்லை",
     "valid": true
   },
   {
     "text": "வகுப்பு இல்லாதவர்கள்",
+    "valid": true
+  },
+  {
+    "text": "வகுப்பு உயர்வுப் பட்டியல்",
     "valid": true
   },
   {
@@ -94397,6 +94641,14 @@
   },
   {
     "text": "வெளியேறு",
+    "valid": true
+  },
+  {
+    "text": "வெளியேறும் கற்பவர்களில் பேருந்து நிறுத்தம் இன்னும் உள்ளவர்கள்",
+    "valid": true
+  },
+  {
+    "text": "வெளியேறும் கற்பவர்களில் விடுதிப் படுக்கை இன்னும் உள்ளவர்கள்",
     "valid": true
   },
   {

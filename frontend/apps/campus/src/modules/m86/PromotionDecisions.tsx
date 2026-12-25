@@ -1,22 +1,21 @@
 import {
   PromotionActionSchema,
   type PromotionAction,
-  type PromotionDecision,
+  type PromotionDecisionRead,
 } from "@nexus/contracts";
 import { isKnownMessageKey, useText, type MessageKey } from "@nexus/i18n";
 import { useClassGroups } from "@nexus/services";
 import { Button, Checkbox, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
-import { useLearnerNames } from "../m18/InvoicesTab";
 
 interface Props {
-  readonly decisions: readonly PromotionDecision[];
+  readonly decisions: readonly PromotionDecisionRead[];
   /** All decisions behind the list; more than are shown asks for a class. */
   readonly total?: number;
   readonly action: PromotionAction | "";
   readonly onAction: (action: string) => void;
   /** Set for `m86.rollover.manage` while the dry run is ready: rows can be changed (D84, NEX-815). */
-  readonly onChange?: (decisions: readonly PromotionDecision[]) => void;
+  readonly onChange?: (decisions: readonly PromotionDecisionRead[]) => void;
 }
 
 const columns = [
@@ -32,7 +31,6 @@ function knownReason(key: string | null): key is MessageKey {
 
 export function PromotionDecisions({ decisions, total = 0, action, onAction, onChange }: Props) {
   const t = useText();
-  const names = useLearnerNames(true);
   const groups = useClassGroups();
   const groupNames = new Map(groups.data?.items.map((group) => [group.id, group.name]));
   const rows = decisions.filter((decision) => !action || decision.action === action);
@@ -115,7 +113,7 @@ export function PromotionDecisions({ decisions, total = 0, action, onAction, onC
           <tbody className="grid gap-3 sm:table-row-group">
             {rows.map((decision) => {
               const fields = [
-                names.get(decision.learnerId) ?? t("m86.decision.learnerFallback"),
+                decision.learnerName ?? t("m86.decision.learnerFallback"),
                 t(`m86.action.${decision.action}`),
                 (decision.toClassGroupId && groupNames.get(decision.toClassGroupId)) ?? unavailable,
                 knownReason(decision.reasonKey) ? t(decision.reasonKey) : unavailable,

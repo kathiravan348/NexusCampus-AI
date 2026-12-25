@@ -111,3 +111,62 @@ class RolloverClassesOut(Contract):
     classes: list[RolloverClassOut]
     targets: list[RolloverTargetOut]
     changed_since: Count
+
+
+class PromotionDecisionReadOut(PromotionDecisionOut):
+    #: Only for callers who may read learners at the institution.
+    learner_name: str | None
+
+
+class CurrencyAmount(Contract):
+    currency: str
+    amount: Count
+
+
+class RehearsalCheckOut(Contract):
+    """One thing that has to be ready for the next year; `count` is what still needs attention."""
+
+    key: Literal[
+        "placement",
+        "capacity",
+        "class_teacher",
+        "subjects",
+        "teachers",
+        "timetable",
+        "fee_plans",
+        "arrears",
+        "refunds",
+        "exams",
+        "report_cards",
+        "transport",
+        "hostel",
+        "courses",
+    ]
+    state: Literal["ok", "attention", "module_off", "no_access"]
+    count: Count
+    class_group_ids: list[Id]
+    amounts: list[CurrencyAmount]
+
+
+class RehearsalOut(Contract):
+    checks: list[RehearsalCheckOut]
+
+
+class RunListIn(Contract):
+    kind: Literal["promotion", "detention"]
+    class_group_id: Id | None
+
+    def rule_path(self) -> str | None:
+        return None
+
+
+class RunListRow(Contract):
+    name: str
+    learner_number: str
+    from_class: str
+    to_class: str | None
+    action: Literal["promote", "graduate", "detain"]
+
+
+class RunListOut(Contract):
+    rows: list[RunListRow]

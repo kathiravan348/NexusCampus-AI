@@ -3,6 +3,7 @@ import {
   ColumnMappingSchema,
   ImportJobSchema,
   ImportRowIssueSchema,
+  PromotionDecisionReadSchema,
   PromotionDecisionSchema,
   RolloverRunSchema,
   pageSchema,
@@ -59,7 +60,7 @@ describe("M09 and M86 read handlers", () => {
     [`${job}/mappings`, pageSchema(ColumnMappingSchema), 1],
     [`${job}/issues`, pageSchema(ImportRowIssueSchema), 2],
     ["/rollover-runs", pageSchema(RolloverRunSchema), 1],
-    [`${run}/decisions`, pageSchema(PromotionDecisionSchema), 4],
+    [`${run}/decisions`, pageSchema(PromotionDecisionReadSchema), 4],
   ] as const)("lets admins read tenant data at %s", async (path, schema, count) => {
     const response = await get(path);
     expect(response.status).toBe(200);
@@ -221,7 +222,7 @@ describe("M86 rollover writes (D84)", () => {
       status: "dry_run_ready",
       createdByStaffProfileId: "rp-ls-priya-staff",
     });
-    const decisions = pageSchema(PromotionDecisionSchema).parse(
+    const decisions = pageSchema(PromotionDecisionReadSchema).parse(
       await (await get(`/rollover-runs/${run.id}/decisions`)).json(),
     );
     const total = Object.values(run.counts).reduce((sum, value) => sum + value, 0);
@@ -231,7 +232,7 @@ describe("M86 rollover writes (D84)", () => {
 
   it("overrides a decision, recounts, confirms and rolls back inside the window", async () => {
     const current = await fixtureRun();
-    const decisions = pageSchema(PromotionDecisionSchema).parse(
+    const decisions = pageSchema(PromotionDecisionReadSchema).parse(
       await (await get(`/rollover-runs/${current.id}/decisions`)).json(),
     );
     const target = decisions.items.find((row) => row.action !== "skip");

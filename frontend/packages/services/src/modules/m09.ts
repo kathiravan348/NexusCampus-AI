@@ -9,8 +9,11 @@ import {
   ImportRowIssueSchema,
   PAGE_SIZE_MAX,
   DecisionsChangedSchema,
+  PromotionDecisionReadSchema,
   PromotionDecisionSchema,
   RolloverClassesSchema,
+  RehearsalSchema,
+  RunListSchema,
   RolloverRunSchema,
   pageSchema,
   type ImportJob,
@@ -20,6 +23,7 @@ import {
   type PromotionDecisionInput,
   type RolloverRun,
   type RolloverRunInput,
+  type RunListInput,
 } from "@nexus/contracts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "../keys";
@@ -31,7 +35,7 @@ const ImportJobPage = pageSchema(ImportJobSchema);
 const ColumnMappingPage = pageSchema(ColumnMappingSchema);
 const ImportRowIssuePage = pageSchema(ImportRowIssueSchema);
 const RolloverRunPage = pageSchema(RolloverRunSchema);
-const PromotionDecisionPage = pageSchema(PromotionDecisionSchema);
+const PromotionDecisionPage = pageSchema(PromotionDecisionReadSchema);
 
 export function useImportJobs() {
   return useScopedQuery(queryKeys.m09.importJobs, (c, signal) =>
@@ -156,6 +160,36 @@ export function useRolloverClasses(runId: string | null) {
       ),
     runId !== null,
   );
+}
+
+/** What is not ready for the next year; only a dry run is rehearsed (NEX-816). */
+export function useRehearsal(runId: string | null) {
+  return useScopedQuery(
+    (s) => queryKeys.m86.rehearsal(s, runId),
+    (c, signal) =>
+      c.get(
+        `/rollover-runs/${encodeURIComponent(runId ?? "")}/rehearsal`,
+        RehearsalSchema,
+        undefined,
+        { signal },
+      ),
+    runId !== null,
+  );
+}
+
+/** The names of a printed list are not kept (NEX-816). */
+export function useRunListPrint(runId: string) {
+  const { client } = useServices();
+  return useMutation({
+    mutationFn: (input: RunListInput) =>
+      client.send(
+        "POST",
+        `/rollover-runs/${encodeURIComponent(runId)}/prints`,
+        input,
+        RunListSchema,
+      ),
+    gcTime: 0,
+  });
 }
 
 /** Invalidates every M86 query of the session (runs and every run's decisions). */

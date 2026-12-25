@@ -217,6 +217,7 @@
 /api/v1/rollover-runs m86.rollover.read
 /api/v1/rollover-runs/{run_id}/classes m86.rollover.read
 /api/v1/rollover-runs/{run_id}/decisions m86.rollover.read
+/api/v1/rollover-runs/{run_id}/rehearsal m86.rollover.read
 /api/v1/rooms m16.timetable.read
 /api/v1/route-suggestions m52.transport.manage
 /api/v1/session-bookings m41.course.read

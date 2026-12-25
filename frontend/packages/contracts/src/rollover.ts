@@ -65,23 +65,32 @@ export type PromotionAction = z.infer<typeof PromotionActionSchema>;
 const needsTargetClassGroup = (action: PromotionAction) =>
   action === "promote" || action === "detain";
 
+const decisionFields = {
+  id: IdSchema,
+  tenantId: IdSchema,
+  runId: IdSchema,
+  learnerId: IdSchema,
+  action: PromotionActionSchema,
+  toClassGroupId: IdSchema.nullable(),
+  reasonKey: MessageKeySchema.nullable(),
+  overriddenByStaffProfileId: IdSchema.nullable(),
+};
+const targetMatchesAction = (d: { action: PromotionAction; toClassGroupId: string | null }) =>
+  (d.toClassGroupId !== null) === needsTargetClassGroup(d.action);
+const targetIssue = {
+  message: "toClassGroupId must be set iff action is promote or detain",
+  path: ["toClassGroupId"],
+};
 /** Per-learner promotion decision inside a rollover run (M86). */
 export const PromotionDecisionSchema = z
-  .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
-    runId: IdSchema,
-    learnerId: IdSchema,
-    action: PromotionActionSchema,
-    toClassGroupId: IdSchema.nullable(),
-    reasonKey: MessageKeySchema.nullable(),
-    overriddenByStaffProfileId: IdSchema.nullable(),
-  })
-  .refine((d) => (d.toClassGroupId !== null) === needsTargetClassGroup(d.action), {
-    message: "toClassGroupId must be set iff action is promote or detain",
-    path: ["toClassGroupId"],
-  });
+  .strictObject(decisionFields)
+  .refine(targetMatchesAction, targetIssue);
 export type PromotionDecision = z.infer<typeof PromotionDecisionSchema>;
+/** On lists: with the learner's name, for viewers who may read learners at the institution (NEX-816). */
+export const PromotionDecisionReadSchema = z
+  .strictObject({ ...decisionFields, learnerName: z.string().nullable() })
+  .refine(targetMatchesAction, targetIssue);
+export type PromotionDecisionRead = z.infer<typeof PromotionDecisionReadSchema>;
 
 /**
  * Starts a rollover run with its dry run (M86, D84): one decision per learner with an active enrolment in a class
@@ -147,3 +156,56 @@ export const RolloverClassesSchema = z.strictObject({
   changedSince: z.int().min(0),
 });
 export type RolloverClasses = z.infer<typeof RolloverClassesSchema>;
+
+export const RehearsalKeySchema = z.enum([
+  "placement",
+  "capacity",
+  "class_teacher",
+  "subjects",
+  "teachers",
+  "timetable",
+  "fee_plans",
+  "arrears",
+  "refunds",
+  "exams",
+  "report_cards",
+  "transport",
+  "hostel",
+  "courses",
+]);
+export type RehearsalKey = z.infer<typeof RehearsalKeySchema>;
+
+/** What is not ready for the next year, module by module, before a dry run is confirmed (NEX-816). */
+export const RehearsalSchema = z.strictObject({
+  checks: z.array(
+    z.strictObject({
+      key: RehearsalKeySchema,
+      /** `module_off` and `no_access` say that nothing was read. */
+      state: z.enum(["ok", "attention", "module_off", "no_access"]),
+      count: z.int().min(0),
+      classGroupIds: z.array(IdSchema),
+      amounts: z.array(z.strictObject({ currency: z.string(), amount: z.int().min(0) })),
+    }),
+  ),
+});
+export type Rehearsal = z.infer<typeof RehearsalSchema>;
+export type RehearsalCheck = Rehearsal["checks"][number];
+
+/** The promotion or the detention list of a run, of one class or all of them. */
+export const RunListInputSchema = z.strictObject({
+  kind: z.enum(["promotion", "detention"]),
+  classGroupId: IdSchema.nullable(),
+});
+export type RunListInput = z.infer<typeof RunListInputSchema>;
+export const RunListSchema = z.strictObject({
+  rows: z.array(
+    z.strictObject({
+      name: z.string(),
+      learnerNumber: z.string(),
+      fromClass: z.string(),
+      toClass: z.string().nullable(),
+      action: z.enum(["promote", "graduate", "detain"]),
+    }),
+  ),
+});
+export type RunList = z.infer<typeof RunListSchema>;

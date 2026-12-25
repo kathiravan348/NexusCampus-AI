@@ -10651,18 +10651,6 @@
     "message": "Created {date}",
     "description": "Creation date of a rollover run."
   },
-  "m86.run.fees": {
-    "message": "Carry fees forward",
-    "description": "Label for carrying fee balances into the new year."
-  },
-  "m86.run.yes": {
-    "message": "Yes",
-    "description": "Fees are carried forward."
-  },
-  "m86.run.no": {
-    "message": "No",
-    "description": "Fees are not carried forward."
-  },
   "m86.run.rollback": {
     "message": "Rollback available until {date}",
     "description": "Deadline for reversing a completed run."
@@ -10774,10 +10762,6 @@
   "m86.start.toYear": {
     "message": "To academic year",
     "description": "Label of the next academic year field."
-  },
-  "m86.start.carryFees": {
-    "message": "Carry forward unpaid fees",
-    "description": "Checkbox to carry unpaid fees into the next year."
   },
   "m86.start.sameYear": {
     "message": "Choose two different academic years.",
@@ -10966,6 +10950,102 @@
   "m86.promotion.placementChanged": {
     "message": "No longer in this class",
     "description": "Reason: the learner left the class after the dry run."
+  },
+  "m86.start.fees": {
+    "message": "Unpaid fees stay on the learner's account in the next year.",
+    "description": "Sentence in the start dialog about unpaid fees."
+  },
+  "m86.check.heading": {
+    "message": "Ready for the next year?",
+    "description": "Heading of the checks before a year-end run is confirmed."
+  },
+  "m86.check.hint": {
+    "message": "These points do not stop you. Open one to put it right, then come back.",
+    "description": "Hint above the list of checks."
+  },
+  "m86.check.placement": {
+    "message": "Learners without a class next year",
+    "description": "Check: learners the dry run leaves where they are."
+  },
+  "m86.check.capacity": {
+    "message": "Next classes with too many learners",
+    "description": "Check: classes that get more learners than places."
+  },
+  "m86.check.classTeacher": {
+    "message": "Next classes without a class teacher",
+    "description": "Check: classes with no homeroom teacher yet."
+  },
+  "m86.check.subjects": {
+    "message": "Next classes without subjects",
+    "description": "Check: classes with no subject offered yet."
+  },
+  "m86.check.teachers": {
+    "message": "Subjects without a teacher next year",
+    "description": "Check: subjects of the next classes that nobody teaches yet."
+  },
+  "m86.check.timetable": {
+    "message": "Next classes without a timetable",
+    "description": "Check: classes with no lesson in the timetable yet."
+  },
+  "m86.check.feePlans": {
+    "message": "Next classes without a fee plan",
+    "description": "Check: classes no fee plan of the next year fits."
+  },
+  "m86.check.arrears": {
+    "message": "Learners with unpaid fees",
+    "description": "Check: learners of the run who still owe fees, with the amount."
+  },
+  "m86.check.refunds": {
+    "message": "Refunds not paid yet",
+    "description": "Check: requested or approved refunds, with the amount."
+  },
+  "m86.check.exams": {
+    "message": "Exams without published results",
+    "description": "Check: exams of the ending year that are not finished."
+  },
+  "m86.check.reportCards": {
+    "message": "Report cards not published yet",
+    "description": "Check: draft or approved report cards of the ending year."
+  },
+  "m86.check.transport": {
+    "message": "Learners who leave but still have a bus stop",
+    "description": "Check: bus places of graduating or leaving learners."
+  },
+  "m86.check.hostel": {
+    "message": "Learners who leave but still have a hostel bed",
+    "description": "Check: hostel beds of graduating or leaving learners."
+  },
+  "m86.check.courses": {
+    "message": "Courses of this year to archive",
+    "description": "Check: online course spaces of the ending year still open."
+  },
+  "m86.check.attention": {
+    "message": "Look at this",
+    "description": "State of a check that found something."
+  },
+  "m86.check.ok": {
+    "message": "Ready",
+    "description": "State of a check that found nothing."
+  },
+  "m86.check.moduleOff": {
+    "message": "Module not in use",
+    "description": "State of a check whose module is switched off."
+  },
+  "m86.check.noAccess": {
+    "message": "You cannot see this",
+    "description": "State of a check the user has no right to read."
+  },
+  "m86.list.promotion": {
+    "message": "Promotion list",
+    "description": "Name of the printed list of learners who move up or graduate."
+  },
+  "m86.list.detention": {
+    "message": "Detention list",
+    "description": "Name of the printed list of learners who stay in their level."
+  },
+  "m86.list.empty": {
+    "message": "No learners on this list.",
+    "description": "Printed when the list has no rows."
   },
   "m86.permission.rolloverRead": {
     "message": "View year-end rollover",

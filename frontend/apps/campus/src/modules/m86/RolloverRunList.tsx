@@ -61,10 +61,6 @@ export function RolloverRunList({ runs, selectedId, onSelect }: Props) {
                   </span>
                 ))}
               </span>
-              <span className="flex flex-wrap gap-x-2 text-body-sm text-text-secondary">
-                <span>{t("m86.run.fees")}</span>
-                <span>{t(run.carryForwardFees ? "m86.run.yes" : "m86.run.no")}</span>
-              </span>
               {run.status === "completed" && run.rollbackUntil && (
                 <span className="text-body-sm text-text-secondary">
                   {t("m86.run.rollback", {

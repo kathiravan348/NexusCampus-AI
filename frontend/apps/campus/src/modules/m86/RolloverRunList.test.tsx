@@ -29,7 +29,7 @@ const draft: RolloverRun = {
   updatedAt: "2026-05-12T00:00:00Z",
 };
 
-it("shows the run status, formatted totals, fee choice and applicable rollback window", () => {
+it("shows the run status, formatted totals and applicable rollback window", () => {
   const completed: RolloverRun = {
     ...draft,
     id: "finished-run",
@@ -43,12 +43,10 @@ it("shows the run status, formatted totals, fee choice and applicable rollback w
   const selected = screen.getByRole("button", { pressed: true });
   expect(within(selected).getByText("m86.status.draft")).toBeTruthy();
   expect(within(selected).getByText("1,234")).toBeTruthy();
-  expect(within(selected).getByText("m86.run.no")).toBeTruthy();
   expect(within(selected).queryByText(/m86.run.rollback/)).toBeNull();
 
   const other = screen.getByRole("button", { pressed: false });
   expect(within(other).getByText("m86.status.completed")).toBeTruthy();
-  expect(within(other).getByText("m86.run.yes")).toBeTruthy();
   expect(within(other).getByText(/m86.run.rollback/)).toBeTruthy();
   fireEvent.click(other);
   expect(onSelect).toHaveBeenCalledWith(completed.id);
