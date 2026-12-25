@@ -1,19 +1,28 @@
+import type { Assessment } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
 import {
   ApiRequestError,
   useAssessments,
   useClassGroups,
+  useGradingSchemes,
   useMe,
   useRubrics,
   useSaveMarkEntry,
   useSubjectOfferings,
+  useSubjects,
 } from "@nexus/services";
-import { EmptyState, Select } from "@nexus/ui-core";
+import { Button, EmptyState, Select } from "@nexus/ui-core";
+import { useState } from "react";
 import { useSearchParams } from "react-router";
 import { LastSynced } from "../../app/LastSynced";
+import { useOnline } from "../../app/RouteGuard";
 import { Forbidden } from "../../pages/Forbidden";
+import { AssessmentDialog } from "./AssessmentDialog";
 import { AssessmentList } from "./AssessmentList";
+import { AssessmentSteps } from "./AssessmentSteps";
 import { MarkSheet } from "./MarkSheet";
+import { SchemesCard } from "./SchemesCard";
+import { WeightsDialog } from "./WeightsDialog";
 
 export function GradebookPage() {
   const t = useText();
@@ -22,6 +31,11 @@ export function GradebookPage() {
   const groups = useClassGroups();
   const offerings = useSubjectOfferings();
   const rubrics = useRubrics();
+  const subjects = useSubjects();
+  const schemes = useGradingSchemes();
+  const online = useOnline();
+  const [editing, setEditing] = useState<Assessment | "new" | null>(null);
+  const [weighing, setWeighing] = useState(false);
   const groupParam = params.get("group");
   const assessments = useAssessments(groupParam);
   const selected = assessments.data?.items.find((row) => row.id === params.get("assessment"));
@@ -57,6 +71,17 @@ export function GradebookPage() {
   const selectedRubric = selected?.rubricId
     ? (rubrics.data?.items.find((row) => row.id === selected.rubricId) ?? null)
     : null;
+  const permissions = me.data?.permissions ?? [];
+  const canEnter = permissions.includes("m20.marks.enter");
+  const isHead = permissions.includes("m15.structure.manage");
+  const institutionId = groups.data?.items.find((row) => row.id === groupId)?.institutionId;
+  const choices = (offerings.data?.items ?? [])
+    .filter((row) => row.classGroupId === groupId)
+    .map((row) => ({
+      id: row.id,
+      name: subjects.data?.items.find((item) => item.id === row.subjectId)?.name ?? row.id,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
   const needsRubric = selected?.rubricId != null && !rubrics.data;
 
   return (
@@ -80,6 +105,16 @@ export function GradebookPage() {
             options={groups.data.items.map((row) => ({ value: row.id, label: row.name }))}
             onChange={(event) => setParams(event.target.value ? { group: event.target.value } : {})}
           />
+          {groupId && canEnter && choices.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              <Button disabled={!online} onClick={() => setEditing("new")}>
+                {t("m20.setup.add")}
+              </Button>
+              <Button variant="secondary" disabled={!online} onClick={() => setWeighing(true)}>
+                {t("m20.weights.title")}
+              </Button>
+            </div>
+          )}
           {groupId && (
             <AssessmentList
               assessments={visibleAssessments}
@@ -87,13 +122,48 @@ export function GradebookPage() {
               onSelect={(id) => setParams({ group: groupId, assessment: id })}
             />
           )}
+          {selected && canEnter && (
+            <AssessmentSteps
+              key={`${selected.id}.${selected.status}`}
+              assessment={selected}
+              isHead={isHead}
+              online={online}
+              onEdit={() => setEditing(selected)}
+            />
+          )}
           {selected && (
             <MarkSheet
               key={selected.id}
               assessment={selected}
               rubric={selectedRubric}
-              canEnter={me.data.permissions.includes("m20.marks.enter")}
+              canEnter={canEnter}
               writer={writer}
+            />
+          )}
+          {isHead && <SchemesCard online={online} />}
+          {editing !== null && (
+            <AssessmentDialog
+              assessment={editing === "new" ? null : editing}
+              subjects={choices}
+              rubrics={rubrics.data?.items ?? []}
+              online={online}
+              onClose={() => setEditing(null)}
+              onSaved={(row) => {
+                setEditing(null);
+                setParams({ group: groupId, assessment: row.id });
+              }}
+            />
+          )}
+          {weighing && (
+            <WeightsDialog
+              subjects={choices}
+              startWith={selected?.subjectOfferingId}
+              assessments={visibleAssessments}
+              schemes={(schemes.data?.items ?? []).filter(
+                (row) => row.institutionId === institutionId,
+              )}
+              online={online}
+              onClose={() => setWeighing(false)}
             />
           )}
         </>

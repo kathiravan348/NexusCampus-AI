@@ -16,6 +16,7 @@ from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.core.vault import key_name
+from nexus.modules.m01.places import in_places
 from nexus.modules.m13.models import Enrolment, Learner
 from nexus.modules.m15.models import ClassGroup, SubjectOffering
 from nexus.modules.m17.schemas import RosterEntryOut
@@ -175,7 +176,19 @@ async def save_mark(
 ) -> MarkEntryOut:
     db = auth.ctx.db
     staff = await active_staff(auth)
-    assessment = await assessment_of(auth, assessment_id)
+    # The share lock keeps the status and the maximum until this mark is saved.
+    assessment = await db.scalar(
+        select(Assessment)
+        .join(SubjectOffering, SubjectOffering.id == Assessment.subject_offering_id)
+        .join(ClassGroup, ClassGroup.id == SubjectOffering.class_group_id)
+        .where(
+            Assessment.id == assessment_id,
+            in_places(auth, ENTER, ClassGroup.institution_id, ClassGroup.campus_id),
+        )
+        .with_for_update(read=True, of=Assessment)
+    )
+    if assessment is None:
+        raise not_found()
     if assessment.status not in {"open", "marking"}:
         raise ApiError(
             409,

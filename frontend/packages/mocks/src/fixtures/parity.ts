@@ -286,6 +286,23 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
   ["LedgerAccount", C.LedgerAccountSchema, F.LEDGER_ACCOUNTS],
   ["JournalEntry", C.JournalEntrySchema, F.JOURNAL_ENTRIES],
   [
+    "WeightsPreview",
+    C.WeightsPreviewSchema,
+    [
+      {
+        rows: [
+          {
+            learnerId: "lrn-1",
+            rollNumber: "2",
+            before: { percent: 33.33, grade: "B", incomplete: false },
+            after: { percent: null, grade: null, incomplete: true },
+          },
+        ],
+        changed: 1,
+      },
+    ],
+  ],
+  [
     "ImportComparison",
     C.ImportComparisonSchema,
     [

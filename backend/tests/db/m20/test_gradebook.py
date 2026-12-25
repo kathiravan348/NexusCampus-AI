@@ -74,8 +74,9 @@ def gradebook(test_db: DbUrls, m13_vault: Vault) -> Iterator[Engine]:
         )
         conn.execute(
             text(
-                "INSERT INTO class_groups (id, tenant_id, institution_id, academic_year_id, program_id, kind, code, "
-                "name) VALUES ('m20-cg', 'ten-ls', 'ins-ls', :y, 'm20-pr', 'group', 'M20', 'Group')"
+                "INSERT INTO class_groups (id, tenant_id, institution_id, campus_id, academic_year_id, program_id, "
+                "kind, code, name) SELECT 'm20-cg', 'ten-ls', 'ins-ls', campus_id, :y, 'm20-pr', 'group', 'M20', "
+                "'Group' FROM role_profiles WHERE id = 'rp-ls-arjun-staff'"
             ),
             {"y": YEAR},
         )
@@ -277,7 +278,9 @@ def test_storage_rls_grants_and_models(test_db: DbUrls, gradebook: Engine) -> No
             assert conn.scalar(text("SELECT count(*) FROM assessments WHERE id LIKE 'm20-%'")) == 0
         for statement in (
             "UPDATE mark_entries SET assessment_id = 'm20-open'",
-            "UPDATE assessments SET status = 'open'",
+            "UPDATE assessments SET subject_offering_id = 'm20-off'",
+            "UPDATE grading_schemes SET institution_id = 'ins-ls'",
+            "DELETE FROM assessments",
             "DELETE FROM mark_entries",
         ):
             with pytest.raises(DBAPIError), app.begin() as conn:
@@ -306,4 +309,4 @@ def test_storage_rls_grants_and_models(test_db: DbUrls, gradebook: Engine) -> No
                 ),
                 {"n": name},
             ).one()
-            assert tuple(flags) == (True, True, name == "mark_entries")
+            assert tuple(flags) == (True, True, name == "mark_entries")  # the others: columns only

@@ -8707,6 +8707,258 @@
     "message": "Could not save marks. Check the assessment and try again.",
     "description": "Generic save error without personal data or mark values."
   },
+  "m20.setup.add": {
+    "message": "Add assessment",
+    "description": "Button and dialog title"
+  },
+  "m20.setup.edit": {
+    "message": "Edit assessment",
+    "description": "Button and dialog title"
+  },
+  "m20.setup.draftNote": {
+    "message": "It starts as a draft. Marks can be entered once you open it.",
+    "description": "Note in the dialog that adds an assessment"
+  },
+  "m20.setup.subject": {
+    "message": "Subject",
+    "description": "Field: subject of the class"
+  },
+  "m20.setup.kind": {
+    "message": "Type",
+    "description": "Field: type of an assessment or grading scheme"
+  },
+  "m20.setup.dueOn": {
+    "message": "Due date",
+    "description": "Field: due date of an assessment"
+  },
+  "m20.setup.maxMarks": {
+    "message": "Maximum marks",
+    "description": "Field of the gradebook setup"
+  },
+  "m20.setup.maxInvalid": {
+    "message": "Enter 1 to 1000, in 0.5 steps.",
+    "description": "Error of the gradebook setup"
+  },
+  "m20.setup.weight": {
+    "message": "Weight (%)",
+    "description": "Field: weight of an assessment in the subject result"
+  },
+  "m20.setup.weightHint": {
+    "message": "How much it counts in the subject result.",
+    "description": "Help for the weight field"
+  },
+  "m20.setup.percentInvalid": {
+    "message": "Enter 0 to 100, with at most two decimals.",
+    "description": "Error for a percentage"
+  },
+  "m20.setup.rubric": {
+    "message": "Rubric (optional)",
+    "description": "Field of the gradebook setup"
+  },
+  "m20.setup.noRubric": {
+    "message": "No rubric",
+    "description": "Empty option"
+  },
+  "m20.setup.nameTaken": {
+    "message": "This subject already has an assessment with this name.",
+    "description": "Error of the gradebook setup"
+  },
+  "m20.setup.maxBelowMark": {
+    "message": "A learner already has more marks than this maximum.",
+    "description": "Error of the gradebook setup"
+  },
+  "m20.setup.rubricFixed": {
+    "message": "Marks exist already, so the rubric stays.",
+    "description": "Error of the gradebook setup"
+  },
+  "m20.setup.weightFixed": {
+    "message": "Marks exist already. Use Change weights to see the effect first.",
+    "description": "Error; Change weights is a button name"
+  },
+  "m20.steps.open": {
+    "message": "Open for marks",
+    "description": "Button: draft to open"
+  },
+  "m20.steps.draft": {
+    "message": "Back to draft",
+    "description": "Button: open to draft"
+  },
+  "m20.steps.marking": {
+    "message": "Start marking",
+    "description": "Button: open to marking"
+  },
+  "m20.steps.reopen": {
+    "message": "Back to open",
+    "description": "Button: marking to open"
+  },
+  "m20.steps.moderate": {
+    "message": "Moderate and lock marks",
+    "description": "Button: marking to moderated"
+  },
+  "m20.steps.publish": {
+    "message": "Publish to families",
+    "description": "Button: moderated to published"
+  },
+  "m20.steps.unlock": {
+    "message": "Unlock marks",
+    "description": "Button: moderated to marking"
+  },
+  "m20.steps.withdraw": {
+    "message": "Withdraw from families",
+    "description": "Button: published to moderated"
+  },
+  "m20.steps.hasMarks": {
+    "message": "Marks exist already, so it cannot go back to draft.",
+    "description": "Error of the gradebook setup"
+  },
+  "m20.steps.marksMissing": {
+    "message": "Enter a mark or an absence for every learner first.",
+    "description": "Error of the gradebook setup"
+  },
+  "m20.steps.headOnly": {
+    "message": "Staff who manage the academic structure moderate and publish the marks.",
+    "description": "Note for teachers"
+  },
+  "m20.scheme.title": {
+    "message": "Grading schemes",
+    "description": "Card title of the gradebook setup"
+  },
+  "m20.scheme.empty": {
+    "message": "No grading scheme yet.",
+    "description": "Empty state"
+  },
+  "m20.scheme.add": {
+    "message": "Add grading scheme",
+    "description": "Button and dialog title"
+  },
+  "m20.scheme.edit": {
+    "message": "Edit grading scheme",
+    "description": "Dialog title"
+  },
+  "m20.scheme.intro": {
+    "message": "Each grade applies from its percentage up to the next higher grade. The lowest grade starts at 0.",
+    "description": "Dialog intro"
+  },
+  "m20.scheme.startAtZero": {
+    "message": "One grade must start at 0, and each at a different percentage.",
+    "description": "Error of the gradebook setup"
+  },
+  "m20.scheme.nameTaken": {
+    "message": "This name already exists in the institution.",
+    "description": "Error of the gradebook setup"
+  },
+  "m20.scheme.grade": {
+    "message": "Grade {number}",
+    "description": "Heading of one grade row"
+  },
+  "m20.scheme.code": {
+    "message": "Grade",
+    "description": "Field: short grade, for example A+"
+  },
+  "m20.scheme.label": {
+    "message": "Meaning",
+    "description": "Field: meaning of a grade, for example Excellent"
+  },
+  "m20.scheme.from": {
+    "message": "From (%)",
+    "description": "Field: lowest percentage of a grade"
+  },
+  "m20.scheme.point": {
+    "message": "Points",
+    "description": "Field: optional grade points"
+  },
+  "m20.scheme.wrong": {
+    "message": "Check this",
+    "description": "Short error under a grade field"
+  },
+  "m20.scheme.remove": {
+    "message": "Remove grade {number}",
+    "description": "Button of the gradebook setup"
+  },
+  "m20.scheme.addGrade": {
+    "message": "Add grade",
+    "description": "Button of the gradebook setup"
+  },
+  "m20.scheme.band": {
+    "message": "{code} from {from}%",
+    "description": "One grade of a scheme, for example A from 80%"
+  },
+  "m20.scheme.percent": {
+    "message": "Percentage",
+    "description": "Type of grading scheme"
+  },
+  "m20.scheme.letter": {
+    "message": "Letter grades",
+    "description": "Type of grading scheme"
+  },
+  "m20.scheme.gpa": {
+    "message": "Grade points",
+    "description": "Type of grading scheme"
+  },
+  "m20.scheme.descriptor": {
+    "message": "Descriptors",
+    "description": "Type of grading scheme"
+  },
+  "m20.scheme.competency": {
+    "message": "Competencies",
+    "description": "Type of grading scheme"
+  },
+  "m20.weights.title": {
+    "message": "Change weights",
+    "description": "Button and dialog title"
+  },
+  "m20.weights.intro": {
+    "message": "See the effect on every result before you save. An absence counts as 0. A missing mark does not count, and the result shows as incomplete.",
+    "description": "Dialog intro"
+  },
+  "m20.weights.scheme": {
+    "message": "Grading scheme",
+    "description": "Field of the gradebook setup"
+  },
+  "m20.weights.noScheme": {
+    "message": "Percentages only",
+    "description": "Option without a grading scheme"
+  },
+  "m20.weights.none": {
+    "message": "This subject has no assessments yet.",
+    "description": "Empty state"
+  },
+  "m20.weights.total": {
+    "message": "Total weight: {total}%",
+    "description": "Sum of the weights"
+  },
+  "m20.weights.preview": {
+    "message": "Show the effect",
+    "description": "Button of the gradebook setup"
+  },
+  "m20.weights.changed": {
+    "message": "{count, plural, =0 {No result changes} one {# result changes} other {# results change}}",
+    "description": "Number of changed results"
+  },
+  "m20.weights.differs": {
+    "message": "Changes",
+    "description": "Badge of a changed result"
+  },
+  "m20.weights.before": {
+    "message": "Now: {result}",
+    "description": "Result before the change"
+  },
+  "m20.weights.after": {
+    "message": "New: {result}",
+    "description": "Result after the change"
+  },
+  "m20.weights.incomplete": {
+    "message": "incomplete",
+    "description": "Added to a result with a missing mark"
+  },
+  "m20.weights.headOnly": {
+    "message": "Only staff who manage the academic structure can change the weight of moderated or published assessments.",
+    "description": "Error of the gradebook setup"
+  },
+  "m20.weights.changedSince": {
+    "message": "The results changed in the meantime. Show the effect again.",
+    "description": "Error of the gradebook setup"
+  },
   "m20.permission.marksRead": {
     "message": "View assessments and marks",
     "description": "Permission description: View assessments and marks."

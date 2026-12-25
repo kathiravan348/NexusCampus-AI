@@ -49532,6 +49532,149 @@
       ]
     },
     {
+      "contract": "WeightsPreview",
+      "samples": [
+        {
+          "sample": {
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "rollNumber": "2",
+                "before": {
+                  "percent": 33.33,
+                  "grade": "B",
+                  "incomplete": false
+                },
+                "after": {
+                  "percent": null,
+                  "grade": null,
+                  "incomplete": true
+                }
+              }
+            ],
+            "changed": 1
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "rollNumber": "2",
+                "before": {
+                  "percent": 33.33,
+                  "grade": "B",
+                  "incomplete": false
+                },
+                "after": {
+                  "percent": null,
+                  "grade": null,
+                  "incomplete": true
+                }
+              }
+            ],
+            "changed": 1,
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "changed": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "rows": null,
+            "changed": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "rows": "not-a-list",
+            "changed": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "rollNumber": "2",
+                "before": {
+                  "percent": 33.33,
+                  "grade": "B",
+                  "incomplete": false
+                },
+                "after": {
+                  "percent": null,
+                  "grade": null,
+                  "incomplete": true
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "rollNumber": "2",
+                "before": {
+                  "percent": 33.33,
+                  "grade": "B",
+                  "incomplete": false
+                },
+                "after": {
+                  "percent": null,
+                  "grade": null,
+                  "incomplete": true
+                }
+              }
+            ],
+            "changed": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "rollNumber": "2",
+                "before": {
+                  "percent": 33.33,
+                  "grade": "B",
+                  "incomplete": false
+                },
+                "after": {
+                  "percent": null,
+                  "grade": null,
+                  "incomplete": true
+                }
+              }
+            ],
+            "changed": "12345"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "ImportComparison",
       "samples": [
         {

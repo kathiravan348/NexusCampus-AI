@@ -292,6 +292,10 @@
     "valid": true
   },
   {
+    "text": "0 से 100 तक, अधिकतम दो दशमलव के साथ दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "0 से 200 के बीच पूर्ण संख्या दर्ज करें",
     "valid": true
   },
@@ -337,6 +341,10 @@
   },
   {
     "text": "0 அல்லது அதற்கு மேற்பட்ட முழு எண்ணை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "0 முதல் 100 வரை, அதிகபட்சம் இரண்டு தசம இடங்களுடன் உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -460,6 +468,10 @@
     "valid": true
   },
   {
+    "text": "1 से 1000 तक, 0.5 के अंतर से दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "1 से 1000 वर्णों का अस्वीकृति कारण दर्ज करें।",
     "valid": true
   },
@@ -557,6 +569,10 @@
   },
   {
     "text": "1 முதல் 1000 எழுத்துகள் கொண்ட நிராகரிப்புக் குறிப்பை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "1 முதல் 1000 வரை, 0.5 படிகளில் உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -873,6 +889,10 @@
   },
   {
     "text": "A key proves that an app comes from you. The key itself is never shown.",
+    "valid": true
+  },
+  {
+    "text": "A learner already has more marks than this maximum.",
     "valid": true
   },
   {
@@ -2284,6 +2304,10 @@
     "valid": true
   },
   {
+    "text": "Add assessment",
+    "valid": true
+  },
+  {
     "text": "Add asset, liability or equity accounts first.",
     "valid": true
   },
@@ -2413,6 +2437,14 @@
   },
   {
     "text": "Add goal",
+    "valid": true
+  },
+  {
+    "text": "Add grade",
+    "valid": true
+  },
+  {
+    "text": "Add grading scheme",
     "valid": true
   },
   {
@@ -4348,6 +4380,10 @@
     "valid": true
   },
   {
+    "text": "Back to draft",
+    "valid": true
+  },
+  {
     "text": "Back to imports",
     "valid": true
   },
@@ -4365,6 +4401,10 @@
   },
   {
     "text": "Back to online tests",
+    "valid": true
+  },
+  {
+    "text": "Back to open",
     "valid": true
   },
   {
@@ -5400,6 +5440,10 @@
     "valid": true
   },
   {
+    "text": "Change weights",
+    "valid": true
+  },
+  {
     "text": "Changed by staff",
     "valid": true
   },
@@ -5629,6 +5673,10 @@
   },
   {
     "text": "Check the value format or date.",
+    "valid": true
+  },
+  {
+    "text": "Check this",
     "valid": true
   },
   {
@@ -8544,6 +8592,10 @@
     "valid": true
   },
   {
+    "text": "Descriptors",
+    "valid": true
+  },
+  {
     "text": "Dessert",
     "valid": true
   },
@@ -9248,6 +9300,10 @@
     "valid": true
   },
   {
+    "text": "Each grade applies from its percentage up to the next higher grade. The lowest grade starts at 0.",
+    "valid": true
+  },
+  {
     "text": "Each instalment needs its own code.",
     "valid": true
   },
@@ -9332,6 +9388,10 @@
     "valid": true
   },
   {
+    "text": "Edit assessment",
+    "valid": true
+  },
+  {
     "text": "Edit campus",
     "valid": true
   },
@@ -9381,6 +9441,10 @@
   },
   {
     "text": "Edit forecast portions",
+    "valid": true
+  },
+  {
+    "text": "Edit grading scheme",
     "valid": true
   },
   {
@@ -9972,7 +10036,15 @@
     "valid": true
   },
   {
+    "text": "Enter 0 to 100, with at most two decimals.",
+    "valid": true
+  },
+  {
     "text": "Enter 0.01 to 100.",
+    "valid": true
+  },
+  {
+    "text": "Enter 1 to 1000, in 0.5 steps.",
     "valid": true
   },
   {
@@ -10077,6 +10149,10 @@
   },
   {
     "text": "Enter a mark from 0 to {max} in 0.5 steps.",
+    "valid": true
+  },
+  {
+    "text": "Enter a mark or an absence for every learner first.",
     "valid": true
   },
   {
@@ -12052,6 +12128,10 @@
     "valid": true
   },
   {
+    "text": "From (%)",
+    "valid": true
+  },
+  {
     "text": "From AI proposal",
     "valid": true
   },
@@ -12372,6 +12452,10 @@
     "valid": true
   },
   {
+    "text": "Grade points",
+    "valid": true
+  },
+  {
     "text": "Grade {number}",
     "valid": true
   },
@@ -12389,6 +12473,10 @@
   },
   {
     "text": "Grades: {grades}",
+    "valid": true
+  },
+  {
+    "text": "Grading scheme",
     "valid": true
   },
   {
@@ -12965,6 +13053,10 @@
   },
   {
     "text": "Houses",
+    "valid": true
+  },
+  {
+    "text": "How much it counts in the subject result.",
     "valid": true
   },
   {
@@ -13785,6 +13877,10 @@
   },
   {
     "text": "It stands with the numbers in the report. Name no person.",
+    "valid": true
+  },
+  {
+    "text": "It starts as a draft. Marks can be entered once you open it.",
     "valid": true
   },
   {
@@ -14645,6 +14741,10 @@
   },
   {
     "text": "Letter",
+    "valid": true
+  },
+  {
+    "text": "Letter grades",
     "valid": true
   },
   {
@@ -15568,6 +15668,18 @@
     "valid": true
   },
   {
+    "text": "Marks exist already, so it cannot go back to draft.",
+    "valid": true
+  },
+  {
+    "text": "Marks exist already, so the rubric stays.",
+    "valid": true
+  },
+  {
+    "text": "Marks exist already. Use Change weights to see the effect first.",
+    "valid": true
+  },
+  {
     "text": "Marks unchanged",
     "valid": true
   },
@@ -15640,6 +15752,10 @@
     "valid": true
   },
   {
+    "text": "Maximum marks",
+    "valid": true
+  },
+  {
     "text": "Maximum marks: {marks}",
     "valid": true
   },
@@ -15681,6 +15797,10 @@
   },
   {
     "text": "Meal services",
+    "valid": true
+  },
+  {
+    "text": "Meaning",
     "valid": true
   },
   {
@@ -16069,6 +16189,10 @@
   },
   {
     "text": "Moderate",
+    "valid": true
+  },
+  {
+    "text": "Moderate and lock marks",
     "valid": true
   },
   {
@@ -16573,6 +16697,10 @@
   },
   {
     "text": "New webhook",
+    "valid": true
+  },
+  {
+    "text": "New: {result}",
     "valid": true
   },
   {
@@ -17380,6 +17508,10 @@
     "valid": true
   },
   {
+    "text": "No grading scheme yet.",
+    "valid": true
+  },
+  {
     "text": "No guardian linked",
     "valid": true
   },
@@ -17977,6 +18109,10 @@
   },
   {
     "text": "No rooms yet",
+    "valid": true
+  },
+  {
+    "text": "No rubric",
     "valid": true
   },
   {
@@ -18676,6 +18812,10 @@
     "valid": true
   },
   {
+    "text": "Now: {result}",
+    "valid": true
+  },
+  {
     "text": "Number",
     "valid": true
   },
@@ -18964,6 +19104,10 @@
     "valid": true
   },
   {
+    "text": "One grade must start at 0, and each at a different percentage.",
+    "valid": true
+  },
+  {
     "text": "One learner",
     "valid": true
   },
@@ -19061,6 +19205,10 @@
   },
   {
     "text": "Only row numbers, column names and issue types are shown — never cell values.",
+    "valid": true
+  },
+  {
+    "text": "Only staff who manage the academic structure can change the weight of moderated or published assessments.",
     "valid": true
   },
   {
@@ -19189,6 +19337,10 @@
   },
   {
     "text": "Open for consent",
+    "valid": true
+  },
+  {
+    "text": "Open for marks",
     "valid": true
   },
   {
@@ -20280,6 +20432,10 @@
     "valid": true
   },
   {
+    "text": "Percentages only",
+    "valid": true
+  },
+  {
     "text": "Percentile {percentile}",
     "valid": true
   },
@@ -21293,6 +21449,10 @@
   },
   {
     "text": "Publish timetable",
+    "valid": true
+  },
+  {
+    "text": "Publish to families",
     "valid": true
   },
   {
@@ -22521,6 +22681,10 @@
   },
   {
     "text": "Remove file {index}",
+    "valid": true
+  },
+  {
+    "text": "Remove grade {number}",
     "valid": true
   },
   {
@@ -23772,6 +23936,10 @@
     "valid": true
   },
   {
+    "text": "Rubric (optional)",
+    "valid": true
+  },
+  {
     "text": "Rubric scores",
     "valid": true
   },
@@ -24540,6 +24708,10 @@
     "valid": true
   },
   {
+    "text": "See the effect on every result before you save. An absence counts as 0. A missing mark does not count, and the result shows as incomplete.",
+    "valid": true
+  },
+  {
     "text": "See today’s summary and open your teaching tools.",
     "valid": true
   },
@@ -25280,6 +25452,10 @@
     "valid": true
   },
   {
+    "text": "Show the effect",
+    "valid": true
+  },
+  {
     "text": "Show to family",
     "valid": true
   },
@@ -25788,6 +25964,10 @@
     "valid": true
   },
   {
+    "text": "Staff who manage the academic structure moderate and publish the marks.",
+    "valid": true
+  },
+  {
     "text": "Staff who receive it: {count}",
     "valid": true
   },
@@ -25853,6 +26033,10 @@
   },
   {
     "text": "Start leave",
+    "valid": true
+  },
+  {
+    "text": "Start marking",
     "valid": true
   },
   {
@@ -27460,6 +27644,10 @@
     "valid": true
   },
   {
+    "text": "The results changed in the meantime. Show the effect again.",
+    "valid": true
+  },
+  {
     "text": "The review could not be saved. Try again.",
     "valid": true
   },
@@ -27992,6 +28180,10 @@
     "valid": true
   },
   {
+    "text": "This name already exists in the institution.",
+    "valid": true
+  },
+  {
     "text": "This no longer exists.",
     "valid": true
   },
@@ -28213,6 +28405,14 @@
   },
   {
     "text": "This starts a real emergency. Confirm that this is not a drill.",
+    "valid": true
+  },
+  {
+    "text": "This subject already has an assessment with this name.",
+    "valid": true
+  },
+  {
+    "text": "This subject has no assessments yet.",
     "valid": true
   },
   {
@@ -28525,6 +28725,10 @@
   },
   {
     "text": "Total rows",
+    "valid": true
+  },
+  {
+    "text": "Total weight: {total}%",
     "valid": true
   },
   {
@@ -28929,6 +29133,10 @@
   },
   {
     "text": "Unlimited",
+    "valid": true
+  },
+  {
+    "text": "Unlock marks",
     "valid": true
   },
   {
@@ -30408,6 +30616,10 @@
     "valid": true
   },
   {
+    "text": "Weight (%)",
+    "valid": true
+  },
+  {
     "text": "Weight {weight}%",
     "valid": true
   },
@@ -30653,6 +30865,10 @@
   },
   {
     "text": "Withdraw enrolment",
+    "valid": true
+  },
+  {
+    "text": "Withdraw from families",
     "valid": true
   },
   {
@@ -31420,6 +31636,10 @@
     "valid": true
   },
   {
+    "text": "incomplete",
+    "valid": true
+  },
+  {
     "text": "kg",
     "valid": true
   },
@@ -31708,6 +31928,14 @@
     "valid": true
   },
   {
+    "text": "{code} from {from}%",
+    "valid": true
+  },
+  {
+    "text": "{code} {from}% से",
+    "valid": true
+  },
+  {
     "text": "{code} · {exam}",
     "valid": true
   },
@@ -31737,6 +31965,10 @@
   },
   {
     "text": "{code} · {title}",
+    "valid": true
+  },
+  {
+    "text": "{code}: {from}% முதல்",
     "valid": true
   },
   {
@@ -31788,6 +32020,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, =0 {No result changes} one {# result changes} other {# results change}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, =0 {अभी किसी शिक्षार्थी की प्रगति दर्ज नहीं है} one {# शिक्षार्थी की प्रगति दर्ज है} other {# शिक्षार्थियों की प्रगति दर्ज है}}",
     "valid": true
   },
@@ -31805,6 +32041,10 @@
   },
   {
     "text": "{count, plural, =0 {कोई कैप्शन नहीं} one {# कैप्शन ट्रैक} other {# कैप्शन ट्रैक}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, =0 {कोई परिणाम नहीं बदलता} one {# परिणाम बदलता है} other {# परिणाम बदलते हैं}}",
     "valid": true
   },
   {
@@ -31829,6 +32069,10 @@
   },
   {
     "text": "{count, plural, =0 {இன்னும் எந்தக் கற்பவரின் முன்னேற்றமும் பதிவாகவில்லை} one {# கற்பவரின் முன்னேற்றம் பதிவாகியுள்ளது} other {# கற்பவர்களின் முன்னேற்றம் பதிவாகியுள்ளது}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, =0 {எந்த முடிவும் மாறாது} one {# முடிவு மாறும்} other {# முடிவுகள் மாறும்}}",
     "valid": true
   },
   {
@@ -35404,6 +35648,10 @@
     "valid": true
   },
   {
+    "text": "अंक अनलॉक करें",
+    "valid": true
+  },
+  {
     "text": "अंक अपरिवर्तित",
     "valid": true
   },
@@ -35440,7 +35688,23 @@
     "valid": true
   },
   {
+    "text": "अंक पहले से दर्ज हैं, इसलिए यह मसौदे में वापस नहीं जा सकता।",
+    "valid": true
+  },
+  {
+    "text": "अंक पहले से दर्ज हैं, इसलिए रुब्रिक नहीं बदलेगा।",
+    "valid": true
+  },
+  {
+    "text": "अंक पहले से दर्ज हैं। असर पहले देखने के लिए \"भारांक बदलें\" चुनें।",
+    "valid": true
+  },
+  {
     "text": "अंक बदले गए",
+    "valid": true
+  },
+  {
+    "text": "अंक मान",
     "valid": true
   },
   {
@@ -35461,6 +35725,10 @@
   },
   {
     "text": "अंकित",
+    "valid": true
+  },
+  {
+    "text": "अंकों के लिए खोलें",
     "valid": true
   },
   {
@@ -35556,6 +35824,10 @@
     "valid": true
   },
   {
+    "text": "अंतिम तिथि",
+    "valid": true
+  },
+  {
     "text": "अंतिम तिथि {date}",
     "valid": true
   },
@@ -35637,6 +35909,10 @@
   },
   {
     "text": "अंशांकन",
+    "valid": true
+  },
+  {
+    "text": "अक्षर ग्रेड",
     "valid": true
   },
   {
@@ -35929,6 +36205,10 @@
   },
   {
     "text": "अधिकतम {max}",
+    "valid": true
+  },
+  {
+    "text": "अधिकतम अंक",
     "valid": true
   },
   {
@@ -36912,6 +37192,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई ग्रेडिंग योजना नहीं है।",
+    "valid": true
+  },
+  {
     "text": "अभी कोई घंटी समय-सारणी नहीं है",
     "valid": true
   },
@@ -37372,6 +37656,10 @@
     "valid": true
   },
   {
+    "text": "अभी: {result}",
+    "valid": true
+  },
+  {
     "text": "अभ्यास",
     "valid": true
   },
@@ -37405,6 +37693,10 @@
   },
   {
     "text": "अमान्य मान",
+    "valid": true
+  },
+  {
+    "text": "अर्थ",
     "valid": true
   },
   {
@@ -37569,6 +37861,10 @@
   },
   {
     "text": "असत्यापित",
+    "valid": true
+  },
+  {
+    "text": "असर देखें",
     "valid": true
   },
   {
@@ -39652,6 +39948,10 @@
     "valid": true
   },
   {
+    "text": "इस बीच परिणाम बदल गए। असर फिर से देखें।",
+    "valid": true
+  },
+  {
     "text": "इस ब्लॉक के बोर्डर",
     "valid": true
   },
@@ -39857,6 +40157,14 @@
   },
   {
     "text": "इस विषय पेशकश से जुड़ी इकाइयाँ और विषय यहाँ दिखाई देंगे।",
+    "valid": true
+  },
+  {
+    "text": "इस विषय में अभी कोई मूल्यांकन नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस विषय में इस नाम का मूल्यांकन पहले से है।",
     "valid": true
   },
   {
@@ -40149,6 +40457,10 @@
   },
   {
     "text": "इसे क्या करने की अनुमति होगी, यह मंज़ूरी देने वाला तय करेगा।",
+    "valid": true
+  },
+  {
+    "text": "इसे जाँचें",
     "valid": true
   },
   {
@@ -40873,6 +41185,10 @@
   },
   {
     "text": "एक कार्ड चुनें।",
+    "valid": true
+  },
+  {
+    "text": "एक ग्रेड 0 से शुरू होना चाहिए, और हर ग्रेड अलग प्रतिशत से।",
     "valid": true
   },
   {
@@ -42964,6 +43280,10 @@
     "valid": true
   },
   {
+    "text": "किसी शिक्षार्थी के अंक इस अधिकतम से ज़्यादा हैं।",
+    "valid": true
+  },
+  {
     "text": "किसी शिक्षार्थी के पास इस सत्र के लिए उपयोगी पैक नहीं है",
     "valid": true
   },
@@ -43085,6 +43405,10 @@
   },
   {
     "text": "कुल बकाया: {amount}",
+    "valid": true
+  },
+  {
+    "text": "कुल भारांक: {total}%",
     "valid": true
   },
   {
@@ -43233,6 +43557,10 @@
   },
   {
     "text": "केवल प्रतिक्रिया",
+    "valid": true
+  },
+  {
+    "text": "केवल प्रतिशत",
     "valid": true
   },
   {
@@ -43873,6 +44201,10 @@
   },
   {
     "text": "कोई रियायत दर्ज नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "कोई रुब्रिक नहीं",
     "valid": true
   },
   {
@@ -45176,7 +45508,35 @@
     "valid": true
   },
   {
+    "text": "ग्रेड {number}",
+    "valid": true
+  },
+  {
+    "text": "ग्रेड {number} हटाएँ",
+    "valid": true
+  },
+  {
+    "text": "ग्रेड जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "ग्रेड पॉइंट",
+    "valid": true
+  },
+  {
     "text": "ग्रेडबुक",
+    "valid": true
+  },
+  {
+    "text": "ग्रेडिंग योजना",
+    "valid": true
+  },
+  {
+    "text": "ग्रेडिंग योजना जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "ग्रेडिंग योजना संपादित करें",
     "valid": true
   },
   {
@@ -48316,6 +48676,10 @@
     "valid": true
   },
   {
+    "text": "नया: {result}",
+    "valid": true
+  },
+  {
     "text": "नर्सरी",
     "valid": true
   },
@@ -49472,7 +49836,15 @@
     "valid": true
   },
   {
+    "text": "परिवारों के लिए प्रकाशित करें",
+    "valid": true
+  },
+  {
     "text": "परिवारों के साथ साझा करने के लिए कम से कम एक विद्यार्थी को टैग करें।",
+    "valid": true
+  },
+  {
+    "text": "परिवारों से वापस लें",
     "valid": true
   },
   {
@@ -49861,6 +50233,10 @@
   },
   {
     "text": "पहले से सदस्य हैं या क्लब भर चुका है",
+    "valid": true
+  },
+  {
+    "text": "पहले हर शिक्षार्थी के अंक या अनुपस्थिति दर्ज करें।",
     "valid": true
   },
   {
@@ -52992,6 +53368,10 @@
     "valid": true
   },
   {
+    "text": "बदलेगा",
+    "valid": true
+  },
+  {
     "text": "बन गया",
     "valid": true
   },
@@ -53636,7 +54016,15 @@
     "valid": true
   },
   {
+    "text": "भारांक (%)",
+    "valid": true
+  },
+  {
     "text": "भारांक {weight}%",
+    "valid": true
+  },
+  {
+    "text": "भारांक बदलें",
     "valid": true
   },
   {
@@ -54936,6 +55324,18 @@
     "valid": true
   },
   {
+    "text": "मूल्यांकन जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "मूल्यांकन शुरू करें",
+    "valid": true
+  },
+  {
+    "text": "मूल्यांकन संपादित करें",
+    "valid": true
+  },
+  {
     "text": "मेंटर द्वारा नियोक्ता के दिए अनुसार दर्ज किया गया।",
     "valid": true
   },
@@ -55616,6 +56016,10 @@
     "valid": true
   },
   {
+    "text": "यह नाम इस संस्था में पहले से मौजूद है।",
+    "valid": true
+  },
+  {
     "text": "यह निगरानी सत्र आपके संस्थान में नहीं है या आपको इसे देखने की अनुमति नहीं है।",
     "valid": true
   },
@@ -55805,6 +56209,10 @@
   },
   {
     "text": "यह मसौदे के पाठ की जगह लेगा। आप इसे बाद में बदल सकते हैं, और इससे रिपोर्ट मंज़ूर नहीं होती।",
+    "valid": true
+  },
+  {
+    "text": "यह मसौदे के रूप में शुरू होता है। इसे खोलने के बाद अंक दर्ज किए जा सकते हैं।",
     "valid": true
   },
   {
@@ -56976,6 +57384,10 @@
     "valid": true
   },
   {
+    "text": "रुब्रिक (वैकल्पिक)",
+    "valid": true
+  },
+  {
     "text": "रुब्रिक स्कोर",
     "valid": true
   },
@@ -57576,6 +57988,10 @@
     "valid": true
   },
   {
+    "text": "वर्णनात्मक",
+    "valid": true
+  },
+  {
     "text": "वर्तमान",
     "valid": true
   },
@@ -57768,7 +58184,15 @@
     "valid": true
   },
   {
+    "text": "वापस खुला करें",
+    "valid": true
+  },
+  {
     "text": "वापस जाएँ",
+    "valid": true
+  },
+  {
+    "text": "वापस मसौदे में",
     "valid": true
   },
   {
@@ -58245,6 +58669,10 @@
   },
   {
     "text": "विषय का प्रकार: {entity}",
+    "valid": true
+  },
+  {
+    "text": "विषय के परिणाम में इसका हिस्सा।",
     "valid": true
   },
   {
@@ -59485,6 +59913,10 @@
   },
   {
     "text": "शैक्षणिक संरचना लोड नहीं हो सकी।",
+    "valid": true
+  },
+  {
+    "text": "शैक्षणिक संरचना संभालने वाले कर्मचारी अंकों की समीक्षा और प्रकाशन करते हैं।",
     "valid": true
   },
   {
@@ -61212,6 +61644,10 @@
     "valid": true
   },
   {
+    "text": "समीक्षा कर अंक लॉक करें",
+    "valid": true
+  },
+  {
     "text": "समीक्षा करने के लिए इंटरनेट से जुड़ें",
     "valid": true
   },
@@ -61317,6 +61753,10 @@
   },
   {
     "text": "समीक्षित चिह्नित करें",
+    "valid": true
+  },
+  {
+    "text": "समीक्षित या प्रकाशित मूल्यांकन का भारांक केवल शैक्षणिक संरचना संभालने वाले कर्मचारी बदल सकते हैं।",
     "valid": true
   },
   {
@@ -61621,6 +62061,10 @@
   },
   {
     "text": "सहेजने से पहले मौजूदा तिथियाँ, संपर्क और अदालती प्रतिबंध जाँचें।",
+    "valid": true
+  },
+  {
+    "text": "सहेजने से पहले हर परिणाम पर असर देखें। अनुपस्थिति 0 गिनी जाती है। जो अंक दर्ज नहीं है वह नहीं गिना जाता और परिणाम अधूरा दिखता है।",
     "valid": true
   },
   {
@@ -62413,6 +62857,10 @@
   },
   {
     "text": "से",
+    "valid": true
+  },
+  {
+    "text": "से (%)",
     "valid": true
   },
   {
@@ -63368,6 +63816,10 @@
     "valid": true
   },
   {
+    "text": "हर ग्रेड अपने प्रतिशत से अगले ऊँचे ग्रेड तक लागू होता है। सबसे निचला ग्रेड 0 से शुरू होता है।",
+    "valid": true
+  },
+  {
     "text": "हर जगह",
     "valid": true
   },
@@ -64305,6 +64757,10 @@
   },
   {
     "text": "அதிகபட்ச மதிப்பெண்: {marks}",
+    "valid": true
+  },
+  {
+    "text": "அதிகபட்ச மதிப்பெண்கள்",
     "valid": true
   },
   {
@@ -65452,11 +65908,19 @@
     "valid": true
   },
   {
+    "text": "அளவுகோல் (விருப்பம்)",
+    "valid": true
+  },
+  {
     "text": "அளவுகோல் {index}",
     "valid": true
   },
   {
     "text": "அளவுகோல் {index} நீக்கு",
+    "valid": true
+  },
+  {
+    "text": "அளவுகோல் இல்லை",
     "valid": true
   },
   {
@@ -66840,6 +67304,10 @@
     "valid": true
   },
   {
+    "text": "இதற்கிடையில் முடிவுகள் மாறிவிட்டன. விளைவை மீண்டும் காட்டவும்.",
+    "valid": true
+  },
+  {
     "text": "இதற்கு ஓராண்டு செல்லுபடியாகும் முதல் சான்றிதழ் கிடைக்கும்; பிறகு இணையலாம்.",
     "valid": true
   },
@@ -66972,6 +67440,10 @@
     "valid": true
   },
   {
+    "text": "இது வரைவாகத் தொடங்கும். திறந்த பிறகு மதிப்பெண்களைப் பதிவு செய்யலாம்.",
+    "valid": true
+  },
+  {
     "text": "இது வரைவின் உரைக்குப் பதிலாக வரும். பிறகும் மாற்றலாம்; இதனால் அறிக்கைக்கு ஒப்புதல் கிடைக்காது.",
     "valid": true
   },
@@ -67037,6 +67509,10 @@
   },
   {
     "text": "இதை யார் பார்க்கலாம்",
+    "valid": true
+  },
+  {
+    "text": "இதைச் சரிபார்க்கவும்",
     "valid": true
   },
   {
@@ -68756,6 +69232,14 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பாடத்தில் இந்தப் பெயரில் ஏற்கனவே ஒரு மதிப்பீடு உள்ளது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பாடத்தில் இன்னும் மதிப்பீடுகள் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பாடநெறி இடத்தின் அலகுகளும் உள்ளடக்கங்களும் இங்கே தோன்றும்.",
     "valid": true
   },
@@ -68821,6 +69305,10 @@
   },
   {
     "text": "இந்தப் பெயரும் பிறந்த தேதியும் ஏற்கெனவே உள்ளன. பதிவைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பெயர் நிறுவனத்தில் ஏற்கனவே உள்ளது.",
     "valid": true
   },
   {
@@ -69136,6 +69624,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் தரமதிப்பீட்டு முறை இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இன்னும் தலையீடுகள் இல்லை.",
     "valid": true
   },
@@ -69433,6 +69925,10 @@
   },
   {
     "text": "இப்போது வழங்கப்படுவதில்லை",
+    "valid": true
+  },
+  {
+    "text": "இப்போது: {result}",
     "valid": true
   },
   {
@@ -69757,6 +70253,10 @@
   },
   {
     "text": "இறுதி ஒப்புதல்: {date}",
+    "valid": true
+  },
+  {
+    "text": "இறுதி நாள்",
     "valid": true
   },
   {
@@ -71316,7 +71816,15 @@
     "valid": true
   },
   {
+    "text": "எடை (%)",
+    "valid": true
+  },
+  {
     "text": "எடை {weight}%",
+    "valid": true
+  },
+  {
+    "text": "எடைகளை மாற்று",
     "valid": true
   },
   {
@@ -71757,6 +72265,10 @@
   },
   {
     "text": "எழுத்துகள், எண்கள், புள்ளிகள், கோடுகள் அல்லது அடிக்கோடுகள் (அதிகபட்சம் 32 எழுத்துகள்).",
+    "valid": true
+  },
+  {
+    "text": "எழுத்துத் தரங்கள்",
     "valid": true
   },
   {
@@ -72352,6 +72864,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு கற்பவரின் மதிப்பெண் இந்த அதிகபட்சத்தை விட அதிகம்.",
+    "valid": true
+  },
+  {
     "text": "ஒரு கற்பவருக்கான கட்டணம் (சிறு அலகுகளில்)",
     "valid": true
   },
@@ -72385,6 +72901,10 @@
   },
   {
     "text": "ஒரு சேவையைத் தேர்ந்தெடு",
+    "valid": true
+  },
+  {
+    "text": "ஒரு தரம் 0 இல் தொடங்க வேண்டும்; ஒவ்வொன்றும் வேறு சதவீதத்தில் தொடங்க வேண்டும்.",
     "valid": true
   },
   {
@@ -72757,6 +73277,10 @@
   },
   {
     "text": "ஒவ்வொரு செயல்பாட்டிற்கும் தலைப்பும் சரியான நேர அளவும் உள்ளதா எனச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வொரு தரமும் அதன் சதவீதத்திலிருந்து அடுத்த உயர் தரம் வரை பொருந்தும். மிகக் குறைந்த தரம் 0 இல் தொடங்கும்.",
     "valid": true
   },
   {
@@ -73972,6 +74496,10 @@
     "valid": true
   },
   {
+    "text": "கல்வி அமைப்பை நிர்வகிக்கும் பணியாளர்கள் மதிப்பெண்களைச் சீராய்வு செய்து வெளியிடுவார்கள்.",
+    "valid": true
+  },
+  {
     "text": "கல்வி உதவித்தொகை",
     "valid": true
   },
@@ -74752,6 +75280,10 @@
     "valid": true
   },
   {
+    "text": "குடும்பங்களிடமிருந்து திரும்பப் பெறு",
+    "valid": true
+  },
+  {
     "text": "குடும்பங்களின் கட்டுப்படுத்தப்பட்ட தரவைப் பார்",
     "valid": true
   },
@@ -74761,6 +75293,10 @@
   },
   {
     "text": "குடும்பங்களுக்கு",
+    "valid": true
+  },
+  {
+    "text": "குடும்பங்களுக்கு வெளியிடு",
     "valid": true
   },
   {
@@ -76020,6 +76556,10 @@
     "valid": true
   },
   {
+    "text": "சதவீதம் மட்டும்",
+    "valid": true
+  },
+  {
     "text": "சந்தா",
     "valid": true
   },
@@ -76845,6 +77385,14 @@
   },
   {
     "text": "சில பாடவேளைகளுக்கு ஆசிரியர் ஒதுக்கப்பட்டுள்ளார்",
+    "valid": true
+  },
+  {
+    "text": "சீராய்வு செய்து மதிப்பெண்களைப் பூட்டு",
+    "valid": true
+  },
+  {
+    "text": "சீராய்வு செய்யப்பட்ட அல்லது வெளியிடப்பட்ட மதிப்பீடுகளின் எடையை, கல்வி அமைப்பை நிர்வகிக்கும் பணியாளர்கள் மட்டுமே மாற்ற முடியும்.",
     "valid": true
   },
   {
@@ -77696,6 +78244,10 @@
     "valid": true
   },
   {
+    "text": "சேமிப்பதற்கு முன் ஒவ்வொரு முடிவின் விளைவையும் பார்க்கவும். வராமை 0 ஆகக் கணக்கிடப்படும். பதியாத மதிப்பெண் கணக்கில் சேராது; முடிவு முழுமையற்றதாகக் காட்டப்படும்.",
+    "valid": true
+  },
+  {
     "text": "சேமிப்பு இடம்: {place}",
     "valid": true
   },
@@ -78444,6 +78996,10 @@
     "valid": true
   },
   {
+    "text": "தரத்தைச் சேர்",
+    "valid": true
+  },
+  {
     "text": "தரநிலை",
     "valid": true
   },
@@ -78456,7 +79012,35 @@
     "valid": true
   },
   {
+    "text": "தரப் புள்ளிகள்",
+    "valid": true
+  },
+  {
+    "text": "தரமதிப்பீட்டு முறை",
+    "valid": true
+  },
+  {
     "text": "தரமதிப்பீட்டு முறைகள்",
+    "valid": true
+  },
+  {
+    "text": "தரமதிப்பீட்டு முறையைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "தரமதிப்பீட்டு முறையைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "தரம்",
+    "valid": true
+  },
+  {
+    "text": "தரம் {number}",
+    "valid": true
+  },
+  {
+    "text": "தரம் {number} ஐ நீக்கு",
     "valid": true
   },
   {
@@ -84652,6 +85236,10 @@
     "valid": true
   },
   {
+    "text": "பாட முடிவில் இதன் பங்கு.",
+    "valid": true
+  },
+  {
     "text": "பாட வகுப்பு",
     "valid": true
   },
@@ -85656,6 +86244,10 @@
     "valid": true
   },
   {
+    "text": "புதியது: {result}",
+    "valid": true
+  },
+  {
     "text": "புதுப்பி",
     "valid": true
   },
@@ -86416,6 +87008,10 @@
     "valid": true
   },
   {
+    "text": "மதிப்பிடலைத் தொடங்கு",
+    "valid": true
+  },
+  {
     "text": "மதிப்பிடல் நடைபெறுகிறது",
     "valid": true
   },
@@ -86481,6 +87077,10 @@
   },
   {
     "text": "மதிப்பீட்டைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பீட்டைத் திருத்து",
     "valid": true
   },
   {
@@ -86596,6 +87196,14 @@
     "valid": true
   },
   {
+    "text": "மதிப்பெண்களின் பூட்டைத் திற",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண்களுக்குத் திற",
+    "valid": true
+  },
+  {
     "text": "மதிப்பெண்களைச் சேமிக்க முடியவில்லை. மதிப்பீட்டைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -86609,6 +87217,18 @@
   },
   {
     "text": "மதிப்பெண்கள் {max}-ஐ விட அதிகமாக இருக்கக்கூடாது.",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண்கள் ஏற்கனவே உள்ளதால் அளவுகோல் மாறாது.",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண்கள் ஏற்கனவே உள்ளதால் இதை வரைவாக்க முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண்கள் ஏற்கனவே உள்ளன. விளைவை முதலில் பார்க்க \"எடைகளை மாற்று\" என்பதைப் பயன்படுத்தவும்.",
     "valid": true
   },
   {
@@ -87236,6 +87856,10 @@
     "valid": true
   },
   {
+    "text": "மாறும்",
+    "valid": true
+  },
+  {
     "text": "மாற்ற வரலாறு",
     "valid": true
   },
@@ -87613,6 +88237,10 @@
   },
   {
     "text": "மீண்டும் வரும் அடையாள எண், ஏற்கெனவே உள்ள பதிவு அல்லது வகுப்பு இடத்தைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "மீண்டும் வரைவாக்கு",
     "valid": true
   },
   {
@@ -88192,6 +88820,10 @@
     "valid": true
   },
   {
+    "text": "முதலில் ஒவ்வொரு கற்பவருக்கும் மதிப்பெண்ணை அல்லது வராமையைப் பதிவு செய்யவும்.",
+    "valid": true
+  },
+  {
     "text": "முதலில் சொத்து, பொறுப்பு அல்லது மூலதனக் கணக்குகளைச் சேர்க்கவும்.",
     "valid": true
   },
@@ -88213,6 +88845,10 @@
   },
   {
     "text": "முதல்",
+    "valid": true
+  },
+  {
+    "text": "முதல் (%)",
     "valid": true
   },
   {
@@ -88632,6 +89268,10 @@
     "valid": true
   },
   {
+    "text": "முழுமையற்றது",
+    "valid": true
+  },
+  {
     "text": "முழுமையானது",
     "valid": true
   },
@@ -88885,6 +89525,10 @@
   },
   {
     "text": "மொத்த ஊதியம்",
+    "valid": true
+  },
+  {
+    "text": "மொத்த எடை: {total}%",
     "valid": true
   },
   {
@@ -91732,6 +92376,10 @@
     "valid": true
   },
   {
+    "text": "விளக்கச் சொற்கள்",
+    "valid": true
+  },
+  {
     "text": "விளக்கப்படங்கள்",
     "valid": true
   },
@@ -91793,6 +92441,10 @@
   },
   {
     "text": "விளைவு: {outcome}",
+    "valid": true
+  },
+  {
+    "text": "விளைவைக் காட்டு",
     "valid": true
   },
   {

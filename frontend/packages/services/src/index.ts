@@ -98,6 +98,7 @@ export * from "./modules/m18Work";
 export * from "./modules/m19";
 export * from "./modules/m19Years";
 export * from "./modules/m20";
+export * from "./modules/m20Setup";
 export * from "./modules/m21";
 export * from "./modules/m22";
 export * from "./modules/m23";
