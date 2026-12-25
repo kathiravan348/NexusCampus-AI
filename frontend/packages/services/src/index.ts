@@ -200,3 +200,4 @@ export * from "./modules/m52-leaders";
 export * from "./modules/m52-crew";
 export * from "./modules/m52-clearance";
 export * from "./modules/m52-family";
+export * from "./modules/m52-pickup";

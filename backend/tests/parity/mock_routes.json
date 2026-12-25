@@ -1237,6 +1237,11 @@
   {
     "module": "M52",
     "method": "GET",
+    "path": "/bus-pickups/{desk}"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
     "path": "/delay-alerts"
   },
   {
@@ -1338,6 +1343,11 @@
     "module": "M52",
     "method": "POST",
     "path": "/bus-leader-marks/{id}/confirm"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/bus-pickups/{desk}"
   },
   {
     "module": "M52",

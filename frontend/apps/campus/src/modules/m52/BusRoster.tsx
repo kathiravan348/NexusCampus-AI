@@ -1,3 +1,4 @@
+import { PickupChanges } from "../m52/PickupChanges";
 import { TripClearance } from "./TripClearance";
 import { CrewChecklist } from "./CrewChecklist";
 import { BoardingEventSchema, type BoardingEvent } from "@nexus/contracts";
@@ -34,6 +35,7 @@ export function BusRoster() {
   return (
     <section className="space-y-4">
       <h2 className="text-section-title">{t("m52.duty.mine")}</h2>
+      <PickupChanges desk="bus" />
       {!deviceId && <p>{t("m52.scan.record.deviceRequired")}</p>}
       <p role="status">{notice && t(notice)}</p>
       {today.map((trip) => (

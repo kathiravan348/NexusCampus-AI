@@ -110,6 +110,7 @@ import { m55WriteHandlers } from "../handlers/m55-writes";
 import { m55Handlers } from "../handlers/m55";
 import { clearanceHandlers } from "../handlers/m52-clearance";
 import { busMessageHandlers } from "../handlers/m52-family";
+import { pickupHandlers } from "../handlers/m52-pickup";
 import { crewHandlers } from "../handlers/m52-crew";
 import { leaderHandlers } from "../handlers/m52-leaders";
 import { dutyHandlers } from "../handlers/m52-duties";
@@ -208,6 +209,7 @@ const MODULE_HANDLERS = {
   M52: [
     ...clearanceHandlers,
     ...busMessageHandlers,
+    ...pickupHandlers,
     ...crewHandlers,
     ...leaderHandlers,
     ...dutyHandlers,

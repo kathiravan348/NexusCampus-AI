@@ -72,6 +72,7 @@ def transport_db(test_db: DbUrls) -> Iterator[Engine]:
         with engine.begin() as conn:
             conn.execute(text("ALTER TABLE boarding_scans DISABLE TRIGGER boarding_scans_append_only"))
             for table in (
+                "bus_pickup_actions",
                 "boarding_scans",
                 "delay_alerts",
                 "vehicle_positions",

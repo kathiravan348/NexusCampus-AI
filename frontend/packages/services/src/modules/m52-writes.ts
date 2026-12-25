@@ -28,7 +28,7 @@ import { queryKeys, type KeyScope } from "../keys";
 import { idempotencyHeaders, useOutboxMutation } from "../mutation";
 import { useServices } from "../query";
 
-function useOnlineWrite<T, R>(
+export function useOnlineWrite<T, R>(
   method: "POST" | "PATCH",
   request: (vars: T) => { path: string; body?: unknown },
   schema: Parser<R>,

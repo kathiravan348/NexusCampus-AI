@@ -25959,6 +25959,54 @@
     "message": "Boarded",
     "description": "Transport: Boarded"
   },
+  "m52.pickup.title": {
+    "message": "Pickup changes today",
+    "description": "Transport: Pickup changes today"
+  },
+  "m52.pickup.family": {
+    "message": "Pickup today instead of the bus",
+    "description": "Transport: Pickup today instead of the bus"
+  },
+  "m52.pickup.school": {
+    "message": "Confirm pickup change",
+    "description": "Transport: Confirm pickup change"
+  },
+  "m52.pickup.bus": {
+    "message": "Acknowledge for bus",
+    "description": "Transport: Acknowledge for bus"
+  },
+  "m52.pickup.gate": {
+    "message": "Acknowledge for gate",
+    "description": "Transport: Acknowledge for gate"
+  },
+  "m52.pickup.pending": {
+    "message": "Waiting for school confirmation",
+    "description": "Transport: Waiting for school confirmation"
+  },
+  "m52.pickup.approved": {
+    "message": "School confirmed the change. This is not a release pass.",
+    "description": "Transport: School confirmed the change. This is not a release pass."
+  },
+  "m52.pickup.busSeen": {
+    "message": "Bus staff acknowledged",
+    "description": "Transport: Bus staff acknowledged"
+  },
+  "m52.pickup.busWaiting": {
+    "message": "Waiting for bus staff",
+    "description": "Transport: Waiting for bus staff"
+  },
+  "m52.pickup.gateSeen": {
+    "message": "Gate staff acknowledged",
+    "description": "Transport: Gate staff acknowledged"
+  },
+  "m52.pickup.gateWaiting": {
+    "message": "Waiting for gate staff",
+    "description": "Transport: Waiting for gate staff"
+  },
+  "m52.pickup.call": {
+    "message": "Call the bus and gate teams before handover. Check current pickup rights in person.",
+    "description": "Transport: Call the bus and gate teams before handover. Check current pickup rights in person."
+  },
   "m52.nav.title": {
     "message": "Transport",
     "description": "Navigation and page title for the M52 Transport module."

@@ -1,3 +1,4 @@
+import { PickupChanges } from "../m52/PickupChanges";
 import { getDirection, useText } from "@nexus/i18n";
 import { useMe, useServices } from "@nexus/services";
 import { Tabs } from "@nexus/ui-core";
@@ -72,6 +73,11 @@ export function TransportPage() {
     content: <VehiclesTab canManage={canManage} />,
   });
   if (canManage) {
+    items.push({
+      value: "pickups",
+      label: t("m52.pickup.title"),
+      content: <PickupChanges desk="school" />,
+    });
     items.push({ value: "dispatch", label: t("m52.crew.inbox"), content: <DispatchInbox /> });
     items.push(
       {

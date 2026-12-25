@@ -114,3 +114,4 @@ export * from "./leaders";
 export * from "./bus-crew";
 export * from "./clearance";
 export * from "./family";
+export * from "./pickup";
