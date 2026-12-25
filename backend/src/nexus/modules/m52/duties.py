@@ -24,6 +24,7 @@ from nexus.modules.m52.models import (
 )
 from nexus.modules.m52.schemas import BoardingScanIn
 from nexus.modules.m52.service import MANAGE
+from nexus.modules.m52.transfer_models import Replacement
 from nexus.modules.m52.writes import Writer
 from nexus.modules.m60.write_router import RecordId, WriteInput
 
@@ -101,15 +102,20 @@ async def eligible(
 ) -> list[Candidate]:
     db = auth.ctx.db
     crew = {trip.driver_staff_profile_id}
+    change = await db.get(Replacement, trip.id)
+    if change:
+        crew.add(change.original_driver_id)
     for assignment in await db.scalars(
         select(DriverAssignment).where(
-            DriverAssignment.vehicle_id == trip.vehicle_id,
+            DriverAssignment.vehicle_id.in_([trip.vehicle_id, change.original_id] if change else [trip.vehicle_id]),
             DriverAssignment.valid_from <= trip.date,
             or_(DriverAssignment.valid_to.is_(None), DriverAssignment.valid_to >= trip.date),
         )
     ):
         crew.add(assignment.attendant_staff_profile_id)
-        if not trip.driver_staff_profile_id:
+        if not trip.driver_staff_profile_id or (
+            change and not change.original_driver_id and assignment.vehicle_id == change.original_id
+        ):
             crew.add(assignment.driver_staff_profile_id)
     stmt = (
         select(RoleProfile, User.id, Person)

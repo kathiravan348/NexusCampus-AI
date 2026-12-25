@@ -18,6 +18,7 @@ export const leaders = new WeakMap<
   TransportTrip,
   { leaderId: string | null; minimumAge: number | null }
 >();
+export const originalVehicles = new WeakMap<TransportTrip, string>();
 export const scheduled = new WeakMap<TransportTrip, { driver: string; riders: Set<string> }>();
 function scheduleTrips(ctx: Context): Result {
   const { tenantId } = ctx;
@@ -54,6 +55,18 @@ function scheduleTrips(ctx: Context): Result {
       continue;
     }
     if (driver.effectiveFrom > date || (driver.effectiveTo && driver.effectiveTo < date))
+      throw new ApiFailure("conflict");
+    if (
+      mockDb.transportTrips.some(
+        (t) =>
+          t.tenantId === tenantId &&
+          t.date === date &&
+          originalVehicles.has(t) &&
+          (originalVehicles.get(t) === vehicle.id ||
+            (t.status === "running" &&
+              (t.vehicleId === vehicle.id || scheduled.get(t)?.driver === driver.id))),
+      )
+    )
       throw new ApiFailure("conflict");
     const current = mockDb.transportTrips.filter(
       (x) =>

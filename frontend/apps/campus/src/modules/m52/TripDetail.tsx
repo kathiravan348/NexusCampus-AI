@@ -1,3 +1,4 @@
+import { TransferList } from "./TransferList";
 import type {
   BoardingEvent,
   BoardingScan,
@@ -111,6 +112,9 @@ export function TripDetail({
 
   return (
     <div className="space-y-4 border-t border-border-default pt-3">
+      {canManage && (trip.status === "running" || trip.status === "completed") && (
+        <TransferList key={trip.id} id={trip.id} manager />
+      )}
       <div className="space-y-2">
         <h4 className="text-body-sm font-semibold text-text-primary">
           {t("m52.trip.positionsHeading")}

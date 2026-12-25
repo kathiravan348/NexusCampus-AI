@@ -72,6 +72,8 @@ def transport_db(test_db: DbUrls) -> Iterator[Engine]:
         with engine.begin() as conn:
             conn.execute(text("ALTER TABLE boarding_scans DISABLE TRIGGER boarding_scans_append_only"))
             for table in (
+                "bus_transfers",
+                "bus_replacements",
                 "bus_pickup_actions",
                 "boarding_scans",
                 "delay_alerts",
@@ -88,19 +90,21 @@ def transport_db(test_db: DbUrls) -> Iterator[Engine]:
             conn.execute(text("ALTER TABLE boarding_scans ENABLE TRIGGER boarding_scans_append_only"))
             conn.execute(
                 text(
-                    "DELETE FROM notification_deliveries WHERE event_id LIKE 'delay-alert-%' "
+                    "DELETE FROM notification_deliveries WHERE event_id LIKE 'transfer-%' "
+                    "OR event_id LIKE 'delay-alert-%' "
                     "OR event_id LIKE 'boarding-scan-%'"
                 )
             )
             conn.execute(
                 text(
-                    "DELETE FROM domain_events_outbox WHERE event_type IN ('m52.delayAlert.sent','m52.busMessage.sent')"
+                    "DELETE FROM domain_events_outbox "
+                    "WHERE event_type IN ('m52.delayAlert.sent','m52.busMessage.sent', 'm52.busTransfer.sent')"
                 )
             )
             conn.execute(
                 text(
                     "DELETE FROM notification_templates "
-                    "WHERE event_type IN ('m52.delayAlert.sent','m52.busMessage.sent')"
+                    "WHERE event_type IN ('m52.delayAlert.sent','m52.busMessage.sent', 'm52.busTransfer.sent')"
                 )
             )
             conn.execute(text("DELETE FROM guardian_relationships WHERE id = 'm52-trip-relationship'"))

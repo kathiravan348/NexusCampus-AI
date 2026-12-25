@@ -9,7 +9,7 @@ import {
 import { ApiFailure, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { allowedAt } from "./m02Granting";
-import { leaders, scheduled } from "./m52-daily";
+import { leaders, scheduled, originalVehicles } from "./m52-daily";
 import { MANAGE, tenantRow, writeM52, dutyStaff, input, recordScan } from "./m52-trip-writes";
 import { get, ok, list } from "./route";
 
@@ -26,12 +26,12 @@ function options(viewer: Viewer, trip: TransportTrip) {
   for (const a of mockDb.driverAssignments) {
     if (
       a.tenantId !== tenantId ||
-      a.vehicleId !== trip.vehicleId ||
+      (a.vehicleId !== trip.vehicleId && a.vehicleId !== originalVehicles.get(trip)) ||
       a.validFrom > trip.date ||
       (a.validTo && a.validTo < trip.date)
     )
       continue;
-    if (!driver) crew.add(a.driverStaffProfileId);
+    if (!driver || a.vehicleId === originalVehicles.get(trip)) crew.add(a.driverStaffProfileId);
     crew.add(a.attendantStaffProfileId);
   }
   const candidates = mockDb.roleProfiles.flatMap((p) => {

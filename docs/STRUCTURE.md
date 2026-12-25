@@ -172,3 +172,5 @@ NEX-826 — m52/clearance.py and TripClearance.tsx handle inspection. M17 RollCa
 NEX-827 — m52/family.py filters the bus timeline and recipients for m07/dispatch.py. FamilyMessages.tsx reads m52-family.ts without device persistence.
 
 NEX-828 — m52/pickup.py and migration 0184 store pickup actions. PickupChanges.tsx and m52-pickup.ts serve family, school, gate and assigned bus staff.
+
+NEX-829 — m52/transfer.py and transfer_models.py handle breakdown changes and confirmations. TransferList.tsx uses m52-transfer.ts for dispatch and crew views.

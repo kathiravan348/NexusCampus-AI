@@ -4040,6 +4040,10 @@
     "valid": true
   },
   {
+    "text": "Assign replacement",
+    "valid": true
+  },
+  {
     "text": "Assign staff first. Choose a rider with the student marking permission, or clear the selection to stop access.",
     "valid": true
   },
@@ -4365,6 +4369,10 @@
   },
   {
     "text": "Average {average} of {max, number}",
+    "valid": true
+  },
+  {
+    "text": "Awaiting transfer confirmation: {count, number}",
     "valid": true
   },
   {
@@ -4861,6 +4869,10 @@
   },
   {
     "text": "Break: {minutes} min",
+    "valid": true
+  },
+  {
+    "text": "Breakdown transfer",
     "valid": true
   },
   {
@@ -5841,6 +5853,10 @@
   },
   {
     "text": "Check this page",
+    "valid": true
+  },
+  {
+    "text": "Check this rider",
     "valid": true
   },
   {
@@ -13412,6 +13428,10 @@
     "valid": true
   },
   {
+    "text": "I checked this rider on the replacement bus",
+    "valid": true
+  },
+  {
     "text": "I consent to {institution} contacting me about this admissions enquiry.",
     "valid": true
   },
@@ -17829,6 +17849,10 @@
   },
   {
     "text": "No due date",
+    "valid": true
+  },
+  {
+    "text": "No eligible spare bus and driver available",
     "valid": true
   },
   {
@@ -23380,6 +23404,10 @@
     "valid": true
   },
   {
+    "text": "Replacement bus",
+    "valid": true
+  },
+  {
     "text": "Replaces the published card",
     "valid": true
   },
@@ -24909,6 +24937,10 @@
   },
   {
     "text": "Saved as a draft.",
+    "valid": true
+  },
+  {
+    "text": "Saved on device, awaiting sync",
     "valid": true
   },
   {
@@ -29661,6 +29693,10 @@
   },
   {
     "text": "Transfer certificate",
+    "valid": true
+  },
+  {
+    "text": "Transfer confirmed",
     "valid": true
   },
   {
@@ -41336,6 +41372,10 @@
     "valid": true
   },
   {
+    "text": "इस यात्री की जाँच करें",
+    "valid": true
+  },
+  {
     "text": "इस रिकॉर्ड प्रकार के लिए कोई फ़ील्ड नहीं है",
     "valid": true
   },
@@ -42097,6 +42137,10 @@
   },
   {
     "text": "उपभोग्य सामग्री",
+    "valid": true
+  },
+  {
+    "text": "उपयुक्त बस और चालक उपलब्ध नहीं हैं",
     "valid": true
   },
   {
@@ -48720,6 +48764,10 @@
     "valid": true
   },
   {
+    "text": "डिवाइस पर सहेजा गया, सिंक बाकी है",
+    "valid": true
+  },
+  {
     "text": "डिवाइस मिटाएँ और टकराव सुलझाएँ",
     "valid": true
   },
@@ -49661,6 +49709,14 @@
   },
   {
     "text": "दूसरा व्यक्ति दिखाई दिया",
+    "valid": true
+  },
+  {
+    "text": "दूसरी बस",
+    "valid": true
+  },
+  {
+    "text": "दूसरी बस चुनें",
     "valid": true
   },
   {
@@ -55052,6 +55108,14 @@
     "valid": true
   },
   {
+    "text": "बदलाव की पुष्टि बाकी: {count, number}",
+    "valid": true
+  },
+  {
+    "text": "बदलाव की पुष्टि हुई",
+    "valid": true
+  },
+  {
     "text": "बदलाव छोड़ें",
     "valid": true
   },
@@ -55157,6 +55221,10 @@
   },
   {
     "text": "बस की ओर से सूचना स्वीकार करें",
+    "valid": true
+  },
+  {
+    "text": "बस खराब होने पर बदलाव",
     "valid": true
   },
   {
@@ -57345,6 +57413,10 @@
   },
   {
     "text": "मैंने जाँच लिया है कि यह अलग वयस्क है",
+    "valid": true
+  },
+  {
+    "text": "मैंने दूसरी बस में इस यात्री को जाँचा",
     "valid": true
   },
   {
@@ -71416,6 +71488,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பயணியைச் சரிபார்க்கவும்",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பயனருக்கு இன்னும் பங்குகள் இல்லை.",
     "valid": true
   },
@@ -79508,6 +79584,10 @@
     "valid": true
   },
   {
+    "text": "சாதனத்தில் சேமிக்கப்பட்டது, ஒத்திசைவுக்காகக் காத்திருக்கிறது",
+    "valid": true
+  },
+  {
     "text": "சாதனத்தை வை",
     "valid": true
   },
@@ -81233,6 +81313,10 @@
   },
   {
     "text": "தகுதிப் பொருத்தங்கள்",
+    "valid": true
+  },
+  {
+    "text": "தகுதியான மாற்றுப் பேருந்தும் ஓட்டுநரும் இல்லை",
     "valid": true
   },
   {
@@ -87792,6 +87876,10 @@
     "valid": true
   },
   {
+    "text": "பழுதடைந்த பேருந்திலிருந்து மாற்றம்",
+    "valid": true
+  },
+  {
     "text": "பழுது",
     "valid": true
   },
@@ -90572,6 +90660,10 @@
     "valid": true
   },
   {
+    "text": "மாற்ற உறுதிக்காகக் காத்திருப்போர்: {count, number}",
+    "valid": true
+  },
+  {
     "text": "மாற்ற வரலாறு",
     "valid": true
   },
@@ -90704,6 +90796,10 @@
     "valid": true
   },
   {
+    "text": "மாற்றம் உறுதியானது",
+    "valid": true
+  },
+  {
     "text": "மாற்றித் தேர்ந்தெடுக்கப்பட்டது",
     "valid": true
   },
@@ -90781,6 +90877,18 @@
   },
   {
     "text": "மாற்றுப் பணியாளர் தேவை",
+    "valid": true
+  },
+  {
+    "text": "மாற்றுப் பேருந்தில் இந்தப் பயணியைச் சரிபார்த்தேன்",
+    "valid": true
+  },
+  {
+    "text": "மாற்றுப் பேருந்து",
+    "valid": true
+  },
+  {
+    "text": "மாற்றுப் பேருந்தை நியமி",
     "valid": true
   },
   {

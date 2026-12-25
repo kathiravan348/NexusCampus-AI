@@ -53,17 +53,35 @@ async def recipients(db: AsyncSession, scan_id: str) -> list[str]:
 
 
 async def notify(writer: Writer, scan: BoardingScan) -> None:
-    ctx = writer.auth.ctx
     if scan.event == "absent":
         return
-    persons = await recipients(ctx.db, scan.id)
+    await _send(writer, scan.id, EVENT, _TEXTS)
+
+
+async def notify_transfer(writer: Writer, source: str) -> None:
+    await _send(
+        writer,
+        source,
+        "m52.busTransfer.sent",
+        {
+            "en": "A bus transfer was confirmed. Check Transport for updates.",
+            "hi": "बस बदलने की पुष्टि हुई। जानकारी के लिए परिवहन देखें।",
+            "ta": "பேருந்து மாற்றம் உறுதியானது. போக்குவரத்துப் பகுதியைப் பார்க்கவும்.",
+        },
+    )
+
+
+async def _send(writer: Writer, source: str, event: str, texts: dict[str, str]) -> None:
+    ctx = writer.auth.ctx
+    event_id = source if event == EVENT else "transfer-" + source
+    persons = await recipients(ctx.db, source)
     if not persons:
         return
-    for locale, body in _TEXTS.items():
+    for locale, body in texts.items():
         stmt = insert(NotificationTemplate).values(
             id=new_id("ntp"),
             tenant_id=writer.tenant_id,
-            event_type=EVENT,
+            event_type=event,
             channel="push",
             locale=locale,
             body=body,
@@ -79,10 +97,10 @@ async def notify(writer: Writer, scan: BoardingScan) -> None:
     await emit_event(
         ctx.db,
         ctx.tenant,
-        event_type=EVENT,
-        event_id=scan.id,
+        event_type=event,
+        event_id=event_id,
         actor_id=ctx.user_id,
-        correlation_id=scan.id,
+        correlation_id=event_id,
         payload={"recipientPersonIds": persons, "channels": ["push"]},
     )
 
