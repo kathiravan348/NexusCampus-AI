@@ -174,3 +174,62 @@ export const AttendanceSessionInputSchema = z
   .object({ classGroupId: IdSchema, date: IsoDateSchema, timetableSlotId: IdSchema.nullable() })
   .strict();
 export type AttendanceSessionInput = z.infer<typeof AttendanceSessionInputSchema>;
+
+/** One month of one class on paper or in Excel (M17, NEX-805). */
+export const AttendancePaperInputSchema = z
+  .strictObject({
+    kind: z.enum(["register", "card", "shortage"]),
+    output: z.enum(["print", "xlsx"]),
+    classGroupId: IdSchema,
+    month: z.string().regex(/^20\d{2}-(0[1-9]|1[0-2])$/),
+    mode: AttendanceModeSchema.exclude(["event"]),
+    /** Set iff `kind` is `card`. */
+    learnerId: IdSchema.nullable(),
+    /** Whole percent, set iff `kind` is `shortage`: learners below it are listed. */
+    threshold: z.int().min(1).max(100).nullable(),
+  })
+  .refine((input) => (input.learnerId !== null) === (input.kind === "card"), {
+    message: "learnerId belongs to a card",
+    path: ["learnerId"],
+  })
+  .refine((input) => (input.threshold !== null) === (input.kind === "shortage"), {
+    message: "threshold belongs to a shortage list",
+    path: ["threshold"],
+  });
+export type AttendancePaperInput = z.infer<typeof AttendancePaperInputSchema>;
+
+/** Names and marks of submitted or locked sessions; never notes (G-6). Not kept on the device. */
+export const AttendancePaperSchema = z
+  .strictObject({
+    className: z.string(),
+    /** Sessions of the month still open: they are left out of the paper. */
+    openSessions: z.int().min(0),
+    sessions: z.array(
+      z.strictObject({ id: IdSchema, date: IsoDateSchema, start: z.string().nullable() }),
+    ),
+    rows: z.array(
+      z.strictObject({
+        learnerId: IdSchema,
+        name: z.string(),
+        learnerNumber: z.string(),
+        rollNumber: EnrolmentSchema.shape.rollNumber,
+        /** One per session, in the same order; null when not enrolled that day or not marked. */
+        statuses: z.array(AttendanceStatusSchema.nullable()),
+        /** Present, late or remote. */
+        attended: z.int().min(0),
+        /** Every session with a mark. */
+        counted: z.int().min(0),
+      }),
+    ),
+  })
+  .refine(
+    ({ sessions, rows }) =>
+      rows.every(
+        (row) =>
+          row.statuses.length === sessions.length &&
+          row.counted === row.statuses.filter((status) => status !== null).length &&
+          row.attended <= row.counted,
+      ),
+    { message: "statuses match the sessions and the counts", path: ["rows"] },
+  );
+export type AttendancePaper = z.infer<typeof AttendancePaperSchema>;

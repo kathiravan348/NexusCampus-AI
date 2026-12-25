@@ -768,6 +768,10 @@
     "valid": true
   },
   {
+    "text": "A",
+    "valid": true
+  },
+  {
     "text": "A campus",
     "valid": true
   },
@@ -3956,6 +3960,14 @@
     "valid": true
   },
   {
+    "text": "Attendance paper ready.",
+    "valid": true
+  },
+  {
+    "text": "Attendance papers",
+    "valid": true
+  },
+  {
     "text": "Attendance rate",
     "valid": true
   },
@@ -4381,6 +4393,10 @@
   },
   {
     "text": "Below reorder level",
+    "valid": true
+  },
+  {
+    "text": "Below this percentage",
     "valid": true
   },
   {
@@ -8716,6 +8732,10 @@
     "valid": true
   },
   {
+    "text": "Download Excel",
+    "valid": true
+  },
+  {
     "text": "Download rejected rows (CSV)",
     "valid": true
   },
@@ -8969,6 +8989,10 @@
   },
   {
     "text": "During an emergency",
+    "valid": true
+  },
+  {
+    "text": "E",
     "valid": true
   },
   {
@@ -10933,6 +10957,14 @@
   },
   {
     "text": "Excel (.xlsx)",
+    "valid": true
+  },
+  {
+    "text": "Excel डाउनलोड करें",
+    "valid": true
+  },
+  {
+    "text": "Excel பதிவிறக்கு",
     "valid": true
   },
   {
@@ -13956,6 +13988,10 @@
     "valid": true
   },
   {
+    "text": "Learner card",
+    "valid": true
+  },
+  {
     "text": "Learner enrolled",
     "valid": true
   },
@@ -15728,6 +15764,14 @@
     "valid": true
   },
   {
+    "text": "Month",
+    "valid": true
+  },
+  {
+    "text": "Monthly register",
+    "valid": true
+  },
+  {
     "text": "Monthly stipend (optional)",
     "valid": true
   },
@@ -17108,6 +17152,10 @@
     "valid": true
   },
   {
+    "text": "No learner is below this percentage.",
+    "valid": true
+  },
+  {
     "text": "No learners are assigned to this route for the trip date",
     "valid": true
   },
@@ -17716,6 +17764,10 @@
     "valid": true
   },
   {
+    "text": "No submitted sessions in this month.",
+    "valid": true
+  },
+  {
     "text": "No subscriptions yet.",
     "valid": true
   },
@@ -18284,6 +18336,10 @@
     "valid": true
   },
   {
+    "text": "OL",
+    "valid": true
+  },
+  {
     "text": "OTP",
     "valid": true
   },
@@ -18621,6 +18677,10 @@
   },
   {
     "text": "Only staff without a staff profile",
+    "valid": true
+  },
+  {
+    "text": "Only submitted or locked sessions count. Attended means present, late or remote.",
     "valid": true
   },
   {
@@ -19181,6 +19241,10 @@
   },
   {
     "text": "Owner: {name}",
+    "valid": true
+  },
+  {
+    "text": "P",
     "valid": true
   },
   {
@@ -20444,6 +20508,10 @@
     "valid": true
   },
   {
+    "text": "Print or save as PDF",
+    "valid": true
+  },
+  {
     "text": "Print pickup cards",
     "valid": true
   },
@@ -20993,6 +21061,10 @@
   },
   {
     "text": "Quote reference",
+    "valid": true
+  },
+  {
+    "text": "R",
     "valid": true
   },
   {
@@ -24520,6 +24592,10 @@
     "valid": true
   },
   {
+    "text": "Sessions to count",
+    "valid": true
+  },
+  {
     "text": "Set daily and weekly spending limits or block spending categories.",
     "valid": true
   },
@@ -24633,6 +24709,10 @@
   },
   {
     "text": "Short text",
+    "valid": true
+  },
+  {
+    "text": "Shortage list",
     "valid": true
   },
   {
@@ -31252,6 +31332,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# open session is not counted.} other {# open sessions are not counted.}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# outcome} other {# outcomes}}",
     "valid": true
   },
@@ -31421,6 +31505,10 @@
   },
   {
     "text": "{count, plural, one {# कालांश / सप्ताह} other {# कालांश / सप्ताह}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# खुला सत्र नहीं गिना गया।} other {# खुले सत्र नहीं गिने गए।}}",
     "valid": true
   },
   {
@@ -31661,6 +31749,10 @@
   },
   {
     "text": "{count, plural, one {# தலைப்பு} other {# தலைப்புகள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# திறந்த அமர்வு கணக்கிடப்படவில்லை.} other {# திறந்த அமர்வுகள் கணக்கிடப்படவில்லை.}}",
     "valid": true
   },
   {
@@ -34584,6 +34676,10 @@
     "valid": true
   },
   {
+    "text": "अ",
+    "valid": true
+  },
+  {
     "text": "अंक",
     "valid": true
   },
@@ -35189,6 +35285,10 @@
   },
   {
     "text": "अनिवार्य",
+    "valid": true
+  },
+  {
+    "text": "अनु",
     "valid": true
   },
   {
@@ -38732,6 +38832,10 @@
     "valid": true
   },
   {
+    "text": "इस प्रतिशत से कम",
+    "valid": true
+  },
+  {
     "text": "इस प्रमाण-पत्र को रद्द करने का कारण दर्ज करें।",
     "valid": true
   },
@@ -38845,6 +38949,10 @@
   },
   {
     "text": "इस महीने के AI क्रेडिट",
+    "valid": true
+  },
+  {
+    "text": "इस महीने कोई जमा सत्र नहीं है।",
     "valid": true
   },
   {
@@ -39332,6 +39440,10 @@
     "valid": true
   },
   {
+    "text": "उ",
+    "valid": true
+  },
+  {
     "text": "उच्च",
     "valid": true
   },
@@ -39713,6 +39825,14 @@
   },
   {
     "text": "उपस्थिति",
+    "valid": true
+  },
+  {
+    "text": "उपस्थिति का कागज़ तैयार है।",
+    "valid": true
+  },
+  {
+    "text": "उपस्थिति के कागज़ात",
     "valid": true
   },
   {
@@ -41012,6 +41132,10 @@
     "valid": true
   },
   {
+    "text": "कम उपस्थिति सूची",
+    "valid": true
+  },
+  {
     "text": "कम प्रभाव",
     "valid": true
   },
@@ -42228,6 +42352,10 @@
     "valid": true
   },
   {
+    "text": "केवल जमा या लॉक किए गए सत्र गिने जाते हैं। उपस्थित, देर से आए और दूरस्थ को हाज़िर माना जाता है।",
+    "valid": true
+  },
+  {
     "text": "केवल जहाँ:",
     "valid": true
   },
@@ -42917,6 +43045,10 @@
   },
   {
     "text": "कोई वर्ष स्तर नहीं। पाठ्यक्रम या बैच इनके बिना भी चल सकता है।",
+    "valid": true
+  },
+  {
+    "text": "कोई विद्यार्थी इस प्रतिशत से कम नहीं है।",
     "valid": true
   },
   {
@@ -44056,6 +44188,10 @@
     "valid": true
   },
   {
+    "text": "गिने जाने वाले सत्र",
+    "valid": true
+  },
+  {
     "text": "गीली",
     "valid": true
   },
@@ -44765,6 +44901,10 @@
   },
   {
     "text": "छिपाया गया: 5 से कम लोग",
+    "valid": true
+  },
+  {
+    "text": "छु",
     "valid": true
   },
   {
@@ -46700,6 +46840,10 @@
     "valid": true
   },
   {
+    "text": "दू",
+    "valid": true
+  },
+  {
     "text": "दूध",
     "valid": true
   },
@@ -46745,6 +46889,10 @@
   },
   {
     "text": "दूसरे वर्ष में कॉपी करें",
+    "valid": true
+  },
+  {
+    "text": "दे",
     "valid": true
   },
   {
@@ -51028,6 +51176,10 @@
     "valid": true
   },
   {
+    "text": "प्रिंट करें या PDF सहेजें",
+    "valid": true
+  },
+  {
     "text": "प्रिंट तैयार नहीं हुआ। अनुमति जाँचकर फिर प्रयास करें।",
     "valid": true
   },
@@ -53024,6 +53176,10 @@
     "valid": true
   },
   {
+    "text": "महीना",
+    "valid": true
+  },
+  {
     "text": "महीने की तारीख",
     "valid": true
   },
@@ -53501,6 +53657,10 @@
   },
   {
     "text": "मासिक कटौती विवरणी",
+    "valid": true
+  },
+  {
+    "text": "मासिक रजिस्टर",
     "valid": true
   },
   {
@@ -56761,6 +56921,10 @@
   },
   {
     "text": "विद्यार्थी का नामांकन करें",
+    "valid": true
+  },
+  {
+    "text": "विद्यार्थी कार्ड",
     "valid": true
   },
   {
@@ -62224,6 +62388,10 @@
     "valid": true
   },
   {
+    "text": "हाज़िर",
+    "valid": true
+  },
+  {
     "text": "हाज़िरी",
     "valid": true
   },
@@ -62477,6 +62645,10 @@
   },
   {
     "text": "அச்சிடு",
+    "valid": true
+  },
+  {
+    "text": "அச்சிடு அல்லது PDF ஆகச் சேமி",
     "valid": true
   },
   {
@@ -63049,6 +63221,10 @@
   },
   {
     "text": "அனாபிலாக்ஸிஸ்",
+    "valid": true
+  },
+  {
+    "text": "அனு",
     "valid": true
   },
   {
@@ -64960,6 +65136,10 @@
     "valid": true
   },
   {
+    "text": "இ",
+    "valid": true
+  },
+  {
     "text": "இங்கிருந்து அதிக விசாரணைகள் அனுப்பப்பட்டுள்ளன. பிறகு மீண்டும் முயற்சிக்கவும்.",
     "valid": true
   },
@@ -65960,6 +66140,14 @@
     "valid": true
   },
   {
+    "text": "இந்த சதவீதத்திற்குக் கீழ்",
+    "valid": true
+  },
+  {
+    "text": "இந்த சதவீதத்திற்குக் கீழ் எந்த மாணவரும் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்த சரிபார்ப்புப் பட்டியல் ஏன் பரிந்துரைக்கப்பட்டது",
     "valid": true
   },
@@ -66177,6 +66365,10 @@
   },
   {
     "text": "இந்த மாத AI வரவுகள்",
+    "valid": true
+  },
+  {
+    "text": "இந்த மாதம் சமர்ப்பித்த அமர்வுகள் இல்லை.",
     "valid": true
   },
   {
@@ -71752,6 +71944,10 @@
     "valid": true
   },
   {
+    "text": "கணக்கிட வேண்டிய அமர்வுகள்",
+    "valid": true
+  },
+  {
     "text": "கணக்கிடப்பட்டது",
     "valid": true
   },
@@ -74408,6 +74604,10 @@
     "valid": true
   },
   {
+    "text": "சமர்ப்பித்த அல்லது பூட்டிய அமர்வுகள் மட்டுமே கணக்கிடப்படும். வந்தவர், தாமதமாக வந்தவர், தொலைநிலையில் கலந்துகொண்டவர் வருகையாகக் கருதப்படுவர்.",
+    "valid": true
+  },
+  {
     "text": "சமர்ப்பித்த தேதி: {date}",
     "valid": true
   },
@@ -77028,6 +77228,10 @@
     "valid": true
   },
   {
+    "text": "தா",
+    "valid": true
+  },
+  {
     "text": "தாக்கல்கள் & வங்கிக் கோப்புகள்",
     "valid": true
   },
@@ -78177,6 +78381,10 @@
   },
   {
     "text": "தேவையில்லை",
+    "valid": true
+  },
+  {
+    "text": "தொ",
     "valid": true
   },
   {
@@ -85132,6 +85340,10 @@
     "valid": true
   },
   {
+    "text": "மாணவர் அட்டை",
+    "valid": true
+  },
+  {
     "text": "மாணவர் எண்",
     "valid": true
   },
@@ -85221,6 +85433,14 @@
   },
   {
     "text": "மாதந்தோறும் {rate}",
+    "valid": true
+  },
+  {
+    "text": "மாதப் பதிவேடு",
+    "valid": true
+  },
+  {
+    "text": "மாதம்",
     "valid": true
   },
   {
@@ -87192,6 +87412,10 @@
     "valid": true
   },
   {
+    "text": "வ",
+    "valid": true
+  },
+  {
     "text": "வகுப்பறை",
     "valid": true
   },
@@ -87756,6 +87980,14 @@
     "valid": true
   },
   {
+    "text": "வருகை ஆவணங்கள்",
+    "valid": true
+  },
+  {
+    "text": "வருகை ஆவணம் தயார்.",
+    "valid": true
+  },
+  {
     "text": "வருகை குறைந்துள்ளது",
     "valid": true
   },
@@ -87825,6 +88057,10 @@
   },
   {
     "text": "வருகைக் குறிகள்",
+    "valid": true
+  },
+  {
+    "text": "வருகைக் குறைவு பட்டியல்",
     "valid": true
   },
   {
@@ -88985,6 +89221,10 @@
   },
   {
     "text": "வாலெட்டைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "வி",
     "valid": true
   },
   {

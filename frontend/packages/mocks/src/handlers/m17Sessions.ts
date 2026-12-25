@@ -14,6 +14,7 @@ export function access(
   v: Viewer,
   id: string | null,
   denied: "forbidden" | "not_found" = "forbidden",
+  permission: string = guard.permission,
 ) {
   const today = new Date().toISOString().slice(0, 10);
   const staff = ofTenant(db.roleProfiles, v.tenantId).find(
@@ -26,7 +27,7 @@ export function access(
   );
   if (!staff) throw new ApiFailure("forbidden");
   const g = found(ofTenant(db.classGroups, v.tenantId).find((g) => g.id === id));
-  if (!allowedAt(v, guard.permission, g.institutionId, g.campusId)) throw new ApiFailure(denied);
+  if (!allowedAt(v, permission, g.institutionId, g.campusId)) throw new ApiFailure(denied);
   return { staff, g };
 }
 

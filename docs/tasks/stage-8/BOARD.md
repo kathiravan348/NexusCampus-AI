@@ -63,7 +63,7 @@
 | NEX-802 | Rooms and bell times (M16) | done | Codex | 787 | M16-001 |
 | NEX-803 | Timetable (M16): build, check clashes and publish | done | Codex | 791, 802 | M16-003 |
 | NEX-804 | Attendance (M17): create, submit and lock sessions — **SP** | done | Codex | 793, 803 | M17-001 |
-| NEX-805 | Attendance card, monthly register and shortage list (M17), Excel and PDF — **SP** | planned | → Claude | 800, 804 | M17-003 |
+| NEX-805 | Attendance card, monthly register and shortage list (M17), Excel and PDF — **SP** | done | Claude | 800, 804 | M17-003 |
 | NEX-806 | Fee setup (M18): fee heads, plans, instalments and concessions | draft | — | 789 | M18-001 |
 | NEX-807 | Fee work (M18): invoices, refunds and printed receipts — **SP** | draft | — | 793, 800, 806 | M18-001 |
 | NEX-808 | Financial year (M19): open, close, opening balances — **SP** | draft | — | 807 | M19-001 |

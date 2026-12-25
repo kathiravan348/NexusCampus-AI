@@ -241,6 +241,8 @@ While online, choose a **Class group** and **New session**. Pick a **Session dat
 3. To correct a mark, choose the new status and select **Save**. The roll call shows the most recent mark for each learner.
 4. Sync every device and check that everyone has a mark. Choose **Submit roll call** to stop edits, then **Lock session** to finalise. Both steps need a connection. Marks still queued on other devices will be rejected after submission.
 
+To print or download attendance, stay online, choose the **Class group** and go to **Attendance papers**. Pick a **Paper**: **Monthly register**, **Learner card** or **Shortage list** (learners below the percentage you enter). Pick the **Month**, then **Print or save as PDF** or **Download Excel**. Only submitted or locked sessions count; present, late and remote count as attended. The paper says how many sessions are still open. Notes are never included. You need the right to see learners.
+
 Open the session while connected to make its roster available offline. Offline marks show **Waiting to sync**. They sync when the connection returns with **Attendance** open. **Last synced** shows when the session list was last refreshed.
 
 Staff with viewing access can read attendance. Marking requires marking permission. **Submitted** and **Locked** sessions are read-only.

@@ -10,6 +10,7 @@ import { EmptyState, Select } from "@nexus/ui-core";
 import { useSearchParams } from "react-router";
 import { LastSynced } from "../../app/LastSynced";
 import { Forbidden } from "../../pages/Forbidden";
+import { AttendancePapers } from "./AttendancePapers";
 import { RollCall } from "./RollCall";
 import { SessionSetup } from "./SessionSetup";
 import { SessionList } from "./SessionList";
@@ -80,6 +81,13 @@ export function AttendancePage() {
               session={selected}
               canMark={me.data.permissions.includes("m17.attendance.mark")}
               writer={writer}
+            />
+          )}
+          {groupId && me.data.permissions.includes("m13.learner.read") && (
+            <AttendancePapers
+              key={"papers-" + groupId}
+              group={groupId}
+              sessions={sessions.data.items.filter((row) => row.classGroupId === groupId)}
             />
           )}
         </>

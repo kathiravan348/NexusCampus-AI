@@ -7131,6 +7131,118 @@
     "message": "Remote",
     "description": "Learner attending remotely."
   },
+  "m17.paper.title": {
+    "message": "Attendance papers",
+    "description": "Heading of the section that prints or exports attendance"
+  },
+  "m17.paper.kind": {
+    "message": "Paper",
+    "description": "Label of the choice between register, card and shortage list"
+  },
+  "m17.paper.register": {
+    "message": "Monthly register",
+    "description": "Kind of attendance paper: all learners, all sessions"
+  },
+  "m17.paper.card": {
+    "message": "Learner card",
+    "description": "Kind of attendance paper: one learner"
+  },
+  "m17.paper.shortage": {
+    "message": "Shortage list",
+    "description": "Kind of attendance paper: learners below a percentage"
+  },
+  "m17.paper.month": {
+    "message": "Month",
+    "description": "Label of the month field"
+  },
+  "m17.paper.mode": {
+    "message": "Sessions to count",
+    "description": "Label of the choice between daily, period and batch sessions"
+  },
+  "m17.paper.learner": {
+    "message": "Learner",
+    "description": "Label of the learner choice for a card"
+  },
+  "m17.paper.threshold": {
+    "message": "Below this percentage",
+    "description": "Label of the shortage limit in percent"
+  },
+  "m17.paper.print": {
+    "message": "Print or save as PDF",
+    "description": "Button that opens the print dialog"
+  },
+  "m17.paper.excel": {
+    "message": "Download Excel",
+    "description": "Button that downloads an Excel file"
+  },
+  "m17.paper.rule": {
+    "message": "Only submitted or locked sessions count. Attended means present, late or remote.",
+    "description": "How attendance is counted, on screen and on the paper"
+  },
+  "m17.paper.open": {
+    "message": "{count, plural, one {# open session is not counted.} other {# open sessions are not counted.}}",
+    "description": "Says how many sessions of the month are still open"
+  },
+  "m17.paper.empty": {
+    "message": "No submitted sessions in this month.",
+    "description": "Shown when there is nothing to print"
+  },
+  "m17.paper.none": {
+    "message": "No learner is below this percentage.",
+    "description": "Shown when the shortage list is empty"
+  },
+  "m17.paper.done": {
+    "message": "Attendance paper ready.",
+    "description": "Shown after printing or downloading"
+  },
+  "m17.paper.roll": {
+    "message": "Roll number",
+    "description": "Column heading"
+  },
+  "m17.paper.number": {
+    "message": "Learner number",
+    "description": "Column heading"
+  },
+  "m17.paper.date": {
+    "message": "Date",
+    "description": "Column heading"
+  },
+  "m17.paper.attended": {
+    "message": "Attended",
+    "description": "Column heading: sessions attended"
+  },
+  "m17.paper.counted": {
+    "message": "Sessions",
+    "description": "Column heading: sessions counted"
+  },
+  "m17.paper.percent": {
+    "message": "Percentage",
+    "description": "Column heading: attended out of counted"
+  },
+  "m17.paperCode.present": {
+    "message": "P",
+    "description": "Very short code for Present in a register cell"
+  },
+  "m17.paperCode.absent": {
+    "message": "A",
+    "description": "Very short code for Absent in a register cell"
+  },
+  "m17.paperCode.late": {
+    "message": "L",
+    "description": "Very short code for Late in a register cell"
+  },
+  "m17.paperCode.excused": {
+    "message": "E",
+    "description": "Very short code for Excused in a register cell"
+  },
+  "m17.paperCode.onLeave": {
+    "message": "OL",
+    "description": "Very short code for On leave in a register cell"
+  },
+  "m17.paperCode.remote": {
+    "message": "R",
+    "description": "Very short code for Remote in a register cell"
+  },
   "m17.permission.attendanceRead": {
     "message": "View attendance",
     "description": "Permission description: View attendance sessions and marks."

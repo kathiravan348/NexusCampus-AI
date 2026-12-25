@@ -151,3 +151,4 @@
 ```
 
 - NEX-804 · M17 session lifecycle in `m17/sessions.py`, migration 0168, `m17Sessions.ts` handlers and campus `m17/SessionSetup.tsx`.
+- NEX-805 · M17 monthly papers in `m17/papers.py`, `m17Papers.ts` handler, campus `m17/{AttendancePapers.tsx,paperTables.ts}`; `campus/src/app/xlsx.ts` makes a small Excel file in the browser for any screen.
