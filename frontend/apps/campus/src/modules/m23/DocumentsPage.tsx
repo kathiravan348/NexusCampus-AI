@@ -1,6 +1,6 @@
 import { IssuedDocumentKindSchema } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import { ApiRequestError, useIssuedDocuments, useMe } from "@nexus/services";
+import { ApiRequestError, useIssuedDocuments, useLearners, useMe } from "@nexus/services";
 import { Button, EmptyState, Select, Skeleton } from "@nexus/ui-core";
 import { useState } from "react";
 import { useSearchParams } from "react-router";
@@ -10,6 +10,8 @@ import { Forbidden } from "../../pages/Forbidden";
 import { useLearnerNames } from "../m18/InvoicesTab";
 import { DocumentList } from "./DocumentList";
 import { DocumentView } from "./DocumentView";
+import { IdCardsDialog } from "./IdCardsDialog";
+import { IssueDialog } from "./IssueDialog";
 
 export function DocumentsPage() {
   const t = useText();
@@ -19,13 +21,20 @@ export function DocumentsPage() {
   const names = useLearnerNames(true);
   const [learnerId, setLearnerId] = useState("");
   const [kind, setKind] = useState("");
+  const [open, setOpen] = useState<"issue" | "cards" | null>(null);
+  const directory = useLearners();
   const [params, setParams] = useSearchParams();
   const id = params.get("document");
   if ([me.error, documents.error].some((e) => e instanceof ApiRequestError && e.status === 403)) {
     return <Forbidden />;
   }
 
-  const staff = !!me.data?.permissions.includes("m23.documents.read");
+  const may = (permission: string) => !!me.data?.permissions.includes(permission);
+  const staff = may("m23.documents.read");
+  const canIssue = may("m23.documents.issue");
+  const canLearners = may("m13.learner.read");
+  const canStaff = may("m47.staff.read");
+  const everyone = directory.data?.items ?? [];
   const items = documents.data?.items ?? [];
   const learners = new Set(names.keys());
   for (const row of items) {
@@ -45,6 +54,25 @@ export function DocumentsPage() {
         <h1 className="text-page-title font-semibold text-text-primary">{t("m23.nav.title")}</h1>
         <p className="text-body text-text-secondary">{t("m23.page.intro")}</p>
         <LastSynced updatedAt={documents.dataUpdatedAt} />
+        {canIssue && id === null && (
+          <div className="flex flex-wrap gap-2 pt-2">
+            {canLearners && (
+              <Button className="min-h-11" disabled={!online} onClick={() => setOpen("issue")}>
+                {t("m23.issue.title")}
+              </Button>
+            )}
+            {(canLearners || canStaff) && (
+              <Button
+                className="min-h-11"
+                variant="secondary"
+                disabled={!online}
+                onClick={() => setOpen("cards")}
+              >
+                {t("m23.cards.title")}
+              </Button>
+            )}
+          </div>
+        )}
       </header>
       {(me.isError && !me.data) || (documents.isError && !documents.data) ? (
         <EmptyState
@@ -78,7 +106,8 @@ export function DocumentsPage() {
               key={selected.id}
               document={selected}
               showReason={staff}
-              canRevoke={me.data.permissions.includes("m23.documents.issue")}
+              canRevoke={canIssue}
+              canPrint={!staff || canLearners}
             />
           ) : (
             <EmptyState title={t("m23.view.unavailable")} />
@@ -128,6 +157,28 @@ export function DocumentsPage() {
             onOpen={openDocument}
           />
         </>
+      )}
+      {open === "issue" && (
+        <IssueDialog
+          learners={everyone}
+          names={names}
+          learnerId={learnerId}
+          online={online}
+          onClose={() => setOpen(null)}
+          onIssued={(documentId) => {
+            setOpen(null);
+            openDocument(documentId);
+          }}
+        />
+      )}
+      {open === "cards" && (
+        <IdCardsDialog
+          learners={everyone}
+          names={names}
+          canLearners={canLearners}
+          canStaff={canStaff}
+          onClose={() => setOpen(null)}
+        />
       )}
     </div>
   );

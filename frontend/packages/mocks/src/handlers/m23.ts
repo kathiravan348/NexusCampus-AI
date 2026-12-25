@@ -9,12 +9,16 @@ import { ApiFailure, entitled, failureResponse, ofTenant, readViewer } from "../
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
 import { familyLearnerIds, readLearnerFilter } from "./m18";
+import { m23IssueHandler } from "./m23Issue";
+import { m23PrintHandlers } from "./m23Prints";
 import { API_BASE, found, get, list } from "./route";
 
 const M = { module: "M23" } as const;
 const READ = "m23.documents.read";
 
 export const m23Handlers = [
+  m23IssueHandler,
+  ...m23PrintHandlers,
   get("/issued-documents", M, (ctx) => {
     const { viewer } = ctx;
     const family = viewer.permissions.has(READ) ? null : familyLearnerIds(viewer);

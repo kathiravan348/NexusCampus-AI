@@ -1,4 +1,4 @@
-import type { FinancialYear } from "@nexus/contracts";
+import type { CertificateContent, FinancialYear } from "@nexus/contracts";
 import * as F from "./fixtures";
 import { ALUMNI, ALUMNI_EVENTS, ENDOWMENT_FUNDS } from "./fixtures/alumni";
 import { APPEAL_DRAFTS, CAMPAIGNS, DONATIONS, DONOR_SEGMENTS } from "./fixtures/alumni-2";
@@ -183,6 +183,8 @@ function createDb() {
     revaluationRequests: clone(F.REVALUATION_REQUESTS),
     reportCards: clone(F.REPORT_CARDS),
     issuedDocuments: clone(F.ISSUED_DOCUMENTS),
+    /** Facts of the certificates made in this demo (NEX-814). */
+    certificateContents: [] as { documentId: string; content: CertificateContent }[],
     messageThreads: clone(F.MESSAGE_THREADS),
     threadMessages: clone(F.THREAD_MESSAGES),
     notices: clone(F.NOTICES),

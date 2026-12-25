@@ -1,0 +1,37 @@
+.certificate-paper table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+.certificate-paper th,
+.certificate-paper td {
+  border: 1px solid;
+  padding: 0.45rem 0.6rem;
+  text-align: start;
+  vertical-align: top;
+}
+.certificate-paper th {
+  inline-size: 35%;
+}
+.id-cards-paper ul {
+  display: grid;
+  grid-template-columns: repeat(2, 85.6mm);
+  gap: 4mm;
+}
+/* The size of a bank card, so it fits every holder. */
+.id-cards-paper li {
+  block-size: 54mm;
+  overflow: hidden;
+  break-inside: avoid;
+  border: 1px solid;
+  border-radius: 3mm;
+  padding: 3mm;
+  font-size: 0.75rem;
+}
+.id-cards-paper .id-card-photo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 25mm;
+  block-size: 32mm;
+  border: 1px dashed;
+}

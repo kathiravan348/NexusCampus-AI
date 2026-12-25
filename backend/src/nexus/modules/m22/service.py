@@ -136,7 +136,9 @@ async def document_page(
     total = await db.scalar(select(func.count()).select_from(query.subquery()))
     rows = (
         await db.scalars(
-            query.order_by(IssuedDocument.list_order, IssuedDocument.id).limit(page.page_size).offset(page.offset)
+            query.order_by(IssuedDocument.list_order.desc(), IssuedDocument.id)
+            .limit(page.page_size)
+            .offset(page.offset)
         )
     ).all()
     items = [stored(IssuedDocumentReadOut, await _document_view(row, cipher, family is None)) for row in rows]
