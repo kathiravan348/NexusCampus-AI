@@ -49,10 +49,10 @@
   margin: 3mm;
 }
 @media print {
-  body.printing-paper > :not([data-print-only]) {
+  body.printing-paper > :not([data-print-active]) {
     display: none !important;
   }
-  body.printing-paper > [data-print-only] {
+  body.printing-paper > [data-print-active] {
     display: block;
     background: Canvas;
     color: CanvasText;

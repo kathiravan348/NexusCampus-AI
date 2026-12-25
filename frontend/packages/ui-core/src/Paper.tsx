@@ -92,10 +92,12 @@ export async function printPaper(owner: HTMLElement) {
     document.body.classList.contains("printing-paper")
   )
     throw new Error("Print unavailable");
+  page.setAttribute("data-print-active", "");
   document.body.classList.add("printing-paper");
   try {
     window.print();
   } finally {
+    page.removeAttribute("data-print-active");
     document.body.classList.remove("printing-paper");
   }
 }

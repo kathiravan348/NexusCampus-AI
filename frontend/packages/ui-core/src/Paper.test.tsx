@@ -34,11 +34,13 @@ it("isolates the dialog and clears print state even when printing fails", async 
   );
   const print = vi.spyOn(window, "print").mockImplementation(() => {
     expect(document.body).toHaveClass("printing-paper");
+    expect(document.querySelectorAll("[data-print-active]")).toHaveLength(1);
     throw new Error("printer");
   });
   try {
     await expect(printPaper(view.container)).rejects.toThrow("printer");
     expect(document.body).not.toHaveClass("printing-paper");
+    expect(document.querySelector("[data-print-active]")).toBeNull();
     view.unmount();
     await expect(printPaper(view.container)).rejects.toThrow();
     expect(print).toHaveBeenCalledTimes(1);
