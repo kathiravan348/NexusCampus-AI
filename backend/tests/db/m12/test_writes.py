@@ -112,6 +112,7 @@ def test_intake(client: TestClient, kc: FakeKeycloak, intake: Engine, answer: st
             "action": "enrol",
             "classGroupId": "cg-796",
             "confirmed": True,
+            "expectedStatus": "accepted",
             "learnerNumber": "797A",
             "effectiveFrom": "2026-08-10",
         }
@@ -135,11 +136,19 @@ def test_intake(client: TestClient, kc: FakeKeycloak, intake: Engine, answer: st
                     "UPDATE enrolments SET status='completed',effective_to=effective_from WHERE class_group_id='cg-796'"
                 )
             )
-        cancel = {**reply, "action": "cancel", "classGroupId": "cg-796", "confirmed": True}
+        cancel = {
+            **reply,
+            "action": "cancel",
+            "classGroupId": "cg-796",
+            "confirmed": True,
+            "expectedStatus": "enrolled",
+        }
         assert client.post(place, json=cancel, headers=headers).status_code == 409
         with intake.begin() as db:
             db.execute(text("UPDATE enrolments SET status='active',effective_to=NULL WHERE class_group_id='cg-796'"))
         assert client.post(place, json={**cancel, "confirmed": False}, headers=headers).status_code == 400
+        stale = {**cancel, "expectedStatus": "accepted"}
+        assert client.post(place, json=stale, headers=headers).status_code == 409
         assert client.post(place, json=cancel, headers=headers).status_code == 200
         assert client.post(place, json=cancel, headers=headers).status_code == 409
         assert client.post(other, json=offer, headers=headers).status_code == 200

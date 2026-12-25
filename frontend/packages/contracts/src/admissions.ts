@@ -202,7 +202,12 @@ export const DecisionInputSchema = z.discriminatedUnion("action", [
   z.strictObject({ action: z.literal("offer"), classGroupId: IdSchema, expiresOn: IsoDateSchema }),
   z.strictObject({ action: z.enum(["accept", "decline", "expire"]), offerId: IdSchema }),
 ]);
-const placement = { offerId: IdSchema, classGroupId: IdSchema, confirmed: z.literal(true) };
+const placement = {
+  offerId: IdSchema,
+  classGroupId: IdSchema,
+  confirmed: z.literal(true),
+  expectedStatus: z.enum(["accepted", "enrolled"]),
+};
 export const PlacementInputSchema = z.discriminatedUnion("action", [
   z.strictObject({
     ...placement,

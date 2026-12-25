@@ -23,6 +23,7 @@ export function PlacementDialog({
   const online = useOnline();
   const form = useId();
   const [action, setAction] = useState<"enrol" | "cancel" | null>(null);
+  const [expectedStatus, expectStatus] = useState(row.status);
   const [confirmed, confirm] = useState(false);
   const save = useAdmissionWrite();
   function close() {
@@ -51,7 +52,10 @@ export function PlacementDialog({
             variant="secondary"
             size="sm"
             disabled={!online}
-            onClick={() => setAction("cancel")}
+            onClick={() => {
+              expectStatus(row.status);
+              setAction("cancel");
+            }}
           >
             {t("m12.place.cancel")}
           </Button>
@@ -85,6 +89,7 @@ export function PlacementDialog({
                 classGroupId: offer.classGroupId,
                 action,
                 confirmed,
+                expectedStatus: action === "enrol" ? "accepted" : expectedStatus,
                 ...Object.fromEntries(new FormData(event.currentTarget)),
               });
               if (result.success && online && !save.isPending)

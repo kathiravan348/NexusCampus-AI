@@ -119,7 +119,7 @@ async def place(auth: Authorized, identity: str, data: PlacementIn) -> str:
         raise not_found()
     if (
         offer.status != "accepted"
-        or app.status not in {"accepted", "enrolled"}
+        or app.status != data.expected_status
         or (data.action == "enrol" and app.status != "accepted")
     ):
         raise conflict("offerId", "Check placement status")

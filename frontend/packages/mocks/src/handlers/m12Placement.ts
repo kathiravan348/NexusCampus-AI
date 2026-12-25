@@ -31,7 +31,7 @@ export const placementRoute = writeRoute(
       throw new ApiFailure("not_found");
     if (
       offer.status !== "accepted" ||
-      !["accepted", "enrolled"].includes(app.status) ||
+      data.expectedStatus !== app.status ||
       (data.action === "enrol" && app.status !== "accepted")
     )
       throw new ApiFailure("conflict");

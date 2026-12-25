@@ -80,6 +80,7 @@ class PlacementIn(Contract):
     action: Literal["enrol", "cancel"]
     offer_id: Id
     class_group_id: Id
+    expected_status: Literal["accepted", "enrolled"]
     confirmed: StrictBool
     learner_number: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=40)] | None = None
     effective_from: date | None = None
