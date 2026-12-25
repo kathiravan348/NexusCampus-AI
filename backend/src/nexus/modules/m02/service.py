@@ -91,9 +91,9 @@ async def family_of(db: AsyncSession, person_id: str) -> set[str]:
     return {person_id, *rows.scalars()}
 
 
-def mask(person: dict[str, Any], auth: Authorized, family: set[str]) -> PersonOut:
-    """G-6: a minor's date of birth, phone and email are hidden unless restricted access or family."""
-    if person["is_minor"] and not (auth.grants.has(READ_RESTRICTED) or person["id"] in family):
+def mask(person: dict[str, Any], open_to: set[str]) -> PersonOut:
+    """G-6: a minor's date of birth, phone and email are hidden unless family, or restricted access at the place."""
+    if person["is_minor"] and person["id"] not in open_to:
         person = {**person, "date_of_birth": None, "phone": None, "email": None}
     return PersonOut.model_validate(person)
 

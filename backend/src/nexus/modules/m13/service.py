@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from pydantic import TypeAdapter, ValidationError
-from sqlalchemy import Select, select, text
+from sqlalchemy import Select, or_, select, text
 
 from nexus.core.errors import ApiError
 from nexus.core.fieldcrypto import FieldCipher
@@ -14,6 +14,7 @@ from nexus.modules.m02.service import audit, family_of, not_found
 from nexus.modules.m08.models import CustomFieldDefinition
 from nexus.modules.m13.models import Learner
 from nexus.modules.m13.schemas import CustomFields, HealthFlag, LearnerOut
+from nexus.modules.m15.places import learners_at
 
 _FLAGS: TypeAdapter[list[HealthFlag]] = TypeAdapter(list[HealthFlag])
 _PRIVATE_FIELDS: TypeAdapter[CustomFields] = TypeAdapter(CustomFields)
@@ -30,9 +31,11 @@ async def learner_access(auth: Authorized) -> LearnerAccess:
     db = auth.ctx.db
     person_id = await db.scalar(text("SELECT person_id FROM users WHERE id = :id"), {"id": auth.ctx.user_id})
     family = await family_of(db, person_id) if person_id is not None else set()
-    query = select(Learner)
-    if not auth.grants.has("m13.learner.read"):
-        query = query.where(Learner.person_id.in_(family))
+    own = Learner.person_id.in_(family)
+    if auth.grants.has("m13.learner.read"):
+        query = select(Learner).where(or_(own, Learner.id.in_(learners_at(auth, "m13.learner.read"))))
+    else:
+        query = select(Learner).where(own)
         if not await db.scalar(select(query.exists())):
             raise ApiError(403, "forbidden", "You do not have permission for this.")
     return LearnerAccess(auth, family, query)
@@ -48,7 +51,9 @@ async def learner_records(
     access: LearnerAccess, rows: Sequence[Learner], cipher: FieldCipher, target: str
 ) -> list[LearnerOut]:
     auth = access.auth
-    restricted = auth.grants.has("m13.learner.read_restricted")
+    # Health flags follow the place of their own right, which can be another place than the list's.
+    at = learners_at(auth, "m13.learner.read_restricted").where(Learner.id.in_([row.id for row in rows]))
+    restricted = set(await auth.ctx.db.scalars(at))
     sensitive_keys = set(
         await auth.ctx.db.scalars(
             select(CustomFieldDefinition.key).where(
@@ -62,7 +67,7 @@ async def learner_records(
         family = row.person_id in access.family
         flags: list[HealthFlag] = []
         custom = dict(row.custom_fields)
-        if restricted or family:
+        if row.id in restricted or family:
             protected_keys = sensitive_keys.intersection(custom)
             try:
                 if row.health_flags is not None:

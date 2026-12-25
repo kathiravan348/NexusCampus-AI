@@ -63,3 +63,38 @@ export function learnersAt(viewer: Viewer, permission: string): ReadonlySet<stri
       .map((row) => row.id),
   );
 }
+
+/** Admissions belong to the campus of the enquiry, or to the whole institution when none was chosen. */
+export function enquiriesAt(viewer: Viewer, permission: string): ReadonlySet<string> {
+  return new Set(
+    ofTenant(mockDb.enquiries, viewer.tenantId)
+      .filter((row) => allowedAt(viewer, permission, row.institutionId, row.campusId))
+      .map((row) => row.id),
+  );
+}
+
+export function applicationsAt(viewer: Viewer, permission: string): ReadonlySet<string> {
+  const enquiries = ofTenant(mockDb.enquiries, viewer.tenantId);
+  return new Set(
+    ofTenant(mockDb.applications, viewer.tenantId)
+      .filter((row) => {
+        const campus = enquiries.find((enquiry) => enquiry.id === row.enquiryId)?.campusId ?? null;
+        return allowedAt(viewer, permission, row.institutionId, campus);
+      })
+      .map((row) => row.id),
+  );
+}
+
+/** Attendance sessions of classes in reach; one without a class belongs to its whole institution. */
+export function sessionsAt(viewer: Viewer, permission: string): ReadonlySet<string> {
+  const classes = classesAt(viewer, permission);
+  return new Set(
+    ofTenant(mockDb.attendanceSessions, viewer.tenantId)
+      .filter((row) =>
+        row.classGroupId === null
+          ? allowedAt(viewer, permission, row.institutionId, null)
+          : classes.has(row.classGroupId),
+      )
+      .map((row) => row.id),
+  );
+}

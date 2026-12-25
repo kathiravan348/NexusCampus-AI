@@ -88,16 +88,18 @@ def admissions(test_db: DbUrls) -> Iterator[Engine]:
 
 def test_create_read_back_paging_and_audit(client: TestClient, kc: FakeKeycloak, admissions: Engine) -> None:
     sign_in(client, kc)
-    body = {**INPUT, "programId": "m12-program-b"}
+    # The right is for institution A only: an enquiry for a program of institution B is refused (NEX-880).
+    refused = client.post(API + "enquiries", json={**INPUT, "programId": "m12-program-b"}, headers=csrf(client))
+    assert refused.status_code == 400 and refused.json()["error"]["details"][0]["path"] == "programId"
+    body = {**INPUT, "programId": "m12-apply"}
     first = client.post(API + "enquiries", json=body, headers=csrf(client))
     assert first.status_code == 201, first.text
     row = first.json()
-    # Staff at institution A choosing a program at institution B: the enquiry belongs to B; assignee is the staff row.
     assert row == {
         **body,
         "id": row["id"],
         "tenantId": TENANT,
-        "institutionId": "m12-ins-b",
+        "institutionId": INSTITUTION,
         "assignedStaffProfileId": STAFF,
         "status": "new",
         "campaignCode": None,

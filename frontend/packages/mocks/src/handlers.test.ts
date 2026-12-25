@@ -34,7 +34,7 @@ import {
 } from "@nexus/contracts";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { z } from "zod";
-import { MOCK_HEADER, maskPerson, readViewer } from "./context";
+import { MOCK_HEADER } from "./context";
 import { mockDb, resetMockDb } from "./db";
 import { CAMPUS, INSTITUTION, PERSON, TENANT, USER } from "./fixtures";
 import {
@@ -260,14 +260,10 @@ describe("minor masking (G-6)", () => {
     );
   });
 
-  it("shows minors unmasked with the restricted-data permission", () => {
-    const viewer = readViewer(
-      new Request(BASE, {
-        headers: { [MOCK_HEADER.tenant]: TENANT.littleSteps, [MOCK_HEADER.user]: USER.lsPriya },
-      }),
-    );
-    const person = mockDb.people.find((p) => p.id === PERSON.lsRohan);
-    expect(person && maskPerson(person, viewer).dateOfBirth).not.toBeNull();
+  it("shows minors unmasked with the restricted-data permission", async () => {
+    const priya = { tenant: TENANT.littleSteps, user: USER.lsPriya };
+    const page = pageSchema(PersonSchema).parse(await (await call("/people", priya)).json());
+    expect(rohan(page.items)?.dateOfBirth).not.toBeNull();
   });
 });
 

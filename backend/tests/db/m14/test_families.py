@@ -104,8 +104,8 @@ def test_tenant_scope_and_disclosure(client: TestClient, kc: FakeKeycloak, famil
     sign_in(client, kc)
     before = event_count(families)
     houses = client.get(BASE + "households").json()
-    assert [r["id"] for r in houses["items"]] == ["m13-a", "m13-b", "m14-unlinked"]
-    assert houses["items"][-1]["address"] is None
+    # A household without a learner record has no place, so nobody reaches it.
+    assert [r["id"] for r in houses["items"]] == ["m13-a", "m13-b"]
     house = houses["items"][0]
     assert set(house) == {
         "id",

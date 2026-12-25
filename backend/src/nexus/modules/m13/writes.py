@@ -188,7 +188,11 @@ async def update_learner(auth: Authorized, learner_id: str, data: LearnerUpdateI
     if data.campus_id != learner.campus_id:
         await _check_campus(auth, institution.id, data.campus_id)
     sent = {column for column in CONTACT if column in data.model_fields_set}
-    if sent and person.is_minor and not auth.grants.has(READ_RESTRICTED):
+    if (
+        sent
+        and person.is_minor
+        and not await allowed_at(auth, READ_RESTRICTED, learner.institution_id, learner.campus_id)
+    ):
         raise invalid(CONTACT[min(sent)], "You may not see or change this field of a child")
     if "date_of_birth" in sent and data.date_of_birth is None:
         raise invalid("dateOfBirth", "The date of birth is needed")

@@ -25,6 +25,7 @@ import { hiddenFrom } from "./live";
 import { m18BillingHandlers } from "./m18Billing";
 import { m18RefundHandlers, paymentSplits, receiptHandler } from "./m18Refunds";
 import { activeStaffId, m18SetupHandlers } from "./m18Setup";
+import { learnersAt } from "./places";
 import { API_BASE, found, get, list, param, type RouteContext } from "./route";
 
 const M = { module: "M18" } as const;
@@ -67,66 +68,84 @@ export function familyLearnerIds(viewer: Viewer): ReadonlySet<string> {
   return new Set([...ids].filter((id) => !hidden.has(learnerPlace(id))));
 }
 
-export function readLearnerFilter(ctx: RouteContext, family: ReadonlySet<string> | null) {
+export function readLearnerFilter(ctx: RouteContext, reach: ReadonlySet<string>) {
   const learnerId = param(ctx.url, "learnerId");
   if (learnerId !== null) {
-    found(
-      ofTenant(mockDb.learners, ctx.viewer.tenantId).find(
-        (row) => row.id === learnerId && (family === null || family.has(row.id)),
-      ),
-    );
+    found(reach.has(learnerId) ? learnerId : undefined);
   }
   return learnerId;
+}
+
+/** Learners whose fees the viewer may see: at the places of the right, or the own family. */
+const reachOf = (viewer: Viewer) =>
+  viewer.permissions.has(READ) ? learnersAt(viewer, READ) : familyLearnerIds(viewer);
+
+/** Payments of which every invoice is in reach: a combined one shows its total and all invoice ids. */
+function paymentsWithin(viewer: Viewer) {
+  const reach = reachOf(viewer);
+  const invoices = new Set(
+    ofTenant(mockDb.feeInvoices, viewer.tenantId)
+      .filter((row) => reach.has(row.learnerId))
+      .map((row) => row.id),
+  );
+  const payments = ofTenant(mockDb.feePayments, viewer.tenantId).filter((row) =>
+    row.invoiceIds.every((id) => invoices.has(id)),
+  );
+  return { invoices, payments };
 }
 
 export const m18Handlers = [
   ...m18SetupHandlers,
   ...m18BillingHandlers,
   ...m18RefundHandlers,
-  receiptHandler((viewer) => (viewer.permissions.has(READ) ? null : familyLearnerIds(viewer))),
+  receiptHandler(reachOf, (viewer) => viewer.permissions.has(READ)),
   get("/fee-heads", staff, (ctx) =>
     list(ctx, ofTenant(mockDb.feeHeads, ctx.viewer.tenantId), pageSchema(FeeHeadSchema)),
   ),
   get("/fee-plans", staff, (ctx) =>
     list(ctx, ofTenant(mockDb.feePlans, ctx.viewer.tenantId), pageSchema(FeePlanSchema)),
   ),
-  get("/concessions", staff, (ctx) =>
-    list(ctx, ofTenant(mockDb.concessions, ctx.viewer.tenantId), pageSchema(ConcessionSchema)),
-  ),
+  get("/concessions", staff, (ctx) => {
+    const reach = reachOf(ctx.viewer);
+    const rows = ofTenant(mockDb.concessions, ctx.viewer.tenantId);
+    return list(
+      ctx,
+      rows.filter((row) => reach.has(row.learnerId)),
+      pageSchema(ConcessionSchema),
+    );
+  }),
   get("/fee-invoices", M, (ctx) => {
     const { viewer } = ctx;
-    const family = viewer.permissions.has(READ) ? null : familyLearnerIds(viewer);
-    const learnerId = readLearnerFilter(ctx, family);
+    const reach = reachOf(viewer);
+    const learnerId = readLearnerFilter(ctx, reach);
     const status = param(ctx.url, "status");
     const invoices = ofTenant(mockDb.feeInvoices, viewer.tenantId).filter(
       (row) =>
-        (family === null || family.has(row.learnerId)) &&
+        reach.has(row.learnerId) &&
         (learnerId === null || row.learnerId === learnerId) &&
         (status === null || row.status === status),
     );
     return list(ctx, invoices, pageSchema(FeeInvoiceSchema));
   }),
   get("/fee-payments", M, (ctx) => {
-    const { viewer } = ctx;
-    const family = viewer.permissions.has(READ) ? null : familyLearnerIds(viewer);
+    const { invoices, payments } = paymentsWithin(ctx.viewer);
     const invoiceId = param(ctx.url, "invoiceId");
-    const invoiceIds = new Set(
-      ofTenant(mockDb.feeInvoices, viewer.tenantId)
-        .filter((row) => family === null || family.has(row.learnerId))
-        .map((row) => row.id),
+    if (invoiceId !== null) found(invoices.has(invoiceId) ? invoiceId : undefined);
+    return list(
+      ctx,
+      payments.filter((row) => invoiceId === null || row.invoiceIds.includes(invoiceId)),
+      pageSchema(FeePaymentSchema),
     );
-    if (invoiceId !== null) found(invoiceIds.has(invoiceId) ? invoiceId : undefined);
-    const payments = ofTenant(mockDb.feePayments, viewer.tenantId).filter(
-      (row) =>
-        // A combined payment exposes its total and every invoice ID.
-        row.invoiceIds.every((id) => invoiceIds.has(id)) &&
-        (invoiceId === null || row.invoiceIds.includes(invoiceId)),
-    );
-    return list(ctx, payments, pageSchema(FeePaymentSchema));
   }),
-  get("/fee-refunds", staff, (ctx) =>
-    list(ctx, ofTenant(mockDb.feeRefunds, ctx.viewer.tenantId), pageSchema(FeeRefundSchema)),
-  ),
+  get("/fee-refunds", staff, (ctx) => {
+    const payments = new Set(paymentsWithin(ctx.viewer).payments.map((row) => row.id));
+    const refunds = ofTenant(mockDb.feeRefunds, ctx.viewer.tenantId);
+    return list(
+      ctx,
+      refunds.filter((row) => payments.has(row.paymentId)),
+      pageSchema(FeeRefundSchema),
+    );
+  }),
   http.post(`*${API_BASE}/fee-payments`, async ({ request }) => {
     const early = await applyScenario(readScenario(request));
     if (early) return early;
@@ -164,9 +183,14 @@ export const m18Handlers = [
 
       const tenantInvoices = ofTenant(mockDb.feeInvoices, tenantId);
       const invoices: FeeInvoice[] = [];
+      const reach = learnersAt(viewer, MANAGE);
       for (const invoiceId of input.invoiceIds) {
         const invoice = tenantInvoices.find((row) => row.id === invoiceId);
-        if (!invoice || (invoice.status !== "issued" && invoice.status !== "part_paid")) {
+        if (
+          !invoice ||
+          !reach.has(invoice.learnerId) ||
+          (invoice.status !== "issued" && invoice.status !== "part_paid")
+        ) {
           throw new ApiFailure("invalid_request", [
             { path: "invoiceIds", message: "Invoice is not open for payment" },
           ]);

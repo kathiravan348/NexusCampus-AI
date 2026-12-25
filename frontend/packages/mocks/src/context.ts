@@ -165,12 +165,11 @@ export function familyOf(viewer: Viewer): Set<string> {
 export const READ_RESTRICTED = "m02.person.read_restricted";
 
 /**
- * Minors' date of birth, phone and email become `null` unless the viewer has the restricted-data
- * permission, is the person, or is their linked guardian (G-6).
+ * Minors' date of birth, phone and email become `null` unless the person is in `openTo`: the viewer's
+ * own family, and people at the places of the restricted-data permission (G-6, NEX-880).
  */
-export function maskPerson(person: Person, viewer: Viewer): Person {
-  if (!person.isMinor) return person;
-  if (viewer.permissions.has(READ_RESTRICTED) || familyOf(viewer).has(person.id)) return person;
+export function maskPerson(person: Person, openTo: ReadonlySet<string>): Person {
+  if (!person.isMinor || openTo.has(person.id)) return person;
   return { ...person, dateOfBirth: null, phone: null, email: null };
 }
 

@@ -1,4 +1,4 @@
-# Stage 8 security review (NEX-820)
+# Stage 8 security review (NEX-820, NEX-880)
 
 > 2026-12-25. Covers the writes and papers of the first school year (M01, M02, M09, M12–M23, M47, M54, M74, M86), the
 > launch checklist (P15), the first institution of an installation, migrations `0155`–`0177` and `c0023`. Written and
@@ -31,11 +31,17 @@
 1. **Marks, exams and report cards of other places.** Staff with a right at one campus or class could list assessments, marks,
    hall tickets, report cards and documents of the whole institution, and revoke a document elsewhere. All M20–M23 lists now
    follow the place of the right. Proof: `db/first_year/test_places.py`.
-2. **Invitations without an e-mail** looked sent. The screen now says so (`test_keycloak_invitation.py`).
+2. **Admissions, learners, families, attendance, fees and people of other places** (NEX-880, D329): the same gap in M12, M13,
+   M14, M17, M18 and the people and account lists. Health flags, court notes, attendance notes and hidden details of
+   minors showed when the right was held anywhere; they now follow the learner's place. Recording a payment and creating
+   an enquiry had no place check. Proof: `db/first_year/test_staff_lists.py`.
+3. **Invitations without an e-mail** looked sent. The screen now says so (`test_keycloak_invitation.py`).
 
 ## 4. Still open
 
-- **Staff lists of M12, M13, M14, M17 and M18** (admissions, learners, families, attendance, fees) check the right, not the
-  place: a teacher of one campus can list learners of another campus of the same institution. This is older than Stage 8;
-  writes and papers are limited. Other institutions on the platform are never visible (row security).
+- **Staff lists of the modules from Stages 4 to 7** (M24 and M30 to M91, except M86) have no such place check. Staff with the
+  right of such a module at one campus can list its records of the whole customer. The most sensitive are health (M61), wellbeing and safeguarding (M62), inclusion
+  (M38) and early warning (M46). Families see only their own. Other customers are never visible (row security).
+- A teacher whose role is for one class only can read the roll of that class but not take it (`403`): the write checks the
+  campus. Give the role for the campus until this is changed.
 - No outside penetration test was done.

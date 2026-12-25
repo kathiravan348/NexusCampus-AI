@@ -15,6 +15,7 @@ from nexus.core.permissions import Authorized, require
 from nexus.modules.m01.models import Institution
 from nexus.modules.m12 import placements, writes
 from nexus.modules.m12.models import AdmissionOffer, Enquiry, EnquiryForm, WaitlistEntry
+from nexus.modules.m12.places import applications_at, enquiries_at
 from nexus.modules.m12.schemas import (
     AdmissionOfferOut,
     ApplicationOut,
@@ -27,12 +28,12 @@ from nexus.modules.m12.schemas import (
     PlacementIn,
     WaitlistEntryOut,
 )
-from nexus.modules.m12.service import application_page, create_enquiry
+from nexus.modules.m12.service import READ, application_page, create_enquiry
 from nexus.modules.m15.service import read_page
 from nexus.modules.m83.keys import cipher_of
 
 router = APIRouter(prefix="/api/v1", tags=["m12 admissions"])
-Reader = Annotated[Authorized, Depends(require("m12.admissions.read", "M12"), scope="function")]
+Reader = Annotated[Authorized, Depends(require(READ, "M12"), scope="function")]
 Manager = Annotated[Authorized, Depends(require("m12.admissions.manage", "M12"), scope="function")]
 Paging = Annotated[PageQuery, Depends(page_query)]
 Cipher = Annotated[FieldCipher, Depends(cipher_of)]
@@ -59,7 +60,8 @@ async def placement(auth: Officer, application_id: str, body: Raw) -> dict[str, 
 
 @router.get("/enquiries")
 async def enquiries(auth: Reader, page: Paging, status: str | None = None) -> Page[EnquiryOut]:
-    query = select(Enquiry).order_by(Enquiry.list_order, Enquiry.id)
+    here = Enquiry.id.in_(enquiries_at(auth, READ))
+    query = select(Enquiry).where(here).order_by(Enquiry.list_order, Enquiry.id)
     status = (status or "").strip()
     if status:
         if status not in get_args(EnquiryStatus):
@@ -75,13 +77,15 @@ async def applications(auth: Reader, page: Paging, cipher: Cipher) -> Page[Appli
 
 @router.get("/admission-offers")
 async def admission_offers(auth: Reader, page: Paging) -> Page[AdmissionOfferOut]:
-    query = select(AdmissionOffer).order_by(AdmissionOffer.list_order, AdmissionOffer.id)
+    here = AdmissionOffer.application_id.in_(applications_at(auth, READ))
+    query = select(AdmissionOffer).where(here).order_by(AdmissionOffer.list_order, AdmissionOffer.id)
     return await read_page(auth.ctx.db, query, AdmissionOfferOut, page)
 
 
 @router.get("/waitlist")
 async def waitlist(auth: Reader, page: Paging) -> Page[WaitlistEntryOut]:
-    query = select(WaitlistEntry).order_by(WaitlistEntry.list_order, WaitlistEntry.id)
+    here = WaitlistEntry.application_id.in_(applications_at(auth, READ))
+    query = select(WaitlistEntry).where(here).order_by(WaitlistEntry.list_order, WaitlistEntry.id)
     return await read_page(auth.ctx.db, query, WaitlistEntryOut, page)
 
 

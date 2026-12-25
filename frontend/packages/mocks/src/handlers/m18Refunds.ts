@@ -8,6 +8,7 @@ import { ApiFailure, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { invalid, own, upsert } from "./m15Writes";
 import { activeStaffId, clash, MANAGE, manages } from "./m18Setup";
+import { learnersAt } from "./places";
 import { found, get } from "./route";
 import { appendAudit, json, newId, readBody, writeRoute } from "./write";
 
@@ -98,20 +99,24 @@ export const m18RefundHandlers = [
 ];
 
 /** The receipt of one payment; `familyOf` is the family rule that the fee lists use. */
-export const receiptHandler = (familyOf: (viewer: Viewer) => ReadonlySet<string> | null) =>
+export const receiptHandler = (
+  reachOf: (viewer: Viewer) => ReadonlySet<string>,
+  isReader: (viewer: Viewer) => boolean,
+) =>
   get("/fee-payments/:id/receipt", { module: "M18" }, async ({ viewer, params }) => {
-    const family = familyOf(viewer);
+    const reach = reachOf(viewer);
     const payment = own(mockDb.feePayments, viewer, params["id"]);
     const rows = payment.invoiceIds.map((id) => ({
       invoice: found(mockDb.feeInvoices.find((row) => row.id === id)),
       learner: found(learnerOf(id)),
     }));
-    if (family && rows.some(({ learner }) => !family.has(learner.id))) {
+    if (rows.some(({ learner }) => !reach.has(learner.id))) {
       throw new ApiFailure("not_found");
     }
     if (payment.status !== "succeeded") clash("status", "Only a received payment has a receipt");
     const split = paymentSplits.get(payment.id);
-    const named = family !== null || viewer.permissions.has("m13.learner.read");
+    const names = learnersAt(viewer, "m13.learner.read");
+    const named = !isReader(viewer) || rows.every(({ learner }) => names.has(learner.id));
     const place = rows[0]!.learner.institutionId;
     await appendAudit(viewer, {
       module: "M18",

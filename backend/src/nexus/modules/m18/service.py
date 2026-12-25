@@ -5,7 +5,7 @@ from typing import Any
 
 from pydantic import BaseModel, ValidationError
 from pydantic.alias_generators import to_camel
-from sqlalchemy import Integer, cast, func, insert, or_, select, text, update
+from sqlalchemy import Integer, Select, cast, func, insert, or_, select, text, update
 from sqlalchemy.exc import StatementError
 
 from nexus.core.audit import AuditInput, changes, record_audit
@@ -19,7 +19,9 @@ from nexus.modules.m01.live import hidden_from
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m02.service import family_of
 from nexus.modules.m13.models import Learner
+from nexus.modules.m15.places import learners_at
 from nexus.modules.m18.models import Concession, FeeInvoice, FeePayment, FeePaymentAllocation, FeeRefund
+from nexus.modules.m18.places import payments_within
 from nexus.modules.m18.schemas import FeeInvoiceOut, FeePaymentIn, FeePaymentOut
 
 READ, MANAGE = "m18.fees.read", "m18.fees.manage"
@@ -81,19 +83,19 @@ async def _page[Out: BaseModel](
     return Page.of([stored(schema, row) for row in rows], total or 0, page)
 
 
+async def _learners(auth: Authorized) -> Select[str]:
+    """Learners whose fees the reader may see: at the places of the right, or the own family."""
+    family = await family_learner_ids(auth)
+    return learners_at(auth, READ) if family is None else select(Learner.id).where(Learner.id.in_(family))
+
+
 async def invoice_page(
     auth: Authorized, page: PageQuery, learner_id: str | None, status: str | None
 ) -> Page[FeeInvoiceOut]:
-    family = await family_learner_ids(auth)
-    db = auth.ctx.db
-    if learner_id is not None and (
-        (family is not None and learner_id not in family)
-        or await db.scalar(select(Learner.id).where(Learner.id == learner_id)) is None
-    ):
+    here = await _learners(auth)
+    if learner_id is not None and await auth.ctx.db.scalar(here.where(Learner.id == learner_id)) is None:
         raise not_found()
-    query = select(FeeInvoice)
-    if family is not None:
-        query = query.where(FeeInvoice.learner_id.in_(family))
+    query = select(FeeInvoice).where(FeeInvoice.learner_id.in_(here))
     if learner_id is not None:
         query = query.where(FeeInvoice.learner_id == learner_id)
     if status is not None:
@@ -102,17 +104,10 @@ async def invoice_page(
 
 
 async def payment_page(auth: Authorized, page: PageQuery, invoice_id: str | None) -> Page[FeePaymentOut]:
-    family = await family_learner_ids(auth)
-    db = auth.ctx.db
-    visible = select(FeeInvoice.id)
-    if family is not None:
-        visible = visible.where(FeeInvoice.learner_id.in_(family))
-    if invoice_id is not None and await db.scalar(visible.where(FeeInvoice.id == invoice_id)) is None:
+    visible = select(FeeInvoice.id).where(FeeInvoice.learner_id.in_(await _learners(auth)))
+    if invoice_id is not None and await auth.ctx.db.scalar(visible.where(FeeInvoice.id == invoice_id)) is None:
         raise not_found()
-    query = select(FeePayment)
-    if family is not None:
-        # A combined payment shows its total and every invoice id, so all of them must be visible.
-        query = query.where(FeePayment.invoice_ids.contained_by(list(await db.scalars(visible))))
+    query = select(FeePayment).where(FeePayment.id.in_(payments_within(visible)))
     if invoice_id is not None:
         query = query.where(FeePayment.invoice_ids.any_() == invoice_id)
     return await _page(auth, query, (FeePayment.list_order, FeePayment.id), page, FeePaymentOut)
@@ -138,9 +133,16 @@ async def reason_page[Out: BaseModel](
 ) -> Page[Out]:
     """Concessions or refunds: reasons decrypted for `m18.fees.read`, one sensitive-read event per page (E-3)."""
     db = auth.ctx.db
-    total = await db.scalar(select(func.count()).select_from(model))
+    here = learners_at(auth, READ)
+    query: Select[Any]
+    if model is Concession:
+        query = select(Concession).where(Concession.learner_id.in_(here))
+    else:
+        invoices = select(FeeInvoice.id).where(FeeInvoice.learner_id.in_(here))
+        query = select(FeeRefund).where(FeeRefund.payment_id.in_(payments_within(invoices)))
+    total = await db.scalar(select(func.count()).select_from(query.subquery()))
     rows = (
-        await db.scalars(select(model).order_by(model.list_order, model.id).limit(page.page_size).offset(page.offset))
+        await db.scalars(query.order_by(model.list_order, model.id).limit(page.page_size).offset(page.offset))
     ).all()
     field = f"{model.__tablename__}.reason"
     items = []
@@ -215,7 +217,10 @@ async def record_payment(auth: Authorized, data: FeePaymentIn) -> FeePaymentOut:
     locked = {
         row.id: row
         for row in await db.scalars(
-            select(FeeInvoice).where(FeeInvoice.id.in_(data.invoice_ids)).order_by(FeeInvoice.id).with_for_update()
+            select(FeeInvoice)
+            .where(FeeInvoice.id.in_(data.invoice_ids), FeeInvoice.learner_id.in_(learners_at(auth, MANAGE)))
+            .order_by(FeeInvoice.id)
+            .with_for_update()
         )
     }
     invoices: list[FeeInvoice] = []
