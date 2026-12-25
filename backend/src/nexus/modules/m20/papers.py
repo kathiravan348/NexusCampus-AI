@@ -1,4 +1,4 @@
-"""Gradebook papers (NEX-811): a blank mark sheet, the marks of a subject, the results of a class (D238, D239).
+"""Gradebook papers (NEX-811): a blank mark sheet, the marks of a subject, the results of a class (D319, D320).
 
 The caller reads marks and learners at the place of the class. Remarks and rubric scores are never read.
 """

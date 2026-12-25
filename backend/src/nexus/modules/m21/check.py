@@ -1,4 +1,4 @@
-"""What still stops an exam from being final (NEX-812, D240), as `m21Check.ts`.
+"""What still stops an exam from being final (NEX-812, D321), as `m21Check.ts`.
 
 Approved extra time (M38) makes a learner finish later. It counts against the learner's next paper and against the room.
 Only the latest end per paper leaves this module, never who has extra time.

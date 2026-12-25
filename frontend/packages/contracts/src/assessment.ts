@@ -221,7 +221,7 @@ export const WeightsSaveInputSchema = z.strictObject({
 });
 export type WeightsSaveInput = z.infer<typeof WeightsSaveInputSchema>;
 
-/** `percent` is null when nothing counts yet; `incomplete` when a paper has neither a mark nor an absence (D238). */
+/** `percent` is null when nothing counts yet; `incomplete` when a paper has neither a mark nor an absence (D319). */
 export const SubjectResultSchema = z.strictObject({
   percent: PercentSchema.nullable(),
   grade: z.string().nullable(),

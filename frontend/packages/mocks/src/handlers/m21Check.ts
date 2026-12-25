@@ -3,7 +3,7 @@ import { ofTenant } from "../context";
 import { mockDb } from "../db";
 import { found } from "./route";
 
-/* What still stops an exam from being final (D240), as `m21/check.py`. */
+/* What still stops an exam from being final (D321), as `m21/check.py`. */
 
 const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
 const LAST_MINUTE = 24 * 60 - 1;

@@ -2,7 +2,7 @@ import type { Assessment, GradeBand, SubjectOffering, SubjectResult } from "@nex
 import { mockDb } from "../db";
 import { rosterFor } from "./m20Roster";
 
-/* Results of one subject of a class (D238), as `m20/results.py`. */
+/* Results of one subject of a class (D319), as `m20/results.py`. */
 
 export type CellState = "marked" | "absent" | "unmarked" | "not_enrolled";
 export interface Cell {

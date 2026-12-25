@@ -1,4 +1,4 @@
-"""Results of one subject of a class (D238), as `m20Results.ts`.
+"""Results of one subject of a class (D319), as `m20Results.ts`.
 
 Weighted mean of percentages. A draft does not count. Absent counts as 0. An unmarked paper is left out and makes the
 result incomplete. Work that was due before the learner joined the class, and has no mark, is left out.
