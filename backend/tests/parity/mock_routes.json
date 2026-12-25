@@ -1262,6 +1262,11 @@
   {
     "module": "M52",
     "method": "GET",
+    "path": "/transport-trips/{id}/clearance"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
     "path": "/transport-trips/{id}/duty"
   },
   {
@@ -1313,6 +1318,11 @@
     "module": "M52",
     "method": "POST",
     "path": "/bus-duty-scans"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/bus-inspections"
   },
   {
     "module": "M52",

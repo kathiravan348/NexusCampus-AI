@@ -113,6 +113,7 @@ export function mine(viewer: Viewer, trip: TransportTrip) {
     id: trip.id,
     date: trip.date,
     route: route.name,
+    completed: trip.status === "completed",
     running: trip.status === "running",
     riders,
   };
@@ -143,7 +144,7 @@ export const dutyHandlers = [
       if (
         trip.tenantId !== ctx.viewer.tenantId ||
         trip.date !== tenantDate(ctx.viewer.tenantId) ||
-        !["scheduled", "running"].includes(trip.status)
+        !["scheduled", "running", "completed"].includes(trip.status)
       )
         return [];
       return mine(ctx.viewer, trip) ?? [];

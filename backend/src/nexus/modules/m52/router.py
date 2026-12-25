@@ -1,5 +1,6 @@
 """M52 transport read routes."""
 
+from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query
@@ -9,7 +10,7 @@ from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m47.service import not_found, read_page
 from nexus.modules.m52 import alerts as delay_alerts
-from nexus.modules.m52 import crew, duties, leaders, service
+from nexus.modules.m52 import clearance, crew, duties, leaders, service
 from nexus.modules.m52.models import (
     BoardingScan,
     DelayAlert,
@@ -223,3 +224,13 @@ async def leader_review(
 @router.get("/bus-crew-reports")
 async def reports(auth: StaffManage, page: Paging) -> Page[crew.Alert]:
     return await crew.inbox(auth, page)
+
+
+@router.get("/transport-trips/{trip_id}/clearance")
+async def clearance_status(
+    auth: Annotated[Authorized, Depends(require(duties.TAKE, "M52"), scope="function")], trip_id: str
+) -> clearance.Summary:
+    trip = await auth.ctx.db.get(TransportTrip, trip_id)
+    if not trip:
+        raise not_found()
+    return await clearance.check(auth, trip, datetime.now(UTC))

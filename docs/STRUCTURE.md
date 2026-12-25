@@ -166,3 +166,5 @@ M52 trip scheduling (NEX-822) connects `frontend/apps/campus/src/modules/m52/Dai
 M52 assigned staff lists (NEX-823) use backend `m52/duties.py`, `bus-duty.ts` contracts and the Campus `BusDutyDialog` and `BusRoster`.
 M52 provisional lists (NEX-824) connect leaders.py and leader_models.py to m52-leaders.ts, LeaderSetup and LeaderRoster.
 M52 crew reports use crew.py, bus-crew.ts, m52-crew.ts and CrewChecklist.tsx (NEX-825).
+
+NEX-826 — m52/clearance.py and TripClearance.tsx handle inspection. M17 RollCall uses m52-clearance.ts for roster-scoped arrival suggestions.

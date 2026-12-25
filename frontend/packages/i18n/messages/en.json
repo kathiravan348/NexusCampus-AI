@@ -25911,6 +25911,38 @@
     "message": "Unchecked items report a defect. Do not depart with a defect.",
     "description": "Bus crew checklist and dispatch: Unchecked items report a defect. Do not depart with a defect."
   },
+  "m52.clear.remaining": {
+    "message": "Still on board",
+    "description": "Transport: Still on board"
+  },
+  "m52.clear.confirm": {
+    "message": "I inspected the bus and it is empty",
+    "description": "Transport: I inspected the bus and it is empty"
+  },
+  "m52.clear.done": {
+    "message": "Empty bus confirmed",
+    "description": "Transport: Empty bus confirmed"
+  },
+  "m52.clear.waiting": {
+    "message": "Inspection saved on this device. Clearance awaits sync.",
+    "description": "Transport: Inspection saved on this device. Clearance awaits sync."
+  },
+  "m52.clear.review": {
+    "message": "Check bus arrivals",
+    "description": "Transport: Check bus arrivals"
+  },
+  "m52.clear.hint": {
+    "message": "Arrived by bus. Check before marking present.",
+    "description": "Transport: Arrived by bus. Check before marking present."
+  },
+  "m52.clear.none": {
+    "message": "No confirmed bus arrivals",
+    "description": "Transport: No confirmed bus arrivals"
+  },
+  "m52.clear.offline": {
+    "message": "Offline copy. Reconnect to check for later scans.",
+    "description": "Transport: Offline copy. Reconnect to check for later scans."
+  },
   "m52.nav.title": {
     "message": "Transport",
     "description": "Navigation and page title for the M52 Transport module."

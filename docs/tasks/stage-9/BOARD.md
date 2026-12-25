@@ -31,7 +31,7 @@
 | NEX-823 | Attendance takers (M52): driver, cleaner or teacher on their own bus and day, with a backup person — **SP** | done | — | 821, 822 | M52-011 |
 | NEX-824 | Student bus leader (M52): marks the list, staff on the bus confirm it — **SP** | done | — | 823 | M52-012 |
 | NEX-825 | Driver and crew day (M52): trips, stops, safety checklist before leaving, SOS | done | — | 823 | M52-004, M52-010 |
-| NEX-826 | End of trip (M52): who is still on board, empty bus check, suggestion for class attendance — **SP** | planned | — | 823 | M52-005 |
+| NEX-826 | End of trip (M52): who is still on board, empty bus check, suggestion for class attendance — **SP** | done | — | 823 | M52-005 |
 | NEX-827 | Family messages (M52): boarded, reached school, got off, own child only — **SP** | planned | — | 826 | M52-003 |
 | NEX-828 | Change of pickup for one day (M25, M52, M60): request, school confirms, bus and gate are told — **SP** | draft | — | 823 | M25-002, M52-006 |
 | NEX-829 | Bus breakdown (M52): move riders to another bus and check that nobody is missed — **SP** | draft | — | 826 | M52-007 |

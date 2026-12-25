@@ -20,6 +20,7 @@ export const BusRosterSchema = z.strictObject({
   date: IsoDateSchema,
   route: z.string(),
   running: z.boolean(),
+  completed: z.boolean().optional(),
   dispatchPhone: PhoneE164Schema.nullable().optional(),
   vehicleId: IdSchema,
   stops: z.array(z.string()),

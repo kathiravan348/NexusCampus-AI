@@ -14,7 +14,7 @@ from nexus.core import idempotency
 from nexus.core.errors import ApiError
 from nexus.core.permissions import Authorized, guard_of, require
 from nexus.modules.m47.service import conflict, own_active_staff
-from nexus.modules.m52 import alerts, crew, daily, duties, leaders, service, trips, writes
+from nexus.modules.m52 import alerts, clearance, crew, daily, duties, leaders, service, trips, writes
 from nexus.modules.m52.models import RouteSuggestion, StopAssignment, TransportRoute, TransportTrip, Vehicle
 from nexus.modules.m52.schemas import (
     BoardingScanIn,
@@ -245,3 +245,10 @@ async def report(
 async def acknowledge(writer: Manager, row_id: str, request: Request) -> crew.Receipt:
     await _claim(writer, request)
     return await crew.acknowledge(writer, row_id)
+
+
+@router.post("/bus-inspections")
+async def inspect_trip(
+    writer: Annotated[writes.Writer, Depends(_guard(duties.TAKE), scope="function")], request: Request
+) -> clearance.Summary:
+    return await clearance.inspect(writer, _parse(clearance.Inspect, await request.body()))

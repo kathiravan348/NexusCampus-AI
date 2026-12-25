@@ -69,6 +69,7 @@ class Roster(Contract):
     id: str
     date: date
     route: str
+    completed: bool
     running: bool
     riders: list[Rider]
 
@@ -235,7 +236,7 @@ async def roster(auth: Authorized, page: PageQuery) -> Page[Roster]:
         select(TransportTrip)
         .where(
             or_(TransportTrip.taker_id == staff, TransportTrip.backup_id == staff),
-            TransportTrip.status.in_(("scheduled", "running")),
+            TransportTrip.status.in_(("scheduled", "running", "completed")),
         )
         .order_by(TransportTrip.id)
     )
@@ -262,6 +263,7 @@ async def roster(auth: Authorized, page: PageQuery) -> Page[Roster]:
                             .order_by(RouteStop.stop_order)
                         )
                     ),
+                    completed=trip.status == "completed",
                     running=trip.status == "running",
                     riders=await riders(auth, trip),
                 )

@@ -167,12 +167,15 @@ def test_sessions_and_roster(client: TestClient, kc: FakeKeycloak, attendance: E
         "m17-s1"
     ]
     assert client.get(API + "attendance-sessions", params={"classGroupId": "nope"}).status_code == 404
+    assert items(client.get(API + "attendance-sessions/m17-s1/bus-arrivals")) == []
+    assert client.get(API + "attendance-sessions/nope/bus-arrivals").status_code == 404
     roster = items(client.get(API + "attendance-sessions/m17-s1/roster"))
     assert roster == [{"learnerId": "m17-b", "rollNumber": "2"}, {"learnerId": "m17-a", "rollNumber": "10"}]
     assert items(client.get(API + "attendance-sessions/m17-s2/roster")) == []
     assert client.get(API + "attendance-sessions/nope/roster").status_code == 404
     guardian(client, kc, attendance)
     assert client.get(API + "attendance-sessions/m17-s1/roster").status_code == 403
+    assert client.get(API + "attendance-sessions/m17-s1/bus-arrivals").status_code == 403
 
 
 def test_marks_masking_and_sensitive_read(client: TestClient, kc: FakeKeycloak, attendance: Engine) -> None:

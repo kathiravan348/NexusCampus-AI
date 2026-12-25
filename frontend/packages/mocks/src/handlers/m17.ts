@@ -1,4 +1,5 @@
 import {
+  ArrivalSchema,
   AttendanceMarkInputSchema,
   AttendanceMarkSchema,
   AttendanceRosterEntrySchema,
@@ -21,6 +22,7 @@ import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
 import { API_BASE, found, get, list, param } from "./route";
 
+import { snapshot } from "./m52-clearance";
 import { paperHandler } from "./m17Papers";
 import { access, sessionHandlers } from "./m17Sessions";
 import { classesAt, learnersAt, sessionsAt } from "./places";
@@ -107,6 +109,35 @@ export const m17Handlers = [
       )
       .map((row) => (showNote ? row : { ...row, note: null }));
     return list(ctx, marks, pageSchema(AttendanceMarkSchema));
+  }),
+  get("/attendance-sessions/:id/bus-arrivals", { ...M, permission: READ }, (ctx) => {
+    const v = ctx.viewer;
+    if (!isStaff(v)) throw new ApiFailure("forbidden");
+    const session = sessionFor(v, ctx.params["id"]);
+    if (!sessionsAt(v, READ).has(session.id) || !sessionsAt(v, MARK).has(session.id))
+      throw new ApiFailure("not_found");
+    const arrived = new Set<string>();
+    if (entitled(v.tenantId, "M52"))
+      for (const trip of ofTenant(mockDb.transportTrips, v.tenantId)) {
+        if (
+          trip.date !== session.date ||
+          trip.status !== "completed" ||
+          !mockDb.transportRoutes.some(
+            (r) =>
+              r.tenantId === v.tenantId && r.id === trip.routeId && r.direction === "to_campus",
+          )
+        )
+          continue;
+        const state = snapshot(trip);
+        if (state.cleared) for (const id of state.arrived) arrived.add(id);
+      }
+    return list(
+      ctx,
+      rosterFor(session)
+        .filter((x) => arrived.has(x.learnerId))
+        .map(({ learnerId }) => ({ learnerId })),
+      pageSchema(ArrivalSchema),
+    );
   }),
   get("/attendance-sessions/:id/roster", { ...M, permission: READ }, (ctx) => {
     if (!isStaff(ctx.viewer)) throw new ApiFailure("forbidden");
