@@ -101,6 +101,12 @@ describe("M66 journey checkpoint handlers", () => {
       ).status,
     ).toBe(422);
 
+    // No departure count is planned yet, so the trip cannot start.
+    const early = { action: "start" };
+    expect(
+      (await req("POST", `/trips/${campId}/status`, USER.rvHelen, early, { key: "k0" })).status,
+    ).toBe(409);
+
     // Save plan for v2.
     const plannedRes = await req(
       "POST",

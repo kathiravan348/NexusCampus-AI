@@ -176,4 +176,4 @@ NEX-828 — m52/pickup.py and migration 0184 store pickup actions. PickupChanges
 NEX-829 — m52/transfer.py and transfer_models.py handle breakdown changes and confirmations. TransferList.tsx uses m52-transfer.ts for dispatch and crew views.
 
 NEX-830 — m66/service.py scopes consentLearnerIds. m66/family.py validates adult and guardian decisions. stage6-access.ts supplies all-type demo entitlements.
-NEX-831 — m66/journey*.py (0187_journey_checkpoints) connects JourneyCheckpointsSection, JourneyPlanDialog, JourneyClearanceDialog and JourneyPrintSheet through m66-journey.ts and journey.ts contracts.
+NEX-831 — m66/journey*.py (0187_journey_checkpoints) connects JourneyCheckpointsSection, JourneyPlanDialog, JourneyClearanceDialog, JourneyPrintSheet and journeyPending.ts (waiting offline writes) through m66-journey.ts and journey.ts contracts.

@@ -34643,6 +34643,10 @@
     "message": "Approve a risk assessment for this version first",
     "description": "409 conflict message when opening consent without an approved risk assessment for the current version."
   },
+  "m66.status.startConflict": {
+    "message": "Plan a departure checkpoint for this trip version and clear it before starting the trip",
+    "description": "409 conflict message when starting a trip whose current version has no departure checkpoint, or one that is not cleared yet."
+  },
   "m66.risk.add": {
     "message": "Add risk assessment",
     "description": "Button label to open the add risk assessment modal."

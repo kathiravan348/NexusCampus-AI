@@ -66,6 +66,7 @@ async def get_exceptions(auth: Authorized, trip_id: str, cipher: FieldCipher) ->
 
 
 async def departure_cleared(auth: Authorized, trip: Trip) -> bool:
+    """Fail closed: a version without a planned departure count has not been counted."""
     db = auth.ctx.db
     departures = list(
         await db.scalars(
@@ -79,7 +80,7 @@ async def departure_cleared(auth: Authorized, trip: Trip) -> bool:
         )
     )
     if not departures:
-        return True
+        return False
     roster, cp_ids = await journey.participants(auth, trip), [cp.id for cp in departures]
     marks = list(
         await db.scalars(

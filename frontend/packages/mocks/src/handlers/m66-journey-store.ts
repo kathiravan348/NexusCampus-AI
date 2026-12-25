@@ -265,7 +265,8 @@ export function departureCleared(trip: Trip): boolean {
   const departures = s.checkpoints.filter(
     (c) => c.tripId === trip.id && c.tripVersion === trip.currentVersion && c.kind === "departure",
   );
-  if (departures.length === 0) return true;
+  // Fail closed: a version without a planned departure count has not been counted.
+  if (departures.length === 0) return false;
   const roster = journeyParticipants(trip);
   const ids = new Set(departures.map((d) => d.id));
   const marksMap = latestMarksMap(s.marks.filter((m) => ids.has(m.checkpointId)));

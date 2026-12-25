@@ -23,6 +23,7 @@ import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { m66ErrorKey } from "./actionError";
+import { personKey, usePendingJourneyWrites, withPendingJourney } from "./journeyPending";
 import { JourneyClearanceDialog } from "./JourneyClearanceDialog";
 import { JourneyPlanDialog } from "./JourneyPlanDialog";
 import { JourneyPrintSheet } from "./JourneyPrintSheet";
@@ -50,13 +51,14 @@ export function JourneyCheckpointsSection({
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const deviceId = useThisDeviceId();
   const journey = useTripJourney(tripId);
+  const pending = usePendingJourneyWrites(tripId);
   const recordMark = useRecordJourneyMark();
   const [showReasons, setShowReasons] = useState(false);
   const [error, setError] = useState<MessageKey | null>(null);
   const exceptions = useTripJourneyExceptions(tripId, showReasons && online);
 
   if (!journey.data) return <TimeQueryState query={journey} />;
-  const view = journey.data;
+  const { view, waiting } = withPendingJourney(journey.data, pending);
   const canMarkNow =
     view.canRecord &&
     (view.tripStatus === "confirmed" || view.tripStatus === "running") &&
@@ -147,6 +149,7 @@ export function JourneyCheckpointsSection({
                     <Badge tone={cp.cleared ? "success" : "warning"}>
                       {cp.cleared ? t("m66.journey.cleared") : t("m66.journey.notCleared")}
                     </Badge>
+                    {waiting.has(cp.id) && <Badge tone="info">{t("common.pending")}</Badge>}
                   </div>
                   <JourneyClearanceDialog view={view} checkpoint={cp} onNotice={onNotice} />
                 </div>
@@ -187,6 +190,9 @@ export function JourneyCheckpointsSection({
                         <Badge tone={STATUS_TONE[person.status]}>
                           {t(`m66.journey.status.${person.status}`)}
                         </Badge>
+                        {waiting.has(personKey(cp.id, person.kind, person.refId)) && (
+                          <Badge tone="info">{t("common.pending")}</Badge>
+                        )}
                         {canMarkNow && (
                           <>
                             <Button

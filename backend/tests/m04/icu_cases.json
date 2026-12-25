@@ -21348,6 +21348,10 @@
     "valid": true
   },
   {
+    "text": "Plan a departure checkpoint for this trip version and clear it before starting the trip",
+    "valid": true
+  },
+  {
     "text": "Plan an intervention",
     "valid": true
   },
@@ -58940,6 +58944,10 @@
     "valid": true
   },
   {
+    "text": "यात्रा शुरू करने से पहले इस यात्रा संस्करण के लिए प्रस्थान बिंदु की योजना बनाएं और उसे स्वीकृत करें",
+    "valid": true
+  },
+  {
     "text": "यात्रा शुरू करें",
     "valid": true
   },
@@ -87797,6 +87805,10 @@
   },
   {
     "text": "பயணத்தைத் தொடங்கு",
+    "valid": true
+  },
+  {
+    "text": "பயணத்தைத் தொடங்கும் முன் இந்தப் பயணப் பதிப்பிற்குப் புறப்பாட்டுச் சோதனைப் புள்ளியைத் திட்டமிட்டு அதற்கு அனுமதி அளிக்கவும்",
     "valid": true
   },
   {
