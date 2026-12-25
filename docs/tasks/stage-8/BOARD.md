@@ -46,6 +46,7 @@
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
 | NEX-798 | Import (M09): upload Excel or CSV, match columns, check rows before saving — **SP** | done | Codex | 793 | M09-001 |
+| NEX-879 | Stage 8 batch repair: use existing theme tokens for setup and learner links | planned | — | 793 | — |
 | NEX-799 | Import (M09): save classes, staff, learners and guardians in the right order, retry failed rows — **SP** | draft | — | 790, 794, 798 | M09-002, M09-007 |
 
 ## Papers and exports
