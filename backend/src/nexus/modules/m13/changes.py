@@ -61,6 +61,10 @@ async def change(auth: Authorized, identity: str, data: LearnerChangeIn) -> Lear
     now = datetime.now(UTC)
     today = writes._today(institution)
     profile = await db.get_one(RoleProfile, learner.role_profile_id, with_for_update=True)
+    if profile.institution_id != institution.id or not await allowed_at(
+        auth, writes.MANAGE, institution.id, profile.campus_id
+    ):
+        raise not_found()
     if profile.status != ("inactive" if data.action == "return" else "active") or profile.kind != "learner":
         raise conflict("status", "Check role profile")
     if data.action == "move":

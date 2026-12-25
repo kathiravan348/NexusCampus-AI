@@ -35,6 +35,11 @@ export async function change(v: Viewer, old: Learner, data: LearnerChange) {
       throw new ApiFailure("not_found");
   }
   const role = own(db.roleProfiles, v, old.roleProfileId);
+  if (
+    role.institutionId !== old.institutionId ||
+    !allowedAt(v, "m13.learner.manage", old.institutionId, role.campusId)
+  )
+    throw new ApiFailure("not_found");
   if (role.kind !== "learner" || role.status !== (action === "return" ? "inactive" : "active"))
     conflict("status", "Check role profile");
   const updatedAt = new Date(Math.max(Date.now(), Date.parse(old.updatedAt) + 1)).toISOString();
