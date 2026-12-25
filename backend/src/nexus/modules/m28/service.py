@@ -105,7 +105,7 @@ async def staff_cards(auth: Authorized, staff_ids: list[str], now: datetime) -> 
     db = auth.ctx.db
     today = await _today(auth, now)
     homerooms = set(await db.scalars(select(ClassGroup.id).where(ClassGroup.homeroom_staff_profile_id.in_(staff_ids))))
-    slots = select(TimetableSlot.id).where(TimetableSlot.staff_profile_ids.overlap(staff_ids))
+    slots = select(TimetableSlot.id).where(TimetableSlot.published, TimetableSlot.staff_profile_ids.overlap(staff_ids))
     sessions = select(AttendanceSession.id).where(
         AttendanceSession.date == today,
         or_(

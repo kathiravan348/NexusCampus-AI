@@ -2,7 +2,7 @@ import { CLASS_GROUP, OFFERING, TENANT, mockDb } from "@nexus/mocks";
 import { server } from "@nexus/mocks/node";
 import { fireEvent, screen, within } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { MODULES } from "../../app/modules";
 import { LOCALE_STORAGE_KEY } from "../../app/TenantRuntime";
 import { persona, renderApp } from "../../test/renderApp";
@@ -87,4 +87,29 @@ describe("WeekTab (M16)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(await screen.findByRole("table")).toBeInTheDocument();
   });
+});
+
+it("reviews class drafts and prints the published timetable", async () => {
+  const draft = mockDb.timetableSlots.find(
+    (s) => s.subjectOfferingId === OFFERING.rvSouthYearFive[1],
+  )!;
+  mockDb.draftSlots.push(draft.id);
+  let text = "";
+  const dialog = vi.spyOn(window, "print").mockImplementation(() => {
+    text = document.querySelector("[data-print-active]")?.textContent ?? "";
+  });
+  try {
+    openWeek("admin");
+    fireEvent.click(await screen.findByRole("button", { name: "Publish timetable" }));
+    const modal = await screen.findByRole("dialog");
+    fireEvent.click(within(modal).getByRole("button", { name: "Publish timetable" }));
+    await screen.findByText("Timetable published.");
+    expect(mockDb.draftSlots).not.toContain(draft.id);
+    fireEvent.click(screen.getByRole("button", { name: "Print published timetable" }));
+    await screen.findByText("Print dialog closed.");
+    expect(text).toContain("Confidential");
+    expect(text).toContain("English");
+  } finally {
+    dialog.mockRestore();
+  }
 });

@@ -6763,6 +6763,38 @@
     "message": "Rooms and bell schedules could not be loaded.",
     "description": "Error heading when loading rooms or bell schedules fails."
   },
+  "m16.publish.action": {
+    "message": "Publish timetable",
+    "description": "Timetable publication and printing. Publish timetable"
+  },
+  "m16.publish.review": {
+    "message": "Publish every draft shown for this class? Families will see the new slots.",
+    "description": "Timetable publication and printing. Publish every draft shown for this class? Families will see the new slots."
+  },
+  "m16.publish.done": {
+    "message": "Timetable published.",
+    "description": "Timetable publication and printing. Timetable published."
+  },
+  "m16.publish.print": {
+    "message": "Print published timetable",
+    "description": "Timetable publication and printing. Print published timetable"
+  },
+  "m16.publish.by": {
+    "message": "Schedule for",
+    "description": "Timetable publication and printing. Schedule for"
+  },
+  "m16.publish.teacher": {
+    "message": "Teacher",
+    "description": "Timetable publication and printing. Teacher"
+  },
+  "m16.publish.bell": {
+    "message": "Use bell times",
+    "description": "Timetable publication and printing. Use bell times"
+  },
+  "m16.publish.manual": {
+    "message": "Custom time",
+    "description": "Timetable publication and printing. Custom time"
+  },
   "m16.roomKind.classroom": {
     "message": "Classroom",
     "description": "Room kind badge: standard classroom."

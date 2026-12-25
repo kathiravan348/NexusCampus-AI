@@ -24,6 +24,7 @@ import { applyScenario, readScenario } from "../scenarios";
 import { API_BASE, found, get, list, param } from "./route";
 
 import { setupHandlers } from "./m16Setup";
+import { publicationHandlers, visible, manageGroup } from "./m16Publication";
 const M = { module: "M16", permission: "m16.timetable.read" } as const;
 
 function isStaff(viewer: Viewer): boolean {
@@ -105,6 +106,7 @@ function teacherLoads(slots: readonly TimetableSlot[]): TeacherLoad[] {
 
 export const m16Handlers = [
   ...setupHandlers,
+  ...publicationHandlers,
   get("/rooms", M, (ctx) =>
     list(ctx, ofTenant(mockDb.rooms, ctx.viewer.tenantId), pageSchema(RoomSchema)),
   ),
@@ -139,6 +141,7 @@ export const m16Handlers = [
     );
     const slots = ofTenant(mockDb.timetableSlots, viewer.tenantId).filter(
       (row) =>
+        visible(viewer, row) &&
         offeringIds.has(row.subjectOfferingId) &&
         (staffProfileId === null || row.staffProfileIds.includes(staffProfileId)),
     );
@@ -174,6 +177,7 @@ export const m16Handlers = [
           { path: "subjectOfferingId", message: "Subject offering does not belong to this tenant" },
         ]);
       }
+      manageGroup(viewer, offering.classGroupId);
       if (offering.academicYearId !== input.academicYearId) {
         throw new ApiFailure("invalid_request", [
           { path: "academicYearId", message: "Academic year does not match subject offering" },
@@ -239,6 +243,7 @@ export const m16Handlers = [
         updatedAt: now,
       });
       mockDb.timetableSlots.push(created);
+      mockDb.draftSlots.push(created.id);
       return HttpResponse.json(created as JsonBodyType, { status: 201 });
     } catch (error) {
       if (error instanceof ApiFailure) return failureResponse(error);
@@ -253,7 +258,9 @@ export const m16Handlers = [
       found(ofTenant(mockDb.calendars, tenantId).find((row) => row.id === academicYearId));
     }
     const slots = ofTenant(mockDb.timetableSlots, tenantId).filter(
-      (row) => academicYearId === null || row.academicYearId === academicYearId,
+      (row) =>
+        visible(ctx.viewer, row) &&
+        (academicYearId === null || row.academicYearId === academicYearId),
     );
     return list(ctx, teacherLoads(slots), pageSchema(TeacherLoadSchema));
   }),

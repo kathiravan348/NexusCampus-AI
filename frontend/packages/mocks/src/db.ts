@@ -155,6 +155,7 @@ function createDb() {
     promotionDecisions: clone(F.PROMOTION_DECISIONS),
     rooms: clone(F.ROOMS),
     bellSchedules: clone(F.BELL_SCHEDULES),
+    draftSlots: [] as string[],
     timetableSlots: clone(F.TIMETABLE_SLOTS),
     attendanceSessions: clone(F.ATTENDANCE_SESSIONS),
     attendanceMarks: clone(F.ATTENDANCE_MARKS),

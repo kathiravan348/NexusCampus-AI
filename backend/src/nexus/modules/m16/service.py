@@ -4,7 +4,7 @@ from typing import Any
 
 from pydantic import BaseModel, ValidationError
 from pydantic.alias_generators import to_camel
-from sqlalchemy import and_, func, insert, or_, select
+from sqlalchemy import Select, and_, func, insert, or_, select
 from sqlalchemy.exc import StatementError
 
 from nexus.core.audit import AuditInput, changes, record_audit
@@ -13,12 +13,13 @@ from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.modules.m01.models import AcademicCalendar
+from nexus.modules.m01.places import allowed_at, in_places
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m02.service import family_of
 from nexus.modules.m13.models import Enrolment, Learner
 from nexus.modules.m15.models import ClassGroup, SubjectOffering
 from nexus.modules.m16.models import Room, TimetableSlot
-from nexus.modules.m16.schemas import TeacherLoadOut, TimetableSlotIn, TimetableSlotOut
+from nexus.modules.m16.schemas import SlotFields, TeacherLoadOut, TimetableSlotIn, TimetableSlotOut
 
 SLOT_KEYS = [to_camel(name) for name in TimetableSlotIn.model_fields]
 
@@ -44,7 +45,9 @@ def _clash(path: str, message: str) -> ApiError:
 
 async def is_staff(auth: Authorized) -> bool:
     found = await auth.ctx.db.scalar(
-        select(RoleProfile.id).where(RoleProfile.person_id == auth.ctx.person_id, RoleProfile.kind == "staff").limit(1)
+        select(RoleProfile.id)
+        .where(RoleProfile.person_id == auth.ctx.person_id, RoleProfile.kind == "staff", RoleProfile.status == "active")
+        .limit(1)
     )
     return found is not None
 
@@ -57,6 +60,17 @@ async def family_class_groups(auth: Authorized) -> set[str]:
         select(Enrolment.class_group_id).where(Enrolment.status == "active", Enrolment.learner_id.in_(learners))
     )
     return set(rows)
+
+
+MANAGE = "m16.timetable.manage"
+
+
+def managed_offerings(auth: Authorized) -> Select[str]:
+    return (
+        select(SubjectOffering.id)
+        .join(ClassGroup, ClassGroup.id == SubjectOffering.class_group_id)
+        .where(in_places(auth, MANAGE, ClassGroup.institution_id, ClassGroup.campus_id))
+    )
 
 
 async def slot_page(
@@ -76,9 +90,15 @@ async def slot_page(
     offerings = select(SubjectOffering.id)
     if class_group_id is not None:
         offerings = offerings.where(SubjectOffering.class_group_id == class_group_id)
-    if not await is_staff(auth):
+    staff = await is_staff(auth)
+    if not staff:
         offerings = offerings.where(SubjectOffering.class_group_id.in_(await family_class_groups(auth)))
-    query = select(TimetableSlot).where(TimetableSlot.subject_offering_id.in_(offerings))
+    query = select(TimetableSlot).where(
+        TimetableSlot.subject_offering_id.in_(offerings),
+        or_(TimetableSlot.published, TimetableSlot.subject_offering_id.in_(managed_offerings(auth)))
+        if staff
+        else TimetableSlot.published,
+    )
     if staff_profile_id is not None:
         query = query.where(TimetableSlot.staff_profile_ids.any_() == staff_profile_id)
     total = await db.scalar(select(func.count()).select_from(query.subquery()))
@@ -103,7 +123,7 @@ def parse_slot(body: bytes) -> TimetableSlotIn:
     raise ApiError(400, "invalid_request", "The request is not valid.", details or None)
 
 
-async def create_slot(auth: Authorized, data: TimetableSlotIn) -> TimetableSlotOut:
+async def validate_slot(auth: Authorized, data: SlotFields, skip: str = "") -> None:
     db = auth.ctx.db
     calendar = await db.get(AcademicCalendar, data.academic_year_id)
     if calendar is None:
@@ -115,12 +135,28 @@ async def create_slot(auth: Authorized, data: TimetableSlotIn) -> TimetableSlotO
         raise _bad("subjectOfferingId", "Subject offering does not belong to this tenant")
     if offering.academic_year_id != data.academic_year_id:
         raise _bad("academicYearId", "Academic year does not match subject offering")
-    if data.room_id is not None and await db.scalar(select(Room.id).where(Room.id == data.room_id)) is None:
+    group = await db.get_one(ClassGroup, offering.class_group_id)
+    if group.institution_id != calendar.institution_id or not await allowed_at(
+        auth, MANAGE, group.institution_id, group.campus_id
+    ):
+        raise not_found()
+    if (
+        data.room_id is not None
+        and await db.scalar(
+            select(Room.id).where(Room.id == data.room_id, Room.active, Room.institution_id == group.institution_id)
+        )
+        is None
+    ):
         raise _bad("roomId", "Room does not belong to this tenant")
     if data.staff_profile_ids:
         staff = set(
             await db.scalars(
-                select(RoleProfile.id).where(RoleProfile.id.in_(data.staff_profile_ids), RoleProfile.kind == "staff")
+                select(RoleProfile.id).where(
+                    RoleProfile.id.in_(data.staff_profile_ids),
+                    RoleProfile.kind == "staff",
+                    RoleProfile.status == "active",
+                    RoleProfile.institution_id == group.institution_id,
+                )
             )
         )
         if staff != set(data.staff_profile_ids):
@@ -130,6 +166,7 @@ async def create_slot(auth: Authorized, data: TimetableSlotIn) -> TimetableSlotO
     overlapping = (
         await db.scalars(
             select(TimetableSlot).where(
+                TimetableSlot.id != skip,
                 TimetableSlot.weekday == data.weekday,
                 TimetableSlot.start < data.end,
                 TimetableSlot.end > data.start,
@@ -151,10 +188,22 @@ async def create_slot(auth: Authorized, data: TimetableSlotIn) -> TimetableSlotO
     ):
         raise _clash("subjectOfferingId", "Class group already has a slot at this time")
 
+
+async def timetable_lock(auth: Authorized) -> None:
+    await auth.ctx.db.execute(
+        select(func.pg_advisory_xact_lock(func.hashtext("m16.slots:" + auth.ctx.tenant.tenant_id)))
+    )
+
+
+async def create_slot(auth: Authorized, data: TimetableSlotIn) -> TimetableSlotOut:
+    db = auth.ctx.db
+    await timetable_lock(auth)
+    await validate_slot(auth, data)
     statement = (
         insert(TimetableSlot)
         .values(
             **data.model_dump(by_alias=False),
+            published=False,
             id=new_id("tts").replace("_", "-", 1),
             tenant_id=auth.ctx.tenant.tenant_id,
         )
@@ -189,7 +238,11 @@ async def teacher_loads(auth: Authorized, page: PageQuery, academic_year_id: str
         raise ApiError(403, "forbidden", "You do not have permission to do this.")
     if academic_year_id is not None and await db.get(AcademicCalendar, academic_year_id) is None:
         raise not_found()
-    query = select(TimetableSlot).order_by(TimetableSlot.list_order, TimetableSlot.id)
+    query = (
+        select(TimetableSlot)
+        .where(or_(TimetableSlot.published, TimetableSlot.subject_offering_id.in_(managed_offerings(auth))))
+        .order_by(TimetableSlot.list_order, TimetableSlot.id)
+    )
     if academic_year_id is not None:
         query = query.where(TimetableSlot.academic_year_id == academic_year_id)
     loads: dict[tuple[str, str, str | None], dict[str, Any]] = {}

@@ -2,18 +2,21 @@
 
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Body, Depends, Query, Request
+from fastapi import APIRouter, Body, Depends, Query, Request, Response
 from sqlalchemy import select
 
 from nexus.core.bodies import parse_body
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m15.service import read_page
-from nexus.modules.m16 import setup
+from nexus.modules.m16 import publication, setup
 from nexus.modules.m16.models import BellSchedule, Room
 from nexus.modules.m16.schemas import (
     BellScheduleIn,
     BellScheduleOut,
+    Drafts,
+    PrintIn,
+    PublishIn,
     RoomIn,
     RoomOut,
     TeacherLoadOut,
@@ -88,3 +91,19 @@ async def add_room(auth: Setup, body: Annotated[Any, Body()]) -> RoomOut:
 @router.post("/bell-schedules", status_code=201)
 async def add_bells(auth: Setup, body: Annotated[Any, Body()]) -> BellScheduleOut:
     return await setup.bells(auth, parse_body(BellScheduleIn, body))
+
+
+@router.get("/timetable-publication/{group}")
+async def drafts(auth: Setup, group: str) -> Drafts:
+    return await publication.drafts(auth, group)
+
+
+@router.post("/timetable-publication/{group}")
+async def publish(auth: Setup, group: str, body: Annotated[Any, Body()]) -> Drafts:
+    return await publication.publish(auth, group, parse_body(PublishIn, body))
+
+
+@router.post("/timetable-print")
+async def paper(auth: StaffReader, body: Annotated[Any, Body()], response: Response) -> list[TimetableSlotOut]:
+    response.headers["Cache-Control"] = "private, no-store"
+    return await publication.paper(auth, parse_body(PrintIn, body))

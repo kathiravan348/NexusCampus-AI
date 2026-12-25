@@ -122,6 +122,7 @@ export const queryKeys = {
     teachers: (s: KeyScope) => scoped(s, "m15", "teachers"),
   },
   m16: {
+    drafts: (s: KeyScope, group: string) => scoped(s, "m16", "drafts", group),
     rooms: (s: KeyScope) => scoped(s, "m16", "rooms"),
     bellSchedules: (s: KeyScope) => scoped(s, "m16", "bell-schedules"),
     timetableSlots: (s: KeyScope, classGroupId: string | null, staffProfileId: string | null) =>

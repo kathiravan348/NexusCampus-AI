@@ -1,4 +1,7 @@
 import {
+  TimetableDraftsSchema,
+  TimetablePaperSchema,
+  type TimetablePrint,
   BellScheduleSchema,
   type RoomInput,
   type BellScheduleInput,
@@ -82,5 +85,30 @@ export function useCreateBells() {
     (body: BellScheduleInput) => ({ path: "/bell-schedules", body }),
     BellScheduleSchema,
     [queryKeys.m16.bellSchedules],
+  );
+}
+
+const publication = (group: string) => "/timetable-publication/" + encodeURIComponent(group);
+export function useDraftSlots(group: string, enabled: boolean) {
+  return useScopedQuery(
+    (s) => queryKeys.m16.drafts(s, group),
+    (c, signal) => c.get(publication(group), TimetableDraftsSchema, {}, { signal }),
+    enabled && !!group,
+  );
+}
+export function usePublishTimetable(group: string) {
+  return useOnlineWrite(
+    "POST",
+    (ids: string[]) => ({ path: publication(group), body: { ids } }),
+    TimetableDraftsSchema,
+    [(s) => queryKeys.m16.rooms(s).slice(0, -1)],
+  );
+}
+export function useTimetablePaper() {
+  return useOnlineWrite(
+    "POST",
+    (body: TimetablePrint) => ({ path: "/timetable-print", body }),
+    TimetablePaperSchema,
+    [],
   );
 }
