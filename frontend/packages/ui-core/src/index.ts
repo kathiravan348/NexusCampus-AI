@@ -69,3 +69,5 @@ export {
   type ChartPoint,
   type SeriesChartProps,
 } from "./components/SeriesChart/SeriesChart";
+
+export { Paper, printPaper, type PaperFormat, type PaperProps } from "./Paper";

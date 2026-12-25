@@ -7,6 +7,7 @@
 | `Button` | `@nexus/ui-core` | Primary, secondary, ghost and danger actions with loading and `asChild` support | `Components/Button` |
 | `IconButton` | `@nexus/ui-core` | Square icon-only button requiring an accessible `aria-label` | `Components/IconButton` |
 | `Badge` | `@nexus/ui-core` | Compact pill status label (`neutral`, `brand`, `info`, `success`, `warning`, `danger`) | `Components/Badge` |
+| `Paper` | `@nexus/ui-core` | Localized letterhead, draft and confidential markings, A4, Letter, 58/80 mm rolls and cards. Use `printPaper` after fresh authorization. | `Components/Paper` |
 | `Card` | `@nexus/ui-core` | Surface container with optional header title, actions and footer | `Components/Card` |
 | `StatCard` | `@nexus/ui-core` | KPI card with label, tabular figure, semantic caption and skeleton loading state | `Components/StatCard` |
 | `Skeleton` | `@nexus/ui-core` | Reduced-motion-safe decorative loading placeholder | `Components/Skeleton` |

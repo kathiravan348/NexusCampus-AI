@@ -217,3 +217,4 @@ app `dev:real` on 3100, built app `pnpm --filter campus real:build` + `real:prev
 | 2026-12-23 | NEX-683 | The review-browser run with the Stage 7 menus took 8.0m for 73 tests (12 workers): 71 passed, 2 stopped on a blank first page (cause and fix: NEX-736, D282). |
 | 2026-12-23 | NEX-736 | The same screens now run as 119 shorter tests in 6.4m, all passed, against the 3m soft budget (10 repeated administrator tours removed, long tours in parts). |
 | 2026-12-25 | NEX-798 | People batch review:check took 9m against 7m. 7,057 of 7,060 tests passed. Timing script passed outside sandbox (0.81s), catalogue parity passed after refresh. Theme repair follows. Backend check took 14m 38.7s against 3m while running concurrently. |
+| 2026-12-25 | NEX-800 | Static Storybook build exceeded its 2m soft budget (over 3m). Five isolated paper stories passed Chrome layout and PDF checks. |

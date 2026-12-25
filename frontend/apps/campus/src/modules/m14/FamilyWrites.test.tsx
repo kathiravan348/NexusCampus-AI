@@ -15,6 +15,8 @@ it("prints only the requested contact list and clears the paper", async () => {
     fireEvent.click(buttons[0]!);
     await waitFor(() => expect(print).toHaveBeenCalledTimes(1));
     expect(paper).toContain("Emergency contacts");
+    expect(paper).toContain("Confidential");
+    expect(document.body).not.toHaveClass("printing-paper");
     expect(paper).not.toContain("Lift restriction");
     await waitFor(() => expect(document.querySelector(".family-paper")).toBeNull());
   } finally {

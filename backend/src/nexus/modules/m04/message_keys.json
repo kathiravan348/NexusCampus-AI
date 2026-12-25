@@ -39,6 +39,8 @@
   "common.pagination",
   "common.paginationPageOf",
   "common.paginationRange",
+  "common.paper.draft",
+  "common.paper.private",
   "common.pending",
   "common.previousPage",
   "common.pwa.install",
