@@ -2,18 +2,20 @@
 
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Body, Depends, Query, Request
+from fastapi import APIRouter, Body, Depends, Query, Request, Response
 
 from nexus.core.bodies import parse_body
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
-from nexus.modules.m17 import sessions
+from nexus.modules.m17 import papers, sessions
 from nexus.modules.m17.schemas import (
     AttendanceMarkIn,
     AttendanceMarkOut,
     AttendanceSessionOut,
     LeaveRequestOut,
+    PaperIn,
+    PaperOut,
     RosterEntryOut,
     SessionIn,
 )
@@ -93,3 +95,9 @@ async def submit_session(auth: SessionWriter, session_id: str) -> AttendanceSess
 @router.post("/attendance-sessions/{session_id}/lock")
 async def lock_session(auth: SessionWriter, session_id: str) -> AttendanceSessionOut:
     return await sessions.advance(auth, session_id, lock=True)
+
+
+@router.post("/attendance-papers")
+async def attendance_paper(auth: StaffReader, body: Annotated[Any, Body()], response: Response) -> PaperOut:
+    response.headers["Cache-Control"] = "private, no-store"
+    return await papers.paper(auth, parse_body(PaperIn, body))

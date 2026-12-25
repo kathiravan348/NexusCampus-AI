@@ -1,4 +1,5 @@
 import {
+  AttendancePaperSchema,
   AttendanceMarkSchema,
   AttendanceRosterEntrySchema,
   AttendanceSessionSchema,
@@ -271,5 +272,65 @@ describe("Attendance session lifecycle", () => {
     for (const action of ["submit", "lock", "marks"]) {
       expect((await post(`/${sessionId}/${action}`)).status).toBe(403);
     }
+  });
+});
+
+describe("Attendance papers", () => {
+  const path = "/attendance-papers";
+  const post = (change: object = {}, user: string = USER.lsPriya) => {
+    const row = mockDb.attendanceSessions.find((s) => s.id === sessionId)!;
+    const input = {
+      kind: "register",
+      output: "xlsx",
+      classGroupId: row.classGroupId,
+      month: row.date.slice(0, 7),
+      mode: row.mode,
+      learnerId: null,
+      threshold: null,
+      ...change,
+    };
+    return postMark(input, crypto.randomUUID(), user, path);
+  };
+
+  it("counts closed sessions with the latest mark and never sends notes", async () => {
+    const session = mockDb.attendanceSessions.find((s) => s.id === sessionId)!;
+    session.status = "locked";
+    session.submittedAt ??= session.createdAt;
+    const mark = mockDb.attendanceMarks.find((m) => m.sessionId === sessionId)!;
+    mockDb.attendanceMarks.push({
+      ...mark,
+      id: crypto.randomUUID(),
+      status: "absent",
+      minutesLate: null,
+      note: "PRIVATE NOTE",
+      markedAt: "2099-01-01T00:00:00Z",
+    });
+    const response = await post();
+    expect(response.status).toBe(200);
+    const text = await response.text();
+    expect(text).not.toContain("PRIVATE NOTE");
+    const paper = AttendancePaperSchema.parse(JSON.parse(text));
+    const at = paper.sessions.findIndex((s) => s.id === sessionId);
+    const row = paper.rows.find((r) => r.learnerId === mark.learnerId)!;
+    expect(row.statuses[at]).toBe("absent");
+
+    const short = AttendancePaperSchema.parse(
+      await (await post({ kind: "shortage", threshold: 100 })).json(),
+    );
+    expect(short.rows.map((r) => r.learnerId)).toEqual(
+      paper.rows.filter((r) => r.attended < r.counted).map((r) => r.learnerId),
+    );
+    const card = await post({ kind: "card", learnerId: mark.learnerId });
+    expect(AttendancePaperSchema.parse(await card.json()).rows).toEqual([row]);
+  });
+
+  it("refuses families, other places, other classes' learners and mixed fields", async () => {
+    expect((await post({}, USER.lsSunita)).status).toBe(403);
+    expect((await post({ kind: "card", learnerId: "nobody" })).status).toBe(404);
+    expect((await post({ threshold: 75 })).status).toBe(400);
+    for (const a of mockDb.roleAssignments) {
+      if (a.userId === USER.lsPriya) a.scope = { kind: "campus", targetId: "elsewhere" };
+    }
+    expect((await post()).status).toBe(404);
   });
 });

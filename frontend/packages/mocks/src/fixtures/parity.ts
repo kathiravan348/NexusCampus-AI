@@ -214,6 +214,28 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
     C.AttendanceRosterEntrySchema,
     F.ENROLMENTS.map((row) => ({ learnerId: row.learnerId, rollNumber: row.rollNumber })),
   ],
+  [
+    "AttendancePaper",
+    C.AttendancePaperSchema,
+    [
+      {
+        className: "Year 1",
+        openSessions: 0,
+        sessions: [{ id: "ats-1", date: "2026-06-02", start: null }],
+        rows: [
+          {
+            learnerId: "lrn-1",
+            name: "Example Learner",
+            learnerNumber: "L-1",
+            rollNumber: null,
+            statuses: ["late"],
+            attended: 1,
+            counted: 1,
+          },
+        ],
+      },
+    ],
+  ],
   ["LeaveRequest", C.LeaveRequestSchema, F.LEAVE_REQUESTS],
   ["FeeHead", C.FeeHeadSchema, F.FEE_HEADS],
   ["FeePlan", C.FeePlanSchema, F.FEE_PLANS],

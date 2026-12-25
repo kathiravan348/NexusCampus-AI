@@ -38,7 +38,13 @@ from nexus.modules.m13.schemas import EnrolmentOut, LearnerDocumentOut, LearnerO
 from nexus.modules.m14.schemas import AuthorisedPickupOut, GuardianRelationshipOut, HouseholdOut
 from nexus.modules.m15.schemas import ClassGroupOut, ProgramOut, SubjectOfferingOut, SubjectOut, YearLevelOut
 from nexus.modules.m16.schemas import BellScheduleOut, RoomOut, TeacherLoadOut, TimetableSlotOut
-from nexus.modules.m17.schemas import AttendanceMarkOut, AttendanceSessionOut, LeaveRequestOut, RosterEntryOut
+from nexus.modules.m17.schemas import (
+    AttendanceMarkOut,
+    AttendanceSessionOut,
+    LeaveRequestOut,
+    PaperOut,
+    RosterEntryOut,
+)
 from nexus.modules.m18.schemas import ConcessionOut, FeeHeadOut, FeeInvoiceOut, FeePaymentOut, FeePlanOut, FeeRefundOut
 from nexus.modules.m19.schemas import BudgetOut, JournalEntryOut, LedgerAccountOut
 from nexus.modules.m20.schemas import AssessmentOut, GradingSchemeOut, MarkEntryOut, RubricOut
@@ -522,6 +528,7 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "AttendanceSession": AttendanceSessionOut,
     "AttendanceMark": AttendanceMarkOut,
     "AttendanceRosterEntry": RosterEntryOut,
+    "AttendancePaper": PaperOut,
     "LeaveRequest": LeaveRequestOut,
     "FeeHead": FeeHeadOut,
     "FeePlan": FeePlanOut,

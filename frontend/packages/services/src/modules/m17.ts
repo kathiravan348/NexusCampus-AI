@@ -1,4 +1,6 @@
 import {
+  type AttendancePaperInput,
+  AttendancePaperSchema,
   type AttendanceSessionInput,
   AttendanceMarkSchema,
   AttendanceRosterEntrySchema,
@@ -210,5 +212,15 @@ export function useWriteAttendanceSession() {
         : { path: "/attendance-sessions", body: input },
     AttendanceSessionSchema,
     [(s) => queryKeys.m17.attendanceSessions(s, null).slice(0, -1)],
+  );
+}
+
+/** Fresh, authorised and audited each time; never cached on the device (NEX-805). */
+export function useAttendancePaper() {
+  return useOnlineWrite(
+    "POST",
+    (body: AttendancePaperInput) => ({ path: "/attendance-papers", body }),
+    AttendancePaperSchema,
+    [],
   );
 }

@@ -41357,6 +41357,346 @@
       ]
     },
     {
+      "contract": "AttendancePaper",
+      "samples": [
+        {
+          "sample": {
+            "className": "Year 1",
+            "openSessions": 0,
+            "sessions": [
+              {
+                "id": "ats-1",
+                "date": "2026-06-02",
+                "start": null
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Example Learner",
+                "learnerNumber": "L-1",
+                "rollNumber": null,
+                "statuses": [
+                  "late"
+                ],
+                "attended": 1,
+                "counted": 1
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "className": "Year 1",
+            "openSessions": 0,
+            "sessions": [
+              {
+                "id": "ats-1",
+                "date": "2026-06-02",
+                "start": null
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Example Learner",
+                "learnerNumber": "L-1",
+                "rollNumber": null,
+                "statuses": [
+                  "late"
+                ],
+                "attended": 1,
+                "counted": 1
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "openSessions": 0,
+            "sessions": [
+              {
+                "id": "ats-1",
+                "date": "2026-06-02",
+                "start": null
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Example Learner",
+                "learnerNumber": "L-1",
+                "rollNumber": null,
+                "statuses": [
+                  "late"
+                ],
+                "attended": 1,
+                "counted": 1
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": null,
+            "openSessions": 0,
+            "sessions": [
+              {
+                "id": "ats-1",
+                "date": "2026-06-02",
+                "start": null
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Example Learner",
+                "learnerNumber": "L-1",
+                "rollNumber": null,
+                "statuses": [
+                  "late"
+                ],
+                "attended": 1,
+                "counted": 1
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": 12345,
+            "openSessions": 0,
+            "sessions": [
+              {
+                "id": "ats-1",
+                "date": "2026-06-02",
+                "start": null
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Example Learner",
+                "learnerNumber": "L-1",
+                "rollNumber": null,
+                "statuses": [
+                  "late"
+                ],
+                "attended": 1,
+                "counted": 1
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Year 1",
+            "sessions": [
+              {
+                "id": "ats-1",
+                "date": "2026-06-02",
+                "start": null
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Example Learner",
+                "learnerNumber": "L-1",
+                "rollNumber": null,
+                "statuses": [
+                  "late"
+                ],
+                "attended": 1,
+                "counted": 1
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Year 1",
+            "openSessions": null,
+            "sessions": [
+              {
+                "id": "ats-1",
+                "date": "2026-06-02",
+                "start": null
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Example Learner",
+                "learnerNumber": "L-1",
+                "rollNumber": null,
+                "statuses": [
+                  "late"
+                ],
+                "attended": 1,
+                "counted": 1
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Year 1",
+            "openSessions": "12345",
+            "sessions": [
+              {
+                "id": "ats-1",
+                "date": "2026-06-02",
+                "start": null
+              }
+            ],
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Example Learner",
+                "learnerNumber": "L-1",
+                "rollNumber": null,
+                "statuses": [
+                  "late"
+                ],
+                "attended": 1,
+                "counted": 1
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Year 1",
+            "openSessions": 0,
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Example Learner",
+                "learnerNumber": "L-1",
+                "rollNumber": null,
+                "statuses": [
+                  "late"
+                ],
+                "attended": 1,
+                "counted": 1
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Year 1",
+            "openSessions": 0,
+            "sessions": null,
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Example Learner",
+                "learnerNumber": "L-1",
+                "rollNumber": null,
+                "statuses": [
+                  "late"
+                ],
+                "attended": 1,
+                "counted": 1
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Year 1",
+            "openSessions": 0,
+            "sessions": "not-a-list",
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "name": "Example Learner",
+                "learnerNumber": "L-1",
+                "rollNumber": null,
+                "statuses": [
+                  "late"
+                ],
+                "attended": 1,
+                "counted": 1
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Year 1",
+            "openSessions": 0,
+            "sessions": [
+              {
+                "id": "ats-1",
+                "date": "2026-06-02",
+                "start": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Year 1",
+            "openSessions": 0,
+            "sessions": [
+              {
+                "id": "ats-1",
+                "date": "2026-06-02",
+                "start": null
+              }
+            ],
+            "rows": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "className": "Year 1",
+            "openSessions": 0,
+            "sessions": [
+              {
+                "id": "ats-1",
+                "date": "2026-06-02",
+                "start": null
+              }
+            ],
+            "rows": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "LeaveRequest",
       "samples": [
         {

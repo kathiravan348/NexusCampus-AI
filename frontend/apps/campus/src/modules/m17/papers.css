@@ -1,0 +1,12 @@
+.attendance-paper table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.6rem;
+}
+.attendance-paper th,
+.attendance-paper td {
+  border: 1px solid;
+  padding: 0.15rem 0.2rem;
+  text-align: start;
+  vertical-align: top;
+}

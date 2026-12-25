@@ -97,3 +97,53 @@ class LeaveRequestOut(Timestamped):
         if self.to < self.from_:
             raise ValueError("to must be on or after from")
         return self
+
+
+class PaperIn(Contract):
+    kind: Literal["register", "card", "shortage"]
+    output: Literal["print", "xlsx"]
+    class_group_id: Id
+    month: Annotated[str, Field(pattern=r"^20\d{2}-(0[1-9]|1[0-2])$")]
+    mode: Literal["daily", "period", "session"]
+    learner_id: Id | None
+    threshold: Annotated[StrictInt, Field(ge=1, le=100)] | None
+
+    @model_validator(mode="after")
+    def fields_of_kind(self) -> Self:
+        if (self.learner_id is not None) != (self.kind == "card"):
+            raise ValueError("learnerId belongs to a card")
+        if (self.threshold is not None) != (self.kind == "shortage"):
+            raise ValueError("threshold belongs to a shortage list")
+        return self
+
+
+class PaperSessionOut(Contract):
+    id: Id
+    date: date
+    start: str | None
+
+
+class PaperRowOut(Contract):
+    learner_id: Id
+    name: str
+    learner_number: str
+    roll_number: Annotated[str, Field(min_length=1, max_length=20)] | None
+    #: One per session, in the same order; null when not enrolled that day or not marked.
+    statuses: list[Status | None]
+    attended: Annotated[int, Field(ge=0)]
+    counted: Annotated[int, Field(ge=0)]
+
+
+class PaperOut(Contract):
+    class_name: str
+    open_sessions: Annotated[int, Field(ge=0)]
+    sessions: list[PaperSessionOut]
+    rows: list[PaperRowOut]
+
+    @model_validator(mode="after")
+    def counts_match(self) -> Self:
+        for row in self.rows:
+            marked = sum(status is not None for status in row.statuses)
+            if len(row.statuses) != len(self.sessions) or row.counted != marked or row.attended > marked:
+                raise ValueError("statuses match the sessions and the counts")
+        return self
