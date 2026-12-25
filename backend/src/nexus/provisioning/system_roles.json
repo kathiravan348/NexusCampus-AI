@@ -756,6 +756,7 @@
       "m64.events.read",
       "m64.registration.create",
       "m65.sports.read",
+      "m66.consent.give",
       "m66.trips.read",
       "m67.application.submit",
       "m67.placement.read",

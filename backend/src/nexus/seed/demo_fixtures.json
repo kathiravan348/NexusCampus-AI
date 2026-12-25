@@ -6436,6 +6436,7 @@
         "m64.registration.create",
         "m65.sports.read",
         "m66.trips.read",
+        "m66.consent.give",
         "m67.placement.read",
         "m67.application.submit",
         "m68.internship.read",
@@ -7226,6 +7227,7 @@
         "m64.registration.create",
         "m65.sports.read",
         "m66.trips.read",
+        "m66.consent.give",
         "m67.placement.read",
         "m67.application.submit",
         "m68.internship.read",
@@ -8016,6 +8018,7 @@
         "m64.registration.create",
         "m65.sports.read",
         "m66.trips.read",
+        "m66.consent.give",
         "m67.placement.read",
         "m67.application.submit",
         "m68.internship.read",
@@ -8806,6 +8809,7 @@
         "m64.registration.create",
         "m65.sports.read",
         "m66.trips.read",
+        "m66.consent.give",
         "m67.placement.read",
         "m67.application.submit",
         "m68.internship.read",
@@ -9596,6 +9600,7 @@
         "m64.registration.create",
         "m65.sports.read",
         "m66.trips.read",
+        "m66.consent.give",
         "m67.placement.read",
         "m67.application.submit",
         "m68.internship.read",
@@ -12101,6 +12106,13 @@
     },
     {
       "tenantId": "ten-ls",
+      "moduleId": "M66",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ls",
       "moduleId": "M85",
       "enabled": true,
       "source": "plan",
@@ -12109,13 +12121,6 @@
     {
       "tenantId": "ten-ls",
       "moduleId": "M52",
-      "enabled": true,
-      "source": "plan",
-      "expiresAt": null
-    },
-    {
-      "tenantId": "ten-ls",
-      "moduleId": "M66",
       "enabled": true,
       "source": "plan",
       "expiresAt": null
@@ -12164,6 +12169,13 @@
     },
     {
       "tenantId": "ten-rv",
+      "moduleId": "M66",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
       "moduleId": "M85",
       "enabled": true,
       "source": "plan",
@@ -12193,13 +12205,6 @@
     {
       "tenantId": "ten-rv",
       "moduleId": "M65",
-      "enabled": true,
-      "source": "plan",
-      "expiresAt": null
-    },
-    {
-      "tenantId": "ten-rv",
-      "moduleId": "M66",
       "enabled": true,
       "source": "plan",
       "expiresAt": null
@@ -12263,6 +12268,13 @@
     {
       "tenantId": "ten-nb",
       "moduleId": "M64",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M66",
       "enabled": true,
       "source": "plan",
       "expiresAt": null
@@ -12374,6 +12386,13 @@
     },
     {
       "tenantId": "ten-ax",
+      "moduleId": "M66",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
       "moduleId": "M85",
       "enabled": true,
       "source": "plan",
@@ -12417,6 +12436,13 @@
     {
       "tenantId": "ten-hm",
       "moduleId": "M64",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-hm",
+      "moduleId": "M66",
       "enabled": true,
       "source": "plan",
       "expiresAt": null

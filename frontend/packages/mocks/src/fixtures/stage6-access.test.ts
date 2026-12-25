@@ -19,10 +19,10 @@ import {
 } from "./stage6-access";
 import { DEMO_TENANTS } from "./tenants";
 
-const common = ["M54", "M55", "M60", "M61", "M62", "M64", "M85"];
+const common = ["M54", "M55", "M60", "M61", "M62", "M64", "M66", "M85"];
 const expectedEntitlements = {
-  [TENANT.littleSteps]: [...common, "M52", "M66"],
-  [TENANT.riverside]: [...common, "M52", "M53", "M56", "M65", "M66", "M67", "M69", "M70"],
+  [TENANT.littleSteps]: [...common, "M52"],
+  [TENANT.riverside]: [...common, "M52", "M53", "M56", "M65", "M67", "M69", "M70"],
   [TENANT.northbridge]: [...common, "M52", "M53", "M56", "M65", "M67", "M68", "M69", "M70"],
   [TENANT.apex]: common,
   [TENANT.harmony]: [...common, "M65"],
@@ -122,7 +122,7 @@ describe("Stage 6 access fixtures (D192)", () => {
     expect(STAGE6_ROLE_PERMISSIONS.learner).not.toContain("m56.limit.set");
     expect(STAGE6_ROLE_PERMISSIONS.teacher).toHaveLength(18);
     expect(STAGE6_ROLE_PERMISSIONS.guardian).toHaveLength(15);
-    expect(STAGE6_ROLE_PERMISSIONS.learner).toHaveLength(16);
+    expect(STAGE6_ROLE_PERMISSIONS.learner).toHaveLength(17);
   });
 
   it("provides only Stage 6 access additions for the existing system roles", () => {

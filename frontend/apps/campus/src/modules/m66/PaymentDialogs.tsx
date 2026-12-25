@@ -1,6 +1,6 @@
 import { TripPaymentInputSchema, type Trip } from "@nexus/contracts";
 import { formatMoney, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
-import { usePayTrip, useTripVersions } from "@nexus/services";
+import { useMe, usePayTrip, useTripVersions } from "@nexus/services";
 import { Input, Select } from "@nexus/ui-core";
 import { useMemo, useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
@@ -134,7 +134,10 @@ export function PayTripDialog({
   readonly trips: readonly Trip[];
   readonly onNotice: (key: MessageKey) => void;
 }) {
-  const canConsent = useM66Permission("m66.consent.give");
+  const me = useMe();
+  const canConsent =
+    useM66Permission("m66.consent.give") &&
+    me.data?.roleProfiles.some((p) => p.kind === "guardian" && p.status === "active");
   const eligible = useMemo(() => trips.filter(isFamilyTrip), [trips]);
   if (!canConsent || eligible.length === 0) return null;
   return (

@@ -228,7 +228,7 @@ describe("TripsPage (M66)", () => {
     }
   });
 
-  it("denies a role without m66.trips.read and hides M66 on Northbridge (not entitled)", async () => {
+  it("denies a role without m66.trips.read and hides M66 when the plan is disabled", async () => {
     const teacherRole = mockDb.roles.find((r) => r.id === roleId(TENANT.riverside, "teacher"))!;
     teacherRole.permissions = teacherRole.permissions.filter((p) => !p.startsWith("m66."));
     const fetch = vi.spyOn(globalThis, "fetch");
@@ -242,6 +242,11 @@ describe("TripsPage (M66)", () => {
       for (const path of M66_PATHS) expect(requested(fetch.mock.calls, path)).toBe(false);
       first.unmount();
 
+      const plan = mockDb.entitlements.find(
+        (x) => x.tenantId === TENANT.northbridge && x.moduleId === "M66",
+      )!;
+      expect(plan.enabled).toBe(true);
+      plan.enabled = false;
       renderApp("/", { as: persona(TENANT.northbridge, "admin"), modules: MODULES });
       expect(await screen.findByRole("heading", { level: 1 }, T)).toBeVisible();
       expect(screen.queryByRole("link", { name: title })).not.toBeInTheDocument();

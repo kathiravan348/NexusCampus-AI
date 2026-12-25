@@ -121,6 +121,7 @@ function ConsentForm(props: {
     if (!effLearnerId) return setError("m66.action.invalid");
     const parsed = TripConsentInputSchema.safeParse({
       tripId: effTrip.id,
+      tripVersion: effTrip.currentVersion,
       learnerId: effLearnerId,
       guardianPersonId: null,
       decision,
@@ -195,7 +196,13 @@ export function GiveConsentDialog({
   readonly onNotice: (key: MessageKey) => void;
 }) {
   const canConsent = useM66Permission("m66.consent.give");
-  const eligible = useMemo(() => trips.filter(isFamilyTrip), [trips]);
+  const eligible = useMemo(
+    () =>
+      trips
+        .map((trip) => ({ ...trip, learnerIds: trip.consentLearnerIds ?? [] }))
+        .filter(isFamilyTrip),
+    [trips],
+  );
   if (!canConsent || eligible.length === 0) return null;
   return (
     <ActionModal labelKey="m66.consent.give" titleKey="m66.consent.giveTitle">
@@ -222,7 +229,7 @@ export function WithdrawConsentDialog(props: {
     isFamilyTrip(trip) &&
     consent.decision === "given" &&
     consent.tripVersion === trip.currentVersion &&
-    trip.learnerIds.includes(consent.learnerId);
+    (trip.consentLearnerIds ?? []).includes(consent.learnerId);
   if (!eligible) return null;
 
   async function handleWithdraw(close: () => void) {
@@ -231,6 +238,7 @@ export function WithdrawConsentDialog(props: {
     try {
       await recordConsent.mutateAsync({
         tripId: consent.tripId,
+        tripVersion: consent.tripVersion,
         learnerId: consent.learnerId,
         guardianPersonId: null,
         decision: "withdrawn",

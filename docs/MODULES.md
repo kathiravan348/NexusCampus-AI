@@ -125,7 +125,7 @@
 | M62 | Wellbeing, behaviour & safeguarding | Incidents, behaviour points, counselling, safeguarding cases, restricted access | All | L2 | Risk signals for trained staff — off by default; opt-in after a privacy impact assessment; human decides |
 | M64 | Events, clubs & activities | Events, clubs, registrations, tickets, house points | All | L2 | Event plan drafts |
 | M65 | Sports & athletics | Teams, fixtures, training, fitness records, results | K12 HE SK | L2 | — |
-| M66 | Trips & consent | Trips, risk assessments, digital consent, payments, roll calls | EY K12 | L2 | Risk assessment drafts |
+| M66 | Trips & consent | Trips, risk assessments, digital consent, payments, roll calls | All | L2 | Risk assessment drafts |
 | M67 | Placement & careers | Recruiters, drives, applications, offers, career guidance | HE VOC K12 | L1 | Resume review, job matching |
 | M68 | Internships & apprenticeships | Placements, logbooks, employer reviews, hours | HE VOC | L2 | Logbook summaries |
 | M69 | International & mobility | Visas, international fees, exchange, credit transfer | HE K12 | L1 | Document checklist assistant |

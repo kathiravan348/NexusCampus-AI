@@ -73,3 +73,19 @@ def version_input() -> dict[str, object]:
         "currency": "INR",
         "changeSummary": None,
     }
+
+
+@pytest.fixture
+def minor_participant(trips_db: Engine) -> Iterator[None]:
+    from tests.db.m60 import TENANT_A, tenant_ids
+
+    with trips_db.begin() as conn:
+        ids = tenant_ids(conn, TENANT_A)
+        person = conn.scalar(text("SELECT person_id FROM learners WHERE id=:learner"), ids)
+        original = conn.scalar(text("SELECT is_minor FROM people WHERE id=:p"), {"p": person})
+        conn.execute(text("UPDATE people SET is_minor=true WHERE id=:p"), {"p": person})
+    try:
+        yield
+    finally:
+        with trips_db.begin() as conn:
+            conn.execute(text("UPDATE people SET is_minor=:flag WHERE id=:p"), {"flag": original, "p": person})

@@ -40,7 +40,7 @@
 
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
-| NEX-830 | Trips for every institution type (M66); adult learners give their own consent — **SP** | planned | — | 820 | M66-009 |
+| NEX-830 | Trips for every institution type (M66); adult learners give their own consent — **SP** | done | — | 820 | M66-009 |
 | NEX-831 | Attendance points (M66): planned counts from leaving school to coming back — **SP** | planned | — | 830 | M66-004 |
 | NEX-832 | Buses and groups on a trip (M66) | draft | — | 824, 831 | M66-005 |
 | NEX-833 | Overnight stays (M66): room list, night and morning checks — **SP** | draft | — | 831 | M66-006 |

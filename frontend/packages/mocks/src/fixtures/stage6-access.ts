@@ -141,6 +141,7 @@ export const STAGE6_ROLE_PERMISSIONS: Readonly<Record<SystemRoleKey, readonly Pe
     "m64.registration.create",
     "m65.sports.read",
     "m66.trips.read",
+    "m66.consent.give",
     "m67.placement.read",
     "m67.application.submit",
     "m68.internship.read",
@@ -151,17 +152,17 @@ export const STAGE6_ROLE_PERMISSIONS: Readonly<Record<SystemRoleKey, readonly Pe
 
 // Institution-type availability follows the Types column of the Stage 6 rows in docs/MODULES.md. A group tenant
 // (`grp`, Riverside) runs a K12 school, so it gets the K12 set.
-const allTypes: readonly ModuleId[] = ["M54", "M55", "M60", "M61", "M62", "M64", "M85"];
+const allTypes: readonly ModuleId[] = ["M54", "M55", "M60", "M61", "M62", "M64", "M66", "M85"];
 
 const byType: Readonly<Record<InstitutionType, readonly ModuleId[]>> = {
-  ey: ["M52", "M66"],
-  k12: ["M52", "M53", "M56", "M65", "M66", "M67", "M69", "M70"],
+  ey: ["M52"],
+  k12: ["M52", "M53", "M56", "M65", "M67", "M69", "M70"],
   he: ["M52", "M53", "M56", "M65", "M67", "M68", "M69", "M70"],
   voc: ["M53", "M67", "M68"],
   tp: [],
   sk: ["M65"],
   onl: [],
-  grp: ["M52", "M53", "M56", "M65", "M66", "M67", "M69", "M70"],
+  grp: ["M52", "M53", "M56", "M65", "M67", "M69", "M70"],
 };
 
 export const STAGE6_ENTITLEMENTS: readonly Entitlement[] = DEMO_TENANTS.flatMap(

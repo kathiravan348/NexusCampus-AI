@@ -67,6 +67,7 @@ function PaperConsentForm({
     [people.data],
   );
   const guardianOptions = useMemo(() => {
+    if (!people.data?.items.some((p) => p.id === selectedLearner?.personId && p.isMinor)) return [];
     const seen = new Set<string>();
     return (relationships.data?.items ?? []).flatMap((rel) => {
       if (seen.has(rel.guardianPersonId)) return [];
@@ -78,7 +79,7 @@ function PaperConsentForm({
         },
       ];
     });
-  }, [relationships.data, personNames, t]);
+  }, [relationships.data, personNames, people.data, selectedLearner, t]);
 
   const effGuardianId = guardianOptions.some((o) => o.value === guardianPersonId)
     ? guardianPersonId
@@ -152,6 +153,7 @@ function PaperConsentForm({
       tripId: trip.id,
       learnerId: effLearnerId,
       guardianPersonId: effGuardianId,
+      tripVersion: trip.currentVersion,
       decision,
       medicalNoteShared,
       signatureMethod: "paper_scan",

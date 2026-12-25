@@ -6,6 +6,8 @@ from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
+from nexus.modules.m02.models import Person
+from nexus.modules.m13.models import Learner
 from nexus.modules.m47.service import forbidden, not_found
 from nexus.modules.m54.service import mapped_page
 from nexus.modules.m61.models import Allergy, MedicationOrder
@@ -42,6 +44,12 @@ async def summaries(
 
     latest = (
         select(TripConsent.learner_id, TripConsent.decision, TripConsent.medical_note_shared)
+        .join(Learner, Learner.id == TripConsent.learner_id)
+        .join(Person, Person.id == Learner.person_id)
+        .where(
+            (Person.is_minor & (TripConsent.guardian_person_id != Person.id))
+            | (~Person.is_minor & (TripConsent.guardian_person_id == Person.id))
+        )
         .where(TripConsent.trip_id == trip.id, TripConsent.trip_version == trip.current_version)
         .distinct(TripConsent.learner_id, TripConsent.guardian_person_id)
         .order_by(TripConsent.learner_id, TripConsent.guardian_person_id, TripConsent.at.desc(), TripConsent.id.desc())
