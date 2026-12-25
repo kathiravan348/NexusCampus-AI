@@ -2372,6 +2372,10 @@
     "valid": true
   },
   {
+    "text": "Add bus",
+    "valid": true
+  },
+  {
     "text": "Add campaign",
     "valid": true
   },
@@ -2497,6 +2501,10 @@
   },
   {
     "text": "Add grading scheme",
+    "valid": true
+  },
+  {
+    "text": "Add group",
     "valid": true
   },
   {
@@ -5040,11 +5048,23 @@
     "valid": true
   },
   {
+    "text": "Bus label",
+    "valid": true
+  },
+  {
     "text": "Bus messages",
     "valid": true
   },
   {
+    "text": "Bus riders",
+    "valid": true
+  },
+  {
     "text": "Bus staff acknowledged",
+    "valid": true
+  },
+  {
+    "text": "Buses and groups",
     "valid": true
   },
   {
@@ -7305,6 +7325,10 @@
   },
   {
     "text": "Confirm issue",
+    "valid": true
+  },
+  {
+    "text": "Confirm mark",
     "valid": true
   },
   {
@@ -12968,6 +12992,10 @@
     "valid": true
   },
   {
+    "text": "Group label",
+    "valid": true
+  },
+  {
     "text": "Group settings",
     "valid": true
   },
@@ -18124,6 +18152,10 @@
     "valid": true
   },
   {
+    "text": "No group (staff / helper)",
+    "valid": true
+  },
+  {
     "text": "No guardian linked",
     "valid": true
   },
@@ -18977,6 +19009,10 @@
   },
   {
     "text": "No transform",
+    "valid": true
+  },
+  {
+    "text": "No trip buses or groups planned for this version yet.",
     "valid": true
   },
   {
@@ -21332,6 +21368,10 @@
     "valid": true
   },
   {
+    "text": "Placement recorded.",
+    "valid": true
+  },
+  {
     "text": "Places left",
     "valid": true
   },
@@ -22073,6 +22113,14 @@
   },
   {
     "text": "Provision users with SCIM",
+    "valid": true
+  },
+  {
+    "text": "Provisional mark saved offline to sync later.",
+    "valid": true
+  },
+  {
+    "text": "Provisional mark sent for staff confirmation.",
     "valid": true
   },
   {
@@ -23408,6 +23456,10 @@
     "valid": true
   },
   {
+    "text": "Remove bus",
+    "valid": true
+  },
+  {
     "text": "Remove checkpoint",
     "valid": true
   },
@@ -23425,6 +23477,10 @@
   },
   {
     "text": "Remove grade {number}",
+    "valid": true
+  },
+  {
+    "text": "Remove group",
     "valid": true
   },
   {
@@ -23913,6 +23969,10 @@
   },
   {
     "text": "Responses",
+    "valid": true
+  },
+  {
+    "text": "Responsible staff",
     "valid": true
   },
   {
@@ -26084,6 +26144,14 @@
     "valid": true
   },
   {
+    "text": "Set up buses & groups",
+    "valid": true
+  },
+  {
+    "text": "Set up trip buses and groups",
+    "valid": true
+  },
+  {
     "text": "Settled",
     "valid": true
   },
@@ -26520,6 +26588,10 @@
     "valid": true
   },
   {
+    "text": "Small groups",
+    "valid": true
+  },
+  {
     "text": "Small impact",
     "valid": true
   },
@@ -26789,6 +26861,10 @@
   },
   {
     "text": "Staff member {number}",
+    "valid": true
+  },
+  {
+    "text": "Staff must confirm",
     "valid": true
   },
   {
@@ -27221,6 +27297,22 @@
   },
   {
     "text": "Student bus leader",
+    "valid": true
+  },
+  {
+    "text": "Student bus leader list",
+    "valid": true
+  },
+  {
+    "text": "Student leader mark confirmed.",
+    "valid": true
+  },
+  {
+    "text": "Student leader marks awaiting confirmation",
+    "valid": true
+  },
+  {
+    "text": "Student leader: {name}",
     "valid": true
   },
   {
@@ -29936,6 +30028,14 @@
     "valid": true
   },
   {
+    "text": "Trip buses",
+    "valid": true
+  },
+  {
+    "text": "Trip buses and groups saved.",
+    "valid": true
+  },
+  {
     "text": "Trip cancelled",
     "valid": true
   },
@@ -30261,6 +30361,10 @@
   },
   {
     "text": "Unpaid invoices",
+    "valid": true
+  },
+  {
+    "text": "Unplaced: {confirmed}/{expected}",
     "valid": true
   },
   {
@@ -36856,6 +36960,18 @@
     "valid": true
   },
   {
+    "text": "{used}/{seats} seats",
+    "valid": true
+  },
+  {
+    "text": "{used}/{seats} सीटें",
+    "valid": true
+  },
+  {
+    "text": "{used}/{seats} இருக்கைகள்",
+    "valid": true
+  },
+  {
     "text": "{valid} valid · {errorCount, plural, one {{errors} error} other {{errors} errors}} · {total} total",
     "valid": true
   },
@@ -37705,6 +37821,10 @@
   },
   {
     "text": "अनफ़्रीज़ करने से इस वॉलेट पर फिर से टॉप-अप और खरीदारी की जा सकेगी।",
+    "valid": true
+  },
+  {
+    "text": "अनिर्धारित: {confirmed}/{expected}",
     "valid": true
   },
   {
@@ -39377,6 +39497,14 @@
   },
   {
     "text": "असीमित क्षमता",
+    "valid": true
+  },
+  {
+    "text": "अस्थायी चिह्न ऑफ़लाइन सहेजा गया।",
+    "valid": true
+  },
+  {
+    "text": "अस्थायी चिह्न स्टाफ पुष्टि के लिए भेजा गया।",
     "valid": true
   },
   {
@@ -41793,6 +41921,10 @@
   },
   {
     "text": "इस संवाद में अभी कोई संदेश नहीं है",
+    "valid": true
+  },
+  {
+    "text": "इस संस्करण के लिए अभी कोई यात्रा बस या समूह योजनाबद्ध नहीं है।",
     "valid": true
   },
   {
@@ -46040,6 +46172,10 @@
     "valid": true
   },
   {
+    "text": "कोई समूह नहीं (स्टाफ / सहायक)",
+    "valid": true
+  },
+  {
     "text": "कोई सहमति रिकॉर्ड मेल नहीं खाता।",
     "valid": true
   },
@@ -47400,6 +47536,10 @@
     "valid": true
   },
   {
+    "text": "चढ़े",
+    "valid": true
+  },
+  {
     "text": "चयन करें",
     "valid": true
   },
@@ -47636,6 +47776,10 @@
     "valid": true
   },
   {
+    "text": "चिह्न पुष्ट करें",
+    "valid": true
+  },
+  {
     "text": "चिह्नित",
     "valid": true
   },
@@ -47848,7 +47992,19 @@
     "valid": true
   },
   {
+    "text": "छात्र प्रमुख चिह्न पुष्ट किया गया।",
+    "valid": true
+  },
+  {
+    "text": "छात्र प्रमुख: {name}",
+    "valid": true
+  },
+  {
     "text": "छात्र बस प्रमुख",
+    "valid": true
+  },
+  {
+    "text": "छात्र बस प्रमुख सूची",
     "valid": true
   },
   {
@@ -48053,6 +48209,10 @@
   },
   {
     "text": "छोटे अक्षर",
+    "valid": true
+  },
+  {
+    "text": "छोटे समूह",
     "valid": true
   },
   {
@@ -48357,6 +48517,10 @@
   },
   {
     "text": "जिन पीरियड के लिए स्थानापन्न शिक्षक चाहिए",
+    "valid": true
+  },
+  {
+    "text": "जिम्मेदार स्टाफ",
     "valid": true
   },
   {
@@ -50816,6 +50980,10 @@
     "valid": true
   },
   {
+    "text": "नियुक्त करें",
+    "valid": true
+  },
+  {
     "text": "नियुक्त नहीं",
     "valid": true
   },
@@ -50833,6 +51001,10 @@
   },
   {
     "text": "नियुक्ति की अनुशंसा: {value}",
+    "valid": true
+  },
+  {
+    "text": "नियुक्ति दर्ज की गई।",
     "valid": true
   },
   {
@@ -52829,6 +53001,10 @@
   },
   {
     "text": "पुष्टि करें या खारिज करें चुनें।",
+    "valid": true
+  },
+  {
+    "text": "पुष्टि की प्रतीक्षा में छात्र प्रमुख चिह्न",
     "valid": true
   },
   {
@@ -55548,6 +55724,10 @@
     "valid": true
   },
   {
+    "text": "बस का नाम",
+    "valid": true
+  },
+  {
     "text": "बस की ओर से सूचना स्वीकार करें",
     "valid": true
   },
@@ -55557,6 +55737,10 @@
   },
   {
     "text": "बस खाली होने की पुष्टि हुई",
+    "valid": true
+  },
+  {
+    "text": "बस जोड़ें",
     "valid": true
   },
   {
@@ -55573,6 +55757,10 @@
   },
   {
     "text": "बस या चालक बदलें",
+    "valid": true
+  },
+  {
+    "text": "बस यात्री",
     "valid": true
   },
   {
@@ -55593,6 +55781,18 @@
   },
   {
     "text": "बस से पहुँचे। उपस्थित दर्ज करने से पहले जाँचें।",
+    "valid": true
+  },
+  {
+    "text": "बस हटाएं",
+    "valid": true
+  },
+  {
+    "text": "बसें और समूह",
+    "valid": true
+  },
+  {
+    "text": "बसें और समूह सेट करें",
     "valid": true
   },
   {
@@ -58921,6 +59121,18 @@
   },
   {
     "text": "यात्रा प्रमुख चुनें",
+    "valid": true
+  },
+  {
+    "text": "यात्रा बसें",
+    "valid": true
+  },
+  {
+    "text": "यात्रा बसें और समूह सहेजे गए।",
+    "valid": true
+  },
+  {
+    "text": "यात्रा बसें और समूह सेट करें",
     "valid": true
   },
   {
@@ -64204,6 +64416,10 @@
     "valid": true
   },
   {
+    "text": "समूह का नाम",
+    "valid": true
+  },
+  {
     "text": "समूह का मान बदलें",
     "valid": true
   },
@@ -64224,6 +64440,10 @@
     "valid": true
   },
   {
+    "text": "समूह जोड़ें",
+    "valid": true
+  },
+  {
     "text": "समूह थीम द्वारा लॉक है। केवल समूह व्यवस्थापक ही यह टोकन बदल सकता है।",
     "valid": true
   },
@@ -64241,6 +64461,10 @@
   },
   {
     "text": "समूह सेटिंग प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "समूह हटाएं",
     "valid": true
   },
   {
@@ -65529,6 +65753,10 @@
   },
   {
     "text": "स्टाफ को परिचित",
+    "valid": true
+  },
+  {
+    "text": "स्टाफ द्वारा पुष्टि आवश्यक",
     "valid": true
   },
   {
@@ -71816,6 +72044,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பதிப்பிற்கு பயணப் பேருந்துகள் அல்லது குழுக்கள் இன்னும் திட்டமிடப்படவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பதில் ஏற்கெனவே சரிபார்க்கப்பட்டது.",
     "valid": true
   },
@@ -74176,6 +74408,10 @@
     "valid": true
   },
   {
+    "text": "உறுதிப்படுத்தலுக்காக காத்திருக்கும் மாணவத் தலைவர் பதிவுகள்",
+    "valid": true
+  },
+  {
     "text": "உறுதிப்படுத்தவும்",
     "valid": true
   },
@@ -75336,6 +75572,10 @@
     "valid": true
   },
   {
+    "text": "ஒதுக்கப்படாதவை: {confirmed}/{expected}",
+    "valid": true
+  },
+  {
     "text": "ஒதுக்கப்பட்ட அறைகளில் போதுமான இருக்கைகள் இல்லை.",
     "valid": true
   },
@@ -75357,6 +75597,10 @@
   },
   {
     "text": "ஒதுக்கீடு {budget} · செலவு {spent}",
+    "valid": true
+  },
+  {
+    "text": "ஒதுக்கீடு பதிவுசெய்யப்பட்டது.",
     "valid": true
   },
   {
@@ -78720,6 +78964,10 @@
     "valid": true
   },
   {
+    "text": "குழு இல்லை (பணியாளர் / உதவியாளர்)",
+    "valid": true
+  },
+  {
     "text": "குழு உறுப்பினரைச் சேர்",
     "valid": true
   },
@@ -78732,7 +78980,19 @@
     "valid": true
   },
   {
+    "text": "குழு சேர்",
+    "valid": true
+  },
+  {
+    "text": "குழு நீக்கு",
+    "valid": true
+  },
+  {
     "text": "குழு புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "குழு பெயர்",
     "valid": true
   },
   {
@@ -80309,6 +80569,10 @@
   },
   {
     "text": "சிறு உரை",
+    "valid": true
+  },
+  {
+    "text": "சிறு குழுக்கள்",
     "valid": true
   },
   {
@@ -82177,6 +82441,14 @@
   },
   {
     "text": "தற்காலிக நகல்கள்",
+    "valid": true
+  },
+  {
+    "text": "தற்காலிகப் பதிவு ஆஃப்லைனில் சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "தற்காலிகப் பதிவு பணியாளர் உறுதிப்படுத்தலுக்கு அனுப்பப்பட்டது.",
     "valid": true
   },
   {
@@ -86968,6 +87240,10 @@
     "valid": true
   },
   {
+    "text": "பணியாளர் உறுதிப்படுத்தல் தேவை",
+    "valid": true
+  },
+  {
     "text": "பணியாளர் உறுதிப்படுத்திய பிறகே இப்பதிவுகள் கணக்கில் சேரும்.",
     "valid": true
   },
@@ -87652,6 +87928,10 @@
     "valid": true
   },
   {
+    "text": "பதிவை உறுதிப்படுத்து",
+    "valid": true
+  },
+  {
     "text": "பதிவை ரத்து செய்",
     "valid": true
   },
@@ -87817,6 +88097,18 @@
   },
   {
     "text": "பயணப் பதிப்பைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "பயணப் பேருந்துகள்",
+    "valid": true
+  },
+  {
+    "text": "பயணப் பேருந்துகள் மற்றும் குழுக்களை அமை",
+    "valid": true
+  },
+  {
+    "text": "பயணப் பேருந்துகள் மற்றும் குழுக்கள் சேமிக்கப்பட்டன.",
     "valid": true
   },
   {
@@ -89948,7 +90240,31 @@
     "valid": true
   },
   {
+    "text": "பேருந்து சேர்",
+    "valid": true
+  },
+  {
+    "text": "பேருந்து நீக்கு",
+    "valid": true
+  },
+  {
+    "text": "பேருந்து பயணிகள்",
+    "valid": true
+  },
+  {
+    "text": "பேருந்து பெயர்",
+    "valid": true
+  },
+  {
     "text": "பேருந்து வருகைகள் உறுதியாகவில்லை",
+    "valid": true
+  },
+  {
+    "text": "பேருந்துகள் & குழுக்களை அமை",
+    "valid": true
+  },
+  {
+    "text": "பேருந்துகள் மற்றும் குழுக்கள்",
     "valid": true
   },
   {
@@ -90157,6 +90473,10 @@
   },
   {
     "text": "பொறுப்பு",
+    "valid": true
+  },
+  {
+    "text": "பொறுப்பு பணியாளர்",
     "valid": true
   },
   {
@@ -90941,6 +91261,18 @@
   },
   {
     "text": "மழைநீர்",
+    "valid": true
+  },
+  {
+    "text": "மாணவத் தலைவர் பதிவு உறுதிப்படுத்தப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "மாணவத் தலைவர்: {name}",
+    "valid": true
+  },
+  {
+    "text": "மாணவப் பேருந்து தலைவர் பட்டியல்",
     "valid": true
   },
   {

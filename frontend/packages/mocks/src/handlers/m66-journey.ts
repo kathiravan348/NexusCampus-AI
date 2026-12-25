@@ -6,6 +6,7 @@ import {
   JourneyViewSchema,
 } from "@nexus/contracts";
 import { ApiFailure } from "../context";
+import { groupsStore, latestPlacements } from "./m66-groups-store";
 import { input } from "./m53-writes";
 import {
   buildJourneyView,
@@ -92,7 +93,9 @@ function recordMark(ctx: Context): RunResult | Response {
       existing.status !== body.status ||
       existing.recordedAt !== body.recordedAt ||
       existing.recordedByStaffProfileId !== ctx.staffId ||
-      existing.deviceId !== body.deviceId
+      existing.deviceId !== body.deviceId ||
+      (existing.busId ?? null) !== (body.busId ?? null) ||
+      (existing.groupId ?? null) !== (body.groupId ?? null)
     ) {
       throw new ApiFailure("conflict");
     }
@@ -110,6 +113,32 @@ function recordMark(ctx: Context): RunResult | Response {
   if (cp.tripVersion !== trip.currentVersion) throw new ApiFailure("conflict");
   const roster = new Set(journeyParticipants(trip).map((p) => `${p.kind}:${p.refId}`));
   if (!roster.has(`${body.personKind}:${body.personRefId}`)) throw new ApiFailure("conflict");
+  if (body.busId || body.groupId) {
+    const gs = groupsStore();
+    if (
+      body.busId &&
+      !gs.buses.some(
+        (b) => b.id === body.busId && b.tripId === trip.id && b.tripVersion === trip.currentVersion,
+      )
+    )
+      throw new ApiFailure("conflict");
+    if (
+      body.groupId &&
+      !gs.groups.some(
+        (g) =>
+          g.id === body.groupId &&
+          g.tripId === trip.id &&
+          g.tripVersion === trip.currentVersion &&
+          (!body.busId || g.busId === body.busId),
+      )
+    )
+      throw new ApiFailure("conflict");
+    const cur = latestPlacements(
+      gs.placements.filter((p) => p.tripId === trip.id && p.tripVersion === trip.currentVersion),
+    ).get(`${body.personKind}:${body.personRefId}`);
+    if (!cur || (body.busId && cur.busId !== body.busId) || (body.groupId && cur.groupId !== body.groupId))
+      throw new ApiFailure("conflict");
+  }
   const row: StoredMark = {
     id: newId("trip-journey-mark"),
     tenantId: ctx.tenantId,

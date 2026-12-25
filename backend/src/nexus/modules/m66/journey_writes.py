@@ -9,7 +9,7 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m47.service import conflict, forbidden, not_found
 from nexus.modules.m56.writes import Writer
-from nexus.modules.m66 import journey, journey_checks
+from nexus.modules.m66 import journey, journey_checks, journey_groups
 from nexus.modules.m66.journey_models import (
     TripJourneyCheckpoint,
     TripJourneyClearance,
@@ -126,6 +126,8 @@ async def record_mark(writer: Writer, body: JourneyMarkIn) -> tuple[JourneyViewO
             existing.recorded_at,
             existing.recorded_by_staff_profile_id,
             existing.device_id,
+            existing.bus_id,
+            existing.group_id,
         ) != (
             trip.id,
             body.trip_version,
@@ -136,6 +138,8 @@ async def record_mark(writer: Writer, body: JourneyMarkIn) -> tuple[JourneyViewO
             body.recorded_at,
             writer.staff_id,
             body.device_id,
+            body.bus_id,
+            body.group_id,
         ):
             raise conflict()
         return await journey.build_view(auth, trip, resource, active_staff), False
@@ -160,6 +164,9 @@ async def record_mark(writer: Writer, body: JourneyMarkIn) -> tuple[JourneyViewO
     roster = {(p.kind, p.ref_id) for p in await journey.participants(auth, trip)}
     if (body.person_kind, body.person_ref_id) not in roster:
         raise conflict()
+    await journey_groups.validate_mark_bus_group(
+        auth, trip, body.person_kind, body.person_ref_id, body.bus_id, body.group_id
+    )
 
     row = TripJourneyMark(
         id=f"trip-journey-mark-{uuid4()}",

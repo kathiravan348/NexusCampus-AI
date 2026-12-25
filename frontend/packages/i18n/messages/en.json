@@ -35239,6 +35239,146 @@
     "message": "Expected participants ({count})",
     "description": "Total expected participants count shown on the printable journey sheet (M66)"
   },
+  "m66.groups.heading": {
+    "message": "Buses and groups",
+    "description": "Section heading for trip buses, small groups and placements (M66)"
+  },
+  "m66.groups.empty": {
+    "message": "No trip buses or groups planned for this version yet.",
+    "description": "Empty state when a trip version has no buses or groups planned (M66)"
+  },
+  "m66.groups.planButton": {
+    "message": "Set up buses & groups",
+    "description": "Button to open the modal for setting up trip buses and small groups (M66)"
+  },
+  "m66.groups.planTitle": {
+    "message": "Set up trip buses and groups",
+    "description": "Modal title for configuring buses and small groups on a trip (M66)"
+  },
+  "m66.groups.planSaved": {
+    "message": "Trip buses and groups saved.",
+    "description": "Status notice after saving trip buses and small groups (M66)"
+  },
+  "m66.groups.busesHeading": {
+    "message": "Trip buses",
+    "description": "Heading for the list of trip buses (M66)"
+  },
+  "m66.groups.groupsHeading": {
+    "message": "Small groups",
+    "description": "Heading for the list of small groups on a trip (M66)"
+  },
+  "m66.groups.addBus": {
+    "message": "Add bus",
+    "description": "Button to add a bus row in the trip bus setup modal (M66)"
+  },
+  "m66.groups.removeBus": {
+    "message": "Remove bus",
+    "description": "Button to remove a bus row in the trip bus setup modal (M66)"
+  },
+  "m66.groups.addGroup": {
+    "message": "Add group",
+    "description": "Button to add a small group row in the trip bus setup modal (M66)"
+  },
+  "m66.groups.removeGroup": {
+    "message": "Remove group",
+    "description": "Button to remove a small group row in the trip bus setup modal (M66)"
+  },
+  "m66.groups.busFallback": {
+    "message": "Bus",
+    "description": "Fallback prefix when a bus label has not been typed yet (M66)"
+  },
+  "m66.groups.busLabel": {
+    "message": "Bus label",
+    "description": "Form input label for a trip bus name or label (M66)"
+  },
+  "m66.groups.seatsLabel": {
+    "message": "Seats",
+    "description": "Form input label for seat capacity of a trip bus (M66)"
+  },
+  "m66.groups.seatsUsed": {
+    "message": "{used}/{seats} seats",
+    "description": "Badge showing occupied seats out of bus seat capacity (M66)"
+  },
+  "m66.groups.groupLabel": {
+    "message": "Group label",
+    "description": "Form input label for a small group label on a trip (M66)"
+  },
+  "m66.groups.busSelect": {
+    "message": "Bus",
+    "description": "Select label for choosing a trip bus (M66)"
+  },
+  "m66.groups.groupSelect": {
+    "message": "Group",
+    "description": "Select label for choosing a small group on a bus (M66)"
+  },
+  "m66.groups.noGroup": {
+    "message": "No group (staff / helper)",
+    "description": "Option when assigning a staff member or helper to a bus without a group (M66)"
+  },
+  "m66.groups.staffSelect": {
+    "message": "Responsible staff",
+    "description": "Select label for choosing the trip staff member leading a group (M66)"
+  },
+  "m66.groups.personSelect": {
+    "message": "Participant",
+    "description": "Select label for choosing a learner, staff member or helper to place on a bus (M66)"
+  },
+  "m66.groups.assignButton": {
+    "message": "Place",
+    "description": "Button to record a participant's bus and group placement (M66)"
+  },
+  "m66.groups.placementSaved": {
+    "message": "Placement recorded.",
+    "description": "Status notice after recording a bus or group placement (M66)"
+  },
+  "m66.groups.unplacedCount": {
+    "message": "Unplaced: {confirmed}/{expected}",
+    "description": "Badge showing attendance counts for trip participants with no bus placement (M66)"
+  },
+  "m66.groups.studentLeaderBadge": {
+    "message": "Student leader: {name}",
+    "description": "Badge showing the assigned student bus leader on a trip bus (M66)"
+  },
+  "m66.groups.studentLeaderHeading": {
+    "message": "Student bus leader list",
+    "description": "Section heading for a student bus leader's provisional attendance list (M66)"
+  },
+  "m66.groups.studentLeaderRiders": {
+    "message": "Bus riders",
+    "description": "Accessible label for the student bus leader's list of riders (M66)"
+  },
+  "m66.groups.provisionalNotice": {
+    "message": "Staff must confirm",
+    "description": "Badge reminding that student bus leader marks are provisional until bus staff confirm (M66)"
+  },
+  "m66.groups.event.boarded": {
+    "message": "Boarded",
+    "description": "Student bus leader provisional event: rider boarded the bus (M66)"
+  },
+  "m66.groups.event.gotOff": {
+    "message": "Got off",
+    "description": "Student bus leader provisional event: rider got off the bus (M66)"
+  },
+  "m66.groups.leaderRecorded": {
+    "message": "Provisional mark sent for staff confirmation.",
+    "description": "Status notice after a student bus leader records a provisional mark online (M66)"
+  },
+  "m66.groups.leaderQueued": {
+    "message": "Provisional mark saved offline to sync later.",
+    "description": "Status notice after a student bus leader queues a provisional mark offline (M66)"
+  },
+  "m66.groups.pendingHeading": {
+    "message": "Student leader marks awaiting confirmation",
+    "description": "Heading for provisional student bus leader marks awaiting bus staff confirmation (M66)"
+  },
+  "m66.groups.confirmButton": {
+    "message": "Confirm mark",
+    "description": "Button for bus staff to confirm a student bus leader's provisional mark (M66)"
+  },
+  "m66.groups.leaderConfirmed": {
+    "message": "Student leader mark confirmed.",
+    "description": "Status notice after bus staff confirm a student bus leader's provisional mark (M66)"
+  },
   "m67.permission.placementRead": {
     "message": "View placements",
     "description": "Permission description: View recruiters, drives and offers."

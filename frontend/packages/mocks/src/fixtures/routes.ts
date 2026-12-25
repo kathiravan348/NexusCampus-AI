@@ -134,6 +134,7 @@ import { m66FamilyWriteHandlers } from "../handlers/m66-family-writes";
 import { m66RefundHandlers } from "../handlers/m66-refunds";
 import { m66RiskWriteHandlers } from "../handlers/m66-risk-writes";
 import { m66WriteHandlers } from "../handlers/m66-writes";
+import { m66GroupsHandlers } from "../handlers/m66-groups";
 import { m66JourneyHandlers } from "../handlers/m66-journey";
 import { m66Handlers } from "../handlers/m66";
 import { storageHandlers as m66StorageHandlers } from "../handlers/m66-file-store";
@@ -230,6 +231,7 @@ const MODULE_HANDLERS = {
     ...m66RefundHandlers,
     ...m66RiskWriteHandlers,
     ...m66WriteHandlers,
+    ...m66GroupsHandlers,
     ...m66JourneyHandlers,
     ...m66Handlers,
   ],

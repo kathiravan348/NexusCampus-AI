@@ -39,12 +39,18 @@ def trips_db(activities_db: Engine) -> Iterator[Engine]:
                 "trip_roll_call_marks",
                 "trip_journey_marks",
                 "trip_journey_clearances",
+                "trip_placements",
+                "trip_student_leader_marks",
             )
             for table in append_only:
                 conn.execute(text(f"ALTER TABLE {table} DISABLE TRIGGER {table}_append_only"))
             for table in (
                 "trip_journey_clearances",
                 "trip_journey_marks",
+                "trip_student_leader_marks",
+                "trip_placements",
+                "trip_groups",
+                "trip_buses",
                 "trip_journey_helpers",
                 "trip_journey_checkpoints",
                 "trip_roll_call_marks",

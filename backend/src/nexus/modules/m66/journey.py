@@ -164,7 +164,10 @@ def _refs(raw: list[dict[str, str]]) -> list[JourneyPersonRefOut]:
 
 
 def _person_state(
-    p: JourneyParticipantOut, mark: TripJourneyMark | None, names: dict[str, str]
+    p: JourneyParticipantOut,
+    mark: TripJourneyMark | None,
+    names: dict[str, str],
+    assign: tuple[str, str, str | None, str | None] | None = None,
 ) -> JourneyPersonStateOut:
     status: JourneyPersonStateStatus = cast(JourneyMarkStatus, mark.status) if mark else "unmarked"
     return JourneyPersonStateOut(
@@ -176,6 +179,10 @@ def _person_state(
         recorded_at=mark.recorded_at if mark else None,
         recorded_by_staff_profile_id=mark.recorded_by_staff_profile_id if mark else None,
         recorded_by_name=names.get(mark.recorded_by_staff_profile_id) if mark else None,
+        bus_id=assign[0] if assign else None,
+        bus_label=assign[1] if assign else None,
+        group_id=assign[2] if assign else None,
+        group_label=assign[3] if assign else None,
     )
 
 
@@ -222,11 +229,21 @@ async def build_view(auth: Authorized, trip: Trip, resource: Resource, active_st
         c.cleared_by_staff_profile_id for c in clearances_map.values()
     }
     names = await staff_names(auth, actor_ids)
+    from nexus.modules.m66 import journey_groups
+
     out_checkpoints = []
     for cp in checkpoints:
-        states = [_person_state(p, marks_map.get((cp.id, p.kind, p.ref_id)), names) for p in roster]
-        confirmed = sum(1 for s in states if s.status == "present")
         cl = clearances_map.get(cp.id)
+        cp_cleared = is_cleared(roster, cp.id, marks_map, cl)
+        cutoff = cl.cleared_at if cp_cleared and cl is not None else None
+        assign_map, bus_counts, group_counts, unplaced_count = await journey_groups.checkpoint_breakdowns(
+            auth, trip, roster, marks_map, cp.id, cutoff
+        )
+        states = [
+            _person_state(p, marks_map.get((cp.id, p.kind, p.ref_id)), names, assign_map.get((p.kind, p.ref_id)))
+            for p in roster
+        ]
+        confirmed = sum(1 for s in states if s.status == "present")
         out_checkpoints.append(
             JourneyCheckpointOut(
                 id=cp.id,
@@ -239,8 +256,11 @@ async def build_view(auth: Authorized, trip: Trip, resource: Resource, active_st
                 confirmed_count=confirmed,
                 missing_count=len(roster) - confirmed,
                 people=states,
-                cleared=is_cleared(roster, cp.id, marks_map, cl),
+                cleared=cp_cleared,
                 clearance=_clearance_summary(cl, names),
+                bus_counts=bus_counts,
+                group_counts=group_counts,
+                unplaced_count=unplaced_count,
             )
         )
     can_manage = auth.grants.allows(service.MANAGE, resource) and active_staff is not None

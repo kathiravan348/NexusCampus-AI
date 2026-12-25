@@ -20,6 +20,7 @@ import { JourneyCheckpointsSection } from "./JourneyCheckpointsSection";
 import { MedicalSummarySection } from "./MedicalSummarySection";
 import { RiskAssessmentsSection } from "./RiskAssessments";
 import { RollCallForm } from "./RollCallForm";
+import { TripGroups } from "./TripGroups";
 import { NewVersionDialog } from "./VersionDialogs";
 import { TripStatusActions } from "./TripStatusActions";
 
@@ -99,6 +100,8 @@ export function TripDetail({
       )}
 
       {canViewMedical && <MedicalSummarySection tripId={trip.id} />}
+
+      <TripGroups trip={trip} canViewStaff={canViewRisks} onNotice={onNotice} />
 
       {canViewRisks && <JourneyCheckpointsSection tripId={trip.id} onNotice={onNotice} />}
 

@@ -83,6 +83,8 @@ export function JourneyCheckpointsSection({
         recordedAt: new Date().toISOString(),
         clientId: globalThis.crypto.randomUUID(),
         deviceId,
+        ...(person.busId ? { busId: person.busId } : {}),
+        ...(person.groupId ? { groupId: person.groupId } : {}),
       });
       onNotice(outcome.queued ? "m66.journey.markQueued" : "m66.journey.markSaved");
     } catch (err) {
@@ -166,6 +168,28 @@ export function JourneyCheckpointsSection({
                     })}
                   </span>
                 </div>
+                {((cp.busCounts?.length ?? 0) > 0 || (cp.groupCounts?.length ?? 0) > 0) && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {cp.busCounts?.map((b) => (
+                      <Badge key={b.busId} tone="neutral">
+                        {b.label}: {b.confirmedCount}/{b.expectedCount}
+                      </Badge>
+                    ))}
+                    {cp.groupCounts?.map((g) => (
+                      <Badge key={g.groupId} tone="neutral">
+                        {g.label}: {g.confirmedCount}/{g.expectedCount}
+                      </Badge>
+                    ))}
+                    {cp.unplacedCount && cp.unplacedCount.expectedCount > 0 && (
+                      <Badge tone="warning">
+                        {t("m66.groups.unplacedCount", {
+                          confirmed: cp.unplacedCount.confirmedCount,
+                          expected: cp.unplacedCount.expectedCount,
+                        })}
+                      </Badge>
+                    )}
+                  </div>
+                )}
                 {showReasons && cp.clearance?.hasReason && (
                   <p className="text-body-sm text-text-secondary">
                     {exceptionItem?.reason

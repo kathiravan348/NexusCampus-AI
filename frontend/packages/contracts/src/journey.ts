@@ -89,6 +89,8 @@ export const JourneyMarkInputSchema = z.strictObject({
   recordedAt: UtcDateTimeSchema,
   clientId: z.uuid(),
   deviceId: IdSchema,
+  busId: IdSchema.nullable().optional(),
+  groupId: IdSchema.nullable().optional(),
 });
 export type JourneyMarkInput = z.infer<typeof JourneyMarkInputSchema>;
 
@@ -139,8 +141,39 @@ export const JourneyPersonStateSchema = z.strictObject({
   recordedAt: UtcDateTimeSchema.nullable(),
   recordedByStaffProfileId: IdSchema.nullable(),
   recordedByName: trimmed(200).nullable(),
+  busId: IdSchema.nullable().optional(),
+  busLabel: trimmed(80).nullable().optional(),
+  groupId: IdSchema.nullable().optional(),
+  groupLabel: trimmed(80).nullable().optional(),
 });
 export type JourneyPersonState = z.infer<typeof JourneyPersonStateSchema>;
+
+export const JourneyBusCountSchema = z.strictObject({
+  busId: IdSchema,
+  label: trimmed(80),
+  expectedCount: z.int().min(0),
+  confirmedCount: z.int().min(0),
+  missingCount: z.int().min(0),
+});
+export type JourneyBusCount = z.infer<typeof JourneyBusCountSchema>;
+
+export const JourneyGroupCountSchema = z.strictObject({
+  groupId: IdSchema,
+  busId: IdSchema,
+  label: trimmed(80),
+  staffName: trimmed(200),
+  expectedCount: z.int().min(0),
+  confirmedCount: z.int().min(0),
+  missingCount: z.int().min(0),
+});
+export type JourneyGroupCount = z.infer<typeof JourneyGroupCountSchema>;
+
+export const JourneyUnplacedCountSchema = z.strictObject({
+  expectedCount: z.int().min(0),
+  confirmedCount: z.int().min(0),
+  missingCount: z.int().min(0),
+});
+export type JourneyUnplacedCount = z.infer<typeof JourneyUnplacedCountSchema>;
 
 export const JourneyClearanceSummarySchema = z.strictObject({
   id: IdSchema,
@@ -165,6 +198,9 @@ export const JourneyCheckpointSchema = z.strictObject({
   people: z.array(JourneyPersonStateSchema),
   cleared: z.boolean(),
   clearance: JourneyClearanceSummarySchema.nullable(),
+  busCounts: z.array(JourneyBusCountSchema).optional(),
+  groupCounts: z.array(JourneyGroupCountSchema).optional(),
+  unplacedCount: JourneyUnplacedCountSchema.nullable().optional(),
 });
 export type JourneyCheckpoint = z.infer<typeof JourneyCheckpointSchema>;
 

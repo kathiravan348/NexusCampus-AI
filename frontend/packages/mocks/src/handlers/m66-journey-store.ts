@@ -10,6 +10,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
+import { checkpointBreakdowns } from "./m66-groups-store";
 import { allowedAt } from "./m02Granting";
 import { activeProfile, tenantRow } from "./m53-writes";
 
@@ -48,6 +49,8 @@ export interface StoredMark {
   recordedByStaffProfileId: string;
   clientId: string;
   deviceId: string;
+  busId?: string | null;
+  groupId?: string | null;
 }
 export interface StoredClearance {
   id: string;
@@ -218,8 +221,18 @@ export function buildJourneyView(viewer: Viewer, trip: Trip): JourneyView {
       clearances.length > 0,
     participants: roster,
     checkpoints: cps.map((cp) => {
+      const cl = clearanceMap.get(cp.id);
+      const cpCleared = isCleared(roster, cp.id, marksMap, cl);
+      const { assign, busCounts, groupCounts, unplacedCount } = checkpointBreakdowns(
+        trip,
+        roster,
+        marksMap,
+        cp.id,
+        cpCleared && cl ? cl.clearedAt : null,
+      );
       const people = roster.map((p) => {
         const m = marksMap.get(`${cp.id}:${p.kind}:${p.refId}`);
+        const placed = assign.get(`${p.kind}:${p.refId}`);
         return {
           kind: p.kind,
           refId: p.refId,
@@ -229,10 +242,13 @@ export function buildJourneyView(viewer: Viewer, trip: Trip): JourneyView {
           recordedAt: m ? m.recordedAt : null,
           recordedByStaffProfileId: m ? m.recordedByStaffProfileId : null,
           recordedByName: m ? staffName(trip.tenantId, m.recordedByStaffProfileId) : null,
+          busId: placed?.busId ?? null,
+          busLabel: placed?.busLabel ?? null,
+          groupId: placed?.groupId ?? null,
+          groupLabel: placed?.groupLabel ?? null,
         };
       });
       const confirmed = people.filter((p) => p.status === "present").length;
-      const cl = clearanceMap.get(cp.id);
       return {
         id: cp.id,
         position: cp.position,
@@ -244,7 +260,7 @@ export function buildJourneyView(viewer: Viewer, trip: Trip): JourneyView {
         confirmedCount: confirmed,
         missingCount: roster.length - confirmed,
         people,
-        cleared: isCleared(roster, cp.id, marksMap, cl),
+        cleared: cpCleared,
         clearance: cl
           ? {
               id: cl.id,
@@ -255,6 +271,9 @@ export function buildJourneyView(viewer: Viewer, trip: Trip): JourneyView {
               hasReason: cl.reason !== null,
             }
           : null,
+        busCounts,
+        groupCounts,
+        unplacedCount,
       };
     }),
   });

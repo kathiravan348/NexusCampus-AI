@@ -71,6 +71,8 @@ class JourneyMarkIn(WriteInput):
     recorded_at: UtcInstant
     client_id: ClientId
     device_id: RecordId
+    bus_id: RecordId | None = None
+    group_id: RecordId | None = None
 
 
 class JourneyClearanceIn(WriteInput):
@@ -109,6 +111,34 @@ class JourneyPersonStateOut(Contract):
     recorded_at: datetime | None
     recorded_by_staff_profile_id: str | None
     recorded_by_name: str | None
+    bus_id: str | None = None
+    bus_label: str | None = None
+    group_id: str | None = None
+    group_label: str | None = None
+
+
+class JourneyBusCountOut(Contract):
+    bus_id: str
+    label: str
+    expected_count: int
+    confirmed_count: int
+    missing_count: int
+
+
+class JourneyGroupCountOut(Contract):
+    group_id: str
+    bus_id: str
+    label: str
+    staff_name: str
+    expected_count: int
+    confirmed_count: int
+    missing_count: int
+
+
+class JourneyUnplacedCountOut(Contract):
+    expected_count: int
+    confirmed_count: int
+    missing_count: int
 
 
 class JourneyClearanceSummaryOut(Contract):
@@ -133,6 +163,9 @@ class JourneyCheckpointOut(Contract):
     people: list[JourneyPersonStateOut]
     cleared: bool
     clearance: JourneyClearanceSummaryOut | None
+    bus_counts: list[JourneyBusCountOut] = Field(default_factory=list)
+    group_counts: list[JourneyGroupCountOut] = Field(default_factory=list)
+    unplaced_count: JourneyUnplacedCountOut | None = None
 
 
 class JourneyViewOut(Contract):

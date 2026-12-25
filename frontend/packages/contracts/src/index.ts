@@ -93,6 +93,7 @@ export * from "./activities";
 export * from "./sports";
 export * from "./trips";
 export * from "./journey";
+export * from "./trip-groups";
 export * from "./placement";
 export * from "./placement-files";
 export * from "./internships";

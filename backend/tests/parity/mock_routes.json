@@ -2617,6 +2617,16 @@
   {
     "module": "M66",
     "method": "GET",
+    "path": "/trips/{id}/buses/{busId}/student-leader-list"
+  },
+  {
+    "module": "M66",
+    "method": "GET",
+    "path": "/trips/{id}/groups"
+  },
+  {
+    "module": "M66",
+    "method": "GET",
     "path": "/trips/{id}/journey"
   },
   {
@@ -2682,12 +2692,37 @@
   {
     "module": "M66",
     "method": "POST",
+    "path": "/trip-student-leader-marks"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trip-student-leader-marks/{id}/confirm"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
     "path": "/trips"
   },
   {
     "module": "M66",
     "method": "POST",
+    "path": "/trips/{id}/buses/{busId}/student-leader"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trips/{id}/groups/plan"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
     "path": "/trips/{id}/journey/plan"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trips/{id}/placements"
   },
   {
     "module": "M66",
