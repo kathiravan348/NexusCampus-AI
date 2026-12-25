@@ -57,6 +57,7 @@ export function ReportsTab() {
                   </p>
                   <RunReport key={report.updatedAt} id={report.id} name={report.name} />
                   <ExportReport
+                    name={report.name}
                     id={report.id}
                     personal={usesPersonalData(report, datasets.data.items)}
                   />

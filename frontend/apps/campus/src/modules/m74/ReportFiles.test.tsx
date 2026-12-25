@@ -46,6 +46,23 @@ describe("Report files (M74)", () => {
     expect(document.body.innerHTML).not.toContain("storage.invalid");
   });
 
+  it("prints a fresh report and clears private rows", async () => {
+    let printed = "";
+    const print = vi.spyOn(window, "print").mockImplementation(() => {
+      printed = document.querySelector("[data-print-active]")?.textContent ?? "";
+    });
+    start();
+    const reports = await tab("Reports");
+    fireEvent.click(reports.getAllByRole("button", { name: "Export" })[0]!);
+    const box = within(await screen.findByRole("dialog", { name: "Make a file?" }, T));
+    fireEvent.change(box.getByRole("combobox"), { target: { value: "print" } });
+    fireEvent.click(box.getByRole("button", { name: "Print" }));
+    await waitFor(() => expect(print).toHaveBeenCalledTimes(1), T);
+    expect(printed).toContain("Tuition");
+    expect(printed).toContain("Confidential");
+    await waitFor(() => expect(document.querySelector("[data-print-only]")).toBeNull());
+    expect(mockDb.reportRuns.at(-1)?.format).toBe("screen");
+  });
   it("warns when the report names people", async () => {
     mockDb.reportDefinitions = mockDb.reportDefinitions.map((row) =>
       row.datasetCode === "fee_collections"

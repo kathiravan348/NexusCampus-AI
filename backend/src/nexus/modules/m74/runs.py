@@ -3,10 +3,11 @@
 from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Request, Response
 from starlette.concurrency import run_in_threadpool
 
 from nexus.core.audit import AuditInput, changes, record_audit
+from nexus.core.errors import ApiError
 from nexus.core.ids import new_id
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m48.service import object_store
@@ -23,12 +24,26 @@ Runner = Annotated[Writer, Depends(online_writer("M74", service.RUN, once=True, 
 Exporter = Annotated[Writer, Depends(online_writer("M74", service.EXPORT, in_turn=False), scope="function")]
 Opener = Annotated[Authorized, Depends(require(service.EXPORT, "M74"), scope="function")]
 
+Printer = Annotated[Writer, Depends(online_writer("M74", service.EXPORT, once=True, in_turn=False), scope="function")]
+
 RESULT_ROWS = 500
 FILE_DAYS = timedelta(days=7)
 
 
 @router.post("/report-definitions/{row_id}/runs", status_code=201)
 async def run_report(writer: Runner, row_id: str) -> ResultOut:
+    return await fresh_result(writer, row_id, False)
+
+
+@router.post("/report-definitions/{row_id}/print", status_code=201)
+async def print_report(writer: Printer, row_id: str, response: Response) -> ResultOut:
+    if not writer.auth.grants.has(service.RUN):
+        raise ApiError(403, "forbidden", "Report access required")
+    response.headers["Cache-Control"] = "private, no-store"
+    return await fresh_result(writer, row_id, True)
+
+
+async def fresh_result(writer: Writer, row_id: str, printing: bool) -> ResultOut:
     viewer = await service.viewer_of(writer.auth)
     report = await viewer.report(row_id)
     started = datetime.now(UTC)
@@ -46,7 +61,7 @@ async def run_report(writer: Runner, row_id: str) -> ResultOut:
         created_at=started,
     )
     writer.auth.ctx.db.add(row)
-    await writer.audit("reportRun", row.id, "reportId", "format", "rowCount")
+    await writer.audit("reportPrint" if printing else "reportRun", row.id, "reportId", "format", "rowCount")
     return ResultOut(run=out(RunOut, row), columns=result.columns, rows=result.rows)
 
 

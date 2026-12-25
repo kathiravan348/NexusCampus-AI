@@ -61,6 +61,15 @@ export function useRunReport() {
   );
 }
 
+export function usePrintReport() {
+  return useOnlineWrite(
+    "POST",
+    (id: string) => ({ path: "/report-definitions/" + encodeURIComponent(id) + "/print" }),
+    ReportResultSchema,
+    [runs],
+  );
+}
+
 export function useExportReport() {
   return useOnlineWrite(
     "POST",

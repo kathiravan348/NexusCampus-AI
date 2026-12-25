@@ -3,6 +3,7 @@
 import json
 from collections.abc import Iterator
 from typing import Any
+from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
@@ -237,7 +238,18 @@ def test_enrolment_and_rights(
     result = _run(client, datasetCode="enrolment_summary", columns=columns)
     assert result["rows"] == [["Class A", 0, 30], ["Class B", 0, 30]]
     path = f"report-definitions/{result['run']['reportId']}/runs"
+    paper = path.removesuffix("runs") + "print"
+    headers = {"Idempotency-Key": str(uuid4())}
+    copy = client.post("/api/v1/" + paper, headers=headers)
+    assert copy.status_code == 201 and copy.json()["rows"] == result["rows"]
+    assert "no-store" in copy.headers["cache-control"]
+    assert client.post("/api/v1/" + paper, headers=headers).status_code == 409
+    with without(school, "m74.reports.export"):
+        send(client, "POST", paper, None, 403)
+    with without(school, "m74.reports.run"):
+        send(client, "POST", paper, None, 403)
     with without(school, "m17.attendance.read"):
+        send(client, "POST", paper, None, 404)
         send(client, "POST", path, None, 404)
     with without(school, "m74.reports.run"):
         send(client, "POST", path, None, 403)

@@ -19,7 +19,13 @@ import { biRows } from "../fixtures/bi-rows";
 import { found, get, ok } from "./route";
 import { appendAudit, newId } from "./write";
 import { scopeOf, visibleDatasets } from "./m74";
-import { onlineWrite, ownRow, replaceRow } from "./online-write";
+import {
+  onlineWrite,
+  ownRow,
+  replaceRow,
+  type OnlineWrite,
+  type OnlineWriteResult,
+} from "./online-write";
 import { runReport } from "./report-engine";
 import { nextRunAt } from "./schedule-time";
 
@@ -119,37 +125,12 @@ export const m74WriteHandlers = [
       },
     };
   }),
-  onlineWrite("post", "/report-definitions/:id/runs", RUN, (ctx) => {
-    const { report, columns, rows } = openAndRun(ctx.viewer, ctx.id);
-    const row = ReportRunSchema.parse({
-      id: newId("report-run"),
-      tenantId: ctx.viewer.tenantId,
-      reportId: report.id,
-      requestedByStaffProfileId: ctx.staffId,
-      status: "succeeded",
-      format: "screen",
-      rowCount: rows.length,
-      fileId: null,
-      errorCode: null,
-      startedAt: ctx.now,
-      finishedAt: ctx.now,
-      createdAt: ctx.now,
-    });
-    return {
-      row,
-      body: ReportResultSchema.parse({
-        run: row,
-        columns,
-        rows: rows.slice(0, REPORT_RESULT_ROWS),
-      }),
-      targetType: "reportRun",
-      fields: ["reportId", "format", "rowCount"],
-      status: 201,
-      apply: () => {
-        mockDb.reportRuns = [...mockDb.reportRuns, row];
-      },
-    };
+  onlineWrite("post", "/report-definitions/:id/runs", RUN, (ctx) => screenResult(ctx, false)),
+  onlineWrite("post", "/report-definitions/:id/print", EXPORT, (ctx) => {
+    if (!ctx.viewer.permissions.has("m74.reports.run")) throw new ApiFailure("forbidden");
+    return screenResult(ctx, true);
   }),
+
   onlineWrite("post", "/report-definitions/:id/exports", EXPORT, (ctx) => {
     const { report, rows } = openAndRun(ctx.viewer, ctx.id);
     const { format } = ctx.input(ReportExportInputSchema);
@@ -258,3 +239,35 @@ export const m74WriteHandlers = [
     };
   }),
 ];
+function screenResult(ctx: OnlineWrite, printing: boolean): OnlineWriteResult {
+  const { report, columns, rows } = openAndRun(ctx.viewer, ctx.id);
+  const row = ReportRunSchema.parse({
+    id: newId("report-run"),
+    tenantId: ctx.viewer.tenantId,
+    reportId: report.id,
+    requestedByStaffProfileId: ctx.staffId,
+    status: "succeeded",
+    format: "screen",
+    rowCount: rows.length,
+    fileId: null,
+    errorCode: null,
+    startedAt: ctx.now,
+    finishedAt: ctx.now,
+    createdAt: ctx.now,
+  });
+  return {
+    row,
+    body: ReportResultSchema.parse({
+      run: row,
+      columns,
+      rows: rows.slice(0, REPORT_RESULT_ROWS),
+    }),
+    targetType: printing ? "reportPrint" : "reportRun",
+    once: printing,
+    fields: ["reportId", "format", "rowCount"],
+    status: 201,
+    apply: () => {
+      mockDb.reportRuns = [...mockDb.reportRuns, row];
+    },
+  };
+}
