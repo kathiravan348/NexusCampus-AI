@@ -1,6 +1,6 @@
 import { TENANT, mockDb } from "@nexus/mocks";
 import { server } from "@nexus/mocks/node";
-import { fireEvent, screen, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { expect, it } from "vitest";
 import { MODULES } from "../../app/modules";
@@ -20,7 +20,9 @@ it("uses the learner number when directory names are unavailable and opens a car
   const list = within(await screen.findByRole("list", { name: "Report cards" }));
   const rows = await list.findAllByRole("button", { name: new RegExp(learner.learnerNumber) });
   const row = rows.find((button) => within(button).queryByText("Published"))!;
-  expect(row).toHaveTextContent("Term");
+  const year = mockDb.calendars.find((c) => c.id === card.academicYearId)!;
+  const term = year.periods.find((period) => period.id === card.periodId)!;
+  await waitFor(() => expect(row).toHaveTextContent(`${term.name} · ${year.academicYear}`));
   expect(row).not.toHaveTextContent(card.academicYearId);
   fireEvent.click(row);
   expect(await screen.findByRole("button", { name: "Back to report cards" })).toBeVisible();

@@ -23443,6 +23443,8 @@
       "learnerId": "lrn-ls-kavya",
       "academicYearId": "cal-ls-2026",
       "periodId": "per-ls-t1",
+      "classGroupId": null,
+      "replacesId": null,
       "templateId": "tpl-rc-ls",
       "lines": [
         {
@@ -23470,6 +23472,8 @@
       "learnerId": "lrn-rv-mia",
       "academicYearId": "cal-rv-2026",
       "periodId": "per-rv-aut",
+      "classGroupId": null,
+      "replacesId": null,
       "templateId": "tpl-rc-rv",
       "lines": [
         {
@@ -23497,6 +23501,8 @@
       "learnerId": "lrn-nb-jordan",
       "academicYearId": "cal-nb-2026",
       "periodId": "per-nb-fall",
+      "classGroupId": null,
+      "replacesId": null,
       "templateId": "tpl-rc-nb",
       "lines": [
         {
@@ -23524,6 +23530,8 @@
       "learnerId": "lrn-ax-vijay",
       "academicYearId": "cal-ax-2026",
       "periodId": "per-ax-b1",
+      "classGroupId": null,
+      "replacesId": null,
       "templateId": "tpl-rc-ax",
       "lines": [
         {
@@ -23551,6 +23559,8 @@
       "learnerId": "lrn-hm-ethan",
       "academicYearId": "cal-hm-2026",
       "periodId": null,
+      "classGroupId": null,
+      "replacesId": null,
       "templateId": "tpl-rc-hm",
       "lines": [
         {

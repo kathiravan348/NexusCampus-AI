@@ -9655,6 +9655,162 @@
     "message": "The status has changed. Close this dialog to see the latest status.",
     "description": "Status changed before confirmation."
   },
+  "m22.status.superseded": {
+    "message": "Replaced",
+    "description": "Status: a newer card was published instead"
+  },
+  "m22.action.sendBack": {
+    "message": "Back to draft",
+    "description": "Button: change an approved card back to draft"
+  },
+  "m22.confirm.sendBack": {
+    "message": "Change this card back to a draft so it can be edited?",
+    "description": "Question before sending a card back"
+  },
+  "m22.make.title": {
+    "message": "Make report cards",
+    "description": "Button and dialog title"
+  },
+  "m22.make.scheme": {
+    "message": "Grading scheme",
+    "description": "Field: scheme that gives the grades"
+  },
+  "m22.make.wholeYear": {
+    "message": "Whole year",
+    "description": "Choice instead of a term"
+  },
+  "m22.make.hint": {
+    "message": "Cards are made from the moderated and published marks of the term. Nothing changes for families until you publish.",
+    "description": "Help in the dialog"
+  },
+  "m22.make.noScheme": {
+    "message": "Add a grading scheme in Gradebook first.",
+    "description": "Message when no grading scheme exists"
+  },
+  "m22.make.check": {
+    "message": "Check the class",
+    "description": "Button: show what would be made"
+  },
+  "m22.make.make": {
+    "message": "{count, plural, one {Make # card} other {Make # cards}}",
+    "description": "Button: make the chosen cards"
+  },
+  "m22.make.made": {
+    "message": "{count, plural, one {# draft card made} other {# draft cards made}}",
+    "description": "Message after making cards"
+  },
+  "m22.make.open": {
+    "message": "{count, plural, one {# assessment of this term still has open marks. Finish it in Gradebook first.} other {# assessments of this term still have open marks. Finish them in Gradebook first.}}",
+    "description": "Why no card can be made yet"
+  },
+  "m22.make.stillOpen": {
+    "message": "Some marks were opened again. Check the class again.",
+    "description": "Error while making cards"
+  },
+  "m22.make.changed": {
+    "message": "The marks have changed. Check the class again.",
+    "description": "Error while making cards"
+  },
+  "m22.make.checkFailed": {
+    "message": "The class could not be checked. Try again.",
+    "description": "Error while checking a class"
+  },
+  "m22.make.nobody": {
+    "message": "This class has no learners or no subjects.",
+    "description": "Message instead of the list"
+  },
+  "m22.make.result": {
+    "message": "What changes for each learner",
+    "description": "Name of the list for screen readers"
+  },
+  "m22.make.change": {
+    "message": "{before} → {after}",
+    "description": "Old grade and new grade"
+  },
+  "m22.state.new": {
+    "message": "New card",
+    "description": "What is made for this learner"
+  },
+  "m22.state.update": {
+    "message": "Changes the draft",
+    "description": "What is made for this learner"
+  },
+  "m22.state.replace": {
+    "message": "Replaces the published card",
+    "description": "What is made for this learner"
+  },
+  "m22.state.same": {
+    "message": "No change",
+    "description": "Nothing is made for this learner"
+  },
+  "m22.state.waiting": {
+    "message": "Waits for marks",
+    "description": "No card yet for this learner"
+  },
+  "m22.remarks.title": {
+    "message": "Write remarks",
+    "description": "Button and dialog title"
+  },
+  "m22.class.title": {
+    "message": "Cards of this class",
+    "description": "Card title: steps for the shown cards"
+  },
+  "m22.class.approve": {
+    "message": "{count, plural, one {Approve # draft} other {Approve # drafts}}",
+    "description": "Button for the shown drafts"
+  },
+  "m22.class.publish": {
+    "message": "{count, plural, one {Publish # approved card} other {Publish # approved cards}}",
+    "description": "Button for the shown approved cards"
+  },
+  "m22.class.publishHint": {
+    "message": "Learners and guardians see a card as soon as it is published. A card it replaces is then no longer shown.",
+    "description": "Help under the publish button"
+  },
+  "m22.class.tooMany": {
+    "message": "Choose a learner to print: at most {count, number} cards fit in one print.",
+    "description": "Message instead of the print buttons"
+  },
+  "m22.print.card": {
+    "message": "Report card",
+    "description": "Title of the printed card and name of its buttons"
+  },
+  "m22.print.transcript": {
+    "message": "Transcript",
+    "description": "Title: all published results of a learner"
+  },
+  "m22.print.print": {
+    "message": "Print or save as PDF",
+    "description": "Button of the report card"
+  },
+  "m22.print.excel": {
+    "message": "Download Excel",
+    "description": "Button for the file"
+  },
+  "m22.print.done": {
+    "message": "The document is ready.",
+    "description": "Message after printing or the download"
+  },
+  "m22.print.notPublished": {
+    "message": "Approved, not published yet",
+    "description": "Line on a printed card"
+  },
+  "m22.print.remark": {
+    "message": "Remark",
+    "description": "Column heading of the report card"
+  },
+  "m22.print.number": {
+    "message": "Learner number",
+    "description": "Column heading of the report card"
+  },
+  "m22.print.year": {
+    "message": "Academic year",
+    "description": "Column heading of the report card"
+  },
+  "m22.print.signature": {
+    "message": "Name, signature and stamp",
+    "description": "Line at the bottom of the paper"
+  },
   "m22.permission.reportsRead": {
     "message": "View report cards",
     "description": "Permission description: View report cards."

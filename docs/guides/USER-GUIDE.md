@@ -328,8 +328,12 @@ Open **Exams** to check exam arrangements. **Last synced** shows when the hall t
 
 ## Report cards
 
-Open **Report cards** and select a **Term** row to see subject grades, marks and remarks. A dash means a mark has not been recorded. **Back to report cards** returns to the list.
+Open **Report cards** and select a card to see subject grades, marks and remarks. A dash means a mark has not been recorded. **Back to report cards** returns to the list.
 
+- **Make report cards** (right to publish report cards) asks for the **Class group**, the **Term** or **Whole year**, and the **Grading scheme**. **Check the class** shows for each learner a **New card**, a changed draft, a replacement of the published card with the old and new grade, **No change** or **Waits for marks**. Clear the box of a learner to leave them out, then choose **Make cards**. All assessments of the term must be moderated or published in **Gradebook** first.
+- A draft can have remarks: **Write remarks** on the card. An approved card can go **Back to draft**.
+- Choose a **Class group** to approve all drafts or publish all approved cards in one step. When a mark changes after publication, make the cards again: families keep the old card until you publish the new one; the old one then shows **Replaced** to staff.
+- **Report card** and **Transcript** each have **Print or save as PDF** and **Download Excel**. A transcript lists all published results of a learner, without remarks. Guardians and learners can print their own published cards.
 - Staff can filter by **Class group** and **Learner**. Staff with publishing permission can select **Approve** on a draft, **Publish** on an approved card, or **Withdraw** on a published card. Confirm the action in the dialog. Withdrawal is final.
 - Guardians and learners see their own family's **Published** cards. Guardians with more than one child can choose a **Learner**. Withdrawing a card removes it from the family's list when it next syncs.
 - Previously loaded cards are readable offline. **Last synced** shows when the list was last refreshed. Status changes require a connection.

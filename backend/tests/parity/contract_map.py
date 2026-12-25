@@ -73,7 +73,13 @@ from nexus.modules.m21.schemas import (
     RevaluationRequestOut,
     SeatAssignmentOut,
 )
-from nexus.modules.m22.schemas import IssuedDocumentOut, IssuedDocumentReadOut, ReportCardOut
+from nexus.modules.m22.schemas import (
+    IssuedDocumentOut,
+    IssuedDocumentReadOut,
+    ReportCardCheckOut,
+    ReportCardOut,
+    ReportCardPrintOut,
+)
 from nexus.modules.m24.schemas import MeetingBookingOut, MeetingSlotOut, MessageThreadOut, NoticeOut, ThreadMessageOut
 from nexus.modules.m28.schemas import KpiOut, RoleHomeOut
 from nexus.modules.m29.schemas import (
@@ -582,6 +588,8 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "HallTicket": HallTicketOut,
     "RevaluationRequest": RevaluationRequestOut,
     "ReportCard": ReportCardOut,
+    "ReportCardCheck": ReportCardCheckOut,
+    "ReportCardPrint": ReportCardPrintOut,
     "IssuedDocument": IssuedDocumentOut,
     "IssuedDocumentRead": IssuedDocumentReadOut,
     "MessageThread": MessageThreadOut,

@@ -46,5 +46,11 @@ it("shows published remarks to the linked family", async () => {
   });
   const view = within(await screen.findByRole("article"));
   expect(view.getByText("Term summary.")).toBeVisible();
-  expect(view.queryByRole("button")).toBeNull();
+  // A family may print its own published card and transcript, and change nothing.
+  expect(view.getAllByRole("button").map((button) => button.textContent)).toEqual([
+    "Print or save as PDF",
+    "Download Excel",
+    "Print or save as PDF",
+    "Download Excel",
+  ]);
 });

@@ -1,20 +1,28 @@
 import type { ReportCard } from "@nexus/contracts";
 import { formatNumber, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
 import { useSubjects } from "@nexus/services";
-import { Badge } from "@nexus/ui-core";
+import { Badge, Button } from "@nexus/ui-core";
+import { useState } from "react";
+import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
+import { CardPrints } from "./CardPrints";
 import { statusLabels, statusTones } from "./ReportCardList";
+import { RemarksDialog } from "./RemarksDialog";
 import { StatusDialog } from "./StatusDialog";
+import { TermLabel } from "./TermLabel";
 
 interface Props {
   readonly card: ReportCard;
   readonly learnerName: string | undefined;
   readonly canPublish: boolean;
+  readonly canPrint: boolean;
 }
 
-export function ReportCardView({ card, learnerName, canPublish }: Props) {
+export function ReportCardView({ card, learnerName, canPublish, canPrint }: Props) {
   const t = useText();
   const { locale } = useRuntime();
+  const online = useOnline();
+  const [writing, setWriting] = useState(false);
   const local = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const subjects = useSubjects();
   const names = new Map((subjects.data?.items ?? []).map((subject) => [subject.id, subject.name]));
@@ -22,7 +30,7 @@ export function ReportCardView({ card, learnerName, canPublish }: Props) {
     <article className="space-y-4 rounded-lg border border-border-default bg-bg-surface p-4">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="min-w-0 break-words text-section-title font-semibold">
-          {learnerName ?? t("term.learner")} · {t("m22.list.term")}
+          {learnerName ?? t("term.learner")} · <TermLabel card={card} />
         </h2>
         <Badge tone={statusTones[card.status]}>{t(statusLabels[card.status])}</Badge>
       </header>
@@ -63,7 +71,24 @@ export function ReportCardView({ card, learnerName, canPublish }: Props) {
           <p className="whitespace-pre-wrap break-words">{card.overallRemark}</p>
         </section>
       )}
+      {canPublish && card.status === "draft" && (
+        <Button variant="secondary" disabled={!online} onClick={() => setWriting(true)}>
+          {t("m22.remarks.title")}
+        </Button>
+      )}
       {canPublish && <StatusDialog key={card.id} card={card} />}
+      {canPrint && (card.status === "approved" || card.status === "published") && (
+        <CardPrints of={{ cardIds: [card.id] }} />
+      )}
+      {canPrint && card.status === "published" && <CardPrints of={{ learnerId: card.learnerId }} />}
+      {writing && (
+        <RemarksDialog
+          card={card}
+          subjects={names}
+          online={online}
+          onClose={() => setWriting(false)}
+        />
+      )}
     </article>
   );
 }

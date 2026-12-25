@@ -8,18 +8,21 @@ import {
 } from "@nexus/i18n";
 import { Badge, EmptyState, type BadgeProps } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
+import { TermLabel } from "./TermLabel";
 
 export const statusLabels: Record<ReportCardStatus, MessageKey> = {
   draft: "m22.status.draft",
   approved: "m22.status.approved",
   published: "m22.status.published",
   withdrawn: "m22.status.withdrawn",
+  superseded: "m22.status.superseded",
 };
 export const statusTones: Record<ReportCardStatus, NonNullable<BadgeProps["tone"]>> = {
   draft: "neutral",
   approved: "info",
   published: "success",
   withdrawn: "warning",
+  superseded: "neutral",
 };
 
 interface Props {
@@ -45,7 +48,9 @@ export function ReportCardList({ cards, names, onOpen }: Props) {
             <span className="min-w-0 break-words font-semibold text-text-primary">
               {names.get(card.learnerId) ?? t("term.learner")}
             </span>
-            <span>{t("m22.list.term")}</span>
+            <span>
+              <TermLabel card={card} />
+            </span>
             <Badge tone={statusTones[card.status]}>{t(statusLabels[card.status])}</Badge>
             {card.publishedAt && (
               <span className="text-body-sm text-text-secondary">

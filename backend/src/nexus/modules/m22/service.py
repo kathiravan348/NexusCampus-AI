@@ -20,13 +20,11 @@ from nexus.modules.m22.schemas import (
     IssuedDocumentOut,
     IssuedDocumentReadOut,
     ReportCardOut,
-    ReportCardStatusIn,
     RevokeIn,
 )
 
 REPORTS_READ, REPORTS_PUBLISH = "m22.reports.read", "m22.reports.publish"
 DOCUMENTS_READ, DOCUMENTS_ISSUE = "m23.documents.read", "m23.documents.issue"
-PREVIOUS = {"approved": "draft", "published": "approved", "withdrawn": "published"}
 
 
 def not_found() -> ApiError:
@@ -40,7 +38,7 @@ def stored[Out: BaseModel](schema: type[Out], value: dict[str, Any]) -> Out:
         raise ApiError(500, "internal", "Invalid stored record.") from None
 
 
-def _key(tenant: str) -> str:
+def field_key(tenant: str) -> str:
     return key_name(tenant, "tenant_data")
 
 
@@ -72,10 +70,12 @@ async def _learner_filter(auth: Authorized, family: set[str] | None, learner_id:
 async def card_view(row: ReportCard, cipher: FieldCipher) -> ReportCardOut:
     remarks: list[str | None] = [None] * len(row.lines)
     if row.line_remarks is not None:
-        remarks = json.loads(await cipher.decrypt(_key(row.tenant_id), "report_cards.line_remarks", row.line_remarks))
+        remarks = json.loads(
+            await cipher.decrypt(field_key(row.tenant_id), "report_cards.line_remarks", row.line_remarks)
+        )
     overall = None
     if row.overall_remark is not None:
-        overall = await cipher.decrypt(_key(row.tenant_id), "report_cards.overall_remark", row.overall_remark)
+        overall = await cipher.decrypt(field_key(row.tenant_id), "report_cards.overall_remark", row.overall_remark)
     lines = [
         {**line, "remark": remarks[index] if index < len(remarks) else None} for index, line in enumerate(row.lines)
     ]
@@ -114,43 +114,10 @@ async def card_page(
     return Page.of(items, total or 0, page)
 
 
-async def change_status(auth: Authorized, card_id: str, body: bytes, cipher: FieldCipher) -> ReportCardOut:
-    db = auth.ctx.db
-    card = await db.get(ReportCard, card_id)
-    if card is None:
-        raise not_found()
-    try:
-        wanted = ReportCardStatusIn.model_validate_json(body).status
-    except ValidationError:
-        raise ApiError(
-            400,
-            "invalid_request",
-            "The request is not valid.",
-            [ApiErrorDetail(path="status", message="Invalid status")],
-        ) from None
-    if card.status != PREVIOUS[wanted]:
-        raise ApiError(
-            409, "conflict", "Invalid transition", [ApiErrorDetail(path="status", message="Invalid transition")]
-        )
-    await db.execute(
-        update(ReportCard)
-        .where(ReportCard.id == card.id)
-        .values(
-            status=wanted,
-            published_at=func.now() if wanted == "published" else None,
-            updated_at=func.greatest(func.now(), ReportCard.updated_at),
-        )
-        .execution_options(synchronize_session=False)
-    )
-    await db.refresh(card)
-    await _audit(auth, "m22.reportCard.statusChanged", "reportCard", card.id, "status", sensitive=False)
-    return await card_view(card, cipher)
-
-
 async def _document_view(row: IssuedDocument, cipher: FieldCipher, show_reason: bool) -> dict[str, Any]:
     reason = None
     if show_reason and row.revoked_reason is not None:
-        reason = await cipher.decrypt(_key(row.tenant_id), "issued_documents.revoked_reason", row.revoked_reason)
+        reason = await cipher.decrypt(field_key(row.tenant_id), "issued_documents.revoked_reason", row.revoked_reason)
     values = {key: getattr(row, key) for key in IssuedDocumentReadOut.model_fields if key != "revoked_reason"}
     return {**values, "revoked_reason": reason}
 
@@ -201,7 +168,7 @@ async def revoke(auth: Authorized, document_id: str, body: bytes, cipher: FieldC
             "The request is not valid.",
             [ApiErrorDetail(path="reason", message="invalid_request")],
         ) from None
-    sealed = await cipher.encrypt(_key(document.tenant_id), "issued_documents.revoked_reason", reason)
+    sealed = await cipher.encrypt(field_key(document.tenant_id), "issued_documents.revoked_reason", reason)
     await db.execute(
         update(IssuedDocument)
         .where(IssuedDocument.id == document.id)

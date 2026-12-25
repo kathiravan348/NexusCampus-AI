@@ -94,7 +94,7 @@
 │     │                 modules/m19/ (AccountingPage, AccountsTab, JournalTab, BudgetsTab, PostJournalDialog, AccountDialog, YearsTab, YearDialog, OpeningDialog, CloseYearDialog, NEX-168/808),
 │     │                 modules/m20/ (GradebookPage, AssessmentList, MarkSheet, AssessmentDialog, AssessmentSteps, SchemesCard, SchemeDialog, WeightsDialog, NEX-169/810),
 │     │                 modules/m21/ (ExamsPage, ScheduleTab, SeatingTab, TicketsTab, NEX-170; setup and prints NEX-812),
-│     │                 modules/m22/ (ReportCardsPage, ReportCardList, ReportCardView, StatusDialog, NEX-171),
+│     │                 modules/m22/ (ReportCardsPage, ReportCardList, ReportCardView, StatusDialog, NEX-171; making and prints NEX-813),
 │     │                 modules/m23/ (DocumentsPage, DocumentList, DocumentView, RevokeDialog, NEX-172),
 │     │                 modules/m24/ (MessagesPage, ThreadList, ThreadView, NoticesTab, MeetingsTab, NEX-173),
 │     │                 modules/m25/ (FamilyPortalPage, ChildSwitcher, HomeCards, NEX-174),
@@ -159,3 +159,4 @@
 - NEX-810 · M20 `m20/{setup,weights,results}.py`, handlers `m20Setup.ts`, `m20Results.ts`, `m20Roster.ts`, hooks `m20Setup.ts`, migration `0172_gradebook_setup`.
 - NEX-811 · M20 `m20/papers.py`, handler `m20Papers.ts`, campus `m20/{GradebookPapers.tsx,paperTables.ts,papers.css}`, shared `app/PaperTables.tsx` (M17 uses it too).
 - NEX-812 · M21 `m21/{setup,check,prints}.py`, migration `0173_exam_setup`, handlers `m21{Setup,Check,Prints}.ts`, hooks `m21Setup.ts`, campus `m21/{ExamDialog,PaperDialog,ExamActions,PaperActions,ExamPrints}.tsx`, `printTables.ts`, `papers.css`.
+- NEX-813 · M22 `m22/{cards,make,prints}.py`, migration `0174_report_cards`, handlers `m22{Cards,Make,Prints}.ts`, campus `m22/{MakeCardsDialog,CheckedCards,ClassSteps,RemarksDialog,CardPrints,TermLabel}.tsx`, `papers.css`.

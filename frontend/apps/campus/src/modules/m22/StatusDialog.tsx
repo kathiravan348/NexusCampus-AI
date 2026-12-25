@@ -7,16 +7,24 @@ import { useOnline } from "../../app/RouteGuard";
 
 type Target = ReportCardStatusInput["status"];
 const actions: Record<Target, MessageKey> = {
+  draft: "m22.action.sendBack",
   approved: "m22.action.approve",
   published: "m22.action.publish",
   withdrawn: "m22.action.withdraw",
 };
 const confirmations: Record<Target, MessageKey> = {
+  draft: "m22.confirm.sendBack",
   approved: "m22.confirm.approve",
   published: "m22.confirm.publish",
   withdrawn: "m22.confirm.withdraw",
 };
-const nextStatus = { draft: "approved", approved: "published", published: "withdrawn" } as const;
+const steps: Record<ReportCard["status"], readonly Target[]> = {
+  draft: ["approved"],
+  approved: ["published", "draft"],
+  published: ["withdrawn"],
+  withdrawn: [],
+  superseded: [],
+};
 
 export function StatusDialog({ card }: { readonly card: ReportCard }) {
   const t = useText();
@@ -24,12 +32,13 @@ export function StatusDialog({ card }: { readonly card: ReportCard }) {
   const online = useOnline();
   const update = useUpdateReportCardStatus();
   const [target, setTarget] = useState<Target | null>(null);
-  const next = card.status === "withdrawn" ? null : nextStatus[card.status];
+  const next = steps[card.status];
+  const possible = target !== null && next.includes(target);
 
   const errorStatus = update.error instanceof ApiRequestError ? update.error.status : null;
 
   function submit() {
-    if (!target || target !== next || !online || update.isPending) return;
+    if (!target || !possible || !online || update.isPending) return;
     update.mutate(
       { id: card.id, status: target },
       {
@@ -43,19 +52,23 @@ export function StatusDialog({ card }: { readonly card: ReportCard }) {
 
   return (
     <>
-      {next && (
-        <Button
-          className="min-h-11"
-          disabled={!online}
-          onClick={() => {
-            update.reset();
-            setTarget(next);
-          }}
-        >
-          {t(actions[next])}
-        </Button>
-      )}
-      {next && !online && <p role="status">{t("common.offline")}</p>}
+      <div className="flex flex-wrap gap-2">
+        {next.map((status, index) => (
+          <Button
+            key={status}
+            className="min-h-11"
+            variant={index === 0 && status !== "withdrawn" ? "primary" : "secondary"}
+            disabled={!online}
+            onClick={() => {
+              update.reset();
+              setTarget(status);
+            }}
+          >
+            {t(actions[status])}
+          </Button>
+        ))}
+      </div>
+      {next.length > 0 && !online && <p role="status">{t("common.offline")}</p>}
       {target && (
         <Modal
           open
@@ -75,7 +88,7 @@ export function StatusDialog({ card }: { readonly card: ReportCard }) {
               </Button>
               <Button
                 className="min-h-11"
-                disabled={!online || target !== next}
+                disabled={!online || !possible}
                 loading={update.isPending}
                 onClick={submit}
               >

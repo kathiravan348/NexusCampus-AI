@@ -1,24 +1,36 @@
 """Guarded M22 report card and M23 issued document endpoints (order, errors and scope as `m22.ts`, `m23.ts`)."""
 
-from typing import Annotated
+from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Body, Depends, Query, Request
+from pydantic import ValidationError
 
+from nexus.core.bodies import parse_body
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
+from nexus.modules.m15.service import invalid
+from nexus.modules.m22 import cards, make, prints
 from nexus.modules.m22.schemas import (
     IssuedDocumentOut,
     IssuedDocumentReadOut,
+    RemarksIn,
+    ReportCardCheckOut,
     ReportCardOut,
+    ReportCardPrintIn,
+    ReportCardPrintOut,
+    ReportCardsIn,
+    ReportCardsMadeOut,
+    ReportCardsMakeIn,
+    ReportCardsStatusIn,
     ReportCardStatusIn,
     RevokeIn,
+    print_problems,
 )
 from nexus.modules.m22.service import (
     DOCUMENTS_ISSUE,
     REPORTS_PUBLISH,
     card_page,
-    change_status,
     document_page,
     revoke,
 )
@@ -31,6 +43,7 @@ DocumentsMember = Annotated[Authorized, Depends(require(None, "M23"), scope="fun
 Issuer = Annotated[Authorized, Depends(require(DOCUMENTS_ISSUE, "M23"), scope="function")]
 Paging = Annotated[PageQuery, Depends(page_query)]
 Cipher = Annotated[FieldCipher, Depends(cipher_of)]
+Input = Annotated[Any, Body()]
 LearnerId = Annotated[str | None, Query(alias="learnerId")]
 
 
@@ -59,7 +72,36 @@ async def report_cards(
     },
 )
 async def report_card_status(card_id: str, auth: Publisher, request: Request, cipher: Cipher) -> ReportCardOut:
-    return await change_status(auth, card_id, await request.body(), cipher)
+    try:
+        status = ReportCardStatusIn.model_validate_json(await request.body()).status
+    except ValidationError:
+        raise invalid("status", "Invalid status") from None
+    return await cards.move_one(auth, card_id, status, cipher)
+
+
+@router.post("/report-cards/check")
+async def check_report_cards(auth: Publisher, body: Input) -> ReportCardCheckOut:
+    return await make.check(auth, parse_body(ReportCardsIn, body))
+
+
+@router.post("/report-cards/make")
+async def make_report_cards(auth: Publisher, body: Input, cipher: Cipher) -> ReportCardsMadeOut:
+    return await make.make(auth, parse_body(ReportCardsMakeIn, body), cipher)
+
+
+@router.post("/report-cards/status")
+async def report_cards_status(auth: Publisher, body: Input) -> ReportCardsMadeOut:
+    return await cards.move(auth, parse_body(ReportCardsStatusIn, body))
+
+
+@router.put("/report-cards/{card_id}/remarks")
+async def report_card_remarks(auth: Publisher, card_id: str, body: Input, cipher: Cipher) -> ReportCardOut:
+    return await cards.save_remarks(auth, card_id, parse_body(RemarksIn, body), cipher)
+
+
+@router.post("/report-card-prints")
+async def report_card_print(auth: ReportsMember, body: Input, cipher: Cipher) -> ReportCardPrintOut:
+    return await prints.card_print(auth, parse_body(ReportCardPrintIn, body, print_problems), cipher)
 
 
 @router.get("/issued-documents")

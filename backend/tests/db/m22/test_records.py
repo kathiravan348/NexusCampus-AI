@@ -172,7 +172,7 @@ def test_status_transitions(client: TestClient, kc: FakeKeycloak, records: Engin
     assert again.status_code == 409 and again.json()["error"]["details"] == [
         {"path": "status", "message": "Invalid transition"}
     ]
-    for body in ({"status": "draft"}, {"status": "approved", "extra": 1}, {}):
+    for body in ({"status": "superseded"}, {"status": "approved", "extra": 1}, {}):
         res = client.post(url, json=body, headers=csrf(client))
         assert res.status_code == 400 and res.json()["error"]["details"] == [
             {"path": "status", "message": "Invalid status"}
@@ -233,7 +233,11 @@ def test_storage_rls_grants_and_models(test_db: DbUrls, records: Engine) -> None
         with app.begin() as conn:
             conn.execute(text("SELECT set_config('app.tenant_id', 'ten-rv', true)"))
             assert conn.scalar(text("SELECT count(*) FROM report_cards WHERE id LIKE 'm22-%'")) == 0
-        for statement in ("UPDATE report_cards SET lines = '[]'", "UPDATE issued_documents SET number = 'x'"):
+        for statement in (
+            "UPDATE report_cards SET learner_id = 'x'",
+            "DELETE FROM report_cards",
+            "UPDATE issued_documents SET number = 'x'",
+        ):
             with pytest.raises(DBAPIError), app.begin() as conn:
                 conn.execute(text("SELECT set_config('app.tenant_id', 'ten-ls', true)"))
                 conn.execute(text(statement))

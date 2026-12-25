@@ -1,11 +1,18 @@
 import { z } from "zod";
 import { IdSchema, IsoDateSchema, UtcDateTimeSchema } from "./common";
 
-export const ReportCardStatusSchema = z.enum(["draft", "approved", "published", "withdrawn"]);
+export const ReportCardStatusSchema = z.enum([
+  "draft",
+  "approved",
+  "published",
+  "withdrawn",
+  "superseded",
+]);
 export type ReportCardStatus = z.infer<typeof ReportCardStatusSchema>;
 
 export const ReportCardStatusInputSchema = z.strictObject({
-  status: z.enum(["approved", "published", "withdrawn"]),
+  /** `draft` sends an approved card back. */
+  status: z.enum(["draft", "approved", "published", "withdrawn"]),
 });
 export type ReportCardStatusInput = z.infer<typeof ReportCardStatusInputSchema>;
 
@@ -23,7 +30,12 @@ export const ReportCardSchema = z
     tenantId: IdSchema,
     learnerId: IdSchema,
     academicYearId: IdSchema,
+    /** Null: the whole year. */
     periodId: IdSchema.nullable(),
+    /** The class it was made for; null for older cards. */
+    classGroupId: IdSchema.nullable(),
+    /** The published card it replaces. */
+    replacesId: IdSchema.nullable(),
     templateId: IdSchema,
     lines: z.array(ReportCardLineSchema).min(1).max(60),
     /** Personal data (V-7). */
@@ -42,6 +54,96 @@ export const ReportCardSchema = z
     path: ["updatedAt"],
   });
 export type ReportCard = z.infer<typeof ReportCardSchema>;
+
+/* Making, replacing and printing report cards (NEX-813, D322). */
+
+export const ReportCardsInputSchema = z.strictObject({
+  classGroupId: IdSchema,
+  /** A term of the class's academic year; null for the whole year. */
+  periodId: IdSchema.nullable(),
+  gradingSchemeId: IdSchema,
+});
+export type ReportCardsInput = z.infer<typeof ReportCardsInputSchema>;
+export const ReportCardsMakeInputSchema = ReportCardsInputSchema.extend({
+  learnerIds: z.array(IdSchema).min(1).max(300),
+});
+export type ReportCardsMakeInput = z.infer<typeof ReportCardsMakeInputSchema>;
+export const ReportCardsStatusInputSchema = ReportCardStatusInputSchema.extend({
+  cardIds: z.array(IdSchema).min(1).max(300),
+});
+export type ReportCardsStatusInput = z.infer<typeof ReportCardsStatusInputSchema>;
+export const ReportCardsMadeSchema = z.strictObject({ made: z.int().nonnegative() });
+
+const CardGradeSchema = z.strictObject({
+  grade: z.string(),
+  marksPercent: z.number().nullable(),
+});
+export const ReportCardCheckSchema = z.strictObject({
+  /** Assessments of the term whose marks are not closed; cards wait for them. */
+  openAssessments: z.int().nonnegative(),
+  rows: z.array(
+    z.strictObject({
+      learnerId: IdSchema,
+      /** `waiting`: a paper has no mark yet; `replace`: the published card is out of date. */
+      state: z.enum(["new", "update", "replace", "same", "waiting"]),
+      changes: z.array(
+        z.strictObject({
+          subjectId: IdSchema,
+          before: CardGradeSchema.nullable(),
+          after: CardGradeSchema.nullable(),
+        }),
+      ),
+    }),
+  ),
+});
+export type ReportCardCheck = z.infer<typeof ReportCardCheckSchema>;
+
+export const ReportCardRemarksInputSchema = z.strictObject({
+  lines: z
+    .array(z.strictObject({ subjectId: IdSchema, remark: z.string().trim().max(300).nullable() }))
+    .max(60),
+  overallRemark: z.string().trim().max(1000).nullable(),
+});
+export type ReportCardRemarksInput = z.infer<typeof ReportCardRemarksInputSchema>;
+
+/** Chosen cards, or the transcript of one learner: its published cards without remarks. */
+export const ReportCardPrintInputSchema = z
+  .strictObject({
+    output: z.enum(["print", "xlsx"]),
+    cardIds: z.array(IdSchema).min(1).max(100).nullable(),
+    learnerId: IdSchema.nullable(),
+  })
+  .refine((input) => (input.cardIds === null) !== (input.learnerId === null), {
+    message: "Choose cards or one learner",
+    path: ["cardIds"],
+  });
+export type ReportCardPrintInput = z.infer<typeof ReportCardPrintInputSchema>;
+
+/** Names, grades and remarks (V-7). Not kept on the device. */
+export const ReportCardPrintSchema = z.strictObject({
+  cards: z.array(
+    z.strictObject({
+      id: IdSchema,
+      learnerName: z.string(),
+      learnerNumber: z.string(),
+      className: z.string().nullable(),
+      academicYear: z.string(),
+      periodName: z.string().nullable(),
+      status: z.enum(["approved", "published"]),
+      publishedAt: UtcDateTimeSchema.nullable(),
+      lines: z.array(
+        z.strictObject({
+          subjectName: z.string(),
+          grade: z.string(),
+          marksPercent: z.number().nullable(),
+          remark: z.string().nullable(),
+        }),
+      ),
+      overallRemark: z.string().nullable(),
+    }),
+  ),
+});
+export type ReportCardPrint = z.infer<typeof ReportCardPrintSchema>;
 
 export const IssuedDocumentKindSchema = z.enum([
   "bonafide",
