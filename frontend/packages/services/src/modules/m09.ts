@@ -1,5 +1,7 @@
 import {
   ColumnMappingSchema,
+  ImportPreviewSchema,
+  type ImportPreviewInput,
   ImportJobSchema,
   ImportRowIssueSchema,
   PAGE_SIZE_MAX,
@@ -67,6 +69,24 @@ export function useCreateImportJob() {
   });
 }
 
+/** Do not put private files into the mutation cache. */
+export function useImportPreview(job: string) {
+  const { client } = useServices();
+  const { session } = useSession();
+  const qc = useQueryClient();
+  return async (input: ImportPreviewInput) => {
+    if (!navigator.onLine) throw new Error("Offline");
+    const result = await client.send(
+      "POST",
+      "/import-jobs/" + encodeURIComponent(job) + "/preview",
+      input,
+      ImportPreviewSchema,
+    );
+    if (session && result.errorRows !== null)
+      await qc.invalidateQueries({ queryKey: queryKeys.m09.importJobs(session).slice(0, -1) });
+    return result;
+  };
+}
 export function useRolloverRuns() {
   return useScopedQuery(queryKeys.m86.rolloverRuns, (c, signal) =>
     c.get("/rollover-runs", RolloverRunPage, all, { signal }),

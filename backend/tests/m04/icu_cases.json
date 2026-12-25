@@ -264,15 +264,7 @@
     "valid": true
   },
   {
-    "text": ".csv या .xlsx फ़ाइल चुनें। इस प्रोटोटाइप में फ़ाइल पढ़ी या अपलोड नहीं की जाती।",
-    "valid": true
-  },
-  {
     "text": ".csv அல்லது .xlsx கோப்பைத் தேர்ந்தெடுக்கவும்.",
-    "valid": true
-  },
-  {
-    "text": ".csv அல்லது .xlsx கோப்பைத் தேர்ந்தெடுக்கவும். இந்த முன்மாதிரியில் கோப்பு படிக்கப்படவோ பதிவேற்றப்படவோ மாட்டாது.",
     "valid": true
   },
   {
@@ -861,6 +853,10 @@
   },
   {
     "text": "A person is invited",
+    "valid": true
+  },
+  {
+    "text": "A person with this name and birth date is already on record. Check the existing record.",
     "valid": true
   },
   {
@@ -2192,6 +2188,10 @@
     "valid": true
   },
   {
+    "text": "Add an enquiry first. For visitors choose Walk-in.",
+    "valid": true
+  },
+  {
     "text": "Add an entry to the administration log. Corrections are recorded as a new dose.",
     "valid": true
   },
@@ -2292,6 +2292,10 @@
     "valid": true
   },
   {
+    "text": "Add family",
+    "valid": true
+  },
+  {
     "text": "Add fixture",
     "valid": true
   },
@@ -2305,6 +2309,10 @@
   },
   {
     "text": "Add goal",
+    "valid": true
+  },
+  {
+    "text": "Add guardian",
     "valid": true
   },
   {
@@ -2381,6 +2389,10 @@
   },
   {
     "text": "Add period",
+    "valid": true
+  },
+  {
+    "text": "Add pickup person",
     "valid": true
   },
   {
@@ -2489,6 +2501,10 @@
   },
   {
     "text": "Add to the page",
+    "valid": true
+  },
+  {
+    "text": "Add to waitlist",
     "valid": true
   },
   {
@@ -3104,6 +3120,10 @@
     "valid": true
   },
   {
+    "text": "Amount in minor units",
+    "valid": true
+  },
+  {
     "text": "Amount still owed",
     "valid": true
   },
@@ -3281,6 +3301,10 @@
   },
   {
     "text": "Application marked as selected",
+    "valid": true
+  },
+  {
+    "text": "Application number",
     "valid": true
   },
   {
@@ -4712,6 +4736,14 @@
     "valid": true
   },
   {
+    "text": "CSV या Excel फ़ाइल चुनें। यहाँ केवल नाम, प्रारूप और रिकॉर्ड प्रकार भेजे जाते हैं।",
+    "valid": true
+  },
+  {
+    "text": "CSV அல்லது Excel கோப்பைத் தேர்ந்தெடுக்கவும். பெயர், வடிவம், பதிவு வகை மட்டும் அனுப்பப்படும்.",
+    "valid": true
+  },
+  {
     "text": "CTC: {amount}",
     "valid": true
   },
@@ -4853,6 +4885,10 @@
   },
   {
     "text": "Cancel pay run",
+    "valid": true
+  },
+  {
+    "text": "Cancel place",
     "valid": true
   },
   {
@@ -5160,6 +5196,10 @@
     "valid": true
   },
   {
+    "text": "Change class",
+    "valid": true
+  },
+  {
     "text": "Change decision",
     "valid": true
   },
@@ -5272,11 +5312,23 @@
     "valid": true
   },
   {
+    "text": "Check a file",
+    "valid": true
+  },
+  {
     "text": "Check each activity has a title and valid duration.",
     "valid": true
   },
   {
     "text": "Check exam dates, hall tickets and re-evaluation updates.",
+    "valid": true
+  },
+  {
+    "text": "Check existing dates, contacts and court restrictions before saving.",
+    "valid": true
+  },
+  {
+    "text": "Check identity and current permission before release. This card alone is insufficient.",
     "valid": true
   },
   {
@@ -5296,6 +5348,10 @@
     "valid": true
   },
   {
+    "text": "Check rows",
+    "valid": true
+  },
+  {
     "text": "Check that the code on the server ends in {hint}. If you asked for this code, someone else must decide.",
     "valid": true
   },
@@ -5309,6 +5365,10 @@
   },
   {
     "text": "Check the copy, borrower and due date.",
+    "valid": true
+  },
+  {
+    "text": "Check the dates and roll number, then reload the learner and try again.",
     "valid": true
   },
   {
@@ -5333,6 +5393,10 @@
   },
   {
     "text": "Check the fields and try again.",
+    "valid": true
+  },
+  {
+    "text": "Check the file name, format and column headings, or ask the person who registered the job.",
     "valid": true
   },
   {
@@ -5373,6 +5437,18 @@
   },
   {
     "text": "Check the project fields and select a unique, active research team.",
+    "valid": true
+  },
+  {
+    "text": "Check the required fields, dates and contact details.",
+    "valid": true
+  },
+  {
+    "text": "Check the role, current links, email, account status and institution access.",
+    "valid": true
+  },
+  {
+    "text": "Check the value format or date.",
     "valid": true
   },
   {
@@ -5508,7 +5584,7 @@
     "valid": true
   },
   {
-    "text": "Choose a .csv or .xlsx file. The file is not read or uploaded in this prototype.",
+    "text": "Choose a .csv or .xlsx file. This step sends only its name, format and record type.",
     "valid": true
   },
   {
@@ -5720,6 +5796,10 @@
     "valid": true
   },
   {
+    "text": "Choose a person with a recorded email and a current profile for this role. Invitations require a live institution.",
+    "valid": true
+  },
+  {
     "text": "Choose a photo, video, audio file or PDF.",
     "valid": true
   },
@@ -5896,6 +5976,10 @@
     "valid": true
   },
   {
+    "text": "Choose an adult",
+    "valid": true
+  },
+  {
     "text": "Choose an answer first.",
     "valid": true
   },
@@ -5917,6 +6001,10 @@
   },
   {
     "text": "Choose an end time after the start time.",
+    "valid": true
+  },
+  {
+    "text": "Choose an enquiry",
     "valid": true
   },
   {
@@ -6120,6 +6208,10 @@
     "valid": true
   },
   {
+    "text": "Class code",
+    "valid": true
+  },
+  {
     "text": "Class group",
     "valid": true
   },
@@ -6137,6 +6229,10 @@
   },
   {
     "text": "Class lists (OneRoster)",
+    "valid": true
+  },
+  {
+    "text": "Class name",
     "valid": true
   },
   {
@@ -6249,6 +6345,10 @@
   },
   {
     "text": "Close drive",
+    "valid": true
+  },
+  {
+    "text": "Close expired offer",
     "valid": true
   },
   {
@@ -6888,6 +6988,10 @@
     "valid": true
   },
   {
+    "text": "Contact order (1–10)",
+    "valid": true
+  },
+  {
     "text": "Contact person: {name}",
     "valid": true
   },
@@ -7124,6 +7228,10 @@
     "valid": true
   },
   {
+    "text": "Could not prepare the printout. Check access and try again.",
+    "valid": true
+  },
+  {
     "text": "Could not preview import.",
     "valid": true
   },
@@ -7173,6 +7281,14 @@
   },
   {
     "text": "Could not save — try again",
+    "valid": true
+  },
+  {
+    "text": "Could not save. Check the application, dates and permissions.",
+    "valid": true
+  },
+  {
+    "text": "Could not save. Check your access and try again.",
     "valid": true
   },
   {
@@ -7404,6 +7520,10 @@
     "valid": true
   },
   {
+    "text": "Create application",
+    "valid": true
+  },
+  {
     "text": "Create class group",
     "valid": true
   },
@@ -7573,6 +7693,10 @@
   },
   {
     "text": "Current answer: {answer}",
+    "valid": true
+  },
+  {
+    "text": "Current class",
     "valid": true
   },
   {
@@ -9220,6 +9344,10 @@
     "valid": true
   },
   {
+    "text": "Emergency contacts",
+    "valid": true
+  },
+  {
     "text": "Emergency events, mass broadcasts, muster roll headcounts and crisis records.",
     "valid": true
   },
@@ -9349,6 +9477,10 @@
   },
   {
     "text": "End date must be on or after the start date.",
+    "valid": true
+  },
+  {
+    "text": "End leave",
     "valid": true
   },
   {
@@ -9493,6 +9625,10 @@
   },
   {
     "text": "Enrol in a class",
+    "valid": true
+  },
+  {
+    "text": "Enrol learner",
     "valid": true
   },
   {
@@ -11000,6 +11136,10 @@
     "valid": true
   },
   {
+    "text": "Family name",
+    "valid": true
+  },
+  {
     "text": "Fast",
     "valid": true
   },
@@ -12456,6 +12596,10 @@
     "valid": true
   },
   {
+    "text": "I checked the learner and the change.",
+    "valid": true
+  },
+  {
     "text": "I consent to {institution} contacting me about this admissions enquiry.",
     "valid": true
   },
@@ -12468,7 +12612,23 @@
     "valid": true
   },
   {
+    "text": "I reviewed related invoices and confirm the release of this seat.",
+    "valid": true
+  },
+  {
     "text": "I understand Nexus support staff will see this data until {end}.",
+    "valid": true
+  },
+  {
+    "text": "I verified the learner and will close all active classes.",
+    "valid": true
+  },
+  {
+    "text": "I verified the learner, class, documents and start date.",
+    "valid": true
+  },
+  {
+    "text": "I verified this is a different adult",
     "valid": true
   },
   {
@@ -13636,6 +13796,10 @@
     "valid": true
   },
   {
+    "text": "Last day (inclusive)",
+    "valid": true
+  },
+  {
     "text": "Last day (optional)",
     "valid": true
   },
@@ -14097,6 +14261,10 @@
   },
   {
     "text": "Lift legal hold",
+    "valid": true
+  },
+  {
+    "text": "Lift restriction",
     "valid": true
   },
   {
@@ -14980,6 +15148,14 @@
     "valid": true
   },
   {
+    "text": "Match columns",
+    "valid": true
+  },
+  {
+    "text": "Match each required field once and skip unused columns.",
+    "valid": true
+  },
+  {
     "text": "Match lines",
     "valid": true
   },
@@ -15688,6 +15864,10 @@
     "valid": true
   },
   {
+    "text": "Name the first application form",
+    "valid": true
+  },
+  {
     "text": "Name the place, never a person.",
     "valid": true
   },
@@ -15829,6 +16009,10 @@
   },
   {
     "text": "New academic year",
+    "valid": true
+  },
+  {
+    "text": "New adult",
     "valid": true
   },
   {
@@ -16512,6 +16696,10 @@
     "valid": true
   },
   {
+    "text": "No current entries to print.",
+    "valid": true
+  },
+  {
     "text": "No dashboards for you yet.",
     "valid": true
   },
@@ -16593,6 +16781,10 @@
   },
   {
     "text": "No emergency access has happened.",
+    "valid": true
+  },
+  {
+    "text": "No emergency contact",
     "valid": true
   },
   {
@@ -16933,6 +17125,14 @@
   },
   {
     "text": "No mastery records yet",
+    "valid": true
+  },
+  {
+    "text": "No matching class for this programme and year.",
+    "valid": true
+  },
+  {
+    "text": "No matching class is available.",
     "valid": true
   },
   {
@@ -17325,6 +17525,10 @@
   },
   {
     "text": "No seats assigned.",
+    "valid": true
+  },
+  {
+    "text": "No seats remain after enrolments and current offers.",
     "valid": true
   },
   {
@@ -18129,6 +18333,10 @@
   },
   {
     "text": "Offer sent.",
+    "valid": true
+  },
+  {
+    "text": "Offer valid through",
     "valid": true
   },
   {
@@ -19576,6 +19784,10 @@
     "valid": true
   },
   {
+    "text": "Person on record",
+    "valid": true
+  },
+  {
     "text": "Person's name",
     "valid": true
   },
@@ -19609,6 +19821,10 @@
   },
   {
     "text": "Phone number is not in a valid format.",
+    "valid": true
+  },
+  {
+    "text": "Phone with country code",
     "valid": true
   },
   {
@@ -19688,7 +19904,15 @@
     "valid": true
   },
   {
+    "text": "Pickup card",
+    "valid": true
+  },
+  {
     "text": "Pickup not allowed",
+    "valid": true
+  },
+  {
+    "text": "Pickup right",
     "valid": true
   },
   {
@@ -20132,6 +20356,10 @@
     "valid": true
   },
   {
+    "text": "Primary language code",
+    "valid": true
+  },
+  {
     "text": "Primary school",
     "valid": true
   },
@@ -20141,6 +20369,14 @@
   },
   {
     "text": "Print badge",
+    "valid": true
+  },
+  {
+    "text": "Print contact list",
+    "valid": true
+  },
+  {
+    "text": "Print pickup cards",
     "valid": true
   },
   {
@@ -20257,6 +20493,10 @@
   },
   {
     "text": "Program",
+    "valid": true
+  },
+  {
+    "text": "Program code",
     "valid": true
   },
   {
@@ -20493,6 +20733,10 @@
   },
   {
     "text": "Published",
+    "valid": true
+  },
+  {
+    "text": "Published application form",
     "valid": true
   },
   {
@@ -20800,6 +21044,10 @@
     "valid": true
   },
   {
+    "text": "Readmit learner",
+    "valid": true
+  },
+  {
     "text": "Ready",
     "valid": true
   },
@@ -21044,6 +21292,10 @@
     "valid": true
   },
   {
+    "text": "Record acceptance",
+    "valid": true
+  },
+  {
     "text": "Record accepted",
     "valid": true
   },
@@ -21201,6 +21453,10 @@
   },
   {
     "text": "Record receipt",
+    "valid": true
+  },
+  {
+    "text": "Record refusal",
     "valid": true
   },
   {
@@ -21480,10 +21736,6 @@
     "valid": true
   },
   {
-    "text": "Register a CSV or Excel file to start an import job. Only the record type, file name and format are sent — file contents stay on your device because parsing runs on the server.",
-    "valid": true
-  },
-  {
     "text": "Register a transport vehicle with its plate, capacity and tracker.",
     "valid": true
   },
@@ -21501,6 +21753,10 @@
   },
   {
     "text": "Register this device first",
+    "valid": true
+  },
+  {
+    "text": "Register your file, then open the job to upload and check the rows.",
     "valid": true
   },
   {
@@ -21613,6 +21869,10 @@
   },
   {
     "text": "Rejection reason: {reason}",
+    "valid": true
+  },
+  {
+    "text": "Relationship",
     "valid": true
   },
   {
@@ -21993,6 +22253,10 @@
   },
   {
     "text": "Required",
+    "valid": true
+  },
+  {
+    "text": "Required fields",
     "valid": true
   },
   {
@@ -24792,6 +25056,10 @@
     "valid": true
   },
   {
+    "text": "Staff email",
+    "valid": true
+  },
+  {
     "text": "Staff employment records",
     "valid": true
   },
@@ -24932,6 +25200,10 @@
     "valid": true
   },
   {
+    "text": "Start leave",
+    "valid": true
+  },
+  {
     "text": "Start review",
     "valid": true
   },
@@ -25008,6 +25280,10 @@
     "valid": true
   },
   {
+    "text": "Starts later",
+    "valid": true
+  },
+  {
     "text": "Starts on",
     "valid": true
   },
@@ -25029,6 +25305,10 @@
   },
   {
     "text": "Starts: {time}",
+    "valid": true
+  },
+  {
+    "text": "State or region",
     "valid": true
   },
   {
@@ -25188,6 +25468,10 @@
     "valid": true
   },
   {
+    "text": "Street address",
+    "valid": true
+  },
+  {
     "text": "Strengths",
     "valid": true
   },
@@ -25213,6 +25497,10 @@
   },
   {
     "text": "Subject",
+    "valid": true
+  },
+  {
+    "text": "Subject code",
     "valid": true
   },
   {
@@ -26284,6 +26572,10 @@
     "valid": true
   },
   {
+    "text": "The identifier repeats in this file.",
+    "valid": true
+  },
+  {
     "text": "The identity decision could not be saved. Try again.",
     "valid": true
   },
@@ -26985,6 +27277,10 @@
   },
   {
     "text": "This person already has a staff record.",
+    "valid": true
+  },
+  {
+    "text": "This phone or email is on record. Choose the person above or confirm this is a different adult.",
     "valid": true
   },
   {
@@ -27700,6 +27996,10 @@
     "valid": true
   },
   {
+    "text": "Two-letter country code",
+    "valid": true
+  },
+  {
     "text": "Two-wheeler",
     "valid": true
   },
@@ -28044,6 +28344,10 @@
     "valid": true
   },
   {
+    "text": "Upload the registered file to check it without saving records. Use one sheet, a header row and ISO dates as text. Limit 1.5 MB and 1,000 rows.",
+    "valid": true
+  },
+  {
     "text": "Upload visa scan",
     "valid": true
   },
@@ -28169,6 +28473,10 @@
   },
   {
     "text": "Use this order",
+    "valid": true
+  },
+  {
+    "text": "Use this template for class groups.",
     "valid": true
   },
   {
@@ -28433,6 +28741,10 @@
   },
   {
     "text": "Verified",
+    "valid": true
+  },
+  {
+    "text": "Verified legal evidence",
     "valid": true
   },
   {
@@ -29545,6 +29857,10 @@
   },
   {
     "text": "Withdraw enrolment",
+    "valid": true
+  },
+  {
+    "text": "Withdraw learner",
     "valid": true
   },
   {
@@ -34312,6 +34628,10 @@
     "valid": true
   },
   {
+    "text": "अंतिम दिन (शामिल)",
+    "valid": true
+  },
+  {
     "text": "अंतिम दिन पहले दिन से पहले है, या पहला दिन बहुत पुराना है",
     "valid": true
   },
@@ -35376,6 +35696,10 @@
     "valid": true
   },
   {
+    "text": "अभिभावक जोड़ें",
+    "valid": true
+  },
+  {
     "text": "अभिभावक भेंट",
     "valid": true
   },
@@ -36128,6 +36452,14 @@
     "valid": true
   },
   {
+    "text": "अवकाश शुरू करें",
+    "valid": true
+  },
+  {
+    "text": "अवकाश समाप्त करें",
+    "valid": true
+  },
+  {
     "text": "अवकाश: {minutes} मिनट",
     "valid": true
   },
@@ -36381,6 +36713,10 @@
   },
   {
     "text": "अस्वीकृति टिप्पणी: {note}",
+    "valid": true
+  },
+  {
+    "text": "अस्वीकृति दर्ज करें",
     "valid": true
   },
   {
@@ -37252,6 +37588,14 @@
     "valid": true
   },
   {
+    "text": "आपातकालीन संपर्क",
+    "valid": true
+  },
+  {
+    "text": "आपातकालीन संपर्क नहीं है",
+    "valid": true
+  },
+  {
     "text": "आपूर्ति का समय (दिन, वैकल्पिक)",
     "valid": true
   },
@@ -37321,10 +37665,6 @@
   },
   {
     "text": "आयात कार्य लोड नहीं हो सके।",
-    "valid": true
-  },
-  {
-    "text": "आयात कार्य शुरू करने के लिए CSV या Excel फ़ाइल दर्ज करें। केवल रिकॉर्ड का प्रकार, फ़ाइल का नाम और प्रारूप भेजा जाता है — फ़ाइल की सामग्री आपके डिवाइस पर ही रहती है क्योंकि पार्सिंग सर्वर पर होती है।",
     "valid": true
   },
   {
@@ -37504,6 +37844,18 @@
     "valid": true
   },
   {
+    "text": "आवश्यक फ़ील्ड",
+    "valid": true
+  },
+  {
+    "text": "आवश्यक फ़ील्ड, तिथियाँ और संपर्क विवरण जाँचें।",
+    "valid": true
+  },
+  {
+    "text": "आवश्यक मान नहीं है।",
+    "valid": true
+  },
+  {
     "text": "आवश्यकता आधारित",
     "valid": true
   },
@@ -37632,6 +37984,10 @@
     "valid": true
   },
   {
+    "text": "आवेदन बनाएँ",
+    "valid": true
+  },
+  {
     "text": "आवेदन भेजा गया",
     "valid": true
   },
@@ -37649,6 +38005,10 @@
   },
   {
     "text": "आवेदन शॉर्टलिस्ट किया गया",
+    "valid": true
+  },
+  {
+    "text": "आवेदन संख्या",
     "valid": true
   },
   {
@@ -37972,6 +38332,10 @@
     "valid": true
   },
   {
+    "text": "इस कार्यक्रम और वर्ष के लिए कोई कक्षा नहीं मिली।",
+    "valid": true
+  },
+  {
     "text": "इस कुंजी के लिए अभी कोई ओवरराइड बदलाव दर्ज नहीं है।",
     "valid": true
   },
@@ -38124,6 +38488,10 @@
     "valid": true
   },
   {
+    "text": "इस नाम और जन्म तिथि का रिकॉर्ड पहले से है। रिकॉर्ड जाँचें।",
+    "valid": true
+  },
+  {
     "text": "इस निर्णय से खरीद अनुरोध नहीं बनता।",
     "valid": true
   },
@@ -38228,6 +38596,10 @@
     "valid": true
   },
   {
+    "text": "इस फ़ाइल में पहचान संख्या दोहराई गई है।",
+    "valid": true
+  },
+  {
     "text": "इस फ़ाइल में लोगों के नाम हैं। इसे सुरक्षित रखें और केवल ज़रूरी लोगों को दें।",
     "valid": true
   },
@@ -38301,6 +38673,10 @@
   },
   {
     "text": "इस भुगतान प्रदाता के लिए धनवापसी अभी उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस भूमिका के लिए मौजूदा प्रोफ़ाइल और दर्ज ईमेल वाला व्यक्ति चुनें। आमंत्रण के लिए संस्था लाइव होनी चाहिए।",
     "valid": true
   },
   {
@@ -40276,7 +40652,15 @@
     "valid": true
   },
   {
+    "text": "कक्षा का नाम",
+    "valid": true
+  },
+  {
     "text": "कक्षा के परिवार",
+    "valid": true
+  },
+  {
+    "text": "कक्षा कोड",
     "valid": true
   },
   {
@@ -40285,6 +40669,10 @@
   },
   {
     "text": "कक्षा परिवर्तन प्रक्रियाएँ",
+    "valid": true
+  },
+  {
+    "text": "कक्षा बदलें",
     "valid": true
   },
   {
@@ -40377,6 +40765,10 @@
   },
   {
     "text": "कक्षाएँ: {grades}",
+    "valid": true
+  },
+  {
+    "text": "कक्षाओं के लिए यह प्रारूप चुनें।",
     "valid": true
   },
   {
@@ -40721,6 +41113,10 @@
   },
   {
     "text": "कर्मचारी अभिलेख, ऑनबोर्डिंग, पद और भर्ती।",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारी ईमेल",
     "valid": true
   },
   {
@@ -41129,6 +41525,10 @@
   },
   {
     "text": "कार्यक्रम के लिए पंजीकरण करें",
+    "valid": true
+  },
+  {
+    "text": "कार्यक्रम कोड",
     "valid": true
   },
   {
@@ -41896,6 +42296,10 @@
     "valid": true
   },
   {
+    "text": "कॉलम मिलाएँ",
+    "valid": true
+  },
+  {
     "text": "कॉलम:",
     "valid": true
   },
@@ -41981,6 +42385,10 @@
   },
   {
     "text": "कोई उपकरण नहीं।",
+    "valid": true
+  },
+  {
+    "text": "कोई उपयुक्त कक्षा उपलब्ध नहीं है।",
     "valid": true
   },
   {
@@ -44168,6 +44576,10 @@
     "valid": true
   },
   {
+    "text": "छापने के लिए वर्तमान प्रविष्टियाँ नहीं हैं।",
+    "valid": true
+  },
+  {
     "text": "छिपा — {min, number} से कम उत्तर",
     "valid": true
   },
@@ -44305,6 +44717,10 @@
   },
   {
     "text": "छोटा विवरण",
+    "valid": true
+  },
+  {
+    "text": "छोटी इकाई में राशि",
     "valid": true
   },
   {
@@ -45128,6 +45544,10 @@
     "valid": true
   },
   {
+    "text": "डाक कोड",
+    "valid": true
+  },
+  {
     "text": "डाक पता",
     "valid": true
   },
@@ -45620,6 +46040,10 @@
     "valid": true
   },
   {
+    "text": "तिथियाँ और अनुक्रमांक जाँचें और रिकॉर्ड फिर से खोलें।",
+    "valid": true
+  },
+  {
     "text": "तिल",
     "valid": true
   },
@@ -45809,6 +46233,10 @@
   },
   {
     "text": "दर्ज नहीं",
+    "valid": true
+  },
+  {
+    "text": "दर्ज व्यक्ति",
     "valid": true
   },
   {
@@ -46272,6 +46700,10 @@
     "valid": true
   },
   {
+    "text": "देश कोड सहित फ़ोन",
+    "valid": true
+  },
+  {
     "text": "देश कोड सहित, उदाहरण के लिए +91 98765 43210।",
     "valid": true
   },
@@ -46341,6 +46773,10 @@
   },
   {
     "text": "दैनिक सीमा: {amount}",
+    "valid": true
+  },
+  {
+    "text": "दो अक्षरों का देश कोड",
     "valid": true
   },
   {
@@ -46592,6 +47028,10 @@
     "valid": true
   },
   {
+    "text": "नया वयस्क",
+    "valid": true
+  },
+  {
     "text": "नया विवरण तुरंत जारी होगा। पुराना बना रहेगा और बदला हुआ दिखेगा।",
     "valid": true
   },
@@ -46708,6 +47148,10 @@
     "valid": true
   },
   {
+    "text": "नामांकन और मौजूदा प्रस्तावों के बाद कोई सीट खाली नहीं है।",
+    "valid": true
+  },
+  {
     "text": "नामांकन छिपाएँ",
     "valid": true
   },
@@ -46721,6 +47165,10 @@
   },
   {
     "text": "नामांकन वापस लें",
+    "valid": true
+  },
+  {
+    "text": "नामांकन समाप्त करें",
     "valid": true
   },
   {
@@ -47304,6 +47752,10 @@
     "valid": true
   },
   {
+    "text": "पंक्तियाँ जाँचें",
+    "valid": true
+  },
+  {
     "text": "पंक्तियाँ: {count}",
     "valid": true
   },
@@ -47421,6 +47873,10 @@
   },
   {
     "text": "पते",
+    "valid": true
+  },
+  {
+    "text": "पते की दूसरी पंक्ति",
     "valid": true
   },
   {
@@ -47668,6 +48124,10 @@
     "valid": true
   },
   {
+    "text": "परिवार का नाम",
+    "valid": true
+  },
+  {
     "text": "परिवार का सदस्य",
     "valid": true
   },
@@ -47693,6 +48153,10 @@
   },
   {
     "text": "परिवार को भाग लेने के लिए आमंत्रित किया गया",
+    "valid": true
+  },
+  {
+    "text": "परिवार जोड़ें",
     "valid": true
   },
   {
@@ -48052,6 +48516,10 @@
     "valid": true
   },
   {
+    "text": "पहले आवेदन पत्र का नाम दें",
+    "valid": true
+  },
+  {
     "text": "पहले इस टीम के स्क्वाड में शिक्षार्थी जोड़ें।",
     "valid": true
   },
@@ -48069,6 +48537,10 @@
   },
   {
     "text": "पहले की प्रविष्टि का सुधार",
+    "valid": true
+  },
+  {
+    "text": "पहले पूछताछ जोड़ें। आगंतुक के लिए वॉक-इन चुनें।",
     "valid": true
   },
   {
@@ -48736,6 +49208,10 @@
     "valid": true
   },
   {
+    "text": "पूछताछ चुनें",
+    "valid": true
+  },
+  {
     "text": "पूछताछ जोड़ दी गई",
     "valid": true
   },
@@ -49152,6 +49628,10 @@
     "valid": true
   },
   {
+    "text": "प्रकाशित आवेदन पत्र",
+    "valid": true
+  },
+  {
     "text": "प्रकाशित करने के लिए इंटरनेट कनेक्शन चाहिए",
     "valid": true
   },
@@ -49364,6 +49844,10 @@
     "valid": true
   },
   {
+    "text": "प्रतिबंध हटाएँ",
+    "valid": true
+  },
+  {
     "text": "प्रतिबंधित",
     "valid": true
   },
@@ -49441,6 +49925,10 @@
   },
   {
     "text": "प्रतीक्षा सूची में",
+    "valid": true
+  },
+  {
+    "text": "प्रतीक्षा सूची में जोड़ें",
     "valid": true
   },
   {
@@ -49992,6 +50480,10 @@
     "valid": true
   },
   {
+    "text": "प्रस्ताव की अंतिम तिथि",
+    "valid": true
+  },
+  {
     "text": "प्रस्ताव की तारीख: {date}",
     "valid": true
   },
@@ -50005,6 +50497,10 @@
   },
   {
     "text": "प्रस्ताव दिया गया",
+    "valid": true
+  },
+  {
+    "text": "प्रस्ताव दें",
     "valid": true
   },
   {
@@ -50324,6 +50820,10 @@
     "valid": true
   },
   {
+    "text": "प्रिंट तैयार नहीं हुआ। अनुमति जाँचकर फिर प्रयास करें।",
+    "valid": true
+  },
+  {
     "text": "प्री-ऑर्डर",
     "valid": true
   },
@@ -50524,7 +51024,15 @@
     "valid": true
   },
   {
+    "text": "फ़ाइल जाँचें",
+    "valid": true
+  },
+  {
     "text": "फ़ाइल जांच विफल रही — फिर से प्रयास करें",
+    "valid": true
+  },
+  {
+    "text": "फ़ाइल दर्ज करें और फिर पंक्तियाँ जाँचने के लिए कार्य खोलें।",
     "valid": true
   },
   {
@@ -50533,6 +51041,10 @@
   },
   {
     "text": "फ़ाइल नहीं बन सकी। कुछ भी निर्यात नहीं हुआ।",
+    "valid": true
+  },
+  {
+    "text": "फ़ाइल नाम, प्रारूप और शीर्षक जाँचें या पंजीकरण करने वाले से पूछें।",
     "valid": true
   },
   {
@@ -50825,6 +51337,10 @@
   },
   {
     "text": "फिर से जमा करने का अनुरोध",
+    "valid": true
+  },
+  {
+    "text": "फिर से प्रवेश दें",
     "valid": true
   },
   {
@@ -51181,6 +51697,10 @@
   },
   {
     "text": "बाद में",
+    "valid": true
+  },
+  {
+    "text": "बाद में शुरू होगा",
     "valid": true
   },
   {
@@ -51968,6 +52488,10 @@
     "valid": true
   },
   {
+    "text": "भूमिका, मौजूदा संबंध, ईमेल, खाते की स्थिति और संस्था की पहुँच जाँचें।",
+    "valid": true
+  },
+  {
     "text": "भूमिकाएँ",
     "valid": true
   },
@@ -52373,6 +52897,10 @@
   },
   {
     "text": "मान अनुपलब्ध है",
+    "valid": true
+  },
+  {
+    "text": "मान का प्रारूप या तिथि जाँचें।",
     "valid": true
   },
   {
@@ -52916,6 +53444,10 @@
     "valid": true
   },
   {
+    "text": "मुख्य भाषा का कोड",
+    "valid": true
+  },
+  {
     "text": "मुख्य मॉड्यूल हमेशा चालू रहते हैं। आपकी योजना के वैकल्पिक मॉड्यूल बंद किए जा सकते हैं; बंद मॉड्यूल सभी के मेनू से हट जाते हैं।",
     "valid": true
   },
@@ -53200,7 +53732,27 @@
     "valid": true
   },
   {
+    "text": "मैंने जाँच लिया है कि यह अलग वयस्क है",
+    "valid": true
+  },
+  {
     "text": "मैंने लिख लिया",
+    "valid": true
+  },
+  {
+    "text": "मैंने विद्यार्थी और बदलाव की जाँच की है।",
+    "valid": true
+  },
+  {
+    "text": "मैंने विद्यार्थी की जाँच की है और सभी सक्रिय कक्षाओं में नामांकन समाप्त करूँगा।",
+    "valid": true
+  },
+  {
+    "text": "मैंने विद्यार्थी, कक्षा, दस्तावेज़ और आरंभ तिथि की जाँच की है।",
+    "valid": true
+  },
+  {
+    "text": "मैंने संबंधित बिलों की जाँच की है और यह स्थान खाली करने की पुष्टि करता हूँ।",
     "valid": true
   },
   {
@@ -53797,6 +54349,10 @@
   },
   {
     "text": "यह फ़ोटो तैयार नहीं हो सकी।",
+    "valid": true
+  },
+  {
+    "text": "यह फ़ोन या ईमेल दर्ज है। ऊपर व्यक्ति चुनें या पुष्टि करें कि यह अलग वयस्क है।",
     "valid": true
   },
   {
@@ -54596,6 +55152,10 @@
     "valid": true
   },
   {
+    "text": "राज्य या क्षेत्र",
+    "valid": true
+  },
+  {
     "text": "राज्य, प्रांत या अमीरात",
     "valid": true
   },
@@ -54673,6 +55233,10 @@
   },
   {
     "text": "रिकॉर्ड सहेजा नहीं जा सका। फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "रिकॉर्ड सहेजे बिना जाँचने के लिए पंजीकृत फ़ाइल अपलोड करें। एक शीट, शीर्षक पंक्ति और पाठ में ISO तिथियाँ रखें। सीमा 1.5 MB और 1,000 पंक्तियाँ।",
     "valid": true
   },
   {
@@ -54888,6 +55452,10 @@
     "valid": true
   },
   {
+    "text": "रिश्ता",
+    "valid": true
+  },
+  {
     "text": "रिसाव",
     "valid": true
   },
@@ -55009,6 +55577,10 @@
   },
   {
     "text": "रोजगार स्थिति बदलें",
+    "valid": true
+  },
+  {
+    "text": "रोज़गार प्रकार",
     "valid": true
   },
   {
@@ -55252,6 +55824,14 @@
     "valid": true
   },
   {
+    "text": "ले जाने का अधिकार",
+    "valid": true
+  },
+  {
+    "text": "ले जाने का कार्ड",
+    "valid": true
+  },
+  {
     "text": "ले जाने की अनुमति",
     "valid": true
   },
@@ -55260,7 +55840,19 @@
     "valid": true
   },
   {
+    "text": "ले जाने के कार्ड छापें",
+    "valid": true
+  },
+  {
     "text": "ले जाने वाला",
+    "valid": true
+  },
+  {
+    "text": "ले जाने वाला व्यक्ति",
+    "valid": true
+  },
+  {
+    "text": "ले जाने वाला व्यक्ति जोड़ें",
     "valid": true
   },
   {
@@ -55468,6 +56060,10 @@
     "valid": true
   },
   {
+    "text": "वयस्क चुनें",
+    "valid": true
+  },
+  {
     "text": "वयस्क भाई-बहन",
     "valid": true
   },
@@ -55497,6 +56093,10 @@
   },
   {
     "text": "वर्तमान उधार",
+    "valid": true
+  },
+  {
+    "text": "वर्तमान कक्षा",
     "valid": true
   },
   {
@@ -55932,6 +56532,10 @@
     "valid": true
   },
   {
+    "text": "विद्यार्थी का नामांकन करें",
+    "valid": true
+  },
+  {
     "text": "विद्यार्थी चुनें",
     "valid": true
   },
@@ -55945,6 +56549,10 @@
   },
   {
     "text": "विद्यार्थी रिकॉर्ड",
+    "valid": true
+  },
+  {
+    "text": "विद्यार्थी संख्या",
     "valid": true
   },
   {
@@ -56097,6 +56705,10 @@
   },
   {
     "text": "विषय का प्रकार: {entity}",
+    "valid": true
+  },
+  {
+    "text": "विषय कोड",
     "valid": true
   },
   {
@@ -57612,6 +58224,10 @@
     "valid": true
   },
   {
+    "text": "संपर्क क्रम (1–10)",
+    "valid": true
+  },
+  {
     "text": "संपर्क नहीं",
     "valid": true
   },
@@ -57641,6 +58257,10 @@
   },
   {
     "text": "संपर्क व्यक्ति: {name}",
+    "valid": true
+  },
+  {
+    "text": "संपर्क सूची छापें",
     "valid": true
   },
   {
@@ -58105,6 +58725,10 @@
   },
   {
     "text": "सत्यापित करें",
+    "valid": true
+  },
+  {
+    "text": "सत्यापित कानूनी प्रमाण",
     "valid": true
   },
   {
@@ -58768,6 +59392,10 @@
     "valid": true
   },
   {
+    "text": "समाप्त प्रस्ताव बंद करें",
+    "valid": true
+  },
+  {
     "text": "समाप्त हो गया",
     "valid": true
   },
@@ -59324,6 +59952,14 @@
     "valid": true
   },
   {
+    "text": "सहेज नहीं सके। अपना अधिकार जाँचकर फिर प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "सहेज नहीं सके। आवेदन, तिथियाँ और अधिकार जाँचें।",
+    "valid": true
+  },
+  {
     "text": "सहेजने के लिए इंटरनेट से जुड़ें",
     "valid": true
   },
@@ -59349,6 +59985,10 @@
   },
   {
     "text": "सहेजने से पहले नीचे की हर विफल रंग जोड़ी ठीक करें या सुझाव का उपयोग करें।",
+    "valid": true
+  },
+  {
+    "text": "सहेजने से पहले मौजूदा तिथियाँ, संपर्क और अदालती प्रतिबंध जाँचें।",
     "valid": true
   },
   {
@@ -60240,6 +60880,10 @@
     "valid": true
   },
   {
+    "text": "सौंपने से पहले पहचान और वर्तमान अनुमति जाँचें। केवल यह कार्ड पर्याप्त नहीं है।",
+    "valid": true
+  },
+  {
     "text": "सौंपा गया",
     "valid": true
   },
@@ -60565,6 +61209,10 @@
   },
   {
     "text": "स्थान दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "स्थान रद्द करें",
     "valid": true
   },
   {
@@ -60996,6 +61644,10 @@
     "valid": true
   },
   {
+    "text": "स्वीकृति दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "स्वीकृति से पहले गंभीर AI संकेतों का निपटारा करें",
     "valid": true
   },
@@ -61069,6 +61721,10 @@
   },
   {
     "text": "हर {day} {time} बजे",
+    "valid": true
+  },
+  {
+    "text": "हर आवश्यक फ़ील्ड एक बार मिलाएँ और अनावश्यक कॉलम छोड़ें।",
     "valid": true
   },
   {
@@ -61545,6 +62201,14 @@
   },
   {
     "text": "அசிஸ்டிடம் கேளுங்கள்",
+    "valid": true
+  },
+  {
+    "text": "அச்சிட முடியவில்லை. அனுமதியைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "அச்சிடத் தகுந்த தற்போதைய பதிவுகள் இல்லை.",
     "valid": true
   },
   {
@@ -63132,6 +63796,10 @@
     "valid": true
   },
   {
+    "text": "அழைத்துச் செல்பவரைச் சேர்",
+    "valid": true
+  },
+  {
     "text": "அழைத்துச் செல்பவரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -63153,6 +63821,18 @@
   },
   {
     "text": "அழைத்துச் செல்லத் தடை",
+    "valid": true
+  },
+  {
+    "text": "அழைத்துச் செல்லும் அட்டை",
+    "valid": true
+  },
+  {
+    "text": "அழைத்துச் செல்லும் அட்டைகளை அச்சிடவும்",
+    "valid": true
+  },
+  {
+    "text": "அழைத்துச் செல்லும் உரிமை",
     "valid": true
   },
   {
@@ -63201,6 +63881,14 @@
   },
   {
     "text": "அவசரத் திட்டம் கோப்பில் உள்ளது",
+    "valid": true
+  },
+  {
+    "text": "அவசரத் தொடர்பு இல்லை",
+    "valid": true
+  },
+  {
+    "text": "அவசரத் தொடர்புகள்",
     "valid": true
   },
   {
@@ -64052,6 +64740,10 @@
     "valid": true
   },
   {
+    "text": "இடத்தை ரத்து செய்க",
+    "valid": true
+  },
+  {
     "text": "இடமாற்றம்",
     "valid": true
   },
@@ -64073,6 +64765,10 @@
   },
   {
     "text": "இடம் பதிவு செய்யப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "இடம் வழங்கு",
     "valid": true
   },
   {
@@ -65988,6 +66684,10 @@
     "valid": true
   },
   {
+    "text": "இந்தத் தொலைபேசி அல்லது மின்னஞ்சல் ஏற்கெனவே உள்ளது. மேலே நபரைத் தேர்ந்தெடுக்கவும் அல்லது இவர் வேறு நபர் என்பதை உறுதிப்படுத்தவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பகுதிக்கான உரையை உள்ளிடவும்",
     "valid": true
   },
@@ -66200,6 +66900,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பாடத்திட்டத்துக்கும் ஆண்டுக்கும் வகுப்பு இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பாடநெறி இடத்தின் அலகுகளும் உள்ளடக்கங்களும் இங்கே தோன்றும்.",
     "valid": true
   },
@@ -66264,6 +66968,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பெயரும் பிறந்த தேதியும் ஏற்கெனவே உள்ளன. பதிவைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பொருத்தத்தை ஏற்கவா?",
     "valid": true
   },
@@ -66273,6 +66981,10 @@
   },
   {
     "text": "இந்தப் பொருள் ஏற்கெனவே எண்ணப்பட்டது அல்லது எண்ணிக்கையின் நிலை மாறிவிட்டது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பொறுப்புக்கு நடப்புச் சுயவிவரமும் பதிவு செய்த மின்னஞ்சலும் உள்ளவரைத் தேர்ந்தெடுக்கவும். நிறுவனம் செயல்பாட்டில் இருக்க வேண்டும்.",
     "valid": true
   },
   {
@@ -67008,6 +67720,10 @@
     "valid": true
   },
   {
+    "text": "இரு எழுத்து நாட்டுக் குறியீடு",
+    "valid": true
+  },
+  {
     "text": "இரு மாற்றங்களும் இணைக்கப்பட்டன.",
     "valid": true
   },
@@ -67137,10 +67853,6 @@
   },
   {
     "text": "இறக்குமதிப் பணிகள், நெடுவரிசை இணைப்புகள் மற்றும் சரிபார்ப்புகளைப் பார்க்கவும் அல்லது புதிய கோப்பைப் பதிவு செய்யவும்.",
-    "valid": true
-  },
-  {
-    "text": "இறக்குமதிப் பணியைத் தொடங்க CSV அல்லது Excel கோப்பைப் பதிவு செய்யவும். பதிவின் வகை, கோப்பின் பெயர் மற்றும் வடிவம் மட்டுமே அனுப்பப்படும் — பாகுபடுத்தல் சேவையகத்தில் இயங்குவதால் கோப்பின் உள்ளடக்கம் உங்கள் சாதனத்திலேயே இருக்கும்.",
     "valid": true
   },
   {
@@ -67317,6 +68029,10 @@
   },
   {
     "text": "இவருக்கு ஏற்கனவே பணியாளர் பதிவு உள்ளது.",
+    "valid": true
+  },
+  {
+    "text": "இவர் வேறு நபர் என்பதைச் சரிபார்த்தேன்",
     "valid": true
   },
   {
@@ -68281,6 +68997,10 @@
   },
   {
     "text": "உரையை எழுது",
+    "valid": true
+  },
+  {
+    "text": "உறவு",
     "valid": true
   },
   {
@@ -69316,6 +70036,10 @@
     "valid": true
   },
   {
+    "text": "ஏற்பைப் பதிவு செய்",
+    "valid": true
+  },
+  {
     "text": "ஏற்றுகிறது…",
     "valid": true
   },
@@ -69509,6 +70233,10 @@
   },
   {
     "text": "ஒப்படைக்கப்பட்டது: {time}",
+    "valid": true
+  },
+  {
+    "text": "ஒப்படைப்பதற்கு முன் அடையாளத்தையும் தற்போதைய அனுமதியையும் சரிபார்க்கவும். இந்த அட்டை மட்டும் போதாது.",
     "valid": true
   },
   {
@@ -70128,6 +70856,10 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு தேவையான புலத்தையும் ஒருமுறை பொருத்தி மற்ற நிரல்களைத் தவிர்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு நிறுத்தத்திற்கும் பெயர் மற்றும் HH:MM நேரத்தை உள்ளிடவும்",
     "valid": true
   },
@@ -70349,6 +71081,10 @@
   },
   {
     "text": "கடைசி நாள்",
+    "valid": true
+  },
+  {
+    "text": "கடைசி நாள் (உட்பட)",
     "valid": true
   },
   {
@@ -71532,6 +72268,10 @@
     "valid": true
   },
   {
+    "text": "காத்திருப்புப் பட்டியலில் சேர்",
+    "valid": true
+  },
+  {
     "text": "காத்திருப்புப் பட்டியலில் வை",
     "valid": true
   },
@@ -71824,6 +72564,10 @@
     "valid": true
   },
   {
+    "text": "காலாவதியான சலுகையை மூடு",
+    "valid": true
+  },
+  {
     "text": "காலாவதியானதாகக் குறி",
     "valid": true
   },
@@ -72036,11 +72780,19 @@
     "valid": true
   },
   {
+    "text": "குடும்பத்தைச் சேர்",
+    "valid": true
+  },
+  {
     "text": "குடும்பப் பதிவுகளை நிர்வகி",
     "valid": true
   },
   {
     "text": "குடும்பப் பதிவுகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "குடும்பப் பெயர்",
     "valid": true
   },
   {
@@ -72916,6 +73668,14 @@
     "valid": true
   },
   {
+    "text": "கோப்பின் பெயர், வடிவம், தலைப்புகளைச் சரிபார்க்கவும் அல்லது பதிவு செய்தவரிடம் கேட்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "கோப்பில் அடையாள எண் மீண்டும் வருகிறது.",
+    "valid": true
+  },
+  {
     "text": "கோப்பில் விசா பதிவுகள் இல்லை",
     "valid": true
   },
@@ -73000,6 +73760,10 @@
     "valid": true
   },
   {
+    "text": "கோப்பைச் சரிபார்க்கவும்",
+    "valid": true
+  },
+  {
     "text": "கோப்பைத் திற",
     "valid": true
   },
@@ -73009,6 +73773,10 @@
   },
   {
     "text": "கோப்பைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "கோப்பைப் பதிவு செய்து, வரிகளைச் சரிபார்க்கப் பணியைத் திறக்கவும்.",
     "valid": true
   },
   {
@@ -73480,6 +74248,10 @@
     "valid": true
   },
   {
+    "text": "சரிபார்க்கப்பட்ட சட்டச் சான்று",
+    "valid": true
+  },
+  {
     "text": "சரிபார்க்கப்பட்டதாகக் குறி",
     "valid": true
   },
@@ -73701,6 +74473,10 @@
   },
   {
     "text": "சலுகைக் காலம்",
+    "valid": true
+  },
+  {
+    "text": "சலுகையின் கடைசி நாள்",
     "valid": true
   },
   {
@@ -73949,6 +74725,10 @@
   },
   {
     "text": "சிறிது",
+    "valid": true
+  },
+  {
+    "text": "சிறிய அலகில் தொகை",
     "valid": true
   },
   {
@@ -74748,11 +75528,19 @@
     "valid": true
   },
   {
+    "text": "சேமிக்க முடியவில்லை. அணுகலைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
     "valid": true
   },
   {
     "text": "சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "சேமிக்க முடியவில்லை. விண்ணப்பம், தேதிகள் மற்றும் அனுமதிகளைச் சரிபார்க்கவும்.",
     "valid": true
   },
   {
@@ -74805,6 +75593,10 @@
   },
   {
     "text": "சேமிக்கும் முன் சொற்களை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "சேமிக்கும் முன் தேதிகள், தொடர்புகள் மற்றும் நீதிமன்றத் தடைகளைச் சரிபார்க்கவும்.",
     "valid": true
   },
   {
@@ -74864,6 +75656,10 @@
     "valid": true
   },
   {
+    "text": "சேர்க்கை தேதி",
+    "valid": true
+  },
+  {
     "text": "சேர்க்கை புதுப்பிக்கப்பட்டது",
     "valid": true
   },
@@ -74881,6 +75677,10 @@
   },
   {
     "text": "சேர்க்கை விசாரணையை அனுப்பவும். சேர்க்கைக் குழு உங்களைத் தொடர்புகொள்ளத் தொலைபேசி எண்ணையோ மின்னஞ்சல் முகவரியையோ உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "சேர்க்கைகளுக்கும் நடப்புச் சலுகைகளுக்கும் பிறகு இடம் இல்லை.",
     "valid": true
   },
   {
@@ -75400,6 +76200,10 @@
     "valid": true
   },
   {
+    "text": "தடையை நீக்கு",
+    "valid": true
+  },
+  {
     "text": "தடையை முடி",
     "valid": true
   },
@@ -75709,6 +76513,10 @@
   },
   {
     "text": "தற்போதைய மருந்து எதுவும் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "தற்போதைய வகுப்பு",
     "valid": true
   },
   {
@@ -76640,6 +77448,10 @@
     "valid": true
   },
   {
+    "text": "தெரு முகவரி",
+    "valid": true
+  },
+  {
     "text": "தேசிய அடையாள அட்டை",
     "valid": true
   },
@@ -76701,6 +77513,10 @@
   },
   {
     "text": "தேதி: {date}",
+    "valid": true
+  },
+  {
+    "text": "தேதிகளையும் வரிசை எண்ணையும் சரிபார்த்து பதிவை மீண்டும் திறக்கவும்.",
     "valid": true
   },
   {
@@ -76996,11 +77812,23 @@
     "valid": true
   },
   {
+    "text": "தேவையான புலங்கள்",
+    "valid": true
+  },
+  {
+    "text": "தேவையான புலங்கள், தேதிகள் மற்றும் தொடர்பு விவரங்களைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "தேவையான மணிநேரம்",
     "valid": true
   },
   {
     "text": "தேவையான மணிநேரம்: {hours}",
+    "valid": true
+  },
+  {
+    "text": "தேவையான மதிப்பு இல்லை.",
     "valid": true
   },
   {
@@ -77368,6 +78196,10 @@
     "valid": true
   },
   {
+    "text": "தொடர்பு வரிசை (1–10)",
+    "valid": true
+  },
+  {
     "text": "தொடர்பு விவரங்கள்",
     "valid": true
   },
@@ -77396,6 +78228,10 @@
     "valid": true
   },
   {
+    "text": "தொடர்புடைய கட்டணப் பட்டியல்களைச் சரிபார்த்தேன். இந்த இடத்தை விடுவிக்க ஒப்புக்கொள்கிறேன்.",
+    "valid": true
+  },
+  {
     "text": "தொடர்புடைய நிறுவனங்கள்: {names}",
     "valid": true
   },
@@ -77405,6 +78241,10 @@
   },
   {
     "text": "தொடர்புடைய மாணவர்கள்",
+    "valid": true
+  },
+  {
+    "text": "தொடர்புப் பட்டியலை அச்சிடவும்",
     "valid": true
   },
   {
@@ -77860,6 +78700,10 @@
     "valid": true
   },
   {
+    "text": "நாட்டுக் குறியீட்டுடன் தொலைபேசி",
+    "valid": true
+  },
+  {
     "text": "நாட்டுக் குறியீட்டுடன் தொலைபேசி (+91…)",
     "valid": true
   },
@@ -78233,6 +79077,10 @@
   },
   {
     "text": "நிரல் உருப்படிகள், வரிக்கு ஒன்று",
+    "valid": true
+  },
+  {
+    "text": "நிரல்களைப் பொருத்தவும்",
     "valid": true
   },
   {
@@ -80272,6 +81120,10 @@
     "valid": true
   },
   {
+    "text": "பணியாளர் மின்னஞ்சல்",
+    "valid": true
+  },
+  {
     "text": "பணியாளர் முகப்பு",
     "valid": true
   },
@@ -80612,6 +81464,10 @@
     "valid": true
   },
   {
+    "text": "பதிவில் உள்ள நபர்",
+    "valid": true
+  },
+  {
     "text": "பதிவு",
     "valid": true
   },
@@ -80717,6 +81573,10 @@
   },
   {
     "text": "பதிவு விவரம்",
+    "valid": true
+  },
+  {
+    "text": "பதிவுகளைச் சேமிக்காமல் சரிபார்க்க பதிவு செய்த கோப்பைப் பதிவேற்றவும். ஒரு தாள், தலைப்பு வரி, உரை வடிவ ISO தேதிகளைப் பயன்படுத்தவும். வரம்பு 1.5 MB மற்றும் 1,000 வரிகள்.",
     "valid": true
   },
   {
@@ -81572,6 +82432,10 @@
     "valid": true
   },
   {
+    "text": "பாடக் குறியீடு",
+    "valid": true
+  },
+  {
     "text": "பாடங்களின் தரநிலைகளையும் குறிப்புகளையும் காண மதிப்பெண் அறிக்கையைத் திறக்கவும்.",
     "valid": true
   },
@@ -81649,6 +82513,10 @@
   },
   {
     "text": "பாடத்திட்ட தலைப்புகள், கற்றல் விளைவுகள் மற்றும் நேர அளவு கொண்ட செயல்பாடுகளுடன் பாடத் திட்ட வரைவை உருவாக்குங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "பாடத்திட்டக் குறியீடு",
     "valid": true
   },
   {
@@ -81916,6 +82784,10 @@
     "valid": true
   },
   {
+    "text": "பாதுகாவலரைச் சேர்",
+    "valid": true
+  },
+  {
     "text": "பாதுகாவலர்",
     "valid": true
   },
@@ -82117,6 +82989,10 @@
   },
   {
     "text": "பின்னர் இருப்பு: {amount}",
+    "valid": true
+  },
+  {
+    "text": "பின்னர் தொடங்கும்",
     "valid": true
   },
   {
@@ -82505,6 +83381,10 @@
   },
   {
     "text": "புதிய வகுப்புகளுக்கு இதை வழங்காமல் இருக்க இந்தக் குறியை நீக்கவும். பழைய பதிவுகள் அப்படியே இருக்கும்.",
+    "valid": true
+  },
+  {
+    "text": "புதிய வயது வந்தவர்",
     "valid": true
   },
   {
@@ -82968,6 +83848,10 @@
     "valid": true
   },
   {
+    "text": "பொருத்தமான வகுப்பு இல்லை.",
+    "valid": true
+  },
+  {
     "text": "பொருத்திய புலங்கள்",
     "valid": true
   },
@@ -83081,6 +83965,10 @@
   },
   {
     "text": "பொறுப்பு",
+    "valid": true
+  },
+  {
+    "text": "பொறுப்பு, நடப்பு உறவுகள், மின்னஞ்சல், கணக்கு நிலை மற்றும் நிறுவன அணுகலைச் சரிபார்க்கவும்.",
     "valid": true
   },
   {
@@ -83261,6 +84149,10 @@
   },
   {
     "text": "மதிப்பிடல் நடைபெறுகிறது",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பின் வடிவம் அல்லது தேதியைச் சரிபார்க்கவும்.",
     "valid": true
   },
   {
@@ -83708,6 +84600,10 @@
     "valid": true
   },
   {
+    "text": "மறுப்பைப் பதிவு செய்",
+    "valid": true
+  },
+  {
     "text": "மறுமணப் பெற்றோர்",
     "valid": true
   },
@@ -83816,11 +84712,23 @@
     "valid": true
   },
   {
+    "text": "மாணவரை மீண்டும் சேர்க்கவும்",
+    "valid": true
+  },
+  {
     "text": "மாணவரை யார் அழைத்துச் சென்றார் மற்றும் பணியாளர்கள் எவ்வாறு உறுதிப்படுத்தினர் என்பதைப் பதிவு செய்யவும்.",
     "valid": true
   },
   {
+    "text": "மாணவரைச் சரிபார்த்தேன். அனைத்து நடப்பு வகுப்புச் சேர்க்கைகளையும் முடிக்கிறேன்.",
+    "valid": true
+  },
+  {
     "text": "மாணவரைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "மாணவரைச் சேர்க்கவும்",
     "valid": true
   },
   {
@@ -83833,6 +84741,10 @@
   },
   {
     "text": "மாணவரைப் பரிந்துரை",
+    "valid": true
+  },
+  {
+    "text": "மாணவரையும் மாற்றத்தையும் சரிபார்த்தேன்.",
     "valid": true
   },
   {
@@ -83856,6 +84768,10 @@
     "valid": true
   },
   {
+    "text": "மாணவர் எண்",
+    "valid": true
+  },
+  {
     "text": "மாணவர் எதைப் புதுப்பிக்க வேண்டும் என்பதை அறியக் கருத்தை எழுதவும்.",
     "valid": true
   },
@@ -83869,6 +84785,10 @@
   },
   {
     "text": "மாணவர் சேர்க்கை",
+    "valid": true
+  },
+  {
+    "text": "மாணவர் சேர்க்கையை முடிக்கவும்",
     "valid": true
   },
   {
@@ -83905,6 +84825,10 @@
   },
   {
     "text": "மாணவர், உள்ளே செல்லும்போது",
+    "valid": true
+  },
+  {
+    "text": "மாணவர், வகுப்பு, ஆவணங்கள் மற்றும் தொடக்க தேதியைச் சரிபார்த்தேன்.",
     "valid": true
   },
   {
@@ -83981,6 +84905,10 @@
   },
   {
     "text": "மாநாட்டுக் கட்டுரை",
+    "valid": true
+  },
+  {
+    "text": "மாநிலம் அல்லது பகுதி",
     "valid": true
   },
   {
@@ -84908,6 +85836,10 @@
     "valid": true
   },
   {
+    "text": "முதன்மை மொழிக் குறியீடு",
+    "valid": true
+  },
+  {
     "text": "முதன்மை வழிசெலுத்தல்",
     "valid": true
   },
@@ -84968,6 +85900,10 @@
     "valid": true
   },
   {
+    "text": "முதலில் விசாரணையைச் சேர்க்கவும். நேரில் வருவோருக்கு நேரடி வருகையைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "முதல்",
     "valid": true
   },
@@ -85001,6 +85937,10 @@
   },
   {
     "text": "முதல் வருகை: {time}",
+    "valid": true
+  },
+  {
+    "text": "முதல் விண்ணப்பப் படிவத்திற்குப் பெயரிடவும்",
     "valid": true
   },
   {
@@ -85924,6 +86864,10 @@
     "valid": true
   },
   {
+    "text": "வகுப்புகளுக்கு இந்த மாதிரியைப் பயன்படுத்தவும்.",
+    "valid": true
+  },
+  {
     "text": "வகுப்புகள்",
     "valid": true
   },
@@ -85937,6 +86881,10 @@
   },
   {
     "text": "வகுப்புகள்: {grades}",
+    "valid": true
+  },
+  {
+    "text": "வகுப்புக் குறியீடு",
     "valid": true
   },
   {
@@ -86004,6 +86952,10 @@
     "valid": true
   },
   {
+    "text": "வகுப்புப் பெயர்",
+    "valid": true
+  },
+  {
     "text": "வகுப்புப் பொறுப்பிலிருந்து விலக்கு பெற்ற பணியாளர்கள்",
     "valid": true
   },
@@ -86017,6 +86969,10 @@
   },
   {
     "text": "வகுப்புப் பொறுப்புத் தேதியைத் தேர்ந்தெடுங்கள்",
+    "valid": true
+  },
+  {
+    "text": "வகுப்பை மாற்றவும்",
     "valid": true
   },
   {
@@ -86184,6 +87140,10 @@
     "valid": true
   },
   {
+    "text": "வயது வந்தவரைத் தேர்ந்தெடு",
+    "valid": true
+  },
+  {
     "text": "வயதுப் பிரிவு (விருப்பத்திற்குரியது)",
     "valid": true
   },
@@ -86301,6 +87261,10 @@
   },
   {
     "text": "வரி: {amount}",
+    "valid": true
+  },
+  {
+    "text": "வரிகளைச் சரிபார்க்கவும்",
     "valid": true
   },
   {
@@ -87752,6 +88716,10 @@
     "valid": true
   },
   {
+    "text": "விசாரணையைத் தேர்ந்தெடு",
+    "valid": true
+  },
+  {
     "text": "விசாலமானது",
     "valid": true
   },
@@ -87880,6 +88848,14 @@
     "valid": true
   },
   {
+    "text": "விடுப்பை முடிக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "விடுப்பைத் தொடங்கவும்",
+    "valid": true
+  },
+  {
     "text": "விடுமுறை",
     "valid": true
   },
@@ -87897,6 +88873,10 @@
   },
   {
     "text": "விடுமுறையைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்ப எண்",
     "valid": true
   },
   {
@@ -87961,6 +88941,10 @@
   },
   {
     "text": "விண்ணப்பத்திற்கு ஒப்புதல் அளிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "விண்ணப்பத்தை உருவாக்கு",
     "valid": true
   },
   {
@@ -88644,6 +89628,10 @@
     "valid": true
   },
   {
+    "text": "வெளியிடப்பட்ட விண்ணப்பப் படிவம்",
+    "valid": true
+  },
+  {
     "text": "வெளியிடப்பட்டது",
     "valid": true
   },
@@ -88801,6 +89789,10 @@
   },
   {
     "text": "வேறொரு விலைப்புள்ளியைத் தேர்வுசெய்யவும்",
+    "valid": true
+  },
+  {
+    "text": "வேலை வகை",
     "valid": true
   },
   {

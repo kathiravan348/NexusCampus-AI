@@ -1,18 +1,50 @@
-"""Guarded M09 import job endpoints (no parsing or importing yet)."""
+"""Guarded M09 import job endpoints."""
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Request, Response
+from pydantic import ValidationError
 
+from nexus.core.errors import ApiError
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
-from nexus.modules.m09.schemas import ColumnMappingOut, ImportJobIn, ImportJobOut, ImportRowIssueOut
+from nexus.modules.m09.preview import preview
+from nexus.modules.m09.schemas import (
+    ColumnMappingOut,
+    ImportJobIn,
+    ImportJobOut,
+    ImportRowIssueOut,
+    PreviewIn,
+    PreviewOut,
+)
 from nexus.modules.m09.service import create_import_job, issue_page, job_page, mapping_page, parse_input, staff_profile
 
 router = APIRouter(prefix="/api/v1", tags=["m09 imports"])
 Reader = Annotated[Authorized, Depends(require("m09.import.read", "M09"), scope="function")]
 Manager = Annotated[Authorized, Depends(require("m09.import.manage", "M09"), scope="function")]
 Paging = Annotated[PageQuery, Depends(page_query)]
+
+
+Staff = Annotated[Authorized, Depends(require("m09.import.manage", "M09", people_only=True), scope="function")]
+
+
+async def upload(request: Request) -> PreviewIn:
+    buf = bytearray()
+    async for chunk in request.stream():
+        if len(buf) + len(chunk) > 2100000:
+            raise ApiError(400, "invalid_request", "File too large")
+        buf.extend(chunk)
+    try:
+        return PreviewIn.model_validate_json(buf)
+    except ValidationError:
+        raise ApiError(400, "invalid_request", "Invalid upload") from None
+
+
+@router.post("/import-jobs/{job_id}/preview")
+async def check_job(auth: Staff, job_id: str, request: Request, response: Response) -> PreviewOut:
+    profile = await staff_profile(auth)
+    response.headers["Cache-Control"] = "private, no-store"
+    return await preview(auth, profile, job_id, await upload(request))
 
 
 @router.get("/import-jobs")

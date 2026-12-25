@@ -13,6 +13,33 @@ export const ImportEntitySchema = z.enum([
 ]);
 export type ImportEntity = z.infer<typeof ImportEntitySchema>;
 
+export const importFields: Record<ImportEntity, readonly string[]> = {
+  learner: [
+    "learnerNumber",
+    "legalName",
+    "dateOfBirth",
+    "admissionDate",
+    "phone?",
+    "email?",
+    "classCode?",
+  ],
+  guardian: ["learnerNumber", "legalName", "phone", "email?"],
+  staff: ["staffEmail", "employeeNumber", "employmentType", "startDate"],
+  enrolment: ["classCode", "className", "programCode", "academicYear", "capacity?"],
+  fee_balance: ["learnerNumber", "amountMinor", "currency"],
+  mark: ["learnerNumber", "subjectCode", "score"],
+};
+export const ImportPreviewInputSchema = z.strictObject({
+  content: z.string().min(1).max(2000000),
+  headers: z.array(z.string()).max(64).optional(),
+  targets: z.array(z.string().nullable()).max(64).optional(),
+});
+export type ImportPreviewInput = z.infer<typeof ImportPreviewInputSchema>;
+export const ImportPreviewSchema = z.strictObject({
+  headers: z.array(z.string().min(1).max(120)).min(1).max(64),
+  totalRows: z.int().positive(),
+  errorRows: z.int().nonnegative().nullable(),
+});
 export const ImportSourceFormatSchema = z.enum(["csv", "xlsx"]);
 export type ImportSourceFormat = z.infer<typeof ImportSourceFormatSchema>;
 
