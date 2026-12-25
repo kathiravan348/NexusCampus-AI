@@ -271,6 +271,11 @@ The **Accounting** menu item is available to staff with permission to see the in
 
 - Choose **Journal** to see entries in order of their posting date, newest first. Select an entry's reference to see which accounts it debited and credited.
 - To post a journal entry, choose **Post entry** in **Journal**. If you have more than one institution, select the one whose accounts you need. Enter the **Posting date**, **Reference** and **Currency**. Use **Add line** to include more accounts. Enter an amount in either the **Debit** or **Credit** column of each line using the currency's usual units. Use **Post** when the totals match. The date and currency default to your institution’s local date and currency. Only staff with permission to manage accounting can post an entry.
+- Staff who manage accounting for the whole institution set up the books, while online:
+  - **Add account** under **Accounts** needs an **Account code** of 3 to 10 digits, a **Name** and a **Type**. It can belong under another account of the same type. The type stays once the account is used.
+  - **Add financial year** under **Financial years** needs a **Name**, a **First day** and a **Last day**. Years must not overlap. Once a year exists, entries need a date in an open year.
+  - **Opening balances** records what each account holds on the first day, once per currency. Debit and credit must be equal. Correct them later with a journal entry.
+  - **Close year** works after the last day, once the next year exists and earlier years are closed. It shows income, expense, the result and the balances, and how many invoices and refunds are still open. Choose the equity **Account for the result**. The balances become the opening balances of the next year, or must equal the ones it has. You cannot undo this, and the closed year takes no more entries.
 - Choose **Budgets** to see each budget's status, currency, amounts by account, and total.
 - When offline, read your cached records and check **Last synced** for the last update. Posting requires a connection. The **Ask Assist** button appears when the institution's AI is enabled, your role permits it, and you have a connection.
 

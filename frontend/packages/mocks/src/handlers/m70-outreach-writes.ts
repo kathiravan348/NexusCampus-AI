@@ -11,6 +11,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, apiError, ofTenant } from "../context";
 import { mockDb } from "../db";
+import { mayBook } from "./m19Books";
 import { input, tenantRow, update } from "./m53-writes";
 import { writeM70, type Context } from "./m70-writes";
 import { newId } from "./write";
@@ -136,12 +137,18 @@ function refundEntry(ctx: Context) {
     booked.institutionId,
   );
   const { timeZone } = tenantRow(mockDb.institutions, ctx.tenantId, booked.institutionId).locale;
+  // "en-CA" writes a day as YYYY-MM-DD.
+  const days = new Intl.DateTimeFormat("en-CA", { timeZone });
+  // The refund of a year that is closed (NEX-808) belongs to the year that is open now.
+  const postedOn = [days.format(new Date(old.refundedAt)), days.format(new Date(ctx.now))].find(
+    (day) => mayBook(booked.institutionId, day),
+  );
+  if (!postedOn) throw new ApiFailure("conflict");
   const entry = input(JournalEntrySchema, {
     id: newId("je"),
     tenantId: ctx.tenantId,
     institutionId: booked.institutionId,
-    // "en-CA" writes a day as YYYY-MM-DD.
-    postedOn: new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date(old.refundedAt)),
+    postedOn,
     reference: `REFUND-${old.receiptNumber ?? old.id}`.slice(0, 60),
     currency: old.currency,
     lines: [

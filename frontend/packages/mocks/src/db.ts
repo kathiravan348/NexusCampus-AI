@@ -1,3 +1,4 @@
+import type { FinancialYear } from "@nexus/contracts";
 import * as F from "./fixtures";
 import { ALUMNI, ALUMNI_EVENTS, ENDOWMENT_FUNDS } from "./fixtures/alumni";
 import { APPEAL_DRAFTS, CAMPAIGNS, DONATIONS, DONOR_SEGMENTS } from "./fixtures/alumni-2";
@@ -169,6 +170,8 @@ function createDb() {
     ledgerAccounts: clone(F.LEDGER_ACCOUNTS),
     journalEntries: clone(F.JOURNAL_ENTRIES),
     budgets: clone(F.BUDGETS),
+    /** Empty: the demo shows how an accountant adds the first one (NEX-808). */
+    financialYears: [] as FinancialYear[],
     gradingSchemes: clone(F.GRADING_SCHEMES),
     assessments: clone(F.ASSESSMENTS),
     rubrics: clone(F.RUBRICS),

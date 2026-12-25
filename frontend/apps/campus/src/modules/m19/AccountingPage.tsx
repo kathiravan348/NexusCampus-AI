@@ -6,7 +6,9 @@ import {
   useEntitlements,
   useJournalEntries,
   useLedgerAccounts,
+  useFinancialYears,
   useMe,
+  useTenant,
 } from "@nexus/services";
 import { Button, EmptyState, Skeleton, Tabs } from "@nexus/ui-core";
 import { Sparkles } from "lucide-react";
@@ -18,6 +20,7 @@ import { AssistPanel } from "../m11/AssistPanel";
 import { AccountsTab } from "./AccountsTab";
 import { BudgetsTab } from "./BudgetsTab";
 import { JournalTab } from "./JournalTab";
+import { YearsTab } from "./YearsTab";
 
 export function AccountingPage() {
   const t = useText();
@@ -28,6 +31,8 @@ export function AccountingPage() {
   const accounts = useLedgerAccounts();
   const journal = useJournalEntries();
   const budgets = useBudgets();
+  const years = useFinancialYears();
+  const tenant = useTenant();
   const [assistOpen, setAssistOpen] = useState(false);
   const assistEnabled =
     online &&
@@ -35,7 +40,7 @@ export function AccountingPage() {
     !!entitlements.data?.items.some((x) => x.moduleId === "M11" && x.enabled);
   const aiSettings = useAiSettings(assistEnabled);
   const showAssist = assistEnabled && aiSettings.data?.enabled;
-  const queries = [me, journal, accounts, budgets];
+  const queries = [me, journal, accounts, budgets, years];
   const denied = queries.some(
     ({ error }) =>
       error instanceof ApiRequestError &&
@@ -75,6 +80,9 @@ export function AccountingPage() {
       </div>
     );
   }
+  const institutions = me.data.permissions.includes("m19.accounts.manage")
+    ? (tenant.data?.institutions ?? [])
+    : [];
   const accountMap = new Map(accounts.data.items.map((a) => [a.id, a]));
   return (
     <div className="space-y-4">
@@ -101,7 +109,13 @@ export function AccountingPage() {
           {
             value: "accounts",
             label: t("m19.page.accounts"),
-            content: <AccountsTab accounts={accounts.data.items} />,
+            content: (
+              <AccountsTab
+                accounts={accounts.data.items}
+                institutions={institutions}
+                online={online}
+              />
+            ),
           },
           {
             value: "journal",
@@ -111,6 +125,18 @@ export function AccountingPage() {
                 accounts={accountMap}
                 entries={journal.data.items}
                 canManage={me.data.permissions.includes("m19.accounts.manage")}
+                online={online}
+              />
+            ),
+          },
+          {
+            value: "years",
+            label: t("m19.years.title"),
+            content: (
+              <YearsTab
+                years={years.data?.items ?? []}
+                accounts={accounts.data.items}
+                institutions={institutions}
                 online={online}
               />
             ),

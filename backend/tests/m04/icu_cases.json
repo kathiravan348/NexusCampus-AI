@@ -716,11 +716,23 @@
     "valid": true
   },
   {
+    "text": "3 to 10 digits, free in this institution.",
+    "valid": true
+  },
+  {
     "text": "3 अक्षरों का मुद्रा कोड दर्ज करें",
     "valid": true
   },
   {
+    "text": "3 से 10 अंक, जो इस संस्थान में इस्तेमाल न हों।",
+    "valid": true
+  },
+  {
     "text": "3 எழுத்து நாணயக் குறியீட்டை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "3 முதல் 10 இலக்கங்கள், இந்த நிறுவனத்தில் பயன்படுத்தாதவை.",
     "valid": true
   },
   {
@@ -2016,6 +2028,14 @@
     "valid": true
   },
   {
+    "text": "Account code",
+    "valid": true
+  },
+  {
+    "text": "Account for the result",
+    "valid": true
+  },
+  {
     "text": "Account invitation",
     "valid": true
   },
@@ -2228,6 +2248,10 @@
     "valid": true
   },
   {
+    "text": "Add account",
+    "valid": true
+  },
+  {
     "text": "Add activity",
     "valid": true
   },
@@ -2257,6 +2281,10 @@
   },
   {
     "text": "Add another hazard",
+    "valid": true
+  },
+  {
+    "text": "Add asset, liability or equity accounts first.",
     "valid": true
   },
   {
@@ -2365,6 +2393,10 @@
   },
   {
     "text": "Add fee plan",
+    "valid": true
+  },
+  {
+    "text": "Add financial year",
     "valid": true
   },
   {
@@ -2565,6 +2597,10 @@
   },
   {
     "text": "Add team member",
+    "valid": true
+  },
+  {
+    "text": "Add the next year first. It starts the day after this one ends.",
     "valid": true
   },
   {
@@ -3224,6 +3260,10 @@
     "valid": true
   },
   {
+    "text": "An active equity account, for example Reserves.",
+    "valid": true
+  },
+  {
     "text": "An advisor reviews AI advice. It never registers a learner.",
     "valid": true
   },
@@ -3233,6 +3273,10 @@
   },
   {
     "text": "An earlier code stops working.",
+    "valid": true
+  },
+  {
+    "text": "An inactive account takes no new entries. Old entries keep it.",
     "valid": true
   },
   {
@@ -4469,6 +4513,10 @@
   },
   {
     "text": "Bell schedules",
+    "valid": true
+  },
+  {
+    "text": "Belongs under",
     "valid": true
   },
   {
@@ -5812,6 +5860,10 @@
     "valid": true
   },
   {
+    "text": "Choose a day after the first day, at most 550 days later.",
+    "valid": true
+  },
+  {
     "text": "Choose a day from the first day to the last day of the concession.",
     "valid": true
   },
@@ -6157,6 +6209,10 @@
   },
   {
     "text": "Choose an overall rating.",
+    "valid": true
+  },
+  {
+    "text": "Choose another account above. It must not lie under this one.",
     "valid": true
   },
   {
@@ -6520,6 +6576,10 @@
     "valid": true
   },
   {
+    "text": "Close the earlier year first.",
+    "valid": true
+  },
+  {
     "text": "Close this doubt? No more answers can be added.",
     "valid": true
   },
@@ -6541,6 +6601,14 @@
   },
   {
     "text": "Close visit",
+    "valid": true
+  },
+  {
+    "text": "Close year",
+    "valid": true
+  },
+  {
+    "text": "Close {name}",
     "valid": true
   },
   {
@@ -9216,6 +9284,10 @@
     "valid": true
   },
   {
+    "text": "Edit account",
+    "valid": true
+  },
+  {
     "text": "Edit allergy",
     "valid": true
   },
@@ -9265,6 +9337,10 @@
   },
   {
     "text": "Edit fee plan",
+    "valid": true
+  },
+  {
+    "text": "Edit financial year",
     "valid": true
   },
   {
@@ -10472,6 +10548,10 @@
     "valid": true
   },
   {
+    "text": "Enter an amount, for example 1200.50.",
+    "valid": true
+  },
+  {
     "text": "Enter an authority reference of at most 100 characters.",
     "valid": true
   },
@@ -10772,6 +10852,10 @@
     "valid": true
   },
   {
+    "text": "Enter what each account holds on the first day. You enter them once per currency; correct them later with a journal entry.",
+    "valid": true
+  },
+  {
     "text": "Enter what happened",
     "valid": true
   },
@@ -10825,6 +10909,10 @@
   },
   {
     "text": "Entries",
+    "valid": true
+  },
+  {
+    "text": "Entries can have any date until the first year is added.",
     "valid": true
   },
   {
@@ -11581,6 +11669,10 @@
   },
   {
     "text": "Finance fields",
+    "valid": true
+  },
+  {
+    "text": "Financial years",
     "valid": true
   },
   {
@@ -16656,6 +16748,10 @@
     "valid": true
   },
   {
+    "text": "No account above",
+    "valid": true
+  },
+  {
     "text": "No active boarders in this block.",
     "valid": true
   },
@@ -17201,6 +17297,10 @@
   },
   {
     "text": "No files attached to this item.",
+    "valid": true
+  },
+  {
+    "text": "No financial years yet",
     "valid": true
   },
   {
@@ -18792,6 +18892,10 @@
     "valid": true
   },
   {
+    "text": "Once a year exists, entries need a date in an open year.",
+    "valid": true
+  },
+  {
     "text": "One address per line, up to 5, such as https://www.example.org. Leave it empty to show the dashboard nowhere else.",
     "valid": true
   },
@@ -19117,6 +19221,18 @@
   },
   {
     "text": "Opened {time}",
+    "valid": true
+  },
+  {
+    "text": "Opening balances",
+    "valid": true
+  },
+  {
+    "text": "Opening balances for {name}",
+    "valid": true
+  },
+  {
+    "text": "Opening balances: {currencies}",
     "valid": true
   },
   {
@@ -25828,6 +25944,10 @@
     "valid": true
   },
   {
+    "text": "Still open under Fees: {invoices, plural, one {# invoice} other {# invoices}} and {refunds, plural, one {# refund} other {# refunds}}. You can close the year anyway.",
+    "valid": true
+  },
+  {
     "text": "Stock",
     "valid": true
   },
@@ -26872,6 +26992,10 @@
     "valid": true
   },
   {
+    "text": "The balances go to the next year, and no more entries can be made in this one. You cannot undo this.",
+    "valid": true
+  },
+  {
     "text": "The build did not work.",
     "valid": true
   },
@@ -26953,6 +27077,10 @@
   },
   {
     "text": "The data on it is encrypted.",
+    "valid": true
+  },
+  {
+    "text": "The dates stay once the year has opening balances or is closed.",
     "valid": true
   },
   {
@@ -27152,11 +27280,19 @@
     "valid": true
   },
   {
+    "text": "The next year already has opening balances. They must equal these.",
+    "valid": true
+  },
+  {
     "text": "The old one stops working at once. The other system needs the new one.",
     "valid": true
   },
   {
     "text": "The one before it counts again, or else the general one. A factor that a report uses cannot be removed.",
+    "valid": true
+  },
+  {
+    "text": "The opening balances of the next year differ from these totals.",
     "valid": true
   },
   {
@@ -27344,6 +27480,10 @@
     "valid": true
   },
   {
+    "text": "The type stays once the account has entries or accounts under it.",
+    "valid": true
+  },
+  {
     "text": "The version must be higher than the last one, and only one build per platform runs at a time. Nothing goes to a store by itself.",
     "valid": true
   },
@@ -27353,6 +27493,10 @@
   },
   {
     "text": "The webhook was made.",
+    "valid": true
+  },
+  {
+    "text": "The year could not be closed. Try again.",
     "valid": true
   },
   {
@@ -27384,6 +27528,10 @@
     "valid": true
   },
   {
+    "text": "There are new entries. Check the totals again.",
+    "valid": true
+  },
+  {
     "text": "There are no open invoices available for payment.",
     "valid": true
   },
@@ -27405,6 +27553,10 @@
   },
   {
     "text": "These dates overlap another academic year.",
+    "valid": true
+  },
+  {
+    "text": "These dates overlap another year or lie before a closed one.",
     "valid": true
   },
   {
@@ -27537,6 +27689,10 @@
   },
   {
     "text": "This dashboard has no reports that you may open.",
+    "valid": true
+  },
+  {
+    "text": "This date is not in an open financial year.",
     "valid": true
   },
   {
@@ -28040,11 +28196,19 @@
     "valid": true
   },
   {
+    "text": "This year already has opening balances in this currency.",
+    "valid": true
+  },
+  {
     "text": "This year has no class groups.",
     "valid": true
   },
   {
     "text": "This year has no teaching day. Check the terms, weekend days and holidays.",
+    "valid": true
+  },
+  {
+    "text": "This year has not ended yet. You can close it after its last day.",
     "valid": true
   },
   {
@@ -31636,6 +31800,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# entry in this year} other {# entries in this year}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# error} other {# errors}}",
     "valid": true
   },
@@ -32360,11 +32528,19 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {इस वर्ष में # प्रविष्टि} other {इस वर्ष में # प्रविष्टियाँ}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {ऑफ़लाइन · # लंबित} other {ऑफ़लाइन · # लंबित}}",
     "valid": true
   },
   {
     "text": "{count, plural, one {ஆஃப்லைன் · # நிலுவையில்} other {ஆஃப்லைன் · # நிலுவையில்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {இந்த ஆண்டில் # பதிவு} other {இந்த ஆண்டில் # பதிவுகள்}}",
     "valid": true
   },
   {
@@ -33748,6 +33924,10 @@
     "valid": true
   },
   {
+    "text": "{name} is closed",
+    "valid": true
+  },
+  {
     "text": "{name} is live",
     "valid": true
   },
@@ -33813,6 +33993,10 @@
   },
   {
     "text": "{name} के पृष्ठ",
+    "valid": true
+  },
+  {
+    "text": "{name} के प्रारंभिक शेष",
     "valid": true
   },
   {
@@ -33945,6 +34129,18 @@
   },
   {
     "text": "{name} प्रकाशित करें?",
+    "valid": true
+  },
+  {
+    "text": "{name} बंद करें",
+    "valid": true
+  },
+  {
+    "text": "{name} बंद हो गया",
+    "valid": true
+  },
+  {
+    "text": "{name} बदलें",
     "valid": true
   },
   {
@@ -34148,6 +34344,10 @@
     "valid": true
   },
   {
+    "text": "{name} முடிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "{name} முடிவு செய்தது · {time}",
     "valid": true
   },
@@ -34197,6 +34397,18 @@
   },
   {
     "text": "{name} — திருத்து",
+    "valid": true
+  },
+  {
+    "text": "{name}-ஐ முடி",
+    "valid": true
+  },
+  {
+    "text": "{name}-ஐத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "{name}-க்கான தொடக்க இருப்புகள்",
     "valid": true
   },
   {
@@ -35385,6 +35597,14 @@
   },
   {
     "text": "अगले वर्ष की कक्षा",
+    "valid": true
+  },
+  {
+    "text": "अगले वर्ष के प्रारंभिक शेष इन राशियों से अलग हैं।",
+    "valid": true
+  },
+  {
+    "text": "अगले वर्ष में प्रारंभिक शेष पहले से हैं। वे इनके बराबर होने चाहिए।",
     "valid": true
   },
   {
@@ -36804,6 +37024,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई वित्तीय वर्ष नहीं",
+    "valid": true
+  },
+  {
     "text": "अभी कोई विवरण नहीं है।",
     "valid": true
   },
@@ -37505,6 +37729,10 @@
   },
   {
     "text": "आकार: {size} बाइट",
+    "valid": true
+  },
+  {
+    "text": "आखिरी दिन",
     "valid": true
   },
   {
@@ -39456,6 +39684,10 @@
     "valid": true
   },
   {
+    "text": "इस वर्ष में इस मुद्रा के प्रारंभिक शेष पहले से हैं।",
+    "valid": true
+  },
+  {
     "text": "इस वर्ष में कोई कक्षा समूह नहीं है।",
     "valid": true
   },
@@ -40341,6 +40573,14 @@
   },
   {
     "text": "ऊपर करें",
+    "valid": true
+  },
+  {
+    "text": "ऊपर के लिए कोई दूसरा खाता चुनें। वह इसी खाते के अंतर्गत नहीं होना चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "ऊपर कोई खाता नहीं",
     "valid": true
   },
   {
@@ -42512,6 +42752,10 @@
     "valid": true
   },
   {
+    "text": "किसके अंतर्गत",
+    "valid": true
+  },
+  {
     "text": "किसके द्वारा शामिल",
     "valid": true
   },
@@ -43584,6 +43828,10 @@
     "valid": true
   },
   {
+    "text": "कोई सक्रिय पूँजी खाता, जैसे आरक्षित निधि।",
+    "valid": true
+  },
+  {
     "text": "कोई सक्रिय भंडार उपलब्ध नहीं है।",
     "valid": true
   },
@@ -44316,7 +44564,19 @@
     "valid": true
   },
   {
+    "text": "खाता कोड",
+    "valid": true
+  },
+  {
     "text": "खाता चुनें",
+    "valid": true
+  },
+  {
+    "text": "खाता जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "खाता बदलें",
     "valid": true
   },
   {
@@ -44337,6 +44597,10 @@
   },
   {
     "text": "खाते देखें और जर्नल प्रविष्टियाँ दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "खाते में प्रविष्टियाँ या उसके अंतर्गत खाते होने पर प्रकार नहीं बदलता।",
     "valid": true
   },
   {
@@ -47716,6 +47980,10 @@
     "valid": true
   },
   {
+    "text": "नई प्रविष्टियाँ आई हैं। कुल राशियाँ फिर से जाँचें।",
+    "valid": true
+  },
+  {
     "text": "नई प्राप्ति दर्ज करने के लिए प्राप्तियों का पूरा विवरण चाहिए।",
     "valid": true
   },
@@ -48408,6 +48676,10 @@
     "valid": true
   },
   {
+    "text": "निष्क्रिय खाते में नई प्रविष्टियाँ नहीं होतीं। पुरानी प्रविष्टियों में वह बना रहता है।",
+    "valid": true
+  },
+  {
     "text": "निष्क्रिय शामिल करें",
     "valid": true
   },
@@ -48849,6 +49121,10 @@
   },
   {
     "text": "परिणाम कब दिखेंगे",
+    "valid": true
+  },
+  {
+    "text": "परिणाम का खाता",
     "valid": true
   },
   {
@@ -49356,6 +49632,10 @@
     "valid": true
   },
   {
+    "text": "पहला वर्ष जुड़ने तक प्रविष्टियों की कोई भी तारीख हो सकती है।",
+    "valid": true
+  },
+  {
     "text": "पहला शैक्षणिक वर्ष बनाएँ",
     "valid": true
   },
@@ -49365,6 +49645,10 @@
   },
   {
     "text": "पहले {price}",
+    "valid": true
+  },
+  {
+    "text": "पहले अगला वर्ष जोड़ें। वह इस वर्ष के समाप्त होने के अगले दिन शुरू होता है।",
     "valid": true
   },
   {
@@ -49396,6 +49680,18 @@
     "valid": true
   },
   {
+    "text": "पहले दिन के बाद का दिन चुनें, अधिकतम 550 दिन बाद।",
+    "valid": true
+  },
+  {
+    "text": "पहले दिन हर खाते का शेष लिखें। हर मुद्रा के लिए यह एक बार होता है; बाद में सुधार जर्नल प्रविष्टि से करें।",
+    "valid": true
+  },
+  {
+    "text": "पहले पिछला वर्ष बंद करें।",
+    "valid": true
+  },
+  {
     "text": "पहले पूछताछ जोड़ें। आगंतुक के लिए वॉक-इन चुनें।",
     "valid": true
   },
@@ -49405,6 +49701,10 @@
   },
   {
     "text": "पहले लोड की गई सहायता की जानकारी ऑफ़लाइन उपलब्ध है।",
+    "valid": true
+  },
+  {
+    "text": "पहले संपत्ति, देयता या पूँजी खाते जोड़ें।",
     "valid": true
   },
   {
@@ -51669,6 +51969,18 @@
   },
   {
     "text": "प्रारंभिक वर्ष और प्री-स्कूल",
+    "valid": true
+  },
+  {
+    "text": "प्रारंभिक शेष",
+    "valid": true
+  },
+  {
+    "text": "प्रारंभिक शेष होने या वर्ष बंद होने पर तारीखें नहीं बदलतीं।",
+    "valid": true
+  },
+  {
+    "text": "प्रारंभिक शेष: {currencies}",
     "valid": true
   },
   {
@@ -55124,6 +55436,10 @@
     "valid": true
   },
   {
+    "text": "यह तारीख किसी खुले वित्तीय वर्ष में नहीं है।",
+    "valid": true
+  },
+  {
     "text": "यह तुरंत और हमेशा के लिए बंद हो जाएगा। फिर जोड़ने के लिए नया बनाएँ।",
     "valid": true
   },
@@ -55437,6 +55753,10 @@
   },
   {
     "text": "यह रिलीज़ वापस लें?",
+    "valid": true
+  },
+  {
+    "text": "यह वर्ष अभी समाप्त नहीं हुआ है। इसके आखिरी दिन के बाद आप इसे बंद कर सकते हैं।",
     "valid": true
   },
   {
@@ -55824,6 +56144,10 @@
     "valid": true
   },
   {
+    "text": "ये तारीखें किसी दूसरे वर्ष से टकराती हैं या किसी बंद वर्ष से पहले की हैं।",
+    "valid": true
+  },
+  {
     "text": "ये तारीखें किसी दूसरे शैक्षणिक वर्ष से टकराती हैं।",
     "valid": true
   },
@@ -56145,6 +56469,10 @@
   },
   {
     "text": "राशि चुने गए चालानों के शेष से अधिक है।",
+    "valid": true
+  },
+  {
+    "text": "राशि लिखें, जैसे 1200.50।",
     "valid": true
   },
   {
@@ -57144,6 +57472,18 @@
     "valid": true
   },
   {
+    "text": "वर्ष जुड़ने के बाद प्रविष्टियों की तारीख किसी खुले वर्ष में होनी चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "वर्ष बंद करें",
+    "valid": true
+  },
+  {
+    "text": "वर्ष बंद नहीं हो सका। फिर कोशिश करें।",
+    "valid": true
+  },
+  {
     "text": "वर्ष शुरू होता है",
     "valid": true
   },
@@ -57509,6 +57849,18 @@
   },
   {
     "text": "वित्तपोषण की समाप्ति तिथि",
+    "valid": true
+  },
+  {
+    "text": "वित्तीय वर्ष",
+    "valid": true
+  },
+  {
+    "text": "वित्तीय वर्ष जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "वित्तीय वर्ष बदलें",
     "valid": true
   },
   {
@@ -58808,6 +59160,10 @@
     "valid": true
   },
   {
+    "text": "शुल्क में अभी बाकी: {invoices, plural, one {# चालान} other {# चालान}} और {refunds, plural, one {# रिफ़ंड} other {# रिफ़ंड}}। फिर भी आप वर्ष बंद कर सकते हैं।",
+    "valid": true
+  },
+  {
     "text": "शुल्क में जोड़ा गया",
     "valid": true
   },
@@ -58877,6 +59233,10 @@
   },
   {
     "text": "शेष",
+    "valid": true
+  },
+  {
+    "text": "शेष अगले वर्ष में जाते हैं और इस वर्ष में और प्रविष्टियाँ नहीं हो सकतीं। इसे वापस नहीं लिया जा सकता।",
     "valid": true
   },
   {
@@ -63360,6 +63720,14 @@
     "valid": true
   },
   {
+    "text": "அடுத்த ஆண்டின் தொடக்க இருப்புகள் இந்த மொத்தங்களிலிருந்து வேறுபடுகின்றன.",
+    "valid": true
+  },
+  {
+    "text": "அடுத்த ஆண்டில் தொடக்க இருப்புகள் ஏற்கெனவே உள்ளன. அவை இவற்றுக்குச் சமமாக இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
     "text": "அடுத்த ஆண்டு வகுப்பு",
     "valid": true
   },
@@ -65380,6 +65748,18 @@
     "valid": true
   },
   {
+    "text": "ஆண்டை முடி",
+    "valid": true
+  },
+  {
+    "text": "ஆண்டை முடிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஆண்டைச் சேர்த்த பிறகு, பதிவுகளின் தேதி திறந்த ஆண்டில் இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
     "text": "ஆண்டைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -66668,11 +67048,19 @@
     "valid": true
   },
   {
+    "text": "இந்த ஆண்டில் இந்த நாணயத்துக்கான தொடக்க இருப்புகள் ஏற்கெனவே உள்ளன.",
+    "valid": true
+  },
+  {
     "text": "இந்த ஆண்டில் கற்பித்தல் நாள் இல்லை. பருவங்கள், வார இறுதி நாட்கள், விடுமுறைகளைச் சரிபார்க்கவும்.",
     "valid": true
   },
   {
     "text": "இந்த ஆண்டில் வகுப்புக் குழுக்கள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த ஆண்டு இன்னும் முடியவில்லை. அதன் கடைசி நாளுக்குப் பிறகு முடிக்கலாம்.",
     "valid": true
   },
   {
@@ -67864,11 +68252,19 @@
     "valid": true
   },
   {
+    "text": "இந்தத் தேதி திறந்த நிதியாண்டில் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தத் தேதி முதல் (விருப்பம்)",
     "valid": true
   },
   {
     "text": "இந்தத் தேதி வரை (விருப்பம்)",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தேதிகள் வேறு ஆண்டுடன் மோதுகின்றன அல்லது முடிக்கப்பட்ட ஆண்டுக்கு முன் உள்ளன.",
     "valid": true
   },
   {
@@ -68552,6 +68948,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் நிதியாண்டுகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் நிறுவவில்லை",
     "valid": true
   },
@@ -69037,6 +69437,10 @@
   },
   {
     "text": "இருப்பு: {amount}",
+    "valid": true
+  },
+  {
+    "text": "இருப்புகள் அடுத்த ஆண்டுக்குச் செல்லும்; இந்த ஆண்டில் மேலும் பதிவுகள் செய்ய முடியாது. இதைத் திரும்பப் பெற முடியாது.",
     "valid": true
   },
   {
@@ -70812,6 +71216,10 @@
     "valid": true
   },
   {
+    "text": "எதன் கீழ்",
+    "valid": true
+  },
+  {
     "text": "எதிரணி மதிப்பெண்",
     "valid": true
   },
@@ -72556,6 +72964,10 @@
     "valid": true
   },
   {
+    "text": "கட்டணங்களில் இன்னும் நிலுவை: {invoices, plural, one {# கட்டணப் பட்டியல்} other {# கட்டணப் பட்டியல்கள்}}, {refunds, plural, one {# திரும்பப்பெறுதல்} other {# திரும்பப்பெறுதல்கள்}}. இருந்தாலும் ஆண்டை முடிக்கலாம்.",
+    "valid": true
+  },
+  {
     "text": "கட்டணங்களையும் செலுத்திய தொகைகளையும் நிர்வகி",
     "valid": true
   },
@@ -72800,6 +73212,10 @@
     "valid": true
   },
   {
+    "text": "கணக்கில் பதிவுகளோ கீழ்க் கணக்குகளோ இருந்தால் வகையை மாற்ற முடியாது.",
+    "valid": true
+  },
+  {
     "text": "கணக்கு",
     "valid": true
   },
@@ -72817,6 +73233,10 @@
   },
   {
     "text": "கணக்குகள்",
+    "valid": true
+  },
+  {
+    "text": "கணக்குக் குறியீடு",
     "valid": true
   },
   {
@@ -72841,6 +73261,14 @@
   },
   {
     "text": "கணக்குப்பதிவியல்",
+    "valid": true
+  },
+  {
+    "text": "கணக்கைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "கணக்கைத் திருத்து",
     "valid": true
   },
   {
@@ -76408,6 +76836,10 @@
     "valid": true
   },
   {
+    "text": "செயலற்ற கணக்கில் புதிய பதிவுகள் வராது. பழைய பதிவுகளில் அது இருக்கும்.",
+    "valid": true
+  },
+  {
     "text": "செயலற்றது",
     "valid": true
   },
@@ -76533,6 +76965,10 @@
   },
   {
     "text": "செயலில் உள்ள போக்குவரத்து வழித்தடத்தின் நிறுத்தத்திற்கு மாணவரை ஒதுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "செயலில் உள்ள மூலதனக் கணக்கு, எ.கா. காப்பு நிதி.",
     "valid": true
   },
   {
@@ -79432,7 +79868,23 @@
     "valid": true
   },
   {
+    "text": "தொகையை உள்ளிடவும், எ.கா. 1200.50.",
+    "valid": true
+  },
+  {
     "text": "தொகையை எண்களில் உள்ளிடுங்கள், எ.கா. 1250.50.",
+    "valid": true
+  },
+  {
+    "text": "தொடக்க இருப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "தொடக்க இருப்புகள் இருந்தாலோ ஆண்டு முடிக்கப்பட்டாலோ தேதிகள் மாறாது.",
+    "valid": true
+  },
+  {
+    "text": "தொடக்க இருப்புகள்: {currencies}",
     "valid": true
   },
   {
@@ -80232,6 +80684,14 @@
     "valid": true
   },
   {
+    "text": "நிகர முடிவு",
+    "valid": true
+  },
+  {
+    "text": "நிகர முடிவுக்கான கணக்கு",
+    "valid": true
+  },
+  {
     "text": "நிகரம்",
     "valid": true
   },
@@ -80445,6 +80905,18 @@
   },
   {
     "text": "நிதியளிப்போர் அறிக்கைகள்",
+    "valid": true
+  },
+  {
+    "text": "நிதியாண்டுகள்",
+    "valid": true
+  },
+  {
+    "text": "நிதியாண்டைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "நிதியாண்டைத் திருத்து",
     "valid": true
   },
   {
@@ -84856,6 +85328,10 @@
     "valid": true
   },
   {
+    "text": "புதிய பதிவுகள் வந்துள்ளன. மொத்தங்களை மீண்டும் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "புதிய பாடத் திட்டம்",
     "valid": true
   },
@@ -87408,6 +87884,10 @@
     "valid": true
   },
   {
+    "text": "முதலில் அடுத்த ஆண்டைச் சேர்க்கவும். அது இந்த ஆண்டு முடிந்த மறுநாள் தொடங்கும்.",
+    "valid": true
+  },
+  {
     "text": "முதலில் அனைத்தையும் ஒத்திசைக்கவும். சமர்ப்பித்த அமர்வை மாற்ற முடியாது.",
     "valid": true
   },
@@ -87440,6 +87920,10 @@
     "valid": true
   },
   {
+    "text": "முதலில் சொத்து, பொறுப்பு அல்லது மூலதனக் கணக்குகளைச் சேர்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "முதலில் நிறுவன அமைப்பில் மற்றொரு கல்வியாண்டைச் சேர்க்கவும்.",
     "valid": true
   },
@@ -87448,11 +87932,19 @@
     "valid": true
   },
   {
+    "text": "முதலில் முந்தைய ஆண்டை முடிக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "முதலில் விசாரணையைச் சேர்க்கவும். நேரில் வருவோருக்கு நேரடி வருகையைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
     "text": "முதல்",
+    "valid": true
+  },
+  {
+    "text": "முதல் ஆண்டைச் சேர்க்கும் வரை பதிவுகளுக்கு எந்தத் தேதியும் இருக்கலாம்.",
     "valid": true
   },
   {
@@ -87465,6 +87957,14 @@
   },
   {
     "text": "முதல் சான்றிதழை வழங்கிய பிறகே இது இயங்கத் தொடங்கும்.",
+    "valid": true
+  },
+  {
+    "text": "முதல் நாளில் ஒவ்வொரு கணக்கிலும் உள்ள இருப்பை உள்ளிடவும். ஒவ்வொரு நாணயத்துக்கும் ஒருமுறை மட்டுமே; பின்னர் நாட்குறிப்புப் பதிவால் திருத்தவும்.",
+    "valid": true
+  },
+  {
+    "text": "முதல் நாளுக்குப் பிந்தைய நாளைத் தேர்ந்தெடுக்கவும், அதிகபட்சம் 550 நாட்கள்.",
     "valid": true
   },
   {
@@ -88072,7 +88572,15 @@
     "valid": true
   },
   {
+    "text": "மேலே கணக்கு இல்லை",
+    "valid": true
+  },
+  {
     "text": "மேலே நகர்த்து",
+    "valid": true
+  },
+  {
+    "text": "மேலே வேறு கணக்கைத் தேர்ந்தெடுக்கவும். அது இந்தக் கணக்கின் கீழ் இருக்கக் கூடாது.",
     "valid": true
   },
   {

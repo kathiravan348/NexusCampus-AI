@@ -9,11 +9,17 @@ import { HttpResponse, http } from "msw";
 import { ApiFailure, entitled, failureResponse, ofTenant, readViewer } from "../context";
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
+import { clash } from "./m18Setup";
+import { keepsBooks, mayBook } from "./m19Books";
+import { m19ClosingHandlers } from "./m19Closing";
+import { m19YearHandlers } from "./m19Years";
 import { API_BASE, get, list } from "./route";
 
 const M = { module: "M19", permission: "m19.accounts.read" } as const;
 
 export const m19Handlers = [
+  ...m19YearHandlers,
+  ...m19ClosingHandlers,
   get("/ledger-accounts", M, (ctx) =>
     list(
       ctx,
@@ -28,7 +34,8 @@ export const m19Handlers = [
     const early = await applyScenario(readScenario(request));
     if (early) return early;
     try {
-      const { tenantId, permissions } = readViewer(request);
+      const viewer = readViewer(request);
+      const { tenantId, permissions } = viewer;
       if (!entitled(tenantId, "M19")) throw new ApiFailure("module_disabled");
       if (!permissions.has("m19.accounts.manage")) throw new ApiFailure("forbidden");
 
@@ -41,11 +48,7 @@ export const m19Handlers = [
         throw new ApiFailure("invalid_request", details.length ? details : undefined);
       }
       const { institutionId, lines } = parsed.data;
-      if (
-        !ofTenant(mockDb.institutions, tenantId).some(
-          (institution) => institution.id === institutionId,
-        )
-      ) {
+      if (!keepsBooks(viewer, institutionId)) {
         throw new ApiFailure("invalid_request", [
           { path: "institutionId", message: "Invalid institution" },
         ]);
@@ -59,6 +62,9 @@ export const m19Handlers = [
         throw new ApiFailure("invalid_request", [
           { path: "lines", message: "Choose active accounts for the selected institution" },
         ]);
+      }
+      if (!mayBook(institutionId, parsed.data.postedOn)) {
+        clash("postedOn", "The date is not in an open financial year");
       }
       const entry = JournalEntrySchema.parse({
         ...parsed.data,

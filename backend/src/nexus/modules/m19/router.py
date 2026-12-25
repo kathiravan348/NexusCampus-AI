@@ -1,26 +1,45 @@
 """Guarded M19 accounting endpoints (order and errors as `m19.ts`)."""
 
-from typing import Annotated
+from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Body, Depends, Request
 from pydantic import ValidationError
 from pydantic.alias_generators import to_camel
 from sqlalchemy import insert, select
 from sqlalchemy.exc import StatementError
 
 from nexus.core.audit import AuditInput, changes, record_audit
+from nexus.core.bodies import parse_body
 from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
-from nexus.modules.m01.models import Institution
+from nexus.modules.m01.places import allowed_at
 from nexus.modules.m15.service import read_page
+from nexus.modules.m15.writes import conflict
+from nexus.modules.m19 import accounts, closing, years
 from nexus.modules.m19.models import Budget, JournalEntry, LedgerAccount
-from nexus.modules.m19.schemas import BudgetOut, JournalEntryIn, JournalEntryOut, LedgerAccountOut, balanced
+from nexus.modules.m19.schemas import (
+    BudgetOut,
+    CloseYearIn,
+    FinancialYearClosingOut,
+    FinancialYearIn,
+    FinancialYearOut,
+    JournalEntryIn,
+    JournalEntryOut,
+    LedgerAccountIn,
+    LedgerAccountOut,
+    OpeningBalancesIn,
+    balanced,
+    opening_problems,
+    year_problems,
+)
 
 router = APIRouter(prefix="/api/v1", tags=["m19 accounting"])
 Reader = Annotated[Authorized, Depends(require("m19.accounts.read", "M19"), scope="function")]
 Manager = Annotated[Authorized, Depends(require("m19.accounts.manage", "M19"), scope="function")]
+YearManager = Annotated[Authorized, Depends(require("m19.accounts.manage", "M19", people_only=True), scope="function")]
+Input = Annotated[Any, Body()]
 Paging = Annotated[PageQuery, Depends(page_query)]
 ENTRY_KEYS = [to_camel(name) for name in JournalEntryIn.model_fields]
 
@@ -76,7 +95,7 @@ async def post_journal_entry(auth: Manager, request: Request) -> JournalEntryOut
     # Module and permission (guard) before the body.
     data = parse_entry(await request.body())
     db = auth.ctx.db
-    if await db.scalar(select(Institution.id).where(Institution.id == data.institution_id)) is None:
+    if not await allowed_at(auth, "m19.accounts.manage", data.institution_id, None):
         raise _bad("institutionId", "Invalid institution")
     wanted = {line.account_id for line in data.lines}
     active = set(
@@ -90,6 +109,8 @@ async def post_journal_entry(auth: Manager, request: Request) -> JournalEntryOut
     )
     if active != wanted:
         raise _bad("lines", "Choose active accounts for the selected institution")
+    if not await years.may_book(db, data.institution_id, data.posted_on):
+        raise conflict("postedOn", "The date is not in an open financial year")
     statement = (
         insert(JournalEntry)
         .values(
@@ -121,3 +142,43 @@ async def post_journal_entry(auth: Manager, request: Request) -> JournalEntryOut
         ),
     )
     return entry
+
+
+@router.post("/ledger-accounts", status_code=201)
+async def post_ledger_account(auth: YearManager, body: Input) -> LedgerAccountOut:
+    return await accounts.save_account(auth, parse_body(LedgerAccountIn, body))
+
+
+@router.put("/ledger-accounts/{account_id}")
+async def put_ledger_account(auth: YearManager, account_id: str, body: Input) -> LedgerAccountOut:
+    return await accounts.save_account(auth, parse_body(LedgerAccountIn, body), account_id)
+
+
+@router.get("/financial-years")
+async def financial_years(auth: Reader, page: Paging) -> Page[FinancialYearOut]:
+    return await years.year_page(auth, page)
+
+
+@router.post("/financial-years", status_code=201)
+async def post_financial_year(auth: YearManager, body: Input) -> FinancialYearOut:
+    return await years.save_year(auth, parse_body(FinancialYearIn, body, year_problems))
+
+
+@router.put("/financial-years/{year_id}")
+async def put_financial_year(auth: YearManager, year_id: str, body: Input) -> FinancialYearOut:
+    return await years.save_year(auth, parse_body(FinancialYearIn, body, year_problems), year_id)
+
+
+@router.post("/financial-years/{year_id}/opening-balances", status_code=201)
+async def post_opening_balances(auth: YearManager, year_id: str, body: Input) -> JournalEntryOut:
+    return await years.open_balances(auth, year_id, parse_body(OpeningBalancesIn, body, opening_problems))
+
+
+@router.get("/financial-years/{year_id}/closing")
+async def financial_year_closing(auth: YearManager, year_id: str) -> FinancialYearClosingOut:
+    return await closing.preview(auth, year_id)
+
+
+@router.post("/financial-years/{year_id}/close")
+async def close_financial_year(auth: YearManager, year_id: str, body: Input) -> FinancialYearOut:
+    return await closing.close(auth, year_id, parse_body(CloseYearIn, body))

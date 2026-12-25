@@ -89,6 +89,36 @@ describe("M70 ledger entry of a refund", () => {
     expect(await status(path, accounts)).toBe(409);
   });
 
+  it("books the refund of a closed year today, and refuses it without an open year", async () => {
+    const { institutionId } = mockDb.ledgerAccounts.find((row) => row.id === cash)!;
+    const base = {
+      tenantId: TENANT.northbridge,
+      institutionId,
+      openingCurrencies: [],
+      createdAt: "2026-01-01T00:00:00Z",
+      updatedAt: "2026-12-16T00:00:00Z",
+    };
+    const closed = {
+      ...base,
+      id: "fyr-old",
+      name: "Old",
+      startsOn: "2026-01-01",
+      endsOn: "2026-12-15",
+      status: "closed" as const,
+      closedAt: "2026-12-16T00:00:00Z",
+    };
+    mockDb.financialYears = [closed];
+    expect(await status(path, accounts)).toBe(409);
+    const next = { startsOn: "2026-12-16", endsOn: "2099-12-31", closedAt: null };
+    mockDb.financialYears = [
+      closed,
+      { ...base, ...next, id: "fyr-new", name: "New", status: "open" as const },
+    ];
+    const saved = DonationSchema.parse(await (await write(path, accounts)).json());
+    const entry = mockDb.journalEntries.find((row) => row.id === saved.refundEntryId)!;
+    expect(entry.postedOn >= "2026-12-16").toBe(true);
+  });
+
   it("refuses a gift that is not refunded, a wrong account and staff without the accounting right", async () => {
     expect(await status(`/donations/${DONATION.nb.transfer}/refund-entry`, accounts)).toBe(409);
     expect(await status(path, { ...accounts, incomeAccountId: expense })).toBe(422);

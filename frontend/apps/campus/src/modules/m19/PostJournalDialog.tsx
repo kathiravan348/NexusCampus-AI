@@ -10,6 +10,7 @@ import { Button, Input, Modal, Select, useToast } from "@nexus/ui-core";
 import { useEffect, useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { useRuntime } from "../../app/TenantRuntime";
+import { refusedPath } from "../m15/structureForm";
 
 type Line = { accountId: string; debit: string; credit: string };
 type Form = { postedOn: string; reference: string; currency: string; lines: Line[] };
@@ -111,6 +112,8 @@ export function PostJournalDialog({ accounts, online, onOpenChange }: Props) {
     } catch (e) {
       if (e instanceof ApiRequestError && e.error.details?.some((d) => d.path === "lines")) {
         setError("root.lines", { message: "m19.post.lineError" });
+      } else if (refusedPath(e)?.path === "postedOn") {
+        setError("root.year", { message: "m19.post.yearClosed" });
       } else {
         setError("root.request", { message: "m19.post.failed" });
       }
@@ -218,6 +221,7 @@ export function PostJournalDialog({ accounts, online, onOpenChange }: Props) {
         )}
         {hasAnyAmount && !validAmounts && <p role="alert">{t("m19.post.balanceError")}</p>}
         {formState.errors.root?.["lines"] && <p role="alert">{t("m19.post.lineError")}</p>}
+        {formState.errors.root?.["year"] && <p role="alert">{t("m19.post.yearClosed")}</p>}
         {formState.errors.root?.["request"] && <p role="alert">{t("m19.post.failed")}</p>}
         {!online && <p role="status">{t("common.offline")}</p>}
       </form>

@@ -106,6 +106,8 @@ export type JournalEntryInput = z.infer<typeof JournalEntryInputSchema>;
 export const JournalEntrySchema = z
   .strictObject({
     ...journalEntryFields,
+    /** Opening balances may have more lines than a typed entry (NEX-808). */
+    lines: z.array(JournalLineSchema).min(2).max(500),
     id: IdSchema,
     tenantId: IdSchema,
     source: JournalSourceSchema,
