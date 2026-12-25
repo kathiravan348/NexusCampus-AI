@@ -63,6 +63,14 @@
     "message": "Inactive",
     "description": "Status badge: inactive or archived record."
   },
+  "common.paper.draft": {
+    "message": "Draft",
+    "description": "Printed document marking. Draft"
+  },
+  "common.paper.private": {
+    "message": "Confidential",
+    "description": "Printed document marking. Confidential"
+  },
   "common.pending": {
     "message": "Pending",
     "description": "Status badge: waiting for approval or completion."

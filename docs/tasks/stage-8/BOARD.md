@@ -53,7 +53,7 @@
 
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
-| NEX-800 | Shared paper maker: letterhead, three languages, A4 and receipts, private files — **SP** | planned | → Codex | — | SHARED-015 |
+| NEX-800 | Shared paper maker: letterhead, three languages, A4 and receipts, private files — **SP** | ready-for-review | Codex | — | SHARED-015 |
 | NEX-801 | **Export** action on lists (M74): Excel, CSV, PDF and print — **SP** | planned | → Codex | 800 | M74-001 |
 
 ## Daily work

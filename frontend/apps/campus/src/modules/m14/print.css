@@ -1,17 +1,8 @@
-.family-paper {
-  display: none;
+.family-paper section {
+  inline-size: 85.6mm;
+  max-inline-size: 100%;
+  min-block-size: 54mm;
 }
-@media print {
-  body.print-family > :not(.family-paper) {
-    display: none !important;
-  }
-  body > .family-paper {
-    display: block;
-    color: CanvasText;
-    background: Canvas;
-    color-scheme: light;
-  }
-  .family-paper section {
-    break-inside: avoid;
-  }
+.family-paper li {
+  break-inside: avoid;
 }

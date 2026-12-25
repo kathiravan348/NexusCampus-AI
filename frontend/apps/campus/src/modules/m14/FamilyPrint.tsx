@@ -1,9 +1,9 @@
 import type { FamilyPaper, FamilyPaperInput } from "@nexus/contracts";
 import { useText, formatDate, formatPhone, isPseudoLocale, SOURCE_LOCALE } from "@nexus/i18n";
 import { useMe, useFamilyPaper } from "@nexus/services";
-import { Button } from "@nexus/ui-core";
+import { Button, Paper, printPaper } from "@nexus/ui-core";
 import { useState, useRef } from "react";
-import { createPortal, flushSync } from "react-dom";
+import { flushSync } from "react-dom";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import "./print.css";
@@ -12,7 +12,7 @@ type Kind = FamilyPaperInput["kind"];
 export function FamilyPrint({ learnerPersonId }: { learnerPersonId: string }) {
   const t = useText();
   const online = useOnline();
-  const { locale } = useRuntime();
+  const { locale, tenantName, logoUrl } = useRuntime();
   const manage = useMe().data?.permissions.includes("m14.family.manage");
   const prepare = useFamilyPaper();
   const container = useRef<HTMLDivElement>(null);
@@ -32,19 +32,7 @@ export function FamilyPrint({ learnerPersonId }: { learnerPersonId: string }) {
         return;
       }
       flushSync(() => setPaper({ ...result, kind }));
-      if (
-        !container.current ||
-        document.body.querySelectorAll(":scope > .family-paper").length !== 1
-      ) {
-        setError("failed");
-        return;
-      }
-      document.body.classList.add("print-family");
-      try {
-        window.print();
-      } finally {
-        document.body.classList.remove("print-family");
-      }
+      if (container.current) await printPaper(container.current);
     } catch {
       setError("failed");
     } finally {
@@ -72,42 +60,51 @@ export function FamilyPrint({ learnerPersonId }: { learnerPersonId: string }) {
         </Button>
       ))}
       {error && <span role="alert">{t(`m14.print.${error}`)}</span>}
-      {paper &&
-        createPortal(
-          <article className="family-paper space-y-4 break-words">
-            {paper.kind === "contacts" ? (
-              <>
-                <h1 className="text-page-title">{t("m14.print.list")}</h1>
+      {paper && (
+        <Paper
+          printOnly
+          sensitive
+          format="a4"
+          heading={tenantName}
+          logoUrl={logoUrl}
+          locale={locale}
+          className="family-paper"
+        >
+          {paper.kind === "contacts" ? (
+            <>
+              <h1 className="text-page-title">{t("m14.print.list")}</h1>
+              <p>
+                {paper.learner} · {date}
+              </p>
+              <ol className="list-decimal space-y-2 ps-6">
+                {paper.rows.map((r, i) => (
+                  <li key={i}>
+                    {r.name} · <bdi dir="ltr">{r.phone && formatPhone(r.phone)}</bdi>
+                  </li>
+                ))}
+              </ol>
+            </>
+          ) : (
+            paper.rows.map((r, i) => (
+              <section key={i} className="space-y-2 rounded-md border p-4">
+                <strong>
+                  {tenantName} · {t("common.paper.private")}
+                </strong>
+                <h2 className="text-page-title">
+                  {t("m14.print.card")} · {date}
+                </h2>
                 <p>
-                  {paper.learner} · {date}
+                  {t("term.learner")} · {paper.learner}
                 </p>
-                <ol className="list-decimal space-y-2 ps-6">
-                  {paper.rows.map((r, i) => (
-                    <li key={i}>
-                      {r.name} · <bdi dir="ltr">{r.phone && formatPhone(r.phone)}</bdi>
-                    </li>
-                  ))}
-                </ol>
-              </>
-            ) : (
-              paper.rows.map((r, i) => (
-                <section key={i} className="space-y-2 rounded-md border p-4">
-                  <h2 className="text-page-title">
-                    {t("m14.print.card")} · {date}
-                  </h2>
-                  <p>
-                    {t("term.learner")} · {paper.learner}
-                  </p>
-                  <p>
-                    {t("m14.print.collector")} · {r.name}
-                  </p>
-                  <p>{t("m14.print.verify")}</p>
-                </section>
-              ))
-            )}
-          </article>,
-          document.body,
-        )}
+                <p>
+                  {t("m14.print.collector")} · {r.name}
+                </p>
+                <p>{t("m14.print.verify")}</p>
+              </section>
+            ))
+          )}
+        </Paper>
+      )}
     </div>
   );
 }

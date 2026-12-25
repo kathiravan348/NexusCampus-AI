@@ -1,0 +1,84 @@
+.paper-layout {
+  position: relative;
+  margin-inline: auto;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  isolation: isolate;
+}
+.paper-layout[data-print-only] {
+  display: none;
+}
+.paper-layout[data-paper="a4"] {
+  inline-size: 186mm;
+}
+.paper-layout[data-paper="letter"] {
+  inline-size: 191.9mm;
+}
+.paper-layout[data-paper="receipt58"] {
+  inline-size: 52mm;
+}
+.paper-layout[data-paper="receipt80"] {
+  inline-size: 74mm;
+}
+.paper-layout[data-paper="card"] {
+  inline-size: 85.6mm;
+  min-block-size: 54mm;
+}
+.paper-mark {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 85%;
+  block-size: fit-content;
+  display: grid;
+  place-items: center;
+  opacity: 0.09;
+  pointer-events: none;
+  transform: rotate(-24deg) scale(0.75);
+  text-align: center;
+}
+@page sheetA4 {
+  size: A4;
+  margin: 12mm;
+}
+@page sheetLetter {
+  size: letter;
+  margin: 12mm;
+}
+@page roll {
+  margin: 3mm;
+}
+@media print {
+  body.printing-paper > :not([data-print-only]) {
+    display: none !important;
+  }
+  body.printing-paper > [data-print-only] {
+    display: block;
+    background: Canvas;
+    color: CanvasText;
+    color-scheme: light;
+  }
+  .paper-layout[data-paper="a4"] {
+    page: sheetA4;
+  }
+  .paper-layout[data-paper="letter"] {
+    page: sheetLetter;
+  }
+  .paper-layout[data-paper^="receipt"] {
+    page: roll;
+  }
+  .paper-layout[data-paper="card"],
+  .paper-layout section,
+  .paper-layout tr {
+    break-inside: avoid;
+  }
+  .paper-layout header {
+    break-after: avoid;
+  }
+  .paper-layout thead {
+    display: table-header-group;
+  }
+  .paper-layout .paper-mark {
+    position: fixed;
+  }
+}

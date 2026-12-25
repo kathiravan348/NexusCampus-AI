@@ -36,7 +36,7 @@
 │  │                    `pnpm texts:export` → docs/review/TRANSLATIONS.csv, `pnpm texts:import` writes hi/ta back);
 │  │                    typechecked by tsconfig.scripts.json
 │  ├─ packages/
-│  │  ├─ ui-core/       generic components + theme engine (NEX-002, 005, 006, 014)
+│  │  ├─ ui-core/       generic components, theme engine and Paper.tsx private printing (NEX-002, 005, 006, 014, 800)
 │  │  │  ├─ scripts/    build-tokens (tokens.json → CSS), check-classes (lint: token-only classes)
 │  │  │  └─ src/        lib/cn, theme/ (tokens, contrast, suggest, fonts, tenantTheme), components/ (22 core, form, layout, overlay & data components)
 │  │  ├─ ui-edu/        education components built on ui-core
