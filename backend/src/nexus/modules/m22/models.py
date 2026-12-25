@@ -11,6 +11,7 @@ from sqlalchemy import (
     ForeignKey,
     ForeignKeyConstraint,
     Identity,
+    Index,
     String,
     Text,
     UniqueConstraint,
@@ -35,11 +36,37 @@ class ReportCard(RecordRow, Base):
         ForeignKeyConstraint(
             ["academic_year_id", "tenant_id"], ["academic_calendars.id", "academic_calendars.tenant_id"]
         ),
+        ForeignKeyConstraint(
+            ["class_group_id", "tenant_id"], ["class_groups.id", "class_groups.tenant_id"], name="fk_report_cards_class"
+        ),
+        ForeignKeyConstraint(
+            ["replaces_id", "tenant_id"], ["report_cards.id", "report_cards.tenant_id"], name="fk_report_cards_replaces"
+        ),
+        UniqueConstraint("id", "tenant_id", name="uq_report_cards_ref_tenant"),
+        *(
+            Index(
+                name,
+                "tenant_id",
+                "learner_id",
+                "academic_year_id",
+                "period_id",
+                unique=True,
+                postgresql_nulls_not_distinct=True,
+                postgresql_where=text(where),
+            )
+            for name, where in (
+                ("uq_report_cards_open", "status IN ('draft','approved')"),
+                ("uq_report_cards_published", "status = 'published'"),
+            )
+        ),
     )
 
     learner_id: Mapped[str] = mapped_column(String(ID_LENGTH))
     academic_year_id: Mapped[str] = mapped_column(String(ID_LENGTH))
     period_id: Mapped[str | None] = mapped_column(String(ID_LENGTH))
+    #: The class it was made for (NEX-813); older cards have none.
+    class_group_id: Mapped[str | None] = mapped_column(String(ID_LENGTH))
+    replaces_id: Mapped[str | None] = mapped_column(String(ID_LENGTH))
     template_id: Mapped[str] = mapped_column(String(ID_LENGTH))
     lines: Mapped[list[dict[str, Any]]] = mapped_column(JSONB())
     line_remarks: Mapped[str | None] = mapped_column(Text())

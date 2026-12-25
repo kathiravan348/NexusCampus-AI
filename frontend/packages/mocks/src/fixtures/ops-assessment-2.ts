@@ -188,6 +188,8 @@ const built = EXAM_SPECS.map((spec) => {
     learnerId: firstLearner,
     academicYearId,
     periodId: calendar.periods[0]?.id ?? null,
+    classGroupId: null,
+    replacesId: null,
     templateId: REPORT_TEMPLATE[slug],
     lines: [
       {

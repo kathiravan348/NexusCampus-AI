@@ -15,6 +15,8 @@ import { useOnline } from "../../app/RouteGuard";
 import { Forbidden } from "../../pages/Forbidden";
 import { AssistPanel } from "../m11/AssistPanel";
 import { useLearnerNames } from "../m18/InvoicesTab";
+import { ClassSteps } from "./ClassSteps";
+import { MakeCardsDialog } from "./MakeCardsDialog";
 import { ReportCardList } from "./ReportCardList";
 import { ReportCardView } from "./ReportCardView";
 
@@ -30,10 +32,14 @@ export function ReportCardsPage() {
   const ai = useAiSettings(canAsk);
   const [assistOpen, setAssistOpen] = useState(false);
   const [groupId, setGroupId] = useState("");
+  const [making, setMaking] = useState(false);
   const [learnerId, setLearnerId] = useState("");
   const [params, setParams] = useSearchParams();
   const cardId = params.get("card");
   const staff = !!me.data?.permissions.includes("m22.reports.read");
+  const canPublish = staff && !!me.data?.permissions.includes("m22.reports.publish");
+  // Staff also need the right to read learners; a family prints its own published cards.
+  const canPrint = !staff || !!me.data?.permissions.includes("m13.learner.read");
   const groups = useClassGroups();
   const names = useLearnerNames(true);
   const cards = useReportCards(null, (staff && groupId) || null);
@@ -54,6 +60,7 @@ export function ReportCardsPage() {
   // A deep link can only select a card returned by the viewer-scoped report query.
   const selected = items.find((card) => card.id === cardId);
   const showAssist = canAsk && ai.data?.enabled;
+  const shown = items.filter((card) => !learnerId || card.learnerId === learnerId);
   return (
     <div className="space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-3">
@@ -62,6 +69,11 @@ export function ReportCardsPage() {
           <p className="text-body text-text-secondary">{t("m22.page.intro")}</p>
           <LastSynced updatedAt={cards.dataUpdatedAt} />
         </div>
+        {canPublish && cardId === null && (
+          <Button className="min-h-11" disabled={!online} onClick={() => setMaking(true)}>
+            {t("m22.make.title")}
+          </Button>
+        )}
         {showAssist && (
           <Button className="min-h-11" variant="secondary" onClick={() => setAssistOpen(true)}>
             {t("m22.page.askAssist")}
@@ -133,7 +145,8 @@ export function ReportCardsPage() {
             <ReportCardView
               card={selected}
               learnerName={names.get(selected.learnerId)}
-              canPublish={staff && me.data.permissions.includes("m22.reports.publish")}
+              canPublish={canPublish}
+              canPrint={canPrint}
             />
           ) : (
             <EmptyState title={t("m22.view.unavailable")} />
@@ -141,12 +154,24 @@ export function ReportCardsPage() {
         </div>
       ) : (
         <div className="space-y-4">
-          <ReportCardList
-            cards={items.filter((card) => !learnerId || card.learnerId === learnerId)}
-            names={names}
-            onOpen={changeCard}
-          />
+          {staff && groupId !== "" && (
+            <ClassSteps cards={shown} canPublish={canPublish} canPrint={canPrint} />
+          )}
+          <ReportCardList cards={shown} names={names} onOpen={changeCard} />
         </div>
+      )}
+      {making && groups.data && (
+        <MakeCardsDialog
+          groups={groups.data.items}
+          names={names}
+          online={online}
+          onClose={() => setMaking(false)}
+          onMade={(id) => {
+            setMaking(false);
+            setLearnerId("");
+            setGroupId(id);
+          }}
+        />
       )}
       {showAssist && <AssistPanel open={assistOpen} onOpenChange={setAssistOpen} />}
     </div>

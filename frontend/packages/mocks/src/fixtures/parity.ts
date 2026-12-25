@@ -327,6 +327,52 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
     ],
   ],
   [
+    "ReportCardCheck",
+    C.ReportCardCheckSchema,
+    [
+      {
+        openAssessments: 1,
+        rows: [
+          {
+            learnerId: "lrn-1",
+            state: "replace",
+            changes: [
+              {
+                subjectId: "sub-1",
+                before: { grade: "A", marksPercent: 91.5 },
+                after: { grade: "B", marksPercent: null },
+              },
+              { subjectId: "sub-2", before: null, after: { grade: "A", marksPercent: 90 } },
+            ],
+          },
+          { learnerId: "lrn-2", state: "waiting", changes: [] },
+        ],
+      },
+    ],
+  ],
+  [
+    "ReportCardPrint",
+    C.ReportCardPrintSchema,
+    [
+      {
+        cards: [
+          {
+            id: "rpc-1",
+            learnerName: "Meena",
+            learnerNumber: "N1",
+            className: null,
+            academicYear: "2026-27",
+            periodName: "Term 1",
+            status: "published",
+            publishedAt: "2026-10-01T09:00:00Z",
+            lines: [{ subjectName: "Science", grade: "A", marksPercent: 91.5, remark: null }],
+            overallRemark: null,
+          },
+        ],
+      },
+    ],
+  ],
+  [
     "ExamCheck",
     C.ExamCheckSchema,
     [

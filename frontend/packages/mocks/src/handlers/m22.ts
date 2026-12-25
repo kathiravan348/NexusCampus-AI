@@ -1,19 +1,14 @@
-import { ReportCardSchema, ReportCardStatusInputSchema, pageSchema } from "@nexus/contracts";
-import { HttpResponse, http } from "msw";
-import { ApiFailure, entitled, failureResponse, ofTenant, readViewer } from "../context";
+import { ReportCardSchema, pageSchema } from "@nexus/contracts";
+import { ApiFailure, ofTenant } from "../context";
 import { mockDb } from "../db";
 import { familyLearnerIds, readLearnerFilter } from "./m18";
-import { applyScenario, readScenario } from "../scenarios";
-import { API_BASE, get, list, param } from "./route";
+import { m22CardHandlers } from "./m22Cards";
+import { m22MakeHandlers } from "./m22Make";
+import { m22PrintHandler } from "./m22Prints";
+import { get, list, param } from "./route";
 
 const M = { module: "M22" } as const;
 const READ = "m22.reports.read";
-
-const previousStatus = {
-  approved: "draft",
-  published: "approved",
-  withdrawn: "published",
-} as const;
 
 export const m22Handlers = [
   get("/report-cards", M, (ctx) => {
@@ -41,39 +36,7 @@ export const m22Handlers = [
     );
     return list(ctx, cards, pageSchema(ReportCardSchema));
   }),
-  http.post(`*${API_BASE}/report-cards/:id/status`, async ({ request, params }) => {
-    const early = await applyScenario(readScenario(request));
-    if (early) return early;
-    try {
-      const viewer = readViewer(request);
-      if (!entitled(viewer.tenantId, "M22")) throw new ApiFailure("module_disabled");
-      if (!viewer.permissions.has("m22.reports.publish")) throw new ApiFailure("forbidden");
-
-      const body: unknown = await request.json().catch(() => null);
-      const card = ofTenant(mockDb.reportCards, viewer.tenantId).find(
-        (row) => row.id === params["id"],
-      );
-      if (!card) throw new ApiFailure("not_found");
-      const parsed = ReportCardStatusInputSchema.safeParse(body);
-      if (!parsed.success) {
-        throw new ApiFailure("invalid_request", [{ path: "status", message: "Invalid status" }]);
-      }
-      const { status } = parsed.data;
-      if (card.status !== previousStatus[status]) {
-        throw new ApiFailure("conflict", [{ path: "status", message: "Invalid transition" }]);
-      }
-      const now = new Date().toISOString();
-      const next = ReportCardSchema.parse({
-        ...card,
-        status,
-        publishedAt: status === "published" ? now : null,
-        updatedAt: now,
-      });
-      Object.assign(card, next);
-      return HttpResponse.json(next);
-    } catch (error) {
-      if (error instanceof ApiFailure) return failureResponse(error);
-      throw error;
-    }
-  }),
+  ...m22CardHandlers,
+  ...m22MakeHandlers,
+  m22PrintHandler,
 ];

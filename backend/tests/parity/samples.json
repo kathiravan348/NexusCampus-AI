@@ -50325,6 +50325,308 @@
       ]
     },
     {
+      "contract": "ReportCardCheck",
+      "samples": [
+        {
+          "sample": {
+            "openAssessments": 1,
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "state": "replace",
+                "changes": [
+                  {
+                    "subjectId": "sub-1",
+                    "before": {
+                      "grade": "A",
+                      "marksPercent": 91.5
+                    },
+                    "after": {
+                      "grade": "B",
+                      "marksPercent": null
+                    }
+                  },
+                  {
+                    "subjectId": "sub-2",
+                    "before": null,
+                    "after": {
+                      "grade": "A",
+                      "marksPercent": 90
+                    }
+                  }
+                ]
+              },
+              {
+                "learnerId": "lrn-2",
+                "state": "waiting",
+                "changes": []
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "openAssessments": 1,
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "state": "replace",
+                "changes": [
+                  {
+                    "subjectId": "sub-1",
+                    "before": {
+                      "grade": "A",
+                      "marksPercent": 91.5
+                    },
+                    "after": {
+                      "grade": "B",
+                      "marksPercent": null
+                    }
+                  },
+                  {
+                    "subjectId": "sub-2",
+                    "before": null,
+                    "after": {
+                      "grade": "A",
+                      "marksPercent": 90
+                    }
+                  }
+                ]
+              },
+              {
+                "learnerId": "lrn-2",
+                "state": "waiting",
+                "changes": []
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "state": "replace",
+                "changes": [
+                  {
+                    "subjectId": "sub-1",
+                    "before": {
+                      "grade": "A",
+                      "marksPercent": 91.5
+                    },
+                    "after": {
+                      "grade": "B",
+                      "marksPercent": null
+                    }
+                  },
+                  {
+                    "subjectId": "sub-2",
+                    "before": null,
+                    "after": {
+                      "grade": "A",
+                      "marksPercent": 90
+                    }
+                  }
+                ]
+              },
+              {
+                "learnerId": "lrn-2",
+                "state": "waiting",
+                "changes": []
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "openAssessments": null,
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "state": "replace",
+                "changes": [
+                  {
+                    "subjectId": "sub-1",
+                    "before": {
+                      "grade": "A",
+                      "marksPercent": 91.5
+                    },
+                    "after": {
+                      "grade": "B",
+                      "marksPercent": null
+                    }
+                  },
+                  {
+                    "subjectId": "sub-2",
+                    "before": null,
+                    "after": {
+                      "grade": "A",
+                      "marksPercent": 90
+                    }
+                  }
+                ]
+              },
+              {
+                "learnerId": "lrn-2",
+                "state": "waiting",
+                "changes": []
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "openAssessments": "12345",
+            "rows": [
+              {
+                "learnerId": "lrn-1",
+                "state": "replace",
+                "changes": [
+                  {
+                    "subjectId": "sub-1",
+                    "before": {
+                      "grade": "A",
+                      "marksPercent": 91.5
+                    },
+                    "after": {
+                      "grade": "B",
+                      "marksPercent": null
+                    }
+                  },
+                  {
+                    "subjectId": "sub-2",
+                    "before": null,
+                    "after": {
+                      "grade": "A",
+                      "marksPercent": 90
+                    }
+                  }
+                ]
+              },
+              {
+                "learnerId": "lrn-2",
+                "state": "waiting",
+                "changes": []
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "openAssessments": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "openAssessments": 1,
+            "rows": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "openAssessments": 1,
+            "rows": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "ReportCardPrint",
+      "samples": [
+        {
+          "sample": {
+            "cards": [
+              {
+                "id": "rpc-1",
+                "learnerName": "Meena",
+                "learnerNumber": "N1",
+                "className": null,
+                "academicYear": "2026-27",
+                "periodName": "Term 1",
+                "status": "published",
+                "publishedAt": "2026-10-01T09:00:00Z",
+                "lines": [
+                  {
+                    "subjectName": "Science",
+                    "grade": "A",
+                    "marksPercent": 91.5,
+                    "remark": null
+                  }
+                ],
+                "overallRemark": null
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "cards": [
+              {
+                "id": "rpc-1",
+                "learnerName": "Meena",
+                "learnerNumber": "N1",
+                "className": null,
+                "academicYear": "2026-27",
+                "periodName": "Term 1",
+                "status": "published",
+                "publishedAt": "2026-10-01T09:00:00Z",
+                "lines": [
+                  {
+                    "subjectName": "Science",
+                    "grade": "A",
+                    "marksPercent": 91.5,
+                    "remark": null
+                  }
+                ],
+                "overallRemark": null
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {},
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "cards": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "cards": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "ExamCheck",
       "samples": [
         {
@@ -58014,6 +58316,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58045,6 +58349,8 @@
             "learnerId": "lrn-rv-mia",
             "academicYearId": "cal-rv-2026",
             "periodId": "per-rv-aut",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-rv",
             "lines": [
               {
@@ -58076,6 +58382,8 @@
             "learnerId": "lrn-nb-jordan",
             "academicYearId": "cal-nb-2026",
             "periodId": "per-nb-fall",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-nb",
             "lines": [
               {
@@ -58107,6 +58415,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58138,6 +58448,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58169,6 +58481,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58200,6 +58514,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58230,6 +58546,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58261,6 +58579,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58292,6 +58612,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58322,6 +58644,8 @@
             "tenantId": "ten-ls",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58353,6 +58677,8 @@
             "learnerId": null,
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58384,6 +58710,8 @@
             "learnerId": 12345,
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58414,6 +58742,8 @@
             "tenantId": "ten-ls",
             "learnerId": "lrn-ls-kavya",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58445,6 +58775,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": null,
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58476,6 +58808,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": 12345,
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58506,6 +58840,8 @@
             "tenantId": "ten-ls",
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58537,6 +58873,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": null,
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58568,6 +58906,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": 12345,
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58599,6 +58939,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "replacesId": null,
+            "templateId": "tpl-rc-ls",
             "lines": [
               {
                 "subjectId": "sub-ls-story",
@@ -58629,6 +58971,138 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
+            "templateId": "tpl-rc-ls",
+            "lines": [
+              {
+                "subjectId": "sub-ls-story",
+                "grade": "EX",
+                "marksPercent": null,
+                "remark": "Strong participation in class work."
+              },
+              {
+                "subjectId": "sub-ls-play",
+                "grade": "EX",
+                "marksPercent": null,
+                "remark": "Consistent preparation for sessions."
+              }
+            ],
+            "overallRemark": "Positive engagement throughout the term.",
+            "status": "published",
+            "publishedAt": "2026-11-15T12:00:00Z",
+            "createdAt": "2026-11-12T09:00:00Z",
+            "updatedAt": "2026-11-15T12:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "rpc-ls",
+            "tenantId": "ten-ls",
+            "learnerId": "lrn-ls-kavya",
+            "academicYearId": "cal-ls-2026",
+            "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "templateId": "tpl-rc-ls",
+            "lines": [
+              {
+                "subjectId": "sub-ls-story",
+                "grade": "EX",
+                "marksPercent": null,
+                "remark": "Strong participation in class work."
+              },
+              {
+                "subjectId": "sub-ls-play",
+                "grade": "EX",
+                "marksPercent": null,
+                "remark": "Consistent preparation for sessions."
+              }
+            ],
+            "overallRemark": "Positive engagement throughout the term.",
+            "status": "published",
+            "publishedAt": "2026-11-15T12:00:00Z",
+            "createdAt": "2026-11-12T09:00:00Z",
+            "updatedAt": "2026-11-15T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "rpc-ls",
+            "tenantId": "ten-ls",
+            "learnerId": "lrn-ls-kavya",
+            "academicYearId": "cal-ls-2026",
+            "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
+            "templateId": "tpl-rc-ls",
+            "lines": [
+              {
+                "subjectId": "sub-ls-story",
+                "grade": "EX",
+                "marksPercent": null,
+                "remark": "Strong participation in class work."
+              },
+              {
+                "subjectId": "sub-ls-play",
+                "grade": "EX",
+                "marksPercent": null,
+                "remark": "Consistent preparation for sessions."
+              }
+            ],
+            "overallRemark": "Positive engagement throughout the term.",
+            "status": "published",
+            "publishedAt": "2026-11-15T12:00:00Z",
+            "createdAt": "2026-11-12T09:00:00Z",
+            "updatedAt": "2026-11-15T12:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "rpc-ls",
+            "tenantId": "ten-ls",
+            "learnerId": "lrn-ls-kavya",
+            "academicYearId": "cal-ls-2026",
+            "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
+            "lines": [
+              {
+                "subjectId": "sub-ls-story",
+                "grade": "EX",
+                "marksPercent": null,
+                "remark": "Strong participation in class work."
+              },
+              {
+                "subjectId": "sub-ls-play",
+                "grade": "EX",
+                "marksPercent": null,
+                "remark": "Consistent preparation for sessions."
+              }
+            ],
+            "overallRemark": "Positive engagement throughout the term.",
+            "status": "published",
+            "publishedAt": "2026-11-15T12:00:00Z",
+            "createdAt": "2026-11-12T09:00:00Z",
+            "updatedAt": "2026-11-15T12:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "rpc-ls",
+            "tenantId": "ten-ls",
+            "learnerId": "lrn-ls-kavya",
+            "academicYearId": "cal-ls-2026",
+            "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": null,
             "lines": [
               {
@@ -58660,6 +59134,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": 12345,
             "lines": [
               {
@@ -58691,6 +59167,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "overallRemark": "Positive engagement throughout the term.",
             "status": "published",
@@ -58708,6 +59186,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": null,
             "overallRemark": "Positive engagement throughout the term.",
@@ -58726,6 +59206,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": "not-a-list",
             "overallRemark": "Positive engagement throughout the term.",
@@ -58744,6 +59226,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58774,6 +59258,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58805,6 +59291,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58836,6 +59324,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58866,6 +59356,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58897,6 +59389,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58928,6 +59422,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58958,6 +59454,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -58989,6 +59487,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -59020,6 +59520,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -59050,6 +59552,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -59081,6 +59585,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -59112,6 +59618,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -59142,6 +59650,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {
@@ -59173,6 +59683,8 @@
             "learnerId": "lrn-ls-kavya",
             "academicYearId": "cal-ls-2026",
             "periodId": "per-ls-t1",
+            "classGroupId": null,
+            "replacesId": null,
             "templateId": "tpl-rc-ls",
             "lines": [
               {

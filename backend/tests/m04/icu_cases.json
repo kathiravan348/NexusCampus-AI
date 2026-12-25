@@ -2236,6 +2236,10 @@
     "valid": true
   },
   {
+    "text": "Add a grading scheme in Gradebook first.",
+    "valid": true
+  },
+  {
     "text": "Add a house points entry. Entries cannot be edited or deleted.",
     "valid": true
   },
@@ -3749,6 +3753,10 @@
   },
   {
     "text": "Approved, not installed yet",
+    "valid": true
+  },
+  {
+    "text": "Approved, not published yet",
     "valid": true
   },
   {
@@ -5340,6 +5348,14 @@
     "valid": true
   },
   {
+    "text": "Cards are made from the moderated and published marks of the term. Nothing changes for families until you publish.",
+    "valid": true
+  },
+  {
+    "text": "Cards of this class",
+    "valid": true
+  },
+  {
     "text": "Carpentry",
     "valid": true
   },
@@ -5484,6 +5500,10 @@
     "valid": true
   },
   {
+    "text": "Change this card back to a draft so it can be edited?",
+    "valid": true
+  },
+  {
     "text": "Change weights",
     "valid": true
   },
@@ -5521,6 +5541,10 @@
   },
   {
     "text": "Changes still waiting on this server may be lost.",
+    "valid": true
+  },
+  {
+    "text": "Changes the draft",
     "valid": true
   },
   {
@@ -5621,6 +5645,10 @@
   },
   {
     "text": "Check the badge, then print it.",
+    "valid": true
+  },
+  {
+    "text": "Check the class",
     "valid": true
   },
   {
@@ -6037,6 +6065,10 @@
   },
   {
     "text": "Choose a learner for this restriction.",
+    "valid": true
+  },
+  {
+    "text": "Choose a learner to print: at most {count, number} cards fit in one print.",
     "valid": true
   },
   {
@@ -14584,6 +14616,10 @@
     "valid": true
   },
   {
+    "text": "Learners and guardians see a card as soon as it is published. A card it replaces is then no longer shown.",
+    "valid": true
+  },
+  {
     "text": "Learners and teachers are not copied.",
     "valid": true
   },
@@ -15249,6 +15285,10 @@
   },
   {
     "text": "Make placement offer",
+    "valid": true
+  },
+  {
+    "text": "Make report cards",
     "valid": true
   },
   {
@@ -16572,6 +16612,10 @@
     "valid": true
   },
   {
+    "text": "Name, signature and stamp",
+    "valid": true
+  },
+  {
     "text": "Named",
     "valid": true
   },
@@ -16713,6 +16757,10 @@
   },
   {
     "text": "New announcement",
+    "valid": true
+  },
+  {
+    "text": "New card",
     "valid": true
   },
   {
@@ -22960,6 +23008,10 @@
     "valid": true
   },
   {
+    "text": "Replaces the published card",
+    "valid": true
+  },
+  {
     "text": "Replies could not be loaded.",
     "valid": true
   },
@@ -22997,6 +23049,10 @@
   },
   {
     "text": "Report behaviour incident",
+    "valid": true
+  },
+  {
+    "text": "Report card",
     "valid": true
   },
   {
@@ -25864,6 +25920,10 @@
     "valid": true
   },
   {
+    "text": "Some marks were opened again. Check the class again.",
+    "valid": true
+  },
+  {
     "text": "Some parts are not working.",
     "valid": true
   },
@@ -27468,6 +27528,10 @@
     "valid": true
   },
   {
+    "text": "The class could not be checked. Try again.",
+    "valid": true
+  },
+  {
     "text": "The class group already has this subject in that part of the year.",
     "valid": true
   },
@@ -27705,6 +27769,10 @@
   },
   {
     "text": "The licence is checked on this server, without calling us.",
+    "valid": true
+  },
+  {
+    "text": "The marks have changed. Check the class again.",
     "valid": true
   },
   {
@@ -28129,6 +28197,10 @@
   },
   {
     "text": "This class group is full.",
+    "valid": true
+  },
+  {
+    "text": "This class has no learners or no subjects.",
     "valid": true
   },
   {
@@ -30656,6 +30728,10 @@
     "valid": true
   },
   {
+    "text": "Waits for marks",
+    "valid": true
+  },
+  {
     "text": "Waive payment",
     "valid": true
   },
@@ -30865,6 +30941,10 @@
   },
   {
     "text": "Wet",
+    "valid": true
+  },
+  {
+    "text": "What changes for each learner",
     "valid": true
   },
   {
@@ -31253,6 +31333,10 @@
   },
   {
     "text": "Write manager review",
+    "valid": true
+  },
+  {
+    "text": "Write remarks",
     "valid": true
   },
   {
@@ -32096,6 +32180,10 @@
     "valid": true
   },
   {
+    "text": "{before} → {after}",
+    "valid": true
+  },
+  {
     "text": "{bg} पर {fg}",
     "valid": true
   },
@@ -32360,6 +32448,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# assessment of this term still has open marks. Finish it in Gradebook first.} other {# assessments of this term still have open marks. Finish them in Gradebook first.}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# bed} other {# beds}}",
     "valid": true
   },
@@ -32381,6 +32473,10 @@
   },
   {
     "text": "{count, plural, one {# contrast issue blocks saving} other {# contrast issues block saving}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# draft card made} other {# draft cards made}}",
     "valid": true
   },
   {
@@ -32616,6 +32712,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# कार्ड बनाएँ} other {# कार्ड बनाएँ}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# कालांश / सप्ताह} other {# कालांश / सप्ताह}}",
     "valid": true
   },
@@ -32748,6 +32848,14 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# मसौदा कार्ड बना} other {# मसौदा कार्ड बने}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# मसौदा स्वीकृत करें} other {# मसौदे स्वीकृत करें}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# मूल्यांकन के अंक अभी बदल सकते हैं।} other {# मूल्यांकनों के अंक अभी बदल सकते हैं।}}",
     "valid": true
   },
@@ -32800,11 +32908,19 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# स्वीकृत कार्ड प्रकाशित करें} other {# स्वीकृत कार्ड प्रकाशित करें}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# हिस्सा} other {# हिस्से}}",
     "valid": true
   },
   {
     "text": "{count, plural, one {# அனுமதி} other {# அனுமதிகள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# அறிக்கையை உருவாக்கு} other {# அறிக்கைகளை உருவாக்கு}}",
     "valid": true
   },
   {
@@ -33040,6 +33156,14 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# வரைவு அறிக்கை உருவாக்கப்பட்டது} other {# வரைவு அறிக்கைகள் உருவாக்கப்பட்டன}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# வரைவை அங்கீகரி} other {# வரைவுகளை அங்கீகரி}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# வினா} other {# வினாக்கள்}}",
     "valid": true
   },
@@ -33056,6 +33180,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {Approve # draft} other {Approve # drafts}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {Copy # class group} other {Copy # class groups}}",
     "valid": true
   },
@@ -33068,7 +33196,15 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {Make # card} other {Make # cards}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {Offline · # pending} other {Offline · # pending}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {Publish # approved card} other {Publish # approved cards}}",
     "valid": true
   },
   {
@@ -33128,7 +33264,15 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {इस सत्र के # मूल्यांकन के अंक अभी खुले हैं। पहले उसे ग्रेडबुक में पूरा करें।} other {इस सत्र के # मूल्यांकनों के अंक अभी खुले हैं। पहले उन्हें ग्रेडबुक में पूरा करें।}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {ऑफ़लाइन · # लंबित} other {ऑफ़लाइन · # लंबित}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {அங்கீகரித்த # அறிக்கையை வெளியிடு} other {அங்கீகரித்த # அறிக்கைகளை வெளியிடு}}",
     "valid": true
   },
   {
@@ -33137,6 +33281,10 @@
   },
   {
     "text": "{count, plural, one {இந்த ஆண்டில் # பதிவு} other {இந்த ஆண்டில் # பதிவுகள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {இந்தப் பருவத்தின் # மதிப்பீட்டின் மதிப்பெண்கள் இன்னும் முடிக்கப்படவில்லை. முதலில் அதை மதிப்பெண் பதிவேட்டில் முடிக்கவும்.} other {இந்தப் பருவத்தின் # மதிப்பீடுகளின் மதிப்பெண்கள் இன்னும் முடிக்கப்படவில்லை. முதலில் அவற்றை மதிப்பெண் பதிவேட்டில் முடிக்கவும்.}}",
     "valid": true
   },
   {
@@ -35984,6 +36132,10 @@
     "valid": true
   },
   {
+    "text": "अंक बदल गए हैं। कक्षा फिर जाँचें।",
+    "valid": true
+  },
+  {
     "text": "अंक बदले गए",
     "valid": true
   },
@@ -36013,6 +36165,10 @@
   },
   {
     "text": "अंकित",
+    "valid": true
+  },
+  {
+    "text": "अंकों की प्रतीक्षा",
     "valid": true
   },
   {
@@ -39868,6 +40024,10 @@
     "valid": true
   },
   {
+    "text": "इस कक्षा के कार्ड",
+    "valid": true
+  },
+  {
     "text": "इस कक्षा के किसी भी शिक्षार्थी पर यह योजना लागू नहीं होती।",
     "valid": true
   },
@@ -39877,6 +40037,10 @@
   },
   {
     "text": "इस कक्षा में अभी कोई विषय नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस कक्षा में शिक्षार्थी या विषय नहीं हैं।",
     "valid": true
   },
   {
@@ -39929,6 +40093,10 @@
   },
   {
     "text": "इस कार्ड को खोया हुआ चिह्नित करें ताकि इसका सामान्य उपयोग न हो सके।",
+    "valid": true
+  },
+  {
+    "text": "इस कार्ड को संपादन के लिए वापस मसौदा बनाएँ?",
     "valid": true
   },
   {
@@ -42388,6 +42556,10 @@
     "valid": true
   },
   {
+    "text": "कक्षा की जाँच नहीं हो सकी। फिर प्रयास करें।",
+    "valid": true
+  },
+  {
     "text": "कक्षा के इस विषय का पत्र परीक्षा में पहले से है।",
     "valid": true
   },
@@ -42397,6 +42569,10 @@
   },
   {
     "text": "कक्षा कोड",
+    "valid": true
+  },
+  {
+    "text": "कक्षा जाँचें",
     "valid": true
   },
   {
@@ -43192,6 +43368,10 @@
     "valid": true
   },
   {
+    "text": "कार्ड सत्र के जाँचे गए और प्रकाशित अंकों से बनते हैं। आपके प्रकाशित करने तक परिवारों के लिए कुछ नहीं बदलता।",
+    "valid": true
+  },
+  {
     "text": "कार्डधारक",
     "valid": true
   },
@@ -43685,6 +43865,10 @@
   },
   {
     "text": "कुंजी साबित करती है कि ऐप आपका है। कुंजी खुद कभी नहीं दिखाई जाती।",
+    "valid": true
+  },
+  {
+    "text": "कुछ अंक फिर खोले गए। कक्षा फिर जाँचें।",
     "valid": true
   },
   {
@@ -47124,6 +47308,10 @@
     "valid": true
   },
   {
+    "text": "टिप्पणियाँ लिखें",
+    "valid": true
+  },
+  {
     "text": "टिप्पणियां (वैकल्पिक)",
     "valid": true
   },
@@ -48936,6 +49124,10 @@
     "valid": true
   },
   {
+    "text": "नया कार्ड",
+    "valid": true
+  },
+  {
     "text": "नया कोड",
     "valid": true
   },
@@ -49101,6 +49293,10 @@
   },
   {
     "text": "नाम सहित",
+    "valid": true
+  },
+  {
+    "text": "नाम, हस्ताक्षर और मुहर",
     "valid": true
   },
   {
@@ -50576,6 +50772,10 @@
     "valid": true
   },
   {
+    "text": "पहले ग्रेडबुक में ग्रेडिंग योजना जोड़ें।",
+    "valid": true
+  },
+  {
     "text": "पहले दिन के बाद का दिन चुनें, अधिकतम 550 दिन बाद।",
     "valid": true
   },
@@ -51736,6 +51936,10 @@
     "valid": true
   },
   {
+    "text": "प्रकाशित कार्ड बदलेगा",
+    "valid": true
+  },
+  {
     "text": "प्रकाशित समय सारणी प्रिंट करें",
     "valid": true
   },
@@ -51745,6 +51949,10 @@
   },
   {
     "text": "प्रकाशित हो गया।",
+    "valid": true
+  },
+  {
+    "text": "प्रकाशित होते ही शिक्षार्थी और अभिभावक कार्ड देख सकते हैं। जिस कार्ड को यह बदलता है वह फिर नहीं दिखता।",
     "valid": true
   },
   {
@@ -51985,6 +52193,10 @@
   },
   {
     "text": "प्रतिलिपि",
+    "valid": true
+  },
+  {
+    "text": "प्रतिलेख",
     "valid": true
   },
   {
@@ -52949,6 +53161,10 @@
   },
   {
     "text": "प्रिंट करें या PDF सहेजें",
+    "valid": true
+  },
+  {
+    "text": "प्रिंट के लिए एक शिक्षार्थी चुनें: एक बार में अधिकतम {count, number} कार्ड।",
     "valid": true
   },
   {
@@ -54921,6 +55137,10 @@
   },
   {
     "text": "मसौदा दिखाएँ",
+    "valid": true
+  },
+  {
+    "text": "मसौदा बदलेगा",
     "valid": true
   },
   {
@@ -57589,6 +57809,10 @@
   },
   {
     "text": "रिपोर्ट कार्ड की स्थिति बदल गई",
+    "valid": true
+  },
+  {
+    "text": "रिपोर्ट कार्ड बनाएँ",
     "valid": true
   },
   {
@@ -64196,6 +64420,10 @@
     "valid": true
   },
   {
+    "text": "स्वीकृत, अभी प्रकाशित नहीं",
+    "valid": true
+  },
+  {
     "text": "स्वीकृत: {date}",
     "valid": true
   },
@@ -64385,6 +64613,10 @@
   },
   {
     "text": "हर शिक्षार्थी के लिए अगले वर्ष की कक्षा तय करें। पुष्टि करने तक कुछ नहीं बदलेगा।",
+    "valid": true
+  },
+  {
+    "text": "हर शिक्षार्थी के लिए बदलाव",
     "valid": true
   },
   {
@@ -64740,6 +64972,10 @@
     "valid": true
   },
   {
+    "text": "அங்கீகரிக்கப்பட்டது, இன்னும் வெளியிடப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "அங்கீகரிக்கப்பட்டவர்களை ஏற்ற முடியவில்லை.",
     "valid": true
   },
@@ -64809,6 +65045,10 @@
   },
   {
     "text": "அச்சிட இன்னும் எதுவும் இல்லை. முதலில் நுழைவுச்சீட்டுகளை வழங்கவும் அல்லது இருக்கைத் திட்டத்தை உருவாக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "அச்சிட ஒரு கற்பவரைத் தேர்ந்தெடுக்கவும்: ஒரு அச்சில் அதிகபட்சம் {count, number} அறிக்கைகள்.",
     "valid": true
   },
   {
@@ -68800,11 +69040,19 @@
     "valid": true
   },
   {
+    "text": "இந்த வகுப்பின் அறிக்கைகள்",
+    "valid": true
+  },
+  {
     "text": "இந்த வகுப்பில் இன்னும் பாடங்கள் இல்லை.",
     "valid": true
   },
   {
     "text": "இந்த வகுப்பில் எந்தக் கற்பவருக்கும் இந்தத் திட்டம் பொருந்தாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வகுப்பில் கற்பவர்கள் அல்லது பாடங்கள் இல்லை.",
     "valid": true
   },
   {
@@ -73828,6 +74076,10 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு கற்பவருக்கும் என்ன மாறுகிறது",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு காப்புப்பிரதியும் எழுதப்படும் முன் உங்கள் விசைகளால் மறையாக்கப்படுகிறது.",
     "valid": true
   },
@@ -75136,6 +75388,10 @@
     "valid": true
   },
   {
+    "text": "கல்விப் பதிவுச் சுருக்கம்",
+    "valid": true
+  },
+  {
     "text": "கல்வியாண்டில், சேர்க்கை தேதிக்கு முந்தாத ஒரு நாளைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -76065,6 +76321,10 @@
   },
   {
     "text": "குறிப்பு: {note}",
+    "valid": true
+  },
+  {
+    "text": "குறிப்புகளை எழுது",
     "valid": true
   },
   {
@@ -77961,6 +78221,10 @@
   },
   {
     "text": "சில பாடவேளைகளுக்கு ஆசிரியர் ஒதுக்கப்பட்டுள்ளார்",
+    "valid": true
+  },
+  {
+    "text": "சில மதிப்பெண்கள் மீண்டும் திறக்கப்பட்டன. வகுப்பை மீண்டும் சரிபார்க்கவும்.",
     "valid": true
   },
   {
@@ -80373,6 +80637,10 @@
   },
   {
     "text": "திருத்தும் மொழி",
+    "valid": true
+  },
+  {
+    "text": "திருத்துவதற்காக இந்த அறிக்கையை மீண்டும் வரைவாக மாற்றவா?",
     "valid": true
   },
   {
@@ -85768,6 +86036,10 @@
     "valid": true
   },
   {
+    "text": "பருவத்தின் சரிபார்க்கப்பட்ட, வெளியிடப்பட்ட மதிப்பெண்களிலிருந்து அறிக்கைகள் உருவாகின்றன. நீங்கள் வெளியிடும் வரை குடும்பங்களுக்கு எதுவும் மாறாது.",
+    "valid": true
+  },
+  {
     "text": "பருவம்",
     "valid": true
   },
@@ -87084,6 +87356,10 @@
     "valid": true
   },
   {
+    "text": "பெயர், கையொப்பம், முத்திரை",
+    "valid": true
+  },
+  {
     "text": "பெரிய எழுத்துகள்",
     "valid": true
   },
@@ -87760,7 +88036,15 @@
     "valid": true
   },
   {
+    "text": "மதிப்பெண் அறிக்கை",
+    "valid": true
+  },
+  {
     "text": "மதிப்பெண் அறிக்கை கிடைக்கவில்லை",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண் அறிக்கைகளை உருவாக்கு",
     "valid": true
   },
   {
@@ -87848,6 +88132,10 @@
     "valid": true
   },
   {
+    "text": "மதிப்பெண்களுக்காகக் காத்திருக்கிறது",
+    "valid": true
+  },
+  {
     "text": "மதிப்பெண்களுக்குத் திற",
     "valid": true
   },
@@ -87889,6 +88177,10 @@
   },
   {
     "text": "மதிப்பெண்கள் குறைவு",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண்கள் மாறியுள்ளன. வகுப்பை மீண்டும் சரிபார்க்கவும்.",
     "valid": true
   },
   {
@@ -88912,6 +89204,10 @@
     "valid": true
   },
   {
+    "text": "மீண்டும் வரைவுக்கு",
+    "valid": true
+  },
+  {
     "text": "மீதமுள்ள அளவு: {quantity}",
     "valid": true
   },
@@ -89513,6 +89809,10 @@
   },
   {
     "text": "முதலில் பாதுகாவலர் ஒப்புதல் தேவை அல்லது ஏற்கனவே முடிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "முதலில் மதிப்பெண் பதிவேட்டில் தரமதிப்பீட்டு முறையைச் சேர்க்கவும்.",
     "valid": true
   },
   {
@@ -90696,6 +90996,14 @@
     "valid": true
   },
   {
+    "text": "வகுப்பைச் சரிபார்",
+    "valid": true
+  },
+  {
+    "text": "வகுப்பைச் சரிபார்க்க முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "வகை",
     "valid": true
   },
@@ -91361,6 +91669,10 @@
   },
   {
     "text": "வரைவு மதிப்பீடுகள் கணக்கிடப்படாது. வராமை 0 ஆகக் கணக்கிடப்படும். பதியாத மதிப்பெண் விடப்படும்; முடிவு முழுமையற்றது (*) எனக் குறிக்கப்படும்.",
+    "valid": true
+  },
+  {
+    "text": "வரைவு மாறும்",
     "valid": true
   },
   {
@@ -93360,6 +93672,10 @@
     "valid": true
   },
   {
+    "text": "வெளியிடப்பட்ட அறிக்கைக்கு மாற்று",
+    "valid": true
+  },
+  {
     "text": "வெளியிடப்பட்ட அல்லது பெறப்பட்ட ஆணைகள் எதுவும் இல்லை.",
     "valid": true
   },
@@ -93409,6 +93725,10 @@
   },
   {
     "text": "வெளியிட்ட அட்டவணையை அச்சிடு",
+    "valid": true
+  },
+  {
+    "text": "வெளியிட்டவுடன் கற்பவர்களும் பாதுகாவலர்களும் அறிக்கையைக் காண்பார்கள். அது மாற்றும் பழைய அறிக்கை பிறகு காட்டப்படாது.",
     "valid": true
   },
   {

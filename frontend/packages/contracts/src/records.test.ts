@@ -16,6 +16,8 @@ const report = {
   learnerId,
   academicYearId: "year-2026",
   periodId: "period-term-1",
+  classGroupId: "class-7a",
+  replacesId: null,
   templateId: "template-report",
   lines: [{ subjectId: "subject-maths", grade: "A2", marksPercent: 89.5, remark: null }],
   overallRemark: "Explains mathematical reasoning clearly.",
@@ -47,10 +49,10 @@ const certificate = {
 
 describe("report cards", () => {
   it("accepts only a target status in a status change request", () => {
-    for (const status of ["approved", "published", "withdrawn"]) {
+    for (const status of ["draft", "approved", "published", "withdrawn"]) {
       expect(ReportCardStatusInputSchema.safeParse({ status }).success).toBe(true);
     }
-    for (const input of [{}, { status: "draft" }, { status: "approved", extra: true }]) {
+    for (const input of [{}, { status: "superseded" }, { status: "approved", extra: true }]) {
       expect(ReportCardStatusInputSchema.safeParse(input).success).toBe(false);
     }
   });
