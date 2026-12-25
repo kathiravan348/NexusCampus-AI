@@ -27,6 +27,7 @@ export const queryKeys = {
       scoped(s, "m01", "institution-profile", institutionId),
     calendars: (s: KeyScope, institutionId: string) => scoped(s, "m01", "calendars", institutionId),
     readiness: (s: KeyScope) => scoped(s, "m01", "readiness"),
+    launch: (s: KeyScope, institutionId: string) => scoped(s, "m01", "launch", institutionId),
     localeSettings: (s: KeyScope, institutionId: string | null) =>
       scoped(s, "m01", "locale-settings", institutionId),
   },

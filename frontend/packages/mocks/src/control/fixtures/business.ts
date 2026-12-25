@@ -5,11 +5,13 @@ import type {
   DealRegistration,
   DpaRecord,
   ImplementationProject,
+  LaunchReport,
   Partner,
   SecurityIncident,
   SubProcessor,
 } from "@nexus/contracts";
-import { ACCOUNT, PARTNER, STAFF } from "./ids";
+import { TENANT } from "../../fixtures/ids";
+import { ACCOUNT, DEPLOYMENT, PARTNER, STAFF } from "./ids";
 
 export const PARTNERS = [
   {
@@ -175,6 +177,38 @@ export const IMPLEMENTATION_PROJECTS = [
     createdAt: "2026-09-12T09:00:00Z",
   },
 ] satisfies readonly ImplementationProject[];
+
+/** What the servers of two customers report: Sunrise starts, Riverside is half way (NEX-817). */
+export const LAUNCH_REPORTS = [
+  {
+    deploymentId: DEPLOYMENT.euShared,
+    accountId: ACCOUNT.riverside,
+    tenantId: TENANT.riverside,
+    institutions: 2,
+    live: 1,
+    steps: [
+      { key: "imports", signed: 2, lastSignedOn: "2026-09-08" },
+      { key: "training", signed: 1, lastSignedOn: "2026-09-10" },
+      { key: "firstRollCall", signed: 1, lastSignedOn: "2026-09-14" },
+      { key: "firstBilling", signed: 0, lastSignedOn: null },
+    ],
+    reportedAt: "2026-09-15T06:00:00Z",
+  },
+  {
+    deploymentId: DEPLOYMENT.inShared,
+    accountId: ACCOUNT.sunrise,
+    tenantId: "ten-sr",
+    institutions: 1,
+    live: 0,
+    steps: [
+      { key: "imports", signed: 1, lastSignedOn: "2026-09-14" },
+      { key: "training", signed: 0, lastSignedOn: null },
+      { key: "firstRollCall", signed: 0, lastSignedOn: null },
+      { key: "firstBilling", signed: 0, lastSignedOn: null },
+    ],
+    reportedAt: "2026-09-15T06:00:00Z",
+  },
+] satisfies readonly LaunchReport[];
 
 /** Twelve months of company metrics in INR (P16): steady growth, low churn. Deterministic for tests. */
 export const BUSINESS_METRICS: readonly BusinessMetrics[] = Array.from({ length: 12 }, (_, i) => {

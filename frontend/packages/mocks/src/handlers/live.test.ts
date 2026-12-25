@@ -1,4 +1,8 @@
-import { InstitutionReadinessSchema, type AcademicCalendar } from "@nexus/contracts";
+import {
+  InstitutionLaunchSchema,
+  InstitutionReadinessSchema,
+  type AcademicCalendar,
+} from "@nexus/contracts";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { MOCK_HEADER } from "../context";
 import { mockDb, resetMockDb } from "../db";
@@ -62,5 +66,36 @@ describe("setup and live (M01, NEX-792)", () => {
     expect((await send(USER.rvAmira, path)).status).toBe(403);
     const other = `/institutions/${INSTITUTION.littleSteps}/readiness`;
     expect((await send(USER.rvHelen, other)).status).toBe(404);
+  });
+});
+
+describe("launch sign-offs (M01, NEX-817)", () => {
+  beforeAll(() => server.listen());
+  afterEach(() => resetMockDb());
+  afterAll(() => server.close());
+
+  const put = async (user: string, step: string, signed: unknown) => {
+    const answer = await fetch(`http://localhost/api/v1/institutions/${SCHOOL}/launch/${step}`, {
+      method: "PUT",
+      headers: { [MOCK_HEADER.tenant]: TENANT.riverside, [MOCK_HEADER.user]: user },
+      body: JSON.stringify({ signed }),
+    });
+    return { status: answer.status, data: await answer.json() };
+  };
+
+  it("signs with a record, once, and refuses families, unknown steps and a missing record", async () => {
+    const audits = mockDb.auditEvents.length;
+    const signed = InstitutionLaunchSchema.parse(
+      (await put(USER.rvHelen, "firstRollCall", true)).data,
+    );
+    expect(signed.steps[2]!.signedOn).not.toBeNull();
+    await put(USER.rvHelen, "firstRollCall", true);
+    expect(mockDb.auditEvents).toHaveLength(audits + 1);
+    expect((await put(FAMILY, "training", true)).status).toBe(403);
+    expect((await put(USER.rvHelen, "party", true)).status).toBe(400);
+    expect((await put(USER.rvHelen, "training", "yes")).status).toBe(400);
+    mockDb.feeInvoices = [];
+    expect((await put(USER.rvHelen, "firstBilling", true)).status).toBe(409);
+    expect((await send(USER.rvHelen, "/institutions/ins-ls/launch")).status).toBe(404);
   });
 });

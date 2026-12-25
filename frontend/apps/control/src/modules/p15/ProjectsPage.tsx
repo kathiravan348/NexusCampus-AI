@@ -1,11 +1,12 @@
 import type { ImplementationProject } from "@nexus/contracts";
 import { useControlText } from "@nexus/i18n/control";
-import { useProjects, useStaffDirectory } from "@nexus/services/control";
+import { useLaunchReports, useProjects, useStaffDirectory } from "@nexus/services/control";
 import { Badge, Card, EmptyState, Select, Skeleton } from "@nexus/ui-core";
 import { CheckCircle2, Circle } from "lucide-react";
 import { useState } from "react";
 import { useControlFormat } from "../../app/format";
 import { useAccountNames } from "../../app/names";
+import { LaunchProgress } from "./LaunchProgress";
 import { KIND_KEY, PROJECT_STATUS } from "./labels";
 
 type Status = ImplementationProject["status"];
@@ -17,6 +18,7 @@ export default function ProjectsPage() {
   const fmt = useControlFormat();
   const [status, setStatus] = useState<Status | "">("");
   const projects = useProjects(status || null);
+  const launches = useLaunchReports();
   const accounts = useAccountNames();
   const staff = useStaffDirectory();
   const today = new Date().toISOString().slice(0, 10);
@@ -107,6 +109,11 @@ export default function ProjectsPage() {
                         })}
                       </ul>
                     </section>
+                    {launches.data && (
+                      <LaunchProgress
+                        reports={launches.data.items.filter((row) => row.accountId === p.accountId)}
+                      />
+                    )}
                   </div>
                 </Card>
               </li>

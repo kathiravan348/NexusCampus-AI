@@ -33,6 +33,11 @@ describe("P15 Projects", () => {
     expect(screen.getByText("Invite teachers and import families")).toBeInTheDocument();
     expect(screen.getAllByText("Overdue").length).toBeGreaterThan(0);
 
+    // Counts and days from the customer's own server; the air-gapped customer sends none.
+    expect(await screen.findByText("No launch report yet.")).toBeInTheDocument();
+    expect(screen.getByText("1 of 2 institutions live")).toBeInTheDocument();
+    expect(screen.getByText(/^2 of 2 signed off · last on /)).toBeInTheDocument();
+
     fireEvent.change(screen.getByRole("combobox", { name: "Status" }), {
       target: { value: "live" },
     });

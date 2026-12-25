@@ -16459,6 +16459,758 @@
       ]
     },
     {
+      "contract": "LaunchReport",
+      "samples": [
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": "acc-rv",
+            "tenantId": "ten-rv",
+            "institutions": 2,
+            "live": 1,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-in-1",
+            "accountId": "acc-sr",
+            "tenantId": "ten-sr",
+            "institutions": 1,
+            "live": 0,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "training",
+                "signed": 0,
+                "lastSignedOn": null
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 0,
+                "lastSignedOn": null
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": "acc-rv",
+            "tenantId": "ten-rv",
+            "institutions": 2,
+            "live": 1,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": "2026-09-15T06:00:00Z",
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "accountId": "acc-rv",
+            "tenantId": "ten-rv",
+            "institutions": 2,
+            "live": 1,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": null,
+            "accountId": "acc-rv",
+            "tenantId": "ten-rv",
+            "institutions": 2,
+            "live": 1,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": 12345,
+            "accountId": "acc-rv",
+            "tenantId": "ten-rv",
+            "institutions": 2,
+            "live": 1,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "tenantId": "ten-rv",
+            "institutions": 2,
+            "live": 1,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": null,
+            "tenantId": "ten-rv",
+            "institutions": 2,
+            "live": 1,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": 12345,
+            "tenantId": "ten-rv",
+            "institutions": 2,
+            "live": 1,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": "acc-rv",
+            "institutions": 2,
+            "live": 1,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": "acc-rv",
+            "tenantId": null,
+            "institutions": 2,
+            "live": 1,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": "acc-rv",
+            "tenantId": 12345,
+            "institutions": 2,
+            "live": 1,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": "acc-rv",
+            "tenantId": "ten-rv",
+            "live": 1,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": "acc-rv",
+            "tenantId": "ten-rv",
+            "institutions": null,
+            "live": 1,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": "acc-rv",
+            "tenantId": "ten-rv",
+            "institutions": "12345",
+            "live": 1,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": "acc-rv",
+            "tenantId": "ten-rv",
+            "institutions": 2,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": "acc-rv",
+            "tenantId": "ten-rv",
+            "institutions": 2,
+            "live": null,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": "acc-rv",
+            "tenantId": "ten-rv",
+            "institutions": 2,
+            "live": "12345",
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": "acc-rv",
+            "tenantId": "ten-rv",
+            "institutions": 2,
+            "live": 1,
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": "acc-rv",
+            "tenantId": "ten-rv",
+            "institutions": 2,
+            "live": 1,
+            "steps": null,
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": "acc-rv",
+            "tenantId": "ten-rv",
+            "institutions": 2,
+            "live": 1,
+            "steps": "not-a-list",
+            "reportedAt": "2026-09-15T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": "acc-rv",
+            "tenantId": "ten-rv",
+            "institutions": 2,
+            "live": 1,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": "acc-rv",
+            "tenantId": "ten-rv",
+            "institutions": 2,
+            "live": 1,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "deploymentId": "dep-eu-1",
+            "accountId": "acc-rv",
+            "tenantId": "ten-rv",
+            "institutions": 2,
+            "live": 1,
+            "steps": [
+              {
+                "key": "imports",
+                "signed": 2,
+                "lastSignedOn": "2026-09-08"
+              },
+              {
+                "key": "training",
+                "signed": 1,
+                "lastSignedOn": "2026-09-10"
+              },
+              {
+                "key": "firstRollCall",
+                "signed": 1,
+                "lastSignedOn": "2026-09-14"
+              },
+              {
+                "key": "firstBilling",
+                "signed": 0,
+                "lastSignedOn": null
+              }
+            ],
+            "reportedAt": 12345
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "Sandbox",
       "samples": [
         {

@@ -1,6 +1,7 @@
 import type {
   CertificateContent,
   FinancialYear,
+  LaunchStepKey,
   LearnerStatus,
   PromotionAction,
 } from "@nexus/contracts";
@@ -85,6 +86,8 @@ function createDb() {
       string,
       string | null
     >,
+    /** Signed launch steps, by institution and step (NEX-817). */
+    launchSignoffs: {} as Record<string, Partial<Record<LaunchStepKey, string>>>,
     campuses: clone(F.CAMPUSES),
     typeProfiles: clone(F.INSTITUTION_TYPE_PROFILES),
     /** With the next year, so that the year-end can be tried (NEX-815). */

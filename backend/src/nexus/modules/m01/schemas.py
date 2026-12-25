@@ -33,6 +33,27 @@ class ReadinessOut(Contract):
     checks: list[ReadinessCheckOut]
 
 
+LaunchStep = Literal["imports", "training", "firstRollCall", "firstBilling"]
+
+
+class LaunchStepOut(Contract):
+    key: LaunchStep
+    #: Finished imports, submitted attendance sessions or issued invoices; null for training.
+    count: int | None
+    signed_on: date | None
+
+
+class LaunchOut(Contract):
+    """The launch steps of an institution and the day each was signed (NEX-817)."""
+
+    institution_id: str
+    steps: list[LaunchStepOut]
+
+
+class LaunchSignIn(Contract):
+    signed: bool
+
+
 class LocaleSettings(Contract):
     default_locale: str
     supported_locales: list[str] = Field(min_length=1)

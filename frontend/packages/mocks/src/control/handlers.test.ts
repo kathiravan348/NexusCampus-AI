@@ -76,6 +76,7 @@ const LISTS = [
   "incidents",
   "dpas",
   "projects",
+  "launch-reports",
   "metrics",
   "account-health",
 ];

@@ -251,6 +251,9 @@ Menu **Projects** (super admin, implementation).
   kind (**Onboarding**, **Data migration**, **Self-hosted install**, **Training**), lead consultant and go-live date.
 - The checklist shows "2 of 3 tasks done", each task with its due date; an open task past its date is **Overdue**.
 - **AI draft — check before sharing** marks a plan drafted by AI; a consultant checks it before the customer sees it.
+- **Signed off by the customer** shows, from the customer's own servers, how many institutions are live and how many signed off
+  imports, training, first roll call and first billing, with the last day. An air-gapped server, or one with telemetry off,
+  sends nothing: **No launch report yet.** The report never changes the tasks of the project.
 - Use **Status** to show one status only.
 
 ### Analytics

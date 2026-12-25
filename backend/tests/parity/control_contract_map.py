@@ -27,6 +27,7 @@ from nexus.control.commercial import (
 )
 from nexus.control.delivery_extras import Extension, ExtensionCompatibility, ImplementationProject, Sandbox
 from nexus.control.fleet import Deployment, HealthSignal
+from nexus.control.launch import LaunchReport
 from nexus.control.licences import Licence
 from nexus.control.provisioning import OffboardingJob, PortabilityJob, ProvisioningJob, ShredCertificate
 from nexus.control.releases import Release, Rollout
@@ -65,6 +66,7 @@ CONTROL_CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "Extension": Extension,
     "ExtensionCompatibility": ExtensionCompatibility,
     "ImplementationProject": ImplementationProject,
+    "LaunchReport": LaunchReport,
     "Sandbox": Sandbox,
     "DealRegistration": DealRegistration,
     "Commission": Commission,

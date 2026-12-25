@@ -2803,6 +2803,42 @@
     "message": "Overdue",
     "description": "Badge on an open task past its due date."
   },
+  "p15.launch.heading": {
+    "message": "Signed off by the customer",
+    "description": "Heading of the launch steps a customer reports from its own server."
+  },
+  "p15.launch.none": {
+    "message": "No launch report yet.",
+    "description": "Shown when the server of the customer has sent no launch report."
+  },
+  "p15.launch.live": {
+    "message": "{live} of {total} institutions live",
+    "description": "How many institutions of the customer are live."
+  },
+  "p15.launch.imports": {
+    "message": "Existing data is in",
+    "description": "Launch step: imports are finished."
+  },
+  "p15.launch.training": {
+    "message": "Staff are trained",
+    "description": "Launch step: training is finished."
+  },
+  "p15.launch.rollCall": {
+    "message": "First roll call",
+    "description": "Launch step: the first attendance was taken."
+  },
+  "p15.launch.billing": {
+    "message": "First billing",
+    "description": "Launch step: the first invoices were issued."
+  },
+  "p15.launch.signed": {
+    "message": "{signed} of {total} signed off",
+    "description": "How many institutions signed off a launch step."
+  },
+  "p15.launch.last": {
+    "message": "last on {date}",
+    "description": "The newest sign-off day of a launch step."
+  },
   "p15.taskDone": {
     "message": "Done",
     "description": "Screen-reader label of the tick icon of a finished task."
