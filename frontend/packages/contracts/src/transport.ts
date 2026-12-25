@@ -270,3 +270,25 @@ export const RouteSuggestionDecisionInputSchema = z.strictObject({
   decision: z.enum(["accepted", "edited", "rejected"]),
 });
 export type RouteSuggestionDecisionInput = z.infer<typeof RouteSuggestionDecisionInputSchema>;
+
+export const DailyTripsInputSchema = z
+  .strictObject({
+    routeId: IdSchema,
+    vehicleId: IdSchema,
+    driverStaffProfileId: IdSchema,
+    startsOn: IsoDateSchema,
+    endsOn: IsoDateSchema,
+    replaceTripId: IdSchema.nullable(),
+  })
+  .superRefine((input, ctx) => {
+    const days = (Date.parse(input.endsOn) - Date.parse(input.startsOn)) / 86400000;
+    if (days < 0 || days > 30 || (input.replaceTripId !== null && days !== 0))
+      issue(ctx, "endsOn", "Choose up to 31 days or one replacement day");
+  });
+export type DailyTripsInput = z.infer<typeof DailyTripsInputSchema>;
+export const DailyTripsResultSchema = z.strictObject({
+  id: IdSchema,
+  scheduled: z.int().nonnegative(),
+  skipped: z.int().nonnegative(),
+  missing: z.int().nonnegative(),
+});

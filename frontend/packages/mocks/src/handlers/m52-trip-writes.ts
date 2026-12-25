@@ -7,7 +7,7 @@ import {
   type TransportTrip,
 } from "@nexus/contracts";
 import type { ZodType } from "zod";
-import { ApiFailure, apiError, tenantDate } from "../context";
+import { type Viewer, ApiFailure, apiError, tenantDate } from "../context";
 import { mockDb } from "../db";
 import { found } from "./route";
 import { appendAudit, json, newId, writeRoute } from "./write";
@@ -15,6 +15,7 @@ import { appendAudit, json, newId, writeRoute } from "./write";
 export const MANAGE = "m52.transport.manage";
 
 export interface Context {
+  viewer: Viewer;
   tenantId: string;
   staffId: string;
   id: string | undefined;
@@ -22,7 +23,7 @@ export interface Context {
   now: string;
 }
 
-interface Result {
+export interface Result {
   row: { id: string };
   status: 200 | 201;
   targetType: string;
@@ -99,6 +100,7 @@ export function writeM52(
       const cached = replay === null ? undefined : rows.get(replay);
       if (cached) return json(cached);
       const result = action({
+        viewer,
         tenantId,
         staffId: staff.id,
         id: params["id"],

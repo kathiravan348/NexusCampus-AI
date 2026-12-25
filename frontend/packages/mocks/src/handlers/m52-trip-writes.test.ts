@@ -198,3 +198,34 @@ it("counts distinct linked guardians in a delay alert", async () => {
   expect(alert).not.toHaveProperty("learnerId");
   expect(alert).not.toHaveProperty("guardianId");
 });
+
+it("schedules open days only and refuses duplicates", async () => {
+  const route = mockDb.transportRoutes.find((x) => x.tenantId === tenant && x.active)!;
+  const campus = mockDb.campuses.find((x) => x.id === route.campusId)!;
+  const cal = mockDb.calendars.find((x) => x.institutionId === campus.institutionId)!;
+  const driver = mockDb.roleProfiles.find(
+    (x) =>
+      x.institutionId === campus.institutionId &&
+      x.kind === "staff" &&
+      x.status === "active" &&
+      (!x.campusId || x.campusId === campus.id),
+  )!;
+  const bus = mockDb.vehicles.find((x) => x.tenantId === tenant && x.active)!;
+  const startsOn = cal.startsOn;
+  cal.holidays = [];
+  const body = {
+    routeId: route.id,
+    vehicleId: bus.id,
+    driverStaffProfileId: driver.id,
+    startsOn,
+    endsOn: startsOn,
+    replaceTripId: null,
+  };
+  expect((await write("/transport-trips", body)).status).toBe(201);
+  expect((await write("/transport-trips", body)).status).toBe(409);
+  cal.holidays = [{ date: startsOn, name: "Closed" }];
+  expect(await (await write("/transport-trips", body)).json()).toMatchObject({
+    skipped: 1,
+    scheduled: 0,
+  });
+});

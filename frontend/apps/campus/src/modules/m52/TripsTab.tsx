@@ -17,6 +17,7 @@ import { useOnline } from "../../app/RouteGuard";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { useM52Permission } from "./actionError";
+import { DailyTripsDialog } from "./DailyTripsDialog";
 import { DelayAlertDialog } from "./DelayAlertDialog";
 import { card } from "./RoutesTab";
 import { TripActions } from "./TripActions";
@@ -80,6 +81,7 @@ export function TripsTab() {
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-section-title font-semibold">{t("m52.tab.trips")}</h2>
+        {canManage && <DailyTripsDialog />}
         {canManage && !online && (
           <p className="text-body-sm text-text-secondary">{t("m52.action.offline")}</p>
         )}
@@ -158,6 +160,7 @@ function TripCard({
   readonly onNotice: (notice: TripNotice) => void;
 }) {
   const t = useText();
+  const canManage = useM52Permission("m52.transport.manage");
   const formatCalDate = useCalendarDate();
   const routeTitle = route ? `${route.code} — ${route.name}` : t("m52.route.unknown");
 
@@ -182,6 +185,7 @@ function TripCard({
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {canManage && trip.status === "scheduled" && <DailyTripsDialog trip={trip} />}
           <TripActions trip={trip} onNotice={(key) => onNotice({ key })} />
           <DelayAlertDialog
             trip={trip}

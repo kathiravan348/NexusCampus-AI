@@ -772,6 +772,10 @@
     "valid": true
   },
   {
+    "text": "31 நாட்கள் வரை தேர்ந்தெடுக்கவும். விடுமுறைகளும் கல்வி நாட்காட்டிக்கு வெளியே உள்ள தேதிகளும் தவிர்க்கப்படும்.",
+    "valid": true
+  },
+  {
     "text": "4 और 90 के बीच सीट संख्या दर्ज करें",
     "valid": true
   },
@@ -5468,6 +5472,10 @@
     "valid": true
   },
   {
+    "text": "Change bus or driver",
+    "valid": true
+  },
+  {
     "text": "Change class",
     "valid": true
   },
@@ -5621,6 +5629,10 @@
   },
   {
     "text": "Check for a repeated identifier, an existing record or a conflicting placement.",
+    "valid": true
+  },
+  {
+    "text": "Check for an existing trip, insufficient seats or an unavailable driver or vehicle.",
     "valid": true
   },
   {
@@ -6517,6 +6529,10 @@
   },
   {
     "text": "Choose up to 20 outcomes.",
+    "valid": true
+  },
+  {
+    "text": "Choose up to 31 calendar days. Holidays and dates outside the academic calendar are skipped.",
     "valid": true
   },
   {
@@ -24832,6 +24848,10 @@
     "valid": true
   },
   {
+    "text": "Schedule trips",
+    "valid": true
+  },
+  {
     "text": "Schedule unavailable",
     "valid": true
   },
@@ -25309,6 +25329,10 @@
   },
   {
     "text": "Select no more than 30 learners.",
+    "valid": true
+  },
+  {
+    "text": "Select the bus and driver for this trip only. Check the missing rider count after saving.",
     "valid": true
   },
   {
@@ -29537,6 +29561,10 @@
   },
   {
     "text": "Trips & consent",
+    "valid": true
+  },
+  {
+    "text": "Trips saved: {scheduled, number}. Dates skipped: {skipped, number}. Riders missing from the original list: {missing, number}.",
     "valid": true
   },
   {
@@ -37092,6 +37120,10 @@
     "valid": true
   },
   {
+    "text": "अधिकतम 31 दिन चुनें। छुट्टियाँ और शैक्षणिक कैलेंडर से बाहर की तारीखें छोड़ दी जाएँगी।",
+    "valid": true
+  },
+  {
     "text": "अधिकतम 5 साक्ष्य फ़ाइलें संलग्न करें",
     "valid": true
   },
@@ -44596,6 +44628,10 @@
     "valid": true
   },
   {
+    "text": "केवल इस यात्रा के लिए बस और चालक चुनें। सहेजने के बाद सूची से छूटे यात्रियों की संख्या जाँचें।",
+    "valid": true
+  },
+  {
     "text": "केवल उपस्थिति और व्यवहार पर आधारित AI सुझाव। निर्णय प्रशिक्षित व्यक्ति करता है।",
     "valid": true
   },
@@ -51484,6 +51520,10 @@
     "valid": true
   },
   {
+    "text": "पहले से तय यात्रा, कम सीटें या अनुपलब्ध चालक या वाहन की जाँच करें।",
+    "valid": true
+  },
+  {
     "text": "पहले से निरस्त है। नवीनतम स्थिति देखने के लिए यह संवाद बंद करें और पृष्ठ फिर से लोड करें।",
     "valid": true
   },
@@ -54753,6 +54793,10 @@
   },
   {
     "text": "बस",
+    "valid": true
+  },
+  {
+    "text": "बस या चालक बदलें",
     "valid": true
   },
   {
@@ -58101,6 +58145,10 @@
   },
   {
     "text": "यात्राएँ और सहमति",
+    "valid": true
+  },
+  {
+    "text": "यात्राएँ तय करें",
     "valid": true
   },
   {
@@ -63621,6 +63669,10 @@
   },
   {
     "text": "सहेजा नहीं जा सका। फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "सहेजी गई यात्राएँ: {scheduled, number}। छोड़ी गई तारीखें: {skipped, number}। मूल सूची से छूटे यात्री: {missing, number}।",
     "valid": true
   },
   {
@@ -70904,6 +70956,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பயணத்திற்கான பேருந்தையும் ஓட்டுநரையும் தேர்ந்தெடுக்கவும். சேமித்ததும் பட்டியலில் விடுபட்டவர்களின் எண்ணிக்கையைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பயணத்திற்கு மருத்துவச் சுருக்கம் எதுவும் பகிரப்படவில்லை",
     "valid": true
   },
@@ -74169,6 +74225,10 @@
   },
   {
     "text": "ஏற்கெனவே உள்ள தரவு சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஏற்கெனவே உள்ள பயணம், இருக்கைகள் பற்றாக்குறை அல்லது ஓட்டுநர் அல்லது வாகனம் கிடைக்காத நிலையைச் சரிபார்க்கவும்.",
     "valid": true
   },
   {
@@ -80109,6 +80169,10 @@
   },
   {
     "text": "சேமிக்கும் வரை இந்த முன்னோட்டத்துக்கு மட்டுமே பொருந்தும்.",
+    "valid": true
+  },
+  {
+    "text": "சேமித்த பயணங்கள்: {scheduled, number}. தவிர்த்த தேதிகள்: {skipped, number}. முதலில் இருந்த பட்டியலில் இருந்து விடுபட்டவர்கள்: {missing, number}.",
     "valid": true
   },
   {
@@ -86540,6 +86604,10 @@
     "valid": true
   },
   {
+    "text": "பயணங்களைத் திட்டமிடுக",
+    "valid": true
+  },
+  {
     "text": "பயணங்களைப் பார்",
     "valid": true
   },
@@ -88645,6 +88713,10 @@
   },
   {
     "text": "பேருந்து",
+    "valid": true
+  },
+  {
+    "text": "பேருந்து அல்லது ஓட்டுநரை மாற்றுக",
     "valid": true
   },
   {
