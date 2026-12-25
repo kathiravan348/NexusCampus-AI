@@ -3,6 +3,7 @@ import {
   AdmissionSavedSchema,
   type ApplyInput,
   type DecisionInput,
+  type PlacementInput,
   ApplicationSchema,
   EnquirySchema,
   PAGE_SIZE_MAX,
@@ -54,11 +55,15 @@ export function useAdmissionWrite() {
   const qc = useQueryClient();
   return useMutation({
     networkMode: "always",
-    mutationFn: (input: { id: string; body: DecisionInput } | { body: ApplyInput }) => {
+    mutationFn: (
+      input: { id: string; body: DecisionInput | PlacementInput } | { body: ApplyInput },
+    ) => {
       if (!navigator.onLine) throw new Error("Offline");
       const path =
         "id" in input
-          ? "/applications/" + encodeURIComponent(input.id) + "/decision"
+          ? "/applications/" +
+            encodeURIComponent(input.id) +
+            ("confirmed" in input.body ? "/placement" : "/decision")
           : "/applications";
       return client.send("POST", path, input.body, AdmissionSavedSchema);
     },
@@ -67,6 +72,7 @@ export function useAdmissionWrite() {
       await Promise.all([
         qc.invalidateQueries({ queryKey: queryKeys.m12.applications(session).slice(0, -1) }),
         qc.invalidateQueries({ queryKey: queryKeys.m02.people(session) }),
+        qc.invalidateQueries({ queryKey: queryKeys.m13.learners(session).slice(0, -1) }),
       ]);
     },
   });

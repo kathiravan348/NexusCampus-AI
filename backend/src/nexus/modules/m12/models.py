@@ -85,6 +85,9 @@ class Application(AdmissionsRow, Base):
     __table_args__ = (
         CheckConstraint("length(id) > 0", name="id_present"),
         ForeignKeyConstraint(["institution_id", "tenant_id"], ["institutions.id", "institutions.tenant_id"]),
+        ForeignKeyConstraint(
+            ["enrolment_id", "tenant_id"], ["enrolments.id", "enrolments.tenant_id"], name="fk_placement"
+        ),
         ForeignKeyConstraint(["enquiry_id", "tenant_id"], ["enquiries.id", "enquiries.tenant_id"]),
         ForeignKeyConstraint(["form_id", "tenant_id"], ["form_definitions.id", "form_definitions.tenant_id"]),
         ForeignKeyConstraint(
@@ -116,6 +119,7 @@ class Application(AdmissionsRow, Base):
         CheckConstraint("updated_at >= created_at", name="updated_at_valid"),
     )
     institution_id: Mapped[str] = mapped_column(String(ID_LENGTH))
+    enrolment_id: Mapped[str | None] = mapped_column(String(ID_LENGTH), unique=True)
     enquiry_id: Mapped[str | None] = mapped_column(String(ID_LENGTH))
     application_number: Mapped[str] = mapped_column(String(40))
     form_id: Mapped[str] = mapped_column(String(ID_LENGTH))

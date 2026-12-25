@@ -98,6 +98,7 @@ class Enrolment(AcademicRow, Timestamps, Base):
         CheckConstraint("status = 'active' OR effective_to IS NOT NULL", name="effective_to_present"),
         CheckConstraint("effective_to >= effective_from", name="dates_valid"),
         CheckConstraint("updated_at >= created_at", name="updated_at_valid"),
+        Index("uq_placement_ref", "id", "tenant_id", unique=True),
         Index("ix_enrolments_learner", "tenant_id", "learner_id", "id"),
     )
     learner_id: Mapped[str] = mapped_column(String(ID_LENGTH))

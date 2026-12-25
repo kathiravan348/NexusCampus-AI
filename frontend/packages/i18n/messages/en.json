@@ -6035,6 +6035,30 @@
     "message": "No seats remain after enrolments and current offers.",
     "description": "Admissions staff action or field. No seats remain after enrolments and current offers."
   },
+  "m12.place.enrol": {
+    "message": "Enrol learner",
+    "description": "Admissions staff action or field. Enrol learner"
+  },
+  "m12.place.cancel": {
+    "message": "Cancel place",
+    "description": "Admissions staff action or field. Cancel place"
+  },
+  "m12.place.number": {
+    "message": "Learner number",
+    "description": "Admissions staff action or field. Learner number"
+  },
+  "m12.place.start": {
+    "message": "Start date",
+    "description": "Admissions staff action or field. Start date"
+  },
+  "m12.place.verify": {
+    "message": "I verified the learner, class, documents and start date.",
+    "description": "Admissions staff action or field. I verified the learner, class, documents and start date."
+  },
+  "m12.place.review": {
+    "message": "I reviewed related invoices and confirm the release of this seat.",
+    "description": "Admissions staff action or field. I reviewed related invoices and confirm the release of this seat."
+  },
   "m12.nav.title": {
     "message": "Admissions",
     "description": "Admissions navigation (title)."

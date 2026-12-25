@@ -40,6 +40,14 @@ def intake(admissions: Engine) -> Iterator[Engine]:
             db.execute(text("DELETE FROM admission_offers WHERE class_group_id='cg-796'"))
             db.execute(text("DELETE FROM applications WHERE program_id='m12-apply'"))
             db.execute(text("DELETE FROM form_definitions WHERE name='Intake796 Form'"))
+            db.execute(text("DELETE FROM enrolments WHERE class_group_id='cg-796'"))
+            db.execute(text("DELETE FROM learners WHERE learner_number='797A'"))
+            db.execute(
+                text(
+                    "DELETE FROM role_profiles WHERE person_id IN "
+                    "(SELECT id FROM people WHERE legal_name LIKE 'Intake796%')"
+                )
+            )
             db.execute(text("DELETE FROM people WHERE legal_name LIKE 'Intake796%'"))
             db.execute(text("DELETE FROM class_groups WHERE id='cg-796'"))
 
@@ -97,6 +105,44 @@ def test_intake(client: TestClient, kc: FakeKeycloak, intake: Engine, answer: st
         assert client.post(path, json={**reply, "action": "accept"}, headers=headers).status_code == 409
     assert client.post(path, json=reply, headers=headers).status_code == 200
     assert client.post(path, json=reply, headers=headers).status_code == 409
+    if answer == "accept":
+        place = path.removesuffix("decision") + "placement"
+        body = {
+            **reply,
+            "action": "enrol",
+            "classGroupId": "cg-796",
+            "confirmed": True,
+            "learnerNumber": "797A",
+            "effectiveFrom": "2026-08-10",
+        }
+        assert client.post(place, json={**body, "effectiveFrom": "2000-01-01"}, headers=headers).status_code == 400
+        saved = client.post(place, json=body, headers=headers)
+        assert saved.status_code == 200, saved.text
+        assert client.post(place, json=body, headers=headers).status_code == 409
+        assert client.post(other, json=offer, headers=headers).status_code == 409
+        with intake.begin() as db:
+            assert (
+                db.scalar(
+                    text(
+                        "SELECT count(*) FROM learners l JOIN applications a "
+                        "ON l.person_id=a.applicant_person_id WHERE l.learner_number='797A'"
+                    )
+                )
+                == 1
+            )
+            db.execute(
+                text(
+                    "UPDATE enrolments SET status='completed',effective_to=effective_from WHERE class_group_id='cg-796'"
+                )
+            )
+        cancel = {**reply, "action": "cancel", "classGroupId": "cg-796", "confirmed": True}
+        assert client.post(place, json=cancel, headers=headers).status_code == 409
+        with intake.begin() as db:
+            db.execute(text("UPDATE enrolments SET status='active',effective_to=NULL WHERE class_group_id='cg-796'"))
+        assert client.post(place, json={**cancel, "confirmed": False}, headers=headers).status_code == 400
+        assert client.post(place, json=cancel, headers=headers).status_code == 200
+        assert client.post(place, json=cancel, headers=headers).status_code == 409
+        assert client.post(other, json=offer, headers=headers).status_code == 200
     if answer != "accept":
         assert client.post(other, json=offer, headers=headers).status_code == 200
     sign_in(client, kc, **base.TEACHER)

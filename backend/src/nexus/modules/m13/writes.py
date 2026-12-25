@@ -14,6 +14,7 @@ from nexus.modules.m01.models import AcademicCalendar, Campus, Institution
 from nexus.modules.m01.places import allowed_at
 from nexus.modules.m02.models import Person, RoleProfile
 from nexus.modules.m02.service import READ_RESTRICTED, audit, not_found
+from nexus.modules.m12.writes import reservations
 from nexus.modules.m13.models import Enrolment, Learner
 from nexus.modules.m13.schemas import (
     DuplicateCheckIn,
@@ -261,7 +262,8 @@ async def _enrol(auth: Authorized, learner: Learner, data: EnrolmentIn, at: str)
     in_group = Enrolment.class_group_id == group.id
     if group.capacity is not None:
         size = await db.scalar(select(func.count()).where(Enrolment.status == "active", in_group))
-        if (size or 0) >= group.capacity:
+        today = _today(await db.get_one(Institution, group.institution_id))
+        if (size or 0) + await reservations(auth, group.id, today) >= group.capacity:
             raise conflict(at + "capacity", "The class group is full")
     if data.roll_number is not None and await db.scalar(
         active.where(in_group, func.lower(Enrolment.roll_number) == data.roll_number.lower())

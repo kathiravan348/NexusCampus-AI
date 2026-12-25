@@ -32,3 +32,20 @@ it("creates an application from an enquiry and opens the waitlist decision", asy
   fireEvent.click(await screen.findByRole("button", { name: "Add to waitlist" }));
   expect(await screen.findByRole("dialog", { name: "Add to waitlist" })).toBeVisible();
 });
+
+it("requires confirmation before submitting an accepted place", async () => {
+  const tenant = TENANT.littleSteps;
+  const offer = mockDb.admissionOffers.find((o) => o.tenantId === tenant)!;
+  offer.status = "accepted";
+  offer.respondedAt = new Date().toISOString();
+  mockDb.applications.find((a) => a.id === offer.applicationId)!.status = "accepted";
+  renderApp("/admissions", { as: persona(tenant, "admin"), modules: MODULES });
+  const tab = await screen.findByRole("tab", { name: "Offers & waitlist" });
+  fireEvent.mouseDown(tab);
+  fireEvent.click(tab);
+  fireEvent.click(await screen.findByRole("button", { name: "Enrol learner" }));
+  const dialog = within(await screen.findByRole("dialog"));
+  expect(dialog.getByRole("button", { name: "Save" })).toBeDisabled();
+  fireEvent.click(dialog.getByRole("checkbox"));
+  expect(dialog.getByRole("button", { name: "Save" })).toBeEnabled();
+});

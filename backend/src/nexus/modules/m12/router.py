@@ -13,7 +13,7 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m01.models import Institution
-from nexus.modules.m12 import writes
+from nexus.modules.m12 import placements, writes
 from nexus.modules.m12.models import AdmissionOffer, Enquiry, EnquiryForm, WaitlistEntry
 from nexus.modules.m12.schemas import (
     AdmissionOfferOut,
@@ -24,6 +24,7 @@ from nexus.modules.m12.schemas import (
     EnquiryIn,
     EnquiryOut,
     EnquiryStatus,
+    PlacementIn,
     WaitlistEntryOut,
 )
 from nexus.modules.m12.service import application_page, create_enquiry
@@ -49,6 +50,11 @@ async def apply(auth: Officer, body: Raw) -> dict[str, str]:
 @router.post("/applications/{application_id}/decision")
 async def decide(auth: Officer, application_id: str, body: Raw) -> dict[str, str]:
     return {"id": await writes.decide(auth, application_id, parse_body(DecisionIn, body))}
+
+
+@router.post("/applications/{application_id}/placement")
+async def placement(auth: Officer, application_id: str, body: Raw) -> dict[str, str]:
+    return {"id": await placements.place(auth, application_id, parse_body(PlacementIn, body))}
 
 
 @router.get("/enquiries")
