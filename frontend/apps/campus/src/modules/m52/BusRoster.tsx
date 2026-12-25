@@ -1,6 +1,12 @@
 import { BoardingEventSchema, type BoardingEvent } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { useBusDuties, useRecordBoardingScan, useThisDeviceId } from "@nexus/services";
+import {
+  useLeaderReview,
+  useLeaderAction,
+  useBusDuties,
+  useRecordBoardingScan,
+  useThisDeviceId,
+} from "@nexus/services";
 import { Button, EmptyState } from "@nexus/ui-core";
 import { useEffect, useState } from "react";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -31,6 +37,7 @@ export function BusRoster() {
       {today.map((trip) => (
         <article key={trip.id} className="space-y-3">
           <h3 className="font-semibold">{trip.route}</h3>
+          {trip.running && <Review id={trip.id} deviceId={deviceId} />}
           {trip.riders.map(({ learnerId, name, stopId, stop, marks }) => {
             const key = JSON.stringify([trip.id, learnerId]);
             const waiting = (pending[key] ?? []).filter(
@@ -98,6 +105,31 @@ export function BusRoster() {
           })}
         </article>
       ))}
+    </section>
+  );
+}
+
+function Review({ id, deviceId }: { readonly id: string; readonly deviceId: string | null }) {
+  const t = useText();
+  const query = useLeaderReview(id);
+  const confirm = useLeaderAction();
+  if (query.isError || !query.data) return <TimeQueryState query={query} />;
+  if (!query.data.items.length) return null;
+  return (
+    <section className="space-y-2">
+      <h4>{t("m52.leader.title")}</h4>
+      {query.data.items.map((mark) => (
+        <Button
+          key={mark.id}
+          disabled={!deviceId || confirm.isPending}
+          onClick={() => {
+            if (deviceId) confirm.mutate({ markId: mark.id, deviceId });
+          }}
+        >
+          {t("m52.leader.confirm", { event: t(`m52.scan.event.${mark.event}`), name: mark.name })}
+        </Button>
+      ))}
+      {confirm.isError && <p role="alert">{t(m52ErrorKey(confirm.error))}</p>}
     </section>
   );
 }

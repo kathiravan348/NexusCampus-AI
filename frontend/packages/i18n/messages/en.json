@@ -25815,6 +25815,34 @@
     "message": "{event} by {name}",
     "description": "A boarding mark and the staff member who made it."
   },
+  "m52.leader.title": {
+    "message": "Student bus leader",
+    "description": "Student attendance duty."
+  },
+  "m52.leader.age": {
+    "message": "Minimum age",
+    "description": "Age on the trip date."
+  },
+  "m52.leader.help": {
+    "message": "Assign staff first. Choose a rider with the student marking permission, or clear the selection to stop access.",
+    "description": "Requires staff supervision."
+  },
+  "m52.leader.wait": {
+    "message": "Staff must confirm these marks before they count.",
+    "description": "Provisional student marks."
+  },
+  "m52.leader.confirm": {
+    "message": "Confirm {event} for {name}",
+    "description": "Staff confirm one student mark."
+  },
+  "m52.leader.empty": {
+    "message": "No active student list",
+    "description": "No running trip assigned to this student."
+  },
+  "m52.leader.sent": {
+    "message": "Sent for staff confirmation",
+    "description": "Student mark submitted."
+  },
   "m52.nav.title": {
     "message": "Transport",
     "description": "Navigation and page title for the M52 Transport module."

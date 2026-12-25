@@ -29,7 +29,7 @@
 | NEX-821 | Rights for this stage: who may take bus attendance, lead a bus as a student, or be in charge of a reader — **SP** | done | — | 820 | M52-011, M52-012, M80-006 |
 | NEX-822 | Bus trips (M52): make daily trips from the calendar, use a spare bus or driver | done | — | 821 | M52-001 |
 | NEX-823 | Attendance takers (M52): driver, cleaner or teacher on their own bus and day, with a backup person — **SP** | done | — | 821, 822 | M52-011 |
-| NEX-824 | Student bus leader (M52): marks the list, staff on the bus confirm it — **SP** | planned | — | 823 | M52-012 |
+| NEX-824 | Student bus leader (M52): marks the list, staff on the bus confirm it — **SP** | done | — | 823 | M52-012 |
 | NEX-825 | Driver and crew day (M52): trips, stops, safety checklist before leaving, SOS | planned | — | 823 | M52-004, M52-010 |
 | NEX-826 | End of trip (M52): who is still on board, empty bus check, suggestion for class attendance — **SP** | draft | — | 823 | M52-005 |
 | NEX-827 | Family messages (M52): boarded, reached school, got off, own child only — **SP** | draft | — | 826 | M52-003 |

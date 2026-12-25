@@ -14,6 +14,10 @@ import {
 import { found } from "./route";
 import { newId } from "./write";
 
+export const leaders = new WeakMap<
+  TransportTrip,
+  { leaderId: string | null; minimumAge: number | null }
+>();
 export const scheduled = new WeakMap<TransportTrip, { driver: string; riders: Set<string> }>();
 function scheduleTrips(ctx: Context): Result {
   const { tenantId } = ctx;
@@ -76,8 +80,10 @@ function scheduleTrips(ctx: Context): Result {
       const original = scheduled.get(old)?.riders ?? riders;
       missing = [...original].filter((id) => !riders.has(id)).length;
       changes.push(() => {
-        if (old.vehicleId !== vehicle.id || scheduled.get(old)?.driver !== driver.id)
+        if (old.vehicleId !== vehicle.id || scheduled.get(old)?.driver !== driver.id) {
           dutyStaff.delete(old);
+          leaders.delete(old);
+        }
         old.vehicleId = vehicle.id;
         scheduled.set(old, { driver: driver.id, riders: original });
       });

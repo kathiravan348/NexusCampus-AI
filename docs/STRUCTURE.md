@@ -164,3 +164,4 @@
 
 M52 trip scheduling (NEX-822) connects `frontend/apps/campus/src/modules/m52/DailyTripsDialog.tsx` through `useScheduleTrips` to `backend/src/nexus/modules/m52/daily.py`.
 M52 assigned staff lists (NEX-823) use backend `m52/duties.py`, `bus-duty.ts` contracts and the Campus `BusDutyDialog` and `BusRoster`.
+M52 provisional lists (NEX-824) connect leaders.py and leader_models.py to m52-leaders.ts, LeaderSetup and LeaderRoster.

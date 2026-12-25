@@ -145,6 +145,14 @@ class TransportTrip(Base):
     __tablename__ = "transport_trips"
     __table_args__ = (
         sa.ForeignKeyConstraint(["driver_staff_profile_id", "tenant_id"], _STAFF, name="fk_trip_driver"),
+        sa.ForeignKeyConstraint(
+            ["leader_id", "tenant_id"], ["learners.id", "learners.tenant_id"], name="fk_trip_leader"
+        ),
+        sa.CheckConstraint(
+            "(leader_age IS NULL AND leader_id IS NULL) OR "
+            "(leader_age IS NOT NULL AND leader_age BETWEEN 1 AND 99 AND leader_id IS NOT NULL)",
+            name="leader_age",
+        ),
         *(
             sa.ForeignKeyConstraint([key, "tenant_id"], _STAFF, name=f"fk_duty_{key}")
             for key in ("taker_id", "backup_id")
@@ -179,6 +187,8 @@ class TransportTrip(Base):
     ended_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
     delay_minutes: Mapped[int | None] = mapped_column(sa.Integer())
     driver_staff_profile_id: Mapped[str | None] = mapped_column(sa.String(128))
+    leader_id: Mapped[str | None] = mapped_column(sa.String(128))
+    leader_age: Mapped[int | None] = mapped_column(sa.Integer())
     taker_id: Mapped[str | None] = mapped_column(sa.String(128))
     backup_id: Mapped[str | None] = mapped_column(sa.String(128))
     scheduled_riders: Mapped[list[str] | None] = mapped_column(ARRAY(sa.String(128)))

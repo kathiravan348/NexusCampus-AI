@@ -9,7 +9,7 @@ from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m47.service import not_found, read_page
 from nexus.modules.m52 import alerts as delay_alerts
-from nexus.modules.m52 import duties, service
+from nexus.modules.m52 import duties, leaders, service
 from nexus.modules.m52.models import (
     BoardingScan,
     DelayAlert,
@@ -191,3 +191,29 @@ async def assigned(
     auth: Annotated[Authorized, Depends(require(duties.TAKE, "M52"), scope="function")], page: Paging
 ) -> Page[duties.Roster]:
     return await duties.roster(auth, page)
+
+
+@router.get("/transport-trips/{trip_id}/leader")
+async def leader_config(auth: Manage, trip_id: str) -> leaders.Choice:
+    trip = await auth.ctx.db.get(TransportTrip, trip_id)
+    if not trip:
+        raise not_found()
+    return await leaders.setup(auth, trip)
+
+
+@router.get("/bus-leader-lists")
+async def leader_lists(
+    auth: Annotated[Authorized, Depends(require(leaders.LEAD, "M52"), scope="function")], page: Paging
+) -> Page[leaders.ListOut]:
+    return await leaders.lists(auth, page)
+
+
+@router.get("/transport-trips/{trip_id}/leader-review")
+async def leader_review(
+    auth: Annotated[Authorized, Depends(require(duties.TAKE, "M52"), scope="function")], trip_id: str, page: Paging
+) -> Page[leaders.Pending]:
+    trip = await auth.ctx.db.get(TransportTrip, trip_id)
+    if not trip:
+        raise not_found()
+    rows = await leaders.review(auth, trip)
+    return Page.of(rows[page.offset : page.offset + page.page_size], len(rows), page)

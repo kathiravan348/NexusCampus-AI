@@ -101,6 +101,7 @@ async def schedule(writer: Writer, data: ScheduleIn) -> ScheduleOut:
                 raise conflict()
             if trip.vehicle_id != vehicle.id or trip.driver_staff_profile_id != driver.id:
                 trip.taker_id = trip.backup_id = None
+                trip.leader_id = trip.leader_age = None
             missing = len(set(trip.scheduled_riders or []) - riders)
         else:
             if existing:

@@ -12,9 +12,9 @@ from starlette.types import Message
 
 from nexus.core import idempotency
 from nexus.core.errors import ApiError
-from nexus.core.permissions import guard_of, require
+from nexus.core.permissions import Authorized, guard_of, require
 from nexus.modules.m47.service import conflict, own_active_staff
-from nexus.modules.m52 import alerts, daily, duties, service, trips, writes
+from nexus.modules.m52 import alerts, daily, duties, leaders, service, trips, writes
 from nexus.modules.m52.models import RouteSuggestion, StopAssignment, TransportRoute, TransportTrip, Vehicle
 from nexus.modules.m52.schemas import (
     BoardingScanIn,
@@ -207,3 +207,28 @@ async def duty_scan(
     if not created:
         response.status_code = 200
     return BoardingScanOut.model_validate(row, from_attributes=True)
+
+
+@router.post("/transport-trips/{row_id}/leader")
+async def leader_config(writer: Manager, request: Request, row_id: str) -> leaders.Choice:
+    await _claim(writer, request)
+    trip = await writer.get(TransportTrip, row_id, lock=True)
+    result = await leaders.setup(writer.auth, trip, _parse(leaders.Setup, await request.body()))
+    await writer.audit("transportTrip", row_id, "leaderId", "minimumAge")
+    return result
+
+
+@router.post("/bus-leader-marks")
+async def leader_mark(
+    auth: Annotated[Authorized, Depends(require(leaders.LEAD, "M52", replay_from_handler=True), scope="function")],
+    request: Request,
+) -> leaders.ResponseId:
+    return await leaders.propose(auth, _parse(leaders.Proposed, await request.body()))
+
+
+@router.post("/bus-leader-marks/{row_id}/confirm")
+async def confirm_leader_mark(
+    writer: Annotated[writes.Writer, Depends(_guard(duties.TAKE), scope="function")], request: Request, row_id: str
+) -> leaders.ResponseId:
+    await _claim(writer, request)
+    return await leaders.confirm(writer, row_id, _parse(leaders.Confirm, await request.body()))
