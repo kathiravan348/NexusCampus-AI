@@ -7079,6 +7079,38 @@
     "message": "Present",
     "description": "Learner attending."
   },
+  "m17.lifecycle.create": {
+    "message": "New session",
+    "description": "Attendance session control. New session"
+  },
+  "m17.lifecycle.date": {
+    "message": "Session date",
+    "description": "Attendance session control. Session date"
+  },
+  "m17.lifecycle.period": {
+    "message": "Daily or scheduled period",
+    "description": "Attendance session control. Daily or scheduled period"
+  },
+  "m17.lifecycle.help": {
+    "message": "Choose a date with enrolled learners. Only published periods can be used.",
+    "description": "Attendance session control. Choose a date with enrolled learners. Only published periods can be used."
+  },
+  "m17.lifecycle.submit": {
+    "message": "Submit roll call",
+    "description": "Attendance session control. Submit roll call"
+  },
+  "m17.lifecycle.lock": {
+    "message": "Lock session",
+    "description": "Attendance session control. Lock session"
+  },
+  "m17.lifecycle.close": {
+    "message": "Sync all marks first. Submitted sessions cannot be edited.",
+    "description": "Attendance session control. Sync all marks first. Submitted sessions cannot be edited."
+  },
+  "m17.lifecycle.saved": {
+    "message": "Session saved",
+    "description": "Attendance session control. Session saved"
+  },
   "m17.mark.absent": {
     "message": "Absent",
     "description": "Learner absent."

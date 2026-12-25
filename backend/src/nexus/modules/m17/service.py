@@ -16,6 +16,7 @@ from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.core.vault import key_name
+from nexus.modules.m01.places import allowed_at
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m02.service import family_of
 from nexus.modules.m13.models import Enrolment, Learner
@@ -66,10 +67,14 @@ async def family_learners(auth: Authorized) -> set[str]:
     return learners
 
 
-async def session_of(auth: Authorized, session_id: str) -> AttendanceSession:
-    session = await auth.ctx.db.get(AttendanceSession, session_id)
+async def session_of(auth: Authorized, session_id: str, *, writing: bool = False) -> AttendanceSession:
+    session = await auth.ctx.db.get(AttendanceSession, session_id, with_for_update=writing, populate_existing=writing)
     if session is None:
         raise not_found()
+    if writing and (session.class_group_id or session.status == "open"):
+        group = await auth.ctx.db.get(ClassGroup, session.class_group_id) if session.class_group_id else None
+        if not await allowed_at(auth, MARK, session.institution_id, group.campus_id if group else None):
+            raise forbidden()
     return session
 
 
@@ -240,7 +245,7 @@ async def create_mark(
     auth: Authorized, session_id: str, body: bytes, cipher: FieldCipher, staff_profile_id: str
 ) -> AttendanceMarkOut:
     db = auth.ctx.db
-    session = await session_of(auth, session_id)
+    session = await session_of(auth, session_id, writing=True)
     if session.status != "open":
         raise ApiError(
             409, "conflict", "Session is closed", [ApiErrorDetail(path="status", message="Session is closed")]

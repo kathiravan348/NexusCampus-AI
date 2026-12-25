@@ -21,6 +21,7 @@ import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
 import { API_BASE, found, get, list, param } from "./route";
 
+import { sessionHandlers } from "./m17Sessions";
 const M = { module: "M17" } as const;
 const READ = "m17.attendance.read";
 const MARK = "m17.attendance.mark";
@@ -75,6 +76,7 @@ function rosterFor(session: AttendanceSession) {
 const receipts = new Map<string, string>();
 
 export const m17Handlers = [
+  ...sessionHandlers(rosterFor),
   get("/attendance-sessions", { ...M, permission: READ }, (ctx) => {
     if (!isStaff(ctx.viewer)) throw new ApiFailure("forbidden");
     const { tenantId } = ctx.viewer;

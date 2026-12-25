@@ -149,3 +149,5 @@
 └─ deploy/control/      Nexus Control Compose stack (NEX-108): compose.yaml (includes backend/compose.billing.yaml,
                         internal network, only 127.0.0.1:8100 published), .env.example, scripts/install.{sh,ps1}, README
 ```
+
+- NEX-804 · M17 session lifecycle in `m17/sessions.py`, migration 0168, `m17Sessions.ts` handlers and campus `m17/SessionSetup.tsx`.

@@ -11,6 +11,7 @@ import { useSearchParams } from "react-router";
 import { LastSynced } from "../../app/LastSynced";
 import { Forbidden } from "../../pages/Forbidden";
 import { RollCall } from "./RollCall";
+import { SessionSetup } from "./SessionSetup";
 import { SessionList } from "./SessionList";
 
 export function AttendancePage() {
@@ -56,6 +57,16 @@ export function AttendancePage() {
             options={groups.data.items.map((row) => ({ value: row.id, label: row.name }))}
             onChange={(event) => setParams(event.target.value ? { group: event.target.value } : {})}
           />
+          {groupId && me.data.permissions.includes("m17.attendance.mark") && (
+            <SessionSetup
+              key={groupId}
+              group={groupId}
+              session={selected}
+              blocked={writer.hasUnsyncedMarks}
+              manage={me.data.permissions.includes("m16.timetable.manage")}
+              select={(id) => setParams({ group: groupId, session: id })}
+            />
+          )}
           {groupId && (
             <SessionList
               sessions={sessions.data.items.filter((row) => row.classGroupId === groupId)}

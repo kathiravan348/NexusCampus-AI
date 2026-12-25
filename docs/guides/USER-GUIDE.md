@@ -234,9 +234,12 @@ Available from **Timetable** in the menu to administrators, teachers, parents/gu
 
 ## Taking attendance
 
+While online, choose a **Class group** and **New session**. Pick a **Session date** with enrolled learners and leave the daily option or choose a published period for that day. Save once per class, date and period.
+
 1. Open **Attendance**, choose a **Class group**, then select a date under **Attendance sessions**. The newest sessions appear first.
 2. In an **Open** session, choose **Present**, **Absent**, **Late**, or **Excused** beside a learner. For **Late**, enter **Minutes late** (1–600). Add a **Note (optional)** if needed, then select **Save**. To record everyone as present, choose **Mark all present**.
 3. To correct a mark, choose the new status and select **Save**. The roll call shows the most recent mark for each learner.
+4. Sync every device and check that everyone has a mark. Choose **Submit roll call** to stop edits, then **Lock session** to finalise. Both steps need a connection. Marks still queued on other devices will be rejected after submission.
 
 Open the session while connected to make its roster available offline. Offline marks show **Waiting to sync**. They sync when the connection returns with **Attendance** open. **Last synced** shows when the session list was last refreshed.
 
