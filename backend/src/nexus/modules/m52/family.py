@@ -88,13 +88,13 @@ async def notify(writer: Writer, scan: BoardingScan) -> None:
 
 
 async def timeline(auth: Authorized, page: PageQuery) -> Page[BusMessage]:
-    query = (
-        """SELECT DISTINCT b.id, coalesce(nullif(p.preferred_name,''),p.legal_name) AS name,
+    fields = """SELECT DISTINCT b.id, coalesce(nullif(p.preferred_name,''),p.legal_name) AS name,
     CASE WHEN b.event='alighted' AND r.direction='to_campus' AND t.status='completed'
+        AND EXISTS (SELECT 1 FROM boarding_scans prior WHERE prior.tenant_id=b.tenant_id
+             AND prior.trip_id=b.trip_id AND prior.learner_id=b.learner_id
+             AND prior.event='boarded' AND prior.at<=b.at)
         THEN 'arrived' ELSE b.event END AS event,b.at """
-        + _LINKS
-        + " AND g.guardian_person_id=:person"
-    )
+    query = fields + _LINKS + " AND g.guardian_person_id=:person"
     params = {"person": auth.ctx.person_id, "size": page.page_size, "offset": page.offset}
     db = auth.ctx.db
     count = "SELECT count(DISTINCT b.id) " + _LINKS + " AND g.guardian_person_id=:person"

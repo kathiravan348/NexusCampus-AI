@@ -38,7 +38,14 @@ export const busMessageHandlers = [
           event:
             scan.event === "alighted" &&
             trip.status === "completed" &&
-            route.direction === "to_campus"
+            route.direction === "to_campus" &&
+            ofTenant(mockDb.boardingScans, tenantId).some(
+              (prior) =>
+                prior.tripId === trip.id &&
+                prior.learnerId === learner.id &&
+                prior.event === "boarded" &&
+                Date.parse(prior.at) <= Date.parse(scan.at),
+            )
               ? "arrived"
               : scan.event,
         });
