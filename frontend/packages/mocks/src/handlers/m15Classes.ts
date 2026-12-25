@@ -96,7 +96,7 @@ const stamps = (createdAt?: string) => {
   return { createdAt: createdAt ?? now, updatedAt: createdAt && createdAt > now ? createdAt : now };
 };
 
-async function saveGroup(viewer: Viewer, input: ClassGroupInput, old?: ClassGroup) {
+export async function saveGroup(viewer: Viewer, input: ClassGroupInput, old?: ClassGroup) {
   if (old && !managed(viewer, old)) throw new ApiFailure("not_found");
   if (old && old.academicYearId !== input.academicYearId) {
     invalid("academicYearId", "A class group stays in its academic year");

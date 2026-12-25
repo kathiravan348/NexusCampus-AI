@@ -177,3 +177,15 @@ export const DryRunReportSchema = z.strictObject({
   wouldUpdate: z.int().nonnegative(),
 });
 export type DryRunReport = z.infer<typeof DryRunReportSchema>;
+
+export const ImportApplyInputSchema = z.strictObject({
+  content: z.string().min(1).max(2000000),
+  accept: z.array(z.int().min(2)).min(1).max(1000).optional(),
+});
+export type ImportApplyInput = z.infer<typeof ImportApplyInputSchema>;
+export const ImportApplySchema = z.strictObject({
+  accepted: z.array(z.int().min(2)).max(1000),
+  issues: z.array(ImportRowIssueSchema).max(1000),
+  rejected: z.array(z.record(z.string(), z.string())).max(1000),
+});
+export type ImportApplyResult = z.infer<typeof ImportApplySchema>;

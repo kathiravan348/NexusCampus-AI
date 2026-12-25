@@ -144,7 +144,7 @@ function checkRecord(
   return null;
 }
 
-function createRecord(ctx: WriteContext): Response {
+export function createRecord(ctx: WriteContext): Response {
   const key = ctx.key();
   const cached = replaysFor(mockDb.staffEmployments).get(key);
   if (cached !== undefined) return HttpResponse.json(cached, { status: 201 });

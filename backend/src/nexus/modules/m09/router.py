@@ -8,8 +8,11 @@ from pydantic import ValidationError
 from nexus.core.errors import ApiError
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
+from nexus.modules.m09.apply import apply_job
 from nexus.modules.m09.preview import preview
 from nexus.modules.m09.schemas import (
+    ApplyIn,
+    ApplyOut,
     ColumnMappingOut,
     ImportJobIn,
     ImportJobOut,
@@ -18,6 +21,7 @@ from nexus.modules.m09.schemas import (
     PreviewOut,
 )
 from nexus.modules.m09.service import create_import_job, issue_page, job_page, mapping_page, parse_input, staff_profile
+from nexus.modules.m83.keys import cipher_of
 
 router = APIRouter(prefix="/api/v1", tags=["m09 imports"])
 Reader = Annotated[Authorized, Depends(require("m09.import.read", "M09"), scope="function")]
@@ -28,14 +32,14 @@ Paging = Annotated[PageQuery, Depends(page_query)]
 Staff = Annotated[Authorized, Depends(require("m09.import.manage", "M09", people_only=True), scope="function")]
 
 
-async def upload(request: Request) -> PreviewIn:
+async def upload[T: (PreviewIn, ApplyIn)](request: Request, schema: type[T]) -> T:
     buf = bytearray()
     async for chunk in request.stream():
         if len(buf) + len(chunk) > 2100000:
             raise ApiError(400, "invalid_request", "File too large")
         buf.extend(chunk)
     try:
-        return PreviewIn.model_validate_json(buf)
+        return schema.model_validate_json(buf)
     except ValidationError:
         raise ApiError(400, "invalid_request", "Invalid upload") from None
 
@@ -44,7 +48,7 @@ async def upload(request: Request) -> PreviewIn:
 async def check_job(auth: Staff, job_id: str, request: Request, response: Response) -> PreviewOut:
     profile = await staff_profile(auth)
     response.headers["Cache-Control"] = "private, no-store"
-    return await preview(auth, profile, job_id, await upload(request))
+    return await preview(auth, profile, job_id, await upload(request, PreviewIn))
 
 
 @router.get("/import-jobs")
@@ -77,3 +81,10 @@ async def post_import_job(auth: Manager, request: Request) -> ImportJobOut:
     profile = await staff_profile(auth)
     data = parse_input(await request.body())
     return await create_import_job(auth, profile, data)
+
+
+@router.post("/import-jobs/{job_id}/apply")
+async def apply(auth: Staff, job_id: str, request: Request, response: Response) -> ApplyOut:
+    profile = await staff_profile(auth)
+    response.headers["Cache-Control"] = "private, no-store"
+    return await apply_job(auth, profile, job_id, await upload(request, ApplyIn), cipher_of(request))

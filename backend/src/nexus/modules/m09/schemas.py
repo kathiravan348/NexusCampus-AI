@@ -120,3 +120,14 @@ class ImportRowIssueOut(Contract):
     severity: Literal["error", "warning"]
     code: Annotated[str, StringConstraints(pattern=r"^[a-z_]{3,40}$")]
     message_key: Annotated[str, StringConstraints(pattern=MESSAGE_KEY)]
+
+
+class ApplyIn(Contract):
+    content: Annotated[str, Field(min_length=1, max_length=2000000)]
+    accept: Annotated[list[Count], Field(min_length=1, max_length=1000)] | None = None
+
+
+class ApplyOut(Contract):
+    accepted: list[Count]
+    issues: list[ImportRowIssueOut]
+    rejected: list[dict[str, str]]

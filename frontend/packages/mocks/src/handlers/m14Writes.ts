@@ -129,68 +129,7 @@ export const m14WriteHandlers = [
   ),
   writeRoute("post", "/guardian-relationships", manage, async ({ viewer: v, request }) => {
     const data = await readBody(request, GuardianInputSchema);
-    const { newGuardian: n, guardianPersonId, learnerPersonId, ...fields } = data;
-    const learner = place(v, learnerPersonId);
-    const { tenantId } = v;
-    const now = new Date().toISOString();
-    const stamps = { tenantId, createdAt: now, updatedAt: now };
-    let p: Person;
-    if (n) {
-      const matches = ofTenant(db.people, tenantId).filter(
-        (r) =>
-          (n.phone && n.phone === r.phone) ||
-          (n.email && n.email.toLowerCase() === r.email?.toLowerCase()),
-      );
-      matches.forEach((r) => other(v, r.id));
-      if (matches.length && !n.confirmedDistinct) conflict("newGuardian");
-      p = {
-        ...stamps,
-        id: newId("per"),
-        legalName: n.legalName,
-        email: n.email,
-        phone: n.phone,
-        isMinor: false,
-        preferredLocale: null,
-        dateOfBirth: null,
-        preferredName: null,
-        retentionState: "active",
-      };
-    } else p = adult(v, guardianPersonId!);
-    const row = { ...stamps, ...fields, id: newId("gr"), learnerPersonId, guardianPersonId: p.id };
-    check(v, row, p);
-    if (n) db.people = upsert(db.people, p);
-    if (
-      !ofTenant(db.roleProfiles, tenantId).some(
-        (r) =>
-          r.personId === p.id &&
-          r.kind === "guardian" &&
-          r.institutionId === learner.institutionId &&
-          !r.effectiveTo,
-      )
-    )
-      db.roleProfiles = upsert(db.roleProfiles, {
-        ...stamps,
-        id: newId("rp"),
-        personId: p.id,
-        kind: "guardian",
-        institutionId: learner.institutionId,
-        campusId: learner.campusId,
-        academicYearId: null,
-        status: "active",
-        effectiveFrom: fields.effectiveFrom,
-        effectiveTo: null,
-      });
-    if (
-      !ofTenant(db.guardianLinks, tenantId).some(
-        (r) => r.guardianPersonId === p.id && r.learnerPersonId === learnerPersonId,
-      )
-    )
-      db.guardianLinks = [
-        ...db.guardianLinks,
-        { tenantId, guardianPersonId: p.id, learnerPersonId },
-      ];
-    db.guardianRelationships = upsert(db.guardianRelationships, row);
-    return saved(v, "guardianRelationship.create", row.id, data);
+    return createGuardian(v, data);
   }),
   writeRoute(
     "put",
@@ -268,3 +207,67 @@ export const m14WriteHandlers = [
     return saved(v, "authorisedPickup.end", old.id, data);
   }),
 ];
+export async function createGuardian(
+  v: Viewer,
+  data: ReturnType<typeof GuardianInputSchema.parse>,
+) {
+  const { newGuardian: n, guardianPersonId, learnerPersonId, ...fields } = data;
+  const learner = place(v, learnerPersonId);
+  const { tenantId } = v;
+  const now = new Date().toISOString();
+  const stamps = { tenantId, createdAt: now, updatedAt: now };
+  let p: Person;
+  if (n) {
+    const matches = ofTenant(db.people, tenantId).filter(
+      (r) =>
+        (n.phone && n.phone === r.phone) ||
+        (n.email && n.email.toLowerCase() === r.email?.toLowerCase()),
+    );
+    matches.forEach((r) => other(v, r.id));
+    if (matches.length && !n.confirmedDistinct) conflict("newGuardian");
+    p = {
+      ...stamps,
+      id: newId("per"),
+      legalName: n.legalName,
+      email: n.email,
+      phone: n.phone,
+      isMinor: false,
+      preferredLocale: null,
+      dateOfBirth: null,
+      preferredName: null,
+      retentionState: "active",
+    };
+  } else p = adult(v, guardianPersonId!);
+  const row = { ...stamps, ...fields, id: newId("gr"), learnerPersonId, guardianPersonId: p.id };
+  check(v, row, p);
+  if (n) db.people = upsert(db.people, p);
+  if (
+    !ofTenant(db.roleProfiles, tenantId).some(
+      (r) =>
+        r.personId === p.id &&
+        r.kind === "guardian" &&
+        r.institutionId === learner.institutionId &&
+        !r.effectiveTo,
+    )
+  )
+    db.roleProfiles = upsert(db.roleProfiles, {
+      ...stamps,
+      id: newId("rp"),
+      personId: p.id,
+      kind: "guardian",
+      institutionId: learner.institutionId,
+      campusId: learner.campusId,
+      academicYearId: null,
+      status: "active",
+      effectiveFrom: fields.effectiveFrom,
+      effectiveTo: null,
+    });
+  if (
+    !ofTenant(db.guardianLinks, tenantId).some(
+      (r) => r.guardianPersonId === p.id && r.learnerPersonId === learnerPersonId,
+    )
+  )
+    db.guardianLinks = [...db.guardianLinks, { tenantId, guardianPersonId: p.id, learnerPersonId }];
+  db.guardianRelationships = upsert(db.guardianRelationships, row);
+  return saved(v, "guardianRelationship.create", row.id, data);
+}

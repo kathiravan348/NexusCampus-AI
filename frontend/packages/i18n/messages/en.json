@@ -5739,6 +5739,30 @@
     "message": "Check rows",
     "description": "Import action or field. Check rows"
   },
+  "m09.check.reference": {
+    "message": "Check the linked record, dates and access for this row.",
+    "description": "Import review and retry. Check the linked record, dates and access for this row."
+  },
+  "m09.check.order": {
+    "message": "Select the original file again. Save classes and staff first, then learners, then guardians. Existing records stay unchanged.",
+    "description": "Import review and retry. Select the original file again. Save classes and staff first, then learners, then guardians. Existing records stay unchanged."
+  },
+  "m09.check.verify": {
+    "message": "Check linked records",
+    "description": "Import review and retry. Check linked records"
+  },
+  "m09.check.save": {
+    "message": "Save new records",
+    "description": "Import review and retry. Save new records"
+  },
+  "m09.check.rejects": {
+    "message": "Download rejected rows (CSV)",
+    "description": "Import review and retry. Download rejected rows (CSV)"
+  },
+  "m09.check.retry": {
+    "message": "Keep this file private. Correct the rejected rows and register the CSV as a new job.",
+    "description": "Import review and retry. Keep this file private. Correct the rejected rows and register the CSV as a new job."
+  },
   "m09.check.failed": {
     "message": "Check the file name, format and column headings, or ask the person who registered the job.",
     "description": "Import action or field. Check the file name, format and column headings, or ask the person who registered the job."
@@ -5752,8 +5776,8 @@
     "description": "Import action or field. A required value is missing."
   },
   "m09.check.duplicate": {
-    "message": "The identifier repeats in this file.",
-    "description": "Import action or field. The identifier repeats in this file."
+    "message": "Check for a repeated identifier, an existing record or a conflicting placement.",
+    "description": "Import action or field. Check for a repeated identifier, an existing record or a conflicting placement."
   },
   "m09.column.learnerNumber": {
     "message": "Learner number",

@@ -1,5 +1,7 @@
 import {
   ColumnMappingSchema,
+  ImportApplySchema,
+  type ImportApplyInput,
   ImportPreviewSchema,
   type ImportPreviewInput,
   ImportJobSchema,
@@ -84,6 +86,21 @@ export function useImportPreview(job: string) {
     );
     if (session && result.errorRows !== null)
       await qc.invalidateQueries({ queryKey: queryKeys.m09.importJobs(session).slice(0, -1) });
+    return result;
+  };
+}
+export function useImportApply(job: string) {
+  const { client } = useServices();
+  const qc = useQueryClient();
+  return async (input: ImportApplyInput) => {
+    if (!navigator.onLine) throw new Error("Offline");
+    const result = await client.send(
+      "POST",
+      "/import-jobs/" + encodeURIComponent(job) + "/apply",
+      input,
+      ImportApplySchema,
+    );
+    if (input.accept) await qc.invalidateQueries();
     return result;
   };
 }
