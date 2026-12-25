@@ -19,7 +19,8 @@ const rules: Record<string, RegExp> = {
   employmentType: /^(permanent|fixed_term|part_time|visiting|contract)$/,
   capacity: /^[1-9][0-9]{0,3}$/,
   currency: /^[A-Z]{3}$/,
-  amountMinor: /^[0-9]{1,15}$/,
+  amountMinor: /^[1-9][0-9]{0,14}$/,
+  invoiceNumber: /^.{1,40}$/,
   score: /^[0-9]{1,6}(?:\.[0-9]{1,3})?$/,
   learnerNumber: /^.{1,40}$/,
 };
@@ -38,7 +39,7 @@ export function issue(entity: ImportEntity, values: Record<string, string>, seen
     )
       return [name, "invalid"] as const;
     if (
-      ["dateOfBirth", "admissionDate", "startDate"].includes(name) &&
+      ["dateOfBirth", "admissionDate", "startDate", "dueOn"].includes(name) &&
       (!IsoDateSchema.safeParse(v).success ||
         v < "1900-01-01" ||
         (name === "dateOfBirth" && v > new Date().toISOString().slice(0, 10)))
@@ -56,7 +57,9 @@ export function issue(entity: ImportEntity, values: Record<string, string>, seen
           ? ["employeeNumber"]
           : entity === "enrolment"
             ? ["classCode", "academicYear"]
-            : ["learnerNumber"];
+            : entity === "fee_balance"
+              ? ["invoiceNumber"]
+              : ["learnerNumber"];
   const key = JSON.stringify(keys.map((k) => values[k]!.toLowerCase()));
   if (seen.has(key)) return [keys[0]!, "duplicate"] as const;
   seen.add(key);

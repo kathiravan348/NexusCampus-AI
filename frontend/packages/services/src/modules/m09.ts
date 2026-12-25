@@ -1,6 +1,7 @@
 import {
   ColumnMappingSchema,
   ImportApplySchema,
+  ImportComparisonSchema,
   type ImportApplyInput,
   ImportPreviewSchema,
   type ImportPreviewInput,
@@ -54,6 +55,21 @@ export function useImportJobIssues(jobId: string | null) {
         signal,
       }),
     jobId !== null,
+  );
+}
+
+/** Class sizes and open balances of one academic year, to compare with the old system (NEX-809). */
+export function useImportComparison(academicYearId: string | null) {
+  return useScopedQuery(
+    (s) => queryKeys.m09.comparison(s, academicYearId),
+    (c, signal) =>
+      c.get(
+        "/import-comparison",
+        ImportComparisonSchema,
+        { academicYearId: academicYearId ?? "" },
+        { signal },
+      ),
+    academicYearId !== null,
   );
 }
 

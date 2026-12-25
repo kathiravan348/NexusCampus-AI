@@ -131,3 +131,25 @@ class ApplyOut(Contract):
     accepted: list[Count]
     issues: list[ImportRowIssueOut]
     rejected: list[dict[str, str]]
+
+
+class CurrencyBalance(Contract):
+    currency: Annotated[str, StringConstraints(pattern=r"^[A-Z]{3}$")]
+    amount: Annotated[StrictInt, Field(ge=1)]
+
+
+class ClassTotals(Contract):
+    """One class, or (all `None`) the learners without a class in this year. Numbers only, never names (V-7)."""
+
+    class_group_id: Id | None
+    code: str | None
+    name: str | None
+    learners: Count
+    balances: list[CurrencyBalance]
+
+
+class ImportComparisonOut(Contract):
+    academic_year_id: Id
+    #: False when the caller may not read fees there; the balances are empty then.
+    balances_shown: bool
+    classes: list[ClassTotals]

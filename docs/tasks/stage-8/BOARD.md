@@ -67,7 +67,7 @@
 | NEX-806 | Fee setup (M18): fee heads, plans, instalments and concessions — **SP** | done | Claude | 789 | M18-001 |
 | NEX-807 | Fee work (M18): invoices, refunds and printed receipts — **SP** | done | Claude | 793, 800, 806 | M18-001 |
 | NEX-808 | Financial year (M19): open, close, opening balances — **SP** | done | Claude | 807 | M19-001 |
-| NEX-809 | Import (M09): opening balances, totals compared with the old system — **SP** | in-progress | Claude | 799, 808 | M09-005 |
+| NEX-809 | Import (M09): opening balances, totals compared with the old system — **SP** | done | Claude | 799, 808 | M09-005 |
 
 ## Marks and results
 

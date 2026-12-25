@@ -2932,6 +2932,10 @@
     "valid": true
   },
   {
+    "text": "All entered totals agree ({compared, number} of {all, number} entered).",
+    "valid": true
+  },
+  {
     "text": "All injuries",
     "valid": true
   },
@@ -4428,6 +4432,10 @@
     "valid": true
   },
   {
+    "text": "Balance in the old system ({currency})",
+    "valid": true
+  },
+  {
     "text": "Balance: {amount}",
     "valid": true
   },
@@ -5525,6 +5533,10 @@
   },
   {
     "text": "Check the badge, then print it.",
+    "valid": true
+  },
+  {
+    "text": "Check the columns and numbers of this file.",
     "valid": true
   },
   {
@@ -6760,6 +6772,10 @@
     "valid": true
   },
   {
+    "text": "Columns: classCode, learners, currency, balanceMinor. Leave the class code empty for learners without a class.",
+    "valid": true
+  },
+  {
     "text": "Comes from the publisher",
     "valid": true
   },
@@ -6813,6 +6829,10 @@
   },
   {
     "text": "Companies involved: {names}",
+    "valid": true
+  },
+  {
+    "text": "Compare with the old system",
     "valid": true
   },
   {
@@ -7145,6 +7165,10 @@
   },
   {
     "text": "Connect to see this",
+    "valid": true
+  },
+  {
+    "text": "Connect to the internet to compare totals.",
     "valid": true
   },
   {
@@ -8604,6 +8628,10 @@
     "valid": true
   },
   {
+    "text": "Differs",
+    "valid": true
+  },
+  {
     "text": "Digital",
     "valid": true
   },
@@ -9229,6 +9257,10 @@
   },
   {
     "text": "Each person is sent the report as their own rights show it. Somebody who may not open the report is sent nothing.",
+    "valid": true
+  },
+  {
+    "text": "Each row becomes one open invoice with its old number. Enter what is still owed, for example 150050 for 1,500.50.",
     "valid": true
   },
   {
@@ -10124,6 +10156,10 @@
     "valid": true
   },
   {
+    "text": "Enter a number, for example 1500 or 1500.50.",
+    "valid": true
+  },
+  {
     "text": "Enter a phone number or an email address.",
     "valid": true
   },
@@ -10697,6 +10733,10 @@
   },
   {
     "text": "Enter the award and funding dates. Funding must end after it starts.",
+    "valid": true
+  },
+  {
+    "text": "Enter the class sizes and open balances of the old system. They stay in this browser and are not saved.",
     "valid": true
   },
   {
@@ -11501,6 +11541,10 @@
   },
   {
     "text": "Fee head",
+    "valid": true
+  },
+  {
+    "text": "Fee head code",
     "valid": true
   },
   {
@@ -12645,6 +12689,10 @@
   },
   {
     "text": "Helpful",
+    "valid": true
+  },
+  {
+    "text": "Here: {value}",
     "valid": true
   },
   {
@@ -14353,6 +14401,10 @@
   },
   {
     "text": "Learners enrolled",
+    "valid": true
+  },
+  {
+    "text": "Learners in the old system",
     "valid": true
   },
   {
@@ -18356,6 +18408,10 @@
     "valid": true
   },
   {
+    "text": "Not found in this year, or found twice: {codes}",
+    "valid": true
+  },
+  {
     "text": "Not heard from yet",
     "valid": true
   },
@@ -18549,6 +18605,10 @@
   },
   {
     "text": "Nothing borrowed, reserved or suggested yet.",
+    "valid": true
+  },
+  {
+    "text": "Nothing entered yet.",
     "valid": true
   },
   {
@@ -18833,6 +18893,10 @@
   },
   {
     "text": "Offset {offset}",
+    "valid": true
+  },
+  {
+    "text": "Old totals (CSV, optional)",
     "valid": true
   },
   {
@@ -24588,6 +24652,10 @@
     "valid": true
   },
   {
+    "text": "Select a year",
+    "valid": true
+  },
+  {
     "text": "Select an active faculty mentor",
     "valid": true
   },
@@ -27480,6 +27548,10 @@
     "valid": true
   },
   {
+    "text": "The totals could not be loaded.",
+    "valid": true
+  },
+  {
     "text": "The type stays once the account has entries or accounts under it.",
     "valid": true
   },
@@ -28201,6 +28273,10 @@
   },
   {
     "text": "This year has no class groups.",
+    "valid": true
+  },
+  {
+    "text": "This year has no classes yet.",
     "valid": true
   },
   {
@@ -30632,6 +30708,10 @@
     "valid": true
   },
   {
+    "text": "Without a class",
+    "valid": true
+  },
+  {
     "text": "Words of the link",
     "valid": true
   },
@@ -30973,6 +31053,10 @@
   },
   {
     "text": "You cannot remove your own last admin role.",
+    "valid": true
+  },
+  {
+    "text": "You cannot see fees here, so only class sizes are compared.",
     "valid": true
   },
   {
@@ -31680,6 +31764,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, =0 {No differences} one {# difference} other {# differences}}. Totals entered: {compared, number}.",
+    "valid": true
+  },
+  {
     "text": "{count, plural, =0 {No learners tagged} one {# learner tagged} other {# learners tagged}}",
     "valid": true
   },
@@ -31705,6 +31793,10 @@
   },
   {
     "text": "{count, plural, =0 {इस डिवाइस पर कोई बदलाव प्रतीक्षा में नहीं है।} one {इस डिवाइस पर प्रतीक्षा में # बदलाव खो जाएगा।} other {इस डिवाइस पर प्रतीक्षा में # बदलाव खो जाएँगे।}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, =0 {कोई अंतर नहीं} one {# अंतर} other {# अंतर}}। लिखे गए योग: {compared, number}।",
     "valid": true
   },
   {
@@ -31761,6 +31853,10 @@
   },
   {
     "text": "{count, plural, =0 {விளைவுகள் இல்லை} one {# விளைவு} other {# விளைவுகள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, =0 {வேறுபாடு இல்லை} one {# வேறுபாடு} other {# வேறுபாடுகள்}}. உள்ளிட்ட மொத்தங்கள்: {compared, number}.",
     "valid": true
   },
   {
@@ -35216,7 +35312,15 @@
     "valid": true
   },
   {
+    "text": "{value} less here than in the old system",
+    "valid": true
+  },
+  {
     "text": "{value} litres",
+    "valid": true
+  },
+  {
+    "text": "{value} more here than in the old system",
     "valid": true
   },
   {
@@ -35369,6 +35473,10 @@
   },
   {
     "text": "अंतर",
+    "valid": true
+  },
+  {
+    "text": "अंतर है",
     "valid": true
   },
   {
@@ -36657,6 +36765,10 @@
   },
   {
     "text": "अभी कुछ नहीं जोड़ा गया।",
+    "valid": true
+  },
+  {
+    "text": "अभी कुछ नहीं लिखा गया।",
     "valid": true
   },
   {
@@ -38096,6 +38208,10 @@
     "valid": true
   },
   {
+    "text": "आप यहाँ शुल्क नहीं देख सकते, इसलिए केवल कक्षा संख्या का मिलान होता है।",
+    "valid": true
+  },
+  {
     "text": "आपका अपना",
     "valid": true
   },
@@ -39496,6 +39612,10 @@
     "valid": true
   },
   {
+    "text": "इस फ़ाइल के स्तंभ और संख्याएँ जाँचें।",
+    "valid": true
+  },
+  {
     "text": "इस फ़ाइल में लोगों के नाम हैं। इसे सुरक्षित रखें और केवल ज़रूरी लोगों को दें।",
     "valid": true
   },
@@ -39684,11 +39804,19 @@
     "valid": true
   },
   {
+    "text": "इस वर्ष में अभी कोई कक्षा नहीं है।",
+    "valid": true
+  },
+  {
     "text": "इस वर्ष में इस मुद्रा के प्रारंभिक शेष पहले से हैं।",
     "valid": true
   },
   {
     "text": "इस वर्ष में कोई कक्षा समूह नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस वर्ष में नहीं मिले, या दो बार मिले: {codes}",
     "valid": true
   },
   {
@@ -50252,6 +50380,26 @@
     "valid": true
   },
   {
+    "text": "पुराने योग (CSV, वैकल्पिक)",
+    "valid": true
+  },
+  {
+    "text": "पुराने सिस्टम की कक्षा संख्या और बाकी राशि लिखें। वे इसी ब्राउज़र में रहती हैं और सहेजी नहीं जातीं।",
+    "valid": true
+  },
+  {
+    "text": "पुराने सिस्टम में बाकी राशि ({currency})",
+    "valid": true
+  },
+  {
+    "text": "पुराने सिस्टम में शिक्षार्थी",
+    "valid": true
+  },
+  {
+    "text": "पुराने सिस्टम से मिलान करें",
+    "valid": true
+  },
+  {
     "text": "पुरुष",
     "valid": true
   },
@@ -52996,6 +53144,10 @@
     "valid": true
   },
   {
+    "text": "बिना कक्षा",
+    "valid": true
+  },
+  {
     "text": "बिना प्याज़ और लहसुन",
     "valid": true
   },
@@ -54540,6 +54692,10 @@
     "valid": true
   },
   {
+    "text": "मिलान के लिए इंटरनेट से जुड़ें।",
+    "valid": true
+  },
+  {
     "text": "मिलान पंक्तियाँ",
     "valid": true
   },
@@ -55968,6 +56124,14 @@
     "valid": true
   },
   {
+    "text": "यहाँ पुराने सिस्टम से {value} कम",
+    "valid": true
+  },
+  {
+    "text": "यहाँ पुराने सिस्टम से {value} ज़्यादा",
+    "valid": true
+  },
+  {
     "text": "यहाँ लिखें…",
     "valid": true
   },
@@ -55977,6 +56141,10 @@
   },
   {
     "text": "यहाँ से बहुत अधिक पूछताछ भेजी गई हैं। कृपया बाद में फिर कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "यहाँ: {value}",
     "valid": true
   },
   {
@@ -56153,6 +56321,10 @@
   },
   {
     "text": "ये परिणाम केवल संबंधित स्टाफ़ सदस्य और उनके प्रबंधक देखते हैं।",
+    "valid": true
+  },
+  {
+    "text": "योग लोड नहीं हो सके।",
     "valid": true
   },
   {
@@ -57129,6 +57301,10 @@
   },
   {
     "text": "लिंग वर्ग",
+    "valid": true
+  },
+  {
+    "text": "लिखे गए सभी योग मेल खाते हैं ({all, number} में से {compared, number} लिखे गए)।",
     "valid": true
   },
   {
@@ -59208,6 +59384,10 @@
     "valid": true
   },
   {
+    "text": "शुल्क शीर्ष कोड",
+    "valid": true
+  },
+  {
     "text": "शुल्क शीर्ष चुनें",
     "valid": true
   },
@@ -59413,6 +59593,10 @@
   },
   {
     "text": "संख्या या मान",
+    "valid": true
+  },
+  {
+    "text": "संख्या लिखें, जैसे 1500 या 1500.50।",
     "valid": true
   },
   {
@@ -62620,6 +62804,10 @@
     "valid": true
   },
   {
+    "text": "स्तंभ: classCode, learners, currency, balanceMinor. बिना कक्षा वाले शिक्षार्थियों के लिए कक्षा कोड खाली छोड़ें।",
+    "valid": true
+  },
+  {
     "text": "स्तंभ: {column}",
     "valid": true
   },
@@ -63201,6 +63389,10 @@
   },
   {
     "text": "हर देय तिथि पिछली तिथि के बाद की होनी चाहिए।",
+    "valid": true
+  },
+  {
+    "text": "हर पंक्ति अपनी पुरानी संख्या वाला एक खुला चालान बनती है। जो अभी बाकी है वही लिखें, जैसे 1,500.50 के लिए 150050।",
     "valid": true
   },
   {
@@ -66256,6 +66448,10 @@
     "valid": true
   },
   {
+    "text": "இங்கே உங்களால் கட்டணங்களைப் பார்க்க முடியாது; எனவே வகுப்பு எண்ணிக்கை மட்டும் ஒப்பிடப்படுகிறது.",
+    "valid": true
+  },
+  {
     "text": "இங்கே ஏதேனும் நடந்தால் வெப்ஹுக் வேறொரு கணினிக்குத் தெரிவிக்கும். முழு முகவரியில் சாவி இருக்கலாம் என்பதால் ஹோஸ்ட் மட்டும் காட்டப்படுகிறது.",
     "valid": true
   },
@@ -66281,6 +66477,10 @@
   },
   {
     "text": "இங்கே முரண்பாடுகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இங்கே: {value}",
     "valid": true
   },
   {
@@ -67049,6 +67249,14 @@
   },
   {
     "text": "இந்த ஆண்டில் இந்த நாணயத்துக்கான தொடக்க இருப்புகள் ஏற்கெனவே உள்ளன.",
+    "valid": true
+  },
+  {
+    "text": "இந்த ஆண்டில் இன்னும் வகுப்புகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த ஆண்டில் இல்லை, அல்லது இருமுறை உள்ளது: {codes}",
     "valid": true
   },
   {
@@ -68004,6 +68212,10 @@
     "valid": true
   },
   {
+    "text": "இந்தக் கோப்பின் நெடுவரிசைகளையும் எண்களையும் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இந்தக் கோப்பில் நபர்களின் பெயர்கள் உள்ளன. பாதுகாப்பாக வைத்து, தேவைப்படுவோருடன் மட்டும் பகிருங்கள்.",
     "valid": true
   },
@@ -68769,6 +68981,10 @@
   },
   {
     "text": "இன்னும் எண்ணிக்கைகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் எதுவும் உள்ளிடப்படவில்லை.",
     "valid": true
   },
   {
@@ -70808,6 +71024,10 @@
     "valid": true
   },
   {
+    "text": "உள்ளிட்ட எல்லா மொத்தங்களும் பொருந்துகின்றன ({all, number} இல் {compared, number} உள்ளிடப்பட்டது).",
+    "valid": true
+  },
+  {
     "text": "உள்ளிட்ட தகவலைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -71209,6 +71429,10 @@
   },
   {
     "text": "எண்ணியது: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "எண்ணை உள்ளிடவும், எ.கா. 1500 அல்லது 1500.50.",
     "valid": true
   },
   {
@@ -71956,6 +72180,10 @@
     "valid": true
   },
   {
+    "text": "ஒப்பிட இணையத்துடன் இணைக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "ஒப்புக்கொள்",
     "valid": true
   },
@@ -72576,6 +72804,10 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு வரிசையும் அதன் பழைய எண்ணுடன் ஒரு நிலுவைக் கட்டணப் பட்டியலாகும். இன்னும் செலுத்த வேண்டியதை உள்ளிடவும், எ.கா. 1,500.50 எனில் 150050.",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு வரியிலும் ஒரு தொகையை மட்டும் உள்ளிடவும். மொத்தப் பற்றும் மொத்த வரவும் சமமாக இருக்க வேண்டும்.",
     "valid": true
   },
@@ -72992,6 +73224,10 @@
     "valid": true
   },
   {
+    "text": "கட்டணத் தலைப்புக் குறியீடு",
+    "valid": true
+  },
+  {
     "text": "கட்டணத் தலைப்பைச் சேர்",
     "valid": true
   },
@@ -73045,6 +73281,10 @@
   },
   {
     "text": "கட்டணப் பட்டியல் {number}-ஐச் செல்லாததாக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "கட்டணப் பட்டியல் எண்",
     "valid": true
   },
   {
@@ -81996,6 +82236,10 @@
     "valid": true
   },
   {
+    "text": "நெடுவரிசைகள்: classCode, learners, currency, balanceMinor. வகுப்பு இல்லாத கற்பவர்களுக்கு வகுப்புக் குறியீட்டைக் காலியாக விடவும்.",
+    "valid": true
+  },
+  {
     "text": "நெருக்கடிப் பதிவு",
     "valid": true
   },
@@ -84353,6 +84597,34 @@
   },
   {
     "text": "பழுதுபார்ப்பில்",
+    "valid": true
+  },
+  {
+    "text": "பழைய அமைப்பின் வகுப்பு எண்ணிக்கையையும் நிலுவைகளையும் உள்ளிடவும். அவை இந்த உலாவியிலேயே இருக்கும், சேமிக்கப்படாது.",
+    "valid": true
+  },
+  {
+    "text": "பழைய அமைப்பில் கற்பவர்கள்",
+    "valid": true
+  },
+  {
+    "text": "பழைய அமைப்பில் நிலுவை ({currency})",
+    "valid": true
+  },
+  {
+    "text": "பழைய அமைப்புடன் ஒப்பிடவும்",
+    "valid": true
+  },
+  {
+    "text": "பழைய அமைப்பைவிட இங்கே {value} அதிகம்",
+    "valid": true
+  },
+  {
+    "text": "பழைய அமைப்பைவிட இங்கே {value} குறைவு",
+    "valid": true
+  },
+  {
+    "text": "பழைய மொத்தங்கள் (CSV, விருப்பம்)",
     "valid": true
   },
   {
@@ -88636,6 +88908,10 @@
     "valid": true
   },
   {
+    "text": "மொத்தங்களை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
     "text": "மொத்தங்கள்:",
     "valid": true
   },
@@ -88949,6 +89225,10 @@
   },
   {
     "text": "வகுப்பு ஆசிரியர் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "வகுப்பு இல்லாதவர்கள்",
     "valid": true
   },
   {
@@ -91897,6 +92177,10 @@
   },
   {
     "text": "வேறு யாராவது சாவியைப் பார்த்திருக்கலாம். அதனால் கையொப்பமிட்ட உருவாக்கங்களை இனி அனுப்ப முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "வேறுபடுகிறது",
     "valid": true
   },
   {

@@ -20,7 +20,7 @@ FIELDS: dict[str, list[str]] = {
     "guardian": ["learnerNumber", "legalName", "phone", "email?"],
     "staff": ["staffEmail", "employeeNumber", "employmentType", "startDate"],
     "enrolment": ["classCode", "className", "programCode", "academicYear", "capacity?"],
-    "fee_balance": ["learnerNumber", "amountMinor", "currency"],
+    "fee_balance": ["invoiceNumber", "learnerNumber", "feeHeadCode", "amountMinor", "currency", "dueOn"],
     "mark": ["learnerNumber", "subjectCode", "score"],
 }
 RULES = {
@@ -31,7 +31,8 @@ RULES = {
     "employmentType": r"permanent|fixed_term|part_time|visiting|contract",
     "capacity": r"[1-9][0-9]{0,3}",
     "currency": r"[A-Z]{3}",
-    "amountMinor": r"[0-9]{1,15}",
+    "amountMinor": r"[1-9][0-9]{0,14}",
+    "invoiceNumber": r".{1,40}",
     "score": r"[0-9]{1,6}(?:\.[0-9]{1,3})?",
     "learnerNumber": r".{1,40}",
 }
@@ -49,7 +50,7 @@ def problem(entity: str, values: dict[str, str], seen: set[tuple[str, ...]]) -> 
             return name, "invalid"
         if name == "capacity" and int(value) > 2000:
             return name, "invalid"
-        if name in {"dateOfBirth", "admissionDate", "startDate"}:
+        if name in {"dateOfBirth", "admissionDate", "startDate", "dueOn"}:
             try:
                 day = date.fromisoformat(value)
                 if (
@@ -66,6 +67,7 @@ def problem(entity: str, values: dict[str, str], seen: set[tuple[str, ...]]) -> 
         "guardian": ["learnerNumber", "legalName", "phone"],
         "mark": ["learnerNumber", "subjectCode"],
         "staff": ["employeeNumber"],
+        "fee_balance": ["invoiceNumber"],
         "enrolment": ["classCode", "academicYear"],
     }.get(entity, ["learnerNumber"])
     key = tuple(values[k].lower() for k in keys)

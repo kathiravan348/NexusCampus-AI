@@ -49532,6 +49532,268 @@
       ]
     },
     {
+      "contract": "ImportComparison",
+      "samples": [
+        {
+          "sample": {
+            "academicYearId": "cal-1",
+            "balancesShown": true,
+            "classes": [
+              {
+                "classGroupId": "cg-1",
+                "code": "A",
+                "name": "Class A",
+                "learners": 2,
+                "balances": [
+                  {
+                    "currency": "INR",
+                    "amount": 500
+                  }
+                ]
+              },
+              {
+                "classGroupId": null,
+                "code": null,
+                "name": null,
+                "learners": 1,
+                "balances": []
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "academicYearId": "cal-1",
+            "balancesShown": true,
+            "classes": [
+              {
+                "classGroupId": "cg-1",
+                "code": "A",
+                "name": "Class A",
+                "learners": 2,
+                "balances": [
+                  {
+                    "currency": "INR",
+                    "amount": 500
+                  }
+                ]
+              },
+              {
+                "classGroupId": null,
+                "code": null,
+                "name": null,
+                "learners": 1,
+                "balances": []
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "balancesShown": true,
+            "classes": [
+              {
+                "classGroupId": "cg-1",
+                "code": "A",
+                "name": "Class A",
+                "learners": 2,
+                "balances": [
+                  {
+                    "currency": "INR",
+                    "amount": 500
+                  }
+                ]
+              },
+              {
+                "classGroupId": null,
+                "code": null,
+                "name": null,
+                "learners": 1,
+                "balances": []
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "academicYearId": null,
+            "balancesShown": true,
+            "classes": [
+              {
+                "classGroupId": "cg-1",
+                "code": "A",
+                "name": "Class A",
+                "learners": 2,
+                "balances": [
+                  {
+                    "currency": "INR",
+                    "amount": 500
+                  }
+                ]
+              },
+              {
+                "classGroupId": null,
+                "code": null,
+                "name": null,
+                "learners": 1,
+                "balances": []
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "academicYearId": 12345,
+            "balancesShown": true,
+            "classes": [
+              {
+                "classGroupId": "cg-1",
+                "code": "A",
+                "name": "Class A",
+                "learners": 2,
+                "balances": [
+                  {
+                    "currency": "INR",
+                    "amount": 500
+                  }
+                ]
+              },
+              {
+                "classGroupId": null,
+                "code": null,
+                "name": null,
+                "learners": 1,
+                "balances": []
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "academicYearId": "cal-1",
+            "classes": [
+              {
+                "classGroupId": "cg-1",
+                "code": "A",
+                "name": "Class A",
+                "learners": 2,
+                "balances": [
+                  {
+                    "currency": "INR",
+                    "amount": 500
+                  }
+                ]
+              },
+              {
+                "classGroupId": null,
+                "code": null,
+                "name": null,
+                "learners": 1,
+                "balances": []
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "academicYearId": "cal-1",
+            "balancesShown": null,
+            "classes": [
+              {
+                "classGroupId": "cg-1",
+                "code": "A",
+                "name": "Class A",
+                "learners": 2,
+                "balances": [
+                  {
+                    "currency": "INR",
+                    "amount": 500
+                  }
+                ]
+              },
+              {
+                "classGroupId": null,
+                "code": null,
+                "name": null,
+                "learners": 1,
+                "balances": []
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "academicYearId": "cal-1",
+            "balancesShown": "yes",
+            "classes": [
+              {
+                "classGroupId": "cg-1",
+                "code": "A",
+                "name": "Class A",
+                "learners": 2,
+                "balances": [
+                  {
+                    "currency": "INR",
+                    "amount": 500
+                  }
+                ]
+              },
+              {
+                "classGroupId": null,
+                "code": null,
+                "name": null,
+                "learners": 1,
+                "balances": []
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "academicYearId": "cal-1",
+            "balancesShown": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "academicYearId": "cal-1",
+            "balancesShown": true,
+            "classes": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "academicYearId": "cal-1",
+            "balancesShown": true,
+            "classes": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "FinancialYear",
       "samples": [
         {

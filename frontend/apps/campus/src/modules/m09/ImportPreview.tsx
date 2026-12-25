@@ -45,6 +45,9 @@ export function ImportPreview({ job }: { job: ImportJob }) {
     academicYear: t("m09.column.academicYear"),
     capacity: t("m09.column.capacity"),
     amountMinor: t("m09.column.amountMinor"),
+    invoiceNumber: t("m09.column.invoiceNumber"),
+    feeHeadCode: t("m09.column.feeHeadCode"),
+    dueOn: t("m09.column.dueOn"),
     currency: t("m09.column.currency"),
     subjectCode: t("m09.column.subjectCode"),
     score: t("m09.column.score"),
@@ -86,6 +89,7 @@ export function ImportPreview({ job }: { job: ImportJob }) {
       <div className="space-y-4">
         <p>{t("m09.check.help")}</p>
         {job.entity === "enrolment" && <p>{t("m09.check.classes")}</p>}
+        {job.entity === "fee_balance" && <p>{t("m09.check.balances")}</p>}
         <Input
           type="file"
           label={t("m09.newDialog.file")}

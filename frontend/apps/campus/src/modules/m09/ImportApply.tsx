@@ -41,6 +41,7 @@ const rights = {
   staff: "m47.staff.manage",
   learner: "m13.learner.manage",
   guardian: "m14.family.manage",
+  fee_balance: "m18.fees.manage",
 } as const;
 
 export function ImportApply({ job }: { job: ImportJob }) {
@@ -56,7 +57,6 @@ export function ImportApply({ job }: { job: ImportJob }) {
   const [failed, fail] = useState(false);
   if (
     job.entity === "mark" ||
-    job.entity === "fee_balance" ||
     !permissions?.includes("m09.import.manage") ||
     !permissions.includes(rights[job.entity])
   )

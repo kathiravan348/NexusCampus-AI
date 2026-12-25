@@ -23,7 +23,7 @@ from nexus.modules.m06.packs import CompliancePackOut
 from nexus.modules.m06.schemas import AuditEventOut, ConsentOut, DataSubjectRequestOut
 from nexus.modules.m07.schemas import DeliveryOut, PreferenceOut, TemplateOut
 from nexus.modules.m08.schemas import CustomFieldOut, FormOut, NumberingOut, WorkflowOut
-from nexus.modules.m09.schemas import ColumnMappingOut, ImportJobOut, ImportRowIssueOut
+from nexus.modules.m09.schemas import ColumnMappingOut, ImportComparisonOut, ImportJobOut, ImportRowIssueOut
 from nexus.modules.m10.service import ConflictOut, DeviceOut
 from nexus.modules.m11.schemas import AiCreditOut, AiSettingsOut, AssistAnswerOut
 from nexus.modules.m12.schemas import (
@@ -555,6 +555,7 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "FeeRefund": FeeRefundOut,
     "LedgerAccount": LedgerAccountOut,
     "JournalEntry": JournalEntryOut,
+    "ImportComparison": ImportComparisonOut,
     "FinancialYear": FinancialYearOut,
     "FinancialYearClosing": FinancialYearClosingOut,
     "Budget": BudgetOut,

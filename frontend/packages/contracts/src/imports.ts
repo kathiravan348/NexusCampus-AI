@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { IdSchema, UtcDateTimeSchema } from "./common";
+import { CurrencyCodeSchema, IdSchema, UtcDateTimeSchema } from "./common";
 import { CustomFieldKeySchema } from "./forms";
 import { MessageKeySchema } from "./studio";
 
@@ -26,7 +26,14 @@ export const importFields: Record<ImportEntity, readonly string[]> = {
   guardian: ["learnerNumber", "legalName", "phone", "email?"],
   staff: ["staffEmail", "employeeNumber", "employmentType", "startDate"],
   enrolment: ["classCode", "className", "programCode", "academicYear", "capacity?"],
-  fee_balance: ["learnerNumber", "amountMinor", "currency"],
+  fee_balance: [
+    "invoiceNumber",
+    "learnerNumber",
+    "feeHeadCode",
+    "amountMinor",
+    "currency",
+    "dueOn",
+  ],
   mark: ["learnerNumber", "subjectCode", "score"],
 };
 export const ImportPreviewInputSchema = z.strictObject({
@@ -189,3 +196,22 @@ export const ImportApplySchema = z.strictObject({
   rejected: z.array(z.record(z.string(), z.string())).max(1000),
 });
 export type ImportApplyResult = z.infer<typeof ImportApplySchema>;
+
+/** One class, or (all `null`) the learners without a class in this year. Numbers only, never names (NEX-809). */
+export const ImportClassTotalsSchema = z.strictObject({
+  classGroupId: IdSchema.nullable(),
+  code: z.string().nullable(),
+  name: z.string().nullable(),
+  learners: z.int().nonnegative(),
+  balances: z.array(z.strictObject({ currency: CurrencyCodeSchema, amount: z.int().positive() })),
+});
+export type ImportClassTotals = z.infer<typeof ImportClassTotalsSchema>;
+
+/** Class sizes and open balances, to compare with the old system. */
+export const ImportComparisonSchema = z.strictObject({
+  academicYearId: IdSchema,
+  /** False when the viewer may not read fees there; the balances are empty then. */
+  balancesShown: z.boolean(),
+  classes: z.array(ImportClassTotalsSchema),
+});
+export type ImportComparison = z.infer<typeof ImportComparisonSchema>;
