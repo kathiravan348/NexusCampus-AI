@@ -47,6 +47,18 @@ class ImportJobIn(Contract):
         return plain_file_name(value)
 
 
+class PreviewIn(Contract):
+    content: Annotated[str, Field(min_length=1, max_length=2000000)]
+    headers: Annotated[list[str], Field(max_length=64)] | None = None
+    targets: Annotated[list[str | None], Field(max_length=64)] | None = None
+
+
+class PreviewOut(Contract):
+    headers: list[str]
+    total_rows: Count
+    error_rows: Count | None
+
+
 class ImportJobOut(Record):
     entity: Entity
     file_name: str

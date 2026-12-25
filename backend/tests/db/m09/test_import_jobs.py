@@ -1,5 +1,6 @@
 """M09 import jobs on the real backend (NEX-203): routes, mock order, audit without file names, forced RLS."""
 
+import base64
 import json
 from collections.abc import Iterator
 from typing import Any
@@ -64,8 +65,18 @@ def imports(test_db: DbUrls) -> Iterator[Engine]:
         yield engine
     finally:
         with engine.begin() as conn:
-            conn.execute(text("DELETE FROM import_row_issues WHERE id LIKE 'iss-%'"))
-            conn.execute(text("DELETE FROM column_mappings WHERE job_id LIKE 'imp-t-%'"))
+            conn.execute(
+                text(
+                    "DELETE FROM import_row_issues WHERE id LIKE 'iss-%' OR job_id IN "
+                    "(SELECT id FROM import_jobs WHERE file_name='nex-203-private-roster.csv')"
+                )
+            )
+            conn.execute(
+                text(
+                    "DELETE FROM column_mappings WHERE job_id LIKE 'imp-t-%' "
+                    "OR job_id IN (SELECT id FROM import_jobs WHERE file_name='nex-203-private-roster.csv')"
+                )
+            )
             conn.execute(text("DELETE FROM import_jobs WHERE id LIKE 'imp-t-%' OR file_name = :f"), {"f": FILE})
         engine.dispose()
 
@@ -131,6 +142,29 @@ def test_create_and_audit_without_file_name(client: TestClient, kc: FakeKeycloak
         ).one()
     assert event.action == "m09.importJob.created" and FILE not in event.changes and "nex-203" not in event.changes
     assert {c["field"] for c in json.loads(event.changes)} == set(INPUT)
+
+
+def test_preview(client: TestClient, kc: FakeKeycloak, imports: Engine) -> None:
+    sign_in(client, kc)
+    h = csrf(client)
+    job = client.post(API, headers=h, json=INPUT).json()["id"]
+    path = f"{API}/{job}/preview"
+    raw = b"ID,Name,Born,Start\n1,Private,2010-01-01,2026-01-01\n1,Other,2010-01-01,2026-01-01\n2,,?,?"
+    body: dict[str, Any] = {"content": base64.b64encode(raw).decode()}
+    assert client.post(API + "/imp-t-rv/preview", headers=h, json=body).status_code == 404
+    res = client.post(path, headers=h, json=body)
+    assert res.status_code == 200 and "Private" not in res.text
+    body.update(headers=res.json()["headers"], targets=["learnerNumber"] * 4)
+    assert client.post(path, headers=h, json=body).status_code == 400
+    body.update(targets=["learnerNumber", "legalName", "dateOfBirth", "admissionDate"])
+    checked = client.post(path, headers=h, json=body)
+    assert checked.status_code == 200, checked.text
+    assert checked.json()["errorRows"] == 2
+    issues = client.get(f"{API}/{job}/issues")
+    assert "Private" not in issues.text and [i["code"] for i in issues.json()["items"]] == ["duplicate", "required"]
+    assert client.post(path, headers=h, json=body).status_code == 409
+    sign_in(client, kc, **TEACHER)
+    assert client.post(path, headers=csrf(client), json={}).status_code == 403
 
 
 def test_invalid_bodies(client: TestClient, kc: FakeKeycloak, imports: Engine) -> None:

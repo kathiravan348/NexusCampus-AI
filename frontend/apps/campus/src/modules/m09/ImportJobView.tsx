@@ -23,6 +23,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 type BadgeSpec = readonly [MessageKey, NonNullable<BadgeProps["tone"]>];
 type SummaryRow = readonly [label: string, value: string, mono?: boolean];
 
+import { ImportPreview } from "./ImportPreview";
 export const IMPORT_ENTITY_KEY: Readonly<Record<ImportEntity, MessageKey>> = {
   learner: "m09.entity.learner",
   guardian: "m09.entity.guardian",
@@ -115,6 +116,7 @@ export function ImportJobView({ job, onBack }: ImportJobViewProps) {
         </div>
       </header>
 
+      {job.status === "uploaded" && <ImportPreview key={job.id} job={job} />}
       <Card title={t("m09.job.summaryHeading")}>
         <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {summaryRows.map(([label, value, mono]) => (

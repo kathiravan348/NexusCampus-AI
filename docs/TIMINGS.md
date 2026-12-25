@@ -216,3 +216,4 @@ app `dev:real` on 3100, built app `pnpm --filter campus real:build` + `real:prev
 | 2026-12-21 | NEX-655 | `task:check` passed in 7m 03.8s against the 3m soft budget: affected tests 3m 11.7s (budget 2m), build 3m 15.1s (budget 3m), including Storybook 3m 14.5s (budget 2m). Focused NoticesTab tests passed 3/3 in 7.97s. |
 | 2026-12-23 | NEX-683 | The review-browser run with the Stage 7 menus took 8.0m for 73 tests (12 workers): 71 passed, 2 stopped on a blank first page (cause and fix: NEX-736, D282). |
 | 2026-12-23 | NEX-736 | The same screens now run as 119 shorter tests in 6.4m, all passed, against the 3m soft budget (10 repeated administrator tours removed, long tours in parts). |
+| 2026-12-25 | NEX-798 | People batch review:check took 9m against 7m. 7,057 of 7,060 tests passed. Timing script passed outside sandbox (0.81s), catalogue parity passed after refresh. Theme repair follows. Backend check exceeded 3m while running concurrently. |

@@ -37,6 +37,7 @@ class ImportJob(Base):
     entity: Mapped[str] = mapped_column(String(16))
     file_name: Mapped[str] = mapped_column(String(200))
     source_format: Mapped[str] = mapped_column(String(8))
+    preview_digest: Mapped[str | None] = mapped_column(String(64))
     template_version: Mapped[int] = mapped_column(Integer())
     status: Mapped[str] = mapped_column(String(16))
     total_rows: Mapped[int] = mapped_column(Integer())

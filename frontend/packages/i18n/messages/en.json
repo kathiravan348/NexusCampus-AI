@@ -5711,6 +5711,126 @@
     "message": "Manage academic structure",
     "description": "Permission description: Manage programmes, year levels, class groups, subjects and subject offerings."
   },
+  "m09.check.title": {
+    "message": "Check a file",
+    "description": "Import action or field. Check a file"
+  },
+  "m09.check.help": {
+    "message": "Upload the registered file to check it without saving records. Use one sheet, a header row and ISO dates as text. Limit 1.5 MB and 1,000 rows.",
+    "description": "Import action or field. Upload the registered file to check it without saving records. Use one sheet, a header row and ISO dates as text. Limit 1.5 MB and 1,000 rows."
+  },
+  "m09.check.classes": {
+    "message": "Use this template for class groups.",
+    "description": "Import action or field. Use this template for class groups."
+  },
+  "m09.check.requiredFields": {
+    "message": "Required fields",
+    "description": "Import action or field. Required fields"
+  },
+  "m09.check.match": {
+    "message": "Match each required field once and skip unused columns.",
+    "description": "Import action or field. Match each required field once and skip unused columns."
+  },
+  "m09.check.inspect": {
+    "message": "Match columns",
+    "description": "Import action or field. Match columns"
+  },
+  "m09.check.run": {
+    "message": "Check rows",
+    "description": "Import action or field. Check rows"
+  },
+  "m09.check.failed": {
+    "message": "Check the file name, format and column headings, or ask the person who registered the job.",
+    "description": "Import action or field. Check the file name, format and column headings, or ask the person who registered the job."
+  },
+  "m09.check.invalid": {
+    "message": "Check the value format or date.",
+    "description": "Import action or field. Check the value format or date."
+  },
+  "m09.check.required": {
+    "message": "A required value is missing.",
+    "description": "Import action or field. A required value is missing."
+  },
+  "m09.check.duplicate": {
+    "message": "The identifier repeats in this file.",
+    "description": "Import action or field. The identifier repeats in this file."
+  },
+  "m09.column.learnerNumber": {
+    "message": "Learner number",
+    "description": "Import mapping action or field. Learner number"
+  },
+  "m09.column.legalName": {
+    "message": "Full legal name",
+    "description": "Import mapping action or field. Full legal name"
+  },
+  "m09.column.dateOfBirth": {
+    "message": "Date of birth",
+    "description": "Import mapping action or field. Date of birth"
+  },
+  "m09.column.admissionDate": {
+    "message": "Admission date",
+    "description": "Import mapping action or field. Admission date"
+  },
+  "m09.column.phone": {
+    "message": "Phone",
+    "description": "Import mapping action or field. Phone"
+  },
+  "m09.column.email": {
+    "message": "Email",
+    "description": "Import mapping action or field. Email"
+  },
+  "m09.column.classCode": {
+    "message": "Class code",
+    "description": "Import mapping action or field. Class code"
+  },
+  "m09.column.staffEmail": {
+    "message": "Staff email",
+    "description": "Import mapping action or field. Staff email"
+  },
+  "m09.column.employeeNumber": {
+    "message": "Employee number",
+    "description": "Import mapping action or field. Employee number"
+  },
+  "m09.column.employmentType": {
+    "message": "Employment type",
+    "description": "Import mapping action or field. Employment type"
+  },
+  "m09.column.startDate": {
+    "message": "Start date",
+    "description": "Import mapping action or field. Start date"
+  },
+  "m09.column.className": {
+    "message": "Class name",
+    "description": "Import mapping action or field. Class name"
+  },
+  "m09.column.programCode": {
+    "message": "Program code",
+    "description": "Import mapping action or field. Program code"
+  },
+  "m09.column.academicYear": {
+    "message": "Academic year",
+    "description": "Import mapping action or field. Academic year"
+  },
+  "m09.column.capacity": {
+    "message": "Capacity",
+    "description": "Import mapping action or field. Capacity"
+  },
+  "m09.column.amountMinor": {
+    "message": "Amount in minor units",
+    "description": "Import mapping action or field. Amount in minor units"
+  },
+  "m09.column.currency": {
+    "message": "Currency",
+    "description": "Import mapping action or field. Currency"
+  },
+  "m09.column.subjectCode": {
+    "message": "Subject code",
+    "description": "Import mapping action or field. Subject code"
+  },
+  "m09.column.score": {
+    "message": "Score",
+    "description": "Import mapping action or field. Score"
+  },
   "m09.nav.title": {
     "message": "Import data",
     "description": "Menu item and page title for the data import screen (M09)."
@@ -5972,7 +6092,7 @@
     "description": "Dialog title for registering a new import job."
   },
   "m09.newDialog.description": {
-    "message": "Register a CSV or Excel file to start an import job. Only the record type, file name and format are sent — file contents stay on your device because parsing runs on the server.",
+    "message": "Register your file, then open the job to upload and check the rows.",
     "description": "Dialog description explaining that only metadata is sent in the prototype and no file contents leave the device."
   },
   "m09.newDialog.entity": {
@@ -5984,7 +6104,7 @@
     "description": "File picker label for choosing a CSV or Excel file."
   },
   "m09.newDialog.fileHint": {
-    "message": "Choose a .csv or .xlsx file. The file is not read or uploaded in this prototype.",
+    "message": "Choose a .csv or .xlsx file. This step sends only its name, format and record type.",
     "description": "Helper text under the file picker."
   },
   "m09.newDialog.detectedFormat": {
