@@ -1,5 +1,6 @@
 """M66 journey checkpoint bus/group breakdowns and mark scope checks (NEX-832)."""
 
+from dataclasses import dataclass
 from datetime import datetime
 
 from sqlalchemy import select
@@ -26,6 +27,7 @@ async def validate_mark_bus_group(
     person_ref_id: str,
     bus_id: str | None,
     group_id: str | None,
+    recorded_at: datetime,
 ) -> None:
     if bus_id is None and group_id is None:
         return
@@ -52,28 +54,31 @@ async def validate_mark_bus_group(
             .order_by(TripPlacement.effective_at, TripPlacement.id)
         )
     )
-    current = latest_placements(placements).get((person_kind, person_ref_id))
-    if current is None:
-        raise conflict()
-    if bus_id is not None and current.bus_id != bus_id:
-        raise conflict()
-    if group_id is not None and current.group_id != group_id:
+    # An offline count may arrive after a move: it is right when it fits the placement of its own time or today's.
+    key = (person_kind, person_ref_id)
+    fits = [
+        pl
+        for pl in (latest_placements(placements, before=recorded_at).get(key), latest_placements(placements).get(key))
+        if pl is not None and (bus_id is None or pl.bus_id == bus_id) and (group_id is None or pl.group_id == group_id)
+    ]
+    if not fits:
         raise conflict()
 
 
-async def checkpoint_breakdowns(
-    auth: Authorized,
-    trip: Trip,
-    roster: list[JourneyParticipantOut],
-    marks_map: dict[tuple[str, str, str], TripJourneyMark],
-    cp_id: str,
-    cutoff: datetime | None,
-) -> tuple[
-    dict[tuple[str, str], tuple[str, str, str | None, str | None]],
-    list[JourneyBusCountOut],
-    list[JourneyGroupCountOut],
-    JourneyUnplacedCountOut | None,
-]:
+@dataclass(frozen=True)
+class TripAssignments:
+    """The buses, groups and placements of one trip version, read once for every checkpoint."""
+
+    buses: list[TripBus]
+    groups: list[TripGroup]
+    placements: list[TripPlacement]
+    staff_names: dict[str, str]
+
+
+Assignment = tuple[str, str, str | None, str | None]
+
+
+async def load_assignments(auth: Authorized, trip: Trip) -> TripAssignments:
     db = auth.ctx.db
     tv = (trip.id, trip.current_version)
     buses = list(
@@ -82,7 +87,7 @@ async def checkpoint_breakdowns(
         )
     )
     if not buses:
-        return {}, [], [], None
+        return TripAssignments([], [], [], {})
     groups = list(
         await db.scalars(
             select(TripGroup)
@@ -97,17 +102,40 @@ async def checkpoint_breakdowns(
             .order_by(TripPlacement.effective_at, TripPlacement.id)
         )
     )
-    current = latest_placements(placements, before=cutoff)
-    bus_by_id, group_by_id = {b.id: b for b in buses}, {g.id: g for g in groups}
     s_names = await journey.staff_names(auth, {g.staff_profile_id for g in groups})
-    assign: dict[tuple[str, str], tuple[str, str, str | None, str | None]] = {}
+    return TripAssignments(buses, groups, placements, s_names)
+
+
+def checkpoint_breakdowns(
+    data: TripAssignments,
+    roster: list[JourneyParticipantOut],
+    marks_map: dict[tuple[str, str, str], TripJourneyMark],
+    cp_id: str,
+    cutoff: datetime | None,
+) -> tuple[
+    dict[tuple[str, str], Assignment],
+    list[JourneyBusCountOut],
+    list[JourneyGroupCountOut],
+    JourneyUnplacedCountOut | None,
+]:
+    buses, groups, s_names = data.buses, data.groups, data.staff_names
+    if not buses:
+        return {}, [], [], None
+    current = latest_placements(data.placements, before=cutoff)
+    bus_by_id, group_by_id = {b.id: b for b in buses}, {g.id: g for g in groups}
+    assign: dict[tuple[str, str], Assignment] = {}
     for p in roster:
-        pl = current.get((p.kind, p.ref_id))
-        if pl and pl.bus_id in bus_by_id:
-            g = group_by_id.get(pl.group_id) if pl.group_id else None
+        pl, mark = current.get((p.kind, p.ref_id)), marks_map.get((cp_id, p.kind, p.ref_id))
+        bus_id, group_id = (pl.bus_id, pl.group_id) if pl else (None, None)
+        # A person already counted here stays on the bus they were counted on, whatever moves come later.
+        if mark is not None and mark.bus_id is not None:
+            group_id = mark.group_id or (group_id if bus_id == mark.bus_id else None)
+            bus_id = mark.bus_id
+        if bus_id is not None and bus_id in bus_by_id:
+            g = group_by_id.get(group_id) if group_id else None
             assign[(p.kind, p.ref_id)] = (
-                pl.bus_id,
-                bus_by_id[pl.bus_id].label,
+                bus_id,
+                bus_by_id[bus_id].label,
                 g.id if g else None,
                 g.label if g else None,
             )

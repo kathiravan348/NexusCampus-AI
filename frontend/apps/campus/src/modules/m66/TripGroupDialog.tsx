@@ -10,6 +10,7 @@ interface BusDraft {
   id: string;
   label: string;
   seats: string;
+  vehicleId: string | null;
 }
 
 interface GroupDraft {
@@ -43,8 +44,13 @@ export function TripGroupDialog({
     if (next) {
       setBuses(
         view.buses.length > 0
-          ? view.buses.map((b) => ({ id: b.id, label: b.label, seats: String(b.seats) }))
-          : [{ id: "bus-draft-0", label: "", seats: "30" }],
+          ? view.buses.map((b) => ({
+              id: b.id,
+              label: b.label,
+              seats: String(b.seats),
+              vehicleId: b.vehicleId,
+            }))
+          : [{ id: "bus-draft-0", label: "", seats: "30", vehicleId: null }],
       );
       const busIndexMap = new Map(view.buses.map((b, i) => [b.id, i]));
       setGroups(
@@ -59,6 +65,16 @@ export function TripGroupDialog({
     }
   }
 
+  /** Groups name their bus by its place in the list, so the ones after the removed bus move up with it. */
+  function removeBus(index: number) {
+    setBuses((prev) => prev.filter((_, i) => i !== index));
+    setGroups((prev) =>
+      prev
+        .filter((g) => g.busIndex !== index)
+        .map((g) => (g.busIndex > index ? { ...g, busIndex: g.busIndex - 1 } : g)),
+    );
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const parsed = TripGroupsPlanInputSchema.safeParse({
@@ -66,7 +82,7 @@ export function TripGroupDialog({
       buses: buses.map((b) => ({
         label: b.label.trim(),
         seats: Number(b.seats),
-        vehicleId: null,
+        vehicleId: b.vehicleId,
       })),
       groups: groups.map((g) => ({
         busIndex: g.busIndex,
@@ -116,7 +132,12 @@ export function TripGroupDialog({
               onClick={() =>
                 setBuses((prev) => [
                   ...prev,
-                  { id: `bus-${Date.now()}-${prev.length}`, label: "", seats: "30" },
+                  {
+                    id: `bus-${Date.now()}-${prev.length}`,
+                    label: "",
+                    seats: "30",
+                    vehicleId: null,
+                  },
                 ])
               }
             >
@@ -158,7 +179,7 @@ export function TripGroupDialog({
                     variant="secondary"
                     size="sm"
                     className="min-h-11"
-                    onClick={() => setBuses((prev) => prev.filter((_, idx) => idx !== i))}
+                    onClick={() => removeBus(i)}
                   >
                     {t("m66.groups.removeBus")}
                   </Button>

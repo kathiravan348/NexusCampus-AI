@@ -17,7 +17,7 @@ import {
   useTripJourney,
   useTripJourneyExceptions,
 } from "@nexus/services";
-import { Badge, Button, EmptyState } from "@nexus/ui-core";
+import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
@@ -54,6 +54,7 @@ export function JourneyCheckpointsSection({
   const pending = usePendingJourneyWrites(tripId);
   const recordMark = useRecordJourneyMark();
   const [showReasons, setShowReasons] = useState(false);
+  const [part, setPart] = useState("");
   const [error, setError] = useState<MessageKey | null>(null);
   const exceptions = useTripJourneyExceptions(tripId, showReasons && online);
 
@@ -63,6 +64,20 @@ export function JourneyCheckpointsSection({
     view.canRecord &&
     (view.tripStatus === "confirmed" || view.tripStatus === "running") &&
     deviceId !== null;
+  const parts = [
+    ...(view.checkpoints[0]?.busCounts ?? []).map((b) => ({
+      value: `bus:${b.busId}`,
+      label: b.label,
+    })),
+    ...(view.checkpoints[0]?.groupCounts ?? []).map((g) => ({
+      value: `group:${g.groupId}`,
+      label: g.label,
+    })),
+  ];
+  const inPart = (p: JourneyPersonState) =>
+    !parts.some((o) => o.value === part) ||
+    part === `bus:${p.busId}` ||
+    part === `group:${p.groupId}`;
   const hasAnyReason = view.checkpoints.some((cp) => cp.clearance?.hasReason);
 
   async function submitMark(
@@ -127,6 +142,18 @@ export function JourneyCheckpointsSection({
         <p role="alert" className="text-body-sm text-danger-text">
           {t(error)}
         </p>
+      )}
+
+      {parts.length > 0 && (
+        <div className="max-w-xs">
+          <Select
+            label={t("m66.groups.showPart")}
+            options={[{ value: "", label: t("m66.groups.everyone") }, ...parts]}
+            value={part}
+            className="min-h-11"
+            onChange={(e) => setPart(e.target.value)}
+          />
+        </div>
       )}
 
       {view.checkpoints.length === 0 ? (
@@ -198,7 +225,7 @@ export function JourneyCheckpointsSection({
                   </p>
                 )}
                 <ul aria-label={cp.name} className="space-y-1.5">
-                  {cp.people.map((person) => (
+                  {cp.people.filter(inPart).map((person) => (
                     <li
                       key={`${cp.id}:${person.kind}:${person.refId}`}
                       className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border-default px-2.5 py-1.5"
@@ -208,6 +235,11 @@ export function JourneyCheckpointsSection({
                         <Badge tone="neutral">{t(`m66.journey.personKind.${person.kind}`)}</Badge>
                         {person.roleLabel && (
                           <span className="text-text-secondary">{person.roleLabel}</span>
+                        )}
+                        {person.busLabel && (
+                          <span className="text-text-secondary">
+                            {[person.busLabel, person.groupLabel].filter(Boolean).join(" · ")}
+                          </span>
                         )}
                       </div>
                       <div className="flex flex-wrap items-center gap-2">

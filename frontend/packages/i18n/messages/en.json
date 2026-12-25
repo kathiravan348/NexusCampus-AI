@@ -35375,6 +35375,42 @@
     "message": "Confirm mark",
     "description": "Button for bus staff to confirm a student bus leader's provisional mark (M66)"
   },
+  "m66.groups.leaderButton": {
+    "message": "Student leader",
+    "description": "Button to choose or end the student leader of a trip bus (M66)"
+  },
+  "m66.groups.leaderTitle": {
+    "message": "Student leader of {bus}",
+    "description": "Modal title for choosing the student leader of one trip bus; bus is its label (M66)"
+  },
+  "m66.groups.leaderLearner": {
+    "message": "Learner",
+    "description": "Select label for the learner who leads the bus list (M66)"
+  },
+  "m66.groups.leaderMinAge": {
+    "message": "Minimum age",
+    "description": "Input label for the minimum age of a student bus leader in years (M66)"
+  },
+  "m66.groups.leaderEnd": {
+    "message": "End duty",
+    "description": "Button to end the student bus leader's duty (M66)"
+  },
+  "m66.groups.leaderSaved": {
+    "message": "Student leader saved.",
+    "description": "Status notice after choosing a student bus leader (M66)"
+  },
+  "m66.groups.leaderEnded": {
+    "message": "Student leader duty ended.",
+    "description": "Status notice after ending a student bus leader's duty (M66)"
+  },
+  "m66.groups.showPart": {
+    "message": "Show bus or group",
+    "description": "Select label that limits the attendance lists to one bus or small group (M66)"
+  },
+  "m66.groups.everyone": {
+    "message": "Everyone",
+    "description": "Option that shows every person on the trip in the attendance lists (M66)"
+  },
   "m66.groups.leaderConfirmed": {
     "message": "Student leader mark confirmed.",
     "description": "Status notice after bus staff confirm a student bus leader's provisional mark (M66)"

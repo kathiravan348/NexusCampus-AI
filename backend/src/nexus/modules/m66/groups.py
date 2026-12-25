@@ -13,7 +13,7 @@ from nexus.modules.m66 import journey
 from nexus.modules.m66.group_models import TripBus, TripGroup, TripPlacement
 from nexus.modules.m66.groups_view import (
     build_groups_view,
-    bus_in_transit,
+    buses_in_transit,
     can_manage_groups,
     get_groups_view,
 )
@@ -113,11 +113,7 @@ async def record_placement(writer: Writer, trip_id: str, body: TripPlacementIn) 
     auth = writer.auth
     db = auth.ctx.db
     trip, active_staff = await _require_group_manager(auth, trip_id)
-    if (
-        body.trip_version != trip.current_version
-        or trip.status in ("completed", "cancelled")
-        or await bus_in_transit(auth, trip)
-    ):
+    if body.trip_version != trip.current_version or trip.status in ("completed", "cancelled"):
         raise conflict()
     roster = {(p.kind, p.ref_id) for p in await journey.participants(auth, trip)}
     if (body.person_kind, body.person_ref_id) not in roster:
@@ -149,6 +145,9 @@ async def record_placement(writer: Writer, trip_id: str, body: TripPlacementIn) 
     )
     current = latest_placements(placements)
     key = (body.person_kind, body.person_ref_id)
+    leaving = {current[key].bus_id} if key in current else set()
+    if await buses_in_transit(auth, trip, {bus.id} | leaving):
+        raise conflict()
     already_on_bus = current.get(key) is not None and current[key].bus_id == bus.id
     if (
         not already_on_bus

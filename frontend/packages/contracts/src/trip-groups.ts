@@ -127,6 +127,8 @@ export const OwnPlacementSchema = z.strictObject({
   learnerId: IdSchema,
   busLabel: trimmed(80),
   groupLabel: trimmed(80).nullable(),
+  /** Set only for the student who leads this bus today; opens their own list. */
+  leaderBusId: IdSchema.nullable(),
 });
 export type OwnPlacement = z.infer<typeof OwnPlacementSchema>;
 

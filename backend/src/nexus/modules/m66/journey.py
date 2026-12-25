@@ -231,13 +231,14 @@ async def build_view(auth: Authorized, trip: Trip, resource: Resource, active_st
     names = await staff_names(auth, actor_ids)
     from nexus.modules.m66 import journey_groups
 
+    assignments = await journey_groups.load_assignments(auth, trip)
     out_checkpoints = []
     for cp in checkpoints:
         cl = clearances_map.get(cp.id)
         cp_cleared = is_cleared(roster, cp.id, marks_map, cl)
         cutoff = cl.cleared_at if cp_cleared and cl is not None else None
-        assign_map, bus_counts, group_counts, unplaced_count = await journey_groups.checkpoint_breakdowns(
-            auth, trip, roster, marks_map, cp.id, cutoff
+        assign_map, bus_counts, group_counts, unplaced_count = journey_groups.checkpoint_breakdowns(
+            assignments, roster, marks_map, cp.id, cutoff
         )
         states = [
             _person_state(p, marks_map.get((cp.id, p.kind, p.ref_id)), names, assign_map.get((p.kind, p.ref_id)))

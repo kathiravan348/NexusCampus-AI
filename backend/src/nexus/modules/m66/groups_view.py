@@ -5,12 +5,14 @@ from typing import cast
 from sqlalchemy import select
 
 from nexus.core.permissions import Authorized
+from nexus.modules.m13.models import Learner
 from nexus.modules.m47.service import not_found
 from nexus.modules.m52.service import own_learners
 from nexus.modules.m64.service import staff_id
 from nexus.modules.m66 import journey, service
 from nexus.modules.m66.group_models import TripBus, TripGroup, TripPlacement, TripStudentLeaderMark
 from nexus.modules.m66.journey_group_schemas import (
+    LEAD,
     LeaderEvent,
     OwnPlacementOut,
     PendingLeaderMarkOut,
@@ -37,8 +39,8 @@ async def can_manage_groups(auth: Authorized, trip: Trip) -> tuple[bool, str | N
     return False, active
 
 
-async def bus_in_transit(auth: Authorized, trip: Trip) -> bool:
-    """True between a bus's departure count/clearance and its next checkpoint count."""
+async def buses_in_transit(auth: Authorized, trip: Trip, bus_ids: set[str]) -> bool:
+    """True while one of these buses is between its own departure count/clearance and its next count."""
     db = auth.ctx.db
     tv = (trip.id, trip.current_version)
     cps = list(
@@ -64,16 +66,37 @@ async def bus_in_transit(auth: Authorized, trip: Trip) -> bool:
             .order_by(TripJourneyClearance.cleared_at, TripJourneyClearance.id)
         )
     )
-    marks_by_cp = {m.checkpoint_id for m in marks}
-    cl_map = journey.latest_clearances(clearances)
-    latest_idx = max((i for i, cp in enumerate(cps) if cp.id in marks_by_cp or cp.id in cl_map), default=-1)
-    if latest_idx < 0:
-        return False
-    active_cp = cps[latest_idx]
+    placements = list(
+        await db.scalars(
+            select(TripPlacement)
+            .where(TripPlacement.trip_id == tv[0], TripPlacement.trip_version == tv[1])
+            .order_by(TripPlacement.effective_at, TripPlacement.id)
+        )
+    )
+    current = latest_placements(placements)
     roster = await journey.participants(auth, trip)
-    if journey.is_cleared(roster, active_cp.id, journey.latest_marks(marks), cl_map.get(active_cp.id)):
-        return True
-    return active_cp.kind == "departure" and active_cp.id in marks_by_cp
+    on_board = {pl.bus_id for p in roster if (pl := current.get((p.kind, p.ref_id))) is not None}
+    marks_map, cl_map = journey.latest_marks(marks), journey.latest_clearances(clearances)
+
+    def counted(bus_id: str) -> set[str]:
+        # An empty bus has no count of its own, so it follows the trip.
+        if bus_id not in on_board:
+            return {m.checkpoint_id for m in marks}
+        return {
+            m.checkpoint_id
+            for m in marks
+            if (m.bus_id or ((pl := current.get((m.person_kind, m.person_ref_id))) and pl.bus_id)) == bus_id
+        }
+
+    for bus_id in bus_ids:
+        started = counted(bus_id)
+        latest = next((cp for cp in reversed(cps) if cp.id in started or cp.id in cl_map), None)
+        if latest is not None and (
+            journey.is_cleared(roster, latest.id, marks_map, cl_map.get(latest.id))
+            or (latest.kind == "departure" and latest.id in started)
+        ):
+            return True
+    return False
 
 
 async def build_groups_view(auth: Authorized, trip: Trip) -> TripGroupsViewOut:
@@ -218,10 +241,15 @@ async def get_groups_view(auth: Authorized, trip_id: str) -> TripGroupsViewOut:
     if trip.status == "planning" or await db.scalar(service.family(auth).where(Trip.id == trip.id)) is None:
         raise not_found()
     own = set(await db.scalars(own_learners(auth)))
+    # Only the student in person, never a guardian, is pointed to the leader list of their bus.
+    myself = set(await db.scalars(select(Learner.id).where(Learner.person_id == auth.ctx.person_id)))
     tv = (trip.id, trip.current_version)
-    bus_labels = {
-        b.id: b.label
-        for b in await db.scalars(select(TripBus).where(TripBus.trip_id == tv[0], TripBus.trip_version == tv[1]))
+    bus_rows = list(await db.scalars(select(TripBus).where(TripBus.trip_id == tv[0], TripBus.trip_version == tv[1])))
+    bus_labels = {b.id: b.label for b in bus_rows}
+    led = {
+        (b.id, b.student_leader_learner_id)
+        for b in bus_rows
+        if b.student_leader_active and b.student_leader_learner_id in myself and auth.grants.has(LEAD)
     }
     group_labels = {
         g.id: g.label
@@ -244,6 +272,7 @@ async def get_groups_view(auth: Authorized, trip_id: str) -> TripGroupsViewOut:
             learner_id=pl.person_ref_id,
             bus_label=bus_labels[pl.bus_id],
             group_label=group_labels.get(pl.group_id) if pl.group_id else None,
+            leader_bus_id=pl.bus_id if (pl.bus_id, pl.person_ref_id) in led else None,
         )
         for pl in latest_placements(placements).values()
         if pl.bus_id in bus_labels

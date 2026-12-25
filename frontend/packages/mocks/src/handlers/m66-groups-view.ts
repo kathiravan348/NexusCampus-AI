@@ -1,8 +1,9 @@
 import { TripGroupsViewSchema, type Trip, type TripGroupsView } from "@nexus/contracts";
 import { ApiFailure, type Viewer } from "../context";
+import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
 import { familyTripIds } from "./m66";
-import { canManageGroups, groupsStore, latestPlacements } from "./m66-groups-store";
+import { canManageGroups, groupsStore, latestPlacements, LEAD } from "./m66-groups-store";
 import { journeyParticipants, journeyStore, staffName } from "./m66-journey-store";
 
 export function buildGroupsView(viewer: Viewer, trip: Trip): TripGroupsView {
@@ -100,6 +101,21 @@ export function buildFamilyGroupsView(viewer: Viewer, trip: Trip): TripGroupsVie
   }
   const gs = groupsStore();
   const own = ownLearnerIds(viewer);
+  // Only the student in person, never a guardian, is pointed to the leader list of their bus.
+  const led = new Set(
+    gs.buses
+      .filter(
+        (b) =>
+          b.tripId === trip.id &&
+          b.tripVersion === trip.currentVersion &&
+          b.studentLeaderActive &&
+          viewer.permissions.has(LEAD) &&
+          mockDb.learners.some(
+            (l) => l.id === b.studentLeaderLearnerId && l.personId === viewer.personId,
+          ),
+      )
+      .map((b) => `${b.id}:${b.studentLeaderLearnerId}`),
+  );
   const buses = new Map(
     gs.buses
       .filter((b) => b.tripId === trip.id && b.tripVersion === trip.currentVersion)
@@ -125,6 +141,7 @@ export function buildFamilyGroupsView(viewer: Viewer, trip: Trip): TripGroupsVie
       learnerId: pl.personRefId,
       busLabel: buses.get(pl.busId)!,
       groupLabel: pl.groupId ? (groups.get(pl.groupId) ?? null) : null,
+      leaderBusId: led.has(`${pl.busId}:${pl.personRefId}`) ? pl.busId : null,
     }));
   return TripGroupsViewSchema.parse({
     tripId: trip.id,

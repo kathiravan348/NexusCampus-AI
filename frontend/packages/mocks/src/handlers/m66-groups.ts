@@ -10,7 +10,7 @@ import { input, tenantRow } from "./m53-writes";
 import { m66StudentLeaderHandlers } from "./m66-groups-leaders";
 import {
   activeStaffId,
-  busInTransit,
+  busesInTransit,
   canManageGroups,
   groupsStore,
   latestPlacements,
@@ -94,8 +94,7 @@ function recordPlacement(ctx: Context): RunResult {
   const body = input(TripPlacementInputSchema, ctx.raw);
   if (
     body.tripVersion !== trip.currentVersion ||
-    ["completed", "cancelled"].includes(trip.status) ||
-    busInTransit(trip)
+    ["completed", "cancelled"].includes(trip.status)
   ) {
     throw new ApiFailure("conflict");
   }
@@ -122,7 +121,10 @@ function recordPlacement(ctx: Context): RunResult {
   const latest = latestPlacements(
     gs.placements.filter((p) => p.tripId === trip.id && p.tripVersion === trip.currentVersion),
   );
-  const already = latest.get(key)?.busId === bus.id;
+  const leaving = latest.get(key)?.busId;
+  if (busesInTransit(trip, new Set(leaving ? [bus.id, leaving] : [bus.id])))
+    throw new ApiFailure("conflict");
+  const already = leaving === bus.id;
   const used = [...latest.entries()].filter(
     ([k, pl]) => roster.has(k) && pl.busId === bus.id,
   ).length;

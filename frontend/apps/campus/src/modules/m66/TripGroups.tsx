@@ -15,6 +15,8 @@ import { useStaffName } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { m66ErrorKey } from "./actionError";
 import { TripGroupDialog } from "./TripGroupDialog";
+import { TripLeaderDialog } from "./TripLeaderDialog";
+import { TripStudentLeader } from "./TripStudentLeader";
 
 /**
  * M66 Buses & groups section (NEX-832):
@@ -64,6 +66,17 @@ export function TripGroups({
             </li>
           ))}
         </ul>
+        {view.ownPlacements.map(
+          (p) =>
+            p.leaderBusId && (
+              <TripStudentLeader
+                key={p.leaderBusId}
+                tripId={trip.id}
+                busId={p.leaderBusId}
+                onNotice={onNotice}
+              />
+            ),
+        )}
       </section>
     );
   }
@@ -152,6 +165,7 @@ export function TripGroups({
                         {g.label} · {g.staffName}
                       </Badge>
                     ))}
+                  <TripLeaderDialog view={view} bus={bus} onNotice={onNotice} />
                 </div>
               </li>
             ))}

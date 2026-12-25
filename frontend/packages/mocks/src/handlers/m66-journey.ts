@@ -34,7 +34,11 @@ function savePlan(ctx: Context): RunResult {
     body.tripVersion !== trip.currentVersion ||
     ["running", "completed", "cancelled"].includes(trip.status) ||
     s.marks.some((m) => m.tripId === trip.id && m.tripVersion === trip.currentVersion) ||
-    s.clearances.some((c) => c.tripId === trip.id && c.tripVersion === trip.currentVersion)
+    s.clearances.some((c) => c.tripId === trip.id && c.tripVersion === trip.currentVersion) ||
+    // A student leader's waiting mark names a checkpoint of this plan too.
+    groupsStore().studentMarks.some(
+      (m) => m.tripId === trip.id && m.tripVersion === trip.currentVersion,
+    )
   ) {
     throw new ApiFailure("conflict");
   }
@@ -133,10 +137,23 @@ function recordMark(ctx: Context): RunResult | Response {
       )
     )
       throw new ApiFailure("conflict");
-    const cur = latestPlacements(
-      gs.placements.filter((p) => p.tripId === trip.id && p.tripVersion === trip.currentVersion),
-    ).get(`${body.personKind}:${body.personRefId}`);
-    if (!cur || (body.busId && cur.busId !== body.busId) || (body.groupId && cur.groupId !== body.groupId))
+    // An offline count may arrive after a move: it is right when it fits the placement of its own time or today's.
+    const rows = gs.placements.filter(
+      (p) => p.tripId === trip.id && p.tripVersion === trip.currentVersion,
+    );
+    const key = `${body.personKind}:${body.personRefId}`;
+    const fits = [
+      latestPlacements(rows, body.recordedAt).get(key),
+      latestPlacements(rows).get(key),
+    ];
+    if (
+      !fits.some(
+        (pl) =>
+          pl &&
+          (!body.busId || pl.busId === body.busId) &&
+          (!body.groupId || pl.groupId === body.groupId),
+      )
+    )
       throw new ApiFailure("conflict");
   }
   const row: StoredMark = {

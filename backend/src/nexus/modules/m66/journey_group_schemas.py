@@ -123,6 +123,7 @@ class OwnPlacementOut(Contract):
     learner_id: str
     bus_label: str
     group_label: str | None
+    leader_bus_id: str | None
 
 
 class PendingLeaderMarkOut(Contract):

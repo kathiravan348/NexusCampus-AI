@@ -87,6 +87,25 @@ describe("withPendingJourney", () => {
     expect(cleared.waiting.has("cp")).toBe(true);
   });
 
+  it("adds waiting marks to the bus, group and unplaced counts", () => {
+    const counts = { expectedCount: 1, confirmedCount: 0, missingCount: 1 };
+    const buses: JourneyView = {
+      ...view,
+      checkpoints: view.checkpoints.map((cp) => ({
+        ...cp,
+        people: cp.people.map((p) => (p.refId === "a" ? { ...p, busId: "b1", groupId: "g1" } : p)),
+        busCounts: [{ busId: "b1", label: "Bus", ...counts }],
+        groupCounts: [{ groupId: "g1", busId: "b1", label: "Oak", staffName: "Lee", ...counts }],
+        unplacedCount: counts,
+      })),
+    };
+    const cp = withPendingJourney(buses, { marks: [mark("a")], clearances: [] }).view
+      .checkpoints[0]!;
+    expect(cp.busCounts?.[0]?.confirmedCount).toBe(1);
+    expect(cp.groupCounts?.[0]?.missingCount).toBe(0);
+    expect(cp.unplacedCount).toEqual(counts);
+  });
+
   it("lets a later missing mark undo a clearance, unless the person was named", () => {
     const late = mark("b", { status: "missing", recordedAt: "2026-12-25T08:06:00.000Z" });
     expect(only([mark("a"), mark("b"), late], [clearance()]).cp.cleared).toBe(false);

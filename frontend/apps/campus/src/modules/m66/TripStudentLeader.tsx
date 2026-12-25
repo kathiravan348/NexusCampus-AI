@@ -27,7 +27,11 @@ export function TripStudentLeader({
 
   if (list.isError || !list.data) return null;
   const view = list.data;
-  const activeCp = checkpointId || view.checkpoints[0]?.id || "";
+  const checkpoint =
+    view.checkpoints.find((c) => c.id === checkpointId) ?? view.checkpoints[0] ?? null;
+  const activeCp = checkpoint?.id ?? "";
+  // The leaving and on-the-bus counts are of people on board, so only "boarded" fits them.
+  const canGetOff = checkpoint?.kind !== "departure" && checkpoint?.kind !== "bus";
 
   async function submit(riderLearnerId: string, event: StudentLeaderEvent) {
     if (!activeCp) return;
@@ -101,16 +105,18 @@ export function TripStudentLeader({
               >
                 {t("m66.groups.event.boarded")}
               </Button>
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                className="min-h-11"
-                disabled={!activeCp || propose.isPending}
-                onClick={() => void submit(rider.learnerId, "got_off")}
-              >
-                {t("m66.groups.event.gotOff")}
-              </Button>
+              {canGetOff && (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  className="min-h-11"
+                  disabled={!activeCp || propose.isPending}
+                  onClick={() => void submit(rider.learnerId, "got_off")}
+                >
+                  {t("m66.groups.event.gotOff")}
+                </Button>
+              )}
             </div>
           </li>
         ))}

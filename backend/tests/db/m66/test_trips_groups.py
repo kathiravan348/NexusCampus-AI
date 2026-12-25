@@ -133,7 +133,9 @@ def test_groups_placements_offline_union_and_move_lock(client: TestClient, kc: F
         client.headers[CSRF_HEADER] = client.cookies[CSRF_COOKIE]
         fdata = client.get(API + f"trips/{trip_id}/groups").json()
         assert fdata["buses"] == [] and fdata["groups"] == [] and fdata["placements"] == []
-        assert fdata["ownPlacements"] == [{"learnerId": ids["learner"], "busLabel": "Bus A", "groupLabel": "Blue"}]
+        assert fdata["ownPlacements"] == [
+            {"learnerId": ids["learner"], "busLabel": "Bus A", "groupLabel": "Blue", "leaderBusId": None}
+        ]
         client.cookies.clear()
         sign_as(client, kc, tenant="ten-ls", email=PRIYA["email"], sub="kc-priya")
         assert client.get(API + f"trips/{trip_id}/groups").status_code in (403, 404)
@@ -249,11 +251,45 @@ def test_groups_placements_offline_union_and_move_lock(client: TestClient, kc: F
                 "busId": bus_b,
                 "groupId": grp_b,
             },
+            409,  # Bus A has started its next count, Bus B is still on the road.
+        )
+        stop_mark = {**m1, "checkpointId": stop_id, "recordedAt": iso(datetime.now(UTC))}
+        post(
+            client,
+            "trip-journey-marks",
+            {
+                **stop_mark,
+                "personKind": "staff",
+                "personRefId": ids["staff2"],
+                "busId": bus_b,
+                "groupId": None,
+                "clientId": str(uuid4()),
+            },
+            201,
+        )
+        post(
+            client,
+            f"trips/{trip_id}/placements",
+            {
+                "tripVersion": 1,
+                "personKind": "learner",
+                "personRefId": ids["learner"],
+                "busId": bus_b,
+                "groupId": grp_b,
+            },
             201,
         )
         after_move = client.get(API + f"trips/{trip_id}/journey").json()
         assert [b["expectedCount"] for b in after_move["checkpoints"][0]["busCounts"]] == [3, 2]
         assert [b["expectedCount"] for b in after_move["checkpoints"][2]["busCounts"]] == [2, 3]
+
+        # Counted offline on Bus A before the move and sent after it: accepted, and that count keeps Bus A.
+        post(client, "trip-journey-marks", {**stop_mark, "clientId": str(uuid4())}, 201)
+        stop_cp = client.get(API + f"trips/{trip_id}/journey").json()["checkpoints"][2]
+        assert [b["expectedCount"] for b in stop_cp["busCounts"]] == [3, 2]
+        # The same bus after the move is wrong.
+        late = {**stop_mark, "recordedAt": iso(datetime.now(UTC)), "clientId": str(uuid4())}
+        post(client, "trip-journey-marks", late, 409)
     finally:
         with trips_db.begin() as conn:
             conn.execute(text("DELETE FROM guardian_relationships WHERE id='m66-grp-rel'"))

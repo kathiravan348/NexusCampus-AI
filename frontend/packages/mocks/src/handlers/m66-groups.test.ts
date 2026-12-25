@@ -129,7 +129,9 @@ describe("M66 trip buses, groups, placements and student bus leader handlers", (
         await (await req("GET", `/trips/${campId}/groups`, guardianUser.id)).json(),
       );
       expect(fam.buses).toEqual([]);
-      expect(fam.ownPlacements).toEqual([{ learnerId, busLabel: "Bus A", groupLabel: "Blue" }]);
+      expect(fam.ownPlacements).toEqual([
+        { learnerId, busLabel: "Bus A", groupLabel: "Blue", leaderBusId: null },
+      ]);
     }
 
     // Student bus leader: off by default, enable on Bus A, mark provisional, bus staff confirms.
@@ -162,6 +164,21 @@ describe("M66 trip buses, groups, placements and student bus leader handlers", (
         learnerUser.id,
       );
       expect(StudentBusListSchema.parse(await listRes.json()).riders).toHaveLength(1);
+      const own = TripGroupsViewSchema.parse(
+        await (await req("GET", `/trips/${campId}/groups`, learnerUser.id)).json(),
+      );
+      expect(own.ownPlacements[0]?.leaderBusId).toBe(busA);
+      const gotOff = await req("POST", "/trip-student-leader-marks", learnerUser.id, {
+        tripId: campId,
+        tripVersion: 2,
+        busId: busA,
+        checkpointId: depId,
+        riderLearnerId: learnerId,
+        event: "got_off",
+        recordedAt: new Date(Date.now() - 2000).toISOString(),
+        clientId: crypto.randomUUID(),
+      });
+      expect(gotOff.status).toBe(409);
       const slMarkRes = await req("POST", "/trip-student-leader-marks", learnerUser.id, {
         tripId: campId,
         tripVersion: 2,
@@ -243,6 +260,44 @@ describe("M66 trip buses, groups, placements and student bus leader handlers", (
         })
       ).status,
     ).toBe(201);
+    const stopMark = {
+      tripId: campId,
+      tripVersion: 2,
+      checkpointId: stopId,
+      status: "present",
+      recordedAt: new Date().toISOString(),
+      deviceId: "dev-1",
+    };
+    const mark = (body: object) =>
+      req("POST", "/trip-journey-marks", USER.rvHelen, {
+        ...stopMark,
+        clientId: crypto.randomUUID(),
+        ...body,
+      }).then((r) => r.status);
+    // Bus B is counted out too and is still on the road: the learner cannot be moved onto it.
+    expect(
+      await mark({
+        checkpointId: depId,
+        personKind: "staff",
+        personRefId: staff2,
+        busId: busB,
+      }),
+    ).toBe(201);
+    expect(
+      await place(
+        {
+          tripVersion: 2,
+          personKind: "learner",
+          personRefId: learnerId,
+          busId: busB,
+          groupId: grpB,
+        },
+        "g10a",
+      ),
+    ).toBe(409);
+    // Bus B starts its own next count, so both buses are off the road.
+    expect(await mark({ personKind: "staff", personRefId: staff2, busId: busB })).toBe(201);
+    await new Promise((resolve) => setTimeout(resolve, 5));
     expect(
       await place(
         {
@@ -255,5 +310,13 @@ describe("M66 trip buses, groups, placements and student bus leader handlers", (
         "g10",
       ),
     ).toBe(201);
+    // Counted on Bus A before the move and sent after it: accepted, and that count keeps Bus A.
+    const mia = { personKind: "learner", personRefId: learnerId, busId: busA, groupId: grpA };
+    expect(await mark(mia)).toBe(201);
+    expect(await mark({ ...mia, recordedAt: new Date().toISOString() })).toBe(409);
+    const moved = JourneyViewSchema.parse(
+      await (await req("GET", `/trips/${campId}/journey`, USER.rvHelen)).json(),
+    );
+    expect(moved.checkpoints[1]!.people.find((p) => p.refId === learnerId)?.busId).toBe(busA);
   });
 });

@@ -296442,7 +296442,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": true,
           "shapeValid": true
@@ -296490,7 +296497,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": [],
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ],
             "unexpectedField": 1
           },
           "valid": false,
@@ -296538,7 +296552,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -296586,7 +296607,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -296634,7 +296662,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -296681,7 +296716,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -296729,7 +296771,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -296777,7 +296826,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -296824,7 +296880,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -296872,7 +296935,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -296920,7 +296990,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -296954,7 +297031,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -296989,7 +297073,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -297024,7 +297115,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -297062,7 +297160,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -297101,7 +297206,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -297140,7 +297252,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -297176,7 +297295,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -297213,7 +297339,14 @@
             "placements": null,
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -297250,7 +297383,14 @@
             "placements": "not-a-list",
             "unplacedCount": 0,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -297297,7 +297437,14 @@
               }
             ],
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -297345,7 +297492,14 @@
             ],
             "unplacedCount": null,
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -297393,7 +297547,14 @@
             ],
             "unplacedCount": "12345",
             "pendingLeaderMarks": [],
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -297440,7 +297601,14 @@
               }
             ],
             "unplacedCount": 0,
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -297488,7 +297656,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": null,
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false
@@ -297536,7 +297711,14 @@
             ],
             "unplacedCount": 0,
             "pendingLeaderMarks": "not-a-list",
-            "ownPlacements": []
+            "ownPlacements": [
+              {
+                "learnerId": "lrn-sample",
+                "busLabel": "Bus A",
+                "groupLabel": "Blue",
+                "leaderBusId": null
+              }
+            ]
           },
           "valid": false,
           "shapeValid": false

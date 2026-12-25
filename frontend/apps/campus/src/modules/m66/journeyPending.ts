@@ -2,6 +2,7 @@ import type {
   JourneyClearanceInput,
   JourneyMarkInput,
   JourneyPersonKind,
+  JourneyPersonState,
   JourneyView,
 } from "@nexus/contracts";
 import { listOutbox, subscribeOutbox } from "@nexus/offline";
@@ -108,11 +109,32 @@ export function withPendingJourney(
       clearance?.exceptedPeople.map((p) => personKey(cp.id, p.kind, p.refId)),
     );
     const absent = people.filter((p) => p.status !== "present");
+    const count = (members: readonly JourneyPersonState[]) => {
+      const confirmedCount = members.filter((p) => p.status === "present").length;
+      return {
+        expectedCount: members.length,
+        confirmedCount,
+        missingCount: members.length - confirmedCount,
+      };
+    };
     return {
       ...cp,
       people,
       confirmedCount: people.length - absent.length,
       missingCount: absent.length,
+      ...(cp.busCounts && {
+        busCounts: cp.busCounts.map((b) => ({
+          ...b,
+          ...count(people.filter((p) => p.busId === b.busId)),
+        })),
+      }),
+      ...(cp.groupCounts && {
+        groupCounts: cp.groupCounts.map((g) => ({
+          ...g,
+          ...count(people.filter((p) => p.groupId === g.groupId)),
+        })),
+      }),
+      ...(cp.unplacedCount && { unplacedCount: count(people.filter((p) => !p.busId)) }),
       cleared:
         clearance !== null && absent.every((p) => excepted.has(personKey(cp.id, p.kind, p.refId))),
     };

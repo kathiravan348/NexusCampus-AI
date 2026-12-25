@@ -1231,7 +1231,14 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
         ],
         unplacedCount: 0,
         pendingLeaderMarks: [],
-        ownPlacements: [],
+        ownPlacements: [
+          {
+            learnerId: "lrn-sample",
+            busLabel: "Bus A",
+            groupLabel: "Blue",
+            leaderBusId: null,
+          },
+        ],
       },
     ],
   ],

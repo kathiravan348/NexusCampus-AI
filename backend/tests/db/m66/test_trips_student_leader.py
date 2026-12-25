@@ -102,6 +102,10 @@ def test_student_bus_leader_permissions_age_and_confirmation(
         assert sl_list.status_code == 200
         assert set(sl_list.json()["riders"][0].keys()) == {"learnerId", "name", "events"}
 
+        # The student, and only the student, is pointed to the list of the bus.
+        own = client.get(API + f"trips/{trip_id}/groups").json()["ownPlacements"]
+        assert [(p["learnerId"], p["leaderBusId"]) for p in own] == [(lrn2, bus1)]
+
         # Provisional mark does NOT change official checkpoint total until confirmed by bus staff.
         sl_body = {
             "tripId": trip_id,
@@ -113,8 +117,15 @@ def test_student_bus_leader_permissions_age_and_confirmation(
             "recordedAt": iso(datetime.now(UTC) - timedelta(seconds=2)),
             "clientId": str(uuid4()),
         }
+        # "Got off" would be counted as present once confirmed, so the leaving count refuses it.
+        got_off = {**sl_body, "event": "got_off", "clientId": str(uuid4())}
+        assert client.post(API + "trip-student-leader-marks", json=got_off, headers=key()).status_code == 409
         sl_mark = jpost(client, "trip-student-leader-marks", sl_body, 201)
         assert jpost(client, "trip-student-leader-marks", sl_body, 200)["id"] == sl_mark["id"]
+
+        # The waiting mark names a checkpoint, so the plan can no longer be replaced.
+        manager(client, kc)
+        post(client, f"trips/{trip_id}/journey/plan", sample_plan(1), 409)
 
         sign_as(client, kc, tenant=TENANT_A, email=staff1_user.email, sub=f"kc-{staff1_user.id}")
         assert client.get(API + f"trips/{trip_id}/journey").json()["checkpoints"][0]["confirmedCount"] == 0

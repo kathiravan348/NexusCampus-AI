@@ -16,7 +16,10 @@ vi.mock("@nexus/services", () => ({
             tripVersion: 1,
             busId: "bus-1",
             busLabel: "Bus A",
-            checkpoints: [{ id: "cp-1", name: "Leave", kind: "departure" }],
+            checkpoints: [
+              { id: "cp-1", name: "Leave", kind: "departure" },
+              { id: "cp-2", name: "Lunch", kind: "stop" },
+            ],
             riders: [{ learnerId: "lrn-1", name: "Mia", events: [] }],
           },
         }
@@ -43,4 +46,8 @@ it("shows rider names and boarded/got_off actions for an active student leader a
       event: "boarded",
     }),
   );
+  // People are counted on the bus when leaving, so "got off" is offered only later.
+  expect(screen.queryByRole("button", { name: "m66.groups.event.gotOff" })).toBeNull();
+  fireEvent.change(screen.getByRole("combobox"), { target: { value: "cp-2" } });
+  expect(screen.getByRole("button", { name: "m66.groups.event.gotOff" })).toBeVisible();
 });

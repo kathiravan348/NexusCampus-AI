@@ -138,32 +138,36 @@ export function busStaffIds(trip: Trip, busId: string): Set<string> {
   return out;
 }
 
-export function busInTransit(trip: Trip): boolean {
+/** True while one of these buses is between its own departure count/clearance and its next count. */
+export function busesInTransit(trip: Trip, busIds: ReadonlySet<string>): boolean {
   const js = journeyStore();
-  const cps = js.checkpoints
-    .filter((c) => c.tripId === trip.id && c.tripVersion === trip.currentVersion)
-    .sort((a, b) => a.position - b.position);
-  if (cps.length === 0) return false;
-  const marks = js.marks.filter(
-    (m) => m.tripId === trip.id && m.tripVersion === trip.currentVersion,
-  );
-  const clearances = js.clearances.filter(
-    (c) => c.tripId === trip.id && c.tripVersion === trip.currentVersion,
-  );
-  const marksByCp = new Set(marks.map((m) => m.checkpointId));
-  const clMap = latestClearanceMap(clearances);
-  let latestIdx = -1;
-  cps.forEach((cp, i) => {
-    if (marksByCp.has(cp.id) || clMap.has(cp.id)) latestIdx = i;
+  const current = (row: { tripId: string; tripVersion: number }) =>
+    row.tripId === trip.id && row.tripVersion === trip.currentVersion;
+  const cps = js.checkpoints.filter(current).sort((a, b) => b.position - a.position);
+  const marks = js.marks.filter(current);
+  const marksMap = latestMarksMap(marks);
+  const clMap = latestClearanceMap(js.clearances.filter(current));
+  const latest = latestPlacements(groupsStore().placements.filter(current));
+  const roster = journeyParticipants(trip);
+  const onBoard = new Set(roster.map((p) => latest.get(`${p.kind}:${p.refId}`)?.busId));
+  return [...busIds].some((busId) => {
+    // An empty bus has no count of its own, so it follows the trip.
+    const started = new Set(
+      marks
+        .filter(
+          (m) =>
+            !onBoard.has(busId) ||
+            (m.busId ?? latest.get(`${m.personKind}:${m.personRefId}`)?.busId) === busId,
+        )
+        .map((m) => m.checkpointId),
+    );
+    const cp = cps.find((c) => started.has(c.id) || clMap.has(c.id));
+    return (
+      cp !== undefined &&
+      (isCleared(roster, cp.id, marksMap, clMap.get(cp.id)) ||
+        (cp.kind === "departure" && started.has(cp.id)))
+    );
   });
-  if (latestIdx < 0) return false;
-  const active = cps[latestIdx]!;
-  if (
-    isCleared(journeyParticipants(trip), active.id, latestMarksMap(marks), clMap.get(active.id))
-  ) {
-    return true;
-  }
-  return active.kind === "departure" && marksByCp.has(active.id);
 }
 
 export function checkpointBreakdowns(
@@ -203,11 +207,17 @@ export function checkpointBreakdowns(
   >();
   for (const p of roster) {
     const pl = latest.get(`${p.kind}:${p.refId}`);
-    if (pl && busById.has(pl.busId)) {
-      const g = pl.groupId ? groupById.get(pl.groupId) : undefined;
+    const mark = marksMap.get(`${cpId}:${p.kind}:${p.refId}`);
+    // A person already counted here stays on the bus they were counted on, whatever moves come later.
+    const busId = mark?.busId ?? pl?.busId;
+    const bus = busId ? busById.get(busId) : undefined;
+    if (bus) {
+      const groupId =
+        (mark?.busId ? mark.groupId : null) ?? (pl?.busId === bus.id ? pl.groupId : null);
+      const g = groupId ? groupById.get(groupId) : undefined;
       assign.set(`${p.kind}:${p.refId}`, {
-        busId: pl.busId,
-        busLabel: busById.get(pl.busId)!.label,
+        busId: bus.id,
+        busLabel: bus.label,
         groupId: g ? g.id : null,
         groupLabel: g ? g.label : null,
       });

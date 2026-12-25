@@ -231,6 +231,9 @@ async def propose_student_mark(auth: Authorized, body: StudentLeaderMarkIn) -> t
         raise not_found()
     if cp.trip_version != trip.current_version:
         raise conflict()
+    # A confirmed mark counts as present, so "got off" is refused where the count is of people on the bus.
+    if body.event == "got_off" and cp.kind in ("departure", "bus"):
+        raise conflict()
     rider_place = (await _current_placements(auth, trip)).get(("learner", body.rider_learner_id))
     if rider_place is None or rider_place.bus_id != bus.id:
         raise not_found()

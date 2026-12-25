@@ -10232,6 +10232,10 @@
     "valid": true
   },
   {
+    "text": "End duty",
+    "valid": true
+  },
+  {
     "text": "End leave",
     "valid": true
   },
@@ -26284,6 +26288,10 @@
     "valid": true
   },
   {
+    "text": "Show bus or group",
+    "valid": true
+  },
+  {
     "text": "Show contributions",
     "valid": true
   },
@@ -27304,11 +27312,27 @@
     "valid": true
   },
   {
+    "text": "Student leader",
+    "valid": true
+  },
+  {
+    "text": "Student leader duty ended.",
+    "valid": true
+  },
+  {
     "text": "Student leader mark confirmed.",
     "valid": true
   },
   {
     "text": "Student leader marks awaiting confirmation",
+    "valid": true
+  },
+  {
+    "text": "Student leader of {bus}",
+    "valid": true
+  },
+  {
+    "text": "Student leader saved.",
     "valid": true
   },
   {
@@ -33125,6 +33149,14 @@
   },
   {
     "text": "{booked, number} of {capacity, plural, one {# place} other {# places}} booked",
+    "valid": true
+  },
+  {
+    "text": "{bus} का छात्र प्रमुख",
+    "valid": true
+  },
+  {
+    "text": "{bus} மாணவத் தலைவர்",
     "valid": true
   },
   {
@@ -47992,7 +48024,19 @@
     "valid": true
   },
   {
+    "text": "छात्र प्रमुख",
+    "valid": true
+  },
+  {
+    "text": "छात्र प्रमुख की ड्यूटी समाप्त हुई।",
+    "valid": true
+  },
+  {
     "text": "छात्र प्रमुख चिह्न पुष्ट किया गया।",
+    "valid": true
+  },
+  {
+    "text": "छात्र प्रमुख सहेजा गया।",
     "valid": true
   },
   {
@@ -49357,6 +49401,10 @@
   },
   {
     "text": "डोमेन को अल्पविराम से अलग करें, जैसे riverside.example.edu",
+    "valid": true
+  },
+  {
+    "text": "ड्यूटी समाप्त करें",
     "valid": true
   },
   {
@@ -55757,6 +55805,10 @@
   },
   {
     "text": "बस या चालक बदलें",
+    "valid": true
+  },
+  {
+    "text": "बस या समूह दिखाएँ",
     "valid": true
   },
   {
@@ -87448,6 +87500,10 @@
     "valid": true
   },
   {
+    "text": "பணியை முடிக்கவும்",
+    "valid": true
+  },
+  {
     "text": "பணியைத் தொடங்கு",
     "valid": true
   },
@@ -90220,6 +90276,10 @@
     "valid": true
   },
   {
+    "text": "பேருந்து அல்லது குழுவைக் காட்டு",
+    "valid": true
+  },
+  {
     "text": "பேருந்து ஊழியரின் பதிலுக்காகக் காத்திருக்கிறது",
     "valid": true
   },
@@ -91261,6 +91321,18 @@
   },
   {
     "text": "மழைநீர்",
+    "valid": true
+  },
+  {
+    "text": "மாணவத் தலைவர்",
+    "valid": true
+  },
+  {
+    "text": "மாணவத் தலைவர் சேமிக்கப்பட்டார்.",
+    "valid": true
+  },
+  {
+    "text": "மாணவத் தலைவர் பணி முடிந்தது.",
     "valid": true
   },
   {

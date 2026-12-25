@@ -258,6 +258,10 @@ export const m66StudentLeaderHandlers = [
       );
       if (!cp) throw new ApiFailure("not_found");
       if (cp.tripVersion !== trip.currentVersion) throw new ApiFailure("conflict");
+      // A confirmed mark counts as present, so "got off" is refused where people on the bus are counted.
+      if (body.event === "got_off" && (cp.kind === "departure" || cp.kind === "bus")) {
+        throw new ApiFailure("conflict");
+      }
       const latest = latestPlacements(
         gs.placements.filter((p) => p.tripId === trip.id && p.tripVersion === trip.currentVersion),
       );
