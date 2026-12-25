@@ -61,7 +61,11 @@ export function TripStatusActions({
       setError(
         m66ErrorKey(
           err,
-          action === "open_consent" ? { conflictKey: "m66.status.openConsentConflict" } : undefined,
+          action === "open_consent"
+            ? { conflictKey: "m66.status.openConsentConflict" }
+            : action === "start"
+              ? { conflictKey: "m66.status.startConflict" }
+              : undefined,
         ),
       );
     }

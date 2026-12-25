@@ -2380,6 +2380,10 @@
     "valid": true
   },
   {
+    "text": "Add checkpoint",
+    "valid": true
+  },
+  {
     "text": "Add chronology entry",
     "valid": true
   },
@@ -2501,6 +2505,10 @@
   },
   {
     "text": "Add guidance session",
+    "valid": true
+  },
+  {
+    "text": "Add helper",
     "valid": true
   },
   {
@@ -3017,6 +3025,10 @@
   },
   {
     "text": "All entered totals agree ({compared, number} of {all, number} entered).",
+    "valid": true
+  },
+  {
+    "text": "All expected learners, staff and helpers are confirmed present.",
     "valid": true
   },
   {
@@ -4196,6 +4208,14 @@
     "valid": true
   },
   {
+    "text": "Attendance mark recorded.",
+    "valid": true
+  },
+  {
+    "text": "Attendance mark saved offline to sync later.",
+    "valid": true
+  },
+  {
     "text": "Attendance paper ready.",
     "valid": true
   },
@@ -4369,6 +4389,10 @@
   },
   {
     "text": "Average {average} of {max, number}",
+    "valid": true
+  },
+  {
+    "text": "Awaiting count clearance",
     "valid": true
   },
   {
@@ -5005,6 +5029,10 @@
   },
   {
     "text": "Bus",
+    "valid": true
+  },
+  {
+    "text": "Bus boarding",
     "valid": true
   },
   {
@@ -5932,6 +5960,18 @@
     "valid": true
   },
   {
+    "text": "Checkpoint cleared for departure.",
+    "valid": true
+  },
+  {
+    "text": "Checkpoint name",
+    "valid": true
+  },
+  {
+    "text": "Checkpoints",
+    "valid": true
+  },
+  {
     "text": "Checks passed",
     "valid": true
   },
@@ -6740,6 +6780,14 @@
     "valid": true
   },
   {
+    "text": "Clear checkpoint for departure",
+    "valid": true
+  },
+  {
+    "text": "Clear departure",
+    "valid": true
+  },
+  {
     "text": "Clear the filters to check the chain.",
     "valid": true
   },
@@ -6753,6 +6801,10 @@
   },
   {
     "text": "Cleared",
+    "valid": true
+  },
+  {
+    "text": "Cleared to depart",
     "valid": true
   },
   {
@@ -7245,6 +7297,10 @@
   },
   {
     "text": "Confirm ending this bed allocation.",
+    "valid": true
+  },
+  {
+    "text": "Confirm full count and clear",
     "valid": true
   },
   {
@@ -8809,6 +8865,14 @@
   },
   {
     "text": "Departs: {time}",
+    "valid": true
+  },
+  {
+    "text": "Departure",
+    "valid": true
+  },
+  {
+    "text": "Departure clearance saved offline to sync later.",
     "valid": true
   },
   {
@@ -10556,6 +10620,10 @@
     "valid": true
   },
   {
+    "text": "Enter a reason before clearing departure with missing people.",
+    "valid": true
+  },
+  {
     "text": "Enter a reason before denying entry.",
     "valid": true
   },
@@ -11660,6 +11728,10 @@
     "valid": true
   },
   {
+    "text": "Expected participants ({count})",
+    "valid": true
+  },
+  {
     "text": "Expected until",
     "valid": true
   },
@@ -11669,6 +11741,10 @@
   },
   {
     "text": "Expected {from} – {to}",
+    "valid": true
+  },
+  {
+    "text": "Expected: {expected} · Confirmed: {confirmed} · Missing: {missing}",
     "valid": true
   },
   {
@@ -13116,6 +13192,22 @@
     "valid": true
   },
   {
+    "text": "Helper",
+    "valid": true
+  },
+  {
+    "text": "Helper name",
+    "valid": true
+  },
+  {
+    "text": "Helper role",
+    "valid": true
+  },
+  {
+    "text": "Helpers",
+    "valid": true
+  },
+  {
     "text": "Helpful",
     "valid": true
   },
@@ -13177,6 +13269,10 @@
   },
   {
     "text": "Hide entry",
+    "valid": true
+  },
+  {
+    "text": "Hide exception reason",
     "valid": true
   },
   {
@@ -14444,6 +14540,14 @@
     "valid": true
   },
   {
+    "text": "Journey attendance checkpoints",
+    "valid": true
+  },
+  {
+    "text": "Journey checkpoints saved.",
+    "valid": true
+  },
+  {
     "text": "Keep active",
     "valid": true
   },
@@ -14765,6 +14869,10 @@
   },
   {
     "text": "Lead time (days, optional)",
+    "valid": true
+  },
+  {
+    "text": "Leader exception reason",
     "valid": true
   },
   {
@@ -15976,11 +16084,19 @@
     "valid": true
   },
   {
+    "text": "Mark missing",
+    "valid": true
+  },
+  {
     "text": "Mark paid",
     "valid": true
   },
   {
     "text": "Mark pay run paid",
+    "valid": true
+  },
+  {
+    "text": "Mark present",
     "valid": true
   },
   {
@@ -18124,6 +18240,10 @@
     "valid": true
   },
   {
+    "text": "No journey checkpoints planned for this trip version yet.",
+    "valid": true
+  },
+  {
     "text": "No keys.",
     "valid": true
   },
@@ -19756,6 +19876,10 @@
     "valid": true
   },
   {
+    "text": "Only the trip leader may clear departure with missing people by recording a named exception and reason.",
+    "valid": true
+  },
+  {
     "text": "Only where:",
     "valid": true
   },
@@ -21172,6 +21296,10 @@
     "valid": true
   },
   {
+    "text": "Place name",
+    "valid": true
+  },
+  {
     "text": "Place order",
     "valid": true
   },
@@ -21220,11 +21348,19 @@
     "valid": true
   },
   {
+    "text": "Plan a departure checkpoint for this trip version and clear it before starting the trip",
+    "valid": true
+  },
+  {
     "text": "Plan an intervention",
     "valid": true
   },
   {
     "text": "Plan and usage could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Plan checkpoints",
     "valid": true
   },
   {
@@ -21245,6 +21381,10 @@
   },
   {
     "text": "Plan drafts",
+    "valid": true
+  },
+  {
+    "text": "Plan journey checkpoints",
     "valid": true
   },
   {
@@ -21281,6 +21421,10 @@
   },
   {
     "text": "Planned maintenance is under way.",
+    "valid": true
+  },
+  {
+    "text": "Planned time (optional)",
     "valid": true
   },
   {
@@ -21624,6 +21768,10 @@
     "valid": true
   },
   {
+    "text": "Print list",
+    "valid": true
+  },
+  {
     "text": "Print or save as PDF",
     "valid": true
   },
@@ -21645,6 +21793,14 @@
   },
   {
     "text": "Print this report?",
+    "valid": true
+  },
+  {
+    "text": "Printable journey attendance list",
+    "valid": true
+  },
+  {
+    "text": "Printable list",
     "valid": true
   },
   {
@@ -22672,6 +22828,10 @@
     "valid": true
   },
   {
+    "text": "Record exception and clear",
+    "valid": true
+  },
+  {
     "text": "Record fitness",
     "valid": true
   },
@@ -22877,6 +23037,14 @@
   },
   {
     "text": "Recorded on {date}",
+    "valid": true
+  },
+  {
+    "text": "Recorded reason is unavailable.",
+    "valid": true
+  },
+  {
+    "text": "Recorded reason: {reason}",
     "valid": true
   },
   {
@@ -23240,6 +23408,10 @@
     "valid": true
   },
   {
+    "text": "Remove checkpoint",
+    "valid": true
+  },
+  {
     "text": "Remove criterion {index}",
     "valid": true
   },
@@ -23257,6 +23429,10 @@
   },
   {
     "text": "Remove hazard",
+    "valid": true
+  },
+  {
+    "text": "Remove helper",
     "valid": true
   },
   {
@@ -23741,6 +23917,10 @@
   },
   {
     "text": "Rest breaks",
+    "valid": true
+  },
+  {
+    "text": "Rest or meal stop",
     "valid": true
   },
   {
@@ -26060,6 +26240,10 @@
     "valid": true
   },
   {
+    "text": "Show exception reason",
+    "valid": true
+  },
+  {
     "text": "Show items",
     "valid": true
   },
@@ -26669,6 +26853,10 @@
   },
   {
     "text": "Staff {number, number}",
+    "valid": true
+  },
+  {
+    "text": "Stage",
     "valid": true
   },
   {
@@ -29777,6 +29965,10 @@
   },
   {
     "text": "Trip updated",
+    "valid": true
+  },
+  {
+    "text": "Trip version {version}",
     "valid": true
   },
   {
@@ -33232,6 +33424,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# person is} other {# people are}} not yet confirmed present.",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# photo} other {# photos}}",
     "valid": true
   },
@@ -33548,6 +33744,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# व्यक्ति} other {# लोग}} अभी तक उपस्थित पुष्ट नहीं हुए हैं।",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# शिक्षार्थी} other {# शिक्षार्थी}}",
     "valid": true
   },
@@ -33685,6 +33885,10 @@
   },
   {
     "text": "{count, plural, one {# நபரிடம் ஏற்கனவே இருந்தது} other {# நபர்களிடம் ஏற்கனவே இருந்தது}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# நபர்} other {# நபர்கள்}} இன்னும் வருகை உறுதிப்படுத்தப்படவில்லை.",
     "valid": true
   },
   {
@@ -37564,6 +37768,18 @@
     "valid": true
   },
   {
+    "text": "अनुपस्थित चिह्नित करें",
+    "valid": true
+  },
+  {
+    "text": "अनुपस्थित लोगों के साथ प्रस्थान केवल यात्रा प्रमुख नामित अपवाद और कारण दर्ज करके स्वीकृत कर सकते हैं।",
+    "valid": true
+  },
+  {
+    "text": "अनुपस्थित लोगों के साथ प्रस्थान स्वीकृत करने से पहले कारण दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "अनुपालन",
     "valid": true
   },
@@ -38044,6 +38260,18 @@
     "valid": true
   },
   {
+    "text": "अपवाद कारण छिपाएं",
+    "valid": true
+  },
+  {
+    "text": "अपवाद कारण दिखाएं",
+    "valid": true
+  },
+  {
+    "text": "अपवाद दर्ज करें और स्वीकृत करें",
+    "valid": true
+  },
+  {
     "text": "अपील भेजें",
     "valid": true
   },
@@ -38064,11 +38292,19 @@
     "valid": true
   },
   {
+    "text": "अपेक्षित प्रतिभागी ({count})",
+    "valid": true
+  },
+  {
     "text": "अपेक्षित प्रारंभ",
     "valid": true
   },
   {
     "text": "अपेक्षित समाप्ति",
+    "valid": true
+  },
+  {
+    "text": "अपेक्षित: {expected} · पुष्ट: {confirmed} · अनुपस्थित: {missing}",
     "valid": true
   },
   {
@@ -41372,6 +41608,10 @@
     "valid": true
   },
   {
+    "text": "इस यात्रा संस्करण के लिए अभी कोई उपस्थिति बिंदु योजनाबद्ध नहीं है।",
+    "valid": true
+  },
+  {
     "text": "इस यात्री की जाँच करें",
     "valid": true
   },
@@ -42276,6 +42516,10 @@
     "valid": true
   },
   {
+    "text": "उपस्थित चिह्नित करें",
+    "valid": true
+  },
+  {
     "text": "उपस्थिति",
     "valid": true
   },
@@ -42297,6 +42541,14 @@
   },
   {
     "text": "उपस्थिति घटी है",
+    "valid": true
+  },
+  {
+    "text": "उपस्थिति चिह्न ऑफ़लाइन सहेजा गया और बाद में सिंक होगा।",
+    "valid": true
+  },
+  {
+    "text": "उपस्थिति चिह्न दर्ज किया गया।",
     "valid": true
   },
   {
@@ -42329,6 +42581,10 @@
   },
   {
     "text": "उपस्थिति देखें",
+    "valid": true
+  },
+  {
+    "text": "उपस्थिति बिंदु",
     "valid": true
   },
   {
@@ -42397,6 +42653,10 @@
   },
   {
     "text": "ऊपर ले जाएँ",
+    "valid": true
+  },
+  {
+    "text": "ऊपर ले जाएं",
     "valid": true
   },
   {
@@ -46844,6 +47104,10 @@
     "valid": true
   },
   {
+    "text": "गिनती स्वीकृति की प्रतीक्षा",
+    "valid": true
+  },
+  {
     "text": "गिनी गई मात्रा",
     "valid": true
   },
@@ -47177,6 +47441,10 @@
   },
   {
     "text": "चयनित स्थिति से कोई अभियान मेल नहीं खाता।",
+    "valid": true
+  },
+  {
+    "text": "चरण",
     "valid": true
   },
   {
@@ -47949,6 +48217,10 @@
   },
   {
     "text": "जाँचें कि प्रत्येक गतिविधि का शीर्षक और मान्य अवधि है।",
+    "valid": true
+  },
+  {
+    "text": "जांचा नहीं गया",
     "valid": true
   },
   {
@@ -49356,6 +49628,14 @@
     "valid": true
   },
   {
+    "text": "दर्ज कारण उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "दर्ज कारण: {reason}",
+    "valid": true
+  },
+  {
     "text": "दर्ज किए गए CSV और Excel आयात कार्य यहाँ दिखाई देंगे।",
     "valid": true
   },
@@ -50584,6 +50864,10 @@
     "valid": true
   },
   {
+    "text": "नियोजित समय (वैकल्पिक)",
+    "valid": true
+  },
+  {
     "text": "निरंतर",
     "valid": true
   },
@@ -50813,6 +51097,10 @@
   },
   {
     "text": "नीचे ले जाएँ",
+    "valid": true
+  },
+  {
+    "text": "नीचे ले जाएं",
     "valid": true
   },
   {
@@ -52708,6 +52996,10 @@
     "valid": true
   },
   {
+    "text": "पूरी गिनती की पुष्टि करें और स्वीकृत करें",
+    "valid": true
+  },
+  {
     "text": "पूरी चौड़ाई",
     "valid": true
   },
@@ -53636,6 +53928,10 @@
     "valid": true
   },
   {
+    "text": "प्रमुख का अपवाद कारण",
+    "valid": true
+  },
+  {
     "text": "प्रमुख मापदंड",
     "valid": true
   },
@@ -54032,11 +54328,27 @@
     "valid": true
   },
   {
+    "text": "प्रस्थान",
+    "valid": true
+  },
+  {
     "text": "प्रस्थान {leave} · वापसी {returnBy}",
     "valid": true
   },
   {
     "text": "प्रस्थान {time}",
+    "valid": true
+  },
+  {
+    "text": "प्रस्थान के लिए बिंदु स्वीकृत करें",
+    "valid": true
+  },
+  {
+    "text": "प्रस्थान के लिए बिंदु स्वीकृत किया गया।",
+    "valid": true
+  },
+  {
+    "text": "प्रस्थान के लिए स्वीकृत",
     "valid": true
   },
   {
@@ -54049,6 +54361,14 @@
   },
   {
     "text": "प्रस्थान समय",
+    "valid": true
+  },
+  {
+    "text": "प्रस्थान स्वीकृत करें",
+    "valid": true
+  },
+  {
+    "text": "प्रस्थान स्वीकृति ऑफ़लाइन सहेजी गई और बाद में सिंक होगी।",
     "valid": true
   },
   {
@@ -54305,6 +54625,14 @@
   },
   {
     "text": "प्रारूप सहेजें",
+    "valid": true
+  },
+  {
+    "text": "प्रिंट करने योग्य यात्रा उपस्थिति सूची",
+    "valid": true
+  },
+  {
+    "text": "प्रिंट करने योग्य सूची",
     "valid": true
   },
   {
@@ -55240,6 +55568,10 @@
     "valid": true
   },
   {
+    "text": "बस में चढ़ना",
+    "valid": true
+  },
+  {
     "text": "बस या चालक बदलें",
     "valid": true
   },
@@ -55353,6 +55685,22 @@
   },
   {
     "text": "बाहरी संस्थान दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "बिंदु का नाम",
+    "valid": true
+  },
+  {
+    "text": "बिंदु जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "बिंदु योजना बनाएं",
+    "valid": true
+  },
+  {
+    "text": "बिंदु हटाएं",
     "valid": true
   },
   {
@@ -58516,6 +58864,18 @@
     "valid": true
   },
   {
+    "text": "यात्रा उपस्थिति बिंदु",
+    "valid": true
+  },
+  {
+    "text": "यात्रा उपस्थिति बिंदु योजना बनाएं",
+    "valid": true
+  },
+  {
+    "text": "यात्रा उपस्थिति बिंदु सहेजे गए।",
+    "valid": true
+  },
+  {
     "text": "यात्रा का भुगतान करें",
     "valid": true
   },
@@ -58584,6 +58944,10 @@
     "valid": true
   },
   {
+    "text": "यात्रा शुरू करने से पहले इस यात्रा संस्करण के लिए प्रस्थान बिंदु की योजना बनाएं और उसे स्वीकृत करें",
+    "valid": true
+  },
+  {
     "text": "यात्रा शुरू करें",
     "valid": true
   },
@@ -58593,6 +58957,10 @@
   },
   {
     "text": "यात्रा संपादित करें",
+    "valid": true
+  },
+  {
+    "text": "यात्रा संस्करण {version}",
     "valid": true
   },
   {
@@ -60629,6 +60997,10 @@
   },
   {
     "text": "विश्राम अंतराल",
+    "valid": true
+  },
+  {
+    "text": "विश्राम या भोजन पड़ाव",
     "valid": true
   },
   {
@@ -63052,6 +63424,10 @@
     "valid": true
   },
   {
+    "text": "सभी अपेक्षित शिक्षार्थी, स्टाफ और सहायक उपस्थित हैं।",
+    "valid": true
+  },
+  {
     "text": "सभी अभियान",
     "valid": true
   },
@@ -63996,11 +64372,31 @@
     "valid": true
   },
   {
+    "text": "सहायक",
+    "valid": true
+  },
+  {
+    "text": "सहायक का नाम",
+    "valid": true
+  },
+  {
+    "text": "सहायक की भूमिका",
+    "valid": true
+  },
+  {
+    "text": "सहायक जोड़ें",
+    "valid": true
+  },
+  {
     "text": "सहायक तकनीक",
     "valid": true
   },
   {
     "text": "सहायक दस्तावेज़: {fileName}",
+    "valid": true
+  },
+  {
+    "text": "सहायक हटाएं",
     "valid": true
   },
   {
@@ -64908,6 +65304,10 @@
     "valid": true
   },
   {
+    "text": "सूची प्रिंट करें",
+    "valid": true
+  },
+  {
     "text": "सूची में अभी कोई शीर्षक नहीं है।",
     "valid": true
   },
@@ -65357,6 +65757,10 @@
   },
   {
     "text": "स्थान उपलब्ध नहीं है",
+    "valid": true
+  },
+  {
+    "text": "स्थान का नाम",
     "valid": true
   },
   {
@@ -66429,6 +66833,14 @@
   },
   {
     "text": "அச்சிட வேண்டிய தேர்வு ஆவணங்கள்",
+    "valid": true
+  },
+  {
+    "text": "அச்சிடக்கூடிய பட்டியல்",
+    "valid": true
+  },
+  {
+    "text": "அச்சிடக்கூடிய பயண வருகை பட்டியல்",
     "valid": true
   },
   {
@@ -69140,6 +69552,10 @@
     "valid": true
   },
   {
+    "text": "இடத்தின் பெயர்",
+    "valid": true
+  },
+  {
     "text": "இடத்தை உள்ளிடவும்",
     "valid": true
   },
@@ -71488,6 +71904,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பயணப் பதிப்பிற்கு வருகை சோதனைப் புள்ளிகள் இன்னும் திட்டமிடப்படவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பயணியைச் சரிபார்க்கவும்",
     "valid": true
   },
@@ -73476,11 +73896,35 @@
     "valid": true
   },
   {
+    "text": "உதவியாளர்",
+    "valid": true
+  },
+  {
     "text": "உதவியாளர் (விருப்பம்)",
     "valid": true
   },
   {
+    "text": "உதவியாளர் சேர்",
+    "valid": true
+  },
+  {
+    "text": "உதவியாளர் நீக்கு",
+    "valid": true
+  },
+  {
+    "text": "உதவியாளர் பெயர்",
+    "valid": true
+  },
+  {
+    "text": "உதவியாளர் பொறுப்பு",
+    "valid": true
+  },
+  {
     "text": "உதவியாளர்: {name}",
+    "valid": true
+  },
+  {
+    "text": "உதவியாளர்கள்",
     "valid": true
   },
   {
@@ -74224,6 +74668,10 @@
     "valid": true
   },
   {
+    "text": "எண்ணிக்கை அனுமதி காத்திருக்கிறது",
+    "valid": true
+  },
+  {
     "text": "எண்ணிக்கை அல்லது மதிப்பு",
     "valid": true
   },
@@ -74333,6 +74781,18 @@
   },
   {
     "text": "எதிர்பார்க்கப்படும் வீணாகும் அளவு: {count, plural, one {# பங்கு} other {# பங்குகள்}}",
+    "valid": true
+  },
+  {
+    "text": "எதிர்பார்க்கப்பட்ட அனைத்து கற்பவர்கள், பணியாளர்கள் மற்றும் உதவியாளர்களும் உள்ளனர்.",
+    "valid": true
+  },
+  {
+    "text": "எதிர்பார்க்கப்பட்ட பங்கேற்பாளர்கள் ({count})",
+    "valid": true
+  },
+  {
+    "text": "எதிர்பார்க்கப்பட்டவை: {expected} · உறுதிப்படுத்தப்பட்டவை: {confirmed} · காணவில்லை: {missing}",
     "valid": true
   },
   {
@@ -75796,6 +76256,10 @@
     "valid": true
   },
   {
+    "text": "ஓய்வு அல்லது உணவு நிறுத்தம்",
+    "valid": true
+  },
+  {
     "text": "ஓய்வு இடைவேளைகள்",
     "valid": true
   },
@@ -77240,7 +77704,19 @@
     "valid": true
   },
   {
+    "text": "காணவில்லை எனக் குறி",
+    "valid": true
+  },
+  {
     "text": "காணாமல் போனது",
+    "valid": true
+  },
+  {
+    "text": "காணாமல் போனவர்களுடன் புறப்பாட்டை அனுமதிப்பதற்கு முன் காரணத்தை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "காணாமல் போனவர்கள் இருக்கும்போது பெயரிடப்பட்ட விதிவிலக்கு மற்றும் காரணத்தைப் பதிவுசெய்து பயணத் தலைவர் மட்டுமே புறப்பாட்டை அனுமதிக்கலாம்.",
     "valid": true
   },
   {
@@ -81144,6 +81620,10 @@
     "valid": true
   },
   {
+    "text": "சோதனைப் புள்ளிகள்",
+    "valid": true
+  },
+  {
     "text": "சோதனையின் பெயரை உள்ளிடவும் (60 எழுத்துகள் வரை)",
     "valid": true
   },
@@ -81808,6 +82288,10 @@
     "valid": true
   },
   {
+    "text": "தலைவரின் விதிவிலக்கு காரணம்",
+    "valid": true
+  },
+  {
     "text": "தலைவர்",
     "valid": true
   },
@@ -82176,6 +82660,10 @@
     "valid": true
   },
   {
+    "text": "திட்டமிட்ட நேரம் (விருப்பம்)",
+    "valid": true
+  },
+  {
     "text": "திட்டமிட்ட பராமரிப்பு நடைபெறுகிறது.",
     "valid": true
   },
@@ -82509,6 +82997,10 @@
   },
   {
     "text": "திரும்பியது: {time}",
+    "valid": true
+  },
+  {
+    "text": "திரும்புதல்",
     "valid": true
   },
   {
@@ -86104,6 +86596,10 @@
     "valid": true
   },
   {
+    "text": "பட்டியலை அச்சிடு",
+    "valid": true
+  },
+  {
     "text": "பட்டியலை வெளியிடு",
     "valid": true
   },
@@ -87080,6 +87576,14 @@
     "valid": true
   },
   {
+    "text": "பதிவுசெய்யப்பட்ட காரணம் கிடைக்கவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "பதிவுசெய்யப்பட்ட காரணம்: {reason}",
+    "valid": true
+  },
+  {
     "text": "பதிவுசெய்யப்பட்ட சாதனங்கள் இல்லை.",
     "valid": true
   },
@@ -87181,6 +87685,18 @@
   },
   {
     "text": "பயண நிலை புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பயண வருகை சோதனைப் புள்ளிகள்",
+    "valid": true
+  },
+  {
+    "text": "பயண வருகை புள்ளிகளைத் திட்டமிடு",
+    "valid": true
+  },
+  {
+    "text": "பயண வருகை புள்ளிகள் சேமிக்கப்பட்டன.",
     "valid": true
   },
   {
@@ -87289,6 +87805,14 @@
   },
   {
     "text": "பயணத்தைத் தொடங்கு",
+    "valid": true
+  },
+  {
+    "text": "பயணத்தைத் தொடங்கும் முன் இந்தப் பயணப் பதிப்பிற்குப் புறப்பாட்டுச் சோதனைப் புள்ளியைத் திட்டமிட்டு அதற்கு அனுமதி அளிக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "பயணப் பதிப்பு {version}",
     "valid": true
   },
   {
@@ -89008,7 +89532,15 @@
     "valid": true
   },
   {
+    "text": "புறப்பட அனுமதிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "புறப்படும் நேரம்",
+    "valid": true
+  },
+  {
+    "text": "புறப்பாடு",
     "valid": true
   },
   {
@@ -89016,7 +89548,23 @@
     "valid": true
   },
   {
+    "text": "புறப்பாடு அனுமதி",
+    "valid": true
+  },
+  {
+    "text": "புறப்பாடு அனுமதி ஆஃப்லைனில் சேமிக்கப்பட்டது; பின்னர் ஒத்திசைக்கப்படும்.",
+    "valid": true
+  },
+  {
     "text": "புறப்பாடு: {time}",
+    "valid": true
+  },
+  {
+    "text": "புறப்பாட்டிற்கான புள்ளி அனுமதிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "புறப்பாட்டிற்கான புள்ளியை அனுமதி",
     "valid": true
   },
   {
@@ -89060,7 +89608,19 @@
     "valid": true
   },
   {
+    "text": "புள்ளி சேர்",
+    "valid": true
+  },
+  {
+    "text": "புள்ளி நீக்கு",
+    "valid": true
+  },
+  {
     "text": "புள்ளிகளைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "புள்ளிகளைத் திட்டமிடு",
     "valid": true
   },
   {
@@ -89077,6 +89637,10 @@
   },
   {
     "text": "புள்ளிகள் வழங்கு",
+    "valid": true
+  },
+  {
+    "text": "புள்ளியின் பெயர்",
     "valid": true
   },
   {
@@ -89369,6 +89933,10 @@
   },
   {
     "text": "பேருந்து ஊழியர் அறிவிப்பை ஏற்றார்",
+    "valid": true
+  },
+  {
+    "text": "பேருந்து ஏறுதல்",
     "valid": true
   },
   {
@@ -92120,6 +92688,10 @@
     "valid": true
   },
   {
+    "text": "முழு எண்ணிக்கையை உறுதிப்படுத்தி அனுமதி",
+    "valid": true
+  },
+  {
     "text": "முழு நாள்",
     "valid": true
   },
@@ -93340,6 +93912,10 @@
     "valid": true
   },
   {
+    "text": "வருகை எனக் குறி",
+    "valid": true
+  },
+  {
     "text": "வருகை குறைந்துள்ளது",
     "valid": true
   },
@@ -93432,6 +94008,10 @@
     "valid": true
   },
   {
+    "text": "வருகைப் பதிவு ஆஃப்லைனில் சேமிக்கப்பட்டது; பின்னர் ஒத்திசைக்கப்படும்.",
+    "valid": true
+  },
+  {
     "text": "வருகைப் பதிவு இடத்தை உள்ளிடவும்",
     "valid": true
   },
@@ -93449,6 +94029,10 @@
   },
   {
     "text": "வருகைப் பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வருகைப் பதிவு சேமிக்கப்பட்டது.",
     "valid": true
   },
   {
@@ -95041,6 +95625,18 @@
   },
   {
     "text": "விண்ணப்பித்தார்",
+    "valid": true
+  },
+  {
+    "text": "விதிவிலக்கு காரணம் காட்டு",
+    "valid": true
+  },
+  {
+    "text": "விதிவிலக்கு காரணம் மறை",
+    "valid": true
+  },
+  {
+    "text": "விதிவிலக்கு பதிவுசெய்து அனுமதி",
     "valid": true
   },
   {

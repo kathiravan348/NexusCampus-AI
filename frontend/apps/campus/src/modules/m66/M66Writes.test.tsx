@@ -12,6 +12,30 @@ function setOnline(spy: ReturnType<typeof vi.spyOn>, value: boolean) {
   act(() => window.dispatchEvent(new Event(value ? "online" : "offline")));
 }
 
+/** Plans one departure checkpoint, marks everyone present and clears it, so the trip may start (NEX-831). */
+async function countDeparture(card: HTMLElement) {
+  const name = "Journey attendance checkpoints";
+  const section = await within(card).findByRole("region", { name }, T);
+  fireEvent.click(within(section).getByRole("button", { name: "Plan checkpoints" }));
+  const plan = await screen.findByRole("dialog", { name: "Plan journey checkpoints" }, T);
+  fireEvent.click(within(plan).getAllByRole("button", { name: "Remove checkpoint" })[1]!);
+  for (const label of [/Checkpoint name/, /Place name/])
+    fireEvent.change(within(plan).getByLabelText(label), { target: { value: "Main gate" } });
+  fireEvent.click(within(plan).getByRole("button", { name: "Save" }));
+  const people = await within(section).findByRole("list", { name: "Main gate" }, T);
+  const buttons = within(people).getAllByRole("button", { name: "Mark present" });
+  for (const [index, button] of buttons.entries()) {
+    await waitFor(() => expect(button).toBeEnabled(), T);
+    fireEvent.click(button);
+    await within(section).findByText(new RegExp(`Confirmed: ${index + 1} `), {}, T);
+  }
+  await within(section).findByText(/Missing: 0/, {}, T);
+  fireEvent.click(within(section).getByRole("button", { name: "Clear departure" }));
+  const clear = await screen.findByRole("dialog", { name: "Clear checkpoint for departure" }, T);
+  fireEvent.click(within(clear).getByRole("button", { name: "Confirm full count and clear" }));
+  await within(section).findByText("Cleared to depart", {}, T);
+}
+
 afterEach(() => {
   resetMockDb();
 });
@@ -170,6 +194,7 @@ describe("M66 manager writes and offline roll calls (Trips & consent)", () => {
           ).toBeInTheDocument(),
         T,
       );
+      await countDeparture(gardenCard);
       fireEvent.click(within(gardenCard).getByRole("button", { name: "Start trip" }));
       const rollBtn = await within(gardenCard).findByRole("button", { name: "Take roll call" }, T);
       await waitFor(() => expect(rollBtn).toBeEnabled(), T);

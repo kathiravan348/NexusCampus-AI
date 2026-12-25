@@ -13,6 +13,7 @@ import {
 import { ApiFailure, apiError, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
+import { departureCleared } from "./m66-journey-store";
 import { activeProfile, create, input, tenantRow, update } from "./m53-writes";
 import { found } from "./route";
 import { appendAudit, json, newId, writeRoute } from "./write";
@@ -34,6 +35,7 @@ type Result = ReturnType<typeof create>;
 /** A write that adds several rows: each is audited, and `body` is the response. */
 export interface RunResult {
   body: object;
+  status?: 200 | 201;
   audits: { targetType: string; targetId: string; fields: string[] }[];
   apply: () => void;
 }
@@ -114,7 +116,7 @@ export function writeM66(
             await appendAudit(viewer, { module: "M66", action: used, ...target });
           result.apply();
           if (replay !== null) rows.set(replay, result.body);
-          return json(result.body);
+          return json(result.body, result.status ?? 200);
         }
         await appendAudit(viewer, {
           module: "M66",
@@ -254,6 +256,7 @@ function status(ctx: Context) {
       )
     )
       throw new ApiFailure("conflict");
+    if (action === "start" && !departureCleared(old)) throw new ApiFailure("conflict");
     next = to;
   }
   const row = input(TripSchema, { ...old, status: next, updatedAt: ctx.now });

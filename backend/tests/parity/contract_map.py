@@ -374,6 +374,7 @@ from nexus.modules.m65.schemas import (
     TrainingAttendanceOut,
     TrainingSessionOut,
 )
+from nexus.modules.m66.journey_schemas import JourneyExceptionsOut, JourneyViewOut
 from nexus.modules.m66.schemas import (
     RiskAssessmentOut,
     TripAiDraftOut,
@@ -910,6 +911,8 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "TripRefund": TripRefundOut,
     "TripRefundRun": TripRefundRunOut,
     "TripRollCall": TripRollCallOut,
+    "JourneyView": JourneyViewOut,
+    "JourneyExceptions": JourneyExceptionsOut,
     "TripConsentFile": TripConsentFileOut,
     "TripMedicalSummary": TripMedicalSummaryOut,
     "TripConsentFileUpload": UploadOut,
