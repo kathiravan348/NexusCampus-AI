@@ -67328,6 +67328,363 @@
       ]
     },
     {
+      "contract": "DecisionsChanged",
+      "samples": [
+        {
+          "sample": {
+            "changed": 2
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "changed": 2,
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {},
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "changed": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "changed": "12345"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "RolloverClasses",
+      "samples": [
+        {
+          "sample": {
+            "classes": [
+              {
+                "classGroupId": "cg-1",
+                "name": "A",
+                "counts": {
+                  "promote": 1,
+                  "detain": 0,
+                  "graduate": 0,
+                  "transfer": 0,
+                  "skip": 0
+                }
+              }
+            ],
+            "targets": [
+              {
+                "classGroupId": "cg-2",
+                "name": "B",
+                "incoming": 1,
+                "enrolled": 0,
+                "capacity": 30
+              },
+              {
+                "classGroupId": "cg-3",
+                "name": "C",
+                "incoming": 0,
+                "enrolled": 0,
+                "capacity": null
+              }
+            ],
+            "changedSince": 0
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "classes": [
+              {
+                "classGroupId": "cg-1",
+                "name": "A",
+                "counts": {
+                  "promote": 1,
+                  "detain": 0,
+                  "graduate": 0,
+                  "transfer": 0,
+                  "skip": 0
+                }
+              }
+            ],
+            "targets": [
+              {
+                "classGroupId": "cg-2",
+                "name": "B",
+                "incoming": 1,
+                "enrolled": 0,
+                "capacity": 30
+              },
+              {
+                "classGroupId": "cg-3",
+                "name": "C",
+                "incoming": 0,
+                "enrolled": 0,
+                "capacity": null
+              }
+            ],
+            "changedSince": 0,
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "targets": [
+              {
+                "classGroupId": "cg-2",
+                "name": "B",
+                "incoming": 1,
+                "enrolled": 0,
+                "capacity": 30
+              },
+              {
+                "classGroupId": "cg-3",
+                "name": "C",
+                "incoming": 0,
+                "enrolled": 0,
+                "capacity": null
+              }
+            ],
+            "changedSince": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "classes": null,
+            "targets": [
+              {
+                "classGroupId": "cg-2",
+                "name": "B",
+                "incoming": 1,
+                "enrolled": 0,
+                "capacity": 30
+              },
+              {
+                "classGroupId": "cg-3",
+                "name": "C",
+                "incoming": 0,
+                "enrolled": 0,
+                "capacity": null
+              }
+            ],
+            "changedSince": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "classes": "not-a-list",
+            "targets": [
+              {
+                "classGroupId": "cg-2",
+                "name": "B",
+                "incoming": 1,
+                "enrolled": 0,
+                "capacity": 30
+              },
+              {
+                "classGroupId": "cg-3",
+                "name": "C",
+                "incoming": 0,
+                "enrolled": 0,
+                "capacity": null
+              }
+            ],
+            "changedSince": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "classes": [
+              {
+                "classGroupId": "cg-1",
+                "name": "A",
+                "counts": {
+                  "promote": 1,
+                  "detain": 0,
+                  "graduate": 0,
+                  "transfer": 0,
+                  "skip": 0
+                }
+              }
+            ],
+            "changedSince": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "classes": [
+              {
+                "classGroupId": "cg-1",
+                "name": "A",
+                "counts": {
+                  "promote": 1,
+                  "detain": 0,
+                  "graduate": 0,
+                  "transfer": 0,
+                  "skip": 0
+                }
+              }
+            ],
+            "targets": null,
+            "changedSince": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "classes": [
+              {
+                "classGroupId": "cg-1",
+                "name": "A",
+                "counts": {
+                  "promote": 1,
+                  "detain": 0,
+                  "graduate": 0,
+                  "transfer": 0,
+                  "skip": 0
+                }
+              }
+            ],
+            "targets": "not-a-list",
+            "changedSince": 0
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "classes": [
+              {
+                "classGroupId": "cg-1",
+                "name": "A",
+                "counts": {
+                  "promote": 1,
+                  "detain": 0,
+                  "graduate": 0,
+                  "transfer": 0,
+                  "skip": 0
+                }
+              }
+            ],
+            "targets": [
+              {
+                "classGroupId": "cg-2",
+                "name": "B",
+                "incoming": 1,
+                "enrolled": 0,
+                "capacity": 30
+              },
+              {
+                "classGroupId": "cg-3",
+                "name": "C",
+                "incoming": 0,
+                "enrolled": 0,
+                "capacity": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "classes": [
+              {
+                "classGroupId": "cg-1",
+                "name": "A",
+                "counts": {
+                  "promote": 1,
+                  "detain": 0,
+                  "graduate": 0,
+                  "transfer": 0,
+                  "skip": 0
+                }
+              }
+            ],
+            "targets": [
+              {
+                "classGroupId": "cg-2",
+                "name": "B",
+                "incoming": 1,
+                "enrolled": 0,
+                "capacity": 30
+              },
+              {
+                "classGroupId": "cg-3",
+                "name": "C",
+                "incoming": 0,
+                "enrolled": 0,
+                "capacity": null
+              }
+            ],
+            "changedSince": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "classes": [
+              {
+                "classGroupId": "cg-1",
+                "name": "A",
+                "counts": {
+                  "promote": 1,
+                  "detain": 0,
+                  "graduate": 0,
+                  "transfer": 0,
+                  "skip": 0
+                }
+              }
+            ],
+            "targets": [
+              {
+                "classGroupId": "cg-2",
+                "name": "B",
+                "incoming": 1,
+                "enrolled": 0,
+                "capacity": 30
+              },
+              {
+                "classGroupId": "cg-3",
+                "name": "C",
+                "incoming": 0,
+                "enrolled": 0,
+                "capacity": null
+              }
+            ],
+            "changedSince": "12345"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "OutcomeFramework",
       "samples": [
         {

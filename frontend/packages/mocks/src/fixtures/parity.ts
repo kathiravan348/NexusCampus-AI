@@ -581,6 +581,27 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
   ],
   ["RolloverRun", C.RolloverRunSchema, F.ROLLOVER_RUNS],
   ["PromotionDecision", C.PromotionDecisionSchema, F.PROMOTION_DECISIONS],
+  ["DecisionsChanged", C.DecisionsChangedSchema, [{ changed: 2 }]],
+  [
+    "RolloverClasses",
+    C.RolloverClassesSchema,
+    [
+      {
+        classes: [
+          {
+            classGroupId: "cg-1",
+            name: "A",
+            counts: { promote: 1, detain: 0, graduate: 0, transfer: 0, skip: 0 },
+          },
+        ],
+        targets: [
+          { classGroupId: "cg-2", name: "B", incoming: 1, enrolled: 0, capacity: 30 },
+          { classGroupId: "cg-3", name: "C", incoming: 0, enrolled: 0, capacity: null },
+        ],
+        changedSince: 0,
+      },
+    ],
+  ],
   // Stage 4 (NEX-299): M29–M38, M46, M91 contracts the backend serves, with demo rows.
   ["OutcomeFramework", C.OutcomeFrameworkSchema, F.OUTCOME_FRAMEWORKS],
   ["Outcome", C.OutcomeSchema, F.OUTCOMES],

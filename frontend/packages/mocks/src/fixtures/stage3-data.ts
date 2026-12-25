@@ -12,7 +12,7 @@ function shiftYear(date: string): string {
 }
 
 /** One calendar per rollover target year, copied from the from-year one year later, without periods or holidays. */
-function nextYearCalendars(): AcademicCalendar[] {
+export function nextYearCalendars(): AcademicCalendar[] {
   const calendars: AcademicCalendar[] = [];
   for (const run of F.ROLLOVER_RUNS) {
     const from = ACADEMIC_CALENDARS.find((row) => row.id === run.fromAcademicYearId);

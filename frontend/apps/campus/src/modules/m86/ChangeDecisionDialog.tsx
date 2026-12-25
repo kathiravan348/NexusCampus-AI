@@ -5,24 +5,32 @@ import {
   type RolloverRun,
 } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import { ApiRequestError, useChangeDecision, useClassGroups } from "@nexus/services";
+import {
+  ApiRequestError,
+  useChangeDecision,
+  useChangeDecisions,
+  useClassGroups,
+} from "@nexus/services";
 import { Button, Modal, Select } from "@nexus/ui-core";
 import { useEffect, useState } from "react";
 
 interface Props {
   readonly run: RolloverRun;
-  readonly decision: PromotionDecision | null;
+  /** One or many decisions of the run; none closes the dialog. */
+  readonly decisions: readonly PromotionDecision[];
   readonly onClose: () => void;
   readonly online: boolean;
 }
 
 const needsTarget = (action: PromotionAction) => action === "promote" || action === "detain";
 
-/** Changes one learner's decision while the dry run is ready (M86, D84; online only). */
-export function ChangeDecisionDialog({ run, decision, onClose, online }: Props) {
+/** Changes the decision of one or many learners while the dry run is ready (M86, D84; online only). */
+export function ChangeDecisionDialog({ run, decisions, onClose, online }: Props) {
   const t = useText();
   const groups = useClassGroups();
-  const change = useChangeDecision(run.id);
+  const one = useChangeDecision(run.id);
+  const many = useChangeDecisions(run.id);
+  const decision = decisions[0];
   const [action, setAction] = useState<PromotionAction>("promote");
   const [target, setTarget] = useState("");
   const [error, setError] = useState<"target" | "failed" | null>(null);
@@ -44,10 +52,13 @@ export function ChangeDecisionDialog({ run, decision, onClose, online }: Props) 
       return;
     }
     try {
-      await change.mutateAsync({
-        decisionId: decision.id,
-        input: { action, toClassGroupId: needsTarget(action) ? target : null, reasonKey: null },
-      });
+      const input = {
+        action,
+        toClassGroupId: needsTarget(action) ? target : null,
+        reasonKey: null,
+      };
+      if (decisions.length === 1) await one.mutateAsync({ decisionId: decision.id, input });
+      else await many.mutateAsync({ ...input, decisionIds: decisions.map((row) => row.id) });
       onClose();
     } catch (failure) {
       const targetRejected =
@@ -59,9 +70,13 @@ export function ChangeDecisionDialog({ run, decision, onClose, online }: Props) 
 
   return (
     <Modal
-      open={decision !== null}
+      open={decision !== undefined}
       onOpenChange={(open) => !open && onClose()}
-      title={t("m86.change.title")}
+      title={
+        decisions.length > 1
+          ? t("m86.change.many", { count: decisions.length })
+          : t("m86.change.title")
+      }
       footer={
         <>
           <Button type="button" variant="secondary" onClick={onClose}>
@@ -69,7 +84,7 @@ export function ChangeDecisionDialog({ run, decision, onClose, online }: Props) 
           </Button>
           <Button
             type="button"
-            loading={change.isPending}
+            loading={one.isPending || many.isPending}
             disabled={!online}
             onClick={() => void submit()}
           >

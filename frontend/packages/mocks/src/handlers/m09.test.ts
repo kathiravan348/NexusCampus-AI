@@ -198,10 +198,6 @@ describe("M86 rollover writes (D84)", () => {
 
   it("refuses a second open run, then dry-runs once the first is confirmed", async () => {
     const current = await fixtureRun();
-    // The demo names the next academic year without a calendar row yet (NEX-195 adds it).
-    const year = mockDb.calendars.find((row) => row.id === current.fromAcademicYearId);
-    if (!year) throw new Error("missing calendar");
-    mockDb.calendars.push({ ...year, id: current.toAcademicYearId } as typeof year);
     const input = {
       institutionId: current.institutionId,
       fromAcademicYearId: current.fromAcademicYearId,

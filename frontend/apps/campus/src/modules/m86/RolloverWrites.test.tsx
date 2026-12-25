@@ -72,7 +72,9 @@ describe("M86 rollover writes (NEX-194, D84)", () => {
     const decision = mockDb.promotionDecisions.find((row) => row.runId === run.id);
     if (!decision) throw new Error("missing decision");
     const onClose = vi.fn();
-    renderAsAdmin(<ChangeDecisionDialog run={run} decision={decision} onClose={onClose} online />);
+    renderAsAdmin(
+      <ChangeDecisionDialog run={run} decisions={[decision]} onClose={onClose} online />,
+    );
     const dialog = await screen.findByRole("dialog", { name: "Change decision" });
     fireEvent.change(within(dialog).getByLabelText(/Action/), { target: { value: "promote" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Save decision" }));
@@ -89,13 +91,6 @@ describe("M86 rollover writes (NEX-194, D84)", () => {
 
   it("starts a dry run and explains when one is already open", async () => {
     const run = fixtureRun();
-    const year = mockDb.calendars.find((row) => row.id === run.fromAcademicYearId);
-    if (!year) throw new Error("missing calendar");
-    mockDb.calendars.push({
-      ...year,
-      id: run.toAcademicYearId,
-      academicYear: "2027-28",
-    } as typeof year);
     const onStarted = vi.fn();
     renderAsAdmin(<StartRolloverDialog open onOpenChange={vi.fn()} online onStarted={onStarted} />);
     const dialog = await screen.findByRole("dialog", { name: "Start a rollover dry run" });

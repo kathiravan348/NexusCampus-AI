@@ -20,6 +20,7 @@ export const RolloverRunStatusSchema = z.enum([
   "completed",
   "rolled_back",
   "failed",
+  "discarded",
 ]);
 export type RolloverRunStatus = z.infer<typeof RolloverRunStatusSchema>;
 
@@ -111,3 +112,38 @@ export const PromotionDecisionInputSchema = z
     path: ["toClassGroupId"],
   });
 export type PromotionDecisionInput = z.infer<typeof PromotionDecisionInputSchema>;
+
+/** Changes many decisions of a dry run together: all or none (NEX-815). */
+export const DecisionsChangeInputSchema = z
+  .strictObject({
+    decisionIds: z.array(IdSchema).min(1).max(200),
+    action: PromotionActionSchema,
+    toClassGroupId: IdSchema.nullable(),
+    reasonKey: MessageKeySchema.nullable(),
+  })
+  .refine((d) => (d.toClassGroupId !== null) === needsTargetClassGroup(d.action), {
+    message: "toClassGroupId must be set iff action is promote or detain",
+    path: ["toClassGroupId"],
+  });
+export type DecisionsChangeInput = z.infer<typeof DecisionsChangeInputSchema>;
+export const DecisionsChangedSchema = z.strictObject({ changed: z.int().min(0) });
+
+/** A run by class: what happens to each class, and how full the classes of the next year get. */
+export const RolloverClassesSchema = z.strictObject({
+  classes: z.array(
+    z.strictObject({ classGroupId: IdSchema, name: z.string(), counts: RolloverCountsSchema }),
+  ),
+  targets: z.array(
+    z.strictObject({
+      classGroupId: IdSchema,
+      name: z.string(),
+      incoming: z.int().min(0),
+      /** Learners who are there without this run. */
+      enrolled: z.int().min(0),
+      capacity: z.int().nullable(),
+    }),
+  ),
+  /** Learners who changed since the dry run; the run is confirmed only at zero (D324). */
+  changedSince: z.int().min(0),
+});
+export type RolloverClasses = z.infer<typeof RolloverClassesSchema>;

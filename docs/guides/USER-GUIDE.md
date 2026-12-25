@@ -399,10 +399,14 @@ Open **Dashboards** from the menu or select **Key metrics** on the leader home p
 
 Open **Year-end rollover** from the menu. Owners and administrators with rollover access can review runs and promotion decisions. Other users see **No access** when they open the page directly.
 
-- The newest run opens first. Select an entry under **Rollover runs** to see its status, the number of learners for each action, and whether fee balances carry forward. A **Completed** run also shows the deadline for reversing it.
-- Under **Promotion decisions**, use **Filter by action** to narrow the list, or select **All** to see every decision in the run. Reloading the page keeps your selections.
-- Each decision shows the learner’s name when available, otherwise their learner number or **Learner**. The row also shows the action, the destination class group, and the reason when available. **Changed by staff** marks a decision a staff member changed.
-- This page is read-only. Offline, previously loaded runs and decisions remain available. **Last synced** shows when the runs were fetched. If the data you need is unavailable, reconnect and select **Try again**.
+- **Start dry run** plans the next class of every learner. The current and the next academic year are proposed; the next year needs its classes first. Nothing moves until you confirm. The second class of a level goes to the second class of the next level.
+- The newest run opens first. Select an entry under **Rollover runs** to see its status and the number of learners for each action.
+- **Classes in this run** shows what happens to each current class, and for each class of the next year how many learners come, how many are already there and how many places are left. **Too many** marks a class that is over its limit.
+- **Show learners of** picks one class. Tick learners, or **Select all shown**, then use **Change selected** to give them the same decision; **Change** edits one learner. **Changed by staff** marks a decision a staff member changed.
+- When learners join, leave or change class after the dry run, the page says so and **Confirm rollover** waits until you use **Update dry run**. Decisions made by staff stay for learners who are still in the same class. **Discard dry run** throws the plan away.
+- **Confirm rollover** closes the current classes and opens the new ones. If the academic year has not ended, the page warns you: learners leave their class at once.
+- **Roll back** restores every class and status for 14 days; the page shows the days left. It is refused when one of the learners was changed after the rollover: correct those learners one by one.
+- Changes need rollover management rights at the institution and an internet connection. Offline, runs and decisions you opened before remain available.
 - **Ask Assist** is available online when your institution enables Assist and your role has access.
 
 ## Curriculum

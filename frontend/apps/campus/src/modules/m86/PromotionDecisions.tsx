@@ -5,15 +5,18 @@ import {
 } from "@nexus/contracts";
 import { isKnownMessageKey, useText, type MessageKey } from "@nexus/i18n";
 import { useClassGroups } from "@nexus/services";
-import { Button, EmptyState, Select } from "@nexus/ui-core";
+import { Button, Checkbox, EmptyState, Select } from "@nexus/ui-core";
+import { useState } from "react";
 import { useLearnerNames } from "../m18/InvoicesTab";
 
 interface Props {
   readonly decisions: readonly PromotionDecision[];
+  /** All decisions behind the list; more than are shown asks for a class. */
+  readonly total?: number;
   readonly action: PromotionAction | "";
   readonly onAction: (action: string) => void;
-  /** Set for `m86.rollover.manage` while the dry run is ready: shows a "Change" button per row (D84). */
-  readonly onChange?: (decision: PromotionDecision) => void;
+  /** Set for `m86.rollover.manage` while the dry run is ready: rows can be changed (D84, NEX-815). */
+  readonly onChange?: (decisions: readonly PromotionDecision[]) => void;
 }
 
 const columns = [
@@ -27,13 +30,24 @@ function knownReason(key: string | null): key is MessageKey {
   return key !== null && isKnownMessageKey(key);
 }
 
-export function PromotionDecisions({ decisions, action, onAction, onChange }: Props) {
+export function PromotionDecisions({ decisions, total = 0, action, onAction, onChange }: Props) {
   const t = useText();
   const names = useLearnerNames(true);
   const groups = useClassGroups();
   const groupNames = new Map(groups.data?.items.map((group) => [group.id, group.name]));
   const rows = decisions.filter((decision) => !action || decision.action === action);
   const unavailable = t("m86.decision.unavailable");
+  const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set());
+  const chosen = rows.filter((row) => ticked.has(row.id));
+  const tick = (ids: readonly string[], on: boolean) =>
+    setTicked((current) => {
+      const next = new Set(current);
+      for (const id of ids) {
+        if (on) next.add(id);
+        else next.delete(id);
+      }
+      return next;
+    });
 
   return (
     <section aria-labelledby="promotion-decisions" className="space-y-3">
@@ -53,6 +67,33 @@ export function PromotionDecisions({ decisions, action, onAction, onChange }: Pr
         ]}
         onChange={(event) => onAction(event.target.value)}
       />
+      {total > decisions.length && (
+        <p role="status" className="text-body-sm text-text-secondary">
+          {t("m86.decision.more", { shown: decisions.length, total })}
+        </p>
+      )}
+      {onChange && rows.length > 0 && (
+        <div className="flex flex-wrap items-center gap-4">
+          <Checkbox
+            label={t("m86.change.selectAll")}
+            checked={chosen.length === rows.length}
+            onCheckedChange={(on) =>
+              tick(
+                rows.map((row) => row.id),
+                on === true,
+              )
+            }
+          />
+          <Button
+            variant="secondary"
+            className="min-h-11"
+            disabled={chosen.length === 0}
+            onClick={() => onChange(chosen)}
+          >
+            {t("m86.change.selected", { count: chosen.length })}
+          </Button>
+        </div>
+      )}
       {rows.length === 0 ? (
         <EmptyState title={t("m86.decision.none")} />
       ) : (
@@ -92,7 +133,15 @@ export function PromotionDecisions({ decisions, action, onAction, onChange }: Pr
                       >
                         {t(key)}
                       </span>
-                      <span>{fields[index]}</span>
+                      {index === 0 && onChange ? (
+                        <Checkbox
+                          label={fields[0]}
+                          checked={ticked.has(decision.id)}
+                          onCheckedChange={(on) => tick([decision.id], on === true)}
+                        />
+                      ) : (
+                        <span>{fields[index]}</span>
+                      )}
                       {key === "m86.decision.action" && decision.overriddenByStaffProfileId && (
                         <span className="block text-body-sm text-text-secondary">
                           {t("m86.decision.changed")}
@@ -106,7 +155,7 @@ export function PromotionDecisions({ decisions, action, onAction, onChange }: Pr
                         variant="secondary"
                         className="min-h-11"
                         aria-label={`${t("m86.change.open")}: ${fields[0]}`}
-                        onClick={() => onChange(decision)}
+                        onClick={() => onChange([decision])}
                       >
                         {t("m86.change.open")}
                       </Button>
