@@ -90,8 +90,9 @@
 | NEX-819 | Owner review build: walkthrough and feedback | done | Claude | 818 | — |
 | NEX-820 | Harden and release: offline, languages, accessibility, security, install, upgrade, guides — **SP** | done | Claude | 819 | — |
 | NEX-880 | Staff lists of M12, M13, M14, M17, M18 and people follow the place of the right — **SP** | done | Claude | 820 | Owner |
+| NEX-881 | Health, safeguarding, inclusion and early warning follow the place of the right; class teachers take the roll — **SP** | in-progress | Claude | 880 | Owner |
 
-All tasks are done. The release waits for the Owner: [`STAGE-8-RELEASE.md`](../../review/STAGE-8-RELEASE.md).
+The release waits for the Owner: [`STAGE-8-RELEASE.md`](../../review/STAGE-8-RELEASE.md).
 
 ## Not in this stage
 - Bus, gate, journeys, live map and connectors (Stage 9); dashboards and cameras (Stage 10).
