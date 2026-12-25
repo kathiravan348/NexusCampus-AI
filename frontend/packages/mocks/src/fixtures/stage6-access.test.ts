@@ -49,7 +49,7 @@ describe("Stage 6 access fixtures (D192)", () => {
       ),
     );
 
-    expect(codes).toHaveLength(60);
+    expect(codes).toHaveLength(62);
     expect(new Set(codes).size).toBe(codes.length);
     expect(new Set(STAGE6_PERMISSIONS.map(({ moduleId }) => moduleId))).toEqual(stage6Modules);
     for (const permission of STAGE6_PERMISSIONS) {
@@ -63,6 +63,8 @@ describe("Stage 6 access fixtures (D192)", () => {
     expect(STAGE6_PERMISSIONS.filter(({ sensitive }) => sensitive).map(({ code }) => code)).toEqual(
       [
         "m52.boarding.record",
+        "m52.attendance.take",
+        "m52.leader.mark",
         "m56.wallet.read",
         "m56.wallet.topup",
         "m56.wallet.manage",

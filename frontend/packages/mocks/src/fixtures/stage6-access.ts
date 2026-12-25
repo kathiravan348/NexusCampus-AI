@@ -21,6 +21,8 @@ export const STAGE6_PERMISSIONS: readonly Permission[] = [
   perm("m52.transport.read", "m52.permission.transportRead"),
   perm("m52.transport.manage", "m52.permission.transportManage"),
   perm("m52.boarding.record", "m52.permission.boardingRecord", true),
+  perm("m52.attendance.take", "m52.permission.attendanceTake", true),
+  perm("m52.leader.mark", "m52.permission.leaderMark", true),
   perm("m53.hostel.read", "m53.permission.hostelRead"),
   perm("m53.hostel.manage", "m53.permission.hostelManage"),
   perm("m53.rollcall.record", "m53.permission.rollcallRecord"),

@@ -8,6 +8,10 @@
 | `role_assignments` | `id`, `tenant_id`, `user_id`, `role_id`, `scope_kind`, `scope_target_id`, `academic_year_id`, `effective_from`, `effective_to`, `granted_by` | Scope group / institution / campus / department / class / own (`target` null iff `own`); only assignments in force today grant anything (D25) |
 | `entitlements` | `tenant_id`, `module_id`, `enabled`, `source`, `expires_at` | Module switch: off, expired or missing = `403 module_disabled`; core modules always on; trials need `expires_at`. App: read + switch (NEX-055) |
 
+Migration `0178_stage9_access` adds sensitive permissions `m52.attendance.take`, `m52.leader.mark` and
+`m80.reader.supervise`. Role sync grants them to Owner and Administrator only among built-in roles.
+They do not grant general boarding or device management access. Provider grants and API clients exclude all three.
+
 Every endpoint is guarded by `nexus.core.permissions.require(permission, module)`: module switch first, then the
 permission in some scope; services narrow to the scopes with `Grants.allows` / `Grants.scopes`. A route-walk test
 fails any non-public endpoint without a guard.

@@ -11,7 +11,17 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
 
-from nexus.core.permissions import CATALOGUE, Authorized, Grants, Resource, guard_of, load_grants, require
+from nexus.core.permissions import (
+    CATALOGUE,
+    CLIENT_CODES,
+    Authorized,
+    Grants,
+    Resource,
+    guard_of,
+    load_grants,
+    provider_grants,
+    require,
+)
 from nexus.core.tenancy import TenantContext, bind_tenant
 from nexus.main import create_app
 from nexus.seed.demo import load_fixtures
@@ -42,6 +52,20 @@ async def grants_of(
     async with sessions() as s, s.begin():
         await bind_tenant(s, tenant)
         return await load_grants(s, user_id, today)
+
+
+@pytest.mark.anyio
+async def test_assigned_duties_are_sensitive(app_sessions: async_sessionmaker[AsyncSession]) -> None:
+    duties = {"m52.attendance.take", "m52.leader.mark", "m80.reader.supervise"}
+    assert duties.isdisjoint(CLIENT_CODES)
+    async with app_sessions() as session, session.begin():
+        await bind_tenant(session, RV)
+        provider = await provider_grants(session, "provider", ("M52", "M80"))
+        assert provider.has("m52.transport.read")
+        assert duties.isdisjoint(provider.permissions)
+    for role in load_fixtures()["roles"]:
+        expected = duties if role["id"].endswith(("-owner", "-admin")) else set()
+        assert duties.intersection(role["permissions"]) == expected, role["id"]
 
 
 @pytest.mark.anyio
@@ -82,7 +106,7 @@ async def test_stage6_seeded_k12_owner_and_teacher_grants(app_sessions: async_se
 async def test_stage7_seeded_owner_and_teacher_grants(app_sessions: async_sessionmaker[AsyncSession]) -> None:
     stage7 = tuple(f"m{n}." for n in range(73, 83))
     codes = {p.code for p in CATALOGUE if p.code.startswith(stage7)}
-    assert len(codes) == 37 and "m82.status.manage" not in codes  # platform staff only (D250)
+    assert len(codes) == 38 and "m82.status.manage" not in codes  # platform staff only (D250)
     helen = await grants_of(app_sessions, "usr-rv-helen", tenant=RV)
     assert codes <= set(helen.permissions)
     tom = await grants_of(app_sessions, "usr-rv-tom", tenant=RV)

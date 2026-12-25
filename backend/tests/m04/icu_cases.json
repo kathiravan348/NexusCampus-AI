@@ -15792,6 +15792,10 @@
     "valid": true
   },
   {
+    "text": "Mark bus attendance for staff confirmation",
+    "valid": true
+  },
+  {
     "text": "Mark collected",
     "valid": true
   },
@@ -27072,6 +27076,10 @@
     "valid": true
   },
   {
+    "text": "Supervise an assigned attendance reader",
+    "valid": true
+  },
+  {
     "text": "Supervisor comment",
     "valid": true
   },
@@ -27277,6 +27285,10 @@
   },
   {
     "text": "Tagged learners",
+    "valid": true
+  },
+  {
+    "text": "Take attendance on an assigned bus",
     "valid": true
   },
   {
@@ -43608,6 +43620,10 @@
     "valid": true
   },
   {
+    "text": "कर्मचारी की पुष्टि के लिए बस में उपस्थिति दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "कर्मचारी चुनें",
     "valid": true
   },
@@ -50284,11 +50300,19 @@
     "valid": true
   },
   {
+    "text": "निर्धारित उपस्थिति रीडर की निगरानी करें",
+    "valid": true
+  },
+  {
     "text": "निर्धारित तारीख: {date}",
     "valid": true
   },
   {
     "text": "निर्धारित तिथि: {date}",
+    "valid": true
+  },
+  {
+    "text": "निर्धारित बस में उपस्थिति दर्ज करें",
     "valid": true
   },
   {
@@ -74256,7 +74280,15 @@
     "valid": true
   },
   {
+    "text": "ஒதுக்கப்பட்ட பேருந்தில் வருகையைப் பதிவு செய்யவும்",
+    "valid": true
+  },
+  {
     "text": "ஒதுக்கப்பட்ட வகுப்புப் பொறுப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "ஒதுக்கப்பட்ட வருகைப் பதிவு சாதனத்தைக் கண்காணிக்கவும்",
     "valid": true
   },
   {
@@ -85773,6 +85805,10 @@
   },
   {
     "text": "பணியாளர் ஆர்டர்",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர் உறுதிப்படுத்துவதற்காகப் பேருந்து வருகையைப் பதிவு செய்யவும்",
     "valid": true
   },
   {

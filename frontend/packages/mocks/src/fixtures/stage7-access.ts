@@ -49,6 +49,7 @@ export const STAGE7_PERMISSIONS: readonly Permission[] = [
   perm("m80.devices.read", "m80.permission.devicesRead"),
   perm("m80.devices.manage", "m80.permission.devicesManage", true),
   perm("m80.access.read", "m80.permission.accessRead", true),
+  perm("m80.reader.supervise", "m80.permission.readerSupervise", true),
   perm("m80.energy.decide", "m80.permission.energyDecide"),
   perm("m81.sustainability.read", "m81.permission.sustainabilityRead"),
   perm("m81.sustainability.manage", "m81.permission.sustainabilityManage"),

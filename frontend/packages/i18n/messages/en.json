@@ -25743,6 +25743,14 @@
     "message": "Manage transport",
     "description": "Permission description: Create and change routes, stops, vehicles and drivers."
   },
+  "m52.permission.attendanceTake": {
+    "message": "Take attendance on an assigned bus",
+    "description": "Permission description: Staff duty limited to the assigned trip and day."
+  },
+  "m52.permission.leaderMark": {
+    "message": "Mark bus attendance for staff confirmation",
+    "description": "Permission description: Student leader duty. Marks need staff confirmation."
+  },
   "m52.permission.boardingRecord": {
     "message": "Record boarding",
     "description": "Permission description: Record learners boarding and leaving a vehicle."
@@ -42066,6 +42074,10 @@
   "m80.permission.devicesManage": {
     "message": "Manage devices",
     "description": "Permission description: Manage devices."
+  },
+  "m80.permission.readerSupervise": {
+    "message": "Supervise an assigned attendance reader",
+    "description": "Permission description: Duty to review scans on the assigned attendance reader."
   },
   "m80.permission.accessRead": {
     "message": "View physical access records",
