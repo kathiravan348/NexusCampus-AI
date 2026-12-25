@@ -756,7 +756,15 @@
     "valid": true
   },
   {
+    "text": "500 से अधिक पंक्तियाँ हैं। PDF चुनें या रिपोर्ट सीमित करें।",
+    "valid": true
+  },
+  {
     "text": "500 எழுத்துகளுக்கு மிகாத குறிப்பை உள்ளிடுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "500 வரிகளுக்கு மேல் உள்ளன. PDF தேர்ந்தெடுக்கவும் அல்லது அறிக்கையைச் சுருக்கவும்.",
     "valid": true
   },
   {
@@ -2213,6 +2221,10 @@
   },
   {
     "text": "Add at least two stops",
+    "valid": true
+  },
+  {
+    "text": "Add bell schedule",
     "valid": true
   },
   {
@@ -5328,6 +5340,10 @@
     "valid": true
   },
   {
+    "text": "Check for a repeated identifier, an existing record or a conflicting placement.",
+    "valid": true
+  },
+  {
     "text": "Check identity and current permission before release. This card alone is insufficient.",
     "valid": true
   },
@@ -5337,6 +5353,10 @@
   },
   {
     "text": "Check in visitor",
+    "valid": true
+  },
+  {
+    "text": "Check linked records",
     "valid": true
   },
   {
@@ -5433,6 +5453,10 @@
   },
   {
     "text": "Check the learner, pack and invoice.",
+    "valid": true
+  },
+  {
+    "text": "Check the linked record, dates and access for this row.",
     "valid": true
   },
   {
@@ -5681,6 +5705,10 @@
   },
   {
     "text": "Choose a date from the plan start up to today.",
+    "valid": true
+  },
+  {
+    "text": "Choose a date with enrolled learners. Only published periods can be used.",
     "valid": true
   },
   {
@@ -6697,6 +6725,10 @@
   },
   {
     "text": "Confidence: {percent}%",
+    "valid": true
+  },
+  {
+    "text": "Confidential",
     "valid": true
   },
   {
@@ -7756,6 +7788,10 @@
     "valid": true
   },
   {
+    "text": "Custom time",
+    "valid": true
+  },
+  {
     "text": "Customise your institution's light and dark colours, fonts, spacing, and brand assets with live contrast checks.",
     "valid": true
   },
@@ -7821,6 +7857,10 @@
   },
   {
     "text": "Daily message limit",
+    "valid": true
+  },
+  {
+    "text": "Daily or scheduled period",
     "valid": true
   },
   {
@@ -8673,6 +8713,10 @@
   },
   {
     "text": "Download",
+    "valid": true
+  },
+  {
+    "text": "Download rejected rows (CSV)",
     "valid": true
   },
   {
@@ -13652,6 +13696,10 @@
     "valid": true
   },
   {
+    "text": "Keep this file private. Correct the rejected rows and register the CSV as a new job.",
+    "valid": true
+  },
+  {
     "text": "Keep until {date}",
     "valid": true
   },
@@ -14417,6 +14465,10 @@
   },
   {
     "text": "Location: {location}",
+    "valid": true
+  },
+  {
+    "text": "Lock session",
     "valid": true
   },
   {
@@ -15688,6 +15740,10 @@
     "valid": true
   },
   {
+    "text": "More than 500 rows. Choose PDF or narrow the report.",
+    "valid": true
+  },
+  {
     "text": "Morning",
     "valid": true
   },
@@ -16089,6 +16145,10 @@
   },
   {
     "text": "New secret",
+    "valid": true
+  },
+  {
+    "text": "New session",
     "valid": true
   },
   {
@@ -20368,6 +20428,10 @@
     "valid": true
   },
   {
+    "text": "Print",
+    "valid": true
+  },
+  {
     "text": "Print badge",
     "valid": true
   },
@@ -20376,7 +20440,19 @@
     "valid": true
   },
   {
+    "text": "Print dialog closed.",
+    "valid": true
+  },
+  {
     "text": "Print pickup cards",
+    "valid": true
+  },
+  {
+    "text": "Print published timetable",
+    "valid": true
+  },
+  {
+    "text": "Print this report?",
     "valid": true
   },
   {
@@ -20680,6 +20756,10 @@
     "valid": true
   },
   {
+    "text": "Publish every draft shown for this class? Families will see the new slots.",
+    "valid": true
+  },
+  {
     "text": "Publish job post",
     "valid": true
   },
@@ -20717,6 +20797,10 @@
   },
   {
     "text": "Publish this report card so the learner and their guardians can see it?",
+    "valid": true
+  },
+  {
+    "text": "Publish timetable",
     "valid": true
   },
   {
@@ -21936,6 +22020,10 @@
     "valid": true
   },
   {
+    "text": "Remove last period",
+    "valid": true
+  },
+  {
     "text": "Remove line",
     "valid": true
   },
@@ -23068,6 +23156,10 @@
     "valid": true
   },
   {
+    "text": "Room type",
+    "valid": true
+  },
+  {
     "text": "Room updated",
     "valid": true
   },
@@ -23181,6 +23273,10 @@
   },
   {
     "text": "Run reports",
+    "valid": true
+  },
+  {
+    "text": "Run the report again and print up to 500 rows. Use PDF for larger reports.",
     "valid": true
   },
   {
@@ -23412,6 +23508,10 @@
     "valid": true
   },
   {
+    "text": "Save new records",
+    "valid": true
+  },
+  {
     "text": "Save nomination",
     "valid": true
   },
@@ -23613,6 +23713,10 @@
   },
   {
     "text": "Schedule a training session for a team.",
+    "valid": true
+  },
+  {
+    "text": "Schedule for",
     "valid": true
   },
   {
@@ -24080,6 +24184,10 @@
     "valid": true
   },
   {
+    "text": "Select the original file again. Save classes and staff first, then learners, then guardians. Existing records stay unchanged.",
+    "valid": true
+  },
+  {
     "text": "Select up to 30 learners.",
     "valid": true
   },
@@ -24389,6 +24497,10 @@
   },
   {
     "text": "Session recorded",
+    "valid": true
+  },
+  {
+    "text": "Session saved",
     "valid": true
   },
   {
@@ -25572,6 +25684,10 @@
     "valid": true
   },
   {
+    "text": "Submit roll call",
+    "valid": true
+  },
+  {
     "text": "Submit test",
     "valid": true
   },
@@ -25885,6 +26001,10 @@
   },
   {
     "text": "Sync",
+    "valid": true
+  },
+  {
+    "text": "Sync all marks first. Submitted sessions cannot be edited.",
     "valid": true
   },
   {
@@ -26569,10 +26689,6 @@
   },
   {
     "text": "The highest set layer wins. Lower layers remain as fallbacks.",
-    "valid": true
-  },
-  {
-    "text": "The identifier repeats in this file.",
     "valid": true
   },
   {
@@ -27608,7 +27724,15 @@
     "valid": true
   },
   {
+    "text": "Timetable published.",
+    "valid": true
+  },
+  {
     "text": "Timetable sections",
+    "valid": true
+  },
+  {
+    "text": "Timetable settings saved.",
     "valid": true
   },
   {
@@ -28448,6 +28572,10 @@
     "valid": true
   },
   {
+    "text": "Use bell times",
+    "valid": true
+  },
+  {
     "text": "Use only letters, digits and hyphens, starting with a letter or digit.",
     "valid": true
   },
@@ -28489,6 +28617,10 @@
   },
   {
     "text": "Use this when the problem is not in a listed room.",
+    "valid": true
+  },
+  {
+    "text": "Use unique codes, include a teaching period and put times in order without overlap.",
     "valid": true
   },
   {
@@ -34600,6 +34732,10 @@
     "valid": true
   },
   {
+    "text": "अंतिम अवधि हटाएँ",
+    "valid": true
+  },
+  {
     "text": "अंतिम जाँच {date}",
     "valid": true
   },
@@ -35409,6 +35545,10 @@
   },
   {
     "text": "अपना मान हटाएँ?",
+    "valid": true
+  },
+  {
+    "text": "अपना समय",
     "valid": true
   },
   {
@@ -36436,6 +36576,10 @@
     "valid": true
   },
   {
+    "text": "अलग-अलग कोड दें, एक शिक्षण अवधि रखें और समय बिना टकराव के क्रम में रखें।",
+    "valid": true
+  },
+  {
     "text": "अल्पाहार",
     "valid": true
   },
@@ -36673,6 +36817,10 @@
   },
   {
     "text": "अस्वीकृत पंक्तियाँ",
+    "valid": true
+  },
+  {
+    "text": "अस्वीकृत पंक्तियाँ डाउनलोड करें (CSV)",
     "valid": true
   },
   {
@@ -38276,6 +38424,10 @@
     "valid": true
   },
   {
+    "text": "इस कक्षा के सभी दिखाए गए मसौदे प्रकाशित करें? परिवार नए समय देख सकेंगे।",
+    "valid": true
+  },
+  {
     "text": "इस कक्षा समूह का इस दिन और समय पर पहले से एक स्लॉट है।",
     "valid": true
   },
@@ -38504,6 +38656,10 @@
     "valid": true
   },
   {
+    "text": "इस पंक्ति के संबंधित रिकॉर्ड, तिथियाँ और अनुमति जाँचें।",
+    "valid": true
+  },
+  {
     "text": "इस पंक्ति में सत्यापन समस्या है।",
     "valid": true
   },
@@ -38593,10 +38749,6 @@
   },
   {
     "text": "इस फ़ाइल की जाँच नहीं हो सकी — इसे फिर से चुनें",
-    "valid": true
-  },
-  {
-    "text": "इस फ़ाइल में पहचान संख्या दोहराई गई है।",
     "valid": true
   },
   {
@@ -39573,6 +39725,10 @@
   },
   {
     "text": "उपस्थिति छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "उपस्थिति जमा करें",
     "valid": true
   },
   {
@@ -40596,7 +40752,15 @@
     "valid": true
   },
   {
+    "text": "कक्ष का प्रकार",
+    "valid": true
+  },
+  {
     "text": "कक्ष जोखिम जाँच",
+    "valid": true
+  },
+  {
+    "text": "कक्ष जोड़ें",
     "valid": true
   },
   {
@@ -43972,6 +44136,10 @@
     "valid": true
   },
   {
+    "text": "गोपनीय",
+    "valid": true
+  },
+  {
     "text": "गोपनीय — उत्तर केवल सर्वेक्षण स्वामी देखते हैं",
     "valid": true
   },
@@ -44017,6 +44185,14 @@
   },
   {
     "text": "ग्लूटेन",
+    "valid": true
+  },
+  {
+    "text": "घंटी का समय चुनें",
+    "valid": true
+  },
+  {
+    "text": "घंटी का समय जोड़ें",
     "valid": true
   },
   {
@@ -46756,6 +46932,10 @@
     "valid": true
   },
   {
+    "text": "दैनिक या निर्धारित अवधि",
+    "valid": true
+  },
+  {
     "text": "दैनिक संदेश सीमा",
     "valid": true
   },
@@ -46805,6 +46985,10 @@
   },
   {
     "text": "दोहरा भुगतान प्राप्तकर्ता",
+    "valid": true
+  },
+  {
+    "text": "दोहराई गई पहचान संख्या, मौजूदा रिकॉर्ड या कक्षा में स्थान की जाँच करें।",
     "valid": true
   },
   {
@@ -46913,6 +47097,10 @@
   },
   {
     "text": "नए पृष्ठ का पथ",
+    "valid": true
+  },
+  {
+    "text": "नए रिकॉर्ड सहेजें",
     "valid": true
   },
   {
@@ -47056,6 +47244,10 @@
     "valid": true
   },
   {
+    "text": "नया सत्र",
+    "valid": true
+  },
+  {
     "text": "नया सीक्रेट",
     "valid": true
   },
@@ -47185,6 +47377,10 @@
   },
   {
     "text": "नामांकित करें",
+    "valid": true
+  },
+  {
+    "text": "नामांकित विद्यार्थियों वाली तारीख चुनें। केवल प्रकाशित अवधि चुन सकते हैं।",
     "valid": true
   },
   {
@@ -48560,6 +48756,10 @@
     "valid": true
   },
   {
+    "text": "पहले सभी प्रविष्टियाँ सिंक करें। जमा किए सत्र बदल नहीं सकते।",
+    "valid": true
+  },
+  {
     "text": "पहले से निरस्त है। नवीनतम स्थिति देखने के लिए यह संवाद बंद करें और पृष्ठ फिर से लोड करें।",
     "valid": true
   },
@@ -49645,6 +49845,10 @@
   },
   {
     "text": "प्रकाशित करें",
+    "valid": true
+  },
+  {
+    "text": "प्रकाशित समय सारणी प्रिंट करें",
     "valid": true
   },
   {
@@ -50820,7 +51024,15 @@
     "valid": true
   },
   {
+    "text": "प्रिंट करें",
+    "valid": true
+  },
+  {
     "text": "प्रिंट तैयार नहीं हुआ। अनुमति जाँचकर फिर प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "प्रिंट संवाद बंद हो गया।",
     "valid": true
   },
   {
@@ -51045,6 +51257,10 @@
   },
   {
     "text": "फ़ाइल नाम, प्रारूप और शीर्षक जाँचें या पंजीकरण करने वाले से पूछें।",
+    "valid": true
+  },
+  {
+    "text": "फ़ाइल निजी रखें। अस्वीकृत पंक्तियाँ सुधारकर CSV को नए काम के रूप में पंजीकृत करें।",
     "valid": true
   },
   {
@@ -53504,6 +53720,10 @@
     "valid": true
   },
   {
+    "text": "मूल फ़ाइल फिर चुनें। पहले कक्षाएँ और कर्मचारी, फिर विद्यार्थी और अंत में अभिभावक सहेजें। पुराने रिकॉर्ड नहीं बदलेंगे।",
+    "valid": true
+  },
+  {
     "text": "मूल बिक्री",
     "valid": true
   },
@@ -54488,6 +54708,10 @@
     "valid": true
   },
   {
+    "text": "यह रिपोर्ट प्रिंट करें?",
+    "valid": true
+  },
+  {
     "text": "यह रिपोर्ट बदलें",
     "valid": true
   },
@@ -55369,6 +55593,10 @@
   },
   {
     "text": "रिपोर्ट प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "रिपोर्ट फिर चलाकर 500 पंक्तियों तक प्रिंट करें। बड़ी रिपोर्ट के लिए PDF चुनें।",
     "valid": true
   },
   {
@@ -58328,6 +58556,10 @@
     "valid": true
   },
   {
+    "text": "संबंधित रिकॉर्ड जाँचें",
+    "valid": true
+  },
+  {
     "text": "संबंधित शिक्षार्थी",
     "valid": true
   },
@@ -58764,6 +58996,10 @@
     "valid": true
   },
   {
+    "text": "सत्र की तारीख",
+    "valid": true
+  },
+  {
     "text": "सत्र की तिथि",
     "valid": true
   },
@@ -58812,11 +59048,19 @@
     "valid": true
   },
   {
+    "text": "सत्र लॉक करें",
+    "valid": true
+  },
+  {
     "text": "सत्र संपादित करें",
     "valid": true
   },
   {
     "text": "सत्र समाप्त किया गया।",
+    "valid": true
+  },
+  {
+    "text": "सत्र सहेजा गया",
     "valid": true
   },
   {
@@ -59253,6 +59497,22 @@
   },
   {
     "text": "समय समाप्त। अब उत्तर बदले नहीं जा सकते।",
+    "valid": true
+  },
+  {
+    "text": "समय सारणी का आधार",
+    "valid": true
+  },
+  {
+    "text": "समय सारणी की सेटिंग सहेजी गई।",
+    "valid": true
+  },
+  {
+    "text": "समय सारणी प्रकाशित करें",
+    "valid": true
+  },
+  {
+    "text": "समय सारणी प्रकाशित हुई।",
     "valid": true
   },
   {
@@ -62184,6 +62444,10 @@
     "valid": true
   },
   {
+    "text": "அசல் கோப்பை மீண்டும் தேர்ந்தெடுக்கவும். முதலில் வகுப்புகள் மற்றும் பணியாளர்கள், பிறகு மாணவர்கள், இறுதியாகப் பாதுகாவலர்களைச் சேமிக்கவும். உள்ள பதிவுகள் மாறாது.",
+    "valid": true
+  },
+  {
     "text": "அசல் நிதி (முக்கிய அலகுகள்)",
     "valid": true
   },
@@ -62209,6 +62473,14 @@
   },
   {
     "text": "அச்சிடத் தகுந்த தற்போதைய பதிவுகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "அச்சிடு",
+    "valid": true
+  },
+  {
+    "text": "அச்சு உரையாடல் மூடப்பட்டது.",
     "valid": true
   },
   {
@@ -62365,6 +62637,10 @@
   },
   {
     "text": "அட்டவணை அறிவிக்கப்படும்",
+    "valid": true
+  },
+  {
+    "text": "அட்டவணை வகை",
     "valid": true
   },
   {
@@ -63108,7 +63384,15 @@
     "valid": true
   },
   {
+    "text": "அமர்வு சேமிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "அமர்வு சேர்",
+    "valid": true
+  },
+  {
+    "text": "அமர்வு தேதி",
     "valid": true
   },
   {
@@ -63193,6 +63477,10 @@
   },
   {
     "text": "அமர்வைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "அமர்வைப் பூட்டு",
     "valid": true
   },
   {
@@ -63393,6 +63681,10 @@
   },
   {
     "text": "அறிக்கையை உள் மதிப்பாய்வுக்கு அனுப்பவா?",
+    "valid": true
+  },
+  {
+    "text": "அறிக்கையை மீண்டும் இயக்கி 500 வரிகள் வரை அச்சிடவும். பெரிய அறிக்கைகளுக்கு PDF தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -63604,6 +63896,10 @@
     "valid": true
   },
   {
+    "text": "அறை வகை",
+    "valid": true
+  },
+  {
     "text": "அறை: {room}",
     "valid": true
   },
@@ -63641,6 +63937,10 @@
   },
   {
     "text": "அறையைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "அறையைச் சேர்",
     "valid": true
   },
   {
@@ -64872,6 +65172,10 @@
     "valid": true
   },
   {
+    "text": "இணைக்கப்பட்ட பதிவுகளைச் சரிபார்க்கவும்",
+    "valid": true
+  },
+  {
     "text": "இணைக்கப்பட்ட பாடம் (விருப்பத்திற்குரியது)",
     "valid": true
   },
@@ -65405,6 +65709,10 @@
   },
   {
     "text": "இந்த அறிக்கையின் சில பகுதிகளை இங்கே இன்னும் திருத்த முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த அறிக்கையை அச்சிடவா?",
     "valid": true
   },
   {
@@ -65980,6 +66288,10 @@
     "valid": true
   },
   {
+    "text": "இந்த வகுப்பின் அனைத்து வரைவுகளையும் வெளியிடவா? குடும்பத்தினருக்குப் புதிய நேரங்கள் தெரியும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த வகுப்புக் குழு நிரம்பியுள்ளது.",
     "valid": true
   },
@@ -66041,6 +66353,10 @@
   },
   {
     "text": "இந்த வரிசையைப் பயன்படுத்து",
+    "valid": true
+  },
+  {
+    "text": "இந்த வரியின் இணைப்பு, தேதிகள் மற்றும் அனுமதியைச் சரிபார்க்கவும்.",
     "valid": true
   },
   {
@@ -71104,6 +71420,10 @@
     "valid": true
   },
   {
+    "text": "கடைசி வேளையை நீக்கு",
+    "valid": true
+  },
+  {
     "text": "கடைசித் தேதி (விருப்பத்திற்குரியது)",
     "valid": true
   },
@@ -72420,6 +72740,10 @@
     "valid": true
   },
   {
+    "text": "கால அட்டவணை அமைப்புகள் சேமிக்கப்பட்டன.",
+    "valid": true
+  },
+  {
     "text": "கால அட்டவணை நேரங்களை ஏற்ற முடியவில்லை.",
     "valid": true
   },
@@ -72440,6 +72764,10 @@
     "valid": true
   },
   {
+    "text": "கால அட்டவணை வெளியிடப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "கால அட்டவணைகளை நிர்வகி",
     "valid": true
   },
@@ -72457,6 +72785,10 @@
   },
   {
     "text": "கால அட்டவணையை ஏற்ற முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "கால அட்டவணையை வெளியிடு",
     "valid": true
   },
   {
@@ -73672,10 +74004,6 @@
     "valid": true
   },
   {
-    "text": "கோப்பில் அடையாள எண் மீண்டும் வருகிறது.",
-    "valid": true
-  },
-  {
     "text": "கோப்பில் விசா பதிவுகள் இல்லை",
     "valid": true
   },
@@ -73761,6 +74089,10 @@
   },
   {
     "text": "கோப்பைச் சரிபார்க்கவும்",
+    "valid": true
+  },
+  {
+    "text": "கோப்பைத் தனிப்பட்ட முறையில் பாதுகாக்கவும். நிராகரித்த வரிகளைத் திருத்தி CSV கோப்பைப் புதிய பணியாகப் பதிவு செய்யவும்.",
     "valid": true
   },
   {
@@ -76272,6 +76604,10 @@
     "valid": true
   },
   {
+    "text": "தனித்தனி குறியீடுகளையும் ஒரு பாடவேளையையும் சேர்த்து நேரங்கள் ஒன்றுடன் ஒன்று மோதாதபடி வரிசைப்படுத்தவும்.",
+    "valid": true
+  },
+  {
     "text": "தனிநபர் கற்றல் திட்டம்",
     "valid": true
   },
@@ -76289,6 +76625,10 @@
   },
   {
     "text": "தனிப்பயன்",
+    "valid": true
+  },
+  {
+    "text": "தனிப்பயன் நேரம்",
     "valid": true
   },
   {
@@ -76941,6 +77281,10 @@
   },
   {
     "text": "தினசரி",
+    "valid": true
+  },
+  {
+    "text": "தினசரி அல்லது திட்டமிட்ட பாடவேளை",
     "valid": true
   },
   {
@@ -79109,6 +79453,10 @@
   },
   {
     "text": "நிராகரிக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "நிராகரித்த வரிகளைப் பதிவிறக்கவும் (CSV)",
     "valid": true
   },
   {
@@ -83228,6 +83576,10 @@
     "valid": true
   },
   {
+    "text": "புதிய அமர்வு",
+    "valid": true
+  },
+  {
     "text": "புதிய அமர்வுகளின் உரையாடல்களைப் பணியாளர்கள் படிக்க அனுமதிக்கவும்",
     "valid": true
   },
@@ -83345,6 +83697,10 @@
   },
   {
     "text": "புதிய பதிப்பு சேமிக்கப்பட்டது — பாதுகாவலர்களிடம் மீண்டும் ஒப்புதல் கேட்கப்படும்",
+    "valid": true
+  },
+  {
+    "text": "புதிய பதிவுகளைச் சேமிக்கவும்",
     "valid": true
   },
   {
@@ -84036,7 +84392,15 @@
     "valid": true
   },
   {
+    "text": "மணி அட்டவணையைச் சேர்",
+    "valid": true
+  },
+  {
     "text": "மணி நேரங்கள்",
+    "valid": true
+  },
+  {
+    "text": "மணி நேரத்தைப் பயன்படுத்து",
     "valid": true
   },
   {
@@ -84844,6 +85208,10 @@
     "valid": true
   },
   {
+    "text": "மாணவர்கள் சேர்ந்துள்ள தேதியைத் தேர்ந்தெடுக்கவும். வெளியிட்ட பாடவேளைகளை மட்டுமே பயன்படுத்தலாம்.",
+    "valid": true
+  },
+  {
     "text": "மாதத்தின் தேதி",
     "valid": true
   },
@@ -85321,6 +85689,10 @@
   },
   {
     "text": "மீண்டும் முயலவும்",
+    "valid": true
+  },
+  {
+    "text": "மீண்டும் வரும் அடையாள எண், ஏற்கெனவே உள்ள பதிவு அல்லது வகுப்பு இடத்தைச் சரிபார்க்கவும்.",
     "valid": true
   },
   {
@@ -85861,6 +86233,10 @@
   },
   {
     "text": "முதலில் AI ஒப்பீட்டில் முடிவெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "முதலில் அனைத்தையும் ஒத்திசைக்கவும். சமர்ப்பித்த அமர்வை மாற்ற முடியாது.",
     "valid": true
   },
   {
@@ -86693,6 +87069,10 @@
   },
   {
     "text": "ரகசியக் குறியீட்டின் முடிவு {last4}, மாற்றியது {time}",
+    "valid": true
+  },
+  {
+    "text": "ரகசியம்",
     "valid": true
   },
   {
@@ -87537,6 +87917,10 @@
   },
   {
     "text": "வருகையைக் காட்டு",
+    "valid": true
+  },
+  {
+    "text": "வருகையைச் சமர்ப்பி",
     "valid": true
   },
   {
@@ -89652,6 +90036,10 @@
     "valid": true
   },
   {
+    "text": "வெளியிட்ட அட்டவணையை அச்சிடு",
+    "valid": true
+  },
+  {
     "text": "வெளியீடு ஆஃப்லைனில் வரிசையில் வைக்கப்பட்டுள்ளது. மீண்டும் இணையும்போது ஒத்திசைக்கப்படும்.",
     "valid": true
   },
@@ -89905,6 +90293,14 @@
   },
   {
     "text": "வேளைகள்: {services}",
+    "valid": true
+  },
+  {
+    "text": "வேளையின் பெயர்",
+    "valid": true
+  },
+  {
+    "text": "வேளையைச் சேர்",
     "valid": true
   },
   {

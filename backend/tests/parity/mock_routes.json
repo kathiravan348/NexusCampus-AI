@@ -3262,6 +3262,11 @@
   {
     "module": "M74",
     "method": "POST",
+    "path": "/report-definitions/{id}/print"
+  },
+  {
+    "module": "M74",
+    "method": "POST",
     "path": "/report-definitions/{id}/runs"
   },
   {

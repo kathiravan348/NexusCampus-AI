@@ -21,7 +21,7 @@ import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
 import { API_BASE, found, get, list, param } from "./route";
 
-import { sessionHandlers } from "./m17Sessions";
+import { access, sessionHandlers } from "./m17Sessions";
 const M = { module: "M17" } as const;
 const READ = "m17.attendance.read";
 const MARK = "m17.attendance.mark";
@@ -141,6 +141,7 @@ export const m17Handlers = [
         );
         if (previous) return HttpResponse.json(previous, { status: 201 });
       }
+      if (session.classGroupId) access(viewer, session.classGroupId);
       if (session.status !== "open") {
         throw new ApiFailure("conflict", [{ path: "status", message: "Session is closed" }]);
       }

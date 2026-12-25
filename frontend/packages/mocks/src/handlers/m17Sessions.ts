@@ -10,7 +10,11 @@ import { appendAudit, writeRoute, readBody, json } from "./write";
 import { allowedAt } from "./m02Granting";
 
 const guard = { module: "M17", permission: "m17.attendance.mark" } as const;
-function access(v: Viewer, id: string | null) {
+export function access(
+  v: Viewer,
+  id: string | null,
+  denied: "forbidden" | "not_found" = "forbidden",
+) {
   const today = new Date().toISOString().slice(0, 10);
   const staff = ofTenant(db.roleProfiles, v.tenantId).find(
     (r) =>
@@ -22,8 +26,7 @@ function access(v: Viewer, id: string | null) {
   );
   if (!staff) throw new ApiFailure("forbidden");
   const g = found(ofTenant(db.classGroups, v.tenantId).find((g) => g.id === id));
-  if (!allowedAt(v, guard.permission, g.institutionId, g.campusId))
-    throw new ApiFailure("not_found");
+  if (!allowedAt(v, guard.permission, g.institutionId, g.campusId)) throw new ApiFailure(denied);
   return { staff, g };
 }
 
@@ -34,7 +37,7 @@ export function sessionHandlers(roster: (row: AttendanceSession) => { learnerId:
       const input = await readBody(request, AttendanceSessionInputSchema);
       const { classGroupId, date, timetableSlotId } = input;
       const { tenantId } = viewer;
-      const { staff, g } = access(viewer, classGroupId);
+      const { staff, g } = access(viewer, classGroupId, "not_found");
       if (
         timetableSlotId &&
         !ofTenant(db.timetableSlots, tenantId).some(
@@ -114,7 +117,7 @@ export function sessionHandlers(roster: (row: AttendanceSession) => { learnerId:
           action: "m17.attendanceSession." + row.status,
           targetType: "attendanceSession",
           targetId: row.id,
-          fields: ["status"],
+          fields: action === "submit" ? ["status", "submittedAt"] : ["status"],
         });
         return json(row, 200);
       }),
