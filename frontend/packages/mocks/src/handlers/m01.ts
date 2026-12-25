@@ -4,10 +4,12 @@ import {
   CampusSchema,
   GroupSchema,
   IdSchema,
+  InstitutionLaunchSchema,
   InstitutionReadinessSchema,
   InstitutionSchema,
   InstitutionTypeProfileSchema,
   InstitutionTypeSchema,
+  LaunchStepKeySchema,
   LocaleSchema,
   LocaleSettingsSchema,
   NameSchema,
@@ -30,6 +32,7 @@ import {
 import { mockDb } from "../db";
 import { auditHashInput } from "../fixtures/audit";
 import { applyScenario, readScenario } from "../scenarios";
+import { launchOf, signLaunch } from "./m01Launch";
 import { allowedAt } from "./m02Granting";
 import { API_BASE, found, get, getPublic, list, ok, param, type RouteContext } from "./route";
 
@@ -63,10 +66,16 @@ function institutionOf(ctx: RouteContext, id: string | null) {
   return found(id === null ? own[0] : own.find((i) => i.id === id));
 }
 
-/** What is ready for going live, as `m01/live.py`; another place than the viewer's answers 404. */
-function readinessOf(ctx: RouteContext): InstitutionReadiness {
+/** The institution of the path when the viewer manages it, else 404. */
+function managedId(ctx: RouteContext): string {
   const { id } = institutionOf(ctx, ctx.params["id"] ?? "");
   if (!allowedAt(ctx.viewer, MANAGE, id, null)) throw new ApiFailure("not_found");
+  return id;
+}
+
+/** What is ready for going live, as `m01/live.py`; another place than the viewer's answers 404. */
+function readinessOf(ctx: RouteContext): InstitutionReadiness {
+  const id = managedId(ctx);
   const today = new Date().toISOString().slice(0, 10);
   const here = (row: { institutionId: string }) => row.institutionId === id;
   const templates = ofTenant(mockDb.notificationTemplates, ctx.viewer.tenantId);
@@ -354,6 +363,22 @@ export const m01Handlers = [
       "liveAt",
     ]);
     return ok(InstitutionReadinessSchema, { ...state, liveAt });
+  }),
+
+  get("/institutions/:id/launch", { ...M, permission: MANAGE }, (ctx) =>
+    ok(InstitutionLaunchSchema, launchOf(ctx.viewer, managedId(ctx))),
+  ),
+
+  writeRoute("put", "/institutions/:id/launch/:step", async (ctx) => {
+    const id = managedId(ctx);
+    const step = parseBody(ctx.params["step"], LaunchStepKeySchema);
+    const body = z.strictObject({ signed: z.boolean() });
+    const { signed } = parseBody(await readJson(ctx.request), body);
+    if (signLaunch(ctx.viewer, id, step, signed)) {
+      const action = signed ? "m01.launch.signed" : "m01.launch.takenBack";
+      await appendAudit(ctx.viewer, action, "institution", id, [step]);
+    }
+    return ok(InstitutionLaunchSchema, launchOf(ctx.viewer, id));
   }),
 
   writeRoute("put", "/institutions/:id/calendars/:calendarId", async (ctx) => {

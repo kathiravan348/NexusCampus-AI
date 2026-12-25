@@ -1431,6 +1431,78 @@
     "message": "First teaching day",
     "description": "Heading of the card that shows when teaching starts at each campus."
   },
+  "m01.launch.title": {
+    "message": "Launch checklist",
+    "description": "Heading of the card with the launch steps of an institution."
+  },
+  "m01.launch.intro": {
+    "message": "Sign off each step when it is finished. Nexus sees only how many steps are signed and on which day, never your records.",
+    "description": "Explains the launch card and what leaves the institution."
+  },
+  "m01.launch.imports": {
+    "message": "Existing data is in",
+    "description": "Launch step: imports are finished."
+  },
+  "m01.launch.importCount": {
+    "message": "Finished imports: {count}",
+    "description": "Number of finished imports under the launch step."
+  },
+  "m01.launch.training": {
+    "message": "Staff are trained",
+    "description": "Launch step: training is finished."
+  },
+  "m01.launch.rollCall": {
+    "message": "First roll call",
+    "description": "Launch step: the first attendance was taken."
+  },
+  "m01.launch.rollCallCount": {
+    "message": "Submitted attendance sheets: {count}",
+    "description": "Number of submitted attendance sessions under the launch step."
+  },
+  "m01.launch.billing": {
+    "message": "First billing",
+    "description": "Launch step: the first invoices were issued."
+  },
+  "m01.launch.billingCount": {
+    "message": "Issued invoices: {count}",
+    "description": "Number of issued invoices under the launch step."
+  },
+  "m01.launch.open": {
+    "message": "Open",
+    "description": "Badge on a launch step that is not signed off yet."
+  },
+  "m01.launch.waits": {
+    "message": "Nothing recorded yet",
+    "description": "Badge on a launch step that has no record, so it cannot be signed."
+  },
+  "m01.launch.signedOn": {
+    "message": "Signed off on {date}",
+    "description": "Badge on a finished launch step with its day."
+  },
+  "m01.launch.sign": {
+    "message": "Sign off",
+    "description": "Button that signs off a launch step."
+  },
+  "m01.launch.signStep": {
+    "message": "Sign off: {step}",
+    "description": "Accessible name of the sign-off button with its step."
+  },
+  "m01.launch.takeBack": {
+    "message": "Take back",
+    "description": "Button that takes a sign-off back."
+  },
+  "m01.launch.takeBackStep": {
+    "message": "Take back: {step}",
+    "description": "Accessible name of the take-back button with its step."
+  },
+  "m01.launch.signedDone": {
+    "message": "The step is signed off.",
+    "description": "Message after signing off a launch step."
+  },
+  "m01.launch.takenBackDone": {
+    "message": "The sign-off is taken back.",
+    "description": "Message after taking back a sign-off."
+  },
   "m01.goLive.title": {
     "message": "This institution is in setup",
     "description": "Heading of the card shown before an institution goes live."

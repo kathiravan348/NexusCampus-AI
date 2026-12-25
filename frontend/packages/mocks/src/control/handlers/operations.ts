@@ -7,6 +7,7 @@ import {
   CertificationSchema,
   DpaRecordSchema,
   ImplementationProjectSchema,
+  LaunchReportSchema,
   KnowledgeArticleSchema,
   SecurityIncidentSchema,
   SlaPolicySchema,
@@ -119,6 +120,13 @@ export const operationsHandlers: HttpHandler[] = [
     permission: "ctl.project.read",
     filters: ["accountId", "status", "kind"],
     key: "id",
+  }),
+  ...res({
+    path: "launch-reports",
+    schema: LaunchReportSchema,
+    rows: () => controlDb.launchReports,
+    permission: "ctl.project.read",
+    filters: ["accountId"],
   }),
   ...res({
     path: "metrics",

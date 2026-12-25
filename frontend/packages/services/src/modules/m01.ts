@@ -3,6 +3,7 @@ import {
   CampusSchema,
   GroupSchema,
   IdSchema,
+  InstitutionLaunchSchema,
   InstitutionReadinessSchema,
   InstitutionSchema,
   InstitutionTypeProfileSchema,
@@ -14,7 +15,9 @@ import {
   pageSchema,
   type AcademicCalendar,
   type Campus,
+  type InstitutionLaunch,
   type InstitutionReadiness,
+  type LaunchStepKey,
   type LocaleSettings,
 } from "@nexus/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -221,6 +224,42 @@ export function useReadiness(institutionId: string, enabled: boolean) {
       ),
     enabled: scope !== null && enabled,
     refetchOnMount: "always",
+  });
+}
+
+/** The launch steps of an institution and the day each was signed off (NEX-817). */
+export function useLaunch(institutionId: string) {
+  const { client, scope } = useServices();
+  return useQuery({
+    queryKey: scope ? queryKeys.m01.launch(scope, institutionId) : ["signed-out"],
+    queryFn: ({ signal }) =>
+      client.get(institutionPath(institutionId, "launch"), InstitutionLaunchSchema, undefined, {
+        signal,
+      }),
+    enabled: scope !== null,
+    refetchOnMount: "always",
+  });
+}
+
+/** Signs a launch step today, or takes the sign-off back. Needs a connection. */
+export function useSignLaunchStep(institutionId: string) {
+  const { client, scope } = useServices();
+  const qc = useQueryClient();
+  return useMutation<
+    InstitutionLaunch,
+    Error,
+    { readonly step: LaunchStepKey; readonly signed: boolean }
+  >({
+    mutationFn: ({ step, signed }) =>
+      client.send(
+        "PUT",
+        institutionPath(institutionId, `launch/${step}`),
+        { signed },
+        InstitutionLaunchSchema,
+      ),
+    onSuccess: (data) => {
+      if (scope) qc.setQueryData(queryKeys.m01.launch(scope, institutionId), data);
+    },
   });
 }
 

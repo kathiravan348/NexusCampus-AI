@@ -7,6 +7,7 @@ import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { CalendarTab } from "./CalendarTab";
 import { GoLiveCard } from "./GoLiveCard";
+import { LaunchCard } from "./LaunchCard";
 import { LocaleTab } from "./LocaleTab";
 import { ProfileTab } from "./ProfileTab";
 import { StructureTab } from "./StructureTab";
@@ -83,6 +84,7 @@ export function SetupPage() {
       )}
 
       {canManage && <GoLiveCard key={institution.id} institution={institution} online={online} />}
+      {canManage && <LaunchCard key={`launch-${institution.id}`} institution={institution} />}
 
       <Tabs
         ariaLabel={t("m01.setup.tabsLabel")}

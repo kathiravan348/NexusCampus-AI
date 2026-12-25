@@ -253,19 +253,19 @@ async def agent_deployment(request: Request) -> AgentDeployment:
     )
 
 
-async def _read_bounded(request: Request, limit: int) -> bytes:
+async def read_bounded(request: Request, limit: int, what: str = "Health report") -> bytes:
     content_length = request.headers.get("content-length")
     if content_length is not None:
         try:
             if int(content_length) > limit:
-                raise ApiError(413, "invalid_request", f"Health report exceeds {limit} bytes.")
+                raise ApiError(413, "invalid_request", f"{what} exceeds {limit} bytes.")
         except ValueError:
             pass
     buf = bytearray()
     async for chunk in request.stream():
         buf.extend(chunk)
         if len(buf) > limit:
-            raise ApiError(413, "invalid_request", f"Health report exceeds {limit} bytes.")
+            raise ApiError(413, "invalid_request", f"{what} exceeds {limit} bytes.")
     return bytes(buf)
 
 
@@ -281,7 +281,7 @@ async def agent_health_check_in(
         raise ApiError(403, "forbidden", "Air-gapped deployments do not send health reports.")
 
     try:
-        raw = await _read_bounded(request, MAX_REPORT_BYTES)
+        raw = await read_bounded(request, MAX_REPORT_BYTES)
     except ApiError:
         log.info("agent health check-in deployment=%s outcome=payload_too_large", deployment_id)
         raise

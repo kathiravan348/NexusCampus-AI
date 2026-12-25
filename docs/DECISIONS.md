@@ -24,7 +24,7 @@
 | D323 | 2026-12-25 | **A certificate keeps the facts of its issue day (NEX-814).** Names, class, dates and amounts are stored encrypted with the document, and a reprint shows exactly those. A mistake is corrected by revoking it and issuing a new one. | The paper and the record must never disagree. |
 | D324 | 2026-12-25 | **A year-end run is confirmed or undone only when nothing changed in between (NEX-815).** Learners who changed since the dry run block the confirmation until it is updated; later changes block the roll-back. | Skipping or overwriting learners without a word would lose records. |
 | D325 | 2026-12-25 | **Unpaid fees always stay on the learner's account at year-end (NEX-816).** The start dialog says so; `carryForwardFees` stays in the API and is sent as `true`. | Invoices belong to the learner, not to a year; the old choice changed nothing. |
-| D326 | Launch sign-offs: imports, training, first roll call and first billing are signed by the institution. Control gets, per tenant, counts and the last day of each step, never a name, a file or who signed. A server reports only for the customer Control has on record for it (NEX-817) |
+| D326 | 2026-12-25 | **An institution signs off its imports, training, first roll call and first billing (NEX-817).** Control gets, per tenant, counts and the last day of each step: never a name, a file or who signed. A server reports only for the customer Control has on record for it. | POLICY P15: source records stay on campus. |
 
 ## Requests
 _(implementers note new dependencies or decision requests here; the planner moves them into the table)_

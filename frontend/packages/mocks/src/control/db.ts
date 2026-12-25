@@ -55,6 +55,7 @@ function createControlDb() {
     publicCertificates: clone<C.Trust.Certification>(T.TRUST_CERTIFICATIONS),
     dpas: clone<C.DpaRecord>(F.DPA_RECORDS),
     projects: clone<C.ImplementationProject>(F.IMPLEMENTATION_PROJECTS),
+    launchReports: clone<C.LaunchReport>(F.LAUNCH_REPORTS),
     metrics: clone<C.BusinessMetrics>(F.BUSINESS_METRICS),
     accountHealth: clone<C.AccountHealth>(F.ACCOUNT_HEALTH),
   };

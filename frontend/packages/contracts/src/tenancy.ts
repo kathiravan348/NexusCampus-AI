@@ -9,6 +9,7 @@ import {
   NameSchema,
   RegionSchema,
   TimeZoneSchema,
+  IsoDateSchema,
   UtcDateTimeSchema,
 } from "./common";
 
@@ -132,6 +133,23 @@ export const InstitutionTypeProfileSchema = z
     path: ["terminologyPack"],
   });
 export type InstitutionTypeProfile = z.infer<typeof InstitutionTypeProfileSchema>;
+
+/** The steps an institution signs off while it launches (NEX-817). */
+export const LaunchStepKeySchema = z.enum(["imports", "training", "firstRollCall", "firstBilling"]);
+export type LaunchStepKey = z.infer<typeof LaunchStepKeySchema>;
+
+export const InstitutionLaunchSchema = z.strictObject({
+  institutionId: IdSchema,
+  steps: z.array(
+    z.strictObject({
+      key: LaunchStepKeySchema,
+      /** Finished imports, submitted attendance sessions or issued invoices; null for training. */
+      count: z.number().int().nullable(),
+      signedOn: IsoDateSchema.nullable(),
+    }),
+  ),
+});
+export type InstitutionLaunch = z.infer<typeof InstitutionLaunchSchema>;
 
 /** What an institution needs, or should have, before it goes live (M01, NEX-792). */
 export const ReadinessCheckKeySchema = z.enum([

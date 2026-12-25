@@ -11528,6 +11528,10 @@
     "valid": true
   },
   {
+    "text": "Existing data is in",
+    "valid": true
+  },
+  {
     "text": "Expected",
     "valid": true
   },
@@ -12008,7 +12012,15 @@
     "valid": true
   },
   {
+    "text": "Finished imports: {count}",
+    "valid": true
+  },
+  {
     "text": "Fire",
+    "valid": true
+  },
+  {
+    "text": "First billing",
     "valid": true
   },
   {
@@ -12029,6 +12041,10 @@
   },
   {
     "text": "First page",
+    "valid": true
+  },
+  {
+    "text": "First roll call",
     "valid": true
   },
   {
@@ -13964,6 +13980,10 @@
     "valid": true
   },
   {
+    "text": "Issued invoices: {count}",
+    "valid": true
+  },
+  {
     "text": "Issued on",
     "valid": true
   },
@@ -14585,6 +14605,10 @@
   },
   {
     "text": "Latest syncs",
+    "valid": true
+  },
+  {
+    "text": "Launch checklist",
     "valid": true
   },
   {
@@ -19085,6 +19109,10 @@
   },
   {
     "text": "Nothing more is sent, and its deliveries leave this list. This cannot be undone.",
+    "valid": true
+  },
+  {
+    "text": "Nothing recorded yet",
     "valid": true
   },
   {
@@ -25940,6 +25968,14 @@
     "valid": true
   },
   {
+    "text": "Sign off each step when it is finished. Nexus sees only how many steps are signed and on which day, never your records.",
+    "valid": true
+  },
+  {
+    "text": "Sign off: {step}",
+    "valid": true
+  },
+  {
     "text": "Sign out",
     "valid": true
   },
@@ -25969,6 +26005,10 @@
   },
   {
     "text": "Signed off",
+    "valid": true
+  },
+  {
+    "text": "Signed off on {date}",
     "valid": true
   },
   {
@@ -26269,6 +26309,10 @@
   },
   {
     "text": "Staff",
+    "valid": true
+  },
+  {
+    "text": "Staff are trained",
     "valid": true
   },
   {
@@ -26864,6 +26908,10 @@
     "valid": true
   },
   {
+    "text": "Submitted attendance sheets: {count}",
+    "valid": true
+  },
+  {
     "text": "Submitted on {date}",
     "valid": true
   },
@@ -27229,6 +27277,10 @@
   },
   {
     "text": "Take back",
+    "valid": true
+  },
+  {
+    "text": "Take back: {step}",
     "valid": true
   },
   {
@@ -28184,11 +28236,19 @@
     "valid": true
   },
   {
+    "text": "The sign-off is taken back.",
+    "valid": true
+  },
+  {
     "text": "The statement is issued.",
     "valid": true
   },
   {
     "text": "The status has changed. Close this dialog to see the latest status.",
+    "valid": true
+  },
+  {
+    "text": "The step is signed off.",
     "valid": true
   },
   {
@@ -33864,6 +33924,10 @@
     "valid": true
   },
   {
+    "text": "{date} को स्वीकृत",
+    "valid": true
+  },
+  {
     "text": "{date} तक",
     "valid": true
   },
@@ -33937,6 +34001,10 @@
   },
   {
     "text": "{date} அன்று உருவாக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{date} அன்று ஒப்புதல் அளிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -38209,6 +38277,10 @@
   },
   {
     "text": "अभी कोई योजना या रिपोर्ट नहीं।",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई रिकॉर्ड नहीं",
     "valid": true
   },
   {
@@ -43432,6 +43504,10 @@
     "valid": true
   },
   {
+    "text": "कर्मचारियों का प्रशिक्षण हो गया है",
+    "valid": true
+  },
+  {
     "text": "कर्मचारियों की उपस्थिति देखें",
     "valid": true
   },
@@ -46696,6 +46772,10 @@
     "valid": true
   },
   {
+    "text": "चरण स्वीकृत हो गया है।",
+    "valid": true
+  },
+  {
     "text": "चरित्र प्रमाणपत्र",
     "valid": true
   },
@@ -47396,6 +47476,10 @@
     "valid": true
   },
   {
+    "text": "जमा की गई उपस्थिति सूचियाँ: {count}",
+    "valid": true
+  },
+  {
     "text": "जमा नहीं हो सका। अपने उत्तर जाँचें और फिर कोशिश करें।",
     "valid": true
   },
@@ -47497,6 +47581,10 @@
   },
   {
     "text": "जारी करें",
+    "valid": true
+  },
+  {
+    "text": "जारी किए गए चालान: {count}",
     "valid": true
   },
   {
@@ -51260,6 +51348,14 @@
     "valid": true
   },
   {
+    "text": "पहली उपस्थिति",
+    "valid": true
+  },
+  {
+    "text": "पहली बिलिंग",
+    "valid": true
+  },
+  {
     "text": "पहले AI तुलना पर निर्णय लें",
     "valid": true
   },
@@ -52165,6 +52261,10 @@
   },
   {
     "text": "पूरे समूह के आँकड़े, साझा सामग्री, सेटिंग और रॉयल्टी",
+    "valid": true
+  },
+  {
+    "text": "पूरे हुए आयात: {count}",
     "valid": true
   },
   {
@@ -56880,6 +56980,10 @@
     "valid": true
   },
   {
+    "text": "मौजूदा डेटा आ गया है",
+    "valid": true
+  },
+  {
     "text": "मौसम",
     "valid": true
   },
@@ -59508,6 +59612,10 @@
     "valid": true
   },
   {
+    "text": "वापस लें: {step}",
+    "valid": true
+  },
+  {
     "text": "वापस लेने का समय समाप्त हो गया है।",
     "valid": true
   },
@@ -60965,6 +61073,10 @@
   },
   {
     "text": "शुरुआत और समाप्ति का समय {timeZone} में दर्ज करें।",
+    "valid": true
+  },
+  {
+    "text": "शुरुआत की जाँच-सूची",
     "valid": true
   },
   {
@@ -64988,6 +65100,10 @@
     "valid": true
   },
   {
+    "text": "स्वीकृत करें: {step}",
+    "valid": true
+  },
+  {
     "text": "स्वीकृत करें…",
     "valid": true
   },
@@ -65084,6 +65200,10 @@
     "valid": true
   },
   {
+    "text": "स्वीकृति वापस ले ली गई है।",
+    "valid": true
+  },
+  {
     "text": "स्वीकृति से पहले गंभीर AI संकेतों का निपटारा करें",
     "valid": true
   },
@@ -65169,6 +65289,10 @@
   },
   {
     "text": "हर ग्रेड अपने प्रतिशत से अगले ऊँचे ग्रेड तक लागू होता है। सबसे निचला ग्रेड 0 से शुरू होता है।",
+    "valid": true
+  },
+  {
+    "text": "हर चरण पूरा होने पर उसे स्वीकृत करें। Nexus को केवल स्वीकृत चरणों की संख्या और दिन दिखते हैं, आपके रिकॉर्ड कभी नहीं।",
     "valid": true
   },
   {
@@ -71252,6 +71376,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் பதிவு இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் பதிவுகள் இல்லை.",
     "valid": true
   },
@@ -73976,6 +74104,10 @@
     "valid": true
   },
   {
+    "text": "ஏற்கெனவே உள்ள தரவு சேர்க்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "ஏற்கெனவே உள்ளது",
     "valid": true
   },
@@ -74292,6 +74424,10 @@
     "valid": true
   },
   {
+    "text": "ஒப்புதல் அளி: {step}",
+    "valid": true
+  },
+  {
     "text": "ஒப்புதல் அளிக்கப்பட்டது",
     "valid": true
   },
@@ -74325,6 +74461,10 @@
   },
   {
     "text": "ஒப்புதல் திரும்பப் பெறப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஒப்புதல் திரும்பப் பெறப்பட்டது.",
     "valid": true
   },
   {
@@ -74885,6 +75025,10 @@
   },
   {
     "text": "ஒவ்வொரு நிறுத்தத்திற்கும் பெயர் மற்றும் HH:MM நேரத்தை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வொரு படியும் முடிந்ததும் ஒப்புதல் அளியுங்கள். எத்தனை படிகள், எந்த நாளில் ஒப்புதல் பெற்றன என்பதை மட்டுமே Nexus பார்க்கும்; உங்கள் பதிவுகளை ஒருபோதும் பார்க்காது.",
     "valid": true
   },
   {
@@ -78272,6 +78416,10 @@
     "valid": true
   },
   {
+    "text": "சமர்ப்பிக்கப்பட்ட வருகைப் பதிவுகள்: {count}",
+    "valid": true
+  },
+  {
     "text": "சமர்ப்பிக்கப்பட்டது",
     "valid": true
   },
@@ -81572,6 +81720,10 @@
     "valid": true
   },
   {
+    "text": "திரும்பப் பெறு: {step}",
+    "valid": true
+  },
+  {
     "text": "திரும்பப் பெறுதல்",
     "valid": true
   },
@@ -82465,6 +82617,10 @@
   },
   {
     "text": "தொடக்க வார்ப்புருவைப் பயன்படுத்து",
+    "valid": true
+  },
+  {
+    "text": "தொடக்கச் சரிபார்ப்புப் பட்டியல்",
     "valid": true
   },
   {
@@ -85076,6 +85232,10 @@
     "valid": true
   },
   {
+    "text": "படிக்கு ஒப்புதல் அளிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "படித்ததை உறுதிப்படுத்து",
     "valid": true
   },
@@ -85717,6 +85877,10 @@
   },
   {
     "text": "பணியாளர்களுக்குத் தெரிந்தவர்",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர்களுக்குப் பயிற்சி அளிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -90228,6 +90392,10 @@
     "valid": true
   },
   {
+    "text": "முடிந்த இறக்குமதிகள்: {count}",
+    "valid": true
+  },
+  {
     "text": "முடிந்த காரணத்தை மறை",
     "valid": true
   },
@@ -90704,6 +90872,10 @@
     "valid": true
   },
   {
+    "text": "முதல் கட்டணப் பட்டியல்",
+    "valid": true
+  },
+  {
     "text": "முதல் கற்பித்தல் நாளைக் காண ஒரு வளாகத்தைச் சேர்க்கவும்.",
     "valid": true
   },
@@ -90741,6 +90913,10 @@
   },
   {
     "text": "முதல் வருகை: {time}",
+    "valid": true
+  },
+  {
+    "text": "முதல் வருகைப் பதிவு",
     "valid": true
   },
   {
@@ -92901,6 +93077,10 @@
   },
   {
     "text": "வழங்கப்பட்ட உதவியும் நிதியளிப்போரும்",
+    "valid": true
+  },
+  {
+    "text": "வழங்கப்பட்ட கட்டணப் பட்டியல்கள்: {count}",
     "valid": true
   },
   {

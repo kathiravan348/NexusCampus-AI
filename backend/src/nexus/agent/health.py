@@ -184,10 +184,17 @@ def send_report(
         return ReportResult(sent=False, message="failed: no database connection")
 
     payload = measure_health(conn, settings, now=now, probe_transport=probe_transport)
+    return post_report(settings, endpoint, payload, "health report", control_transport)
+
+
+def post_report(
+    settings: Settings, endpoint: str, payload: dict[str, Any], what: str, transport: httpx2.BaseTransport | None
+) -> ReportResult:
+    """Sends one report with the agent token. Every outcome is one line, without the token or the address."""
     token = settings.control_agent_token.get_secret_value().strip()
     client = (
-        httpx2.Client(timeout=REPORT_TIMEOUT_SECONDS, verify=True, follow_redirects=False, transport=control_transport)
-        if control_transport is not None
+        httpx2.Client(timeout=REPORT_TIMEOUT_SECONDS, verify=True, follow_redirects=False, transport=transport)
+        if transport is not None
         else httpx2.Client(timeout=REPORT_TIMEOUT_SECONDS, verify=True, follow_redirects=False)
     )
     try:
@@ -214,7 +221,7 @@ def send_report(
     if status == 429:
         return ReportResult(sent=False, message="rate limited (429): wait 60s before next report")
     if status == 413:
-        return ReportResult(sent=False, message="rejected (413): health report too large")
+        return ReportResult(sent=False, message=f"rejected (413): {what} too large")
     if status == 422:
-        return ReportResult(sent=False, message="rejected (422): health report rejected by Control")
+        return ReportResult(sent=False, message=f"rejected (422): {what} rejected by Control")
     return ReportResult(sent=False, message=f"failed: control answered HTTP {status}")

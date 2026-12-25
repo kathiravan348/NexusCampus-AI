@@ -23,6 +23,7 @@ import {
   IMPLEMENTATION_PROJECTS,
   INVOICES,
   KNOWLEDGE_ARTICLES,
+  LAUNCH_REPORTS,
   LICENCES,
   OFFBOARDING_JOBS,
   OPPORTUNITIES,
@@ -52,7 +53,7 @@ import {
 } from "../fixtures/trust-centre";
 
 /** Bump when the exported shape changes; the control backend seed checks it (NEX-096). */
-export const CONTROL_FIXTURES_VERSION = 13;
+export const CONTROL_FIXTURES_VERSION = 14;
 
 /**
  * Staff, role permissions (NEX-096) and the account data P01 reads (NEX-101) for the control backend seed:
@@ -92,6 +93,7 @@ export function controlFixturesJson(): string {
       compatibility: EXTENSION_COMPATIBILITY,
       projects: IMPLEMENTATION_PROJECTS,
       sandboxes: SANDBOXES,
+      launchReports: LAUNCH_REPORTS,
       deals: DEAL_REGISTRATIONS,
       commissions: COMMISSIONS,
       metrics: BUSINESS_METRICS,

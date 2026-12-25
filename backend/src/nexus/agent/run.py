@@ -1,8 +1,10 @@
-"""`nexus-agent` (M84) — runs on self-hosted installs (`NEXUS_INSTALL_MODE=self_hosted`), plus `commands` on SaaS cells.
+"""`nexus-agent` (M84) — runs on self-hosted installs (`NEXUS_INSTALL_MODE=self_hosted`), plus `commands`
+and `launch` on SaaS cells.
 
   once | loop [--every SECONDS]   licence, counts, update offer → install status (NEX-105) + health report (NEX-114)
                                   (`loop` also polls signed Control commands after the health report, NEX-129)
   report                          measure health and send one PII-free check-in to Control (NEX-114)
+  launch                          send how many institutions finished each launch step (NEX-817)
   commands                        poll, verify, run once and report signed Control commands (D60, NEX-129)
   backup                          encrypted backup of every table (NEX-112)
   verify-backup FILE              read the whole backup through its checks (no restore)
@@ -31,6 +33,7 @@ from nexus.agent.backup import backup_header, restore_backup, verify_backup
 from nexus.agent.commands import commands_skip_reason, poll_commands
 from nexus.agent.health import report_skip_reason, send_report
 from nexus.agent.jobs import ensure_import_key, run_backup, run_diagnostics, run_tenant_export
+from nexus.agent.launch import send_launch
 from nexus.agent.licence import check_licence, load_keys
 from nexus.agent.online import OnlineCheckResult, check_online
 from nexus.agent.state import RunResult, run_once
@@ -78,6 +81,11 @@ def _status(settings: Settings, loop: bool, every: int) -> None:
                         print(f"health report: {send_report(conn, settings).message}")
                 except Exception as exc:  # a failed measurement never stops the licence and update checks
                     print(f"health report: failed ({type(exc).__name__})")
+                try:
+                    with engine.connect() as conn:
+                        print(f"launch report: {send_launch(conn, settings).message}")
+                except Exception as exc:  # the same: a failed report never stops the rest
+                    print(f"launch report: failed ({type(exc).__name__})")
             if not loop:
                 return
             cmd_skip = commands_skip_reason(settings)
@@ -111,6 +119,19 @@ def _health_report(settings: Settings) -> None:
     try:
         with engine.connect() as conn:
             print(f"health report: {send_report(conn, settings).message}")
+    finally:
+        engine.dispose()
+
+
+def _launch_report(settings: Settings) -> None:
+    skip = report_skip_reason(settings)
+    if skip is not None:
+        print(f"launch report: {skip}")
+        return
+    engine = create_engine(settings.database_url.get_secret_value(), pool_pre_ping=True)
+    try:
+        with engine.connect() as conn:
+            print(f"launch report: {send_launch(conn, settings).message}")
     finally:
         engine.dispose()
 
@@ -149,6 +170,9 @@ def main() -> None:
     settings = get_settings()
     if args.mode == "commands":
         _commands(settings)
+        return
+    if args.mode == "launch":
+        _launch_report(settings)
         return
     if settings.install_mode != "self_hosted":
         sys.exit("The install agent runs only on a self-hosted install (NEXUS_INSTALL_MODE=self_hosted).")

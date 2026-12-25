@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { LaunchStepKeySchema } from "../tenancy";
 import { IdSchema, IsoDateSchema, UtcDateTimeSchema } from "../common";
 
 export const ProjectKindSchema = z.enum([
@@ -35,3 +36,39 @@ export const ImplementationProjectSchema = z
     path: ["status"],
   });
 export type ImplementationProject = z.infer<typeof ImplementationProjectSchema>;
+
+const CountSchema = z.number().int().min(0).max(100_000);
+const LAUNCH_STEPS = LaunchStepKeySchema.options;
+
+/** What a customer's server reports about its launch (NEX-817): counts and days only (V-7). */
+export const LaunchReportSchema = z
+  .strictObject({
+    deploymentId: IdSchema,
+    accountId: IdSchema,
+    tenantId: IdSchema,
+    institutions: CountSchema.min(1),
+    live: CountSchema,
+    steps: z
+      .array(
+        z
+          .strictObject({
+            key: LaunchStepKeySchema,
+            signed: CountSchema,
+            lastSignedOn: IsoDateSchema.nullable(),
+          })
+          .refine((step) => step.signed > 0 === (step.lastSignedOn !== null), {
+            message: "a signed step has a day",
+          }),
+      )
+      .length(4),
+    reportedAt: UtcDateTimeSchema,
+  })
+  .refine((row) => row.steps.every((step, i) => step.key === LAUNCH_STEPS[i]), {
+    message: "each step once, in order",
+    path: ["steps"],
+  })
+  .refine(
+    (row) => Math.max(row.live, ...row.steps.map((step) => step.signed)) <= row.institutions,
+    { message: "a count is higher than the number of institutions", path: ["institutions"] },
+  );
+export type LaunchReport = z.infer<typeof LaunchReportSchema>;

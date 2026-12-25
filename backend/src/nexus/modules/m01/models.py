@@ -76,6 +76,20 @@ class Institution(Timestamps, Base):
     live_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+class LaunchSignoff(Base):
+    """A finished step of the launch (NEX-817). No row = not signed; the audit log holds who signed."""
+
+    __tablename__ = "launch_signoffs"
+    __table_args__ = (
+        ForeignKeyConstraint(["institution_id", "tenant_id"], ["institutions.id", "institutions.tenant_id"]),
+        CheckConstraint("step IN ('imports','training','firstRollCall','firstBilling')", name="step_valid"),
+    )
+    institution_id: Mapped[str] = mapped_column(String(ID_LENGTH), primary_key=True)
+    step: Mapped[str] = mapped_column(String(16), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(String(ID_LENGTH), ForeignKey("tenants.id"), index=True)
+    signed_on: Mapped[date] = mapped_column(Date())
+
+
 class Campus(Timestamps, Base):
     __tablename__ = "campuses"
     __table_args__ = (

@@ -20,6 +20,7 @@ from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
+from nexus.modules.m01.launch import launch, sign
 from nexus.modules.m01.live import go_live, readiness
 from nexus.modules.m01.profiles import PROFILES
 from nexus.modules.m01.schemas import (
@@ -29,6 +30,9 @@ from nexus.modules.m01.schemas import (
     CampusOut,
     GroupOut,
     InstitutionOut,
+    LaunchOut,
+    LaunchSignIn,
+    LaunchStep,
     LocaleSettings,
     ReadinessOut,
     TenantOut,
@@ -131,6 +135,16 @@ async def institution_readiness(institution_id: str, auth: GoLive) -> ReadinessO
 @router.post("/institutions/{institution_id}/go-live", response_model=ReadinessOut, response_model_by_alias=True)
 async def institution_go_live(institution_id: str, auth: GoLive) -> ReadinessOut:
     return await go_live(auth, institution_id)
+
+
+@router.get("/institutions/{institution_id}/launch", response_model=LaunchOut, response_model_by_alias=True)
+async def institution_launch(institution_id: str, auth: GoLive) -> LaunchOut:
+    return await launch(auth, institution_id)
+
+
+@router.put("/institutions/{institution_id}/launch/{step}", response_model=LaunchOut, response_model_by_alias=True)
+async def institution_launch_sign(institution_id: str, step: LaunchStep, body: LaunchSignIn, auth: GoLive) -> LaunchOut:
+    return await sign(auth, institution_id, step, body.signed)
 
 
 @router.get("/institutions/{institution_id}/calendars", response_model=Page[CalendarOut], response_model_by_alias=True)

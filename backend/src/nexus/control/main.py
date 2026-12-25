@@ -24,6 +24,7 @@ from nexus.control import (
     commercial,
     delivery_extras,
     fleet,
+    launch,
     licences,
     moves,
     offboarding,
@@ -179,6 +180,7 @@ def create_app(
     app.include_router(commands.router)
     app.include_router(support.router)
     app.include_router(delivery_extras.router)
+    app.include_router(launch.router)
     app.include_router(analytics.router)
     app.include_router(trust.router)
     app.include_router(public_trust.router)

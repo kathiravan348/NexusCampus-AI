@@ -91,7 +91,9 @@ only, plain `http://` only on loopback — and the per-deployment bearer token i
 `nexus-agent report` and each `once` / `loop` run send one PII-free health check-in (version, API probe uptime/error
 rate/p95 latency, disk use, running job count, and active user count; never names or records), and `once` / `loop` also
 checks Control for a newer release and offers it only after verifying its `nexus-release/1` signature with your pinned
-`release-keys.json` (a verified offline bundle in `inbox/` always takes precedence). Set `NEXUS_TELEMETRY_ENABLED=false`
+`release-keys.json` (a verified offline bundle in `inbox/` always takes precedence). `nexus-agent launch`, also part
+of `once` / `loop`, sends for each tenant that is launching its id, the number of institutions and live institutions, and how
+many signed each launch step with the last day. Set `NEXUS_TELEMETRY_ENABLED=false`
 or `NEXUS_AIR_GAPPED=true` (or leave the token empty) to disable all outbound calls — no network request is made.
 
 **Optional signed Control commands (D60).** Self-hosted installs keep Control commands **off** by default

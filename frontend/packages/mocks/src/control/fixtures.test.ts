@@ -50,6 +50,7 @@ const SETS: [string, Parser, readonly unknown[]][] = [
   ["SECURITY_INCIDENTS", C.SecurityIncidentSchema, F.SECURITY_INCIDENTS],
   ["DPA_RECORDS", C.DpaRecordSchema, F.DPA_RECORDS],
   ["IMPLEMENTATION_PROJECTS", C.ImplementationProjectSchema, F.IMPLEMENTATION_PROJECTS],
+  ["LAUNCH_REPORTS", C.LaunchReportSchema, F.LAUNCH_REPORTS],
   ["BUSINESS_METRICS", C.BusinessMetricsSchema, F.BUSINESS_METRICS],
   ["ACCOUNT_HEALTH", C.AccountHealthSchema, F.ACCOUNT_HEALTH],
 ];

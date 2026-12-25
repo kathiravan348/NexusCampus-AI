@@ -16,7 +16,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from nexus.control.staff import Permission, StaffRole, StaffUser, role_permissions, staff_users
 
 FIXTURES = Path(__file__).with_name("control_fixtures.json")
-FIXTURES_VERSION = 13
+FIXTURES_VERSION = 14
 
 
 class ControlFixtures(BaseModel):
@@ -59,6 +59,7 @@ class ControlFixtures(BaseModel):
     compatibility: list[dict[str, Any]] = []
     projects: list[dict[str, Any]] = []
     sandboxes: list[dict[str, Any]] = []
+    launch_reports: list[dict[str, Any]] = []
     #: P12, P16 (NEX-124).
     deals: list[dict[str, Any]] = []
     commissions: list[dict[str, Any]] = []
@@ -139,6 +140,9 @@ def seed(conn: Connection, data: ControlFixtures | None = None) -> int:
     from nexus.control.delivery_extras import seed_rows as seed_delivery_extras
 
     seed_delivery_extras(conn, fixtures.model_dump(include={"extensions", "compatibility", "projects", "sandboxes"}))
+    from nexus.control.launch import seed_rows as seed_launch
+
+    seed_launch(conn, fixtures.launch_reports)
     from nexus.control.accounts import seed_partner_rows  # after invoices (commissions FK)
 
     seed_partner_rows(conn, fixtures.model_dump(include={"deals", "commissions"}))
