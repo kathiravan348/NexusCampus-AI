@@ -7,12 +7,13 @@ from fastapi import APIRouter, Body, Depends
 from nexus.core.bodies import parse_body
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.permissions import Authorized, require
-from nexus.modules.m13 import writes
+from nexus.modules.m13 import changes, writes
 from nexus.modules.m13.models import Learner
 from nexus.modules.m13.schemas import (
     DuplicateCheckIn,
     EnrolmentIn,
     EnrolmentOut,
+    LearnerChangeIn,
     LearnerCreatedOut,
     LearnerIn,
     LearnerMatchesOut,
@@ -48,6 +49,12 @@ async def create(auth: Manager, body: Raw, cipher: Cipher) -> LearnerCreatedOut:
 @router.put("/{learner_id}")
 async def update(auth: Manager, learner_id: str, body: Raw, cipher: Cipher) -> LearnerOut:
     row = await writes.update_learner(auth, learner_id, parse_body(LearnerUpdateIn, body))
+    return await _shown(auth, row, cipher)
+
+
+@router.post("/{learner_id}/changes")
+async def change(auth: Manager, learner_id: str, body: Raw, cipher: Cipher) -> LearnerOut:
+    row = await changes.change(auth, learner_id, parse_body(LearnerChangeIn, body))
     return await _shown(auth, row, cipher)
 
 

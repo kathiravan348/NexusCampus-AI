@@ -193,6 +193,22 @@ export const EnrolmentInputSchema = z.strictObject({
   rollNumber: z.string().trim().min(1).max(20).nullable(),
   effectiveFrom: IsoDateSchema,
 });
+const changeBase = {
+  expectedAt: UtcDateTimeSchema,
+  activeIds: z.array(IdSchema).refine((ids) => new Set(ids).size === ids.length),
+};
+export const LearnerChangeSchema = z.discriminatedUnion("action", [
+  z.strictObject({ ...changeBase, action: z.enum(["pause", "resume"]) }),
+  z.strictObject({ ...changeBase, action: z.literal("withdraw"), lastDay: IsoDateSchema }),
+  z.strictObject({
+    ...changeBase,
+    action: z.literal("move"),
+    sourceId: IdSchema,
+    enrolment: EnrolmentInputSchema,
+  }),
+  z.strictObject({ ...changeBase, action: z.literal("return"), enrolment: EnrolmentInputSchema }),
+]);
+export type LearnerChange = z.infer<typeof LearnerChangeSchema>;
 export type EnrolmentInput = z.infer<typeof EnrolmentInputSchema>;
 
 export const LearnerInputSchema = z.strictObject({

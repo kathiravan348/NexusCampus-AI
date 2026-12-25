@@ -3,6 +3,7 @@ import {
   EnrolmentInputSchema,
   LearnerInputSchema,
   LearnerUpdateSchema,
+  LearnerChangeSchema,
   type Learner,
   type LearnerInput,
   type LearnerUpdate,
@@ -13,6 +14,7 @@ import { ApiFailure, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { allowedAt } from "./m02Granting";
 import { invalid, own, upsert } from "./m15Writes";
+import { change } from "./m13Changes";
 import { learnerAccess, maskLearner } from "./m13";
 import { json, newId, readBody, writeRoute } from "./write";
 
@@ -172,6 +174,10 @@ async function update(viewer: Viewer, old: Learner, input: LearnerUpdate) {
 }
 
 export const m13WriteHandlers = [
+  writeRoute("post", "/learners/:id/changes", MANAGE, async ({ viewer, params, request }) => {
+    const data = await readBody(request, LearnerChangeSchema);
+    return json(shown(viewer, await change(viewer, managed(viewer, params["id"]), data)), 200);
+  }),
   writeRoute("post", "/learners/duplicate-check", MANAGE, async ({ viewer, request }) =>
     json({ matches: matchesOf(viewer, await readBody(request, DuplicateCheckInputSchema)) }, 200),
   ),

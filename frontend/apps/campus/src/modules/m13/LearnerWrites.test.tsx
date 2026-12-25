@@ -90,6 +90,17 @@ describe("learners are added, changed and enrolled (M13, NEX-793)", () => {
     expect(await enrol.findByText(/already in a class of this program/)).toBeInTheDocument();
   });
 
+  it("confirms leave and offers a return", async () => {
+    const record = mockDb.learners.find(
+      (r) => r.tenantId === TENANT.riverside && r.status === "enrolled",
+    )!;
+    open("/learners?learner=" + record.id);
+    fireEvent.click(await screen.findByRole("button", { name: "Start leave" }));
+    const dialog = within(await screen.findByRole("dialog"));
+    fireEvent.click(dialog.getByRole("checkbox"));
+    fireEvent.click(dialog.getByRole("button", { name: "Save" }));
+    expect(await screen.findByRole("button", { name: "End leave" })).toBeEnabled();
+  });
   it("offers nothing to a teacher", async () => {
     open("/learners", "teacher");
     expect(await screen.findByRole("list", { name: /learners/i })).toBeInTheDocument();

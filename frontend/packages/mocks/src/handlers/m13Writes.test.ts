@@ -45,6 +45,16 @@ describe("M13 learner writes", () => {
   afterEach(() => resetMockDb());
   afterAll(() => server.close());
 
+  it("keeps seats on leave and rejects stale changes", async () => {
+    const saved = await send("POST", "", { ...NEW, enrolment: ENROL });
+    const { learner, enrolment } = LearnerCreatedSchema.parse(saved.data);
+    const path = "/" + learner.id + "/changes";
+    const body = { expectedAt: learner.updatedAt, activeIds: [enrolment!.id], action: "pause" };
+    const paused = await send("POST", path, body);
+    expect(LearnerSchema.parse(paused.data).status).toBe("on_leave");
+    expect((await send("POST", path, { ...body, action: "resume" })).status).toBe(409);
+    expect(mockDb.enrolments.find((e) => e.id === enrolment!.id)?.status).toBe("active");
+  });
   it("creates and enrols a learner, all or none", async () => {
     const before = mockDb.people.length;
     for (const [change, status, where] of [
