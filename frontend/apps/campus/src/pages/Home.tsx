@@ -4,6 +4,7 @@ import { Card, EmptyState } from "@nexus/ui-core";
 import { LayoutGrid } from "lucide-react";
 import { Link } from "react-router";
 import { NeedsAttention } from "../app/NeedsAttention";
+import { RoleFigures } from "../app/RoleFigures";
 import { useShellContext } from "../app/Shell";
 import { useRuntime } from "../app/TenantRuntime";
 
@@ -27,6 +28,7 @@ export function Home() {
         </p>
       </div>
       <NeedsAttention />
+      <RoleFigures />
       {visibleModules.length === 0 ? (
         <EmptyState
           icon={<LayoutGrid className="h-6 w-6" />}

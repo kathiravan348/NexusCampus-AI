@@ -4340,6 +4340,14 @@
     "valid": true
   },
   {
+    "text": "Attendance on the last school day",
+    "valid": true
+  },
+  {
+    "text": "Attendance on the last school days",
+    "valid": true
+  },
+  {
     "text": "Attendance paper ready.",
     "valid": true
   },
@@ -12628,6 +12636,14 @@
     "valid": true
   },
   {
+    "text": "Fees received in the last six months",
+    "valid": true
+  },
+  {
+    "text": "Fees received this month",
+    "valid": true
+  },
+  {
     "text": "Fees sections",
     "valid": true
   },
@@ -12649,6 +12665,10 @@
   },
   {
     "text": "Fields",
+    "valid": true
+  },
+  {
+    "text": "Figure",
     "valid": true
   },
   {
@@ -13013,6 +13033,10 @@
   },
   {
     "text": "For staff",
+    "valid": true
+  },
+  {
+    "text": "For {date}",
     "valid": true
   },
   {
@@ -21056,6 +21080,10 @@
     "valid": true
   },
   {
+    "text": "Open applications",
+    "valid": true
+  },
+  {
     "text": "Open capacity",
     "valid": true
   },
@@ -21505,6 +21533,10 @@
   },
   {
     "text": "Overdue",
+    "valid": true
+  },
+  {
+    "text": "Overdue fees",
     "valid": true
   },
   {
@@ -27836,6 +27868,10 @@
     "valid": true
   },
   {
+    "text": "Show the numbers",
+    "valid": true
+  },
+  {
     "text": "Show the stops of {plate}",
     "valid": true
   },
@@ -30504,6 +30540,10 @@
     "valid": true
   },
   {
+    "text": "These figures could not be updated.",
+    "valid": true
+  },
+  {
     "text": "These numbers do not fit this chart, so they are shown as a table.",
     "valid": true
   },
@@ -31557,6 +31597,10 @@
   },
   {
     "text": "Totals for all your children",
+    "valid": true
+  },
+  {
+    "text": "Totals so far",
     "valid": true
   },
   {
@@ -34376,6 +34420,10 @@
     "valid": true
   },
   {
+    "text": "Your institution at a glance",
+    "valid": true
+  },
+  {
     "text": "Your institution's plan does not include this module. Ask your administrator if you need it.",
     "valid": true
   },
@@ -35364,6 +35412,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# register of this day is} other {# registers of this day are}} not handed in yet.",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# rejected} other {# rejected}}",
     "valid": true
   },
@@ -36304,6 +36356,10 @@
     "valid": true
   },
   {
+    "text": "{date} के लिए",
+    "valid": true
+  },
+  {
     "text": "{date} को अनुमानित",
     "valid": true
   },
@@ -36612,6 +36668,10 @@
     "valid": true
   },
   {
+    "text": "{date} க்கு",
+    "valid": true
+  },
+  {
     "text": "{date} தொடங்கும் வாரம்",
     "valid": true
   },
@@ -36741,6 +36801,30 @@
   },
   {
     "text": "{device} பொறுப்பை மாற்றவா? தற்போதைய மற்றும் புதிய பணியாளருக்கும் நிர்வாகிக்கும் அறிவிக்கப்படும்.",
+    "valid": true
+  },
+  {
+    "text": "{direction, select, up {Up from {value} by this day last month} down {Down from {value} by this day last month} other {Same as by this day last month}}",
+    "valid": true
+  },
+  {
+    "text": "{direction, select, up {Up from {value} on the school day before} down {Down from {value} on the school day before} other {Same as on the school day before}}",
+    "valid": true
+  },
+  {
+    "text": "{direction, select, up {उससे पहले के स्कूल दिन के {value} से ज़्यादा} down {उससे पहले के स्कूल दिन के {value} से कम} other {उससे पहले के स्कूल दिन जितना}}",
+    "valid": true
+  },
+  {
+    "text": "{direction, select, up {पिछले महीने इसी दिन तक के {value} से ज़्यादा} down {पिछले महीने इसी दिन तक के {value} से कम} other {पिछले महीने इसी दिन तक जितना}}",
+    "valid": true
+  },
+  {
+    "text": "{direction, select, up {கடந்த மாதம் இதே நாள் வரையான {value} ஐ விட அதிகம்} down {கடந்த மாதம் இதே நாள் வரையான {value} ஐ விட குறைவு} other {கடந்த மாதம் இதே நாள் வரை இருந்ததைப் போலவே}}",
+    "valid": true
+  },
+  {
+    "text": "{direction, select, up {முந்தைய பள்ளி நாளின் {value} ஐ விட அதிகம்} down {முந்தைய பள்ளி நாளின் {value} ஐ விட குறைவு} other {முந்தைய பள்ளி நாளைப் போலவே}}",
     "valid": true
   },
   {
@@ -40588,6 +40672,10 @@
     "valid": true
   },
   {
+    "text": "अब तक के कुल आँकड़े",
+    "valid": true
+  },
+  {
     "text": "अब यह डैशबोर्ड केवल आपको दिखेगा।",
     "valid": true
   },
@@ -41788,6 +41876,10 @@
     "valid": true
   },
   {
+    "text": "आँकड़ा",
+    "valid": true
+  },
+  {
     "text": "आँकड़े",
     "valid": true
   },
@@ -42401,6 +42493,10 @@
   },
   {
     "text": "आपका मूल क्षेत्र: {region}",
+    "valid": true
+  },
+  {
+    "text": "आपका संस्थान एक नज़र में",
     "valid": true
   },
   {
@@ -43712,6 +43808,10 @@
     "valid": true
   },
   {
+    "text": "इस दिन के {count, plural, one {# रजिस्टर} other {# रजिस्टर}} अभी जमा नहीं हुए हैं।",
+    "valid": true
+  },
+  {
     "text": "इस दिन से मान्य",
     "valid": true
   },
@@ -43965,6 +44065,10 @@
   },
   {
     "text": "इस महीने कोई जमा सत्र नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस महीने मिली फ़ीस",
     "valid": true
   },
   {
@@ -49513,6 +49617,10 @@
   },
   {
     "text": "खुले",
+    "valid": true
+  },
+  {
+    "text": "खुले आवेदन",
     "valid": true
   },
   {
@@ -55812,7 +55920,19 @@
     "valid": true
   },
   {
+    "text": "पिछले छह महीनों में मिली फ़ीस",
+    "valid": true
+  },
+  {
     "text": "पिछले संस्करण",
+    "valid": true
+  },
+  {
+    "text": "पिछले स्कूल दिन की उपस्थिति",
+    "valid": true
+  },
+  {
+    "text": "पिछले स्कूल दिनों की उपस्थिति",
     "valid": true
   },
   {
@@ -58541,6 +58661,10 @@
   },
   {
     "text": "बकाया जुर्माने",
+    "valid": true
+  },
+  {
+    "text": "बकाया फ़ीस, तारीख बीत चुकी",
     "valid": true
   },
   {
@@ -62520,6 +62644,10 @@
     "valid": true
   },
   {
+    "text": "ये आँकड़े अपडेट नहीं हो सके।",
+    "valid": true
+  },
+  {
     "text": "ये आँकड़े इस चार्ट में ठीक से नहीं दिखेंगे, इसलिए तालिका में दिखाए गए हैं।",
     "valid": true
   },
@@ -66093,6 +66221,10 @@
   },
   {
     "text": "संख्याएँ और आकृतियाँ",
+    "valid": true
+  },
+  {
+    "text": "संख्याएँ दिखाएँ",
     "valid": true
   },
   {
@@ -74224,6 +74356,10 @@
     "valid": true
   },
   {
+    "text": "இதுவரை மொத்தம்",
+    "valid": true
+  },
+  {
     "text": "இதுவரை வகுப்பு மாற்றச் செயலாக்கங்கள் இல்லை.",
     "valid": true
   },
@@ -74664,6 +74800,10 @@
     "valid": true
   },
   {
+    "text": "இந்த எண்களைப் புதுப்பிக்க முடியவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்த எண்கள் இந்த வரைபடத்துக்குப் பொருந்தாததால் அட்டவணையாகக் காட்டப்படுகின்றன.",
     "valid": true
   },
@@ -74777,6 +74917,10 @@
   },
   {
     "text": "இந்த நாணயத்தில் அனைவருக்கும் ஏற்கனவே பணப்பை உள்ளது",
+    "valid": true
+  },
+  {
+    "text": "இந்த நாளின் {count, plural, one {# பதிவேடு} other {# பதிவேடுகள்}} இன்னும் ஒப்படைக்கப்படவில்லை.",
     "valid": true
   },
   {
@@ -74965,6 +75109,10 @@
   },
   {
     "text": "இந்த மாதம் சமர்ப்பித்த அமர்வுகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த மாதம் பெற்ற கட்டணம்",
     "valid": true
   },
   {
@@ -77812,6 +77960,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் நிறுவனம் ஒரு பார்வையில்",
+    "valid": true
+  },
+  {
     "text": "உங்கள் நிறுவனம் வழங்கிய கணக்கைப் பயன்படுத்துங்கள். உங்கள் நிறுவனத்தின் உள்நுழைவுப் பக்கத்தில் உள்நுழைந்து மீண்டும் இங்கே வருவீர்கள்.",
     "valid": true
   },
@@ -79013,6 +79165,10 @@
   },
   {
     "text": "எண்களும் வடிவங்களும்",
+    "valid": true
+  },
+  {
+    "text": "எண்களைக் காட்டு",
     "valid": true
   },
   {
@@ -80852,6 +81008,14 @@
     "valid": true
   },
   {
+    "text": "கடந்த ஆறு மாதங்களில் பெற்ற கட்டணம்",
+    "valid": true
+  },
+  {
+    "text": "கடந்த பள்ளி நாட்களின் வருகை",
+    "valid": true
+  },
+  {
     "text": "கடந்துவிட்டது",
     "valid": true
   },
@@ -80985,6 +81149,10 @@
   },
   {
     "text": "கடைசி நாள்: {date}",
+    "valid": true
+  },
+  {
+    "text": "கடைசி பள்ளி நாளின் வருகை",
     "valid": true
   },
   {
@@ -82621,6 +82789,10 @@
   },
   {
     "text": "காலக்கெடு {time}",
+    "valid": true
+  },
+  {
+    "text": "காலக்கெடு கடந்த கட்டணம்",
     "valid": true
   },
   {
@@ -97369,6 +97541,10 @@
   },
   {
     "text": "முடிவடையாத ஒரு கல்வியாண்டு",
+    "valid": true
+  },
+  {
+    "text": "முடிவாகாத விண்ணப்பங்கள்",
     "valid": true
   },
   {

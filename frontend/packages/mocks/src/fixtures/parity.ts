@@ -587,6 +587,42 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
     ],
   ],
   [
+    "HomeFigures",
+    C.HomeFiguresSchema,
+    [
+      {
+        homes: [
+          {
+            home: "leader",
+            figures: [
+              {
+                code: "attendance",
+                moduleId: "M17",
+                value: 91.5,
+                unit: "percent",
+                currency: null,
+                previous: 90,
+                on: "2026-11-25",
+                missing: 2,
+                href: "/attendance",
+              },
+            ],
+            series: [
+              {
+                code: "feesMonths",
+                moduleId: "M18",
+                unit: "minor_units",
+                currency: "INR",
+                points: [{ on: "2026-11-01", value: 125000 }],
+              },
+            ],
+          },
+        ],
+        generatedAt: "2026-11-26T08:00:00Z",
+      },
+    ],
+  ],
+  [
     "Kpi",
     C.KpiSchema,
     [

@@ -66689,6 +66689,229 @@
       ]
     },
     {
+      "contract": "HomeFigures",
+      "samples": [
+        {
+          "sample": {
+            "homes": [
+              {
+                "home": "leader",
+                "figures": [
+                  {
+                    "code": "attendance",
+                    "moduleId": "M17",
+                    "value": 91.5,
+                    "unit": "percent",
+                    "currency": null,
+                    "previous": 90,
+                    "on": "2026-11-25",
+                    "missing": 2,
+                    "href": "/attendance"
+                  }
+                ],
+                "series": [
+                  {
+                    "code": "feesMonths",
+                    "moduleId": "M18",
+                    "unit": "minor_units",
+                    "currency": "INR",
+                    "points": [
+                      {
+                        "on": "2026-11-01",
+                        "value": 125000
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "generatedAt": "2026-11-26T08:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "homes": [
+              {
+                "home": "leader",
+                "figures": [
+                  {
+                    "code": "attendance",
+                    "moduleId": "M17",
+                    "value": 91.5,
+                    "unit": "percent",
+                    "currency": null,
+                    "previous": 90,
+                    "on": "2026-11-25",
+                    "missing": 2,
+                    "href": "/attendance"
+                  }
+                ],
+                "series": [
+                  {
+                    "code": "feesMonths",
+                    "moduleId": "M18",
+                    "unit": "minor_units",
+                    "currency": "INR",
+                    "points": [
+                      {
+                        "on": "2026-11-01",
+                        "value": 125000
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "generatedAt": "2026-11-26T08:00:00Z",
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "generatedAt": "2026-11-26T08:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "homes": null,
+            "generatedAt": "2026-11-26T08:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "homes": "not-a-list",
+            "generatedAt": "2026-11-26T08:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "homes": [
+              {
+                "home": "leader",
+                "figures": [
+                  {
+                    "code": "attendance",
+                    "moduleId": "M17",
+                    "value": 91.5,
+                    "unit": "percent",
+                    "currency": null,
+                    "previous": 90,
+                    "on": "2026-11-25",
+                    "missing": 2,
+                    "href": "/attendance"
+                  }
+                ],
+                "series": [
+                  {
+                    "code": "feesMonths",
+                    "moduleId": "M18",
+                    "unit": "minor_units",
+                    "currency": "INR",
+                    "points": [
+                      {
+                        "on": "2026-11-01",
+                        "value": 125000
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "homes": [
+              {
+                "home": "leader",
+                "figures": [
+                  {
+                    "code": "attendance",
+                    "moduleId": "M17",
+                    "value": 91.5,
+                    "unit": "percent",
+                    "currency": null,
+                    "previous": 90,
+                    "on": "2026-11-25",
+                    "missing": 2,
+                    "href": "/attendance"
+                  }
+                ],
+                "series": [
+                  {
+                    "code": "feesMonths",
+                    "moduleId": "M18",
+                    "unit": "minor_units",
+                    "currency": "INR",
+                    "points": [
+                      {
+                        "on": "2026-11-01",
+                        "value": 125000
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "generatedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "homes": [
+              {
+                "home": "leader",
+                "figures": [
+                  {
+                    "code": "attendance",
+                    "moduleId": "M17",
+                    "value": 91.5,
+                    "unit": "percent",
+                    "currency": null,
+                    "previous": 90,
+                    "on": "2026-11-25",
+                    "missing": 2,
+                    "href": "/attendance"
+                  }
+                ],
+                "series": [
+                  {
+                    "code": "feesMonths",
+                    "moduleId": "M18",
+                    "unit": "minor_units",
+                    "currency": "INR",
+                    "points": [
+                      {
+                        "on": "2026-11-01",
+                        "value": 125000
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "generatedAt": 12345
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "Kpi",
       "samples": [
         {

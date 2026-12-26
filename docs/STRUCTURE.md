@@ -204,3 +204,5 @@ NEX-847 — M52 live_map.py decides who sees which running bus; arrivals.py work
 NEX-846 — M52 position_sources.py, position_tracker.py, position_retention.py, position_models.py and position_schemas.py use migration 0199; write_guard.py holds the shared M52 write guard. PositionSources.tsx, PositionExpiry.tsx and PhoneSharing.tsx use position-sources.ts in contracts, services and mocks.
 
 NEX-852 — M28 attention.py lists what waits for a person from 15 sources, each with the rule of its own module. app/NeedsAttention.tsx shows it on Home, M27 and M28 through attention.ts in contracts and mocks.
+
+NEX-853 — M28 figures.py holds the first figures of each role as a list of homes; viewer.py says who looks, on which day and in which currency. app/RoleFigures.tsx shows them on Home and M28 through figures.ts in contracts and mocks.
