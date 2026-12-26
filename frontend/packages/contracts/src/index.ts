@@ -98,6 +98,7 @@ export * from "./trip-stays";
 export * from "./trip-movements";
 export * from "./trip-travel";
 export * from "./trip-occasions";
+export * from "./trip-readiness";
 export * from "./placement";
 export * from "./placement-files";
 export * from "./internships";

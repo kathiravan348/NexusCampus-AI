@@ -71,6 +71,7 @@ export function useApplyTripOccasionSync(tripId: string) {
       qc.setQueryData(queryKeys.m66.occasionSync(scope, tripId), view);
       await qc.invalidateQueries({ queryKey: [scope.tenantId, scope.userId, "m66", "trips"] });
       await qc.invalidateQueries({ queryKey: queryKeys.m66.tripJourney(scope, tripId) });
+      await qc.invalidateQueries({ queryKey: queryKeys.m66.tripReadiness(scope, tripId) });
       return view;
     },
   });

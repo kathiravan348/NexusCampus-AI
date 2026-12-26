@@ -60,9 +60,7 @@ async def save_groups_plan(writer: Writer, trip_id: str, body: TripGroupsPlanIn)
         )
         is not None
         or await db.scalar(
-            select(TripBusDriver.id)
-            .where(TripBusDriver.trip_id == tv[0], TripBusDriver.trip_version == tv[1])
-            .limit(1)
+            select(TripBusDriver.id).where(TripBusDriver.trip_id == tv[0], TripBusDriver.trip_version == tv[1]).limit(1)
         )
         is not None
         or await db.scalar(
@@ -165,7 +163,9 @@ async def record_placement(writer: Writer, trip_id: str, body: TripPlacementIn) 
     current = latest_placements(placements)
     key = (body.person_kind, body.person_ref_id)
     leaving = {current[key].bus_id} if key in current else set()
-    if await buses_in_transit(auth, trip, {bus.id} | leaving):
+    # A first place before the trip runs moves nobody, and without it the trip could never start (NEX-837).
+    first_place = key not in current and trip.status != "running"
+    if not first_place and await buses_in_transit(auth, trip, {bus.id} | leaving):
         raise conflict()
     already_on_bus = current.get(key) is not None and current[key].bus_id == bus.id
     if (

@@ -73,6 +73,7 @@ function useOnlineTravelWrite<T>(
       });
       qc.setQueryData(queryKeys.m66.tripTravel(scope, tripId), view);
       await qc.invalidateQueries({ queryKey: queryKeys.m66.tripJourney(scope, tripId) });
+      await qc.invalidateQueries({ queryKey: queryKeys.m66.tripReadiness(scope, tripId) });
       await qc.invalidateQueries({ queryKey: queryKeys.m66.tripGroups(scope, tripId) });
       return view;
     },

@@ -126,6 +126,11 @@ async def dispatch(db: AsyncSession, event: Event, channels: dict[str, Channel],
 
         eligible = await current_recipients(db, event.event_id.removeprefix("transfer-"))
         recipients = [p for p in recipients if p in eligible]
+    if event.event_type.startswith("m66.tripMessage."):
+        from nexus.modules.m66.messages import recipients as trip_recipients
+
+        eligible = await trip_recipients(db, event.event_id)
+        recipients = [p for p in recipients if p in eligible]
     if not recipients:
         return 0
     at = now or datetime.now(UTC)

@@ -11,7 +11,7 @@ from tests.db.auth_fixtures import PRIYA, sign_in
 from tests.db.m52 import manager, post
 from tests.db.m60 import API, GUARDIAN, TENANT_A, tenant_ids
 from tests.db.m64 import activities_db as activities_db
-from tests.db.m66 import trip_input, version_input
+from tests.db.m66 import record_consent, trip_input, version_input
 from tests.db.m66 import trips_db as trips_db
 from tests.db.m66.test_trips_groups import ensure_second_learner
 from tests.db.m66.test_trips_journey import iso, jpost, sign_as
@@ -36,7 +36,6 @@ def _create_overnight_trip(
     )
     post(client, f"risk-assessments/{risk['id']}/approve", {}, 200)
     post(client, f"trips/{trip_id}/status", {"action": "open_consent"}, 200)
-    post(client, f"trips/{trip_id}/status", {"action": "confirm"}, 200)
     return trip_id
 
 
@@ -108,6 +107,23 @@ def test_overnight_nights_rooms_moves_offline_checks_and_access(
         assert [n["night"] for n in sv["nights"]] == ["2026-12-21", "2026-12-22"]
         assert sv["nightsWithoutDuty"] == ["2026-12-22"]
         assert sv["uncheckedCount"] == 4  # 2 night + 2 morning checks
+        # The trip waits for a duty on every night and a room for every learner (NEX-837).
+        sv = jpost(
+            client,
+            f"trips/{trip_id}/stays/plan",
+            {
+                "tripVersion": 1,
+                "rooms": [{k: r[k] for k in ("stayPlace", "label", "beds", "occupantKind")} for r in sv["rooms"]],
+                "duties": [
+                    {"night": "2026-12-21", "staffProfileIds": [ids["staff2"]]},
+                    {"night": "2026-12-22", "staffProfileIds": [ids["staff1"]]},
+                ],
+            },
+            200,
+        )
+        record_consent(trips_db, trip_id)
+        refused = post(client, f"trips/{trip_id}/status", {"action": "confirm"}, 409)
+        assert [d["path"] for d in refused["error"]["details"]] == ["night_rooms"]
         r1, r2, s1 = sv["rooms"][0]["id"], sv["rooms"][1]["id"], sv["rooms"][2]["id"]
 
         # 3. Learners & staff NEVER share a room (409); over-beds refused (409).
@@ -200,6 +216,7 @@ def test_overnight_nights_rooms_moves_offline_checks_and_access(
             },
             201,
         )
+        post(client, f"trips/{trip_id}/status", {"action": "confirm"}, 200)
         with trips_db.connect() as conn:
             assert conn.scalar(text("SELECT count(*) FROM pg_trigger WHERE tgname='trip_room_placements_no_truncate'"))
             for table in ("trip_stay_rooms", "trip_night_duties", "trip_room_placements"):
@@ -261,8 +278,8 @@ def test_overnight_nights_rooms_moves_offline_checks_and_access(
         # Same clientId from another person (staff1 = trip leader) -> 409!
         sign_as(client, kc, tenant=TENANT_A, email=staff1_user.email, sub=f"kc-{staff1_user.id}")
         post(client, "trip-journey-marks", mark, 409)
-        # Leader CAN record night 2 check even without duty row.
-        post(client, "trip-journey-marks", {**mark, "checkpointId": nc2_id, "clientId": str(uuid4())}, 201)
+        # Leader CAN record the night 1 check even without a duty row that night.
+        post(client, "trip-journey-marks", {**mark, "clientId": str(uuid4())}, 201)
     finally:
         with trips_db.begin() as conn:
             if orig_tz is not None:
@@ -274,4 +291,3 @@ def test_overnight_nights_rooms_moves_offline_checks_and_access(
                     {"tz": orig_tz, "c": ids["campus"]},
                 )
             conn.execute(text("DELETE FROM trip_learners WHERE learner_id='m66-lrn-2'"))
-            conn.execute(text("DELETE FROM learners WHERE id='m66-lrn-2'"))

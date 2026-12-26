@@ -14,7 +14,7 @@ from tests.db.auth_fixtures import sign_in
 from tests.db.m52 import key, manager, post
 from tests.db.m60 import API, TENANT_A, tenant_ids
 from tests.db.m64 import activities_db as activities_db
-from tests.db.m66 import trip_input, version_input
+from tests.db.m66 import record_consent, trip_input, version_input
 from tests.db.m66 import trips_db as trips_db
 from tests.fake_keycloak import FakeKeycloak
 
@@ -46,7 +46,7 @@ def jpost(client: TestClient, path: str, body: dict[str, object], status: int) -
     return post(client, path, body, status)
 
 
-def setup_confirmed_trip(client: TestClient, ids: dict[str, str]) -> dict[str, Any]:
+def setup_confirmed_trip(client: TestClient, ids: dict[str, str], db: Engine) -> dict[str, Any]:
     staff_list = [ids["staff2"]] if ids.get("staff2") and ids["staff2"] != ids["staff1"] else []
     trip = jpost(
         client,
@@ -65,6 +65,7 @@ def setup_confirmed_trip(client: TestClient, ids: dict[str, str]) -> dict[str, A
     )
     jpost(client, f"risk-assessments/{risk['id']}/approve", {}, 200)
     jpost(client, f"trips/{trip['id']}/status", {"action": "open_consent"}, 200)
+    record_consent(db, str(trip["id"]))
     jpost(client, f"trips/{trip['id']}/status", {"action": "confirm"}, 200)
     return trip
 
@@ -78,7 +79,7 @@ def test_journey_plan_marks_clearance_and_replay(client: TestClient, kc: FakeKey
         )
         staff1_user = conn.execute(staff_sql, {"rp": ids["staff1"]}).one()
         staff2_user = conn.execute(staff_sql, {"rp": ids["staff2"]}).one()
-    trip_id = str(setup_confirmed_trip(client, ids)["id"])
+    trip_id = str(setup_confirmed_trip(client, ids, trips_db)["id"])
 
     # Reject coordinates / extra fields on plan (422) and stale version (409).
     bad_cp = {**sample_plan(1)["checkpoints"][0], "lat": 12.9, "lng": 77.5}  # type: ignore[index]

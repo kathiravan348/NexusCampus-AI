@@ -112,7 +112,11 @@ function recordMovement(ctx: Context): RunResult | Response {
   }
   if (
     Date.parse(body.recordedAt) > Date.parse(ctx.now) ||
-    !["confirmed", "running"].includes(trip.status) ||
+    // Before the trip is confirmed, a learner without consent can only be recorded as not travelling.
+    !(
+      ["confirmed", "running"].includes(trip.status) ||
+      (trip.status === "open_for_consent" && body.kind === "not_travelling")
+    ) ||
     body.tripVersion !== trip.currentVersion
   ) {
     throw new ApiFailure("conflict");

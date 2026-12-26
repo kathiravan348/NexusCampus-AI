@@ -21,9 +21,9 @@ from nexus.modules.m17.models import AttendanceSession
 from nexus.modules.m66 import consents
 from nexus.modules.m66.journey_models import TripJourneyCheckpoint, TripJourneyClearance, TripJourneyMark
 from nexus.modules.m66.models import Trip, TripLearner, TripRollCall, TripRollCallMark, TripVersion
+from nexus.modules.m66.movement_checks import LEAVES
 from nexus.modules.m66.movement_models import TripMissingCase, TripMissingCaseAction, TripMovement
 
-EXCLUDED_MOVEMENTS = frozenset({"not_travelling", "handed_over", "hospital"})
 CLOSED_MISSING_ACTIONS = frozenset({"closed_found", "closed_emergency"})
 
 
@@ -96,7 +96,7 @@ async def _excluded_by_movement_or_missing(auth: Authorized, trip: Trip, candida
     for m in movs:
         latest_mov[m.person_ref_id] = m.kind
     for lid, kind in latest_mov.items():
-        if kind in EXCLUDED_MOVEMENTS:
+        if kind in LEAVES:
             excluded.add(lid)
 
     cases = (

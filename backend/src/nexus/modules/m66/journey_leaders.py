@@ -16,7 +16,7 @@ from nexus.modules.m02.models import Person, RoleProfile
 from nexus.modules.m13.models import Learner
 from nexus.modules.m47.service import conflict, forbidden, not_found
 from nexus.modules.m56.writes import Writer
-from nexus.modules.m66 import journey, service
+from nexus.modules.m66 import journey, messages, service
 from nexus.modules.m66.group_models import TripBus, TripGroup, TripPlacement, TripStudentLeaderMark
 from nexus.modules.m66.journey_group_schemas import (
     LEAD,
@@ -300,5 +300,8 @@ async def confirm_student_mark(writer: Writer, mark_id: str, body: StudentLeader
     )
     db.add(official)
     await db.flush()
+    cp = await db.scalar(select(TripJourneyCheckpoint).where(TripJourneyCheckpoint.id == mark.checkpoint_id))
+    if cp is not None:
+        await messages.notify(writer, trip, cp)
     await writer.audit("tripJourneyMark", official.id, "tripId", "checkpointId", "busId", "studentLeaderMarkId")
     return StudentMarkReceiptOut(id=official.id)

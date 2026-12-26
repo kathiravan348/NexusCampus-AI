@@ -50,7 +50,7 @@ def test_student_bus_leader_permissions_age_and_confirmation(
         )
 
     try:
-        trip_id = str(setup_confirmed_trip(client, ids)["id"])
+        trip_id = str(setup_confirmed_trip(client, ids, trips_db)["id"])
         with trips_db.begin() as conn:
             conn.execute(
                 text("INSERT INTO trip_learners(tenant_id,trip_id,position,learner_id) VALUES(:t,:trip,1,:l)"),

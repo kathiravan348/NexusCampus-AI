@@ -335,9 +335,7 @@ async def trip_driving_rule(writer: Manager, request: Request, row_id: str) -> T
 
 
 @router.post("/trips/{row_id}/buses/{bus_id}/travel")
-async def trip_bus_travel_plan(
-    writer: Recorder, request: Request, row_id: str, bus_id: str
-) -> TripTravelViewOut:
+async def trip_bus_travel_plan(writer: Recorder, request: Request, row_id: str, bus_id: str) -> TripTravelViewOut:
     await claim(writer, request)
     return await travel.save_bus_travel_plan(writer, row_id, bus_id, _parse(TripBusTravelPlanIn, await request.body()))
 

@@ -1,4 +1,4 @@
-import { resetMockDb, TENANT } from "@nexus/mocks";
+import { mockDb, resetMockDb, TENANT, TRIP } from "@nexus/mocks";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { MODULES } from "../../app/modules";
@@ -102,6 +102,9 @@ describe("M66 journey attendance checkpoints UI", () => {
 
   it("explains a refused start, then counts and clears offline from the waiting marks", async () => {
     const db = freshDb();
+    // A day trip, so only the count is left to do; the nights are covered in TripReadiness.test.tsx.
+    mockDb.tripVersions.find((v) => v.tripId === TRIP.rv.camp && v.version === 2)!.overnight =
+      false;
     await db.meta.put({ key: "deviceId", value: "dev-rv-admin-01" });
     const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
     try {

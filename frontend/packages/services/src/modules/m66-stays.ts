@@ -34,6 +34,7 @@ function useOnlineStayWrite<T>(tripId: string, path: string) {
       });
       qc.setQueryData(queryKeys.m66.tripStays(scope, tripId), view);
       await qc.invalidateQueries({ queryKey: queryKeys.m66.tripJourney(scope, tripId) });
+      await qc.invalidateQueries({ queryKey: queryKeys.m66.tripReadiness(scope, tripId) });
       return view;
     },
   });

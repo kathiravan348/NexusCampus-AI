@@ -181,3 +181,4 @@ NEX-832 — m66/{groups,group_models,journey_groups,journey_leaders,journey_grou
 NEX-834 — m66/{movements,movement_checks,missing}.py (0190_trip_movements) connects TripMovements, MovementDialog and MissingLearner; journeyPending.ts adds waiting movements.
 NEX-835 — m66/{travel,travel_view,travel_checkpoints}.py (0191_trip_travel) connects TripTravel, BusTravelDialog, HiredBusDialog and DrivingRuleDialog.
 NEX-836 — m66/{occasions,away,consents}.py (0192_trip_occasions) connects OccasionPicker, OccasionSync and the M17 days-away hint; consents.py decides who has consent.
+NEX-837 — m66/{readiness,messages}.py (0193_trip_messages) connects TripReadiness, ConsentChanges and TripMessages through m66-readiness.ts and trip-readiness.ts; writes.py refuses confirm and start while a safety item is open.

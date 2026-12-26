@@ -15,6 +15,7 @@ import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
 import { departureCleared } from "./m66-journey-store";
 import { validateMockSourceLink } from "./m66-occasions-store";
+import { requireReady } from "./m66-readiness-store";
 import { activeProfile, create, input, tenantRow, update } from "./m53-writes";
 import { found } from "./route";
 import { appendAudit, json, newId, writeRoute } from "./write";
@@ -260,6 +261,7 @@ function status(ctx: Context) {
       )
     )
       throw new ApiFailure("conflict");
+    if (action === "confirm" || action === "start") requireReady(ctx.viewer, old, ctx.staffId);
     if (action === "start" && !departureCleared(old)) throw new ApiFailure("conflict");
     next = to;
   }

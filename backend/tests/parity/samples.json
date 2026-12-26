@@ -299951,6 +299951,949 @@
       ]
     },
     {
+      "contract": "TripReadiness",
+      "samples": [
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 2,
+            "tripStatus": "open_for_consent",
+            "ready": false,
+            "items": [
+              {
+                "code": "consent",
+                "safety": true,
+                "state": "open",
+                "openCount": 1,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "learner-1",
+                    "name": "Sample learner"
+                  }
+                ],
+                "waivedCount": null
+              },
+              {
+                "code": "cost",
+                "safety": false,
+                "state": "open",
+                "openCount": null,
+                "people": [],
+                "waivedCount": null
+              }
+            ],
+            "consentVersions": [
+              {
+                "version": 2,
+                "givenCount": 0,
+                "waiting": [
+                  {
+                    "learnerId": "learner-1",
+                    "name": "Sample learner",
+                    "state": "missing"
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 2,
+            "tripStatus": "open_for_consent",
+            "ready": false,
+            "items": [
+              {
+                "code": "consent",
+                "safety": true,
+                "state": "open",
+                "openCount": 1,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "learner-1",
+                    "name": "Sample learner"
+                  }
+                ],
+                "waivedCount": null
+              },
+              {
+                "code": "cost",
+                "safety": false,
+                "state": "open",
+                "openCount": null,
+                "people": [],
+                "waivedCount": null
+              }
+            ],
+            "consentVersions": [
+              {
+                "version": 2,
+                "givenCount": 0,
+                "waiting": [
+                  {
+                    "learnerId": "learner-1",
+                    "name": "Sample learner",
+                    "state": "missing"
+                  }
+                ]
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripVersion": 2,
+            "tripStatus": "open_for_consent",
+            "ready": false,
+            "items": [
+              {
+                "code": "consent",
+                "safety": true,
+                "state": "open",
+                "openCount": 1,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "learner-1",
+                    "name": "Sample learner"
+                  }
+                ],
+                "waivedCount": null
+              },
+              {
+                "code": "cost",
+                "safety": false,
+                "state": "open",
+                "openCount": null,
+                "people": [],
+                "waivedCount": null
+              }
+            ],
+            "consentVersions": [
+              {
+                "version": 2,
+                "givenCount": 0,
+                "waiting": [
+                  {
+                    "learnerId": "learner-1",
+                    "name": "Sample learner",
+                    "state": "missing"
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": null,
+            "tripVersion": 2,
+            "tripStatus": "open_for_consent",
+            "ready": false,
+            "items": [
+              {
+                "code": "consent",
+                "safety": true,
+                "state": "open",
+                "openCount": 1,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "learner-1",
+                    "name": "Sample learner"
+                  }
+                ],
+                "waivedCount": null
+              },
+              {
+                "code": "cost",
+                "safety": false,
+                "state": "open",
+                "openCount": null,
+                "people": [],
+                "waivedCount": null
+              }
+            ],
+            "consentVersions": [
+              {
+                "version": 2,
+                "givenCount": 0,
+                "waiting": [
+                  {
+                    "learnerId": "learner-1",
+                    "name": "Sample learner",
+                    "state": "missing"
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": 12345,
+            "tripVersion": 2,
+            "tripStatus": "open_for_consent",
+            "ready": false,
+            "items": [
+              {
+                "code": "consent",
+                "safety": true,
+                "state": "open",
+                "openCount": 1,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "learner-1",
+                    "name": "Sample learner"
+                  }
+                ],
+                "waivedCount": null
+              },
+              {
+                "code": "cost",
+                "safety": false,
+                "state": "open",
+                "openCount": null,
+                "people": [],
+                "waivedCount": null
+              }
+            ],
+            "consentVersions": [
+              {
+                "version": 2,
+                "givenCount": 0,
+                "waiting": [
+                  {
+                    "learnerId": "learner-1",
+                    "name": "Sample learner",
+                    "state": "missing"
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripStatus": "open_for_consent",
+            "ready": false,
+            "items": [
+              {
+                "code": "consent",
+                "safety": true,
+                "state": "open",
+                "openCount": 1,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "learner-1",
+                    "name": "Sample learner"
+                  }
+                ],
+                "waivedCount": null
+              },
+              {
+                "code": "cost",
+                "safety": false,
+                "state": "open",
+                "openCount": null,
+                "people": [],
+                "waivedCount": null
+              }
+            ],
+            "consentVersions": [
+              {
+                "version": 2,
+                "givenCount": 0,
+                "waiting": [
+                  {
+                    "learnerId": "learner-1",
+                    "name": "Sample learner",
+                    "state": "missing"
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": null,
+            "tripStatus": "open_for_consent",
+            "ready": false,
+            "items": [
+              {
+                "code": "consent",
+                "safety": true,
+                "state": "open",
+                "openCount": 1,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "learner-1",
+                    "name": "Sample learner"
+                  }
+                ],
+                "waivedCount": null
+              },
+              {
+                "code": "cost",
+                "safety": false,
+                "state": "open",
+                "openCount": null,
+                "people": [],
+                "waivedCount": null
+              }
+            ],
+            "consentVersions": [
+              {
+                "version": 2,
+                "givenCount": 0,
+                "waiting": [
+                  {
+                    "learnerId": "learner-1",
+                    "name": "Sample learner",
+                    "state": "missing"
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": "12345",
+            "tripStatus": "open_for_consent",
+            "ready": false,
+            "items": [
+              {
+                "code": "consent",
+                "safety": true,
+                "state": "open",
+                "openCount": 1,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "learner-1",
+                    "name": "Sample learner"
+                  }
+                ],
+                "waivedCount": null
+              },
+              {
+                "code": "cost",
+                "safety": false,
+                "state": "open",
+                "openCount": null,
+                "people": [],
+                "waivedCount": null
+              }
+            ],
+            "consentVersions": [
+              {
+                "version": 2,
+                "givenCount": 0,
+                "waiting": [
+                  {
+                    "learnerId": "learner-1",
+                    "name": "Sample learner",
+                    "state": "missing"
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 2,
+            "ready": false,
+            "items": [
+              {
+                "code": "consent",
+                "safety": true,
+                "state": "open",
+                "openCount": 1,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "learner-1",
+                    "name": "Sample learner"
+                  }
+                ],
+                "waivedCount": null
+              },
+              {
+                "code": "cost",
+                "safety": false,
+                "state": "open",
+                "openCount": null,
+                "people": [],
+                "waivedCount": null
+              }
+            ],
+            "consentVersions": [
+              {
+                "version": 2,
+                "givenCount": 0,
+                "waiting": [
+                  {
+                    "learnerId": "learner-1",
+                    "name": "Sample learner",
+                    "state": "missing"
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 2,
+            "tripStatus": null,
+            "ready": false,
+            "items": [
+              {
+                "code": "consent",
+                "safety": true,
+                "state": "open",
+                "openCount": 1,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "learner-1",
+                    "name": "Sample learner"
+                  }
+                ],
+                "waivedCount": null
+              },
+              {
+                "code": "cost",
+                "safety": false,
+                "state": "open",
+                "openCount": null,
+                "people": [],
+                "waivedCount": null
+              }
+            ],
+            "consentVersions": [
+              {
+                "version": 2,
+                "givenCount": 0,
+                "waiting": [
+                  {
+                    "learnerId": "learner-1",
+                    "name": "Sample learner",
+                    "state": "missing"
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 2,
+            "tripStatus": 12345,
+            "ready": false,
+            "items": [
+              {
+                "code": "consent",
+                "safety": true,
+                "state": "open",
+                "openCount": 1,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "learner-1",
+                    "name": "Sample learner"
+                  }
+                ],
+                "waivedCount": null
+              },
+              {
+                "code": "cost",
+                "safety": false,
+                "state": "open",
+                "openCount": null,
+                "people": [],
+                "waivedCount": null
+              }
+            ],
+            "consentVersions": [
+              {
+                "version": 2,
+                "givenCount": 0,
+                "waiting": [
+                  {
+                    "learnerId": "learner-1",
+                    "name": "Sample learner",
+                    "state": "missing"
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 2,
+            "tripStatus": "open_for_consent",
+            "items": [
+              {
+                "code": "consent",
+                "safety": true,
+                "state": "open",
+                "openCount": 1,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "learner-1",
+                    "name": "Sample learner"
+                  }
+                ],
+                "waivedCount": null
+              },
+              {
+                "code": "cost",
+                "safety": false,
+                "state": "open",
+                "openCount": null,
+                "people": [],
+                "waivedCount": null
+              }
+            ],
+            "consentVersions": [
+              {
+                "version": 2,
+                "givenCount": 0,
+                "waiting": [
+                  {
+                    "learnerId": "learner-1",
+                    "name": "Sample learner",
+                    "state": "missing"
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 2,
+            "tripStatus": "open_for_consent",
+            "ready": null,
+            "items": [
+              {
+                "code": "consent",
+                "safety": true,
+                "state": "open",
+                "openCount": 1,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "learner-1",
+                    "name": "Sample learner"
+                  }
+                ],
+                "waivedCount": null
+              },
+              {
+                "code": "cost",
+                "safety": false,
+                "state": "open",
+                "openCount": null,
+                "people": [],
+                "waivedCount": null
+              }
+            ],
+            "consentVersions": [
+              {
+                "version": 2,
+                "givenCount": 0,
+                "waiting": [
+                  {
+                    "learnerId": "learner-1",
+                    "name": "Sample learner",
+                    "state": "missing"
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 2,
+            "tripStatus": "open_for_consent",
+            "ready": "yes",
+            "items": [
+              {
+                "code": "consent",
+                "safety": true,
+                "state": "open",
+                "openCount": 1,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "learner-1",
+                    "name": "Sample learner"
+                  }
+                ],
+                "waivedCount": null
+              },
+              {
+                "code": "cost",
+                "safety": false,
+                "state": "open",
+                "openCount": null,
+                "people": [],
+                "waivedCount": null
+              }
+            ],
+            "consentVersions": [
+              {
+                "version": 2,
+                "givenCount": 0,
+                "waiting": [
+                  {
+                    "learnerId": "learner-1",
+                    "name": "Sample learner",
+                    "state": "missing"
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 2,
+            "tripStatus": "open_for_consent",
+            "ready": false,
+            "consentVersions": [
+              {
+                "version": 2,
+                "givenCount": 0,
+                "waiting": [
+                  {
+                    "learnerId": "learner-1",
+                    "name": "Sample learner",
+                    "state": "missing"
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 2,
+            "tripStatus": "open_for_consent",
+            "ready": false,
+            "items": null,
+            "consentVersions": [
+              {
+                "version": 2,
+                "givenCount": 0,
+                "waiting": [
+                  {
+                    "learnerId": "learner-1",
+                    "name": "Sample learner",
+                    "state": "missing"
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 2,
+            "tripStatus": "open_for_consent",
+            "ready": false,
+            "items": "not-a-list",
+            "consentVersions": [
+              {
+                "version": 2,
+                "givenCount": 0,
+                "waiting": [
+                  {
+                    "learnerId": "learner-1",
+                    "name": "Sample learner",
+                    "state": "missing"
+                  }
+                ]
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 2,
+            "tripStatus": "open_for_consent",
+            "ready": false,
+            "items": [
+              {
+                "code": "consent",
+                "safety": true,
+                "state": "open",
+                "openCount": 1,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "learner-1",
+                    "name": "Sample learner"
+                  }
+                ],
+                "waivedCount": null
+              },
+              {
+                "code": "cost",
+                "safety": false,
+                "state": "open",
+                "openCount": null,
+                "people": [],
+                "waivedCount": null
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 2,
+            "tripStatus": "open_for_consent",
+            "ready": false,
+            "items": [
+              {
+                "code": "consent",
+                "safety": true,
+                "state": "open",
+                "openCount": 1,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "learner-1",
+                    "name": "Sample learner"
+                  }
+                ],
+                "waivedCount": null
+              },
+              {
+                "code": "cost",
+                "safety": false,
+                "state": "open",
+                "openCount": null,
+                "people": [],
+                "waivedCount": null
+              }
+            ],
+            "consentVersions": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 2,
+            "tripStatus": "open_for_consent",
+            "ready": false,
+            "items": [
+              {
+                "code": "consent",
+                "safety": true,
+                "state": "open",
+                "openCount": 1,
+                "people": [
+                  {
+                    "kind": "learner",
+                    "refId": "learner-1",
+                    "name": "Sample learner"
+                  }
+                ],
+                "waivedCount": null
+              },
+              {
+                "code": "cost",
+                "safety": false,
+                "state": "open",
+                "openCount": null,
+                "people": [],
+                "waivedCount": null
+              }
+            ],
+            "consentVersions": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "TripMessages",
+      "samples": [
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "items": [
+              {
+                "id": "tmg-sample",
+                "learnerId": "learner-1",
+                "name": "Sample learner",
+                "kind": "left",
+                "countedAt": "2026-12-20T07:00:00Z"
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "items": [
+              {
+                "id": "tmg-sample",
+                "learnerId": "learner-1",
+                "name": "Sample learner",
+                "kind": "left",
+                "countedAt": "2026-12-20T07:00:00Z"
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "items": [
+              {
+                "id": "tmg-sample",
+                "learnerId": "learner-1",
+                "name": "Sample learner",
+                "kind": "left",
+                "countedAt": "2026-12-20T07:00:00Z"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": null,
+            "items": [
+              {
+                "id": "tmg-sample",
+                "learnerId": "learner-1",
+                "name": "Sample learner",
+                "kind": "left",
+                "countedAt": "2026-12-20T07:00:00Z"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": 12345,
+            "items": [
+              {
+                "id": "tmg-sample",
+                "learnerId": "learner-1",
+                "name": "Sample learner",
+                "kind": "left",
+                "countedAt": "2026-12-20T07:00:00Z"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "items": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "items": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "TripMovementsView",
       "samples": [
         {

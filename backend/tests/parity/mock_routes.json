@@ -2642,12 +2642,22 @@
   {
     "module": "M66",
     "method": "GET",
+    "path": "/trips/{id}/messages"
+  },
+  {
+    "module": "M66",
+    "method": "GET",
     "path": "/trips/{id}/movements"
   },
   {
     "module": "M66",
     "method": "GET",
     "path": "/trips/{id}/occasion-sync"
+  },
+  {
+    "module": "M66",
+    "method": "GET",
+    "path": "/trips/{id}/readiness"
   },
   {
     "module": "M66",
