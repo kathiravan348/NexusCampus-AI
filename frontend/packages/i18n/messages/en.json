@@ -45446,5 +45446,37 @@
   "m80.duty.history": {
     "message": "Recent actions",
     "description": "Attendance reader responsibility and review — history"
+  },
+  "m80.trial.title": {
+    "message": "Reader trial week",
+    "description": "Seven-day reader comparison — title"
+  },
+  "m80.trial.note": {
+    "message": "Compare seven days of scans with submitted daily rolls. This does not change attendance or pay.",
+    "description": "Seven-day reader comparison — note"
+  },
+  "m80.trial.first": {
+    "message": "First day of trial",
+    "description": "Seven-day reader comparison — first"
+  },
+  "m80.trial.agree": {
+    "message": "Consistent with the roll",
+    "description": "Seven-day reader comparison — agree"
+  },
+  "m80.trial.missed": {
+    "message": "Missing entry scan",
+    "description": "Seven-day reader comparison — missed"
+  },
+  "m80.trial.unmarked": {
+    "message": "No submitted manual mark",
+    "description": "Seven-day reader comparison — unmarked"
+  },
+  "m80.trial.mismatch": {
+    "message": "Check scan against the roll",
+    "description": "Seven-day reader comparison — mismatch"
+  },
+  "m80.trial.repeated": {
+    "message": "Possible duplicate tap",
+    "description": "Seven-day reader comparison — repeated"
   }
 }

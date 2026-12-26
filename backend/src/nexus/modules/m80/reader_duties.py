@@ -205,3 +205,13 @@ async def change(writer: Writer, data: Change) -> Summary:
         day=data.day,
         subject=next((p.name for p in rota.people if p.id == data.link_id), None),
     )
+
+
+async def held(auth: Authorized, device_id: str) -> Rota:
+    device = await auth.ctx.db.get(IotDevice, device_id)
+    if not device or device.kind != "access_reader" or device.status != "active":
+        raise not_found()
+    state = await _state(auth, device)
+    if not state or not state[0].mine:
+        raise not_found()
+    return state[0]

@@ -72,6 +72,7 @@ import { m78WriteHandlers } from "../handlers/m78-writes";
 import { m79Handlers } from "../handlers/m79";
 import { m79WriteHandlers } from "../handlers/m79-writes";
 import { deviceAdapterHandlers } from "../handlers/device-adapter";
+import { trialHandlers } from "../handlers/reader-trial";
 import { readerDutyHandlers } from "../handlers/reader-duties";
 import { readerHandlers } from "../handlers/reader-results";
 import { m80Handlers } from "../handlers/m80";
@@ -277,6 +278,7 @@ const MODULE_HANDLERS = {
   M80: [
     ...m80WriteHandlers,
     ...deviceAdapterHandlers,
+    ...trialHandlers,
     ...readerDutyHandlers,
     ...readerHandlers,
     ...m80Handlers,

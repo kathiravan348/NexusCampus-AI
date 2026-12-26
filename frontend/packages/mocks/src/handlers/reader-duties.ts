@@ -15,7 +15,7 @@ import { allowedAt } from "./m02Granting";
 const right = { module: "M80", permission: "m80.reader.supervise" } as const;
 type State = { holder: string; backups: string[]; recent: ReaderDuty["recent"] };
 const history = new WeakMap<IotDevice, State>();
-function rota(v: Viewer, d: IotDevice) {
+export function rota(v: Viewer, d: IotDevice) {
   const links = assigned.get(d);
   if (!links?.length || d.status !== "active") return;
   const profiles = ofTenant(mockDb.roleProfiles, v.tenantId);
