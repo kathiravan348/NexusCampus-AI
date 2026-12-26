@@ -8,12 +8,15 @@ import type { Ctx, Dashboard, FigureSource, Home, SeriesSource, Unit } from "./f
 import { TEACHER } from "./figures-teacher";
 import { tenantLocale } from "./m28";
 import { CORE } from "./module-figures-core";
+import { TEACHING } from "./module-figures-teaching";
 import { get, ok } from "./route";
 
 /** The backend's `m28/figures.py` (D342): the same homes, rights, places and periods. */
 const HOMES: readonly Home[] = [LEADER, TEACHER, ACCOUNTS, TRANSPORT, GATE];
 /** The backend's `m28/module_figures.py` (D343). */
-const DASHBOARDS: ReadonlyMap<string, Dashboard> = new Map(Object.entries({ ...CORE }));
+const DASHBOARDS: ReadonlyMap<string, Dashboard> = new Map(
+  Object.entries({ ...CORE, ...TEACHING }),
+);
 
 function contextOf(viewer: Viewer, now: Date): Ctx {
   return {

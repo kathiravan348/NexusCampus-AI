@@ -11023,6 +11023,62 @@
     "message": "Of these, without seats",
     "description": "Figure: exam papers held soon for which no seat is given yet."
   },
+  "m28.figures.name.coursesPublished": {
+    "message": "Published courses",
+    "description": "Figure: course spaces learners can open."
+  },
+  "m28.figures.name.coursesDraft": {
+    "message": "Courses in draft",
+    "description": "Figure: course spaces that are not published yet."
+  },
+  "m28.figures.name.discussionsWeek": {
+    "message": "Active discussions, last 7 days",
+    "description": "Figure: discussions with a new post in the last seven days."
+  },
+  "m28.figures.name.homeworkOpen": {
+    "message": "Open homework",
+    "description": "Figure: homework learners can hand in now."
+  },
+  "m28.figures.name.homeworkDue": {
+    "message": "Homework due in the next 7 days",
+    "description": "Figure: homework with a due date soon."
+  },
+  "m28.figures.name.homeworkToMark": {
+    "message": "Handed in, without feedback",
+    "description": "Figure: homework handed in that nobody has marked yet."
+  },
+  "m28.figures.name.testsOpen": {
+    "message": "Tests open now",
+    "description": "Figure: online tests learners can take now."
+  },
+  "m28.figures.name.testsSoon": {
+    "message": "Tests opening in the next 7 days",
+    "description": "Figure: online tests that open soon."
+  },
+  "m28.figures.name.testsToMark": {
+    "message": "Attempts waiting for marks",
+    "description": "Figure: finished test attempts that are not marked yet."
+  },
+  "m28.figures.name.loansOut": {
+    "message": "Items on loan",
+    "description": "Figure: library items that are lent out."
+  },
+  "m28.figures.name.loansOverdue": {
+    "message": "Overdue loans",
+    "description": "Figure: library loans past their due date."
+  },
+  "m28.figures.name.holdsReady": {
+    "message": "Holds ready to collect",
+    "description": "Figure: reserved library items that wait for their reader."
+  },
+  "m28.figures.name.diaryToday": {
+    "message": "Children with a diary entry today",
+    "description": "Figure: children for whom something was written today."
+  },
+  "m28.figures.name.summariesDraft": {
+    "message": "Day summaries not sent today",
+    "description": "Figure: today's summaries for families that are still drafts."
+  },
   "m28.figures.series.ownAttendanceDays": {
     "message": "Attendance of your classes on the last school days",
     "description": "Title of the attendance trend of the teacher's own classes."

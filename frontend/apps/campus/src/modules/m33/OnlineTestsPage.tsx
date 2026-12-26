@@ -5,6 +5,7 @@ import { Badge, Button, Card, EmptyState, Select } from "@nexus/ui-core";
 import { Eye } from "lucide-react";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { LastSynced } from "../../app/LastSynced";
 import { useRuntime } from "../../app/TenantRuntime";
 import {
@@ -45,6 +46,7 @@ export function OnlineTestsPage() {
         <p className="text-body text-text-secondary">{t("m33.page.intro")}</p>
         <LastSynced updatedAt={tests.dataUpdatedAt} />
       </header>
+      <ModuleFigures moduleId="M33" />
 
       {selectedId ? (
         <OnlineTestView key={selectedId} testId={selectedId} spaceTitle={selectedSpaceTitle} />
