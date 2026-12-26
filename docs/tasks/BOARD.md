@@ -4,8 +4,8 @@
 
 **Planning lock:** —
 **Next builder:** Claude (D334)
-**Current stage:** [9 — Connected campus](stage-9/BOARD.md)
-**Next free task ID:** NEX-883 · **Next decision:** D338
+**Current stage:** none in build. Stage 9 was released 2026-12-26 (D338); NEX-848 and NEX-849 stay open for the Owner: [`stage-9/BOARD.md`](stage-9/BOARD.md). Next: [10](stage-10/BOARD.md)
+**Next free task ID:** NEX-883 · **Next decision:** D339
 
 | Stage | Name | Tasks | Released |
 |---|---|---|---|
@@ -17,7 +17,7 @@
 | 6 | Campus life & services | NEX-495–655 | 2026-12-21 |
 | 7 | Enterprise & ecosystem | NEX-656–785 | 2026-12-23 |
 | 8 | Real records & papers | NEX-786–820, 874, 880–881 | 2026-12-25 |
-| 9 | Connected campus | NEX-821–850, 875, 882 | in build |
+| 9 | Connected campus | NEX-821–850, 875, 882 | 2026-12-26 |
 | 10 | Dashboards & cameras | NEX-851–873 | approved, not started |
 
 Finished boards and task files are in git, for example

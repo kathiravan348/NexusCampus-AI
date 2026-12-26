@@ -4,7 +4,7 @@
 > `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5). **SP** = security pass (D168).
 > Ideas are in [`ENHANCEMENTS.md`](../../ENHANCEMENTS.md), without the `ENH-` prefix here. Rules: [`STANDARDS.md`](../../STANDARDS.md).
 
-**Step:** Built 2026-12-26. Waits for the Owner: review (849), real devices (848) and the release (`STAGE-9-RELEASE.md`).
+**Step:** Released 2026-12-26 (D338): [`STAGE-9-RELEASE.md`](../../review/STAGE-9-RELEASE.md). Still open for the Owner: review of the build (849) and real devices (848).
 **Goal:** buses, gates, trips and devices work with the real learners of Stage 8, and every child is accounted for from home to school and back.
 **Builder:** Codex to NEX-845, then Claude, one task at a time (D332, D334) · **Tasks:** 32 (NEX-821–850, 875, 882), checked again when the stage opens
 

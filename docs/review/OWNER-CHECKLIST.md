@@ -1,12 +1,12 @@
 # Owner checklist
 
-> Everything that still waits for you, as of 2026-12-26. Stages 1–8 are released; Stage 9 is built and waits for your approval. Nothing here blocks using the demo.
+> Everything that still waits for you, as of 2026-12-26. Stages 1–9 are released. Nothing here blocks using the demo.
 > What the last release tested and left out: [`STAGE-9-RELEASE.md`](STAGE-9-RELEASE.md). Older reports are in git under
 > the tag `docs-archive-stage7`.
 
 ## 1. Decide
 
-- [ ] **The release of Stage 9**, after trying the [walkthrough](STAGE-9-WALKTHROUGH.md) (NEX-849, NEX-850).
+- [ ] What should change in Stage 9, after trying the [walkthrough](STAGE-9-WALKTHROUGH.md) (NEX-849).
 - [ ] Whether bus positions and door events past their time are also deleted, not only hidden; how long gate restrictions are
       kept (M52, M80, M60).
 - [ ] When the staff lists of the remaining modules follow the campus ([security review](STAGE-9-SECURITY.md), part 4).
