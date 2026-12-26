@@ -1,7 +1,8 @@
 """One institution of the first-year test: created by the installer's command, then driven through the API."""
 
-from datetime import UTC, date, datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any, cast
+from zoneinfo import ZoneInfo
 
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
@@ -15,7 +16,8 @@ from tests.db.m18.test_setup import Api
 from tests.fake_keycloak import FakeKeycloak
 
 Body = dict[str, Any]
-TODAY = datetime.now(UTC).date()
+#: The day at the school. Between 00:00 and 05:30 in India it is still yesterday in UTC.
+TODAY = datetime.now(ZoneInfo("Asia/Kolkata")).date()
 START, END = TODAY - timedelta(days=200), TODAY + timedelta(days=100)
 NEXT = END + timedelta(days=1)
 # type -> how its programme, class and term are called
