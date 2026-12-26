@@ -35603,6 +35603,278 @@
     "message": "Only night duty staff, the trip leader or managers can record this check.",
     "description": "Helper notice shown to non-duty trip staff viewing a night or morning check (M66)"
   },
+  "m66.movements.heading": {
+    "message": "Joining, leaving and missing",
+    "description": "Section heading for trip movements and missing-learner response (M66)"
+  },
+  "m66.movements.record": {
+    "message": "Record movement",
+    "description": "Button opening the dialog to record a learner or staff movement during a trip (M66)"
+  },
+  "m66.movements.dialogTitle": {
+    "message": "Record trip movement",
+    "description": "Dialog title for recording a trip movement (M66)"
+  },
+  "m66.movements.kindLabel": {
+    "message": "Movement type",
+    "description": "Select label for choosing the movement kind (M66)"
+  },
+  "m66.movements.kind.notTravelling": {
+    "message": "Not travelling",
+    "description": "Movement kind when a participant is not travelling on the trip (M66)"
+  },
+  "m66.movements.kind.joined": {
+    "message": "Joined on the way",
+    "description": "Movement kind when a participant joins at a checkpoint (M66)"
+  },
+  "m66.movements.kind.handedOver": {
+    "message": "Handed over",
+    "description": "Movement kind when a learner is handed over to an authorised collector or leaves as an adult (M66)"
+  },
+  "m66.movements.kind.hospital": {
+    "message": "Taken to hospital",
+    "description": "Movement kind when a learner leaves for hospital with a named staff member (M66)"
+  },
+  "m66.movements.kind.returned": {
+    "message": "Returned to trip",
+    "description": "Movement kind when a participant returns to the trip (M66)"
+  },
+  "m66.movements.pointLabel": {
+    "message": "Attendance point",
+    "description": "Select label for the checkpoint where a movement or recovery happened (M66)"
+  },
+  "m66.movements.personLabel": {
+    "message": "Person",
+    "description": "Select label for choosing the trip participant (M66)"
+  },
+  "m66.movements.collectorLabel": {
+    "message": "Collector",
+    "description": "Select label for choosing the verified collector for a handover (M66)"
+  },
+  "m66.movements.adultSelf": {
+    "message": "Adult learner leaving on their own word",
+    "description": "Option allowing an adult learner to leave on their own word recorded by staff (M66)"
+  },
+  "m66.movements.noCollector": {
+    "message": "No authorised collector is available for this learner.",
+    "description": "Error shown when trying to record a handover without an eligible collector (M66)"
+  },
+  "m66.movements.handoverOnlineOnly": {
+    "message": "Handovers need a live connection to check pickup rights.",
+    "description": "Error shown when a handover is attempted offline (M66)"
+  },
+  "m66.movements.verificationLabel": {
+    "message": "Identity checked by",
+    "description": "Select label for how the collector's identity was checked (M66)"
+  },
+  "m66.movements.verification.photoId": {
+    "message": "Photo ID",
+    "description": "Identity verification method: photo ID (M66)"
+  },
+  "m66.movements.verification.password": {
+    "message": "Pickup password",
+    "description": "Identity verification method: pickup password (M66)"
+  },
+  "m66.movements.verification.knownToStaff": {
+    "message": "Known to staff",
+    "description": "Identity verification method: known to staff (M66)"
+  },
+  "m66.movements.verification.pin": {
+    "message": "Verification PIN",
+    "description": "Identity verification method: PIN (M66)"
+  },
+  "m66.movements.accompanyingStaffLabel": {
+    "message": "Accompanying staff member",
+    "description": "Select label for the trip staff member accompanying a learner to hospital (M66)"
+  },
+  "m66.movements.hospitalHint": {
+    "message": "Record only the learner and accompanying staff member. Do not enter medical details here.",
+    "description": "Privacy note in the hospital movement dialog (M66)"
+  },
+  "m66.movements.saved": {
+    "message": "Movement recorded.",
+    "description": "Notice shown when a trip movement is saved (M66)"
+  },
+  "m66.movements.queued": {
+    "message": "Movement saved on this device and queued to sync.",
+    "description": "Notice shown when an offline trip movement is queued (M66)"
+  },
+  "m66.movements.empty": {
+    "message": "No movements recorded for this trip version.",
+    "description": "Empty state when no movements have been recorded (M66)"
+  },
+  "m66.movements.listLabel": {
+    "message": "Recorded trip movements",
+    "description": "Accessible label for the recorded movements list (M66)"
+  },
+  "m66.movements.withStaff": {
+    "message": "With {staff}",
+    "description": "Shows the staff member accompanying a learner to hospital (M66)"
+  },
+  "m66.missing.heading": {
+    "message": "Missing learner response",
+    "description": "Heading for the active missing-learner response panel (M66)"
+  },
+  "m66.missing.timerLabel": {
+    "message": "Escalation timer (minutes)",
+    "description": "Input label for per-trip missing learner escalation timer (5-120 minutes) (M66)"
+  },
+  "m66.missing.timerSetting": {
+    "message": "{minutes} min timer",
+    "description": "Badge showing the configured missing-learner escalation window in minutes (M66)"
+  },
+  "m66.missing.timerInvalid": {
+    "message": "Enter a whole number between 5 and 120 minutes.",
+    "description": "Validation error for the missing-learner timer setting (M66)"
+  },
+  "m66.missing.timerSaved": {
+    "message": "Missing-learner timer saved.",
+    "description": "Notice shown after saving the per-trip missing-learner timer (M66)"
+  },
+  "m66.missing.timerRemaining": {
+    "message": "{minutes} min left",
+    "description": "Countdown badge showing minutes remaining before escalation prompt (M66)"
+  },
+  "m66.missing.timerElapsed": {
+    "message": "Time limit reached",
+    "description": "Badge shown when the missing-learner timer has elapsed (M66)"
+  },
+  "m66.missing.casesLabel": {
+    "message": "Missing learner cases",
+    "description": "Accessible label for the missing-learner cases list (M66)"
+  },
+  "m66.missing.status.open": {
+    "message": "Open",
+    "description": "Missing case status: open (M66)"
+  },
+  "m66.missing.status.found": {
+    "message": "Found",
+    "description": "Missing case status: found (M66)"
+  },
+  "m66.missing.status.handedToEmergency": {
+    "message": "Handed to emergency",
+    "description": "Missing case status: handed to campus emergency (M66)"
+  },
+  "m66.missing.shortAt": {
+    "message": "Missing at {point} · counted by {staff}",
+    "description": "Shows where and by whom the short count was recorded (M66)"
+  },
+  "m66.missing.lastSeen": {
+    "message": "Last confirmed at {point} ({time})",
+    "description": "Shows the last confirmed attendance point and time (M66)"
+  },
+  "m66.missing.noLastSeen": {
+    "message": "No earlier confirmed point on this version",
+    "description": "Shown when there is no earlier confirmed present mark (M66)"
+  },
+  "m66.missing.familyCallClaimed": {
+    "message": "Family call assigned to {staff}",
+    "description": "Shows which staff member took ownership of calling the family (M66)"
+  },
+  "m66.missing.familyCalled": {
+    "message": "Family called by {staff} at {time}",
+    "description": "Shows when the assigned staff member completed the family call (M66)"
+  },
+  "m66.missing.takeFamilyCall": {
+    "message": "Take family call",
+    "description": "Button for one staff member to claim calling the family (M66)"
+  },
+  "m66.missing.markFamilyCalled": {
+    "message": "Mark family called",
+    "description": "Button for the assigned staff member to record that the family call was made (M66)"
+  },
+  "m66.missing.closeFound": {
+    "message": "Mark found",
+    "description": "Button opening the close-as-found confirmation dialog (M66)"
+  },
+  "m66.missing.closeFoundTitle": {
+    "message": "Close case as found",
+    "description": "Dialog title for closing a missing case as found (M66)"
+  },
+  "m66.missing.closeFoundHint": {
+    "message": "Closing the case does not change earlier attendance marks. Record a new present mark separately.",
+    "description": "Reminder that closing as found never alters an existing missing mark (M66)"
+  },
+  "m66.missing.closeEmergency": {
+    "message": "Hand over to emergency",
+    "description": "Button to close the trip missing case once linked to an M85 emergency (M66)"
+  },
+  "m66.missing.emergencyLinked": {
+    "message": "Linked to an active campus emergency.",
+    "description": "Status line when a missing case is linked to an M85 emergency event (M66)"
+  },
+  "m66.missing.askStartEmergency": {
+    "message": "The time limit has passed. Review and confirm to start or link a real emergency.",
+    "description": "Prompt shown after timer expiry for staff with M85 emergency rights (M66)"
+  },
+  "m66.missing.callEmergencyLead": {
+    "message": "The time limit has passed. Call the trip leader or emergency contact below immediately.",
+    "description": "Prompt shown after timer expiry for staff without M85 emergency rights (M66)"
+  },
+  "m66.missing.startEmergency": {
+    "message": "Start emergency",
+    "description": "First step button to start a real M85 emergency event (M66)"
+  },
+  "m66.missing.linkEmergency": {
+    "message": "Link active emergency",
+    "description": "First step button to link an already-active campus M85 emergency (M66)"
+  },
+  "m66.missing.confirmEmergencyTitle": {
+    "message": "Confirm emergency escalation",
+    "description": "Second confirmation dialog title before starting or linking an M85 emergency (M66)"
+  },
+  "m66.missing.confirmEmergencyBody": {
+    "message": "This escalates the missing-learner case to a real campus emergency. No learner name will be placed in the emergency title.",
+    "description": "Explanation shown in the second confirmation dialog (M66)"
+  },
+  "m66.missing.confirmEmergencyCheck": {
+    "message": "I confirm this is a real emergency requiring campus escalation.",
+    "description": "Checkbox label for second human confirmation before starting M85 emergency (M66)"
+  },
+  "m66.missing.confirmEmergencyAction": {
+    "message": "Confirm escalation",
+    "description": "Final submit button in the two-step emergency escalation dialog (M66)"
+  },
+  "m66.missing.emergencyStarted": {
+    "message": "Campus emergency started and linked.",
+    "description": "Notice shown after escalating a missing case to M85 (M66)"
+  },
+  "m66.missing.actionSaved": {
+    "message": "Missing-learner case updated.",
+    "description": "Notice shown when a missing-case action is saved (M66)"
+  },
+  "m66.missing.actionQueued": {
+    "message": "Missing-learner update queued to sync.",
+    "description": "Notice shown when a missing-case action is queued offline (M66)"
+  },
+  "m66.missing.stepsHeading": {
+    "message": "Agreed steps",
+    "description": "Heading for the institution's missing-learner checklist (M66)"
+  },
+  "m66.missing.callListHeading": {
+    "message": "Staff call list",
+    "description": "Heading for the trip staff call list during a missing-learner response (M66)"
+  },
+  "m66.missing.noPhone": {
+    "message": "No phone on file",
+    "description": "Fallback when a staff contact has no phone number recorded (M66)"
+  },
+  "m66.missing.step.recountImmediateArea": {
+    "message": "Keep the rest of the group safe and recheck the immediate area.",
+    "description": "Institution missing-learner step 1 (M66)"
+  },
+  "m66.missing.step.assignFamilyCaller": {
+    "message": "Assign one named staff member to call the family.",
+    "description": "Institution missing-learner step 2 (M66)"
+  },
+  "m66.missing.step.notifyCampusLead": {
+    "message": "Call the trip leader and campus emergency contact from the call list.",
+    "description": "Institution missing-learner step 3 (M66)"
+  },
+  "m66.missing.step.escalateAfterTimer": {
+    "message": "If not found within the set time, confirm and start the campus emergency.",
+    "description": "Institution missing-learner step 4 (M66)"
+  },
   "m67.permission.placementRead": {
     "message": "View placements",
     "description": "Permission description: View recruiters, drives and offers."

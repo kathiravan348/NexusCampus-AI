@@ -92,14 +92,20 @@ async def buses_in_transit(auth: Authorized, trip: Trip, bus_ids: set[str]) -> b
             if (m.bus_id or ((pl := current.get((m.person_kind, m.person_ref_id))) and pl.bus_id)) == bus_id
         }
 
+    from nexus.modules.m66 import movements
+
+    trip_movements = await movements.load_movements(auth, trip)
     for bus_id in bus_ids:
         started = counted(bus_id)
         latest = next((cp for cp in reversed(cps) if cp.id in started or cp.id in cl_map), None)
-        if latest is not None and (
-            journey.is_cleared(roster, latest.id, marks_map, cl_map.get(latest.id))
-            or (latest.kind == "departure" and latest.id in started)
-        ):
-            return True
+        if latest is not None:
+            cp_roster = movements.expected_at_checkpoint(
+                roster, cps, trip_movements, latest, marks_map, cl_map.get(latest.id)
+            )
+            if journey.is_cleared(cp_roster, latest.id, marks_map, cl_map.get(latest.id)) or (
+                latest.kind == "departure" and latest.id in started
+            ):
+                return True
     return False
 
 

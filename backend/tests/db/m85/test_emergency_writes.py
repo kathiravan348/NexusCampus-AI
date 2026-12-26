@@ -220,6 +220,25 @@ def test_emergency_and_guardian_release(client: TestClient, kc: FakeKeycloak, em
                 {"id": relationship, "note": "v1:1:YQ==:YQ=="},
             )
         _post(client, "reunifications", release, 422, key=None, field="collectorRefId")
+        # Even if a second allowed relationship row exists, an active court restriction refuses release.
+        with engine.begin() as conn:
+            conn.execute(
+                text("""
+                INSERT INTO guardian_relationships
+                (id, tenant_id, guardian_person_id, learner_person_id, kind,
+                 parental_responsibility, lives_with_learner, contact_priority, pickup_right, effective_from)
+                SELECT 'm85-test-allowed-dup', tenant_id, :g, person_id, 'other',
+                    true, true, 2, 'allowed', '2000-01-01'
+                FROM learners WHERE id = :learner
+            """),
+                {"g": guardian_person, "learner": ids["learner"]},
+            )
+        try:
+            refused = _post(client, "reunifications", release, 422, key=None, field="collectorRefId").json()
+            assert "court" not in str(refused).lower()
+        finally:
+            with engine.begin() as conn:
+                conn.execute(text("DELETE FROM guardian_relationships WHERE id = 'm85-test-allowed-dup'"))
         with engine.begin() as conn:
             conn.execute(
                 text(

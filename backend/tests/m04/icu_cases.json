@@ -804,7 +804,15 @@
     "valid": true
   },
   {
+    "text": "5 से 120 मिनट के बीच की पूर्ण संख्या दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "5 से 180 मिनट के बीच दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "5 முதல் 120 நிமிடங்களுக்குள் முழு எண்ணை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -2072,6 +2080,10 @@
     "valid": true
   },
   {
+    "text": "Accompanying staff member",
+    "valid": true
+  },
+  {
     "text": "Account",
     "valid": true
   },
@@ -2860,6 +2872,10 @@
     "valid": true
   },
   {
+    "text": "Adult learner leaving on their own word",
+    "valid": true
+  },
+  {
     "text": "Adult sibling",
     "valid": true
   },
@@ -2937,6 +2953,10 @@
   },
   {
     "text": "Agreed",
+    "valid": true
+  },
+  {
+    "text": "Agreed steps",
     "valid": true
   },
   {
@@ -4060,6 +4080,10 @@
     "valid": true
   },
   {
+    "text": "Assign one named staff member to call the family.",
+    "valid": true
+  },
+  {
     "text": "Assign or move room",
     "valid": true
   },
@@ -4233,6 +4257,10 @@
   },
   {
     "text": "Attendance papers",
+    "valid": true
+  },
+  {
+    "text": "Attendance point",
     "valid": true
   },
   {
@@ -5172,6 +5200,10 @@
     "valid": true
   },
   {
+    "text": "Call the trip leader and campus emergency contact from the call list.",
+    "valid": true
+  },
+  {
     "text": "Campaign",
     "valid": true
   },
@@ -5197,6 +5229,10 @@
   },
   {
     "text": "Campus code",
+    "valid": true
+  },
+  {
+    "text": "Campus emergency started and linked.",
     "valid": true
   },
   {
@@ -6908,6 +6944,10 @@
     "valid": true
   },
   {
+    "text": "Close case as found",
+    "valid": true
+  },
+  {
     "text": "Close clinic visit",
     "valid": true
   },
@@ -7005,6 +7045,10 @@
   },
   {
     "text": "Closes {time}",
+    "valid": true
+  },
+  {
+    "text": "Closing the case does not change earlier attendance marks. Record a new present mark separately.",
     "valid": true
   },
   {
@@ -7340,7 +7384,15 @@
     "valid": true
   },
   {
+    "text": "Confirm emergency escalation",
+    "valid": true
+  },
+  {
     "text": "Confirm ending this bed allocation.",
+    "valid": true
+  },
+  {
+    "text": "Confirm escalation",
     "valid": true
   },
   {
@@ -10996,6 +11048,10 @@
     "valid": true
   },
   {
+    "text": "Enter a whole number between 5 and 120 minutes.",
+    "valid": true
+  },
+  {
     "text": "Enter a whole number from -2 to 50",
     "valid": true
   },
@@ -11520,6 +11576,10 @@
     "valid": true
   },
   {
+    "text": "Escalation timer (minutes)",
+    "valid": true
+  },
+  {
     "text": "Estimated on {date}",
     "valid": true
   },
@@ -11993,6 +12053,14 @@
   },
   {
     "text": "Family agreement not needed",
+    "valid": true
+  },
+  {
+    "text": "Family call assigned to {staff}",
+    "valid": true
+  },
+  {
+    "text": "Family called by {staff} at {time}",
     "valid": true
   },
   {
@@ -13164,7 +13232,23 @@
     "valid": true
   },
   {
+    "text": "Hand over to emergency",
+    "valid": true
+  },
+  {
+    "text": "Handed over",
+    "valid": true
+  },
+  {
+    "text": "Handed to emergency",
+    "valid": true
+  },
+  {
     "text": "Handle data requests",
+    "valid": true
+  },
+  {
+    "text": "Handovers need a live connection to check pickup rights.",
     "valid": true
   },
   {
@@ -13596,6 +13680,10 @@
     "valid": true
   },
   {
+    "text": "I confirm this is a real emergency requiring campus escalation.",
+    "valid": true
+  },
+  {
     "text": "I consent to {institution} contacting me about this admissions enquiry.",
     "valid": true
   },
@@ -13672,11 +13760,19 @@
     "valid": true
   },
   {
+    "text": "Identity checked by",
+    "valid": true
+  },
+  {
     "text": "Identity has already been decided.",
     "valid": true
   },
   {
     "text": "Identity: {status}",
+    "valid": true
+  },
+  {
+    "text": "If not found within the set time, confirm and start the campus emergency.",
     "valid": true
   },
   {
@@ -14572,6 +14668,10 @@
     "valid": true
   },
   {
+    "text": "Joined on the way",
+    "valid": true
+  },
+  {
     "text": "Joined: {date}",
     "valid": true
   },
@@ -14589,6 +14689,10 @@
   },
   {
     "text": "Joining requests",
+    "valid": true
+  },
+  {
+    "text": "Joining, leaving and missing",
     "valid": true
   },
   {
@@ -14689,6 +14793,10 @@
   },
   {
     "text": "Keep the reason to 300 characters.",
+    "valid": true
+  },
+  {
+    "text": "Keep the rest of the group safe and recheck the immediate area.",
     "valid": true
   },
   {
@@ -14841,6 +14949,10 @@
   },
   {
     "text": "Last checked {time}.",
+    "valid": true
+  },
+  {
+    "text": "Last confirmed at {point} ({time})",
     "valid": true
   },
   {
@@ -15416,6 +15528,10 @@
     "valid": true
   },
   {
+    "text": "Link active emergency",
+    "valid": true
+  },
+  {
     "text": "Link evidence",
     "valid": true
   },
@@ -15433,6 +15549,10 @@
   },
   {
     "text": "Linked clinic visit",
+    "valid": true
+  },
+  {
+    "text": "Linked to an active campus emergency.",
     "valid": true
   },
   {
@@ -16140,6 +16260,14 @@
     "valid": true
   },
   {
+    "text": "Mark family called",
+    "valid": true
+  },
+  {
+    "text": "Mark found",
+    "valid": true
+  },
+  {
     "text": "Mark granted",
     "valid": true
   },
@@ -16772,6 +16900,10 @@
     "valid": true
   },
   {
+    "text": "Missing at {point} · counted by {staff}",
+    "valid": true
+  },
+  {
     "text": "Missing audio transcript",
     "valid": true
   },
@@ -16780,11 +16912,31 @@
     "valid": true
   },
   {
+    "text": "Missing learner cases",
+    "valid": true
+  },
+  {
+    "text": "Missing learner response",
+    "valid": true
+  },
+  {
     "text": "Missing value",
     "valid": true
   },
   {
     "text": "Missing video captions",
+    "valid": true
+  },
+  {
+    "text": "Missing-learner case updated.",
+    "valid": true
+  },
+  {
+    "text": "Missing-learner timer saved.",
+    "valid": true
+  },
+  {
+    "text": "Missing-learner update queued to sync.",
     "valid": true
   },
   {
@@ -16961,6 +17113,14 @@
   },
   {
     "text": "Movement date and time",
+    "valid": true
+  },
+  {
+    "text": "Movement recorded.",
+    "valid": true
+  },
+  {
+    "text": "Movement saved on this device and queued to sync.",
     "valid": true
   },
   {
@@ -17752,6 +17912,10 @@
     "valid": true
   },
   {
+    "text": "No authorised collector is available for this learner.",
+    "valid": true
+  },
+  {
     "text": "No authorised pickups recorded.",
     "valid": true
   },
@@ -18053,6 +18217,10 @@
   },
   {
     "text": "No duty staff",
+    "valid": true
+  },
+  {
+    "text": "No earlier confirmed point on this version",
     "valid": true
   },
   {
@@ -18512,6 +18680,10 @@
     "valid": true
   },
   {
+    "text": "No movements recorded for this trip version.",
+    "valid": true
+  },
+  {
     "text": "No note recorded.",
     "valid": true
   },
@@ -18629,6 +18801,10 @@
   },
   {
     "text": "No person visible",
+    "valid": true
+  },
+  {
+    "text": "No phone on file",
     "valid": true
   },
   {
@@ -19429,6 +19605,10 @@
   },
   {
     "text": "Not taken up",
+    "valid": true
+  },
+  {
+    "text": "Not travelling",
     "valid": true
   },
   {
@@ -21376,6 +21556,10 @@
     "valid": true
   },
   {
+    "text": "Pickup password",
+    "valid": true
+  },
+  {
     "text": "Pickup right",
     "valid": true
   },
@@ -23024,6 +23208,10 @@
     "valid": true
   },
   {
+    "text": "Record only the learner and accompanying staff member. Do not enter medical details here.",
+    "valid": true
+  },
+  {
     "text": "Record outcome",
     "valid": true
   },
@@ -23140,6 +23328,10 @@
     "valid": true
   },
   {
+    "text": "Record trip movement",
+    "valid": true
+  },
+  {
     "text": "Record type",
     "valid": true
   },
@@ -23189,6 +23381,10 @@
   },
   {
     "text": "Recorded receipts will appear here.",
+    "valid": true
+  },
+  {
+    "text": "Recorded trip movements",
     "valid": true
   },
   {
@@ -24297,6 +24493,10 @@
   },
   {
     "text": "Returned to class",
+    "valid": true
+  },
+  {
+    "text": "Returned to trip",
     "valid": true
   },
   {
@@ -26952,6 +27152,10 @@
     "valid": true
   },
   {
+    "text": "Staff call list",
+    "valid": true
+  },
+  {
     "text": "Staff child",
     "valid": true
   },
@@ -27113,6 +27317,10 @@
   },
   {
     "text": "Start dry run",
+    "valid": true
+  },
+  {
+    "text": "Start emergency",
     "valid": true
   },
   {
@@ -27988,6 +28196,10 @@
     "valid": true
   },
   {
+    "text": "Take family call",
+    "valid": true
+  },
+  {
     "text": "Take hostel roll call",
     "valid": true
   },
@@ -28061,6 +28273,10 @@
   },
   {
     "text": "Taken out of use {time}",
+    "valid": true
+  },
+  {
+    "text": "Taken to hospital",
     "valid": true
   },
   {
@@ -28964,6 +29180,14 @@
     "valid": true
   },
   {
+    "text": "The time limit has passed. Call the trip leader or emergency contact below immediately.",
+    "valid": true
+  },
+  {
+    "text": "The time limit has passed. Review and confirm to start or link a real emergency.",
+    "valid": true
+  },
+  {
     "text": "The time to roll back has ended.",
     "valid": true
   },
@@ -29277,6 +29501,10 @@
   },
   {
     "text": "This enquiry link does not match an active admissions form. Check the link and try again.",
+    "valid": true
+  },
+  {
+    "text": "This escalates the missing-learner case to a real campus emergency. No learner name will be placed in the emergency title.",
     "valid": true
   },
   {
@@ -29889,6 +30117,10 @@
   },
   {
     "text": "Time limit",
+    "valid": true
+  },
+  {
+    "text": "Time limit reached",
     "valid": true
   },
   {
@@ -31108,6 +31340,10 @@
     "valid": true
   },
   {
+    "text": "Verification PIN",
+    "valid": true
+  },
+  {
     "text": "Verification code",
     "valid": true
   },
@@ -32233,6 +32469,10 @@
   },
   {
     "text": "With the country code, for example +91 98765 43210.",
+    "valid": true
+  },
+  {
+    "text": "With {staff}",
     "valid": true
   },
   {
@@ -35720,6 +35960,14 @@
     "valid": true
   },
   {
+    "text": "{minutes} min left",
+    "valid": true
+  },
+  {
+    "text": "{minutes} min timer",
+    "valid": true
+  },
+  {
     "text": "{minutes} मिनट",
     "valid": true
   },
@@ -35728,11 +35976,19 @@
     "valid": true
   },
   {
+    "text": "{minutes} मिनट टाइमर",
+    "valid": true
+  },
+  {
     "text": "{minutes} मिनट शेष",
     "valid": true
   },
   {
     "text": "{minutes} நிமி",
+    "valid": true
+  },
+  {
+    "text": "{minutes} நிமிட காலக்கெடு",
     "valid": true
   },
   {
@@ -35745,6 +36001,10 @@
   },
   {
     "text": "{minutes} நிமிடம் தாமதம்",
+    "valid": true
+  },
+  {
+    "text": "{minutes} நிமிடம் மீதம்",
     "valid": true
   },
   {
@@ -36572,6 +36832,14 @@
     "valid": true
   },
   {
+    "text": "{point} पर लापता · गिनती: {staff}",
+    "valid": true
+  },
+  {
+    "text": "{point} இல் இல்லை · கணக்கெடுத்தவர்: {staff}",
+    "valid": true
+  },
+  {
     "text": "{priority} priority",
     "valid": true
   },
@@ -36773,6 +37041,22 @@
   },
   {
     "text": "{staff} के लिए पहुँच स्वीकृत करें",
+    "valid": true
+  },
+  {
+    "text": "{staff} के साथ",
+    "valid": true
+  },
+  {
+    "text": "{staff} ने {time} पर परिवार को कॉल किया",
+    "valid": true
+  },
+  {
+    "text": "{staff} உடன்",
+    "valid": true
+  },
+  {
+    "text": "{staff} குடும்பத்தை {time} இல் அழைத்தார்",
     "valid": true
   },
   {
@@ -37588,6 +37872,10 @@
     "valid": true
   },
   {
+    "text": "अंतिम बार {point} पर उपस्थित ({time})",
+    "valid": true
+  },
+  {
     "text": "अंतिम बार देखा गया",
     "valid": true
   },
@@ -37864,6 +38152,10 @@
     "valid": true
   },
   {
+    "text": "अद्यतन सिंक के लिए कतार में जोड़ा गया।",
+    "valid": true
+  },
+  {
     "text": "अद्यतित",
     "valid": true
   },
@@ -37985,6 +38277,10 @@
   },
   {
     "text": "अधिकार खोजें",
+    "valid": true
+  },
+  {
+    "text": "अधिकार जांचने के लिए सौंपने हेतु इंटरनेट कनेक्शन आवश्यक है।",
     "valid": true
   },
   {
@@ -39760,6 +40056,10 @@
     "valid": true
   },
   {
+    "text": "अस्पताल ले जाया गया",
+    "valid": true
+  },
+  {
     "text": "अस्वीकार करने का कारण",
     "valid": true
   },
@@ -40720,11 +41020,31 @@
     "valid": true
   },
   {
+    "text": "आपातकाल की पुष्टि करें",
+    "valid": true
+  },
+  {
     "text": "आपातकाल के दौरान",
     "valid": true
   },
   {
+    "text": "आपातकाल को सौंपा गया",
+    "valid": true
+  },
+  {
+    "text": "आपातकाल को सौंपें",
+    "valid": true
+  },
+  {
     "text": "आपातकाल जारी है",
+    "valid": true
+  },
+  {
+    "text": "आपातकाल टाइमर (मिनट)",
+    "valid": true
+  },
+  {
+    "text": "आपातकाल शुरू करें",
     "valid": true
   },
   {
@@ -41984,6 +42304,10 @@
     "valid": true
   },
   {
+    "text": "इस यात्रा संस्करण के लिए कोई गतिविधि दर्ज नहीं है।",
+    "valid": true
+  },
+  {
     "text": "इस यात्री की जाँच करें",
     "valid": true
   },
@@ -42136,6 +42460,10 @@
     "valid": true
   },
   {
+    "text": "इस शिक्षार्थी के लिए कोई अधिकृत व्यक्ति उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
     "text": "इस शिक्षार्थी के लिए व्यावहारिक कार्य की कोई प्रविष्टि नहीं है।",
     "valid": true
   },
@@ -42169,6 +42497,10 @@
   },
   {
     "text": "इस संस्करण के लिए अभी कोई यात्रा बस या समूह योजनाबद्ध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इस संस्करण में पहले कोई उपस्थिति दर्ज नहीं",
     "valid": true
   },
   {
@@ -45740,6 +46072,10 @@
     "valid": true
   },
   {
+    "text": "केवल शिक्षार्थी और साथ जाने वाले स्टाफ का नाम दर्ज करें। कोई चिकित्सा विवरण न लिखें।",
+    "valid": true
+  },
+  {
     "text": "केवल संकेत",
     "valid": true
   },
@@ -45769,6 +46105,10 @@
   },
   {
     "text": "कैंपस",
+    "valid": true
+  },
+  {
+    "text": "कैंपस आपातकाल शुरू और लिंक हो गया।",
     "valid": true
   },
   {
@@ -45901,6 +46241,10 @@
   },
   {
     "text": "कॉर्पोरेट सामाजिक उत्तरदायित्व",
+    "valid": true
+  },
+  {
+    "text": "कॉल सूची से यात्रा प्रमुख और कैंपस संपर्क को कॉल करें।",
     "valid": true
   },
   {
@@ -47472,11 +47816,27 @@
     "valid": true
   },
   {
+    "text": "गतिविधि का प्रकार",
+    "valid": true
+  },
+  {
     "text": "गतिविधि का शीर्षक",
     "valid": true
   },
   {
     "text": "गतिविधि जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "गतिविधि डिवाइस पर सहेजी गई और सिंक के लिए कतार में है।",
+    "valid": true
+  },
+  {
+    "text": "गतिविधि दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "गतिविधि दर्ज हो गई।",
     "valid": true
   },
   {
@@ -49884,6 +50244,10 @@
     "valid": true
   },
   {
+    "text": "तय कदम",
+    "valid": true
+  },
+  {
     "text": "तय की गई मात्रा: {quantity}",
     "valid": true
   },
@@ -49893,6 +50257,10 @@
   },
   {
     "text": "तय नहीं हुआ",
+    "valid": true
+  },
+  {
+    "text": "तय समय में न मिलने पर पुष्टि करके कैंपस आपातकाल शुरू करें।",
     "valid": true
   },
   {
@@ -50161,6 +50529,10 @@
   },
   {
     "text": "दर्ज नहीं",
+    "valid": true
+  },
+  {
+    "text": "दर्ज यात्रा गतिविधियां",
     "valid": true
   },
   {
@@ -52216,6 +52588,22 @@
     "valid": true
   },
   {
+    "text": "परिवार कॉल जिम्मेदारी लें",
+    "valid": true
+  },
+  {
+    "text": "परिवार को कॉल करने के लिए एक स्टाफ सदस्य तय करें।",
+    "valid": true
+  },
+  {
+    "text": "परिवार को कॉल किया गया",
+    "valid": true
+  },
+  {
+    "text": "परिवार को कॉल की जिम्मेदारी: {staff}",
+    "valid": true
+  },
+  {
     "text": "परिवार को दिखाएँ",
     "valid": true
   },
@@ -52553,6 +52941,10 @@
   },
   {
     "text": "पसंदीदा नाम",
+    "valid": true
+  },
+  {
+    "text": "पहचान की जांच",
     "valid": true
   },
   {
@@ -53089,6 +53481,10 @@
   },
   {
     "text": "पासवर्ड",
+    "valid": true
+  },
+  {
+    "text": "पिकअप पासवर्ड",
     "valid": true
   },
   {
@@ -55724,6 +56120,14 @@
     "valid": true
   },
   {
+    "text": "फोटो पहचान पत्र",
+    "valid": true
+  },
+  {
+    "text": "फोन दर्ज नहीं",
+    "valid": true
+  },
+  {
     "text": "फ्रीज़",
     "valid": true
   },
@@ -56161,6 +56565,10 @@
   },
   {
     "text": "बाकी मात्रा: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "बाकी समूह को सुरक्षित रखें और आसपास के क्षेत्र की दोबारा जांच करें।",
     "valid": true
   },
   {
@@ -57728,6 +58136,10 @@
     "valid": true
   },
   {
+    "text": "मामला बंद करने से पुरानी हाजिरी नहीं बदलती। नई उपस्थिति अलग से दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "मामले के कालक्रम में दिनांकित प्रविष्टि जोड़ें।",
     "valid": true
   },
@@ -57869,6 +58281,18 @@
   },
   {
     "text": "मिनीबस",
+    "valid": true
+  },
+  {
+    "text": "मिल गया",
+    "valid": true
+  },
+  {
+    "text": "मिल गया के रूप में मामला बंद करें",
+    "valid": true
+  },
+  {
+    "text": "मिल गया दर्ज करें",
     "valid": true
   },
   {
@@ -58301,6 +58725,10 @@
   },
   {
     "text": "मैं इस प्रवेश पूछताछ के बारे में {institution} द्वारा मुझसे संपर्क किए जाने की सहमति देता/देती हूँ।",
+    "valid": true
+  },
+  {
+    "text": "मैं पुष्टि करता हूं कि यह वास्तविक आपातकाल है।",
     "valid": true
   },
   {
@@ -59056,6 +59484,10 @@
     "valid": true
   },
   {
+    "text": "यह मामला वास्तविक कैंपस आपातकाल में बदलेगा। आपातकाल शीर्षक में किसी छात्र का नाम नहीं होगा।",
+    "valid": true
+  },
+  {
     "text": "यह मिलान खारिज करें?",
     "valid": true
   },
@@ -59464,6 +59896,14 @@
     "valid": true
   },
   {
+    "text": "यात्रा गतिविधि दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "यात्रा नहीं कर रहे",
+    "valid": true
+  },
+  {
     "text": "यात्रा पूर्ण करें",
     "valid": true
   },
@@ -59493,6 +59933,14 @@
   },
   {
     "text": "यात्रा भुगतान माफ़ करें",
+    "valid": true
+  },
+  {
+    "text": "यात्रा में लौटे",
+    "valid": true
+  },
+  {
+    "text": "यात्रा में शामिल होना, छोड़ना और लापता",
     "valid": true
   },
   {
@@ -59989,6 +60437,10 @@
   },
   {
     "text": "राष्ट्रीयता: {nationality}, {second}",
+    "valid": true
+  },
+  {
+    "text": "रास्ते में शामिल हुए",
     "valid": true
   },
   {
@@ -60604,6 +61056,22 @@
     "valid": true
   },
   {
+    "text": "लापता शिक्षार्थी कार्रवाई",
+    "valid": true
+  },
+  {
+    "text": "लापता शिक्षार्थी टाइमर सहेजा गया।",
+    "valid": true
+  },
+  {
+    "text": "लापता शिक्षार्थी मामला अद्यतन हुआ।",
+    "valid": true
+  },
+  {
+    "text": "लापता शिक्षार्थी मामले",
+    "valid": true
+  },
+  {
     "text": "लिंक",
     "valid": true
   },
@@ -60897,6 +61365,10 @@
   },
   {
     "text": "वयस्क भाई-बहन",
+    "valid": true
+  },
+  {
+    "text": "वयस्क शिक्षार्थी स्वयं जा रहे हैं",
     "valid": true
   },
   {
@@ -63640,11 +64112,19 @@
     "valid": true
   },
   {
+    "text": "सक्रिय आपातकाल से जोड़ें",
+    "valid": true
+  },
+  {
     "text": "सक्रिय कमरे चुनें।",
     "valid": true
   },
   {
     "text": "सक्रिय करें",
+    "valid": true
+  },
+  {
+    "text": "सक्रिय कैंपस आपातकाल से जुड़ा है।",
     "valid": true
   },
   {
@@ -63721,6 +64201,10 @@
   },
   {
     "text": "सत्यापन जारी है",
+    "valid": true
+  },
+  {
+    "text": "सत्यापन पिन",
     "valid": true
   },
   {
@@ -64321,6 +64805,18 @@
   },
   {
     "text": "समय सीमा पार",
+    "valid": true
+  },
+  {
+    "text": "समय सीमा पूरी हुई",
+    "valid": true
+  },
+  {
+    "text": "समय सीमा समाप्त हो गई है। नीचे दी गई सूची से यात्रा प्रमुख को तुरंत कॉल करें।",
+    "valid": true
+  },
+  {
+    "text": "समय सीमा समाप्त हो गई है। वास्तविक आपातकाल शुरू या लिंक करने की पुष्टि करें।",
     "valid": true
   },
   {
@@ -65324,6 +65820,10 @@
     "valid": true
   },
   {
+    "text": "साथ जाने वाले स्टाफ सदस्य",
+    "valid": true
+  },
+  {
     "text": "साप्ताहिक अवकाश",
     "valid": true
   },
@@ -66132,7 +66632,15 @@
     "valid": true
   },
   {
+    "text": "स्टाफ कॉल सूची",
+    "valid": true
+  },
+  {
     "text": "स्टाफ को परिचित",
+    "valid": true
+  },
+  {
+    "text": "स्टाफ द्वारा परिचित",
     "valid": true
   },
   {
@@ -67240,6 +67748,10 @@
     "valid": true
   },
   {
+    "text": "हाजिरी बिंदु",
+    "valid": true
+  },
+  {
     "text": "हाथ से दर्ज",
     "valid": true
   },
@@ -67625,6 +68137,10 @@
   },
   {
     "text": "அடையாள ஆவணம் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "அடையாள சரிபார்ப்பு முறை",
     "valid": true
   },
   {
@@ -69260,11 +69776,19 @@
     "valid": true
   },
   {
+    "text": "அழைத்துச் செல்லும் கடவுச்சொல்",
+    "valid": true
+  },
+  {
     "text": "அழைத்துச் செல்வதைச் சரிபார்",
     "valid": true
   },
   {
     "text": "அழைப்பு அனுப்பப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "அழைப்புப் பட்டியலிலிருந்து பயணத் தலைவர் மற்றும் வளாகத் தொடர்பை அழைக்கவும்.",
     "valid": true
   },
   {
@@ -69284,6 +69808,10 @@
     "valid": true
   },
   {
+    "text": "அவசர காலக்கெடு (நிமிடங்கள்)",
+    "valid": true
+  },
+  {
     "text": "அவசர நிகழ்வுகள், அறிவிப்புகள், கூடுமிட வருகை, ஒப்படைப்புகள் மற்றும் நெருக்கடி பதிவுகளைப் பார்க்கவும்.",
     "valid": true
   },
@@ -69293,6 +69821,26 @@
   },
   {
     "text": "அவசர நிகழ்வைத் தொடங்கு",
+    "valid": true
+  },
+  {
+    "text": "அவசர நிலை உயர்வை உறுதி செய்க",
+    "valid": true
+  },
+  {
+    "text": "அவசர நிலைக்கு ஒப்படை",
+    "valid": true
+  },
+  {
+    "text": "அவசர நிலைக்கு ஒப்படைக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "அவசர நிலையை உறுதி செய்",
+    "valid": true
+  },
+  {
+    "text": "அவசர நிலையைத் தொடங்கு",
     "valid": true
   },
   {
@@ -70628,7 +71176,15 @@
     "valid": true
   },
   {
+    "text": "இது உண்மையான அவசர நிலை என்பதை உறுதி செய்கிறேன்.",
+    "valid": true
+  },
+  {
     "text": "இது உண்மையான அவசரநிலையைத் தொடங்கும். இது பயிற்சி அல்ல என்பதை உறுதிப்படுத்தவும்.",
+    "valid": true
+  },
+  {
+    "text": "இது உண்மையான வளாக அவசர நிலையைத் தொடங்கும். தலைப்பில் மாணவரின் பெயர் இடம்பெறாது.",
     "valid": true
   },
   {
@@ -71425,6 +71981,10 @@
   },
   {
     "text": "இந்த மாணவருக்கு அங்கீகரிக்கப்பட்ட நபரைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த மாணவருக்கு அங்கீகரிக்கப்பட்ட நபர் இல்லை.",
     "valid": true
   },
   {
@@ -72480,6 +73040,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பதிப்பில் முந்தைய உறுதிப்படுத்தல் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பதில் ஏற்கெனவே சரிபார்க்கப்பட்டது.",
     "valid": true
   },
@@ -72569,6 +73133,10 @@
   },
   {
     "text": "இந்தப் பயணப் பதிப்பிற்கு வருகை சோதனைப் புள்ளிகள் இன்னும் திட்டமிடப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பயணப் பதிப்புக்கு நகர்வுகள் எதுவும் இல்லை.",
     "valid": true
   },
   {
@@ -74333,6 +74901,10 @@
   },
   {
     "text": "உடனடியாக",
+    "valid": true
+  },
+  {
+    "text": "உடன் செல்லும் பணியாளர்",
     "valid": true
   },
   {
@@ -76168,6 +76740,10 @@
     "valid": true
   },
   {
+    "text": "ஒப்படைக்கப்பட்டார்",
+    "valid": true
+  },
+  {
     "text": "ஒப்படைக்கும் முன் பேருந்து மற்றும் வாயில் ஊழியர்களை அழைக்கவும். அழைத்துச் செல்லும் உரிமையை நேரில் சரிபார்க்கவும்.",
     "valid": true
   },
@@ -76177,6 +76753,10 @@
   },
   {
     "text": "ஒப்படைப்பு",
+    "valid": true
+  },
+  {
+    "text": "ஒப்படைப்பு உரிமையைச் சரிபார்க்க இணைய இணைப்பு தேவை.",
     "valid": true
   },
   {
@@ -76237,6 +76817,10 @@
   },
   {
     "text": "ஒப்புக்கொள்",
+    "valid": true
+  },
+  {
+    "text": "ஒப்புக்கொள்ளப்பட்ட படிகள்",
     "valid": true
   },
   {
@@ -77156,6 +77740,10 @@
     "valid": true
   },
   {
+    "text": "கடைசியாக {point} இல் உறுதி செய்யப்பட்டது ({time})",
+    "valid": true
+  },
+  {
     "text": "கடைசியாக ஒத்திசைத்தது {time}",
     "valid": true
   },
@@ -77733,6 +78321,18 @@
   },
   {
     "text": "கண்டுபிடிக்கப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "கண்டுபிடிக்கப்பட்டதாக மூடு",
+    "valid": true
+  },
+  {
+    "text": "கண்டுபிடிக்கப்பட்டதாக வழக்கை மூடு",
+    "valid": true
+  },
+  {
+    "text": "கண்டுபிடிக்கப்பட்டார்",
     "valid": true
   },
   {
@@ -78420,6 +79020,14 @@
     "valid": true
   },
   {
+    "text": "காணாமல் போன மாணவர் நடவடிக்கை",
+    "valid": true
+  },
+  {
+    "text": "காணாமல் போன மாணவர் வழக்குகள்",
+    "valid": true
+  },
+  {
     "text": "காணாமல் போனது",
     "valid": true
   },
@@ -78700,6 +79308,22 @@
     "valid": true
   },
   {
+    "text": "காலக்கெடு சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "காலக்கெடு முடிந்தது",
+    "valid": true
+  },
+  {
+    "text": "காலக்கெடு முடிந்துவிட்டது. உண்மையான அவசர நிலையைத் தொடங்க அல்லது இணைக்க உறுதி செய்க.",
+    "valid": true
+  },
+  {
+    "text": "காலக்கெடு முடிந்துவிட்டது. கீழே உள்ள பயணத் தலைவரை உடனே அழைக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "காலங்கள் அமைக்கப்படவில்லை (தொடர்ச்சியான நாட்காட்டி).",
     "valid": true
   },
@@ -78920,6 +79544,14 @@
     "valid": true
   },
   {
+    "text": "குடும்ப அழைப்பு பொறுப்பு: {staff}",
+    "valid": true
+  },
+  {
+    "text": "குடும்ப அழைப்பு பொறுப்பை எடு",
+    "valid": true
+  },
+  {
     "text": "குடும்ப உறுப்பினர்",
     "valid": true
   },
@@ -79000,6 +79632,10 @@
     "valid": true
   },
   {
+    "text": "குடும்பத்திற்கு அழைத்ததாகப் பதிவு செய்",
+    "valid": true
+  },
+  {
     "text": "குடும்பத்திற்குக் காட்டு",
     "valid": true
   },
@@ -79009,6 +79645,10 @@
   },
   {
     "text": "குடும்பத்துடன் பகிர்",
+    "valid": true
+  },
+  {
+    "text": "குடும்பத்தை அழைக்க ஒரு பணியாளரை நியமிக்கவும்.",
     "valid": true
   },
   {
@@ -80564,6 +81204,10 @@
     "valid": true
   },
   {
+    "text": "சரிபார்ப்பு பின்",
+    "valid": true
+  },
+  {
     "text": "சரிபார்ப்பு முடிந்தது.",
     "valid": true
   },
@@ -81452,6 +82096,10 @@
     "valid": true
   },
   {
+    "text": "செயலில் உள்ள அவசர நிலையுடன் இணை",
+    "valid": true
+  },
+  {
     "text": "செயலில் உள்ள ஆசிரியர் வழிகாட்டியைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -81493,6 +82141,10 @@
   },
   {
     "text": "செயலில் உள்ள மூலதனக் கணக்கு, எ.கா. காப்பு நிதி.",
+    "valid": true
+  },
+  {
+    "text": "செயலில் உள்ள வளாக அவசர நிலையுடன் இணைக்கப்பட்டது.",
     "valid": true
   },
   {
@@ -84916,6 +85568,10 @@
     "valid": true
   },
   {
+    "text": "தொலைபேசி எண் இல்லை",
+    "valid": true
+  },
+  {
     "text": "தொலைபேசி எண் சரியான வடிவத்தில் இல்லை.",
     "valid": true
   },
@@ -84988,6 +85644,10 @@
     "valid": true
   },
   {
+    "text": "நகர்வு சாதனத்தில் சேமிக்கப்பட்டு ஒத்திசைவுக்கு காத்திருக்கிறது.",
+    "valid": true
+  },
+  {
     "text": "நகர்வு தேதி மற்றும் நேரம்",
     "valid": true
   },
@@ -84996,7 +85656,15 @@
     "valid": true
   },
   {
+    "text": "நகர்வு பதிவு செய்யப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "நகர்வு வகை",
+    "valid": true
+  },
+  {
+    "text": "நகர்வைப் பதிவு செய்",
     "valid": true
   },
   {
@@ -85825,6 +86493,10 @@
   },
   {
     "text": "நிராகரியுங்கள்",
+    "valid": true
+  },
+  {
+    "text": "நிர்ணயிக்கப்பட்ட நேரத்திற்குள் கிடைக்காவிட்டால் உறுதி செய்து அவசர நிலையைத் தொடங்கவும்.",
     "valid": true
   },
   {
@@ -87740,6 +88412,10 @@
     "valid": true
   },
   {
+    "text": "பணியாளர் அழைப்புப் பட்டியல்",
+    "valid": true
+  },
+  {
     "text": "பணியாளர் ஆர்டர்",
     "valid": true
   },
@@ -87901,6 +88577,10 @@
   },
   {
     "text": "பணியாளர்களுக்கு",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர்களுக்கு அறிமுகமானவர்",
     "valid": true
   },
   {
@@ -88264,6 +88944,10 @@
     "valid": true
   },
   {
+    "text": "பதிவு செய்யப்பட்ட பயண நகர்வுகள்",
+    "valid": true
+  },
+  {
     "text": "பதிவு செய்யப்பட்ட ரசீதுகள் இங்கே தோன்றும்.",
     "valid": true
   },
@@ -88472,6 +89156,10 @@
     "valid": true
   },
   {
+    "text": "பயண நகர்வைப் பதிவு செய்",
+    "valid": true
+  },
+  {
     "text": "பயண நிலை புதுப்பிக்கப்பட்டது",
     "valid": true
   },
@@ -88564,6 +89252,10 @@
     "valid": true
   },
   {
+    "text": "பயணத்திற்குத் திரும்பினார்",
+    "valid": true
+  },
+  {
     "text": "பயணத்தை உறுதிசெய்",
     "valid": true
   },
@@ -88641,6 +89333,10 @@
   },
   {
     "text": "பயணம் ரத்துசெய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பயணிக்கவில்லை",
     "valid": true
   },
   {
@@ -90316,6 +91012,10 @@
     "valid": true
   },
   {
+    "text": "புதுப்பிப்பு ஒத்திசைவுக்கு காத்திருக்கிறது.",
+    "valid": true
+  },
+  {
     "text": "புதுப்பிப்புகள்",
     "valid": true
   },
@@ -90641,6 +91341,10 @@
   },
   {
     "text": "பெற்றதை உறுதிப்படுத்து",
+    "valid": true
+  },
+  {
+    "text": "பெற்றுக்கொள்பவர்",
     "valid": true
   },
   {
@@ -91576,6 +92280,10 @@
     "valid": true
   },
   {
+    "text": "மருத்துவமனைக்கு அழைத்துச் செல்லப்பட்டார்",
+    "valid": true
+  },
+  {
     "text": "மருத்துவம்",
     "valid": true
   },
@@ -91745,6 +92453,10 @@
   },
   {
     "text": "மற்ற இணையதளங்களில் காட்டப்படாது.",
+    "valid": true
+  },
+  {
+    "text": "மற்ற குழுவைப் பாதுகாப்பாக வைத்து அருகிலுள்ள பகுதியை மீண்டும் சரிபார்க்கவும்.",
     "valid": true
   },
   {
@@ -91921,6 +92633,10 @@
   },
   {
     "text": "மாணவர் பேருந்துத் தலைவர்",
+    "valid": true
+  },
+  {
+    "text": "மாணவர் மற்றும் உடன் செல்லும் பணியாளரை மட்டும் பதிவு செய்க. மருத்துவ விவரங்களை உள்ளிட வேண்டாம்.",
     "valid": true
   },
   {
@@ -94528,6 +95244,10 @@
     "valid": true
   },
   {
+    "text": "வயது வந்த மாணவர் தாமாக வெளியேறுகிறார்",
+    "valid": true
+  },
+  {
     "text": "வயது வந்தவரைத் தேர்ந்தெடு",
     "valid": true
   },
@@ -94932,6 +95652,10 @@
     "valid": true
   },
   {
+    "text": "வருகைப் புள்ளி",
+    "valid": true
+  },
+  {
     "text": "வருகையாளர்",
     "valid": true
   },
@@ -95168,6 +95892,10 @@
     "valid": true
   },
   {
+    "text": "வளாக அவசர நிலை தொடங்கப்பட்டு இணைக்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "வளாக ஒப்பீடுகளில் முடிவெடுக்க",
     "valid": true
   },
@@ -95348,11 +96076,19 @@
     "valid": true
   },
   {
+    "text": "வழக்கு புதுப்பிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "வழக்கு பொறுப்பாளரைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
     "text": "வழக்கு பொறுப்பாளர்",
+    "valid": true
+  },
+  {
+    "text": "வழக்கை மூடுவது முந்தைய வருகைப் பதிவை மாற்றாது. புதிய வருகையைத் தனியாகப் பதிவு செய்க.",
     "valid": true
   },
   {
@@ -95713,6 +96449,14 @@
   },
   {
     "text": "வழிமுறைகளையும் காலக்கெடுவையும் காண உங்கள் பாடப்பகுதியிலிருந்து ஓர் ஒப்படைப்பைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "வழியில் சேர்தல், வெளியேறுதல் மற்றும் காணாமல் போனவர்",
+    "valid": true
+  },
+  {
+    "text": "வழியில் சேர்ந்தார்",
     "valid": true
   },
   {

@@ -230,24 +230,26 @@ async def build_view(auth: Authorized, trip: Trip, resource: Resource, active_st
         c.cleared_by_staff_profile_id for c in clearances_map.values()
     }
     names = await staff_names(auth, actor_ids)
-    from nexus.modules.m66 import journey_groups
+    from nexus.modules.m66 import journey_groups, movements
 
     assignments = await journey_groups.load_assignments(auth, trip)
+    trip_movements = await movements.load_movements(auth, trip)
     out_checkpoints = []
     for cp in checkpoints:
         cl = clearances_map.get(cp.id)
-        cp_cleared = is_cleared(roster, cp.id, marks_map, cl)
+        cp_roster = movements.expected_at_checkpoint(roster, checkpoints, trip_movements, cp, marks_map, cl)
+        cp_cleared = is_cleared(cp_roster, cp.id, marks_map, cl)
         cutoff = cl.cleared_at if cp_cleared and cl is not None else None
         assign_map, bus_counts, group_counts, unplaced_count = journey_groups.checkpoint_breakdowns(
             assignments if cp.kind not in STAY_KINDS else journey_groups.NO_ASSIGNMENTS,
-            roster,
+            cp_roster,
             marks_map,
             cp.id,
             cutoff,
         )
         states = [
             _person_state(p, marks_map.get((cp.id, p.kind, p.ref_id)), names, assign_map.get((p.kind, p.ref_id)))
-            for p in roster
+            for p in cp_roster
         ]
         confirmed = sum(1 for s in states if s.status == "present")
         out_checkpoints.append(
@@ -259,9 +261,9 @@ async def build_view(auth: Authorized, trip: Trip, resource: Resource, active_st
                 place=cp.place,
                 planned_at=cp.planned_at,
                 stay_night=cp.stay_night,
-                expected_count=len(roster),
+                expected_count=len(cp_roster),
                 confirmed_count=confirmed,
-                missing_count=len(roster) - confirmed,
+                missing_count=len(cp_roster) - confirmed,
                 people=states,
                 cleared=cp_cleared,
                 clearance=_clearance_summary(cl, names),

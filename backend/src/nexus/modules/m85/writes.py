@@ -6,7 +6,6 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING
 from uuid import UUID, uuid4
-from zoneinfo import ZoneInfo
 
 from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
@@ -17,12 +16,12 @@ from nexus.core.events import emit_event
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.ids import new_id
 from nexus.core.permissions import Authorized
-from nexus.modules.m01.models import Campus, Institution
+from nexus.modules.m01.models import Campus
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m07.models import NotificationTemplate
 from nexus.modules.m13.models import Learner
-from nexus.modules.m14.models import AuthorisedPickup, GuardianRelationship
-from nexus.modules.m47.service import conflict, forbidden
+from nexus.modules.m14 import collectors
+from nexus.modules.m47.service import conflict
 from nexus.modules.m60.models import VisitorPass
 from nexus.modules.m60.writes import _constraint_name, _seal
 from nexus.modules.m60.writes import invalid_field as invalid_field
@@ -353,41 +352,6 @@ async def muster(writer: Writer, data: MusterIn) -> tuple[MusterEntry, bool]:
     return row, created
 
 
-async def _check_collector(writer: Writer, data: ReunificationIn, person_id: str) -> None:
-    ctx = writer.auth.ctx
-    zone = await ctx.db.scalar(select(Institution.time_zone).order_by(Institution.id).limit(1))
-    if zone is None:
-        raise forbidden()
-    day = data.released_at.astimezone(ZoneInfo(zone)).date()
-    if data.collector_kind == "guardian":
-        allowed = await ctx.db.scalar(
-            select(GuardianRelationship.id)
-            .where(
-                GuardianRelationship.tenant_id == ctx.tenant.tenant_id,
-                GuardianRelationship.learner_person_id == person_id,
-                GuardianRelationship.guardian_person_id == data.collector_ref_id,
-                GuardianRelationship.pickup_right == "allowed",
-                GuardianRelationship.effective_from <= day,
-                (GuardianRelationship.effective_to.is_(None)) | (GuardianRelationship.effective_to >= day),
-            )
-            .limit(1)
-        )
-        if allowed is None:
-            raise invalid_field("collectorRefId")
-    elif data.collector_kind == "authorised_person":
-        allowed = await ctx.db.scalar(
-            select(AuthorisedPickup.id).where(
-                AuthorisedPickup.tenant_id == ctx.tenant.tenant_id,
-                AuthorisedPickup.id == data.collector_ref_id,
-                AuthorisedPickup.learner_person_id == person_id,
-                AuthorisedPickup.valid_from <= day,
-                (AuthorisedPickup.valid_to.is_(None)) | (AuthorisedPickup.valid_to >= day),
-            )
-        )
-        if allowed is None:
-            raise invalid_field("collectorRefId")
-
-
 async def reunify(writer: Writer, data: ReunificationIn) -> tuple[Reunification, bool]:
     existing = await _saved(writer, Reunification, data.client_id, data.device_id)
     if existing is not None:
@@ -397,10 +361,14 @@ async def reunify(writer: Writer, data: ReunificationIn) -> tuple[Reunification,
     existing = await _saved(writer, Reunification, data.client_id, data.device_id)
     if existing is not None:
         return existing, False
-    person = await ctx.db.scalar(select(Learner.person_id).where(Learner.id == data.learner_id))
-    if person is None:
-        raise invalid_field("learnerId")
-    await _check_collector(writer, data, person)
+    await collectors.verify_collector(
+        writer.auth,
+        learner_id=data.learner_id,
+        collector_kind=data.collector_kind,
+        collector_ref_id=data.collector_ref_id,
+        at=data.released_at,
+        campus_id=event.campus_id,
+    )
     if (
         await ctx.db.scalar(
             select(Reunification.id).where(

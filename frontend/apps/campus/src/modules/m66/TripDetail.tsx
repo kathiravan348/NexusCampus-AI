@@ -21,6 +21,7 @@ import { MedicalSummarySection } from "./MedicalSummarySection";
 import { RiskAssessmentsSection } from "./RiskAssessments";
 import { RollCallForm } from "./RollCallForm";
 import { TripGroups } from "./TripGroups";
+import { TripMovements } from "./TripMovements";
 import { TripStays } from "./TripStays";
 import { NewVersionDialog } from "./VersionDialogs";
 import { TripStatusActions } from "./TripStatusActions";
@@ -107,6 +108,8 @@ export function TripDetail({
       {canViewRisks && current?.overnight && <TripStays trip={trip} onNotice={onNotice} />}
 
       {canViewRisks && <JourneyCheckpointsSection tripId={trip.id} onNotice={onNotice} />}
+
+      {canViewRisks && <TripMovements trip={trip} onNotice={onNotice} />}
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
