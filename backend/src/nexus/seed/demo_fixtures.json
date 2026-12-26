@@ -60904,6 +60904,145 @@
         "decidedAt": "2026-11-04T06:00:00Z",
         "createdAt": "2026-11-03T07:00:00Z"
       }
+    ],
+    "cameraRecorders": [
+      {
+        "id": "crc-rv-north",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "name": "North building recorder",
+        "protocol": "onvif",
+        "accessSaved": false,
+        "active": true,
+        "createdAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "id": "crc-rv-south",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-south",
+        "name": "South building recorder",
+        "protocol": "onvif",
+        "accessSaved": false,
+        "active": true,
+        "createdAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "id": "crc-rv-bus",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "name": "School bus recorder",
+        "protocol": "rtsp",
+        "accessSaved": false,
+        "active": true,
+        "createdAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "id": "crc-ax-main",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "campusId": "cmp-ax-main",
+        "name": "Main building recorder",
+        "protocol": "onvif",
+        "accessSaved": false,
+        "active": true,
+        "createdAt": "2026-12-01T09:00:00Z"
+      }
+    ],
+    "cameras": [
+      {
+        "id": "cam-rv-gate",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "recorderId": "crc-rv-north",
+        "channel": 1,
+        "name": "Main gate",
+        "placeKind": "entrance",
+        "placeId": null,
+        "active": true,
+        "createdAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "id": "cam-rv-corridor",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "recorderId": "crc-rv-north",
+        "channel": 2,
+        "name": "Ground floor corridor",
+        "placeKind": "corridor",
+        "placeId": null,
+        "active": true,
+        "createdAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "id": "cam-rv-n101",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "recorderId": "crc-rv-north",
+        "channel": 3,
+        "name": "Room 101",
+        "placeKind": "classroom",
+        "placeId": "rom-rv-n1",
+        "active": true,
+        "createdAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "id": "cam-rv-yard-old",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "recorderId": "crc-rv-north",
+        "channel": 4,
+        "name": "Old yard camera",
+        "placeKind": "outdoor",
+        "placeId": null,
+        "active": false,
+        "createdAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "id": "cam-rv-south-gate",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-south",
+        "recorderId": "crc-rv-south",
+        "channel": 1,
+        "name": "South gate",
+        "placeKind": "entrance",
+        "placeId": null,
+        "active": true,
+        "createdAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "id": "cam-rv-bus",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "recorderId": "crc-rv-bus",
+        "channel": 1,
+        "name": "Bus door",
+        "placeKind": "vehicle",
+        "placeId": "m52vh-rv-bus",
+        "active": true,
+        "createdAt": "2026-12-01T09:00:00Z"
+      },
+      {
+        "id": "cam-ax-entrance",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "campusId": "cmp-ax-main",
+        "recorderId": "crc-ax-main",
+        "channel": 1,
+        "name": "Entrance",
+        "placeKind": "entrance",
+        "placeId": null,
+        "active": true,
+        "createdAt": "2026-12-01T09:00:00Z"
+      }
     ]
   }
 }

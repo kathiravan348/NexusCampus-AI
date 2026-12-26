@@ -1,0 +1,157 @@
+import type { Camera, CameraPlaces, CameraRecorder } from "@nexus/contracts";
+import { useText } from "@nexus/i18n";
+import { useCameraPlaces, useCameraRecorders, useCameras, useMe } from "@nexus/services";
+import { Badge, EmptyState } from "@nexus/ui-core";
+import { Forbidden } from "../../pages/Forbidden";
+import { TimeQueryState } from "../m49/StaffPicker";
+import { card, MoreRows, useFormats } from "../m80/shared";
+import { AddCamera, ChangeCamera, PLACE_KEY } from "./CameraForms";
+import { AddRecorder, ChangeRecorder } from "./RecorderForms";
+
+/**
+ * M92 recorders and cameras by place (NEX-866, D346, D347). No picture and no address is shown here. L0: where the
+ * cameras of a school are stays off the device.
+ */
+export function CamerasPage() {
+  const t = useText();
+  const me = useMe();
+  if (!me.data) return <TimeQueryState query={me} />;
+  const manage = me.data.permissions.includes("m92.cameras.manage");
+  if (!manage && !me.data.permissions.includes("m92.cameras.read")) return <Forbidden />;
+  return (
+    <div className="min-w-0 space-y-4">
+      <header className="space-y-1">
+        <h1 className="text-page-title font-semibold text-text-primary">{t("m92.nav.title")}</h1>
+        <p className="text-body text-text-secondary">{t("m92.page.intro")}</p>
+        <p className="text-body text-text-secondary">{t("m92.page.private")}</p>
+      </header>
+      <Recorders manage={manage} />
+    </div>
+  );
+}
+
+function Recorders({ manage }: { readonly manage: boolean }) {
+  const t = useText();
+  const recorders = useCameraRecorders();
+  const cameras = useCameras();
+  const places = useCameraPlaces();
+  const waiting = [recorders, cameras, places].find((query) => !query.data);
+  if (waiting || !recorders.data || !cameras.data || !places.data)
+    return <TimeQueryState query={waiting ?? recorders} />;
+  const rows = recorders.data.items;
+  const all = cameras.data.items;
+  const names = places.data;
+  return (
+    <section aria-labelledby="camera-recorders" className="space-y-4">
+      <h2 id="camera-recorders" className="text-section-title font-semibold">
+        {t("m92.recorder.list")}
+      </h2>
+      {manage && <AddRecorder campuses={names.campuses} />}
+      {rows.length === 0 ? (
+        <EmptyState title={t("m92.recorder.empty")} />
+      ) : (
+        <ul aria-labelledby="camera-recorders" className="space-y-3">
+          {rows.map((row) => (
+            <RecorderCard
+              key={row.id}
+              recorder={row}
+              cameras={all.filter((camera) => camera.recorderId === row.id)}
+              places={names}
+              manage={manage}
+            />
+          ))}
+        </ul>
+      )}
+      <MoreRows page={recorders.data} />
+      <MoreRows page={cameras.data} />
+    </section>
+  );
+}
+
+function State({ active }: { readonly active: boolean }) {
+  const t = useText();
+  return (
+    <Badge tone={active ? "success" : "neutral"}>
+      {t(active ? "m92.list.inUse" : "m92.list.off")}
+    </Badge>
+  );
+}
+
+function RecorderCard({
+  recorder,
+  cameras,
+  places,
+  manage,
+}: {
+  readonly recorder: CameraRecorder;
+  readonly cameras: readonly Camera[];
+  readonly places: CameraPlaces;
+  readonly manage: boolean;
+}) {
+  const t = useText();
+  const campus = places.campuses.find((row) => row.id === recorder.campusId);
+  return (
+    <li className={card}>
+      <div className="flex flex-wrap items-center gap-2">
+        <h3 className="font-semibold text-text-primary">{recorder.name}</h3>
+        <State active={recorder.active} />
+      </div>
+      {campus && <p className="text-body-sm text-text-secondary">{campus.name}</p>}
+      {manage && (
+        <p className="text-body-sm text-text-secondary">
+          {t(recorder.accessSaved ? "m92.recorder.saved" : "m92.recorder.missing")}
+        </p>
+      )}
+      {cameras.length === 0 ? (
+        <p>{t("m92.camera.empty")}</p>
+      ) : (
+        <ul
+          aria-label={t("m92.camera.listOf", { name: recorder.name })}
+          className="divide-y divide-border-default"
+        >
+          {cameras.map((camera) => (
+            <CameraRow key={camera.id} camera={camera} places={places} manage={manage} />
+          ))}
+        </ul>
+      )}
+      {manage && (
+        <div className="flex flex-wrap gap-2">
+          {recorder.active && <AddCamera recorder={recorder} places={places} />}
+          <ChangeRecorder recorder={recorder} />
+        </div>
+      )}
+    </li>
+  );
+}
+
+function CameraRow({
+  camera,
+  places,
+  manage,
+}: {
+  readonly camera: Camera;
+  readonly places: CameraPlaces;
+  readonly manage: boolean;
+}) {
+  const t = useText();
+  const { number } = useFormats();
+  const where =
+    places.rooms.find((room) => room.id === camera.placeId)?.name ??
+    places.vehicles.find((vehicle) => vehicle.id === camera.placeId)?.plate;
+  return (
+    <li className="space-y-1 py-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <h4 className="font-semibold text-text-primary">{camera.name}</h4>
+        <State active={camera.active} />
+      </div>
+      <p>{t(PLACE_KEY[camera.placeKind])}</p>
+      {where !== undefined && <p>{where}</p>}
+      <p className="text-body-sm text-text-secondary">
+        {t("m92.camera.channelNumber", { number: number(camera.channel) })}
+      </p>
+      {manage && <ChangeCamera camera={camera} />}
+    </li>
+  );
+}
+
+export default CamerasPage;

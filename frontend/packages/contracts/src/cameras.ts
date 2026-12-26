@@ -45,6 +45,8 @@ export const CameraRecorderSchema = z.strictObject({
   ...owned,
   name: NameSchema,
   protocol: z.enum(["onvif", "rtsp"]),
+  /** The address and the sign-in are saved. They are never in an answer. */
+  accessSaved: z.boolean(),
   active: z.boolean(),
   createdAt: UtcDateTimeSchema,
 });
@@ -68,6 +70,77 @@ export const CameraSchema = z
     { message: "placeId is set iff the place is a classroom or a vehicle", path: ["placeId"] },
   );
 export type Camera = z.infer<typeof CameraSchema>;
+
+/** Names for the list and the choices of the forms, at the places of the person who asks. */
+export const CameraPlacesSchema = z.strictObject({
+  campuses: z.array(z.strictObject({ id: IdSchema, name: NameSchema })),
+  /** `usable`: a camera may be added here. Rooms of the kind "other" and closed rooms are not. */
+  rooms: z.array(
+    z.strictObject({
+      id: IdSchema,
+      name: NameSchema,
+      institutionId: IdSchema,
+      campusId: IdSchema.nullable(),
+      usable: z.boolean(),
+    }),
+  ),
+  vehicles: z.array(z.strictObject({ id: IdSchema, plate: NameSchema, usable: z.boolean() })),
+});
+export type CameraPlaces = z.infer<typeof CameraPlacesSchema>;
+
+/** A plain private IPv4 address. A name could later lead elsewhere, and a public address is not the school's. */
+const OCTET = "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)";
+const PRIVATE_IPV4 = new RegExp(
+  `^(10\\.${OCTET}|172\\.(1[6-9]|2\\d|3[01])|192\\.168)\\.${OCTET}\\.${OCTET}$`,
+);
+
+export const RecorderAccessInputSchema = z.strictObject({
+  address: z.string().regex(PRIVATE_IPV4, { message: "Must be a private address" }),
+  port: z.int().min(1).max(65_535),
+  username: z.string().trim().min(1).max(100),
+  password: z.string().min(1).max(200),
+});
+export type RecorderAccessInput = z.infer<typeof RecorderAccessInputSchema>;
+
+const ShortNameSchema = NameSchema.max(100);
+export const CameraRecorderInputSchema = z.strictObject({
+  campusId: IdSchema,
+  name: ShortNameSchema,
+  protocol: CameraRecorderSchema.shape.protocol,
+  access: RecorderAccessInputSchema,
+});
+export type CameraRecorderInput = z.infer<typeof CameraRecorderInputSchema>;
+
+/** `access: null` keeps the saved address and sign-in. */
+export const CameraRecorderChangeInputSchema = z.strictObject({
+  name: ShortNameSchema,
+  active: z.boolean(),
+  access: RecorderAccessInputSchema.nullable(),
+});
+export type CameraRecorderChangeInput = z.infer<typeof CameraRecorderChangeInputSchema>;
+
+export const CameraInputSchema = z
+  .strictObject({
+    recorderId: IdSchema,
+    channel: z.int().min(1).max(512),
+    name: ShortNameSchema,
+    placeKind: CameraPlaceKindSchema,
+    placeId: IdSchema.nullable(),
+    /** The person who adds it says that it shows no private place (D347). */
+    noPrivateView: z.literal(true),
+  })
+  .refine(
+    (camera) => ["classroom", "vehicle"].includes(camera.placeKind) === (camera.placeId !== null),
+    { message: "placeId is set iff the place is a classroom or a vehicle", path: ["placeId"] },
+  );
+export type CameraInput = z.infer<typeof CameraInputSchema>;
+
+/** The place of a camera never changes: switch it off and add it again (D347). */
+export const CameraChangeInputSchema = z.strictObject({
+  name: ShortNameSchema,
+  active: z.boolean(),
+});
+export type CameraChangeInput = z.infer<typeof CameraChangeInputSchema>;
 
 /** One person who may watch: which cameras, on which days, at what hours. Ending it works at once. */
 export const CameraViewerSchema = z

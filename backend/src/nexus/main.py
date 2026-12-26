@@ -169,6 +169,7 @@ from nexus.modules.m89 import write_router as m89_writes
 from nexus.modules.m90 import router as m90
 from nexus.modules.m90 import write_router as m90_writes
 from nexus.modules.m91 import router as m91
+from nexus.modules.m92 import router as m92
 from nexus.settings import Settings, get_settings
 
 log = logging.getLogger("nexus")
@@ -338,6 +339,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(m80.router)
     app.include_router(m80_writes.router)
     app.include_router(m80_gateway.router)
+    app.include_router(m92.router)
     app.include_router(m81.router)
     app.include_router(m81_writes.router)
     app.include_router(m56.router)

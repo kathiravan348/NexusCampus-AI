@@ -76,6 +76,9 @@ STAGE7_TABLES: tuple[tuple[str, str], ...] = (
     ("esgFactors", "esg_emission_factors"),
     ("esgReports", "esg_carbon_reports"),
     ("esgReportDrafts", "esg_report_drafts"),
+    # M92 (0203), Stage 10
+    ("cameraRecorders", "camera_recorders"),
+    ("cameras", "cameras"),
 )
 STAGE7_TABLES_CHILD_FIRST: tuple[str, ...] = (
     # Never seeded, but they refer to seeded rows.

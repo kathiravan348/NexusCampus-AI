@@ -34,7 +34,7 @@ export interface OnlineWriteResult {
 const answers = new WeakMap<object, Map<string, { body: unknown; status: number }>>();
 
 /** A refused body: 422 with field paths only, as the server answers; never the values that were sent. */
-class BadBody extends Error {
+export class BadBody extends Error {
   constructor(readonly paths: readonly string[]) {
     super("Invalid body");
   }

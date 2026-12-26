@@ -189,6 +189,7 @@ import { m81Handlers } from "./m81";
 import { m81ReportHandlers } from "./m81-reports";
 import { m81WriteHandlers } from "./m81-writes";
 import { m82Handlers } from "./m82";
+import { m92Handlers } from "./m92";
 import { m69WriteHandlers } from "./m69-writes";
 import { m69MobilityWriteHandlers } from "./m69-mobility-writes";
 import { m69Handlers } from "./m69";
@@ -408,4 +409,5 @@ export const handlers: HttpHandler[] = [
   ...m81WriteHandlers,
   ...m81ReportHandlers,
   ...m82Handlers,
+  ...m92Handlers,
 ];

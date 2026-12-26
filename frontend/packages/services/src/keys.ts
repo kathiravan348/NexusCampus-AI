@@ -997,6 +997,11 @@ export const queryKeys = {
     enrolments: (s: KeyScope, filters: unknown) => scoped(s, "m79", "enrolments", filters),
     conflicts: (s: KeyScope, filters: unknown) => scoped(s, "m79", "conflicts", filters),
   },
+  m92: {
+    recorders: (s: KeyScope) => scoped(s, "m92", "recorders"),
+    cameras: (s: KeyScope) => scoped(s, "m92", "cameras"),
+    places: (s: KeyScope) => scoped(s, "m92", "places"),
+  },
   m80: {
     reader: (s: KeyScope, kind: string) => scoped(s, "m80", "reader", kind),
     devices: (s: KeyScope, filters: unknown) => scoped(s, "m80", "devices", filters),

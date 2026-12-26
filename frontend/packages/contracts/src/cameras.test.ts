@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  CameraInputSchema,
   CameraPlaceKindSchema,
   CameraRecorderSchema,
   CameraSchema,
   CameraViewerSchema,
   CameraViewingSchema,
   PRIVATE_PLACE_KINDS,
+  RecorderAccessInputSchema,
 } from "./cameras";
 
 const at = "2026-12-26T08:00:00Z";
@@ -14,6 +16,7 @@ const recorder = {
   ...owned,
   name: "Main building",
   protocol: "onvif",
+  accessSaved: true,
   active: true,
   createdAt: at,
 };
@@ -102,5 +105,42 @@ describe("M92 cameras", () => {
     expect(
       CameraViewingSchema.safeParse({ ...ended, endedAt: "2026-12-26T07:00:00Z" }).success,
     ).toBe(false);
+  });
+
+  it("reaches a recorder on the school network only", () => {
+    const access = { port: 554, username: "viewer", password: "x" };
+    const takes = (address: string) =>
+      RecorderAccessInputSchema.safeParse({ ...access, address }).success;
+    for (const own of ["10.0.0.1", "172.16.0.9", "172.31.255.254", "192.168.10.20"])
+      expect(takes(own), own).toBe(true);
+    for (const other of [
+      "8.8.8.8",
+      "127.0.0.1",
+      "169.254.169.254",
+      "172.32.0.1",
+      "192.168.1",
+      "192.168.1.256",
+      "192.168.01.1",
+      "nvr.local",
+      "http://10.0.0.1",
+      "10.0.0.1\n",
+      "",
+    ])
+      expect(takes(other), other).toBe(false);
+  });
+
+  it("asks whoever adds a camera about private places", () => {
+    const input = {
+      recorderId: "rec-1",
+      channel: 1,
+      name: "Front gate",
+      placeKind: "entrance",
+      placeId: null,
+      noPrivateView: true,
+    };
+    expect(CameraInputSchema.safeParse(input).success).toBe(true);
+    expect(CameraInputSchema.safeParse({ ...input, noPrivateView: false }).success).toBe(false);
+    expect(CameraInputSchema.safeParse({ ...input, placeKind: "toilet" }).success).toBe(false);
+    expect(CameraInputSchema.safeParse({ ...input, placeKind: "vehicle" }).success).toBe(false);
   });
 });
