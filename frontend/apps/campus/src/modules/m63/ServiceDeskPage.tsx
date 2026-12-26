@@ -2,6 +2,7 @@ import { getDirection, useText } from "@nexus/i18n";
 import { useMe, useServiceCatalogueItems, useServiceRequests, useServices } from "@nexus/services";
 import { Tabs } from "@nexus/ui-core";
 import { useState } from "react";
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { LastSynced } from "../../app/LastSynced";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
@@ -69,6 +70,7 @@ export function ServiceDeskPage() {
         )}
         <LastSynced updatedAt={requests.dataUpdatedAt} />
       </header>
+      <ModuleFigures moduleId="M63" />
       {canWrite && viewer && scope && (
         <RaiseRequestDialog
           key={viewerKey}

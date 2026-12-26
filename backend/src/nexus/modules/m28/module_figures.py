@@ -7,11 +7,12 @@ from nexus.core.permissions import Authorized
 from nexus.modules.m28.figures import block
 from nexus.modules.m28.home_parts import Dashboard
 from nexus.modules.m28.module_core import CORE
+from nexus.modules.m28.module_office import OFFICE
 from nexus.modules.m28.module_teaching import TEACHING
 from nexus.modules.m28.schemas import ModuleFiguresOut
 from nexus.modules.m28.viewer import viewer_of
 
-DASHBOARDS: dict[str, Dashboard] = {**CORE, **TEACHING}
+DASHBOARDS: dict[str, Dashboard] = {**CORE, **TEACHING, **OFFICE}
 NOTHING = Dashboard(())
 
 
