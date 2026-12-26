@@ -21,7 +21,6 @@
 | What | Before |
 |---|---|
 | The three or four figures each role should see first; until then the planner's choice (D342) | any time |
-| OK to add NEX-884: learner leave has no screen in the app | any time |
 | OK for the new camera module (M92) and its rights | NEX-865 |
 | A legal check of classroom viewing and of how long recordings are kept, for each country | NEX-868 |
 | Which open-source video server is shipped to show camera video in the browser | NEX-869 |
@@ -51,7 +50,7 @@
 | NEX-862 | Staff and office modules: HR, leave, payroll, stock, purchasing, service desk — **SP** | done | Claude | 851, 859 | M28-001 |
 | NEX-863 | Campus modules: transport, hostel, canteen, store, events, trips; health and safeguarding are left out | done | Claude | 851, 859 | M28-001 |
 | NEX-864 | Saved views and a weekly summary (M28) — **SP** | done | Claude | 853 | M28-002 |
-| NEX-884 | Learner leave screens (M17): a family asks, staff decide; the server has it, the app has no page — **SP** (found in NEX-857; OK of the Owner on 2026-12-26) | draft | — | 857 | M25-003 |
+| NEX-884 | Learner leave screens (M17): a family asks, staff decide; the server has it, the app has no page — **SP** (found in NEX-857; OK of the Owner on 2026-12-26) | in-progress | Claude | 857 | M25-003 |
 
 ## Cameras
 
