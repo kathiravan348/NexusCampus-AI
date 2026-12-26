@@ -187,7 +187,8 @@ def test_staff_lists_follow_the_place(client: TestClient, kc: FakeKeycloak, test
 
     # A learner who left the class is out of the reach of that class's reader, but not of the campus.
     ended = "UPDATE enrolments SET effective_from = :v, effective_to = :v, status = 'completed' WHERE learner_id = :l"
-    move(engine, ended, TODAY - timedelta(days=1), ids["a"])
+    # Two days: the reach of a class still counts days in UTC, so in India yesterday ends at 05:30 (NEX-885).
+    move(engine, ended, TODAY - timedelta(days=2), ids["a"])
     engine.dispose()
     assert seen("class")["concessions"] == 0 and seen("main")["concessions"] == 1
 
