@@ -32,7 +32,7 @@ its last stop after 11 minutes and then goes silent on purpose. Reload to start 
 - **Streets on the map.** Map data is downloaded per region by the person who runs the installation, so the demo draws the stops
   and the bus on an empty ground, or lists them.
 - **Real devices.** Readers and trackers are simulated; the steps for the real test are in
-  [STAGE-9-DEVICE-TEST.md](STAGE-9-DEVICE-TEST.md) (NEX-848 stays open).
+  [STAGE-9-DEVICE-TEST.md](STAGE-9-DEVICE-TEST.md) (NEX-883).
 - **Messages.** Families see them inside the demo only. No push, SMS or e-mail is sent.
 - Not built: warnings about speed and leaving the route, and a message to the office when a bus is late or silent. The office
   sees both on the live map.

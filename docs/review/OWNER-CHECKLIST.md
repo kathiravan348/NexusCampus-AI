@@ -6,7 +6,7 @@
 
 ## 1. Decide
 
-- [ ] What should change in Stage 9, after trying the [walkthrough](STAGE-9-WALKTHROUGH.md) (NEX-849).
+- [ ] What should change in Stage 9, after trying the [walkthrough](STAGE-9-WALKTHROUGH.md); each change becomes a new task (D339).
 - [ ] Whether bus positions and door events past their time are also deleted, not only hidden; how long gate restrictions are
       kept (M52, M80, M60).
 - [ ] When the staff lists of the remaining modules follow the campus ([security review](STAGE-9-SECURITY.md), part 4).
@@ -28,7 +28,7 @@
 ## 3. Check before real users
 
 - [ ] **Hindi and Tamil texts** by native speakers, all stages. Steps: [`TRANSLATIONS.md`](TRANSLATIONS.md).
-- [ ] **Real hardware:** attendance reader and bus tracker ([steps](STAGE-9-DEVICE-TEST.md), NEX-848), campus server, meter, and
+- [ ] **Real hardware:** attendance reader and bus tracker ([steps](STAGE-9-DEVICE-TEST.md), NEX-883), campus server, meter, and
       a store account for the apps. A map file for the region.
 - [ ] **Helm chart on a live cluster.** Lint, schema and rendering pass.
 - [ ] **Single sign-on demo tenant `ten-nb`** in a browser, with M51, M68, M71, M72 and M89, which only it enables.

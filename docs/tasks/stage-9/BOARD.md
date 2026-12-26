@@ -4,7 +4,7 @@
 > `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5). **SP** = security pass (D168).
 > Ideas are in [`ENHANCEMENTS.md`](../../ENHANCEMENTS.md), without the `ENH-` prefix here. Rules: [`STANDARDS.md`](../../STANDARDS.md).
 
-**Step:** Released 2026-12-26 (D338): [`STAGE-9-RELEASE.md`](../../review/STAGE-9-RELEASE.md). Still open for the Owner: review of the build (849) and real devices (848).
+**Step:** Released 2026-12-26 (D338): [`STAGE-9-RELEASE.md`](../../review/STAGE-9-RELEASE.md). All tasks are closed (D339). Moved on: the Owner's review of the build to the [checklist](../../review/OWNER-CHECKLIST.md), real devices to NEX-883.
 **Goal:** buses, gates, trips and devices work with the real learners of Stage 8, and every child is accounted for from home to school and back.
 **Builder:** Codex to NEX-845, then Claude, one task at a time (D332, D334) · **Tasks:** 32 (NEX-821–850, 875, 882), checked again when the stage opens
 
@@ -20,7 +20,7 @@
 
 | What | Before |
 |---|---|
-| A real attendance reader and a bus tracker to test with, and the GPS company's details if one is used | NEX-848 |
+| A real attendance reader and a bus tracker to test with, and the GPS company's details if one is used | NEX-883 |
 
 ## Bus attendance
 
@@ -79,8 +79,8 @@
 
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
-| NEX-848 | Test with a real reader and tracker: simulated devices done, waits for the Owner's devices (D335) | in-progress | Claude | 844, 847 | M80-001 |
-| NEX-849 | Owner review build: walkthrough and feedback (build ready, waits for the Owner) | in-progress | Claude | 845, 848 | — |
+| NEX-848 | Test of a reader and a tracker with simulated devices; real devices moved to NEX-883 (D339) | done | Claude | 844, 847 | M80-001 |
+| NEX-849 | Owner review build and walkthrough; the Owner's feedback stays on the checklist (D339) | done | Claude | 845, 848 | — |
 | NEX-882 | Transport, gate and trips follow the place of the right (M52, M60, M66) — **SP** | done | Claude | 847 | — |
 | NEX-850 | Harden and release: offline, languages, accessibility, security, install, upgrade, guides — **SP** | done | Claude | 847, 882 | — |
 

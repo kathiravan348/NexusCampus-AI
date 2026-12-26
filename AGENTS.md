@@ -9,7 +9,7 @@
 > Platform names come from `brand.config.ts` only. An institution's name, theme, fonts and texts are tenant data.
 
 ## 1. Current stage
-**None in build.** Stage 9 — Connected campus was released on 2026-12-26 (D338); NEX-848 and NEX-849 stay open for the Owner (`docs/tasks/stage-9/BOARD.md`). Next: Stage 10 (`docs/tasks/stage-10/BOARD.md`, D310), when the Owner says to start. Stages 1–9 are released; their contracts and screens change only through a task with the Owner's OK.
+**None in build.** Stage 9 — Connected campus was released on 2026-12-26 (D338) and has no open task; the test with real devices is NEX-883 in Stage 10 (D339). Next: Stage 10 (`docs/tasks/stage-10/BOARD.md`, D310), when the Owner says to start. Stages 1–9 are released; their contracts and screens change only through a task with the Owner's OK.
 Rules that stay in force: `docs/STANDARDS.md` (read the sections your task touches). Plan: `docs/PLAN.md`; modules:
 `docs/MODULES.md`. Never build a module or stage the Owner has not opened.
 v1 is archived at git tag `legacy-v1`: never read or copy it.

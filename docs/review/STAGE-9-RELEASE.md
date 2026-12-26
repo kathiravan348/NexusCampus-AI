@@ -36,9 +36,9 @@ The first run of the live screens opened no tab for one institution and still pa
 
 ## 3. For the Owner
 
-1. Try the review build and write down what should change (NEX-849).
+1. Try the review build and write down what should change; each change becomes a new task (D339).
 2. ~~Approve the release of Stage 9.~~ Approved 2026-12-26 (D338). The other items stay open.
-3. Choose a reader and a tracker, or a GPS company, for the real test (NEX-848, [STAGE-9-DEVICE-TEST.md](STAGE-9-DEVICE-TEST.md)).
+3. Choose a reader and a tracker, or a GPS company, for the real test (NEX-883, [STAGE-9-DEVICE-TEST.md](STAGE-9-DEVICE-TEST.md)).
 4. Decide whether hidden positions and door events are also deleted, and after how long.
 5. Decide when the remaining staff lists follow the campus. Recommended: before a customer with more than one campus uses them.
 6. Native check of the Hindi and Tamil texts ([TRANSLATIONS.md](TRANSLATIONS.md)).

@@ -6,7 +6,7 @@
 
 **Step:** list and order approved by the Owner on 2026-12-24 (D310). Starts after Stage 9 is released.
 **Goal:** each person opens the product and sees what needs doing, and the people chosen by the admin can view cameras safely.
-**Builder:** Claude, one task at a time (D237) · **Tasks:** 23 (NEX-851–873), checked again when the stage opens
+**Builder:** Claude, one task at a time (D237) · **Tasks:** 24 (NEX-851–873, 883), checked again when the stage opens
 
 ## How this stage works
 - Dashboards come first; cameras do not depend on them and can move earlier if the Owner wants.
@@ -25,6 +25,7 @@
 | A legal check of classroom viewing and of how long recordings are kept, for each country | NEX-868 |
 | Which open-source video server is shipped to show camera video in the browser | NEX-869 |
 | A real camera and recorder to test with | NEX-871 |
+| A real attendance reader, a bus tracker or GPS company, and a map file | NEX-883 |
 
 ## Dashboards
 
@@ -68,6 +69,12 @@
 | NEX-871 | Camera privacy and security check, with a real camera and recorder — **SP** | draft | — | 867, 870 | CAM-001, CAM-002, CAM-003 |
 | NEX-872 | Owner review build: walkthrough and feedback | draft | — | 851–871 | — |
 | NEX-873 | Harden and release: offline, languages, accessibility, security, install, upgrade, guides — **SP** | draft | — | 872 | — |
+
+## Moved from Stage 9
+
+| ID | Title | Status | Owner | Depends on | Ideas |
+|---|---|---|---|---|---|
+| NEX-883 | Test with a real reader and tracker (M80, M52), with the [steps](../../review/STAGE-9-DEVICE-TEST.md) and results table; starts when the Owner has the devices, any other task may go first (D339) — **SP** | draft | — | the Owner's devices | M80-001 |
 
 ## Not in this stage
 - Clip sharing with approval, anonymous alerts and the coverage test (CAM-005 to CAM-007); campus displays and bells; AI summaries.
