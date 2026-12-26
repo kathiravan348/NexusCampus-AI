@@ -79,7 +79,7 @@
 
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
-| NEX-848 | Test with a real reader and tracker | draft | — | 844, 847 | M80-001 |
+| NEX-848 | Test with a real reader and tracker: simulated devices done, waits for the Owner's devices (D335) | in-progress | Claude | 844, 847 | M80-001 |
 | NEX-849 | Owner review build: walkthrough and feedback | draft | — | 845, 848 | — |
 | NEX-850 | Harden and release: offline, languages, accessibility, security, install, upgrade, guides — **SP** | draft | — | 849 | — |
 
