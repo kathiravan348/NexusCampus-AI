@@ -3,7 +3,7 @@
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
-from typing import Any, cast
+from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
@@ -116,7 +116,7 @@ class Cancelled:
             return int(conn.execute(text("SELECT count(*) FROM trip_refunds")).scalar_one())
 
     def run(self, expected: int = 200) -> dict[str, Any]:
-        return cast(dict[str, Any], post(self.client, f"trips/{self.trip}/refunds", {}, expected))
+        return post(self.client, f"trips/{self.trip}/refunds", {}, expected)
 
 
 @pytest.fixture

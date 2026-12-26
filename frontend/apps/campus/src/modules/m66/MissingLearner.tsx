@@ -183,7 +183,7 @@ export function MissingLearner({
   return (
     <section
       aria-label={t("m66.missing.heading")}
-      className="space-y-3 rounded-md border border-danger-border bg-danger-bg p-3"
+      className="space-y-3 rounded-md border border-danger bg-danger-subtle p-3"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h5 className="font-medium text-danger-text">{t("m66.missing.heading")}</h5>
@@ -206,7 +206,7 @@ export function MissingLearner({
           return (
             <li
               key={c.id}
-              className="space-y-2 rounded-md border border-border-default bg-surface-primary p-3"
+              className="space-y-2 rounded-md border border-border-default bg-bg-surface p-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
@@ -337,7 +337,7 @@ export function MissingLearner({
       </ul>
 
       <div className="grid gap-3 md:grid-cols-2">
-        <div className="space-y-1 rounded-md border border-border-default bg-surface-primary p-2.5">
+        <div className="space-y-1 rounded-md border border-border-default bg-bg-surface p-2.5">
           <p className="font-medium text-text-primary">{t("m66.missing.stepsHeading")}</p>
           <ol className="list-inside list-decimal space-y-1 text-text-secondary">
             {movements.steps.map((step) => (
@@ -345,7 +345,7 @@ export function MissingLearner({
             ))}
           </ol>
         </div>
-        <div className="space-y-1 rounded-md border border-border-default bg-surface-primary p-2.5">
+        <div className="space-y-1 rounded-md border border-border-default bg-bg-surface p-2.5">
           <p className="font-medium text-text-primary">{t("m66.missing.callListHeading")}</p>
           <ul className="space-y-1 text-text-secondary">
             {movements.staffCallList.map((s) => (

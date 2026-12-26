@@ -17,7 +17,7 @@ from tests.db.m66 import trips_db as trips_db
 from tests.db.m66.test_trips_journey import iso, jpost
 from tests.fake_keycloak import FakeKeycloak
 
-Row = dict[str, object]
+Row = dict[str, Any]
 
 
 def _make_confirmed_trip(client: TestClient, ids: dict[str, str], *, departs: str, returns: str, db: Engine) -> str:
@@ -116,7 +116,7 @@ def test_long_journey_hired_papers_driving_rules_overlap_sealing_and_sheet(
         200,
     )
     assert tv["buses"][0]["readyForDeparture"] is True and tv["buses"][1]["readyForDeparture"] is False
-    no_vehicle = {"tripVersion": 1, "vehicleId": None, "stops": [], "drivers": []}
+    no_vehicle: Row = {"tripVersion": 1, "vehicleId": None, "stops": [], "drivers": []}
     tv = post(client, f"trips/{trip_id}/buses/{bus2_id}/travel", {**no_vehicle, "vehicleId": vehicle1}, 200)
     assert tv["allBusesReady"] is True
 

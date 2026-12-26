@@ -99,7 +99,7 @@ export function NightCheck({
         )}
       </div>
       {!night.canCheck && (
-        <p className="text-caption text-text-secondary">{t("m66.stays.noCheckRights")}</p>
+        <p className="text-body-sm text-text-secondary">{t("m66.stays.noCheckRights")}</p>
       )}
       {error && (
         <p role="alert" className="text-body-sm text-danger-text">
@@ -165,7 +165,7 @@ export function NightCheck({
               <ul className="space-y-2">
                 {places.map((place) => (
                   <li key={place.id} className="space-y-1 rounded border border-border-default p-2">
-                    <p className="text-caption font-medium text-text-secondary">{place.label}</p>
+                    <p className="text-body-sm font-medium text-text-secondary">{place.label}</p>
                     <ul className="space-y-1">
                       {place.people.map((state) => (
                         <li
