@@ -3,6 +3,7 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import { useIntegrationConnections, useMappingSets, useSyncJobs } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { ConnectorSetup } from "./ConnectorSetup";
 import { ConnectionActions, NewConnection } from "./ConnectionActions";
 import { card, KIND_KEY, MoreRows, useFormats } from "./shared";
 
@@ -90,6 +91,7 @@ function ConnectionCard({
           {t("m75.connection.since", { time: time(connection.connectedAt) })}
         </p>
       )}
+      <ConnectorSetup row={connection} />
       <ConnectionActions row={connection} />
       {jobs.length > 0 && (
         <>

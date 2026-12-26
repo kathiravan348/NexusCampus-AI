@@ -75,6 +75,7 @@ export {
   stripImageMetadata,
   type SignedUploadOptions,
 } from "./upload";
+export * from "./modules/connector-setup";
 export * from "./modules/gate-pickup";
 export * from "./modules/m01";
 export * from "./modules/m02";

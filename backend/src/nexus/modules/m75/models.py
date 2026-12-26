@@ -142,10 +142,14 @@ class Connection(Row, Base):
         sa.CheckConstraint(_ERROR.format("last_error_code"), name="last_error_code"),
         sa.CheckConstraint("(status = 'error') = (last_error_code IS NOT NULL)", name="error"),
         sa.CheckConstraint("(status IN ('connected', 'error')) = (connected_at IS NOT NULL)", name="connected"),
+        sa.CheckConstraint("silence_minutes BETWEEN 1 AND 525600", name="silence"),
         sa.Index("ix_integration_connections_created", "tenant_id", "created_at"),
     )
 
     kind: Mapped[str] = mapped_column(sa.String(24))
+    test_id: Mapped[str | None] = mapped_column(sa.String(128))
+    tested_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
+    silence_minutes: Mapped[int | None]
     provider_key: Mapped[str] = mapped_column(sa.String(32))
     name: Mapped[str] = mapped_column(sa.Text())
     external_tenant_id: Mapped[str | None] = mapped_column(sa.Text())
@@ -172,10 +176,12 @@ class SyncJob(Row, Base):
         sa.CheckConstraint("jsonb_typeof(counts) = 'object'", name="counts"),
         sa.CheckConstraint(_ERROR.format("error_code"), name="error_code"),
         sa.CheckConstraint("(status = 'failed') = (error_code IS NOT NULL)", name="failed"),
+        sa.UniqueConstraint("tenant_id", "retry_of", name="uq_sync_retry"),
         sa.Index("ix_integration_sync_jobs_created", "tenant_id", "connection_id", "created_at"),
     )
 
     connection_id: Mapped[str] = mapped_column(sa.String(128))
+    retry_of: Mapped[str | None] = mapped_column(sa.String(128))
     direction: Mapped[str] = mapped_column(sa.String(8))
     entity: Mapped[str] = mapped_column(sa.String(16))
     status: Mapped[str] = mapped_column(sa.String(16))

@@ -213,3 +213,5 @@ control schema gains a field about an institution's learners, families or staff 
 - M17 (NEX-805) · `AttendancePaperInput` asks for a register, card or shortage list; `AttendancePaper` returns sessions, names and marks without notes. See the [attendance API](guides/api/core/m17.md).
 
 - M60 (NEX-839) · `gate-pickup.ts` defines GatePickupRow, GateAttempt, GateRelease and GateReceipt. Only GateAttempt enters the outbox. See the [gate API](guides/api/campus-life/m60.md).
+
+- M75 (NEX-840) · `connector-setup.ts` defines ConnectorStatus and the probe, enable, monitor and retry commands. See the [integration API](guides/api/enterprise/m75.md).

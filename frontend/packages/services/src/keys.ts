@@ -949,6 +949,7 @@ export const queryKeys = {
     audience: (s: KeyScope) => scoped(s, "m74", "audience"),
   },
   m75: {
+    setup: (s: KeyScope, id: string) => scoped(s, "m75", "setup", id),
     connections: (s: KeyScope, filters: unknown) => scoped(s, "m75", "connections", filters),
     syncJobs: (s: KeyScope, filters: unknown) => scoped(s, "m75", "sync-jobs", filters),
     mappingSets: (s: KeyScope, filters: unknown) => scoped(s, "m75", "mapping-sets", filters),
