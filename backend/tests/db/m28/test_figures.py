@@ -7,7 +7,7 @@ from typing import Any
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, create_engine, text
 
-from nexus.modules.m28.figures import months_back
+from nexus.modules.m28.home_leader import months_back
 from tests.db.auth_fixtures import sign_in
 from tests.db.conftest import DbUrls
 from tests.db.first_year.school import School, provision, set_up

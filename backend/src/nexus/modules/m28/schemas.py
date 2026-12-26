@@ -111,6 +111,16 @@ class AttentionOut(Contract):
     generated_at: datetime
 
 
+FigureCode = Literal[
+    "attendance",
+    "feesMonth",
+    "feesOverdue",
+    "applications",
+    "lessonsToday",
+    "ownAttendance",
+    "toMark",
+    "assessmentsWeek",
+]
 FigureUnit = Literal["count", "percent", "minor_units", "days"]
 ModuleId = Annotated[str, StringConstraints(pattern=r"^[MP](0[1-9]|[1-9]\d)$")]
 
@@ -118,7 +128,7 @@ ModuleId = Annotated[str, StringConstraints(pattern=r"^[MP](0[1-9]|[1-9]\d)$")]
 class FigureOut(Contract):
     """One figure of a role's home (`contracts/src/figures.ts`): a sum or a share, never a person."""
 
-    code: Literal["attendance", "feesMonth", "feesOverdue", "applications"]
+    code: FigureCode
     module_id: ModuleId
     value: float | int
     unit: FigureUnit
@@ -135,7 +145,7 @@ class FigurePointOut(Contract):
 
 
 class FigureSeriesOut(Contract):
-    code: Literal["attendanceDays", "feesMonths"]
+    code: Literal["attendanceDays", "feesMonths", "ownAttendanceDays"]
     module_id: ModuleId
     unit: FigureUnit
     currency: str | None
@@ -143,7 +153,7 @@ class FigureSeriesOut(Contract):
 
 
 class FigureHomeOut(Contract):
-    home: Literal["leader"]
+    home: Literal["leader", "teacher"]
     figures: Annotated[list[FigureOut], Field(min_length=1, max_length=8)]
     series: Annotated[list[FigureSeriesOut], Field(max_length=4)]
 

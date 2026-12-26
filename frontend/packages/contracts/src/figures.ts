@@ -3,7 +3,7 @@ import { CurrencyCodeSchema, IsoDateSchema, ModuleIdSchema, UtcDateTimeSchema } 
 import { HomeCardSchema, KpiUnitSchema } from "./homes";
 
 /** Blocks of first figures, one for each kind of work (NEX-853, D342). */
-export const FiguresHomeSchema = z.enum(["leader"]);
+export const FiguresHomeSchema = z.enum(["leader", "teacher"]);
 export type FiguresHome = z.infer<typeof FiguresHomeSchema>;
 
 export const HomeFigureCodeSchema = z.enum([
@@ -11,10 +11,14 @@ export const HomeFigureCodeSchema = z.enum([
   "feesMonth",
   "feesOverdue",
   "applications",
+  "lessonsToday",
+  "ownAttendance",
+  "toMark",
+  "assessmentsWeek",
 ]);
 export type HomeFigureCode = z.infer<typeof HomeFigureCodeSchema>;
 
-export const FigureSeriesCodeSchema = z.enum(["attendanceDays", "feesMonths"]);
+export const FigureSeriesCodeSchema = z.enum(["attendanceDays", "feesMonths", "ownAttendanceDays"]);
 export type FigureSeriesCode = z.infer<typeof FigureSeriesCodeSchema>;
 
 const money = {

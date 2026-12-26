@@ -4084,6 +4084,10 @@
     "valid": true
   },
   {
+    "text": "Assessments due in the next 7 days",
+    "valid": true
+  },
+  {
     "text": "Asset",
     "valid": true
   },
@@ -4337,6 +4341,14 @@
   },
   {
     "text": "Attendance mark saved offline to sync later.",
+    "valid": true
+  },
+  {
+    "text": "Attendance of your classes",
+    "valid": true
+  },
+  {
+    "text": "Attendance of your classes on the last school days",
     "valid": true
   },
   {
@@ -16025,6 +16037,10 @@
   },
   {
     "text": "Lesson title",
+    "valid": true
+  },
+  {
+    "text": "Lessons today",
     "valid": true
   },
   {
@@ -33936,6 +33952,10 @@
     "valid": true
   },
   {
+    "text": "Work to mark",
+    "valid": true
+  },
+  {
     "text": "Worked: {duration}",
     "valid": true
   },
@@ -34485,6 +34505,10 @@
   },
   {
     "text": "Your submission",
+    "valid": true
+  },
+  {
+    "text": "Your teaching at a glance",
     "valid": true
   },
   {
@@ -39652,6 +39676,10 @@
     "valid": true
   },
   {
+    "text": "अगले 7 दिनों में होने वाले मूल्यांकन",
+    "valid": true
+  },
+  {
     "text": "अगले तय समय से रिपोर्ट फिर भेजी जाएगी।",
     "valid": true
   },
@@ -42212,6 +42240,10 @@
     "valid": true
   },
   {
+    "text": "आज के पाठ",
+    "valid": true
+  },
+  {
     "text": "आज के पिकअप बदलाव",
     "valid": true
   },
@@ -42496,11 +42528,19 @@
     "valid": true
   },
   {
+    "text": "आपका शिक्षण एक नज़र में",
+    "valid": true
+  },
+  {
     "text": "आपका संस्थान एक नज़र में",
     "valid": true
   },
   {
     "text": "आपका सारा डेटा आपके मूल क्षेत्र में रखा है।",
+    "valid": true
+  },
+  {
+    "text": "आपकी कक्षाओं की उपस्थिति",
     "valid": true
   },
   {
@@ -51128,6 +51168,10 @@
     "valid": true
   },
   {
+    "text": "जाँचने के लिए काम",
+    "valid": true
+  },
+  {
     "text": "जाँचा गया चिह्नित करें",
     "valid": true
   },
@@ -55933,6 +55977,10 @@
   },
   {
     "text": "पिछले स्कूल दिनों की उपस्थिति",
+    "valid": true
+  },
+  {
+    "text": "पिछले स्कूल दिनों में आपकी कक्षाओं की उपस्थिति",
     "valid": true
   },
   {
@@ -70988,6 +71036,10 @@
     "valid": true
   },
   {
+    "text": "அடுத்த 7 நாட்களில் உள்ள மதிப்பீடுகள்",
+    "valid": true
+  },
+  {
     "text": "அடுத்த ஆண்டின் தொடக்க இருப்புகள் இந்த மொத்தங்களிலிருந்து வேறுபடுகின்றன.",
     "valid": true
   },
@@ -77044,6 +77096,10 @@
     "valid": true
   },
   {
+    "text": "இன்றைய பாடவேளைகள்",
+    "valid": true
+  },
+  {
     "text": "இன்றைய வருகைப் பதிவு அமர்வுகள், நிலுவையிலுள்ள விடுப்புக் கோரிக்கைகள், புதிய செய்திகள் மற்றும் அறிவிப்புகளைப் பார்க்கவும்.",
     "valid": true
   },
@@ -77744,6 +77800,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் கற்பித்தல் ஒரு பார்வையில்",
+    "valid": true
+  },
+  {
     "text": "உங்கள் கவனம் தேவை",
     "valid": true
   },
@@ -78101,6 +78161,10 @@
   },
   {
     "text": "உங்கள் முன்னேற்றம்",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் வகுப்புகளின் வருகை",
     "valid": true
   },
   {
@@ -81013,6 +81077,10 @@
   },
   {
     "text": "கடந்த பள்ளி நாட்களின் வருகை",
+    "valid": true
+  },
+  {
+    "text": "கடந்த பள்ளி நாட்களில் உங்கள் வகுப்புகளின் வருகை",
     "valid": true
   },
   {
@@ -87825,6 +87893,10 @@
   },
   {
     "text": "திரண்ட தேய்மானம்",
+    "valid": true
+  },
+  {
+    "text": "திருத்த வேண்டியவை",
     "valid": true
   },
   {

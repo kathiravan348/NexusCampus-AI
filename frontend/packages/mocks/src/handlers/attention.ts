@@ -1,6 +1,12 @@
-import { AttentionSchema, type AttentionCode, type AttentionEntry } from "@nexus/contracts";
+import {
+  AttentionSchema,
+  type AttendanceSession,
+  type AttentionCode,
+  type AttentionEntry,
+} from "@nexus/contracts";
 import { entitled, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
+import { daysBefore } from "./figures-parts";
 import { visibleRequests } from "./m63";
 import { applicationsAt, classesAt, learnersAt, offeringsAt, sessionsAt } from "./places";
 import { get, ok } from "./route";
@@ -36,31 +42,32 @@ const rows = <T extends { tenantId: string }>({ viewer }: Ctx, items: readonly T
   ofTenant(items, viewer.tenantId);
 const mine = ({ staffIds }: Ctx, ids: readonly string[]) => ids.some((id) => staffIds.has(id));
 
-function registers(ctx: Ctx): Waiting[] {
-  const first = new Date(`${ctx.today}T00:00:00Z`);
-  first.setUTCDate(first.getUTCDate() - REGISTER_DAYS);
-  const from = first.toISOString().slice(0, 10);
-  const reach = sessionsAt(ctx.viewer, "m17.attendance.mark");
+/** Sessions these staff take themselves, of their timetable slots or of the classes they lead. */
+export function ownSessions(viewer: Viewer, staffIds: ReadonlySet<string>) {
   const slots = new Set(
-    rows(ctx, mockDb.timetableSlots)
-      .filter((row) => !mockDb.draftSlots.includes(row.id) && mine(ctx, row.staffProfileIds))
+    ofTenant(mockDb.timetableSlots, viewer.tenantId)
+      .filter((row) => !mockDb.draftSlots.includes(row.id))
+      .filter((row) => row.staffProfileIds.some((id) => staffIds.has(id)))
       .map((row) => row.id),
   );
   const homerooms = new Set(
-    rows(ctx, mockDb.classGroups)
-      .filter((row) => row.homeroomStaffProfileId && ctx.staffIds.has(row.homeroomStaffProfileId))
+    ofTenant(mockDb.classGroups, viewer.tenantId)
+      .filter((row) => row.homeroomStaffProfileId && staffIds.has(row.homeroomStaffProfileId))
       .map((row) => row.id),
   );
+  return (row: AttendanceSession) =>
+    (row.takenByStaffProfileId !== null && staffIds.has(row.takenByStaffProfileId)) ||
+    (row.timetableSlotId !== null && slots.has(row.timetableSlotId)) ||
+    (row.classGroupId !== null && homerooms.has(row.classGroupId));
+}
+
+function registers(ctx: Ctx): Waiting[] {
+  const from = daysBefore(ctx.today, REGISTER_DAYS);
+  const reach = sessionsAt(ctx.viewer, "m17.attendance.mark");
+  const own = ownSessions(ctx.viewer, ctx.staffIds);
   return rows(ctx, mockDb.attendanceSessions)
     .filter((row) => row.status === "open" && row.date >= from && row.date <= ctx.today)
-    .filter((row) => reach.has(row.id))
-    .filter(
-      (row) =>
-        ctx.leader ||
-        (row.takenByStaffProfileId !== null && ctx.staffIds.has(row.takenByStaffProfileId)) ||
-        (row.timetableSlotId !== null && slots.has(row.timetableSlotId)) ||
-        (row.classGroupId !== null && homerooms.has(row.classGroupId)),
-    )
+    .filter((row) => reach.has(row.id) && (ctx.leader || own(row)))
     .map((row) => ({ since: row.date, late: row.date < ctx.today }));
 }
 

@@ -10867,6 +10867,30 @@
     "message": "Totals so far",
     "description": "Heading above the older dashboard totals."
   },
+  "m28.figures.home.teacher": {
+    "message": "Your teaching at a glance",
+    "description": "Heading of the first figures on a teacher's home."
+  },
+  "m28.figures.name.lessonsToday": {
+    "message": "Lessons today",
+    "description": "Label of the number of the teacher's own lessons today."
+  },
+  "m28.figures.name.ownAttendance": {
+    "message": "Attendance of your classes",
+    "description": "Label of the share of learners who attended the teacher's own classes on the last school day."
+  },
+  "m28.figures.name.toMark": {
+    "message": "Work to mark",
+    "description": "Label of the number of submissions without feedback in the teacher's own courses."
+  },
+  "m28.figures.name.assessmentsWeek": {
+    "message": "Assessments due in the next 7 days",
+    "description": "Label of the number of the teacher's own assessments due soon."
+  },
+  "m28.figures.series.ownAttendanceDays": {
+    "message": "Attendance of your classes on the last school days",
+    "description": "Title of the attendance trend of the teacher's own classes."
+  },
   "m86.nav.title": {
     "message": "Year-end rollover",
     "description": "Navigation label for reviewing year-end rollover."
