@@ -36,7 +36,7 @@ Three roles: **planner** (plans, architecture, task files), **implementer** (bui
   `Security pass: Claude` also gets Claude's security pass before the merge (`CLAUDE.md`). Claude (or Codex as
   backup lead) reviews in full instead only when the peer is out of quota or at its reserve, the peer's checks were
   not green, the diff changes files outside the task's `Files`, or the Owner says so.
-- **D332 (Stage 9):** Codex plans, builds, self-reviews including security and merges locally. Run both full checks on main every five tasks and at stage close. The five-hour reserve is waived for this session.
+- **D334 (Stage 9, replaces D332):** Claude plans, builds, self-reviews including security and merges locally. Run both full checks on main every five tasks and at stage close.
 - **D237 (superseded for Stage 9, until the Owner says otherwise):** Claude plans, builds, self-reviews (security pass included) and merges, one
   task at a time. No Codex or Gemini work starts and the scheduled tick is paused.
 - **One planner at a time.** The planner checks the board index (`docs/tasks/BOARD.md`) first: if `Planning lock` names

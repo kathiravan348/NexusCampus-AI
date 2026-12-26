@@ -1,20 +1,27 @@
 """M52 writes with staff guard, idempotency and L3 device replay."""
 
-from collections.abc import AsyncIterator, Callable
-from contextlib import asynccontextmanager
-from hashlib import sha256
 from json import JSONDecodeError, loads
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Request, Response
-from sqlalchemy.exc import SQLAlchemyError
-from starlette.types import Message
 
-from nexus.core import idempotency
 from nexus.core.errors import ApiError
-from nexus.core.permissions import Authorized, guard_of, require
-from nexus.modules.m47.service import conflict, own_active_staff
-from nexus.modules.m52 import alerts, clearance, crew, daily, duties, leaders, pickup, service, transfer, trips, writes
+from nexus.core.permissions import Authorized, require
+from nexus.modules.m47.service import conflict
+from nexus.modules.m52 import (
+    alerts,
+    clearance,
+    crew,
+    daily,
+    duties,
+    leaders,
+    pickup,
+    position_sources,
+    transfer,
+    trips,
+    writes,
+)
+from nexus.modules.m52 import position_schemas as ps
 from nexus.modules.m52.models import RouteSuggestion, StopAssignment, TransportRoute, TransportTrip, Vehicle
 from nexus.modules.m52.schemas import (
     BoardingScanIn,
@@ -36,51 +43,11 @@ from nexus.modules.m52.schemas import (
     VehicleIn,
     VehicleOut,
 )
+from nexus.modules.m52.write_guard import Manager, Recorder, _claim, _guard
 from nexus.modules.m60.write_router import _parse
 from nexus.modules.m60.writes import invalid_field
 
 router = APIRouter(prefix="/api/v1", tags=["m52"])
-_HEADER = idempotency.HEADER.lower().encode()
-
-
-def _guard(permission: str) -> Callable[..., AsyncIterator[writes.Writer]]:
-    guard = require(permission, "M52")
-    transaction = asynccontextmanager(guard)
-
-    async def writer(request: Request) -> AsyncIterator[writes.Writer]:
-        headers = [(name, value) for name, value in request.scope["headers"] if name != _HEADER]
-        try:
-            async with transaction(Request({**request.scope, "headers": headers}, request.receive)) as auth:
-                staff_id = await own_active_staff(auth)
-                yield writes.Writer(auth, permission, staff_id)
-        except SQLAlchemyError:
-            raise ApiError(500, "internal", "Could not save the transport record.") from None
-
-    writer.__nexus_guard__ = guard_of(guard)  # type: ignore[attr-defined]
-    return writer
-
-
-Manager = Annotated[writes.Writer, Depends(_guard(service.MANAGE), scope="function")]
-Recorder = Annotated[writes.Writer, Depends(_guard(service.RECORD), scope="function")]
-
-
-async def _claim(writer: writes.Writer, request: Request) -> None:
-    raw_key = request.headers.get(idempotency.HEADER, "").strip()
-    if not raw_key:
-        raise invalid_field("Idempotency-Key")
-    idempotency.check_key(raw_key)
-    ctx = writer.auth.ctx
-    scope = ("M52", ctx.tenant.tenant_id, ctx.user_id, request.method, request.url.path, raw_key)
-    key = sha256(repr(scope).encode()).hexdigest()
-    headers = [(name, value) for name, value in request.scope["headers"] if name != _HEADER]
-    headers.append((_HEADER, key.encode()))
-    body = await request.body()
-
-    async def receive() -> Message:
-        return {"type": "http.request", "body": body}
-
-    scoped = Request({**request.scope, "headers": headers}, receive)
-    await idempotency.claim(ctx.db, scoped, ctx.tenant.tenant_id, ctx.user_id, module="M52")
 
 
 @router.post("/transport-trips", status_code=201)
@@ -276,3 +243,28 @@ async def confirm_transfer(
     writer: Annotated[writes.Writer, Depends(_guard(duties.TAKE), scope="function")], request: Request
 ) -> transfer.Manifest:
     return await transfer.confirm(writer, _parse(transfer.Confirm, await request.body()))
+
+
+@router.post("/position-sources")
+async def sources(writer: Manager, request: Request) -> ps.Status:
+    await _claim(writer, request)
+    return await position_sources.configure(writer, _parse(ps.Settings, await request.body()))
+
+
+@router.post("/position-certificates")
+async def credential(writer: Manager, request: Request) -> ps.Status:
+    await _claim(writer, request)
+    return await position_sources.configure(writer, _parse(ps.Registration, await request.body()))
+
+
+@router.post("/position-expiry")
+async def expiry(writer: Manager, request: Request) -> ps.Status:
+    await _claim(writer, request)
+    return await position_sources.configure(writer, _parse(ps.Expiry, await request.body()))
+
+
+@router.post("/position-phones")
+async def position(
+    writer: Annotated[writes.Writer, Depends(_guard(duties.TAKE), scope="function")], request: Request
+) -> ps.Receipt:
+    return await position_sources.phone(writer, _parse(ps.Sample, await request.body()))

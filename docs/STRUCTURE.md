@@ -196,3 +196,5 @@ NEX-843 — M80 reader_duties.py, duty_models.py and duty_schemas.py use migrati
 NEX-844 — M80 reader_trial.py and ReaderTrial.tsx compare seven days of reader scans against M17 daily manual marks through reader-trial.ts.
 
 NEX-845 — M17 arrival_check.py compares roster evidence for RollCall, ArrivalCheck.tsx and rollLabels.ts, using arrival-check.ts in contracts, services and mocks.
+
+NEX-846 — M52 position_sources.py, position_tracker.py, position_retention.py, position_models.py and position_schemas.py use migration 0199; write_guard.py holds the shared M52 write guard. PositionSources.tsx, PositionExpiry.tsx and PhoneSharing.tsx use position-sources.ts in contracts, services and mocks.

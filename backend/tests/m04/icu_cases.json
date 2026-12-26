@@ -3660,6 +3660,10 @@
     "valid": true
   },
   {
+    "text": "Applies to new positions. Leave empty to set no end date.",
+    "valid": true
+  },
+  {
     "text": "Applies to this preview only until you save.",
     "valid": true
   },
@@ -4704,6 +4708,10 @@
     "valid": true
   },
   {
+    "text": "Backup source",
+    "valid": true
+  },
+  {
     "text": "Backups",
     "valid": true
   },
@@ -5197,6 +5205,14 @@
   },
   {
     "text": "Bus messages",
+    "valid": true
+  },
+  {
+    "text": "Bus position",
+    "valid": true
+  },
+  {
+    "text": "Bus position: {plate}",
     "valid": true
   },
   {
@@ -5717,6 +5733,10 @@
   },
   {
     "text": "Certificate course",
+    "valid": true
+  },
+  {
+    "text": "Certificate of: {source}",
     "valid": true
   },
   {
@@ -6904,6 +6924,10 @@
     "valid": true
   },
   {
+    "text": "Choose two different sources.",
+    "valid": true
+  },
+  {
     "text": "Choose up to 20 outcomes.",
     "valid": true
   },
@@ -6921,6 +6945,10 @@
   },
   {
     "text": "Choose when the drive opens",
+    "valid": true
+  },
+  {
+    "text": "Choose where the position comes from while a trip is running. Nothing is recorded outside a trip.",
     "valid": true
   },
   {
@@ -8672,6 +8700,10 @@
     "valid": true
   },
   {
+    "text": "Cut off: {source}",
+    "valid": true
+  },
+  {
     "text": "DOI {doi}",
     "valid": true
   },
@@ -8861,6 +8893,14 @@
   },
   {
     "text": "Day span: {span}",
+    "valid": true
+  },
+  {
+    "text": "Days",
+    "valid": true
+  },
+  {
+    "text": "Days are counted from the time of this position. After that nobody sees it. A hidden position cannot be shown again.",
     "valid": true
   },
   {
@@ -9873,6 +9913,10 @@
   },
   {
     "text": "Driver {number}",
+    "valid": true
+  },
+  {
+    "text": "Driver's phone",
     "valid": true
   },
   {
@@ -12740,6 +12784,10 @@
     "valid": true
   },
   {
+    "text": "Fitted tracker",
+    "valid": true
+  },
+  {
     "text": "Fix each failing colour pair below or use a suggestion before saving.",
     "valid": true
   },
@@ -13125,6 +13173,18 @@
   },
   {
     "text": "GPA {scale, number} இல் {gpa}",
+    "valid": true
+  },
+  {
+    "text": "GPS company feed",
+    "valid": true
+  },
+  {
+    "text": "GPS कंपनी की फ़ीड",
+    "valid": true
+  },
+  {
+    "text": "GPS நிறுவனத் தரவு",
     "valid": true
   },
   {
@@ -14269,6 +14329,10 @@
   },
   {
     "text": "In use",
+    "valid": true
+  },
+  {
+    "text": "In use now:",
     "valid": true
   },
   {
@@ -16281,6 +16345,10 @@
   },
   {
     "text": "Main navigation",
+    "valid": true
+  },
+  {
+    "text": "Main source",
     "valid": true
   },
   {
@@ -18432,6 +18500,10 @@
     "valid": true
   },
   {
+    "text": "No backup",
+    "valid": true
+  },
+  {
     "text": "No backups yet.",
     "valid": true
   },
@@ -19368,6 +19440,10 @@
     "valid": true
   },
   {
+    "text": "No position from this phone yet. Trying again.",
+    "valid": true
+  },
+  {
     "text": "No positions recorded",
     "valid": true
   },
@@ -19437,6 +19513,10 @@
   },
   {
     "text": "No re-evaluation requests.",
+    "valid": true
+  },
+  {
+    "text": "No recent position",
     "valid": true
   },
   {
@@ -20100,6 +20180,14 @@
     "valid": true
   },
   {
+    "text": "Not registered. A GPS company feed needs a connector installed by your technical team, which gives you a certificate.",
+    "valid": true
+  },
+  {
+    "text": "Not registered. The installer gives you the tracker's certificate.",
+    "valid": true
+  },
+  {
     "text": "Not released",
     "valid": true
   },
@@ -20137,6 +20225,14 @@
   },
   {
     "text": "Not sent by the campus server yet.",
+    "valid": true
+  },
+  {
+    "text": "Not sent. Check that the date and time on this phone are set automatically.",
+    "valid": true
+  },
+  {
+    "text": "Not sent. Check the connection. Trying again.",
     "valid": true
   },
   {
@@ -21720,6 +21816,10 @@
     "valid": true
   },
   {
+    "text": "Paste the public certificate only. Never paste a private key.",
+    "valid": true
+  },
+  {
     "text": "Path advice",
     "valid": true
   },
@@ -22069,6 +22169,10 @@
   },
   {
     "text": "Phone number is not in a valid format.",
+    "valid": true
+  },
+  {
+    "text": "Phone of staff on the bus",
     "valid": true
   },
   {
@@ -22456,6 +22560,10 @@
     "valid": true
   },
   {
+    "text": "Position at {time}",
+    "valid": true
+  },
+  {
     "text": "Position closed.",
     "valid": true
   },
@@ -22477,6 +22585,14 @@
   },
   {
     "text": "Position saved.",
+    "valid": true
+  },
+  {
+    "text": "Position sent",
+    "valid": true
+  },
+  {
+    "text": "Position sources saved",
     "valid": true
   },
   {
@@ -24272,11 +24388,19 @@
     "valid": true
   },
   {
+    "text": "Register: {source}",
+    "valid": true
+  },
+  {
     "text": "Registered",
     "valid": true
   },
   {
     "text": "Registered CSV and Excel import jobs will appear here.",
+    "valid": true
+  },
+  {
+    "text": "Registered. It can send positions during a trip.",
     "valid": true
   },
   {
@@ -27244,6 +27368,10 @@
     "valid": true
   },
   {
+    "text": "Set how long to show",
+    "valid": true
+  },
+  {
     "text": "Set own notification preferences",
     "valid": true
   },
@@ -27316,6 +27444,10 @@
     "valid": true
   },
   {
+    "text": "Share the bus position",
+    "valid": true
+  },
+  {
     "text": "Share this dashboard",
     "valid": true
   },
@@ -27357,6 +27489,22 @@
   },
   {
     "text": "Sharing allowed",
+    "valid": true
+  },
+  {
+    "text": "Sharing stopped",
+    "valid": true
+  },
+  {
+    "text": "Sharing stopped. Allow location for this site in the browser, then start again.",
+    "valid": true
+  },
+  {
+    "text": "Sharing stopped. The trip ended or you are no longer assigned to it.",
+    "valid": true
+  },
+  {
+    "text": "Sharing this phone's position",
     "valid": true
   },
   {
@@ -27481,6 +27629,10 @@
   },
   {
     "text": "Show overdue",
+    "valid": true
+  },
+  {
+    "text": "Show positions for this many days (optional)",
     "valid": true
   },
   {
@@ -28160,6 +28312,14 @@
     "valid": true
   },
   {
+    "text": "Start sharing as driver: {route}",
+    "valid": true
+  },
+  {
+    "text": "Start sharing as staff: {route}",
+    "valid": true
+  },
+  {
     "text": "Start test",
     "valid": true
   },
@@ -28377,6 +28537,10 @@
   },
   {
     "text": "Stop place",
+    "valid": true
+  },
+  {
+    "text": "Stop sharing",
     "valid": true
   },
   {
@@ -30332,6 +30496,10 @@
     "valid": true
   },
   {
+    "text": "This device cannot give its position.",
+    "valid": true
+  },
+  {
     "text": "This device, offline changes and sync conflicts.",
     "valid": true
   },
@@ -30481,6 +30649,10 @@
   },
   {
     "text": "This is more than the plan total of {amount}.",
+    "valid": true
+  },
+  {
+    "text": "This is not one public certificate.",
     "valid": true
   },
   {
@@ -30645,6 +30817,10 @@
   },
   {
     "text": "This phone or email is on record. Choose the person above or confirm this is a different adult.",
+    "valid": true
+  },
+  {
+    "text": "This phone sends its position only while you share, during your trip, with this screen open.",
     "valid": true
   },
   {
@@ -31956,6 +32132,10 @@
     "valid": true
   },
   {
+    "text": "Use the backup after this many seconds of silence",
+    "valid": true
+  },
+  {
     "text": "Use the campus server's change",
     "valid": true
   },
@@ -32949,6 +33129,10 @@
   },
   {
     "text": "Waiting to sync",
+    "valid": true
+  },
+  {
+    "text": "Waiting. The main source is working.",
     "valid": true
   },
   {
@@ -38136,6 +38320,18 @@
     "valid": true
   },
   {
+    "text": "{source} is not registered yet, so it cannot send positions.",
+    "valid": true
+  },
+  {
+    "text": "{source} अभी पंजीकृत नहीं है, इसलिए स्थिति नहीं भेज सकता।",
+    "valid": true
+  },
+  {
+    "text": "{source} இன்னும் பதிவு செய்யப்படவில்லை, எனவே இருப்பிடத்தை அனுப்ப முடியாது.",
+    "valid": true
+  },
+  {
     "text": "{staff} के लिए पहुँच स्वीकृत करें",
     "valid": true
   },
@@ -38272,6 +38468,10 @@
     "valid": true
   },
   {
+    "text": "{time} की स्थिति",
+    "valid": true
+  },
+  {
     "text": "{time} को अपडेट किया गया",
     "valid": true
   },
@@ -38385,6 +38585,10 @@
   },
   {
     "text": "{time} நிலவரப்படி",
+    "valid": true
+  },
+  {
+    "text": "{time} மணி இருப்பிடம்",
     "valid": true
   },
   {
@@ -40253,6 +40457,10 @@
   },
   {
     "text": "अभी उत्तर नहीं दिया गया",
+    "valid": true
+  },
+  {
+    "text": "अभी उपयोग में:",
     "valid": true
   },
   {
@@ -42824,6 +43032,10 @@
     "valid": true
   },
   {
+    "text": "इतने सेकंड तक स्थिति न मिलने पर बैकअप का उपयोग करें",
+    "valid": true
+  },
+  {
     "text": "इन तारीखों पर प्रभारी और कर्मचारी सक्रिय",
     "valid": true
   },
@@ -43361,6 +43573,14 @@
   },
   {
     "text": "इस फ़ैसले से खरीद आदेश नहीं बनता।",
+    "valid": true
+  },
+  {
+    "text": "इस फ़ोन की स्थिति साझा हो रही है",
+    "valid": true
+  },
+  {
+    "text": "इस फ़ोन से अभी स्थिति नहीं मिली। फिर कोशिश हो रही है।",
     "valid": true
   },
   {
@@ -46256,6 +46476,10 @@
     "valid": true
   },
   {
+    "text": "कर्मचारी के रूप में साझा करें: {route}",
+    "valid": true
+  },
+  {
     "text": "कर्मचारी चुनें",
     "valid": true
   },
@@ -47392,6 +47616,10 @@
     "valid": true
   },
   {
+    "text": "केवल सार्वजनिक प्रमाणपत्र चिपकाएँ। निजी कुंजी कभी न चिपकाएँ।",
+    "valid": true
+  },
+  {
     "text": "केवल सिंक किए गए रिकॉर्ड पर आधारित। हाज़िरी बदलने से पहले कर्मचारियों से अधूरी जानकारी की पुष्टि करें।",
     "valid": true
   },
@@ -47949,6 +48177,10 @@
   },
   {
     "text": "कोई बाहरी चैनल नहीं",
+    "valid": true
+  },
+  {
+    "text": "कोई बैकअप नहीं",
     "valid": true
   },
   {
@@ -49952,6 +50184,10 @@
     "valid": true
   },
   {
+    "text": "चुनें कि यात्रा के दौरान स्थिति कहाँ से आएगी। यात्रा के बाहर कुछ भी दर्ज नहीं होता।",
+    "valid": true
+  },
+  {
     "text": "चुनें…",
     "valid": true
   },
@@ -51552,7 +51788,15 @@
     "valid": true
   },
   {
+    "text": "ड्राइवर का फ़ोन",
+    "valid": true
+  },
+  {
     "text": "ड्राइवर का फोन (सुरक्षित)",
+    "valid": true
+  },
+  {
+    "text": "ड्राइवर के रूप में साझा करें: {route}",
     "valid": true
   },
   {
@@ -52188,6 +52432,10 @@
     "valid": true
   },
   {
+    "text": "दिखाने की अवधि तय करें",
+    "valid": true
+  },
+  {
     "text": "दिखाने के दिन",
     "valid": true
   },
@@ -52281,6 +52529,10 @@
   },
   {
     "text": "दिन",
+    "valid": true
+  },
+  {
+    "text": "दिन इस स्थिति के समय से गिने जाते हैं। उसके बाद यह किसी को नहीं दिखती। छिपी स्थिति फिर नहीं दिखाई जा सकती।",
     "valid": true
   },
   {
@@ -52636,6 +52888,10 @@
     "valid": true
   },
   {
+    "text": "दो अलग स्रोत चुनें।",
+    "valid": true
+  },
+  {
     "text": "दो अलग-अलग शैक्षणिक वर्ष चुनें।",
     "valid": true
   },
@@ -52777,6 +53033,10 @@
   },
   {
     "text": "नई स्थिति",
+    "valid": true
+  },
+  {
+    "text": "नई स्थितियों पर लागू। अंतिम तिथि न रखने के लिए खाली छोड़ें।",
     "valid": true
   },
   {
@@ -53009,6 +53269,14 @@
   },
   {
     "text": "नहीं भेजा गया",
+    "valid": true
+  },
+  {
+    "text": "नहीं भेजा गया। कनेक्शन जाँचें। फिर कोशिश हो रही है।",
+    "valid": true
+  },
+  {
+    "text": "नहीं भेजा गया। जाँचें कि फ़ोन की तारीख और समय अपने आप सेट होते हैं।",
     "valid": true
   },
   {
@@ -53761,6 +54029,22 @@
   },
   {
     "text": "पंजीकृत",
+    "valid": true
+  },
+  {
+    "text": "पंजीकृत करें: {source}",
+    "valid": true
+  },
+  {
+    "text": "पंजीकृत नहीं है। GPS कंपनी की फ़ीड के लिए आपकी तकनीकी टीम को कनेक्टर लगाना होगा, जिससे प्रमाणपत्र मिलता है।",
+    "valid": true
+  },
+  {
+    "text": "पंजीकृत नहीं है। ट्रैकर का प्रमाणपत्र उसे लगाने वाला देता है।",
+    "valid": true
+  },
+  {
+    "text": "पंजीकृत है। यात्रा के दौरान स्थिति भेज सकता है।",
     "valid": true
   },
   {
@@ -56132,6 +56416,10 @@
     "valid": true
   },
   {
+    "text": "प्रतीक्षा में। मुख्य स्रोत काम कर रहा है।",
+    "valid": true
+  },
+  {
     "text": "प्रतीक्षा सूची",
     "valid": true
   },
@@ -56401,6 +56689,10 @@
   },
   {
     "text": "प्रमाणपत्र वापस लें",
+    "valid": true
+  },
+  {
+    "text": "प्रमाणपत्र: {source}",
     "valid": true
   },
   {
@@ -57800,6 +58092,10 @@
     "valid": true
   },
   {
+    "text": "बंद करें: {source}",
+    "valid": true
+  },
+  {
     "text": "बंद किया गया",
     "valid": true
   },
@@ -58116,6 +58412,18 @@
     "valid": true
   },
   {
+    "text": "बस की स्थिति",
+    "valid": true
+  },
+  {
+    "text": "बस की स्थिति साझा करें",
+    "valid": true
+  },
+  {
+    "text": "बस की स्थिति: {plate}",
+    "valid": true
+  },
+  {
     "text": "बस खराब होने पर बदलाव",
     "valid": true
   },
@@ -58149,6 +58457,14 @@
   },
   {
     "text": "बस में चढ़े। स्कूल पहुँचने की पुष्टि करें।",
+    "valid": true
+  },
+  {
+    "text": "बस में मौजूद कर्मचारी का फ़ोन",
+    "valid": true
+  },
+  {
+    "text": "बस में लगा ट्रैकर",
     "valid": true
   },
   {
@@ -58553,6 +58869,10 @@
   },
   {
     "text": "बैकअप",
+    "valid": true
+  },
+  {
+    "text": "बैकअप स्रोत",
     "valid": true
   },
   {
@@ -60144,6 +60464,10 @@
     "valid": true
   },
   {
+    "text": "मुख्य स्रोत",
+    "valid": true
+  },
+  {
     "text": "मुद्रा",
     "valid": true
   },
@@ -60720,6 +61044,10 @@
     "valid": true
   },
   {
+    "text": "यह एक सार्वजनिक प्रमाणपत्र नहीं है।",
+    "valid": true
+  },
+  {
     "text": "यह एक्सटेंशन अभी नहीं खोला जा सकता।",
     "valid": true
   },
@@ -60924,6 +61252,10 @@
     "valid": true
   },
   {
+    "text": "यह डिवाइस अपनी स्थिति नहीं दे सकता।",
+    "valid": true
+  },
+  {
     "text": "यह डिवाइस, ऑफ़लाइन बदलाव और सिंक टकराव।",
     "valid": true
   },
@@ -61101,6 +61433,10 @@
   },
   {
     "text": "यह फ़ोटो तैयार नहीं हो सकी।",
+    "valid": true
+  },
+  {
+    "text": "यह फ़ोन अपनी स्थिति तभी भेजता है जब आप साझा कर रहे हों, आपकी यात्रा चल रही हो और यह स्क्रीन खुली हो।",
     "valid": true
   },
   {
@@ -67652,6 +67988,22 @@
     "valid": true
   },
   {
+    "text": "साझा करना बंद करें",
+    "valid": true
+  },
+  {
+    "text": "साझा करना बंद हुआ",
+    "valid": true
+  },
+  {
+    "text": "साझा करना बंद हुआ। ब्राउज़र में इस साइट के लिए स्थान की अनुमति दें, फिर दोबारा शुरू करें।",
+    "valid": true
+  },
+  {
+    "text": "साझा करना बंद हुआ। यात्रा समाप्त हो गई या आप अब उसमें नियुक्त नहीं हैं।",
+    "valid": true
+  },
+  {
     "text": "साझा करने की अनुमति",
     "valid": true
   },
@@ -68920,6 +69272,10 @@
     "valid": true
   },
   {
+    "text": "स्थिति के स्रोत सहेजे गए",
+    "valid": true
+  },
+  {
     "text": "स्थिति चिह्नित करें",
     "valid": true
   },
@@ -68941,6 +69297,14 @@
   },
   {
     "text": "स्थिति बदलें",
+    "valid": true
+  },
+  {
+    "text": "स्थिति भेजी गई",
+    "valid": true
+  },
+  {
+    "text": "स्थितियाँ इतने दिनों तक दिखाएँ (वैकल्पिक)",
     "valid": true
   },
   {
@@ -69757,6 +70121,10 @@
   },
   {
     "text": "हाल की कार्रवाइयाँ",
+    "valid": true
+  },
+  {
+    "text": "हाल की कोई स्थिति नहीं",
     "valid": true
   },
   {
@@ -70649,6 +71017,14 @@
   },
   {
     "text": "அனுப்பப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "அனுப்பப்படவில்லை. இணைப்பைச் சரிபார்க்கவும். மீண்டும் முயல்கிறது.",
+    "valid": true
+  },
+  {
+    "text": "அனுப்பப்படவில்லை. தொலைபேசியின் தேதியும் நேரமும் தானாக அமைவதைச் சரிபார்க்கவும்.",
     "valid": true
   },
   {
@@ -73260,6 +73636,10 @@
     "valid": true
   },
   {
+    "text": "இது ஒரு பொதுச் சான்றிதழ் அல்ல.",
+    "valid": true
+  },
+  {
     "text": "இது ஒரு வரைவுப் பக்கத்தில் சேரும். யாராவது அதை வெளியிடும் வரை எதுவும் ஆன்லைனில் இருக்காது.",
     "valid": true
   },
@@ -73417,6 +73797,10 @@
   },
   {
     "text": "இதைப் பார்க்கவும்",
+    "valid": true
+  },
+  {
+    "text": "இத்தனை வினாடிகள் தரவு வராவிட்டால் மாற்று மூலத்தைப் பயன்படுத்து",
     "valid": true
   },
   {
@@ -73701,6 +74085,10 @@
   },
   {
     "text": "இந்த இரகசியக் குறியீட்டை இப்போதே நகலெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "இந்த இருப்பிடம் பதிவான நேரத்திலிருந்து நாட்கள் கணக்கிடப்படும். அதன் பிறகு யாருக்கும் தெரியாது. மறைந்ததை மீண்டும் காட்ட முடியாது.",
     "valid": true
   },
   {
@@ -74732,6 +75120,10 @@
     "valid": true
   },
   {
+    "text": "இந்தச் சாதனத்தால் இருப்பிடத்தைத் தர முடியாது.",
+    "valid": true
+  },
+  {
     "text": "இந்தச் சாதனத்தில் உள்ள அனைத்தும் அனுப்பப்பட்டன.",
     "valid": true
   },
@@ -75001,6 +75393,14 @@
   },
   {
     "text": "இந்தத் தொலைபேசி அல்லது மின்னஞ்சல் ஏற்கெனவே உள்ளது. மேலே நபரைத் தேர்ந்தெடுக்கவும் அல்லது இவர் வேறு நபர் என்பதை உறுதிப்படுத்தவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தொலைபேசியின் இருப்பிடம் பகிரப்படுகிறது",
+    "valid": true
+  },
+  {
+    "text": "இந்தத் தொலைபேசியிலிருந்து இன்னும் இருப்பிடம் இல்லை. மீண்டும் முயல்கிறது.",
     "valid": true
   },
   {
@@ -76016,6 +76416,10 @@
     "valid": true
   },
   {
+    "text": "இப்போது பயன்பாட்டில்:",
+    "valid": true
+  },
+  {
     "text": "இப்போது முடியாது — நிகழ்வு நிரம்பியிருக்கலாம் அல்லது பணப்பையில் இருப்பு போதாமல் இருக்கலாம்",
     "valid": true
   },
@@ -76144,6 +76548,10 @@
     "valid": true
   },
   {
+    "text": "இரண்டு வெவ்வேறு மூலங்களைத் தேர்வுசெய்யவும்.",
+    "valid": true
+  },
+  {
     "text": "இரத்து செய்",
     "valid": true
   },
@@ -76257,6 +76665,18 @@
   },
   {
     "text": "இருண்ட தீமுக்கு மாறு",
+    "valid": true
+  },
+  {
+    "text": "இருப்பிட மூலங்கள் சேமிக்கப்பட்டன",
+    "valid": true
+  },
+  {
+    "text": "இருப்பிடங்களை இத்தனை நாட்கள் காட்டு (விருப்பம்)",
+    "valid": true
+  },
+  {
+    "text": "இருப்பிடம் அனுப்பப்பட்டது",
     "valid": true
   },
   {
@@ -79724,6 +80144,14 @@
     "valid": true
   },
   {
+    "text": "ஓட்டுநராகப் பகிரத் தொடங்கு: {route}",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநரின் தொலைபேசி",
+    "valid": true
+  },
+  {
     "text": "ஓட்டுநரை ஒதுக்கு",
     "valid": true
   },
@@ -81316,6 +81744,10 @@
     "valid": true
   },
   {
+    "text": "காட்டும் காலத்தை அமை",
+    "valid": true
+  },
+  {
     "text": "காட்டுவதற்கு மதிப்பெண் அறிக்கைகள் இல்லை",
     "valid": true
   },
@@ -81385,6 +81817,10 @@
   },
   {
     "text": "காத்திருக்கிறது",
+    "valid": true
+  },
+  {
+    "text": "காத்திருக்கிறது. முதன்மை மூலம் வேலை செய்கிறது.",
     "valid": true
   },
   {
@@ -83396,6 +83832,10 @@
     "valid": true
   },
   {
+    "text": "சமீபத்திய இருப்பிடம் இல்லை",
+    "valid": true
+  },
+  {
     "text": "சமீபத்திய இல்லப் புள்ளிகள்",
     "valid": true
   },
@@ -83921,6 +84361,10 @@
   },
   {
     "text": "சான்றிதழ் வழங்கு",
+    "valid": true
+  },
+  {
+    "text": "சான்றிதழ்: {source}",
     "valid": true
   },
   {
@@ -87056,6 +87500,10 @@
     "valid": true
   },
   {
+    "text": "துண்டி: {source}",
+    "valid": true
+  },
+  {
     "text": "துண்டிக்கப்பட்டது",
     "valid": true
   },
@@ -88424,6 +88872,10 @@
     "valid": true
   },
   {
+    "text": "நாட்கள்",
+    "valid": true
+  },
+  {
     "text": "நாட்கள் கல்வி ஆண்டுக்குள் இருக்க வேண்டும்; எல்லாத் தேர்வுத் தாள்களையும் உள்ளடக்க வேண்டும்.",
     "valid": true
   },
@@ -89740,6 +90192,10 @@
     "valid": true
   },
   {
+    "text": "நீங்கள் பகிரும்போது, உங்கள் பயணத்தின் போது, இந்தத் திரை திறந்திருக்கும்போது மட்டுமே இந்தத் தொலைபேசி இருப்பிடத்தை அனுப்பும்.",
+    "valid": true
+  },
+  {
     "text": "நீங்கள் படிக்க அனுமதியுள்ள தரவின் அறிக்கைகள் மட்டுமே தெரியும்.",
     "valid": true
   },
@@ -90173,6 +90629,22 @@
   },
   {
     "text": "பகிர்",
+    "valid": true
+  },
+  {
+    "text": "பகிர்வதை நிறுத்து",
+    "valid": true
+  },
+  {
+    "text": "பகிர்வு நிறுத்தப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பகிர்வு நிறுத்தப்பட்டது. உலாவியில் இந்தத் தளத்திற்கு இருப்பிட அனுமதி அளித்து மீண்டும் தொடங்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "பகிர்வு நிறுத்தப்பட்டது. பயணம் முடிந்தது அல்லது நீங்கள் அதற்கு நியமிக்கப்படவில்லை.",
     "valid": true
   },
   {
@@ -90904,6 +91376,10 @@
     "valid": true
   },
   {
+    "text": "பணியாளராகப் பகிரத் தொடங்கு: {route}",
+    "valid": true
+  },
+  {
     "text": "பணியாளரின் உறுதிப்படுத்தலுக்கு அனுப்பப்பட்டது",
     "valid": true
   },
@@ -91436,6 +91912,10 @@
     "valid": true
   },
   {
+    "text": "பதிவு செய்: {source}",
+    "valid": true
+  },
+  {
     "text": "பதிவு செய்கிறது…",
     "valid": true
   },
@@ -91449,6 +91929,14 @@
   },
   {
     "text": "பதிவு செய்யப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "பதிவு செய்யப்படவில்லை. GPS நிறுவனத் தரவுக்கு உங்கள் தொழில்நுட்பக் குழு ஒரு இணைப்பியை நிறுவ வேண்டும்; அது சான்றிதழைத் தரும்.",
+    "valid": true
+  },
+  {
+    "text": "பதிவு செய்யப்படவில்லை. டிராக்கரைப் பொருத்துபவர் அதன் சான்றிதழைத் தருவார்.",
     "valid": true
   },
   {
@@ -91469,6 +91957,10 @@
   },
   {
     "text": "பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பதிவு செய்யப்பட்டது. பயணத்தின் போது இருப்பிடத்தை அனுப்பலாம்.",
     "valid": true
   },
   {
@@ -91785,6 +92277,10 @@
   },
   {
     "text": "பயணத்தின் தலைப்பை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "பயணத்தின் போது இருப்பிடம் எங்கிருந்து வர வேண்டும் என்பதைத் தேர்வுசெய்யவும். பயணம் இல்லாத நேரத்தில் எதுவும் பதிவாகாது.",
     "valid": true
   },
   {
@@ -93408,6 +93904,10 @@
     "valid": true
   },
   {
+    "text": "புதிய இருப்பிடங்களுக்குப் பொருந்தும். முடிவுத் தேதி வேண்டாமெனில் காலியாக விடவும்.",
+    "valid": true
+  },
+  {
     "text": "புதிய இறக்குமதி",
     "valid": true
   },
@@ -94024,11 +94524,19 @@
     "valid": true
   },
   {
+    "text": "பேருந்தில் உள்ள பணியாளரின் தொலைபேசி",
+    "valid": true
+  },
+  {
     "text": "பேருந்தில் ஏறினார்",
     "valid": true
   },
   {
     "text": "பேருந்தில் ஏறியுள்ளார். பள்ளிக்கு வந்ததைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "பேருந்தில் பொருத்திய டிராக்கர்",
     "valid": true
   },
   {
@@ -94049,6 +94557,18 @@
   },
   {
     "text": "பேருந்து அல்லது குழுவைக் காட்டு",
+    "valid": true
+  },
+  {
+    "text": "பேருந்து இருப்பிடத்தைப் பகிர்",
+    "valid": true
+  },
+  {
+    "text": "பேருந்து இருப்பிடம்",
+    "valid": true
+  },
+  {
+    "text": "பேருந்து இருப்பிடம்: {plate}",
     "valid": true
   },
   {
@@ -94145,6 +94665,10 @@
   },
   {
     "text": "பொதுச் சரிபார்ப்பில் இந்த ஆவணம் செல்லாததாகக் காட்டப்படும். ரத்து செய்ததை மாற்ற முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "பொதுச் சான்றிதழை மட்டும் ஒட்டவும். தனிப்பட்ட விசையை ஒருபோதும் ஒட்ட வேண்டாம்.",
     "valid": true
   },
   {
@@ -95656,6 +96180,10 @@
     "valid": true
   },
   {
+    "text": "மாற்று இல்லை",
+    "valid": true
+  },
+  {
     "text": "மாற்று உரை",
     "valid": true
   },
@@ -95669,6 +96197,10 @@
   },
   {
     "text": "மாற்று ஓட்டுநர்",
+    "valid": true
+  },
+  {
+    "text": "மாற்று மூலம்",
     "valid": true
   },
   {
@@ -96461,6 +96993,10 @@
   },
   {
     "text": "முதன்மை ஓட்டுநர்",
+    "valid": true
+  },
+  {
+    "text": "முதன்மை மூலம்",
     "valid": true
   },
   {

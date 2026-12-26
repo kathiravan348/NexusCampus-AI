@@ -13,6 +13,7 @@ import { FamilyMessages } from "./FamilyMessages";
 import { LeaderRoster } from "./LeaderRoster";
 import { DispatchInbox } from "./CrewChecklist";
 import { BusRoster } from "./BusRoster";
+import { PhoneSharing } from "./PhoneSharing";
 import { RoutesTab } from "./RoutesTab";
 import { SuggestionsTab } from "./SuggestionsTab";
 import { TripsTab } from "./TripsTab";
@@ -40,7 +41,13 @@ export function TransportPage() {
   const leader =
     permissions.includes("m52.leader.mark") &&
     me.data.roleProfiles.some((p) => p.kind === "learner" && p.status === "active");
-  if (!canRead) return leader ? <LeaderRoster /> : duty ? <BusRoster /> : <Forbidden />;
+  const dutyView = (
+    <div className="space-y-4">
+      <PhoneSharing />
+      <BusRoster />
+    </div>
+  );
+  if (!canRead) return leader ? <LeaderRoster /> : duty ? dutyView : <Forbidden />;
 
   const canReadLearners = permissions.includes("m13.learner.read");
   const items = [
@@ -57,7 +64,7 @@ export function TransportPage() {
   ];
   if (leader)
     items.push({ value: "leader", label: t("m52.leader.title"), content: <LeaderRoster /> });
-  if (duty) items.push({ value: "duty", label: t("m52.duty.mine"), content: <BusRoster /> });
+  if (duty) items.push({ value: "duty", label: t("m52.duty.mine"), content: dutyView });
   if (me.data.roleProfiles.some((p) => p.kind === "guardian" && p.status === "active"))
     items.push({ value: "messages", label: t("m52.family.title"), content: <FamilyMessages /> });
   if (!isCrew) {

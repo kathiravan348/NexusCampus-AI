@@ -121,6 +121,7 @@ import { dutyHandlers } from "./m52-duties";
 import { dailyTripsHandler } from "./m52-daily";
 import { m52TripStatusHandlers } from "./m52-trip-status";
 import { m52TripWriteHandlers } from "./m52-trip-writes";
+import { positionHandlers } from "./position-sources";
 import { m52Handlers } from "./m52";
 import { m53WriteHandlers } from "./m53-writes";
 import { m53BoarderWriteHandlers } from "./m53-boarder-writes";
@@ -326,6 +327,7 @@ export const handlers: HttpHandler[] = [
   dailyTripsHandler,
   ...m52TripStatusHandlers,
   ...m52TripWriteHandlers,
+  ...positionHandlers,
   ...m52Handlers,
   ...m53WriteHandlers,
   ...m53BoarderWriteHandlers,

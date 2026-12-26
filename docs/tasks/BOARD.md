@@ -3,9 +3,9 @@
 > Read this first, then the current stage's board, when there is one. Task IDs `NEX-###` are global and never reused.
 
 **Planning lock:** —
-**Next builder:** Codex (D332)
+**Next builder:** Claude (D334)
 **Current stage:** [9 — Connected campus](stage-9/BOARD.md)
-**Next free task ID:** NEX-882 · **Next decision:** D334
+**Next free task ID:** NEX-882 · **Next decision:** D335
 
 | Stage | Name | Tasks | Released |
 |---|---|---|---|

@@ -45506,5 +45506,185 @@
   "m17.arrival.absent": {
     "message": "Arrival recorded. Marked absent in class.",
     "description": "Arrival discrepancy check on the class roll — absent"
+  },
+  "m52.source.open": {
+    "message": "Bus position",
+    "description": "Button on a vehicle card: where this bus gets its position from"
+  },
+  "m52.source.title": {
+    "message": "Bus position: {plate}",
+    "description": "Dialog title; {plate} is the vehicle number plate"
+  },
+  "m52.source.help": {
+    "message": "Choose where the position comes from while a trip is running. Nothing is recorded outside a trip.",
+    "description": "Dialog help for bus position sources"
+  },
+  "m52.source.main": {
+    "message": "Main source",
+    "description": "Field: the first choice for bus positions"
+  },
+  "m52.source.backup": {
+    "message": "Backup source",
+    "description": "Field: used when the main source is silent"
+  },
+  "m52.source.none": {
+    "message": "No backup",
+    "description": "Option: no backup source"
+  },
+  "m52.source.name.tracker": {
+    "message": "Fitted tracker",
+    "description": "Bus position source: a tracker fitted to the bus"
+  },
+  "m52.source.name.gps": {
+    "message": "GPS company feed",
+    "description": "Bus position source: a feed from a GPS company"
+  },
+  "m52.source.name.driver": {
+    "message": "Driver's phone",
+    "description": "Bus position source: the phone of the driver"
+  },
+  "m52.source.name.staff": {
+    "message": "Phone of staff on the bus",
+    "description": "Bus position source: the phone of the attendance taker on the bus"
+  },
+  "m52.source.now": {
+    "message": "In use now:",
+    "description": "Label before the source that is sending positions now"
+  },
+  "m52.source.silent": {
+    "message": "No recent position",
+    "description": "Shown when no source has sent a bus position recently"
+  },
+  "m52.source.silence": {
+    "message": "Use the backup after this many seconds of silence",
+    "description": "Field: seconds without a position before the backup is used, 30 to 3600"
+  },
+  "m52.source.days": {
+    "message": "Show positions for this many days (optional)",
+    "description": "Field: days before new bus positions are hidden"
+  },
+  "m52.source.daysHelp": {
+    "message": "Applies to new positions. Leave empty to set no end date.",
+    "description": "Help for the days field"
+  },
+  "m52.source.same": {
+    "message": "Choose two different sources.",
+    "description": "Error when main and backup source are the same"
+  },
+  "m52.source.saved": {
+    "message": "Position sources saved",
+    "description": "Status after saving bus position sources"
+  },
+  "m52.source.notReady": {
+    "message": "{source} is not registered yet, so it cannot send positions.",
+    "description": "Warning; {source} is the tracker or the GPS feed"
+  },
+  "m52.source.registered": {
+    "message": "Registered. It can send positions during a trip.",
+    "description": "Status of a registered tracker or GPS feed"
+  },
+  "m52.source.setup.tracker": {
+    "message": "Not registered. The installer gives you the tracker's certificate.",
+    "description": "How to register a fitted tracker"
+  },
+  "m52.source.setup.gps": {
+    "message": "Not registered. A GPS company feed needs a connector installed by your technical team, which gives you a certificate.",
+    "description": "How to register a GPS company feed; the connector is separate software"
+  },
+  "m52.source.certificate": {
+    "message": "Certificate of: {source}",
+    "description": "Field label; {source} is the tracker or the GPS feed"
+  },
+  "m52.source.certificateHelp": {
+    "message": "Paste the public certificate only. Never paste a private key.",
+    "description": "Help for the certificate field"
+  },
+  "m52.source.certificateInvalid": {
+    "message": "This is not one public certificate.",
+    "description": "Error when the pasted text is not a certificate"
+  },
+  "m52.source.register": {
+    "message": "Register: {source}",
+    "description": "Button; {source} is the tracker or the GPS feed"
+  },
+  "m52.source.end": {
+    "message": "Cut off: {source}",
+    "description": "Button that ends the certificate of a tracker or GPS feed"
+  },
+  "m52.expiry.open": {
+    "message": "Set how long to show",
+    "description": "Button next to one recorded bus position"
+  },
+  "m52.expiry.title": {
+    "message": "Position at {time}",
+    "description": "Dialog title; {time} is when the bus position was recorded"
+  },
+  "m52.expiry.help": {
+    "message": "Days are counted from the time of this position. After that nobody sees it. A hidden position cannot be shown again.",
+    "description": "Dialog help for one bus position"
+  },
+  "m52.expiry.days": {
+    "message": "Days",
+    "description": "Field: number of days one bus position stays visible"
+  },
+  "m52.phone.title": {
+    "message": "Share the bus position",
+    "description": "Heading on the driver and staff page"
+  },
+  "m52.phone.help": {
+    "message": "This phone sends its position only while you share, during your trip, with this screen open.",
+    "description": "Explains when the phone sends its position"
+  },
+  "m52.phone.start.driver": {
+    "message": "Start sharing as driver: {route}",
+    "description": "Button; {route} is the route name"
+  },
+  "m52.phone.start.staff": {
+    "message": "Start sharing as staff: {route}",
+    "description": "Button; {route} is the route name"
+  },
+  "m52.phone.stop": {
+    "message": "Stop sharing",
+    "description": "Button that stops sending the phone position"
+  },
+  "m52.phone.on": {
+    "message": "Sharing this phone's position",
+    "description": "Always visible while the phone sends its position"
+  },
+  "m52.phone.standby": {
+    "message": "Waiting. The main source is working.",
+    "description": "The phone is a backup and sends nothing now"
+  },
+  "m52.phone.sent": {
+    "message": "Position sent",
+    "description": "Status after a position was sent"
+  },
+  "m52.phone.stopped": {
+    "message": "Sharing stopped",
+    "description": "Status after the person stopped sharing"
+  },
+  "m52.phone.ended": {
+    "message": "Sharing stopped. The trip ended or you are no longer assigned to it.",
+    "description": "Status when sharing stops by itself"
+  },
+  "m52.phone.denied": {
+    "message": "Sharing stopped. Allow location for this site in the browser, then start again.",
+    "description": "The browser refused access to the location"
+  },
+  "m52.phone.unsupported": {
+    "message": "This device cannot give its position.",
+    "description": "The browser has no location service"
+  },
+  "m52.phone.noFix": {
+    "message": "No position from this phone yet. Trying again.",
+    "description": "The phone could not find its position"
+  },
+  "m52.phone.clock": {
+    "message": "Not sent. Check that the date and time on this phone are set automatically.",
+    "description": "The phone clock is wrong"
+  },
+  "m52.phone.failed": {
+    "message": "Not sent. Check the connection. Trying again.",
+    "description": "The position could not be sent"
   }
 }

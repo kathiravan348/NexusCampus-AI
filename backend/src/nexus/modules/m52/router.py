@@ -10,7 +10,19 @@ from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m47.service import not_found, read_page
 from nexus.modules.m52 import alerts as delay_alerts
-from nexus.modules.m52 import clearance, crew, duties, family, leaders, pickup, service, transfer
+from nexus.modules.m52 import (
+    clearance,
+    crew,
+    duties,
+    family,
+    leaders,
+    pickup,
+    position_retention,
+    position_sources,
+    service,
+    transfer,
+)
+from nexus.modules.m52 import position_schemas as ps
 from nexus.modules.m52.models import (
     BoardingScan,
     DelayAlert,
@@ -105,7 +117,7 @@ async def positions(auth: Read, page: Paging, trip_id: str) -> Page[VehiclePosit
     await service.require_trip(auth, trip_id)
     stmt = (
         select(VehiclePosition)
-        .where(VehiclePosition.trip_id == trip_id)
+        .where(VehiclePosition.trip_id == trip_id, position_retention.visible())
         .order_by(VehiclePosition.at, VehiclePosition.vehicle_id)
     )
     return await read_page(auth, stmt, VehiclePositionOut, page)
@@ -265,3 +277,16 @@ async def transfer_list(
     auth: Annotated[Authorized, Depends(require(duties.TAKE, "M52", people_only=True), scope="function")], row_id: str
 ) -> transfer.Manifest:
     return await transfer.manifest(auth, row_id, False)
+
+
+@router.get("/position-sources/{vehicle_id}")
+async def sources(auth: StaffManage, vehicle_id: str) -> ps.Status:
+    return await position_sources.status(auth, vehicle_id)
+
+
+@router.get("/position-phones")
+async def phone_trips(
+    auth: Annotated[Authorized, Depends(require(duties.TAKE, "M52", people_only=True), scope="function")], page: Paging
+) -> Page[ps.Phone]:
+    items = await position_sources.phones(auth)
+    return Page.of(items[page.offset : page.offset + page.page_size], len(items), page)

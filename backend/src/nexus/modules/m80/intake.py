@@ -15,7 +15,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from nexus.core.ids import new_id
 from nexus.core.schemas import Contract
 from nexus.modules.m02.models import RoleProfile
-from nexus.modules.m52.models import TransportTrip, Vehicle, VehiclePosition
+from nexus.modules.m52 import position_retention as policy
+from nexus.modules.m52.models import TransportTrip, Vehicle
 from nexus.modules.m56.models import CampusCard
 from nexus.modules.m60.models import VisitorPass
 from nexus.modules.m80 import retention
@@ -135,11 +136,14 @@ async def events(db: AsyncSession, device: IotDevice, items: Sequence[EventIn], 
     return bad
 
 
-async def positions(db: AsyncSession, vehicle: Vehicle, items: Sequence[PositionIn], now: datetime) -> list[Refused]:
+async def positions(
+    db: AsyncSession, vehicle: Vehicle, items: Sequence[PositionIn], now: datetime, source: str = "tracker"
+) -> list[Refused]:
     """Only while the bus is on a trip. Anywhere else the place of a vehicle would tell where its driver is, so it is
     refused and never stored."""
     if not items:
         return []
+    rule = await policy.settings(db, vehicle.id)
     first = min(item.at for item in items)
     stmt = select(TransportTrip).where(TransportTrip.vehicle_id == vehicle.id, TransportTrip.started_at.is_not(None))
     ended = (TransportTrip.ended_at.is_(None)) | (TransportTrip.ended_at >= first)
@@ -159,14 +163,8 @@ async def positions(db: AsyncSession, vehicle: Vehicle, items: Sequence[Position
         if trip is None or not in_time(item.at, now):
             bad.append(Refused(kind="position", index=index, reason="time" if trip else "trip"))
             continue
-        row = insert(VehiclePosition).values(
-            tenant_id=vehicle.tenant_id,
-            trip_id=trip.id,
-            vehicle_id=vehicle.id,
-            at=min(item.at, now),
-            latitude=item.latitude,
-            longitude=item.longitude,
-            speed_kph=item.speed_kph,
-        )
-        await db.execute(row.on_conflict_do_nothing())
+        # A tracker's clock may run a little ahead: the position then counts as taken now, never later.
+        taken = item.model_copy(update={"at": min(item.at, now)})
+        if not await policy.store(db, trip, rule, source, taken, now):
+            bad.append(Refused(kind="position", index=index, reason="source"))
     return bad

@@ -4,9 +4,9 @@
 > `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5). **SP** = security pass (D168).
 > Ideas are in [`ENHANCEMENTS.md`](../../ENHANCEMENTS.md), without the `ENH-` prefix here. Rules: [`STANDARDS.md`](../../STANDARDS.md).
 
-**Step:** In build from 2026-12-25 (D310, D332).
+**Step:** In build from 2026-12-25 (D310, D332, D334).
 **Goal:** buses, gates, trips and devices work with the real learners of Stage 8, and every child is accounted for from home to school and back.
-**Builder:** Codex, one task at a time (D332) · **Tasks:** 31 (NEX-821–850, 875), checked again when the stage opens
+**Builder:** Codex to NEX-845, then Claude, one task at a time (D332, D334) · **Tasks:** 31 (NEX-821–850, 875), checked again when the stage opens
 
 ## How this stage works
 - A person releases a child, never a device. Scans, roll calls and handovers are only added, never changed.
@@ -71,7 +71,7 @@
 
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
-| NEX-846 | Bus position sources (M52, M80): tracker, GPS company, driver or staff phone, main and backup; changes D303 — **SP** | planned | → Codex | 822, 841 | M52-002 |
+| NEX-846 | Bus position sources (M52, M80): tracker, GPS company, driver or staff phone, main and backup; changes D303 — **SP** | ready-for-review | Claude | 822, 841 | M52-002 |
 | NEX-875 | Open-source map (D315) and stop locations (M52): staff set each stop on the map; stops saved at 0, 0 are listed and left out until set — **SP** | planned | → Codex | 821 | M52-014 |
 | NEX-847 | Live bus map (M52): arrival times, trip replay, delay and silent-tracker alerts; families see their own bus — **SP** | draft | — | 827, 846, 875 | M52-002, M52-003 |
 
