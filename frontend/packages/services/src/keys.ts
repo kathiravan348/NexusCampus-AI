@@ -693,6 +693,7 @@ export const queryKeys = {
       scoped(s, "m91", "portfolios", portfolioId, "exports"),
   },
   m60: {
+    pickups: (s: KeyScope) => scoped(s, "m60", "pickups"),
     visitorPasses: (s: KeyScope, filters: unknown) =>
       scoped(s, "m60", "visitor-passes", "list", filters),
     visitorPass: (s: KeyScope, passId: string | null) =>

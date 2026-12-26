@@ -211,3 +211,5 @@ control schema gains a field about an institution's learners, families or staff 
 
 - M17 (NEX-804) · `AttendanceSessionInput` opens a daily or timetable session, submit and lock return `AttendanceSession`. See the [attendance API](guides/api/core/m17.md).
 - M17 (NEX-805) · `AttendancePaperInput` asks for a register, card or shortage list; `AttendancePaper` returns sessions, names and marks without notes. See the [attendance API](guides/api/core/m17.md).
+
+- M60 (NEX-839) · `gate-pickup.ts` defines GatePickupRow, GateAttempt, GateRelease and GateReceipt. Only GateAttempt enters the outbox. See the [gate API](guides/api/campus-life/m60.md).

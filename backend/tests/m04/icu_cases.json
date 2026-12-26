@@ -3296,6 +3296,10 @@
     "valid": true
   },
   {
+    "text": "Already collected. Do not release again.",
+    "valid": true
+  },
+  {
     "text": "Already in that year",
     "valid": true
   },
@@ -3924,6 +3928,10 @@
     "valid": true
   },
   {
+    "text": "Arrived without a class attendance mark",
+    "valid": true
+  },
+  {
     "text": "Arrived {time}",
     "valid": true
   },
@@ -4236,6 +4244,10 @@
     "valid": true
   },
   {
+    "text": "Attempt saved. This does not release the learner.",
+    "valid": true
+  },
+  {
     "text": "Attempt {number}",
     "valid": true
   },
@@ -4453,6 +4465,10 @@
   },
   {
     "text": "Average {average} of {max, number}",
+    "valid": true
+  },
+  {
+    "text": "Awaiting check-in (arrival unconfirmed)",
     "valid": true
   },
   {
@@ -5864,6 +5880,10 @@
     "valid": true
   },
   {
+    "text": "Check gates again",
+    "valid": true
+  },
+  {
     "text": "Check identity and current permission before release. This card alone is insufficient.",
     "valid": true
   },
@@ -5905,6 +5925,10 @@
   },
   {
     "text": "Check the class",
+    "valid": true
+  },
+  {
+    "text": "Check the collector’s identity for {name}. Wait for confirmation before handover.",
     "valid": true
   },
   {
@@ -9088,6 +9112,10 @@
     "valid": true
   },
   {
+    "text": "Departure without an out-pass",
+    "valid": true
+  },
+  {
     "text": "Dependant",
     "valid": true
   },
@@ -9428,6 +9456,10 @@
     "valid": true
   },
   {
+    "text": "Document prepared",
+    "valid": true
+  },
+  {
     "text": "Document request",
     "valid": true
   },
@@ -9537,6 +9569,10 @@
   },
   {
     "text": "Download Excel",
+    "valid": true
+  },
+  {
+    "text": "Download register in Excel",
     "valid": true
   },
   {
@@ -12980,6 +13016,10 @@
     "valid": true
   },
   {
+    "text": "Gate pickup",
+    "valid": true
+  },
+  {
     "text": "Gate staff acknowledged",
     "valid": true
   },
@@ -13316,6 +13356,10 @@
     "valid": true
   },
   {
+    "text": "Guardian collecting",
+    "valid": true
+  },
+  {
     "text": "Guardian consent",
     "valid": true
   },
@@ -13429,6 +13473,10 @@
   },
   {
     "text": "Handle data requests",
+    "valid": true
+  },
+  {
+    "text": "Handover recorded here for {name}.",
     "valid": true
   },
   {
@@ -13760,6 +13808,10 @@
     "valid": true
   },
   {
+    "text": "Hold pickup. Check all gates again before proceeding.",
+    "valid": true
+  },
+  {
     "text": "Holds",
     "valid": true
   },
@@ -13969,6 +14021,10 @@
   },
   {
     "text": "Identity checked by",
+    "valid": true
+  },
+  {
+    "text": "Identity checked, confirm handover",
     "valid": true
   },
   {
@@ -14209,6 +14265,10 @@
   },
   {
     "text": "Injury",
+    "valid": true
+  },
+  {
+    "text": "Inside",
     "valid": true
   },
   {
@@ -15168,6 +15228,10 @@
     "valid": true
   },
   {
+    "text": "Last checked {time}",
+    "valid": true
+  },
+  {
     "text": "Last checked {time}.",
     "valid": true
   },
@@ -15225,6 +15289,10 @@
   },
   {
     "text": "Late",
+    "valid": true
+  },
+  {
+    "text": "Late slip",
     "valid": true
   },
   {
@@ -15301,6 +15369,10 @@
   },
   {
     "text": "Learner added",
+    "valid": true
+  },
+  {
+    "text": "Learner and staff signature",
     "valid": true
   },
   {
@@ -15801,6 +15873,10 @@
   },
   {
     "text": "Live",
+    "valid": true
+  },
+  {
+    "text": "Live check unavailable. Wait for verification before releasing anyone.",
     "valid": true
   },
   {
@@ -19600,6 +19676,10 @@
     "valid": true
   },
   {
+    "text": "No verified collector. Hold pickup.",
+    "valid": true
+  },
+  {
     "text": "No verified driving-hours rule is entered for this institution. Driving periods are not checked against a rule.",
     "valid": true
   },
@@ -22436,6 +22516,10 @@
     "valid": true
   },
   {
+    "text": "Print register or save PDF",
+    "valid": true
+  },
+  {
     "text": "Print room list",
     "valid": true
   },
@@ -23448,6 +23532,10 @@
     "valid": true
   },
   {
+    "text": "Record attempted check only",
+    "valid": true
+  },
+  {
     "text": "Record attendance",
     "valid": true
   },
@@ -23816,6 +23904,10 @@
     "valid": true
   },
   {
+    "text": "Refresh visitors",
+    "valid": true
+  },
+  {
     "text": "Refund",
     "valid": true
   },
@@ -23921,6 +24013,10 @@
   },
   {
     "text": "Register this device first",
+    "valid": true
+  },
+  {
+    "text": "Register this device to record checks.",
     "valid": true
   },
   {
@@ -26400,6 +26496,10 @@
     "valid": true
   },
   {
+    "text": "Select a guardian",
+    "valid": true
+  },
+  {
     "text": "Select a learner",
     "valid": true
   },
@@ -27941,6 +28041,10 @@
   },
   {
     "text": "Still open under Fees: {invoices, plural, one {# invoice} other {# invoices}} and {refunds, plural, one {# refund} other {# refunds}}. You can close the year anyway.",
+    "valid": true
+  },
+  {
+    "text": "Still waiting after dismissal",
     "valid": true
   },
   {
@@ -31864,6 +31968,10 @@
     "valid": true
   },
   {
+    "text": "Verify collector",
+    "valid": true
+  },
+  {
     "text": "Verify pickups",
     "valid": true
   },
@@ -32421,6 +32529,10 @@
   },
   {
     "text": "Visitor pre-registered",
+    "valid": true
+  },
+  {
+    "text": "Visitor status",
     "valid": true
   },
   {
@@ -36904,6 +37016,10 @@
     "valid": true
   },
   {
+    "text": "{name} को लेने वाले की पहचान जाँचें। पुष्टि के बाद ही सौंपें।",
+    "valid": true
+  },
+  {
     "text": "{name} को शुरू करें?",
     "valid": true
   },
@@ -37065,6 +37181,10 @@
   },
   {
     "text": "{name} என்பவருக்கு ஒதுக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{name} என்பவரை அழைத்துச் செல்பவரின் அடையாளத்தைச் சரிபார்க்கவும். உறுதியான பின் ஒப்படைக்கவும்.",
     "valid": true
   },
   {
@@ -38464,6 +38584,10 @@
     "valid": true
   },
   {
+    "text": "अंतिम जाँच {time}",
+    "valid": true
+  },
+  {
     "text": "अंतिम तारीख (वैकल्पिक)",
     "valid": true
   },
@@ -38553,6 +38677,10 @@
   },
   {
     "text": "अंतिम स्वीकृति: {date}",
+    "valid": true
+  },
+  {
+    "text": "अंदर",
     "valid": true
   },
   {
@@ -39705,6 +39833,10 @@
   },
   {
     "text": "अभिभावक को सूचित किया: {time}",
+    "valid": true
+  },
+  {
+    "text": "अभिभावक चुनें",
     "valid": true
   },
   {
@@ -41048,6 +41180,14 @@
     "valid": true
   },
   {
+    "text": "आगंतुक सूची ताज़ा करें",
+    "valid": true
+  },
+  {
+    "text": "आगंतुक स्थिति",
+    "valid": true
+  },
+  {
     "text": "आगंतुक, अंदर जाते हुए",
     "valid": true
   },
@@ -41077,6 +41217,10 @@
   },
   {
     "text": "आगमन दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "आगमन दर्ज है, कक्षा में उपस्थिति नहीं",
     "valid": true
   },
   {
@@ -46756,6 +46900,10 @@
     "valid": true
   },
   {
+    "text": "केवल जाँच का प्रयास दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "केवल दस्तावेज़ का प्रकार और उसके अंतिम चार अक्षर दर्ज करें।",
     "valid": true
   },
@@ -48732,6 +48880,10 @@
     "valid": true
   },
   {
+    "text": "गेट पर सुपुर्दगी",
+    "valid": true
+  },
+  {
     "text": "गेट पास बदला गया",
     "valid": true
   },
@@ -48745,6 +48897,10 @@
   },
   {
     "text": "गेट प्रविष्टि संशोधित करें",
+    "valid": true
+  },
+  {
+    "text": "गेट फिर जाँचें",
     "valid": true
   },
   {
@@ -49384,6 +49540,10 @@
     "valid": true
   },
   {
+    "text": "चेक-इन बाकी (आगमन की पुष्टि नहीं हुई)",
+    "valid": true
+  },
+  {
     "text": "चेक-इन: {time}",
     "valid": true
   },
@@ -49612,6 +49772,10 @@
     "valid": true
   },
   {
+    "text": "छुट्टी के बाद भी प्रतीक्षा में",
+    "valid": true
+  },
+  {
     "text": "छुट्टी के लिए आवेदन करें",
     "valid": true
   },
@@ -49801,6 +49965,10 @@
   },
   {
     "text": "जाँच जारी",
+    "valid": true
+  },
+  {
+    "text": "जाँच दर्ज करने के लिए उपकरण पंजीकृत करें।",
     "valid": true
   },
   {
@@ -51480,6 +51648,10 @@
     "valid": true
   },
   {
+    "text": "दस्तावेज़ तैयार है",
+    "valid": true
+  },
+  {
     "text": "दस्तावेज़ तैयार है।",
     "valid": true
   },
@@ -51861,6 +52033,10 @@
   },
   {
     "text": "देरी का अनुमान",
+    "valid": true
+  },
+  {
+    "text": "देरी की पर्ची",
     "valid": true
   },
   {
@@ -53836,6 +54012,10 @@
     "valid": true
   },
   {
+    "text": "पहचान जाँच ली, सुपुर्दगी की पुष्टि करें",
+    "valid": true
+  },
+  {
     "text": "पहचान दस्तावेज़ प्रकार",
     "valid": true
   },
@@ -54049,6 +54229,10 @@
   },
   {
     "text": "पहले ही समीक्षित",
+    "valid": true
+  },
+  {
+    "text": "पहले ही सुपुर्द किया गया। दोबारा न सौंपें।",
     "valid": true
   },
   {
@@ -55757,6 +55941,10 @@
   },
   {
     "text": "प्रयास लोड नहीं हो सके।",
+    "valid": true
+  },
+  {
+    "text": "प्रयास सहेजा गया। यह सुपुर्दगी नहीं है।",
     "valid": true
   },
   {
@@ -57625,6 +57813,10 @@
   },
   {
     "text": "बिजली",
+    "valid": true
+  },
+  {
+    "text": "बिना अनुमति पत्र के प्रस्थान",
     "valid": true
   },
   {
@@ -60740,6 +60932,10 @@
     "valid": true
   },
   {
+    "text": "यहाँ {name} की सुपुर्दगी दर्ज हुई।",
+    "valid": true
+  },
+  {
     "text": "यहाँ अनुमति नहीं है।",
     "valid": true
   },
@@ -61225,6 +61421,14 @@
   },
   {
     "text": "रखरखाव प्रमाणपत्र",
+    "valid": true
+  },
+  {
+    "text": "रजिस्टर Excel में डाउनलोड करें",
+    "valid": true
+  },
+  {
+    "text": "रजिस्टर प्रिंट करें या PDF सहेजें",
     "valid": true
   },
   {
@@ -62032,6 +62236,10 @@
     "valid": true
   },
   {
+    "text": "लाइव जाँच उपलब्ध नहीं है। पुष्टि होने तक किसी को न सौंपें।",
+    "valid": true
+  },
+  {
     "text": "लाइव पूर्वावलोकन",
     "valid": true
   },
@@ -62236,7 +62444,15 @@
     "valid": true
   },
   {
+    "text": "लेने वाले अभिभावक",
+    "valid": true
+  },
+  {
     "text": "लेने वाले का प्रकार",
+    "valid": true
+  },
+  {
+    "text": "लेने वाले की जाँच करें",
     "valid": true
   },
   {
@@ -62937,6 +63153,10 @@
   },
   {
     "text": "विद्यार्थी {roll}",
+    "valid": true
+  },
+  {
+    "text": "विद्यार्थी और कर्मचारी के हस्ताक्षर",
     "valid": true
   },
   {
@@ -65272,6 +65492,10 @@
     "valid": true
   },
   {
+    "text": "सत्यापित अभिभावक नहीं है। सुपुर्दगी रोकें।",
+    "valid": true
+  },
+  {
     "text": "सत्यापित करें",
     "valid": true
   },
@@ -67324,6 +67548,10 @@
     "valid": true
   },
   {
+    "text": "सुपुर्दगी रोकें। सभी गेट फिर जाँचें।",
+    "valid": true
+  },
+  {
     "text": "सुबह का सत्र",
     "valid": true
   },
@@ -69296,6 +69524,10 @@
     "valid": true
   },
   {
+    "text": "அடையாளம் சரிபார்க்கப்பட்டது, ஒப்படைப்பை உறுதிசெய்",
+    "valid": true
+  },
+  {
     "text": "அடையாளம்: {status}",
     "valid": true
   },
@@ -70888,6 +71120,10 @@
     "valid": true
   },
   {
+    "text": "அழைத்துச் செல்பவரைச் சரிபார்",
+    "valid": true
+  },
+  {
     "text": "அழைத்துச் செல்பவரைச் சேர்",
     "valid": true
   },
@@ -70929,6 +71165,10 @@
   },
   {
     "text": "அழைத்துச் செல்லும் கடவுச்சொல்",
+    "valid": true
+  },
+  {
+    "text": "அழைத்துச் செல்லும் பாதுகாவலர்",
     "valid": true
   },
   {
@@ -71812,6 +72052,10 @@
     "valid": true
   },
   {
+    "text": "ஆவணம் தயார்",
+    "valid": true
+  },
+  {
     "text": "ஆவணம் தயார்.",
     "valid": true
   },
@@ -71825,6 +72069,10 @@
   },
   {
     "text": "இங்கிருந்து அதிக விசாரணைகள் அனுப்பப்பட்டுள்ளன. பிறகு மீண்டும் முயற்சிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இங்கு {name} ஒப்படைக்கப்பட்டது பதிவு செய்யப்பட்டது.",
     "valid": true
   },
   {
@@ -76664,6 +76912,10 @@
     "valid": true
   },
   {
+    "text": "உறுதிப்படுத்தப்பட்ட பாதுகாவலர் இல்லை. ஒப்படைப்பை நிறுத்தவும்.",
+    "valid": true
+  },
+  {
     "text": "உறுதிப்படுத்தப்பட்டது",
     "valid": true
   },
@@ -77744,6 +77996,10 @@
     "valid": true
   },
   {
+    "text": "ஏற்கெனவே ஒப்படைக்கப்பட்டது. மீண்டும் ஒப்படைக்க வேண்டாம்.",
+    "valid": true
+  },
+  {
     "text": "ஏற்கெனவே திரும்பப் பெறப்பட்டது அல்லது காலாவதியானது.",
     "valid": true
   },
@@ -78001,6 +78257,10 @@
   },
   {
     "text": "ஒப்படைப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "ஒப்படைப்பை நிறுத்தவும். அனைத்து வாயில்களையும் மீண்டும் சரிபார்க்கவும்.",
     "valid": true
   },
   {
@@ -79101,6 +79361,10 @@
   },
   {
     "text": "கடைசியாக முடித்த தேதி {date}",
+    "valid": true
+  },
+  {
+    "text": "கடைசியாகச் சரிபார்த்த நேரம் {time}",
     "valid": true
   },
   {
@@ -82576,6 +82840,10 @@
     "valid": true
   },
   {
+    "text": "சரிபார்ப்பு முயற்சியை மட்டும் பதிவு செய்",
+    "valid": true
+  },
+  {
     "text": "சரிபார்ப்பு முறை",
     "valid": true
   },
@@ -82613,6 +82881,10 @@
   },
   {
     "text": "சரிபார்ப்புப் பட்டியல்களைப் பார்க்க இணைக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "சரிபார்ப்பைப் பதிவு செய்ய இந்தச் சாதனத்தைப் பதிவு செய்யவும்.",
     "valid": true
   },
   {
@@ -85277,6 +85549,10 @@
   },
   {
     "text": "தாமத நிமிடங்கள் (விருப்பம்)",
+    "valid": true
+  },
+  {
+    "text": "தாமதச் சீட்டு",
     "valid": true
   },
   {
@@ -88964,6 +89240,10 @@
     "valid": true
   },
   {
+    "text": "நேரடிச் சரிபார்ப்பு கிடைக்கவில்லை. உறுதிப்படுத்தும் வரை யாரையும் ஒப்படைக்க வேண்டாம்.",
+    "valid": true
+  },
+  {
     "text": "நேரடிச் செய்தி",
     "valid": true
   },
@@ -90440,6 +90720,10 @@
     "valid": true
   },
   {
+    "text": "பதிவு நிலுவையில் (வருகை உறுதியாகவில்லை)",
+    "valid": true
+  },
+  {
     "text": "பதிவு நேரம்: {date}",
     "valid": true
   },
@@ -90549,6 +90833,14 @@
   },
   {
     "text": "பதிவேட்டு வாரம் எழுது",
+    "valid": true
+  },
+  {
+    "text": "பதிவேட்டை Excel இல் பதிவிறக்கு",
+    "valid": true
+  },
+  {
+    "text": "பதிவேட்டை அச்சிடு அல்லது PDF ஆகச் சேமி",
     "valid": true
   },
   {
@@ -91828,6 +92120,10 @@
     "valid": true
   },
   {
+    "text": "பாதுகாவலரைத் தேர்ந்தெடு",
+    "valid": true
+  },
+  {
     "text": "பாதுகாவலர்",
     "valid": true
   },
@@ -91925,6 +92221,14 @@
   },
   {
     "text": "பார்வையாளர் உள்நுழைவு",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர் நிலை",
+    "valid": true
+  },
+  {
+    "text": "பார்வையாளர் பட்டியலைப் புதுப்பி",
     "valid": true
   },
   {
@@ -94160,6 +94464,10 @@
     "valid": true
   },
   {
+    "text": "மாணவர் மற்றும் அலுவலர் கையொப்பம்",
+    "valid": true
+  },
+  {
     "text": "மாணவர் மற்றும் உடன் செல்லும் பணியாளரை மட்டும் பதிவு செய்க. மருத்துவ விவரங்களை உள்ளிட வேண்டாம்.",
     "valid": true
   },
@@ -95760,6 +96068,10 @@
     "valid": true
   },
   {
+    "text": "முயற்சி சேமிக்கப்பட்டது. மாணவர் ஒப்படைக்கப்படவில்லை.",
+    "valid": true
+  },
+  {
     "text": "முயற்சிகளை ஏற்ற முடியவில்லை.",
     "valid": true
   },
@@ -96512,6 +96824,10 @@
     "valid": true
   },
   {
+    "text": "வகுப்பு முடிந்த பின்னும் காத்திருக்கிறார்",
+    "valid": true
+  },
+  {
     "text": "வகுப்பு முடிவுத் தாள்",
     "valid": true
   },
@@ -96785,6 +97101,10 @@
   },
   {
     "text": "வந்துள்ளார்",
+    "valid": true
+  },
+  {
+    "text": "வந்துள்ளார், வகுப்பு வருகைப் பதிவு இல்லை",
     "valid": true
   },
   {
@@ -98152,6 +98472,10 @@
     "valid": true
   },
   {
+    "text": "வாயிலில் ஒப்படைப்பு",
+    "valid": true
+  },
+  {
     "text": "வாயிலில் பதிவுசெய்",
     "valid": true
   },
@@ -98201,6 +98525,10 @@
   },
   {
     "text": "வாயில் வழியாகச் செல்லும் பார்வையாளர் அல்லது வாகனத்தைப் பதிவு செய்யவும். இணையம் இன்றியும் செயல்படும்.",
+    "valid": true
+  },
+  {
+    "text": "வாயில்களை மீண்டும் சரிபார்",
     "valid": true
   },
   {
@@ -99545,6 +99873,10 @@
   },
   {
     "text": "வெளியேறு",
+    "valid": true
+  },
+  {
+    "text": "வெளியேறும் அனுமதிச் சீட்டு இல்லாமல் புறப்பட்டார்",
     "valid": true
   },
   {
