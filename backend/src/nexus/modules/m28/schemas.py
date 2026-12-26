@@ -120,6 +120,8 @@ FigureCode = Literal[
     "ownAttendance",
     "toMark",
     "assessmentsWeek",
+    "feesToday",
+    "feesWeek",
 ]
 FigureUnit = Literal["count", "percent", "minor_units", "days"]
 ModuleId = Annotated[str, StringConstraints(pattern=r"^[MP](0[1-9]|[1-9]\d)$")]
@@ -153,7 +155,7 @@ class FigureSeriesOut(Contract):
 
 
 class FigureHomeOut(Contract):
-    home: Literal["leader", "teacher"]
+    home: Literal["leader", "teacher", "accounts"]
     figures: Annotated[list[FigureOut], Field(min_length=1, max_length=8)]
     series: Annotated[list[FigureSeriesOut], Field(max_length=4)]
 

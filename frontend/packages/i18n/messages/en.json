@@ -10887,6 +10887,18 @@
     "message": "Assessments due in the next 7 days",
     "description": "Label of the number of the teacher's own assessments due soon."
   },
+  "m28.figures.home.accounts": {
+    "message": "Fees at a glance",
+    "description": "Heading of the first figures for people who manage fees."
+  },
+  "m28.figures.name.feesToday": {
+    "message": "Fees received today",
+    "description": "Label of the sum of payments received today."
+  },
+  "m28.figures.name.feesWeek": {
+    "message": "Fees due in the next 7 days",
+    "description": "Label of the sum still to be paid on invoices due from today to seven days ahead."
+  },
   "m28.figures.series.ownAttendanceDays": {
     "message": "Attendance of your classes on the last school days",
     "description": "Title of the attendance trend of the teacher's own classes."

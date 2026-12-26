@@ -12628,7 +12628,15 @@
     "valid": true
   },
   {
+    "text": "Fees at a glance",
+    "valid": true
+  },
+  {
     "text": "Fees collected",
+    "valid": true
+  },
+  {
+    "text": "Fees due in the next 7 days",
     "valid": true
   },
   {
@@ -12653,6 +12661,10 @@
   },
   {
     "text": "Fees received this month",
+    "valid": true
+  },
+  {
+    "text": "Fees received today",
     "valid": true
   },
   {
@@ -39676,6 +39688,10 @@
     "valid": true
   },
   {
+    "text": "अगले 7 दिनों में देय फ़ीस",
+    "valid": true
+  },
+  {
     "text": "अगले 7 दिनों में होने वाले मूल्यांकन",
     "valid": true
   },
@@ -42253,6 +42269,10 @@
   },
   {
     "text": "आज बस की जगह खुद लेने आएँगे",
+    "valid": true
+  },
+  {
+    "text": "आज मिली फ़ीस",
     "valid": true
   },
   {
@@ -58388,6 +58408,10 @@
     "valid": true
   },
   {
+    "text": "फ़ीस एक नज़र में",
+    "valid": true
+  },
+  {
     "text": "फ़ेविकॉन URL",
     "valid": true
   },
@@ -71040,6 +71064,10 @@
     "valid": true
   },
   {
+    "text": "அடுத்த 7 நாட்களில் செலுத்த வேண்டிய கட்டணம்",
+    "valid": true
+  },
+  {
     "text": "அடுத்த ஆண்டின் தொடக்க இருப்புகள் இந்த மொத்தங்களிலிருந்து வேறுபடுகின்றன.",
     "valid": true
   },
@@ -77064,6 +77092,10 @@
     "valid": true
   },
   {
+    "text": "இன்று பெற்ற கட்டணம்",
+    "valid": true
+  },
+  {
     "text": "இன்று பேருந்துக்குப் பதிலாக நேரில் அழைத்துச் செல்கிறேன்",
     "valid": true
   },
@@ -81421,6 +81453,10 @@
   },
   {
     "text": "கட்டணங்கள்",
+    "valid": true
+  },
+  {
+    "text": "கட்டணங்கள் ஒரு பார்வையில்",
     "valid": true
   },
   {

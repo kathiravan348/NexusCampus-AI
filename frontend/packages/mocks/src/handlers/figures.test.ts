@@ -143,6 +143,38 @@ describe("Home figures handler", () => {
     expect((await home("teacher", USER.lsPriya)).figure("lessonsToday")).toBeUndefined();
   });
 
+  it("gives a person who manages fees the money of today and of the next days", async () => {
+    useNow();
+    const role = mockDb.roles.find((row) => row.tenantId === TENANT.littleSteps && row.system)!;
+    const permissions = ["m18.fees.read", "m18.fees.manage"] as typeof role.permissions;
+    mockDb.roles.push({ ...role, id: "role-855", permissions });
+    const own = mockDb.roleAssignments.find((row) => row.userId === USER.lsPriya)!;
+    const assignment = mockDb.roleAssignments.find((row) => row.userId === USER.lsArjun)!;
+    Object.assign(assignment, { roleId: "role-855", scope: own.scope });
+    const payment = mockDb.feePayments.find((row) => row.tenantId === TENANT.littleSteps)!;
+    const paid = { ...payment, status: "succeeded" as const, amount: 700 };
+    mockDb.feePayments = [
+      { ...paid, id: "p-today", receivedAt: "2026-11-23T19:00:00Z" }, // 24 November in India
+      { ...paid, id: "p-before", receivedAt: "2026-11-23T18:00:00Z" },
+    ];
+    const invoice = mockDb.feeInvoices.find((row) => row.tenantId === TENANT.littleSteps)!;
+    const due = (dueOn: string, n: number) => ({
+      ...invoice,
+      id: `inv-855-${n}`,
+      status: "issued" as const,
+      total: 10 ** n,
+      paid: 0,
+      dueOn,
+    });
+    mockDb.feeInvoices = ["2026-11-23", "2026-11-24", "2026-12-01", "2026-12-02"].map(due);
+    const accounts = await home("accounts", USER.lsArjun);
+    expect(accounts.figure("feesToday")?.value).toBe(700);
+    expect(accounts.figure("feesMonth")?.value).toBe(1400);
+    expect(accounts.figure("feesOverdue")?.value).toBe(1);
+    expect(accounts.figure("feesWeek")?.value).toBe(110);
+    expect((await home("accounts", USER.lsPriya)).figure("feesToday")).toBeUndefined();
+  });
+
   it("gives families nothing", async () => {
     const body = await get("/me/figures", USER.lsSunita, TENANT.littleSteps);
     expect(HomeFiguresSchema.parse(body).homes).toEqual([]);

@@ -75,7 +75,7 @@ function payments(ctx: Ctx, right: string) {
     .map((row) => ({ on: tenantDate(ctx.viewer.tenantId, row.receivedAt), amount: row.amount }));
 }
 
-function received(ctx: Ctx, right: string, start: string, end: string): number {
+export function received(ctx: Ctx, right: string, start: string, end: string): number {
   return payments(ctx, right)
     .filter((row) => row.on >= start && row.on <= end)
     .reduce((sum, row) => sum + row.amount, 0);
