@@ -6,7 +6,7 @@
 
 **Step:** in build since 2026-12-26 (D340). List and order approved by the Owner on 2026-12-24 (D310).
 **Goal:** each person opens the product and sees what needs doing, and the people chosen by the admin can view cameras safely.
-**Builder:** Claude, one task at a time (D340); both full checks on `main` once per 5 to 10 tasks · **Tasks:** 24 (NEX-851–873, 883), checked again when the stage opens
+**Builder:** Claude, one task at a time (D340); both full checks on `main` once per 5 to 10 tasks (last: 2026-12-26 after NEX-858, green) · **Tasks:** 25 (NEX-851–873, 883, 884), checked again when the stage opens
 
 ## How this stage works
 - Dashboards come first; cameras do not depend on them and can move earlier if the Owner wants.
@@ -40,7 +40,7 @@
 | NEX-856 | Home for transport and gate staff (M28) | done | Claude | 852 | M28-001 |
 | NEX-857 | Home for parents and learners (M25, M26) — **SP** | done | Claude | 851 | M28-001, M25-003 |
 | NEX-858 | More report sources (M74): marks, exams, admissions, transport and library — **SP** | done | Claude | 850 | M74-001 |
-| NEX-859 | Deeper reports (M74): trends, comparisons, and open a number to see its rows — **SP** | draft | — | 858 | M74-002 |
+| NEX-859 | Deeper reports (M74): trends, comparisons, and open a number to see its rows — **SP** | planned | → Claude | 858 | M74-002 |
 
 ## A dashboard in each module
 
