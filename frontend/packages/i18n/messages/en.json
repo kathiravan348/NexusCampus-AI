@@ -45478,5 +45478,33 @@
   "m80.trial.repeated": {
     "message": "Possible duplicate tap",
     "description": "Seven-day reader comparison — repeated"
+  },
+  "m17.arrival.check": {
+    "message": "Check arrivals",
+    "description": "Arrival discrepancy check on the class roll — check"
+  },
+  "m17.arrival.note": {
+    "message": "Based on synced records only. Check missing evidence with staff before changing a mark.",
+    "description": "Arrival discrepancy check on the class roll — note"
+  },
+  "m17.arrival.empty": {
+    "message": "No gaps found in available records",
+    "description": "Arrival discrepancy check on the class roll — empty"
+  },
+  "m17.arrival.arrival": {
+    "message": "Boarded the bus. Check arrival at school.",
+    "description": "Arrival discrepancy check on the class roll — arrival"
+  },
+  "m17.arrival.pending": {
+    "message": "Arrival recorded. Class mark pending.",
+    "description": "Arrival discrepancy check on the class roll — pending"
+  },
+  "m17.arrival.missing": {
+    "message": "Arrival recorded. No manual class mark found.",
+    "description": "Arrival discrepancy check on the class roll — missing"
+  },
+  "m17.arrival.absent": {
+    "message": "Arrival recorded. Marked absent in class.",
+    "description": "Arrival discrepancy check on the class roll — absent"
   }
 }

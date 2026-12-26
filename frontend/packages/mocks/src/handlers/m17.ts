@@ -23,6 +23,7 @@ import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
 import { API_BASE, found, get, list, param } from "./route";
 
+import { arrivalCheck } from "./arrival-check";
 import { snapshot } from "./m52-clearance";
 import { daysAwayForSession } from "./m66-occasions-store";
 import { paperHandler } from "./m17Papers";
@@ -111,6 +112,14 @@ export const m17Handlers = [
       )
       .map((row) => (showNote ? row : { ...row, note: null }));
     return list(ctx, marks, pageSchema(AttendanceMarkSchema));
+  }),
+  get("/attendance-sessions/:id/arrival-check", { ...M, permission: READ }, (ctx) => {
+    const v = ctx.viewer;
+    if (!isStaff(v)) throw new ApiFailure("forbidden");
+    const session = sessionFor(v, ctx.params["id"]);
+    if (!sessionsAt(v, READ).has(session.id) || !sessionsAt(v, MARK).has(session.id))
+      throw new ApiFailure("not_found");
+    return arrivalCheck(ctx, session, rosterFor(session));
   }),
   get("/attendance-sessions/:id/bus-arrivals", { ...M, permission: READ }, (ctx) => {
     const v = ctx.viewer;
