@@ -20,7 +20,7 @@
 
 | What | Before |
 |---|---|
-| The three or four figures each role should see first | NEX-853 |
+| The three or four figures each role should see first; until then the planner's choice (D342) | any time |
 | OK for the new camera module (M92) and its rights | NEX-865 |
 | A legal check of classroom viewing and of how long recordings are kept, for each country | NEX-868 |
 | Which open-source video server is shipped to show camera video in the browser | NEX-869 |
@@ -33,7 +33,7 @@
 |---|---|---|---|---|---|
 | NEX-851 | Shared dashboard parts: figure, trend, comparison and "needs attention" card, with last update | done | Claude | 850 | M28-001 |
 | NEX-852 | Needs-attention list (M27, M28): approvals, overdue work and unfinished registers in one place — **SP** | done | Claude | 851 | SHARED-008 |
-| NEX-853 | Home for principals and administrators (M28) | draft | — | 852 | M28-001 |
+| NEX-853 | Home for principals and administrators (M28) | in-progress | Claude | 852 | M28-001 |
 | NEX-854 | Home for teachers and class teachers (M27, M28) | draft | — | 852 | M28-001, M27-002 |
 | NEX-855 | Home for accountants (M28) | draft | — | 852 | M28-001 |
 | NEX-856 | Home for transport and gate staff (M28) | draft | — | 852 | M28-001 |
