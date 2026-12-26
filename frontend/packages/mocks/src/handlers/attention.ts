@@ -6,6 +6,7 @@ import {
 } from "@nexus/contracts";
 import { entitled, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
+import { tripsNoTaker, visitorsLate } from "./figures-movement";
 import { daysBefore } from "./figures-parts";
 import { visibleRequests } from "./m63";
 import { applicationsAt, classesAt, learnersAt, offeringsAt, sessionsAt } from "./places";
@@ -164,6 +165,15 @@ const SOURCES: readonly Source[] = [
       .map((row) => ({ since: row.dueAt, late: row.dueAt < ctx.at })),
   ),
   source("registers", "M17", "m17.attendance.mark", "/attendance", registers),
+  source("visitorsLate", "M60", "m60.visitor.manage", "/campus/visitors", (ctx) =>
+    visitorsLate(ctx.viewer, "m60.visitor.manage", new Date(ctx.at)).map((row) => ({
+      since: row.expectedTo,
+      late: true,
+    })),
+  ),
+  source("tripsNoTaker", "M52", "m52.transport.manage", "/campus/transport", (ctx) =>
+    tripsNoTaker(ctx, "m52.transport.manage").map((row) => ({ since: row.date, late: false })),
+  ),
   source("learnerLeave", "M17", "m17.leave.decide", "/attendance/leave", learnerLeave),
   source("marks", "M20", "m20.marks.enter", "/gradebook", marks),
   source("reportCards", "M22", "m22.reports.publish", "/report-cards", reportCards),

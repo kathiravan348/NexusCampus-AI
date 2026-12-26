@@ -2,6 +2,7 @@ import { HomeFiguresSchema } from "@nexus/contracts";
 import { entitled, ofTenant, tenantDate } from "../context";
 import { mockDb } from "../db";
 import { LEADER } from "./figures-leader";
+import { GATE, TRANSPORT } from "./figures-movement";
 import { ACCOUNTS } from "./figures-office";
 import type { Ctx, FigureSource, Home, SeriesSource, Unit } from "./figures-parts";
 import { TEACHER } from "./figures-teacher";
@@ -9,7 +10,7 @@ import { tenantLocale } from "./m28";
 import { get, ok } from "./route";
 
 /** The backend's `m28/figures.py` (D342): the same homes, rights, places and periods. */
-const HOMES: readonly Home[] = [LEADER, TEACHER, ACCOUNTS];
+const HOMES: readonly Home[] = [LEADER, TEACHER, ACCOUNTS, TRANSPORT, GATE];
 
 export const figuresHandlers = [
   get("/me/figures", { module: "M28" }, ({ viewer, scenario }) => {

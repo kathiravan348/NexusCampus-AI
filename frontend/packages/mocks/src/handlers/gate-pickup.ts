@@ -17,6 +17,16 @@ import { writeRoute, appendAudit, newId } from "./write";
 const access = { module: "M60", permission: "m60.pickup.verify" } as const;
 const releases = new WeakMap<Learner, string>();
 const attempts = new WeakMap<Learner, Map<string, string>>();
+/** Handed over today, at the gate or by the early years team. */
+export const collectedToday = (learner: Learner, tenantId: string, day: string): boolean =>
+  releases.get(learner) === day ||
+  ofTenant(mockDb.pickupChecks, tenantId).some(
+    (c) =>
+      c.learnerId === learner.id &&
+      c.date === day &&
+      c.kind === "pick_up" &&
+      c.outcome === "released",
+  );
 function rows(viewer: Viewer): GatePickupRow[] {
   const { tenantId, personId } = viewer;
   const day = tenantDate(tenantId);
@@ -39,15 +49,7 @@ function rows(viewer: Viewer): GatePickupRow[] {
         allowedAt(viewer, access.permission, l.institutionId, l.campusId),
     )
     .map((l) => {
-      const collected =
-        releases.get(l) === day ||
-        ofTenant(mockDb.pickupChecks, tenantId).some(
-          (c) =>
-            c.learnerId === l.id &&
-            c.date === day &&
-            c.kind === "pick_up" &&
-            c.outcome === "released",
-        );
+      const collected = collectedToday(l, tenantId, day);
       const blocked = ofTenant(mockDb.gateRestrictions, tenantId).some(
         (r) => r.learnerId === l.id && r.activeFrom <= day && (!r.activeTo || r.activeTo >= day),
       );

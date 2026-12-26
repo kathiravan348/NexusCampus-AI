@@ -25,13 +25,16 @@ from nexus.modules.m18.models import FeeInvoice, FeeRefund
 from nexus.modules.m18.places import payments_within
 from nexus.modules.m20.models import Assessment
 from nexus.modules.m22.models import ReportCard
+from nexus.modules.m28.home_movement import trips_no_taker, visitors_late
 from nexus.modules.m28.schemas import AttentionEntryOut, AttentionOut
 from nexus.modules.m28.viewer import Viewer, viewer_of
 from nexus.modules.m29.models import LessonPlan
 from nexus.modules.m49.models import StaffLeaveRequest
+from nexus.modules.m52.models import TransportTrip
 from nexus.modules.m53.models import OutPass
 from nexus.modules.m58.models import PurchaseRequisition
 from nexus.modules.m59.models import MaintenanceTicket
+from nexus.modules.m60.models import VisitorPass
 from nexus.modules.m63.service import visible_requests
 
 #: Older unfinished registers are history, not work for today.
@@ -165,10 +168,20 @@ def _data_requests(v: Viewer) -> Waiting:
     return Waiting(request.status.in_(("received", "in_progress")), request.due_at, request.due_at < v.now)
 
 
+def _trips_no_taker(v: Viewer) -> Waiting:
+    return Waiting(trips_no_taker(v, "m52.transport.manage"), TransportTrip.date, false())
+
+
+def _visitors_late(v: Viewer) -> Waiting:
+    return Waiting(visitors_late(v, "m60.visitor.manage"), VisitorPass.expected_to, true())
+
+
 SOURCES = (
     Source("boardersLate", "M53", "m53.outpass.approve", "/campus/hostel", _boarders_late),
     Source("dataRequests", "M06", "m06.request.manage", "/privacy", _data_requests),
     Source("registers", "M17", "m17.attendance.mark", "/attendance", _registers),
+    Source("visitorsLate", "M60", "m60.visitor.manage", "/campus/visitors", _visitors_late),
+    Source("tripsNoTaker", "M52", "m52.transport.manage", "/campus/transport", _trips_no_taker),
     Source("learnerLeave", "M17", "m17.leave.decide", "/attendance/leave", _learner_leave),
     Source("marks", "M20", "m20.marks.enter", "/gradebook", _marks),
     Source("reportCards", "M22", "m22.reports.publish", "/report-cards", _report_cards),

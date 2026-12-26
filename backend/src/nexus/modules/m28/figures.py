@@ -9,13 +9,14 @@ from typing import Any
 from nexus.core.entitlements import enabled_modules
 from nexus.core.permissions import Authorized
 from nexus.modules.m28.home_leader import LEADER
+from nexus.modules.m28.home_movement import GATE, TRANSPORT
 from nexus.modules.m28.home_office import ACCOUNTS
 from nexus.modules.m28.home_parts import Figure, Series
 from nexus.modules.m28.home_teacher import TEACHER
 from nexus.modules.m28.schemas import FigureSeriesOut, FiguresOut
 from nexus.modules.m28.viewer import viewer_of
 
-HOMES = (LEADER, TEACHER, ACCOUNTS)
+HOMES = (LEADER, TEACHER, ACCOUNTS, TRANSPORT, GATE)
 
 
 async def role_figures(auth: Authorized, now: datetime | None = None) -> FiguresOut:
