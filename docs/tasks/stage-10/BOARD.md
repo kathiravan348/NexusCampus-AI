@@ -50,7 +50,7 @@
 | NEX-861 | Teaching modules: homework, tests, courses, library, early years | done | Claude | 851, 859 | M28-001 |
 | NEX-862 | Staff and office modules: HR, leave, payroll, stock, purchasing, service desk — **SP** | done | Claude | 851, 859 | M28-001 |
 | NEX-863 | Campus modules: transport, hostel, canteen, store, events, trips; health and safeguarding are left out | done | Claude | 851, 859 | M28-001 |
-| NEX-864 | Saved views and a weekly summary (M28) — **SP** | draft | — | 853 | M28-002 |
+| NEX-864 | Saved views and a weekly summary (M28) — **SP** | in-progress | Claude | 853 | M28-002 |
 | NEX-884 | Learner leave screens (M17): a family asks, staff decide; the server has it, the app has no page — **SP** (found in NEX-857; OK of the Owner on 2026-12-26) | draft | — | 857 | M25-003 |
 
 ## Cameras
