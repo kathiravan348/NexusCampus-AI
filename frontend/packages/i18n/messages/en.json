@@ -45571,6 +45571,22 @@
     "message": "View data residency",
     "description": "Permission description: View data residency."
   },
+  "m92.permission.camerasRead": {
+    "message": "View the camera list",
+    "description": "Permission description: View the camera list, without any video."
+  },
+  "m92.permission.camerasManage": {
+    "message": "Manage cameras and recorders",
+    "description": "Permission description: Add and change cameras and recorders."
+  },
+  "m92.permission.viewersManage": {
+    "message": "Choose who may watch cameras",
+    "description": "Permission description: Choose the people, cameras and hours, and end the access."
+  },
+  "m92.permission.viewingsRead": {
+    "message": "Read the camera viewing log",
+    "description": "Permission description: Read who watched which camera, and when."
+  },
   "m82.nav.title": {
     "message": "Trust centre",
     "description": "Menu entry and page title of the trust centre."

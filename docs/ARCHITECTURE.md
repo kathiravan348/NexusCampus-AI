@@ -10,7 +10,7 @@ Clients ── PWA web app (staff, admin, family, learner) · white-label mobile
 Region cell (one per data region: IN, EU, US, ME, APAC…) — identical stack, data never leaves its region
 (first cells: AWS `ap-south-1` IN and `eu-central-1` EU, D45)
    ├─ API gateway: auth, tenant resolution, rate limits, API versions
-   ├─ App (modular monolith, FastAPI): core + one package per module (M01…M91)
+   ├─ App (modular monolith, FastAPI): core + one package per module (M01…M92)
    ├─ Workers: jobs, notifications, sync merges, reports, imports
    ├─ AI gateway (M11): redaction, capability-tier routing, metering, evaluations → Claude (default/Bedrock/Vertex), pluggable cloud or local OpenAI-compatible LLM (air-gapped)
    ├─ PostgreSQL 16 (Row-Level Security by tenant) · Valkey (Redis protocol, D48) · object storage (S3-compatible) · search (PostgreSQL full-text + pgvector, D47)

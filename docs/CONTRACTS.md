@@ -233,3 +233,5 @@ M52 (NEX-846) · position-sources.ts defines SourceSettings, SourceStatus, Track
 M52 (NEX-875) · hasLocation(stop) in transport.ts is the one rule for a stop that has a place: 0, 0 means not set. Use it before any map, distance or arrival time.
 
 M52 (NEX-847) · bus-map.ts defines LiveBus and LiveStop. A family's LiveBus holds only its own child's stops and never names a rider.
+
+M92 (NEX-865) · cameras.ts defines CameraRecorder, Camera, CameraViewer, CameraViewing and PRIVATE_PLACE_KINDS. No shape holds an address, a sign-in or a picture.

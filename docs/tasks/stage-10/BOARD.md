@@ -55,7 +55,7 @@
 
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
-| NEX-865 | Camera module (M92): shapes, rights and catalogue entry — **SP** | planned | — | 850 | CAM-001, CAM-003 |
+| NEX-865 | Camera module (M92): shapes, rights and catalogue entry — **SP** | done | Claude | 850 | CAM-001, CAM-003 |
 | NEX-866 | Camera and recorder list: building, gate, classroom, bus; private places refused — **SP** | draft | — | 865 | CAM-001 |
 | NEX-867 | Recorder health: offline, covered, wrong clock, gaps in recording | draft | — | 866 | CAM-002 |
 | NEX-868 | Who may watch: the admin chooses people, rooms and hours; people are told about cameras — **SP** | draft | — | 866 | CAM-003 |

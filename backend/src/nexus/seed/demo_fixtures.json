@@ -5656,6 +5656,30 @@
       "moduleId": "M82",
       "sensitive": true,
       "descriptionKey": "m82.permission.residencyRead"
+    },
+    {
+      "code": "m92.cameras.read",
+      "moduleId": "M92",
+      "sensitive": true,
+      "descriptionKey": "m92.permission.camerasRead"
+    },
+    {
+      "code": "m92.cameras.manage",
+      "moduleId": "M92",
+      "sensitive": true,
+      "descriptionKey": "m92.permission.camerasManage"
+    },
+    {
+      "code": "m92.viewers.manage",
+      "moduleId": "M92",
+      "sensitive": true,
+      "descriptionKey": "m92.permission.viewersManage"
+    },
+    {
+      "code": "m92.viewings.read",
+      "moduleId": "M92",
+      "sensitive": true,
+      "descriptionKey": "m92.permission.viewingsRead"
     }
   ],
   "roles": [
@@ -5936,7 +5960,11 @@
         "m81.sustainability.manage",
         "m81.reports.approve",
         "m82.trust.read",
-        "m82.residency.read"
+        "m82.residency.read",
+        "m92.cameras.read",
+        "m92.cameras.manage",
+        "m92.viewers.manage",
+        "m92.viewings.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -6221,7 +6249,11 @@
         "m81.sustainability.manage",
         "m81.reports.approve",
         "m82.trust.read",
-        "m82.residency.read"
+        "m82.residency.read",
+        "m92.cameras.read",
+        "m92.cameras.manage",
+        "m92.viewers.manage",
+        "m92.viewings.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -6727,7 +6759,11 @@
         "m81.sustainability.manage",
         "m81.reports.approve",
         "m82.trust.read",
-        "m82.residency.read"
+        "m82.residency.read",
+        "m92.cameras.read",
+        "m92.cameras.manage",
+        "m92.viewers.manage",
+        "m92.viewings.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -7012,7 +7048,11 @@
         "m81.sustainability.manage",
         "m81.reports.approve",
         "m82.trust.read",
-        "m82.residency.read"
+        "m82.residency.read",
+        "m92.cameras.read",
+        "m92.cameras.manage",
+        "m92.viewers.manage",
+        "m92.viewings.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -7518,7 +7558,11 @@
         "m81.sustainability.manage",
         "m81.reports.approve",
         "m82.trust.read",
-        "m82.residency.read"
+        "m82.residency.read",
+        "m92.cameras.read",
+        "m92.cameras.manage",
+        "m92.viewers.manage",
+        "m92.viewings.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -7803,7 +7847,11 @@
         "m81.sustainability.manage",
         "m81.reports.approve",
         "m82.trust.read",
-        "m82.residency.read"
+        "m82.residency.read",
+        "m92.cameras.read",
+        "m92.cameras.manage",
+        "m92.viewers.manage",
+        "m92.viewings.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -8309,7 +8357,11 @@
         "m81.sustainability.manage",
         "m81.reports.approve",
         "m82.trust.read",
-        "m82.residency.read"
+        "m82.residency.read",
+        "m92.cameras.read",
+        "m92.cameras.manage",
+        "m92.viewers.manage",
+        "m92.viewings.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -8594,7 +8646,11 @@
         "m81.sustainability.manage",
         "m81.reports.approve",
         "m82.trust.read",
-        "m82.residency.read"
+        "m82.residency.read",
+        "m92.cameras.read",
+        "m92.cameras.manage",
+        "m92.viewers.manage",
+        "m92.viewings.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -9100,7 +9156,11 @@
         "m81.sustainability.manage",
         "m81.reports.approve",
         "m82.trust.read",
-        "m82.residency.read"
+        "m82.residency.read",
+        "m92.cameras.read",
+        "m92.cameras.manage",
+        "m92.viewers.manage",
+        "m92.viewings.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -9385,7 +9445,11 @@
         "m81.sustainability.manage",
         "m81.reports.approve",
         "m82.trust.read",
-        "m82.residency.read"
+        "m82.residency.read",
+        "m92.cameras.read",
+        "m92.cameras.manage",
+        "m92.viewers.manage",
+        "m92.viewings.read"
       ],
       "allowedScopeKinds": [
         "group",
@@ -12737,6 +12801,41 @@
     {
       "tenantId": "ten-hm",
       "moduleId": "M82",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ls",
+      "moduleId": "M92",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-rv",
+      "moduleId": "M92",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-nb",
+      "moduleId": "M92",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-ax",
+      "moduleId": "M92",
+      "enabled": true,
+      "source": "plan",
+      "expiresAt": null
+    },
+    {
+      "tenantId": "ten-hm",
+      "moduleId": "M92",
       "enabled": true,
       "source": "plan",
       "expiresAt": null

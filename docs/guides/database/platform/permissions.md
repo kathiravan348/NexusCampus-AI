@@ -12,6 +12,10 @@ Migration `0178_stage9_access` adds sensitive permissions `m52.attendance.take`,
 `m80.reader.supervise`. Role sync grants them to Owner and Administrator only among built-in roles.
 They do not grant general boarding or device management access. Provider grants and API clients exclude all three.
 
+Migration `0202_cameras_access` adds `m92.cameras.read`, `m92.cameras.manage`, `m92.viewers.manage` and `m92.viewings.read`,
+all sensitive, for Owner and Administrator, and puts M92 into the plan `pln-enterprise`. It switches nothing on. None of
+the four lets its holder watch a camera (D346).
+
 Every endpoint is guarded by `nexus.core.permissions.require(permission, module)`: module switch first, then the
 permission in some scope; services narrow to the scopes with `Grants.allows` / `Grants.scopes`. A route-walk test
 fails any non-public endpoint without a guard.

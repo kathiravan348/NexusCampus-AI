@@ -278,7 +278,11 @@
       "m90.policy.read",
       "m91.media.manage",
       "m91.media.read",
-      "m91.portfolio.read"
+      "m91.portfolio.read",
+      "m92.cameras.manage",
+      "m92.cameras.read",
+      "m92.viewers.manage",
+      "m92.viewings.read"
     ]
   },
   {
@@ -560,7 +564,11 @@
       "m90.policy.read",
       "m91.media.manage",
       "m91.media.read",
-      "m91.portfolio.read"
+      "m91.portfolio.read",
+      "m92.cameras.manage",
+      "m92.cameras.read",
+      "m92.viewers.manage",
+      "m92.viewings.read"
     ]
   },
   {
