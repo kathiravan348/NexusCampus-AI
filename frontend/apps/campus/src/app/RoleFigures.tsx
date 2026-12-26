@@ -19,6 +19,7 @@ const BEFORE: Partial<
   Record<HomeFigure["code"], { key: MessageKey; more: "positive" | "negative" }>
 > = {
   attendance: { key: "m28.figures.before.day", more: "positive" },
+  ownAttendance: { key: "m28.figures.before.day", more: "positive" },
   feesMonth: { key: "m28.figures.before.month", more: "positive" },
 };
 const MONTHLY: ReadonlySet<FigureSeries["code"]> = new Set(["feesMonths"]);

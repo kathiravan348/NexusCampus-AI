@@ -2,9 +2,9 @@ import { HomeFiguresSchema, KpiSchema, type FiguresHome } from "@nexus/contracts
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { MOCK_HEADER } from "../context";
 import { mockDb, resetMockDb } from "../db";
-import { CAMPUS, TENANT, USER } from "../fixtures";
+import { CAMPUS, PERSON, TENANT, USER } from "../fixtures";
 import { server } from "../node";
-import { daysBefore, monthsBack } from "./figures";
+import { daysBefore, monthsBack } from "./figures-parts";
 
 const NOW = "2026-11-24T08:00:00Z";
 
@@ -85,6 +85,62 @@ describe("Home figures handler", () => {
     const leader = await home("leader", USER.lsPriya);
     expect(leader.figure("feesMonth")).toMatchObject({ value: 500, previous: 300 });
     expect(leader.points("feesMonths")?.map((row) => row.value)).toEqual([0, 0, 0, 0, 390, 500]);
+  });
+
+  it("gives a teacher only the own lessons, submissions and assessments", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    const own = mockDb.roleProfiles.find(
+      (row) => row.personId === PERSON.lsArjun && row.kind === "staff",
+    )!;
+    const slot = mockDb.timetableSlots.find((row) => row.staffProfileIds.includes(own.id))!;
+    const year = mockDb.calendars.find((row) => row.id === slot.academicYearId)!;
+    vi.setSystemTime(new Date("2026-11-24T08:00:00Z")); // a Tuesday
+    const lesson = { ...slot, weekday: 2, periodId: null, effectiveFrom: "2026-06-01" } as const;
+    mockDb.timetableSlots = [
+      { ...lesson, id: "slot-854-a", effectiveTo: null },
+      { ...lesson, id: "slot-854-b", effectiveTo: "2026-11-23" },
+      { ...lesson, id: "slot-854-c", effectiveTo: null, weekday: 3 },
+      { ...lesson, id: "slot-854-d", effectiveTo: null, staffProfileIds: ["someone"] },
+    ];
+    Object.assign(year, { startsOn: "2026-06-01", endsOn: "2027-03-31", holidays: [] });
+    const assessment = mockDb.assessments.find((row) => row.tenantId === TENANT.littleSteps)!;
+    const offering = mockDb.subjectOfferings.find(
+      (row) => row.id === assessment.subjectOfferingId,
+    )!;
+    offering.staffProfileIds = [own.id];
+    mockDb.assessments = ["2026-11-23", "2026-11-24", "2026-12-01", "2026-12-02"].map(
+      (dueOn, n) => ({
+        ...assessment,
+        id: `asm-854-${n}`,
+        status: "open",
+        dueOn,
+      }),
+    );
+    const teacher = await home("teacher", USER.lsArjun);
+    expect(teacher.figure("lessonsToday")?.value).toBe(1);
+    expect(teacher.figure("assessmentsWeek")?.value).toBe(2);
+    const waiting = teacher.figure("toMark")!.value;
+    const work = mockDb.assignments.find((row) =>
+      mockDb.courseSpaces.some(
+        (space) =>
+          space.id === row.courseSpaceId &&
+          space.status === "published" &&
+          space.staffProfileIds.includes(own.id),
+      ),
+    )!;
+    work.status = "published";
+    const sent = mockDb.assignmentSubmissions.find((row) => row.tenantId === TENANT.littleSteps)!;
+    mockDb.assignmentSubmissions.push({
+      ...sent,
+      id: "sub-854",
+      assignmentId: work.id,
+      status: "late",
+    });
+    expect((await home("teacher", USER.lsArjun)).figure("toMark")!.value).toBeGreaterThan(waiting);
+
+    year.holidays = [{ date: "2026-11-24", name: "Holiday" }];
+    expect((await home("teacher", USER.lsArjun)).figure("lessonsToday")?.value).toBe(0);
+    expect((await home("teacher", USER.lsPriya)).figure("lessonsToday")).toBeUndefined();
   });
 
   it("gives families nothing", async () => {
