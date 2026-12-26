@@ -32,6 +32,7 @@ import { demoAccessFixtures } from "./fixtures/stage3-access";
 import { withStage4Access } from "./fixtures/stage4-access";
 import { withStage5Access } from "./fixtures/stage5-access";
 import { withStage6Access } from "./fixtures/stage6-access";
+import { withStage10Access } from "./fixtures/stage10-access";
 import { withStage7Access } from "./fixtures/stage7-access";
 import {
   DRIVER_ASSIGNMENTS,
@@ -75,8 +76,8 @@ function clone<T>(items: readonly T[]): T[] {
 
 function createDb() {
   // Stage 7 access reaches the mock database only, not `export.ts` (D238).
-  const access = withStage7Access(
-    withStage6Access(withStage5Access(withStage4Access(demoAccessFixtures()))),
+  const access = withStage10Access(
+    withStage7Access(withStage6Access(withStage5Access(withStage4Access(demoAccessFixtures())))),
   );
   return {
     groups: clone(F.GROUPS),

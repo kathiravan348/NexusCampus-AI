@@ -145,3 +145,8 @@
 | M80 | Smart campus & IoT | RFID/biometric devices, sensors, energy, access hardware | K12 HE | L3 | Energy optimisation |
 | M81 | Sustainability & ESG | Energy, waste, carbon reports | GRP HE K12 | L0 | Report drafts |
 | M82 | Trust centre | Status page, certifications, sub-processors, data residency reports | All | L0 | — |
+
+## Stage 10 — Dashboards & cameras
+| ID | Module | Main features | Types | Off | AI |
+|---|---|---|---|---|---|
+| M92 | Cameras | Cameras and recorders by place, recorder health, people chosen to watch, viewing log; video stays on the school's own recorder, private places are refused | All | L0 | — |

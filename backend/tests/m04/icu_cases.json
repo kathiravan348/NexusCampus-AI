@@ -7104,6 +7104,10 @@
     "valid": true
   },
   {
+    "text": "Choose who may watch cameras",
+    "valid": true
+  },
+  {
     "text": "Choose…",
     "valid": true
   },
@@ -16836,6 +16840,10 @@
     "valid": true
   },
   {
+    "text": "Manage cameras and recorders",
+    "valid": true
+  },
+  {
     "text": "Manage consents",
     "valid": true
   },
@@ -24081,6 +24089,10 @@
   },
   {
     "text": "Read only",
+    "valid": true
+  },
+  {
+    "text": "Read the camera viewing log",
     "valid": true
   },
   {
@@ -33609,6 +33621,10 @@
   },
   {
     "text": "View text override",
+    "valid": true
+  },
+  {
+    "text": "View the camera list",
     "valid": true
   },
   {
@@ -48969,6 +48985,22 @@
   },
   {
     "text": "कैप्शन",
+    "valid": true
+  },
+  {
+    "text": "कैमरा देखे जाने का लॉग पढ़ना",
+    "valid": true
+  },
+  {
+    "text": "कैमरे और रिकॉर्डर प्रबंधित करना",
+    "valid": true
+  },
+  {
+    "text": "कैमरे कौन देख सकता है, यह चुनना",
+    "valid": true
+  },
+  {
+    "text": "कैमरों की सूची देखना",
     "valid": true
   },
   {
@@ -85277,6 +85309,22 @@
   },
   {
     "text": "கேப்டன் {index}",
+    "valid": true
+  },
+  {
+    "text": "கேமரா பார்வைப் பதிவைப் படித்தல்",
+    "valid": true
+  },
+  {
+    "text": "கேமராக்களின் பட்டியலைப் பார்த்தல்",
+    "valid": true
+  },
+  {
+    "text": "கேமராக்களை யார் பார்க்கலாம் என்பதைத் தேர்ந்தெடுத்தல்",
+    "valid": true
+  },
+  {
+    "text": "கேமராக்களையும் பதிவுக் கருவிகளையும் நிர்வகித்தல்",
     "valid": true
   },
   {

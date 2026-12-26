@@ -97,6 +97,7 @@ export * from "./emergency";
 export * from "./health";
 export * from "./wellbeing";
 export * from "./wallet";
+export * from "./cameras";
 export * from "./canteen";
 export * from "./shop";
 export * from "./transport";

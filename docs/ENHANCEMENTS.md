@@ -43,7 +43,7 @@ Record the first blocked step, affected role, missing operation and recovery pat
 | [6. Campus life and services](#6-campus-life-and-services) | M52–M56, M60–M62, M64–M70, M85 |
 | [7. Enterprise and ecosystem](#7-enterprise-and-ecosystem) | M73–M82 |
 | [Cross-cutting](#cross-cutting--across-modules) | Shared operations, policy, recovery, accessibility and governance |
-| [Proposed module — Cameras](#proposed-module--cameras) | Cameras, no ID assigned |
+| [Proposed module — Cameras](#proposed-module--cameras) | Cameras, approved as M92 (D346) |
 | [Proposed module — Campus displays & bells](#proposed-module--campus-displays--bells) | Digital signage and bells, no ID assigned |
 | [Proposed Control page — Module catalogue and details](#proposed-control-page--module-catalogue-and-details) | Versions, customer matrix, upgrades and special requests |
 
@@ -60,7 +60,7 @@ Record the first blocked step, affected role, missing operation and recovery pat
 | P2 · Enterprise | Manage groups, extensions, customer requests and upgrades. Add local camera viewing. |
 | P3 · Expansion | Evaluate advanced integrations, specialised automation, additional mobile platforms and optional device capabilities. Includes parked ideas. |
 
-**Record format.** Each entry has a permanent idea ID, title, suggested priority, category and observable acceptance check. Keep IDs stable when regrouping. Give a new independent outcome its next unused ID. The shared, camera, display and catalogue prefixes are idea groups only. No module IDs have been assigned to proposals.
+**Record format.** Each entry has a permanent idea ID, title, suggested priority, category and observable acceptance check. Keep IDs stable when regrouping. Give a new independent outcome its next unused ID. The shared, camera, display and catalogue prefixes are idea groups only. Cameras became M92 (D346); no other proposal has a module ID.
 
 | Field | Default for every entry unless specified |
 |---|---|
@@ -892,7 +892,7 @@ Use these shared capabilities through the owning module. An authorised action mu
 
 [Proposed device controls](POLICY-AND-OVERRIDES.md#proposed-capabilities)
 
-Optional concept, no module ID assigned. Start with local viewing, health monitoring and incident review. Installation staff control access. Control receives no images, footage, identity data or viewing links.
+Approved as M92, built in Stage 10 (D346). Start with local viewing, health monitoring and incident review. Installation staff control access. Control receives no images, footage, identity data or viewing links.
 
 - **Camera inventory.** Map building, floor, gate, classroom and vehicle cameras to local recorders through approved RTSP or ONVIF integrations. Exclude toilets, changing areas, sick rooms and counselling rooms. Keep footage and access control on the installation. (`ENH-CAM-001` · P2 · Integration)
 - **Recorder health.** Show availability, last check, clock drift, recording gaps and retention against the institution's verified requirement. Alert on a covered or offline device. Do not ship an unverified fixed retention period. (`ENH-CAM-002` · P2 · Recovery)

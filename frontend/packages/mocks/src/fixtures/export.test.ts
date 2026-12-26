@@ -6,6 +6,11 @@ import { designTokensJson } from "./design-tokens";
 import { paritySamplesJson } from "./parity";
 import { demoFixtures, demoFixturesJson, systemRoles, systemRolesJson } from "./export";
 import { STAGE6_ENTITLEMENTS, STAGE6_PERMISSIONS, STAGE6_ROLE_PERMISSIONS } from "./stage6-access";
+import {
+  STAGE10_ENTITLEMENTS,
+  STAGE10_PERMISSIONS,
+  STAGE10_ROLE_PERMISSIONS,
+} from "./stage10-access";
 import { STAGE7_ENTITLEMENTS, STAGE7_PERMISSIONS, STAGE7_ROLE_PERMISSIONS } from "./stage7-access";
 import { roleId, SYSTEM_ROLE_KEYS } from "./ids";
 
@@ -422,6 +427,7 @@ describe("demo fixtures export (backend seed, NEX-043)", () => {
   it.each([
     [6, STAGE6_PERMISSIONS, STAGE6_ROLE_PERMISSIONS, STAGE6_ENTITLEMENTS],
     [7, STAGE7_PERMISSIONS, STAGE7_ROLE_PERMISSIONS, STAGE7_ENTITLEMENTS],
+    [10, STAGE10_PERMISSIONS, STAGE10_ROLE_PERMISSIONS, STAGE10_ENTITLEMENTS],
   ] as const)(
     "exports Stage %i permissions, system-role grants and entitlements once",
     (_, stagePermissions, stageGrants, stageEntitlements) => {

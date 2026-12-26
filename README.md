@@ -5,7 +5,7 @@ institutes. It works offline, and AI features are optional. What it covers: [`do
 Plan and stages: [`docs/PLAN.md`](docs/PLAN.md).
 
 > **Current state:** Stages 1 to 9 are built and released (last: Stage 9, 2026-12-26): the campus app
-> (M01–M91), **Nexus Control**, our own provider app (P01–P18), and the **M84 install agent** for self-hosted installs.
+> (M01–M92), **Nexus Control**, our own provider app (P01–P18), and the **M84 install agent** for self-hosted installs.
 > What was tested and what is still open: [`docs/review/STAGE-9-RELEASE.md`](docs/review/STAGE-9-RELEASE.md) and
 > [`docs/review/OWNER-CHECKLIST.md`](docs/review/OWNER-CHECKLIST.md).
 

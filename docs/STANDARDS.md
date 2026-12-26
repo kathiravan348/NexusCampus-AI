@@ -138,6 +138,7 @@
 - **Campus server (M79):** joining needs a second person; it acts only for people signed in through it, for 7 days, on listed paths; only added entries travel; a refused change is sealed and kept; safety records keep the central version (D245, D256, D276, D300, D301).
 - **Devices (M80):** signed messages, one live certificate, unknown fields refused; door events never say who and cannot be filtered by person (D246, D257, D277, D302, D303).
 - **Sustainability (M81):** only the server calculates; no guessed figures; approved reports can only be withdrawn; drafts say they must not be quoted (D247, D258, D278, D304).
+- **Cameras (M92):** video stays on the school's own recorder; no right lets anybody watch, each viewer is chosen by name; never parents, learners or support staff; private places are refused; all rights are sensitive (D311, D346).
 
 ## 12. Demo data
 - Five fictional tenants with consistent ids and no real personal data (D16). Demo-only access and data stay in the mocks until a stage's freeze, then join the export and seed (D75, D196).

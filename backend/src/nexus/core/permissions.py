@@ -324,6 +324,10 @@ CATALOGUE: tuple[PermissionDef, ...] = (
     _p("m81.reports.approve", "m81.permission.reportsApprove"),
     _p("m82.trust.read", "m82.permission.trustRead"),
     _p("m82.residency.read", "m82.permission.residencyRead", True),
+    _p("m92.cameras.read", "m92.permission.camerasRead", True),
+    _p("m92.cameras.manage", "m92.permission.camerasManage", True),
+    _p("m92.viewers.manage", "m92.permission.viewersManage", True),
+    _p("m92.viewings.read", "m92.permission.viewingsRead", True),
 )
 CODES = frozenset(p.code for p in CATALOGUE)
 

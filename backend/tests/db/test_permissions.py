@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 from nexus.core.permissions import (
     CATALOGUE,
     CLIENT_CODES,
+    CODES,
     Authorized,
     Grants,
     Resource,
@@ -66,6 +67,21 @@ async def test_assigned_duties_are_sensitive(app_sessions: async_sessionmaker[As
     for role in load_fixtures()["roles"]:
         expected = duties if role["id"].endswith(("-owner", "-admin")) else set()
         assert duties.intersection(role["permissions"]) == expected, role["id"]
+
+
+@pytest.mark.anyio
+async def test_camera_rights_never_leave_the_school(app_sessions: async_sessionmaker[AsyncSession]) -> None:
+    rights = {"m92.cameras.read", "m92.cameras.manage", "m92.viewers.manage", "m92.viewings.read"}
+    assert {code for code in CODES if code.startswith("m92.")} == rights
+    assert rights.isdisjoint(CLIENT_CODES)
+    async with app_sessions() as session, session.begin():
+        await bind_tenant(session, RV)
+        provider = await provider_grants(session, "provider", ("M80", "M92"))
+        assert provider.has("m80.devices.read")
+        assert rights.isdisjoint(provider.permissions)
+    for role in load_fixtures()["roles"]:
+        expected = rights if role["id"].endswith(("-owner", "-admin")) else set()
+        assert rights.intersection(role["permissions"]) == expected, role["id"]
 
 
 @pytest.mark.anyio

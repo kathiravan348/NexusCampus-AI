@@ -4,7 +4,7 @@ import secrets
 
 from alembic.autogenerate import compare_metadata
 from alembic.migration import MigrationContext
-from sqlalchemy import create_engine, inspect
+from sqlalchemy import create_engine, inspect, text
 
 from nexus.core import audit_models as _audit  # noqa: F401  (registers the tables)
 from nexus.core import rbac_models as _rbac  # noqa: F401
@@ -45,6 +45,37 @@ def test_upgrade_head_and_downgrade_base_on_an_empty_database(postgres: None) ->
         engine.dispose()
         migrate(owner_url, app_password)  # and up again
     finally:
+        drop_test_database(name)
+
+
+def test_an_upgrade_adds_cameras_to_our_full_plan_only(postgres: None) -> None:
+    """NEX-865: a plan made by somebody else stays as it is, and no school gets the module switched on."""
+    name = f"nexus_test_{secrets.token_hex(4)}"
+    owner_url, app_password = create_test_database(name)
+    engine = create_engine(owner_url)
+    plans = text("SELECT id, modules FROM plans ORDER BY id")
+    try:
+        migrate(owner_url, app_password, "0201_learner_leave")
+        with engine.begin() as conn:
+            for plan, code in (("pln-enterprise", "enterprise"), ("pln-own", "own")):
+                conn.execute(
+                    text(
+                        "INSERT INTO plans (id, code, name_key, modules, ai_credits_per_month) "
+                        "VALUES (:id, :code, 'm05.plan.enterprise', '{M80,M91}', 0)"
+                    ),
+                    {"id": plan, "code": code},
+                )
+        before = {"pln-enterprise": ["M80", "M91"], "pln-own": ["M80", "M91"]}
+        migrate(owner_url, app_password)
+        with engine.connect() as conn:
+            assert dict(conn.execute(plans).tuples().all()) == before | {"pln-enterprise": ["M80", "M91", "M92"]}
+            assert conn.scalar(text("SELECT count(*) FROM entitlements WHERE module_id = 'M92'")) == 0
+        downgrade(owner_url, app_password, "0201_learner_leave")
+        with engine.connect() as conn:
+            assert dict(conn.execute(plans).tuples().all()) == before
+            assert conn.scalar(text("SELECT count(*) FROM permissions WHERE module_id = 'M92'")) == 0
+    finally:
+        engine.dispose()
         drop_test_database(name)
 
 

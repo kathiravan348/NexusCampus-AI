@@ -17,7 +17,7 @@ def _modules(*spans: tuple[int, int]) -> list[str]:
 # The platform and everything a year needs, from admissions to year-end. Always on (DB CHECK `core_always_on`).
 ALWAYS_ON = sorted({*CORE, *_modules((8, 9), (12, 28), (84, 84), (86, 86))})
 _TEACHING_AND_SERVICES = _modules((10, 11), (29, 50), (52, 64), (74, 79), (82, 82), (85, 85), (88, 88), (91, 91))
-_ALL_OPTIONAL = _modules((10, 11), (29, 82), (85, 85), (87, 91))
+_ALL_OPTIONAL = _modules((10, 11), (29, 82), (85, 85), (87, 92))
 # id, code, text key, optional modules (off until an administrator switches them on), AI credits, learner limit
 PLANS: tuple[tuple[str, str, str, list[str], int, int | None], ...] = (
     ("pln-starter", "starter", "m05.plan.starter", [], 0, 100),
