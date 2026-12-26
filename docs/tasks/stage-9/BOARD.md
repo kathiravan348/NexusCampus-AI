@@ -81,7 +81,7 @@
 |---|---|---|---|---|---|
 | NEX-848 | Test with a real reader and tracker: simulated devices done, waits for the Owner's devices (D335) | in-progress | Claude | 844, 847 | M80-001 |
 | NEX-849 | Owner review build: walkthrough and feedback (build ready, waits for the Owner) | in-progress | Claude | 845, 848 | — |
-| NEX-882 | Transport, gate and trips follow the place of the right (M52, M60, M66) — **SP** | in-progress | Claude | 847 | — |
+| NEX-882 | Transport, gate and trips follow the place of the right (M52, M60, M66) — **SP** | done | Claude | 847 | — |
 | NEX-850 | Harden and release: offline, languages, accessibility, security, install, upgrade, guides — **SP** | draft | — | 849 | — |
 
 ## Not in this stage
