@@ -4,7 +4,7 @@
 > `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5). **SP** = security pass (D168).
 > Ideas are in [`ENHANCEMENTS.md`](../../ENHANCEMENTS.md), without the `ENH-` prefix here. Rules: [`STANDARDS.md`](../../STANDARDS.md).
 
-**Step:** In build from 2026-12-25 (D310, D332, D334).
+**Step:** Built 2026-12-26. Waits for the Owner: review (849), real devices (848) and the release (`STAGE-9-RELEASE.md`).
 **Goal:** buses, gates, trips and devices work with the real learners of Stage 8, and every child is accounted for from home to school and back.
 **Builder:** Codex to NEX-845, then Claude, one task at a time (D332, D334) · **Tasks:** 32 (NEX-821–850, 875, 882), checked again when the stage opens
 
@@ -82,7 +82,7 @@
 | NEX-848 | Test with a real reader and tracker: simulated devices done, waits for the Owner's devices (D335) | in-progress | Claude | 844, 847 | M80-001 |
 | NEX-849 | Owner review build: walkthrough and feedback (build ready, waits for the Owner) | in-progress | Claude | 845, 848 | — |
 | NEX-882 | Transport, gate and trips follow the place of the right (M52, M60, M66) — **SP** | done | Claude | 847 | — |
-| NEX-850 | Harden and release: offline, languages, accessibility, security, install, upgrade, guides — **SP** | draft | — | 849 | — |
+| NEX-850 | Harden and release: offline, languages, accessibility, security, install, upgrade, guides — **SP** | done | Claude | 847, 882 | — |
 
 ## Not in this stage
 - Cameras and role dashboards (Stage 10).
