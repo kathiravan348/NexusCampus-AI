@@ -3,6 +3,7 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import { useIotDeviceIdentities, useIotDevices, useIotReadings } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { DeviceSimulator } from "./DeviceSimulator";
 import { AddDevice } from "./AddDevice";
 import { DeviceActions } from "./DeviceActions";
 import { card, KIND_KEY, MoreRows, useFormats } from "./shared";
@@ -37,6 +38,7 @@ export function DevicesTab(rights: Rights) {
     <section className="space-y-4">
       <h2 className="text-section-title font-semibold">{t("m80.tab.devices")}</h2>
       {rights.showCertificates && <AddDevice />}
+      {rights.showCertificates && <DeviceSimulator />}
       {!rows ? (
         <TimeQueryState query={query} />
       ) : rows.length === 0 ? (

@@ -9,6 +9,7 @@ from sqlalchemy import select, update
 from nexus.core.ids import new_id
 from nexus.modules.m78.pages import now
 from nexus.modules.m79.models import EdgeNode
+from nexus.modules.m80 import adapters
 from nexus.modules.m80.certificates import new_identity
 from nexus.modules.m80.models import UNITS, IotDevice, IotIdentity, IotMeter, IotSuggestion
 from nexus.modules.m80.router import ENERGY, IN_USE, MANAGE
@@ -144,3 +145,10 @@ async def decide(writer: Decider, request: Request, row_id: str) -> SuggestionOu
     row.decision, row.decided_by_staff_profile_id, row.decided_at = decision, writer.staff_id, now()
     await writer.audit("iotEnergySuggestion", row.id, "decision", "decidedByStaffProfileId", "decidedAt")
     return out(SuggestionOut, row)
+
+
+@router.post("/iot-simulations")
+async def simulate_device(writer: Manager, request: Request) -> adapters.Report:
+    result = adapters.simulate(parse(adapters.Simulation, await request.body()))
+    await writer.audit("deviceSimulation", new_id("sim"), "adapter", "scenario")
+    return result
