@@ -30,6 +30,7 @@ vi.mock("@nexus/services", async (importOriginal) => ({
   useEntitlements: () => ({ data: { items: [{ moduleId: "M11", enabled: state.entitled }] } }),
   useAiSettings: () => ({ data: { enabled: state.aiEnabled } }),
 }));
+vi.mock("../../app/NeedsAttention", () => ({ NeedsAttention: () => null }));
 vi.mock("../../app/RouteGuard", () => ({ useOnline: () => state.online }));
 vi.mock("../../app/TenantRuntime", () => ({
   useRuntime: () => ({ locale: "en", timeZone: "Asia/Kolkata" }),

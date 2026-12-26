@@ -6,7 +6,8 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 
 from nexus.core.permissions import Authorized, require
-from nexus.modules.m28.schemas import KpiOut, RoleHomeOut
+from nexus.modules.m28.attention import attention
+from nexus.modules.m28.schemas import AttentionOut, KpiOut, RoleHomeOut
 from nexus.modules.m28.service import DASHBOARDS_READ, dashboard_kpis, role_home
 
 router = APIRouter(prefix="/api/v1", tags=["m28 homes and dashboards"])
@@ -17,6 +18,11 @@ Leader = Annotated[Authorized, Depends(require(DASHBOARDS_READ, "M28"), scope="f
 @router.get("/me/home")
 async def me_home(auth: Member) -> RoleHomeOut:
     return await role_home(auth)
+
+
+@router.get("/me/attention")
+async def me_attention(auth: Member) -> AttentionOut:
+    return await attention(auth)
 
 
 @router.get("/dashboards/kpis")

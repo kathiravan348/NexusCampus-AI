@@ -2884,6 +2884,10 @@
     "valid": true
   },
   {
+    "text": "Admission applications to decide",
+    "valid": true
+  },
+  {
     "text": "Admission date",
     "valid": true
   },
@@ -4364,6 +4368,10 @@
     "valid": true
   },
   {
+    "text": "Attendance registers to finish",
+    "valid": true
+  },
+  {
     "text": "Attendance sessions",
     "valid": true
   },
@@ -4957,6 +4965,10 @@
   },
   {
     "text": "Boarders in this block",
+    "valid": true
+  },
+  {
+    "text": "Boarders not back in time",
     "valid": true
   },
   {
@@ -10152,6 +10164,10 @@
     "valid": true
   },
   {
+    "text": "Earliest date: {date}",
+    "valid": true
+  },
+  {
     "text": "Early help",
     "valid": true
   },
@@ -12556,6 +12572,10 @@
     "valid": true
   },
   {
+    "text": "Fee invoices past their date",
+    "valid": true
+  },
+  {
     "text": "Fee lines",
     "valid": true
   },
@@ -12573,6 +12593,10 @@
   },
   {
     "text": "Fee receipt",
+    "valid": true
+  },
+  {
+    "text": "Fee refunds to decide",
     "valid": true
   },
   {
@@ -14085,6 +14109,10 @@
   },
   {
     "text": "Hostel block",
+    "valid": true
+  },
+  {
+    "text": "Hostel out-passes to decide",
     "valid": true
   },
   {
@@ -15828,6 +15856,14 @@
     "valid": true
   },
   {
+    "text": "Leave requests of learners",
+    "valid": true
+  },
+  {
+    "text": "Leave requests of staff",
+    "valid": true
+  },
+  {
     "text": "Leave the queue for this book?",
     "valid": true
   },
@@ -15949,6 +15985,10 @@
   },
   {
     "text": "Lesson plans could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Lesson plans to review",
     "valid": true
   },
   {
@@ -17028,6 +17068,10 @@
     "valid": true
   },
   {
+    "text": "Marks to enter",
+    "valid": true
+  },
+  {
     "text": "Marks unchanged",
     "valid": true
   },
@@ -17965,6 +18009,10 @@
   },
   {
     "text": "Needs treatment",
+    "valid": true
+  },
+  {
+    "text": "Needs your attention",
     "valid": true
   },
   {
@@ -20425,6 +20473,10 @@
   },
   {
     "text": "Nothing is shared here yet.",
+    "valid": true
+  },
+  {
+    "text": "Nothing is waiting for you.",
     "valid": true
   },
   {
@@ -23400,6 +23452,10 @@
     "valid": true
   },
   {
+    "text": "Purchase requests to decide",
+    "valid": true
+  },
+  {
     "text": "Purchase requisitions",
     "valid": true
   },
@@ -24828,6 +24884,10 @@
     "valid": true
   },
   {
+    "text": "Repairs nobody has taken",
+    "valid": true
+  },
+  {
     "text": "Replace",
     "valid": true
   },
@@ -24933,6 +24993,10 @@
   },
   {
     "text": "Report cards not published yet",
+    "valid": true
+  },
+  {
+    "text": "Report cards to publish",
     "valid": true
   },
   {
@@ -25061,6 +25125,10 @@
   },
   {
     "text": "Requesting an export needs a connection.",
+    "valid": true
+  },
+  {
+    "text": "Requests about personal data",
     "valid": true
   },
   {
@@ -27369,6 +27437,10 @@
   },
   {
     "text": "Service desk",
+    "valid": true
+  },
+  {
+    "text": "Service desk requests",
     "valid": true
   },
   {
@@ -30868,6 +30940,10 @@
     "valid": true
   },
   {
+    "text": "This list could not be updated.",
+    "valid": true
+  },
+  {
     "text": "This list does not say who passed, and you cannot look for a person in it.",
     "valid": true
   },
@@ -31377,6 +31453,10 @@
   },
   {
     "text": "To date (optional)",
+    "valid": true
+  },
+  {
+    "text": "To do",
     "valid": true
   },
   {
@@ -37188,6 +37268,18 @@
     "valid": true
   },
   {
+    "text": "{late, plural, one {# is late} other {# are late}}. Earliest date: {date}",
+    "valid": true
+  },
+  {
+    "text": "{late, plural, one {# में देरी हो चुकी है} other {# में देरी हो चुकी है}}। सबसे पहली तारीख: {date}",
+    "valid": true
+  },
+  {
+    "text": "{late, plural, one {# தாமதமாகியுள்ளது} other {# தாமதமாகியுள்ளன}}. முதல் தேதி: {date}",
+    "valid": true
+  },
+  {
     "text": "{learner} — {room}, {bed}",
     "valid": true
   },
@@ -42432,6 +42524,10 @@
     "valid": true
   },
   {
+    "text": "आपके ध्यान की ज़रूरत",
+    "valid": true
+  },
+  {
     "text": "आपके पाठ्यक्रम कक्षों की ऑनलाइन परीक्षाएँ यहाँ दिखाई देंगी।",
     "valid": true
   },
@@ -42489,6 +42585,10 @@
   },
   {
     "text": "आपके लिए उपलब्ध शिक्षार्थियों के रिकॉर्ड यहाँ दिखाई देंगे।",
+    "valid": true
+  },
+  {
+    "text": "आपके लिए कुछ भी लंबित नहीं है।",
     "valid": true
   },
   {
@@ -46584,6 +46684,10 @@
     "valid": true
   },
   {
+    "text": "करना है",
+    "valid": true
+  },
+  {
     "text": "कर्ता",
     "valid": true
   },
@@ -46605,6 +46709,10 @@
   },
   {
     "text": "कर्मचारियों के कार्य-मूल्यांकन प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारियों के छुट्टी के अनुरोध",
     "valid": true
   },
   {
@@ -52464,6 +52572,10 @@
     "valid": true
   },
   {
+    "text": "दर्ज किए जाने वाले अंक",
+    "valid": true
+  },
+  {
     "text": "दर्ज किया गया",
     "valid": true
   },
@@ -52944,6 +53056,10 @@
     "valid": true
   },
   {
+    "text": "देय तिथि पार कर चुके शुल्क बिल",
+    "valid": true
+  },
+  {
     "text": "देय तिथि बीत गई",
     "valid": true
   },
@@ -52961,6 +53077,10 @@
   },
   {
     "text": "देयता",
+    "valid": true
+  },
+  {
+    "text": "देर",
     "valid": true
   },
   {
@@ -53869,6 +53989,22 @@
   },
   {
     "text": "निर्णय की प्रतीक्षा",
+    "valid": true
+  },
+  {
+    "text": "निर्णय के लिए खरीद अनुरोध",
+    "valid": true
+  },
+  {
+    "text": "निर्णय के लिए छात्रावास आउट-पास",
+    "valid": true
+  },
+  {
+    "text": "निर्णय के लिए प्रवेश आवेदन",
+    "valid": true
+  },
+  {
+    "text": "निर्णय के लिए शुल्क वापसी",
     "valid": true
   },
   {
@@ -56064,6 +56200,10 @@
     "valid": true
   },
   {
+    "text": "पूरे करने वाले उपस्थिति रजिस्टर",
+    "valid": true
+  },
+  {
     "text": "पूरे किए गए कार्य",
     "valid": true
   },
@@ -56381,6 +56521,10 @@
   },
   {
     "text": "प्रकाशित कार्ड बदलेगा",
+    "valid": true
+  },
+  {
+    "text": "प्रकाशित किए जाने वाले रिपोर्ट कार्ड",
     "valid": true
   },
   {
@@ -59940,6 +60084,10 @@
     "valid": true
   },
   {
+    "text": "मरम्मत के टिकट जिन्हें किसी ने नहीं लिया",
+    "valid": true
+  },
+  {
     "text": "मरम्मत में",
     "valid": true
   },
@@ -62057,6 +62205,10 @@
   },
   {
     "text": "यह सुरक्षा रिकॉर्ड है। कैंपस सर्वर इसे कभी नहीं बदल सकता।",
+    "valid": true
+  },
+  {
+    "text": "यह सूची अपडेट नहीं हो सकी।",
     "valid": true
   },
   {
@@ -65080,6 +65232,10 @@
     "valid": true
   },
   {
+    "text": "व्यक्तिगत डेटा से जुड़े अनुरोध",
+    "valid": true
+  },
+  {
     "text": "व्यक्तिगत भेंट",
     "valid": true
   },
@@ -65349,6 +65505,10 @@
   },
   {
     "text": "शिक्षार्थियों की प्रतिबंधित जानकारी देखें",
+    "valid": true
+  },
+  {
+    "text": "शिक्षार्थियों के छुट्टी के अनुरोध",
     "valid": true
   },
   {
@@ -66960,6 +67120,10 @@
     "valid": true
   },
   {
+    "text": "सबसे पहली तारीख: {date}",
+    "valid": true
+  },
+  {
     "text": "सभा स्थल पर किसी को दर्ज किया गया",
     "valid": true
   },
@@ -67249,6 +67413,10 @@
   },
   {
     "text": "समय पर",
+    "valid": true
+  },
+  {
+    "text": "समय पर नहीं लौटे छात्रावासी",
     "valid": true
   },
   {
@@ -67661,6 +67829,10 @@
   },
   {
     "text": "समीक्षा के लिए चिह्नित करें",
+    "valid": true
+  },
+  {
+    "text": "समीक्षा के लिए पाठ योजनाएँ",
     "valid": true
   },
   {
@@ -69029,6 +69201,10 @@
   },
   {
     "text": "सेवा जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "सेवा डेस्क के अनुरोध",
     "valid": true
   },
   {
@@ -75800,6 +75976,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பட்டியலைப் புதுப்பிக்க முடியவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பணி நிலையை இவ்வாறு மாற்ற முடியாது. புதுப்பித்து தற்போதைய நிலையைச் சரிபார்க்கவும்.",
     "valid": true
   },
@@ -77352,6 +77532,10 @@
     "valid": true
   },
   {
+    "text": "உங்களுக்காக எதுவும் காத்திருக்கவில்லை.",
+    "valid": true
+  },
+  {
     "text": "உங்களுக்காகக் காத்திருக்கிறது",
     "valid": true
   },
@@ -77409,6 +77593,10 @@
   },
   {
     "text": "உங்கள் கடைசி நிர்வாகப் பங்கை நீங்களே நீக்க முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் கவனம் தேவை",
     "valid": true
   },
   {
@@ -81636,6 +81824,10 @@
     "valid": true
   },
   {
+    "text": "கற்பவர்களின் விடுப்புக் கோரிக்கைகள்",
+    "valid": true
+  },
+  {
     "text": "கற்பவர்களுக்கு",
     "valid": true
   },
@@ -83485,6 +83677,10 @@
   },
   {
     "text": "கெடு கடந்தது",
+    "valid": true
+  },
+  {
+    "text": "கெடு தாண்டிய கட்டண விலைப்பட்டியல்கள்",
     "valid": true
   },
   {
@@ -85536,6 +85732,10 @@
     "valid": true
   },
   {
+    "text": "செய்ய வேண்டியது",
+    "valid": true
+  },
+  {
     "text": "செலரி",
     "valid": true
   },
@@ -86053,6 +86253,10 @@
   },
   {
     "text": "சேவை மையக் கோரிக்கைகளைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "சேவை மையக் கோரிக்கைகள்",
     "valid": true
   },
   {
@@ -86605,6 +86809,10 @@
   },
   {
     "text": "தனிப்பட்ட தரவு உள்ளது",
+    "valid": true
+  },
+  {
+    "text": "தனிப்பட்ட தரவு குறித்த கோரிக்கைகள்",
     "valid": true
   },
   {
@@ -90884,6 +91092,10 @@
     "valid": true
   },
   {
+    "text": "நேரத்திற்குத் திரும்பாத விடுதி மாணவர்கள்",
+    "valid": true
+  },
+  {
     "text": "நேரத்தை மாற்றுதல்",
     "valid": true
   },
@@ -91964,6 +92176,10 @@
     "valid": true
   },
   {
+    "text": "பணியாளர்களின் விடுப்புக் கோரிக்கைகள்",
+    "valid": true
+  },
+  {
     "text": "பணியாளர்களுக்கு",
     "valid": true
   },
@@ -92329,6 +92545,10 @@
   },
   {
     "text": "பதிவு செய்தவர்: {name}",
+    "valid": true
+  },
+  {
+    "text": "பதிவு செய்ய வேண்டிய மதிப்பெண்கள்",
     "valid": true
   },
   {
@@ -95444,6 +95664,10 @@
     "valid": true
   },
   {
+    "text": "மதிப்பாய்வுக்கான பாடத் திட்டங்கள்",
+    "valid": true
+  },
+  {
     "text": "மதிப்பாய்வுக்கு அனுப்பவும்",
     "valid": true
   },
@@ -97036,6 +97260,10 @@
     "valid": true
   },
   {
+    "text": "முடிக்க வேண்டிய வருகைப் பதிவேடுகள்",
+    "valid": true
+  },
+  {
     "text": "முடிக்கப்படவில்லை",
     "valid": true
   },
@@ -97165,6 +97393,22 @@
   },
   {
     "text": "முடிவு {time}",
+    "valid": true
+  },
+  {
+    "text": "முடிவு செய்ய வேண்டிய கட்டணத் திருப்பிச் செலுத்தல்கள்",
+    "valid": true
+  },
+  {
+    "text": "முடிவு செய்ய வேண்டிய கொள்முதல் கோரிக்கைகள்",
+    "valid": true
+  },
+  {
+    "text": "முடிவு செய்ய வேண்டிய சேர்க்கை விண்ணப்பங்கள்",
+    "valid": true
+  },
+  {
+    "text": "முடிவு செய்ய வேண்டிய விடுதி வெளிச்செல்லும் அனுமதிகள்",
     "valid": true
   },
   {
@@ -97565,6 +97809,10 @@
   },
   {
     "text": "முதல் சான்றிதழை வழங்கிய பிறகே இது இயங்கத் தொடங்கும்.",
+    "valid": true
+  },
+  {
+    "text": "முதல் தேதி: {date}",
     "valid": true
   },
   {
@@ -98405,6 +98653,10 @@
   },
   {
     "text": "யாரும் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "யாரும் எடுக்காத பழுதுபார்ப்புகள்",
     "valid": true
   },
   {
@@ -101669,6 +101921,10 @@
   },
   {
     "text": "வெளியிட பிழைகளைச் சரிசெய்யவும்",
+    "valid": true
+  },
+  {
+    "text": "வெளியிட வேண்டிய மதிப்பெண் அறிக்கைகள்",
     "valid": true
   },
   {

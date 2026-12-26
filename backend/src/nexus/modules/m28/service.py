@@ -42,7 +42,7 @@ def card(kind: str, module: str, href: str, count: int | None, title_key: str | 
     )
 
 
-async def _institution(auth: Authorized) -> Institution:
+async def first_institution(auth: Authorized) -> Institution:
     first = await auth.ctx.db.scalar(select(Institution).order_by(Institution.id).limit(1))
     if first is None:
         raise ApiError(403, "forbidden", "You do not have permission to do this.")
@@ -50,7 +50,7 @@ async def _institution(auth: Authorized) -> Institution:
 
 
 async def _today(auth: Authorized, now: datetime) -> date:
-    institution = await _institution(auth)
+    institution = await first_institution(auth)
     return now.astimezone(ZoneInfo(institution.time_zone)).date()
 
 
@@ -130,7 +130,7 @@ async def staff_cards(auth: Authorized, staff_ids: list[str], now: datetime) -> 
 
 async def dashboard_kpis(auth: Authorized, now: datetime) -> list[KpiOut]:
     db = auth.ctx.db
-    currency = (await _institution(auth)).currency
+    currency = (await first_institution(auth)).currency
     marks = int(await db.scalar(select(func.count()).select_from(AttendanceMark)) or 0)
     attended = int(
         await db.scalar(select(func.count()).where(AttendanceMark.status.in_(("present", "late", "remote")))) or 0

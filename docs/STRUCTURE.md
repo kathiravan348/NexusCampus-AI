@@ -202,3 +202,5 @@ NEX-875 — M52 StopMap.tsx draws points on the installation's own map; mapLibra
 NEX-847 — M52 live_map.py decides who sees which running bus; arrivals.py works out progress and arrival times (D336). LiveMap.tsx and TripReplay.tsx draw on StopMap.tsx and use bus-map.ts in contracts, services and mocks.
 
 NEX-846 — M52 position_sources.py, position_tracker.py, position_retention.py, position_models.py and position_schemas.py use migration 0199; write_guard.py holds the shared M52 write guard. PositionSources.tsx, PositionExpiry.tsx and PhoneSharing.tsx use position-sources.ts in contracts, services and mocks.
+
+NEX-852 — M28 attention.py lists what waits for a person from 15 sources, each with the rule of its own module. app/NeedsAttention.tsx shows it on Home, M27 and M28 through attention.ts in contracts and mocks.

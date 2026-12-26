@@ -1,5 +1,5 @@
 import { renderHook, waitFor } from "@testing-library/react";
-import { useDashboardKpis, useRoleHome } from "../index";
+import { useAttention, useDashboardKpis, useRoleHome } from "../index";
 import { ADMIN, freshDb, signInAs, startMockServer, wrapper } from "../test-utils";
 
 startMockServer();
@@ -9,6 +9,7 @@ describe("M28 hooks", () => {
     signInAs(ADMIN);
     const { result } = renderHook(
       () => ({
+        attention: useAttention(),
         home: useRoleHome(),
         kpis: useDashboardKpis(),
       }),
@@ -16,6 +17,7 @@ describe("M28 hooks", () => {
     );
 
     await waitFor(() => {
+      expect(result.current.attention.data?.checked).toContain("learnerLeave");
       expect(result.current.home.data).toMatchObject({
         role: "leader",
         learnerIds: [],

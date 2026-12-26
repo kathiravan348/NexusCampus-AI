@@ -3,7 +3,7 @@
 Home cards and KPIs carry counts and aggregates only, never other people's personal data (G-6, V-7).
 """
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import Annotated, Literal, Self
 
 from pydantic import Field, StrictInt, StringConstraints, model_validator
@@ -72,3 +72,40 @@ class KpiOut(Contract):
         if self.unit == "minor_units" and not float(self.value).is_integer():
             raise ValueError("value must be an integer when unit is minor_units")
         return self
+
+
+AttentionCode = Literal[
+    "boardersLate",
+    "dataRequests",
+    "registers",
+    "learnerLeave",
+    "marks",
+    "reportCards",
+    "lessonPlans",
+    "applications",
+    "overdueFees",
+    "refunds",
+    "staffLeave",
+    "outPasses",
+    "purchases",
+    "repairs",
+    "serviceRequests",
+]
+
+
+class AttentionEntryOut(Contract):
+    """One kind of work that waits (`contracts/src/attention.ts`): counts only, no name and no record id."""
+
+    code: AttentionCode
+    module_id: Annotated[str, StringConstraints(pattern=r"^[MP](0[1-9]|[1-9]\d)$")]
+    count: Annotated[StrictInt, Field(ge=1)]
+    late: Annotated[StrictInt, Field(ge=0)]
+    oldest_on: date | None
+    urgency: Literal["info", "warning", "critical"]
+    href: Annotated[str, StringConstraints(max_length=200, pattern=r"^/[a-z0-9/-]*$")]
+
+
+class AttentionOut(Contract):
+    entries: Annotated[list[AttentionEntryOut], Field(max_length=40)]
+    checked: Annotated[list[AttentionCode], Field(max_length=40)]
+    generated_at: datetime

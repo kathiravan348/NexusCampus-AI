@@ -66483,6 +66483,212 @@
       ]
     },
     {
+      "contract": "Attention",
+      "samples": [
+        {
+          "sample": {
+            "entries": [
+              {
+                "code": "registers",
+                "moduleId": "M17",
+                "count": 3,
+                "late": 2,
+                "oldestOn": "2026-11-24",
+                "urgency": "warning",
+                "href": "/attendance"
+              }
+            ],
+            "checked": [
+              "registers",
+              "marks"
+            ],
+            "generatedAt": "2026-11-26T08:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "entries": [
+              {
+                "code": "registers",
+                "moduleId": "M17",
+                "count": 3,
+                "late": 2,
+                "oldestOn": "2026-11-24",
+                "urgency": "warning",
+                "href": "/attendance"
+              }
+            ],
+            "checked": [
+              "registers",
+              "marks"
+            ],
+            "generatedAt": "2026-11-26T08:00:00Z",
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "checked": [
+              "registers",
+              "marks"
+            ],
+            "generatedAt": "2026-11-26T08:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entries": null,
+            "checked": [
+              "registers",
+              "marks"
+            ],
+            "generatedAt": "2026-11-26T08:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entries": "not-a-list",
+            "checked": [
+              "registers",
+              "marks"
+            ],
+            "generatedAt": "2026-11-26T08:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entries": [
+              {
+                "code": "registers",
+                "moduleId": "M17",
+                "count": 3,
+                "late": 2,
+                "oldestOn": "2026-11-24",
+                "urgency": "warning",
+                "href": "/attendance"
+              }
+            ],
+            "generatedAt": "2026-11-26T08:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entries": [
+              {
+                "code": "registers",
+                "moduleId": "M17",
+                "count": 3,
+                "late": 2,
+                "oldestOn": "2026-11-24",
+                "urgency": "warning",
+                "href": "/attendance"
+              }
+            ],
+            "checked": null,
+            "generatedAt": "2026-11-26T08:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entries": [
+              {
+                "code": "registers",
+                "moduleId": "M17",
+                "count": 3,
+                "late": 2,
+                "oldestOn": "2026-11-24",
+                "urgency": "warning",
+                "href": "/attendance"
+              }
+            ],
+            "checked": "not-a-list",
+            "generatedAt": "2026-11-26T08:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entries": [
+              {
+                "code": "registers",
+                "moduleId": "M17",
+                "count": 3,
+                "late": 2,
+                "oldestOn": "2026-11-24",
+                "urgency": "warning",
+                "href": "/attendance"
+              }
+            ],
+            "checked": [
+              "registers",
+              "marks"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entries": [
+              {
+                "code": "registers",
+                "moduleId": "M17",
+                "count": 3,
+                "late": 2,
+                "oldestOn": "2026-11-24",
+                "urgency": "warning",
+                "href": "/attendance"
+              }
+            ],
+            "checked": [
+              "registers",
+              "marks"
+            ],
+            "generatedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "entries": [
+              {
+                "code": "registers",
+                "moduleId": "M17",
+                "count": 3,
+                "late": 2,
+                "oldestOn": "2026-11-24",
+                "urgency": "warning",
+                "href": "/attendance"
+              }
+            ],
+            "checked": [
+              "registers",
+              "marks"
+            ],
+            "generatedAt": 12345
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "Kpi",
       "samples": [
         {

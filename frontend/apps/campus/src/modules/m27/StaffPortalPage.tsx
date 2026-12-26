@@ -9,6 +9,7 @@ import {
 import { Button, EmptyState, Skeleton } from "@nexus/ui-core";
 import { useId, useMemo, useState } from "react";
 import { LastSynced } from "../../app/LastSynced";
+import { NeedsAttention } from "../../app/NeedsAttention";
 import { useOnline } from "../../app/RouteGuard";
 import { useShellContext } from "../../app/Shell";
 import { Forbidden } from "../../pages/Forbidden";
@@ -89,6 +90,7 @@ export function StaffPortalPage() {
         </div>
       ) : (
         <div className="space-y-6">
+          <NeedsAttention />
           <HomeCards cards={home.data.cards} childCount={0} />
           <StaffQuickLinks visibleModuleIds={visibleModuleIds} />
         </div>
