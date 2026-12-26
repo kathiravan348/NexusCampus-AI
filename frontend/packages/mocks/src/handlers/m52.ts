@@ -20,6 +20,7 @@ import { ApiFailure, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { ownBuses } from "./bus-map";
 import { ownLearnerIds } from "./m37";
+import { campusesWithin } from "./m61Places";
 import { visible } from "./position-sources";
 import { found, get, list } from "./route";
 
@@ -27,8 +28,25 @@ const READ = { module: "M52", permission: "m52.transport.read" } as const;
 const MANAGE = { module: "M52", permission: "m52.transport.manage" } as const;
 
 const canManage = (viewer: Viewer) => viewer.permissions.has(MANAGE.permission);
-const isCrew = (viewer: Viewer) =>
-  canManage(viewer) || viewer.permissions.has("m52.boarding.record");
+
+/** Routes of the campuses where the viewer is office or crew, as the backend's `routes_at` (NEX-882). */
+function staffRoutes(viewer: Viewer, ...rights: string[]): ReadonlySet<string> {
+  const campuses = new Set(rights.flatMap((right) => [...campusesWithin(viewer, right)]));
+  return new Set(
+    ofTenant(mockDb.transportRoutes, viewer.tenantId)
+      .filter((row) => campuses.has(row.campusId))
+      .map((row) => row.id),
+  );
+}
+
+function crewTrips(viewer: Viewer): ReadonlySet<string> {
+  const routes = staffRoutes(viewer, MANAGE.permission, "m52.boarding.record");
+  return new Set(
+    ofTenant(mockDb.transportTrips, viewer.tenantId)
+      .filter((row) => routes.has(row.routeId))
+      .map((row) => row.id),
+  );
+}
 
 function ownRouteIds(viewer: Viewer): Set<string> {
   const learners = ownLearnerIds(viewer);
@@ -47,19 +65,20 @@ function ownRouteIds(viewer: Viewer): Set<string> {
 
 function scopedTrips(viewer: Viewer) {
   const trips = ofTenant(mockDb.transportTrips, viewer.tenantId);
-  if (isCrew(viewer)) return trips;
   const routes = ownRouteIds(viewer);
-  return trips.filter((trip) => routes.has(trip.routeId));
+  const crew = crewTrips(viewer);
+  return trips.filter((trip) => crew.has(trip.id) || routes.has(trip.routeId));
 }
 
 function scopedLearnerRows<T extends { tenantId: string; learnerId: string }>(
   rows: readonly T[],
   viewer: Viewer,
+  asStaff: (row: T) => boolean,
 ): T[] {
-  const tenantRows = ofTenant(rows, viewer.tenantId);
-  if (isCrew(viewer)) return tenantRows;
   const learners = ownLearnerIds(viewer);
-  return tenantRows.filter((row) => learners.has(row.learnerId));
+  return ofTenant(rows, viewer.tenantId).filter(
+    (row) => asStaff(row) || learners.has(row.learnerId),
+  );
 }
 
 function invalidFilter(path: string): never {
@@ -132,7 +151,7 @@ export const m52Handlers = [
   get("/transport-trips/:id/positions", READ, (ctx) => {
     const trip = found(scopedTrips(ctx.viewer).find((row) => row.id === ctx.params["id"]));
     // Families see their own child's bus, and only while its trip runs (M52-003).
-    if (!isCrew(ctx.viewer) && !ownBuses(ctx.viewer).has(trip.id))
+    if (!crewTrips(ctx.viewer).has(trip.id) && !ownBuses(ctx.viewer).has(trip.id))
       throw new ApiFailure("not_found");
     const rows = mockDb.vehiclePositions
       .filter((row) => row.tripId === trip.id && visible(row))
@@ -142,7 +161,10 @@ export const m52Handlers = [
   get("/stop-assignments", READ, (ctx) => {
     const learnerId = filterValue(ctx.url, "learnerId", IdSchema);
     const routeId = filterValue(ctx.url, "routeId", IdSchema);
-    const rows = scopedLearnerRows(mockDb.stopAssignments, ctx.viewer).filter(
+    const routes = staffRoutes(ctx.viewer, MANAGE.permission, "m52.boarding.record");
+    const rows = scopedLearnerRows(mockDb.stopAssignments, ctx.viewer, (row) =>
+      routes.has(row.routeId),
+    ).filter(
       (row) =>
         (learnerId === null || row.learnerId === learnerId) &&
         (routeId === null || row.routeId === routeId),
@@ -152,7 +174,8 @@ export const m52Handlers = [
   get("/boarding-scans", READ, (ctx) => {
     const tripId = filterValue(ctx.url, "tripId", IdSchema);
     const learnerId = filterValue(ctx.url, "learnerId", IdSchema);
-    const rows = scopedLearnerRows(mockDb.boardingScans, ctx.viewer)
+    const trips = crewTrips(ctx.viewer);
+    const rows = scopedLearnerRows(mockDb.boardingScans, ctx.viewer, (row) => trips.has(row.tripId))
       .filter(
         (row) =>
           (tripId === null || row.tripId === tripId) &&
@@ -164,12 +187,9 @@ export const m52Handlers = [
   get("/delay-alerts", READ, (ctx) => {
     const tripId = filterValue(ctx.url, "tripId", IdSchema);
     const viewer = ctx.viewer;
-    const trips = isCrew(viewer) ? null : new Set(scopedTrips(viewer).map((trip) => trip.id));
+    const trips = new Set(scopedTrips(viewer).map((trip) => trip.id));
     const rows = ofTenant(mockDb.delayAlerts, viewer.tenantId)
-      .filter(
-        (row) =>
-          (trips === null || trips.has(row.tripId)) && (tripId === null || row.tripId === tripId),
-      )
+      .filter((row) => trips.has(row.tripId) && (tripId === null || row.tripId === tripId))
       .sort(newestFirst((row) => row.sentAt));
     return list(ctx, rows, pageSchema(DelayAlertSchema));
   }),
@@ -183,10 +203,13 @@ export const m52Handlers = [
   get("/route-suggestions", MANAGE, (ctx) => {
     const kind = filterValue(ctx.url, "kind", RouteSuggestionKindSchema);
     const decision = filterValue(ctx.url, "decision", RouteSuggestionDecisionSchema);
+    const routes = staffRoutes(ctx.viewer, MANAGE.permission);
     const rows = ofTenant(mockDb.routeSuggestions, ctx.viewer.tenantId)
       .filter(
         (row) =>
-          (kind === null || row.kind === kind) && (decision === null || row.decision === decision),
+          routes.has(row.routeId) &&
+          (kind === null || row.kind === kind) &&
+          (decision === null || row.decision === decision),
       )
       .sort(newestFirst((row) => row.createdAt));
     return list(ctx, rows, pageSchema(RouteSuggestionSchema));

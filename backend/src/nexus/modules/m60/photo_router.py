@@ -6,7 +6,7 @@ from fastapi import APIRouter, Request, Response
 from pydantic import Field
 
 from nexus.core.uploads import Expected
-from nexus.modules.m60 import photos, service
+from nexus.modules.m60 import photos, places, service
 from nexus.modules.m60.models import VisitorPass
 from nexus.modules.m60.router import VisitorRead
 from nexus.modules.m60.schemas import VisitorBadgeOut, VisitorPassOut
@@ -50,13 +50,13 @@ async def remove_photo(writer: Manager, request: Request, cipher: Cipher, pass_i
 
 @router.get("/visitor-passes/{pass_id}/photo")
 async def open_photo(auth: VisitorRead, request: Request, response: Response, pass_id: str) -> FetchOut:
-    visitor = await photos.own_pass(auth, pass_id)
+    visitor = await places.visitor_pass(auth, pass_id, service.VISITOR_READ)
     response.headers["Cache-Control"] = "no-store"
     return await photos.link(auth, visitor, request)
 
 
 @router.get("/visitor-passes/{pass_id}/badge")
 async def open_badge(auth: VisitorRead, response: Response, pass_id: str) -> VisitorBadgeOut:
-    visitor = await photos.own_pass(auth, pass_id)
+    visitor = await places.visitor_pass(auth, pass_id, service.VISITOR_READ)
     response.headers["Cache-Control"] = "no-store"
     return await photos.badge(auth, visitor)

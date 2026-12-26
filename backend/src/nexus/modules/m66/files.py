@@ -17,6 +17,7 @@ from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m61.schemas import FetchOut, UploadForm, UploadOut
 from nexus.modules.m66.models import Trip, TripConsentFile, TripLearner
 from nexus.modules.m66.schemas import TripConsentFileOut, UploadIn
+from nexus.modules.m66.service import managed
 from nexus.settings import Settings
 
 
@@ -30,7 +31,8 @@ def _source(row: TripConsentFile) -> str:
 
 async def initiate(writer: Writer, data: UploadIn, request: Request) -> UploadOut:
     ctx = writer.auth.ctx
-    if await ctx.db.scalar(select(Trip.id).where(Trip.id == data.trip_id).with_for_update()) is None:
+    here = managed(writer.auth)
+    if await ctx.db.scalar(select(Trip.id).where(Trip.id == data.trip_id, Trip.id.in_(here)).with_for_update()) is None:
         raise invalid_field("tripId")
     if (
         await ctx.db.scalar(

@@ -9,12 +9,14 @@ from sqlalchemy import delete, select
 
 from nexus.core.permissions import Authorized
 from nexus.modules.m01.models import Campus, Institution
+from nexus.modules.m01.places import campuses_at
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m13.models import Learner
 from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m56.writes import Writer
 from nexus.modules.m60.service import tenant_today
 from nexus.modules.m60.writes import invalid_field
+from nexus.modules.m61.places import learner_within
 from nexus.modules.m66 import journey_checks, occasions, readiness, service
 from nexus.modules.m66.models import (
     RiskAssessment,
@@ -45,6 +47,19 @@ async def own_row[Row: (Trip, TripVersion, RiskAssessment, TripAiDraft, TripCons
     if "\x00" in row_id:
         raise not_found()
     stmt = select(model).where(model.id == row_id)
+    here = service.managed(auth)
+    versions = select(TripVersion.id).where(TripVersion.trip_id.in_(here))
+    if model is Campus:
+        stmt = stmt.where(Campus.id.in_(campuses_at(auth, service.MANAGE)))
+    elif model is Trip:
+        stmt = stmt.where(Trip.id.in_(here))
+    elif model is TripVersion:
+        stmt = stmt.where(TripVersion.id.in_(versions))
+    elif model is TripConsentFile:
+        stmt = stmt.where(TripConsentFile.trip_id.in_(here))
+    for known in (RiskAssessment, TripAiDraft):
+        if model is known:
+            stmt = stmt.where(known.trip_version_id.in_(versions))
     if lock:
         stmt = stmt.with_for_update().execution_options(populate_existing=True)
     row = await auth.ctx.db.scalar(stmt)
@@ -65,8 +80,12 @@ async def references(auth: Authorized, body: TripIn, current: Trip | None = None
             or (profile.effective_to is not None and profile.effective_to < today)
         ):
             raise not_found()
+    # Learners of another campus stay when somebody with the right for both added them; new ones are of an own place.
+    already = select(TripLearner.learner_id).where(TripLearner.trip_id == (current.id if current else None))
+    known = set(await auth.ctx.db.scalars(already))
     for row_id in body.learner_ids:
-        await own_row(auth, Learner, row_id)
+        if row_id not in known and not await learner_within(auth, row_id, service.MANAGE):
+            raise not_found()
     # A link that stays the same was checked when it was made; its source may have changed or gone since.
     if current is None or (current.occasion_kind, current.source_ref_id) != (body.occasion_kind, body.source_ref_id):
         await occasions.validate_source_link(auth, body.occasion_kind, body.source_ref_id)

@@ -1,4 +1,4 @@
-import { mockDb, TENANT } from "@nexus/mocks";
+import { LEARNER, mockDb, TENANT } from "@nexus/mocks";
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { MODULES } from "../../app/modules";
@@ -230,6 +230,10 @@ describe("M60 writes (Visitors & gate)", () => {
   });
 
   it("hides all write controls from teachers and denies guardians", async () => {
+    // The teacher works at the campus of this learner (NEX-882).
+    mockDb.gateRestrictions = mockDb.gateRestrictions.map((row) =>
+      row.tenantId === TENANT.riverside ? { ...row, learnerId: LEARNER.rvElla } : row,
+    );
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     try {
       const view = renderApp(route, { as: persona(TENANT.riverside, "teacher"), modules: MODULES });

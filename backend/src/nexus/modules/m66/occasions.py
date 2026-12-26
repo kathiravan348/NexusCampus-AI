@@ -346,7 +346,7 @@ async def get_occasion_sync(auth: Authorized, trip_id: str) -> TripOccasionSyncO
     trip = await service.scoped_trip(auth, trip_id)
     if not await service.full_scope(auth, trip.id):
         raise not_found()
-    can_manage = auth.grants.has(service.MANAGE)
+    can_manage = await service.manages(auth, trip.id)
     if trip.occasion_kind not in ("event", "match", "exam") or trip.source_ref_id is None:
         return TripOccasionSyncOut(
             trip_id=trip.id,
@@ -422,6 +422,8 @@ async def get_occasion_sync(auth: Authorized, trip_id: str) -> TripOccasionSyncO
 async def apply_occasion_sync(writer: Writer, trip_id: str) -> TripOccasionSyncOut:
     auth = writer.auth
     trip = await service.scoped_trip(auth, trip_id, lock=True)
+    if not await service.manages(auth, trip.id):
+        raise not_found()
     if trip.status not in ("planning", "open_for_consent"):
         raise conflict()
     if trip.occasion_kind not in ("event", "match", "exam") or trip.source_ref_id is None:

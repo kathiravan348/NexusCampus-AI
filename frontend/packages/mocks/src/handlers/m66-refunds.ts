@@ -9,7 +9,7 @@ import { ApiFailure, ofTenant } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
 import { input, tenantRow } from "./m53-writes";
-import { familyTripIds, scopedTrip } from "./m66";
+import { familyTripIds, managedTripIds, scopedTrip } from "./m66";
 import { MANAGE, writeM66, type Context, type RunResult } from "./m66-writes";
 import { get, list } from "./route";
 import { appendWalletEntry, prepareWalletEntry } from "./wallet-ledger";
@@ -96,13 +96,13 @@ export const m66RefundHandlers = [
         ]);
       scopedTrip(viewer, tripId);
     }
-    const manage = viewer.permissions.has(MANAGE);
+    const managed = managedTripIds(viewer);
     const family = familyTripIds(viewer);
     const own = ownLearnerIds(viewer);
     const rows = ofTenant(mockDb.tripRefunds, viewer.tenantId).filter(
       (row) =>
         (tripId === null || row.tripId === tripId) &&
-        (manage || (family.has(row.tripId) && own.has(row.learnerId))),
+        (managed.has(row.tripId) || (family.has(row.tripId) && own.has(row.learnerId))),
     );
     return list(ctx, rows, pageSchema(TripRefundSchema));
   }),

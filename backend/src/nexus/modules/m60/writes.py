@@ -15,11 +15,12 @@ from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.permissions import Authorized
 from nexus.core.vault import KeyDestroyed, key_name
-from nexus.modules.m01.models import Campus
 from nexus.modules.m02.models import RoleProfile
-from nexus.modules.m13.models import Learner
 from nexus.modules.m47.service import _today, conflict, not_found
+from nexus.modules.m60 import places
 from nexus.modules.m60.models import GateLogEntry, GateRestriction, VisitorPass
+from nexus.modules.m60.service import GATE_RECORD, VISITOR_MANAGE
+from nexus.modules.m61.places import learner_within
 
 if TYPE_CHECKING:
     from nexus.modules.m60.write_router import (
@@ -61,7 +62,8 @@ class Writer:
     async def lock[Row: (VisitorPass, GateRestriction)](self, model: type[Row], row_id: str) -> Row:
         if "\x00" in row_id:
             raise not_found()
-        statement = select(model).where(model.id == row_id).with_for_update()
+        here = places.reaches(self.auth, model, VISITOR_MANAGE)
+        statement = select(model).where(model.id == row_id, here).with_for_update()
         row = await self.auth.ctx.db.scalar(statement.execution_options(populate_existing=True))
         if row is None:
             raise not_found()
@@ -91,13 +93,6 @@ class Writer:
         )
 
 
-async def _campus_exists(writer: Writer, campus_id: str) -> bool:
-    if "\x00" in campus_id:
-        return False
-    found = await writer.auth.ctx.db.scalar(select(Campus.id).where(Campus.id == campus_id))
-    return found is not None
-
-
 async def _staff_profile_exists(writer: Writer, profile_id: str) -> bool:
     if "\x00" in profile_id:
         return False
@@ -108,7 +103,7 @@ async def _staff_profile_exists(writer: Writer, profile_id: str) -> bool:
 
 
 async def create_pass(writer: Writer, data: VisitorPassCreateIn) -> VisitorPass:
-    if not await _campus_exists(writer, data.campus_id):
+    if not await places.campus_within(writer.auth, data.campus_id, VISITOR_MANAGE):
         raise invalid_field("campusId")
     if data.host_staff_profile_id is not None and not await _staff_profile_exists(writer, data.host_staff_profile_id):
         raise invalid_field("hostStaffProfileId")
@@ -246,7 +241,7 @@ async def record_gate_entry(writer: Writer, data: GateLogEntryIn) -> tuple[GateL
     now = datetime.now(UTC)
     if data.at - now > FIVE_MINUTES:
         raise invalid_field("at")
-    if not await _campus_exists(writer, data.campus_id):
+    if not await places.campus_within(writer.auth, data.campus_id, GATE_RECORD):
         raise invalid_field("campusId")
     if not await _subject_exists(writer, data.subject_kind, data.subject_ref_id):
         raise invalid_field("subjectRefId")
@@ -254,7 +249,11 @@ async def record_gate_entry(writer: Writer, data: GateLogEntryIn) -> tuple[GateL
     if data.corrects_entry_id is not None:
         if "\x00" in data.corrects_entry_id:
             raise invalid_field("correctsEntryId")
-        target = await ctx.db.scalar(select(GateLogEntry.id).where(GateLogEntry.id == data.corrects_entry_id))
+        target = await ctx.db.scalar(
+            select(GateLogEntry.id).where(
+                GateLogEntry.id == data.corrects_entry_id, places.reaches(writer.auth, GateLogEntry, GATE_RECORD)
+            )
+        )
         if target is None:
             raise invalid_field("correctsEntryId")
         already = await ctx.db.scalar(
@@ -316,8 +315,7 @@ async def create_restriction(writer: Writer, data: GateRestrictionCreateIn, ciph
     if data.learner_id is not None:
         if "\x00" in data.learner_id:
             raise invalid_field("learnerId")
-        found = await ctx.db.scalar(select(Learner.id).where(Learner.id == data.learner_id))
-        if found is None:
+        if not await learner_within(writer.auth, data.learner_id, VISITOR_MANAGE):
             raise invalid_field("learnerId")
 
     sealed = await _seal(cipher, ctx.tenant.tenant_id, "gate_restrictions.note", data.note)

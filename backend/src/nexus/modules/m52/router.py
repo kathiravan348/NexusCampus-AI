@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
@@ -115,9 +115,7 @@ async def trips(
 
 @router.get("/transport-trips/{trip_id}/positions")
 async def positions(auth: Read, page: Paging, trip_id: str) -> Page[VehiclePositionOut]:
-    if service.crew(auth):
-        await service.require_trip(auth, trip_id)
-    elif trip_id not in await live_map.own_stops(auth):
+    if not await service.is_crew_trip(auth, trip_id) and trip_id not in await live_map.own_stops(auth):
         # Families see their own child's bus, and only while its trip runs (M52-003).
         raise not_found()
     stmt = (
@@ -135,8 +133,12 @@ async def stops(
     learner_id = service.filter_value(learner_id, "learnerId")
     route_id = service.filter_value(route_id, "routeId")
     stmt = select(StopAssignment).order_by(StopAssignment.id)
-    if not service.crew(auth):
-        stmt = stmt.where(StopAssignment.learner_id.in_(service.own_learners(auth)))
+    stmt = stmt.where(
+        or_(
+            StopAssignment.route_id.in_(service.routes_at(auth, service.MANAGE, service.RECORD)),
+            StopAssignment.learner_id.in_(service.own_learners(auth)),
+        )
+    )
     if learner_id is not None:
         stmt = stmt.where(StopAssignment.learner_id == learner_id)
     if route_id is not None:
@@ -151,8 +153,12 @@ async def scans(
     trip_id = service.filter_value(trip_id, "tripId")
     learner_id = service.filter_value(learner_id, "learnerId")
     stmt = select(BoardingScan).order_by(BoardingScan.at.desc(), BoardingScan.id)
-    if not service.crew(auth):
-        stmt = stmt.where(BoardingScan.learner_id.in_(service.own_learners(auth)))
+    stmt = stmt.where(
+        or_(
+            BoardingScan.trip_id.in_(service.crew_trips(auth)),
+            BoardingScan.learner_id.in_(service.own_learners(auth)),
+        )
+    )
     if trip_id is not None:
         stmt = stmt.where(BoardingScan.trip_id == trip_id)
     if learner_id is not None:
@@ -164,8 +170,7 @@ async def scans(
 async def alerts(auth: Read, page: Paging, trip_id: TripId = None) -> Page[DelayAlertOut]:
     trip_id = service.filter_value(trip_id, "tripId")
     stmt = select(DelayAlert).order_by(DelayAlert.sent_at.desc(), DelayAlert.id)
-    if not service.crew(auth):
-        stmt = stmt.where(DelayAlert.trip_id.in_(await service.scoped_trips(auth)))
+    stmt = stmt.where(DelayAlert.trip_id.in_(await service.scoped_trips(auth)))
     if trip_id is not None:
         stmt = stmt.where(DelayAlert.trip_id == trip_id)
     db = auth.ctx.db
@@ -190,6 +195,7 @@ async def suggestions(
     kind = service.filter_value(kind, "kind", ("reorder_stops", "delay_prediction"))
     decision = service.filter_value(decision, "decision", ("pending", "accepted", "edited", "rejected"))
     stmt = select(RouteSuggestion).order_by(RouteSuggestion.created_at.desc(), RouteSuggestion.id)
+    stmt = stmt.where(RouteSuggestion.route_id.in_(service.routes_at(auth, service.MANAGE)))
     if kind is not None:
         stmt = stmt.where(RouteSuggestion.kind == kind)
     if decision is not None:

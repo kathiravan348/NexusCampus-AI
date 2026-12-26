@@ -9,6 +9,7 @@ from sqlalchemy.exc import IntegrityError
 
 from nexus.core.permissions import Authorized
 from nexus.modules.m01.models import Campus
+from nexus.modules.m01.places import allowed_at, campuses_at
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m13.models import Learner
 from nexus.modules.m47.service import conflict, not_found
@@ -32,7 +33,7 @@ from nexus.modules.m52.schemas import (
     VehicleIn,
     VehicleOut,
 )
-from nexus.modules.m52.service import route_out
+from nexus.modules.m52.service import MANAGE, RECORD, route_out, routes_at
 from nexus.modules.m56.writes import Writer as AuditWriter
 from nexus.modules.m60.service import tenant_today
 from nexus.modules.m60.writes import _constraint_name, invalid_field
@@ -57,6 +58,16 @@ class Writer:
         if "\x00" in row_id:
             raise not_found()
         stmt = select(model).where(model.id == row_id)
+        # A route, and what hangs on it, belongs to a campus; elsewhere it answers as unknown. Vehicles are shared.
+        # Bus duty, student leaders and families are checked against the trip itself.
+        if self.permission in (MANAGE, RECORD):
+            if model is Campus:
+                stmt = stmt.where(Campus.id.in_(campuses_at(self.auth, self.permission)))
+            elif model is TransportRoute:
+                stmt = stmt.where(TransportRoute.id.in_(routes_at(self.auth, self.permission)))
+            for known in (StopAssignment, RouteSuggestion, TransportTrip):
+                if model is known:
+                    stmt = stmt.where(known.route_id.in_(routes_at(self.auth, self.permission)))
         if lock:
             stmt = stmt.with_for_update().execution_options(populate_existing=True)
         row = await self.auth.ctx.db.scalar(stmt)
@@ -176,7 +187,9 @@ async def require_stop(writer: Writer, route_id: str, stop_id: str) -> None:
 
 async def add_stop(writer: Writer, data: StopAssignmentIn) -> StopAssignment:
     db = writer.auth.ctx.db
-    await writer.get(Learner, data.learner_id)
+    learner = await writer.get(Learner, data.learner_id)
+    if not await allowed_at(writer.auth, writer.permission, learner.institution_id, learner.campus_id):
+        raise not_found()
     await writer.serialize(f"learner:{data.learner_id}")
     route = await writer.get(TransportRoute, data.route_id, lock=True)
     await require_stop(writer, route.id, data.stop_id)

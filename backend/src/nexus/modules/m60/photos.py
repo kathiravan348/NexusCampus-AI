@@ -105,15 +105,6 @@ async def remove(writer: Writer, visitor: VisitorPass, request: Request) -> None
     await _discard(writer, visitor, old, await _store(request))
 
 
-async def own_pass(auth: Authorized, pass_id: str) -> VisitorPass:
-    if "\x00" in pass_id:
-        raise not_found()
-    row = await auth.ctx.db.scalar(select(VisitorPass).where(VisitorPass.id == pass_id))
-    if row is None:
-        raise not_found()
-    return row
-
-
 async def _record_read(auth: Authorized, action: str, target: str, row_id: str) -> None:
     ctx = auth.ctx
     event = AuditInput(
