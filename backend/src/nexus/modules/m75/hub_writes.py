@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, Request
 from sqlalchemy import delete, or_, select, update
 
 from nexus.core.ids import new_id
-from nexus.modules.m75 import service
+from nexus.modules.m75 import service, setup
 from nexus.modules.m75.lti_models import LtiLineItem, LtiScore, LtiTool
 from nexus.modules.m75.models import Connection, Mapping, Suggestion, SyncJob
 from nexus.modules.m75.schemas import ConnectionIn, ConnectionOut, MappingDecisionIn, SuggestionOut
@@ -45,6 +45,7 @@ async def disconnect(writer: Manage, row_id: str) -> ConnectionOut:
     row = await own_row(writer.auth, Connection, row_id)
     if row.status not in ("connected", "error"):
         raise conflict()
+    row.test_id, row.tested_at = None, None
     row.status, row.last_error_code, row.connected_at = "disconnected", None, None
     db = writer.auth.ctx.db
     mine = SyncJob.connection_id == row_id
@@ -101,3 +102,28 @@ async def decide(writer: Manage, request: Request, row_id: str) -> SuggestionOut
     row.decision, row.decided_by_staff_profile_id, row.decided_at = body.decision, writer.staff_id, _now()
     await writer.audit("mappingSuggestion", row.id, "decision", "decidedByStaffProfileId", "decidedAt")
     return out(SuggestionOut, row)
+
+
+@router.post("/integration-connections/{row_id}/probe")
+async def connector_probe(writer: Manage, request: Request, row_id: str) -> setup.Status:
+    return await setup.probe(writer, row_id, parse(setup.TestSettings, await request.body()))
+
+
+@router.post("/integration-connections/{row_id}/enable")
+async def connector_enable(writer: Manage, request: Request, row_id: str) -> setup.Status:
+    return await setup.enable(writer, row_id, parse(setup.Enable, await request.body()))
+
+
+@router.post("/integration-connections/{row_id}/retry")
+async def connector_retry(writer: Manage, request: Request, row_id: str) -> setup.Status:
+    return await setup.retry(writer, row_id, parse(setup.Retry, await request.body()))
+
+
+@router.post("/integration-connections/{row_id}/monitor")
+async def connector_monitor(writer: Manage, request: Request, row_id: str) -> setup.Status:
+    row = await own_row(writer.auth, Connection, row_id)
+    if row.status not in ("connected", "error"):
+        raise conflict()
+    row.silence_minutes = parse(setup.Monitor, await request.body()).minutes
+    await writer.audit("integrationConnection", row.id, "silenceMinutes")
+    return await setup.status(writer.auth, row)

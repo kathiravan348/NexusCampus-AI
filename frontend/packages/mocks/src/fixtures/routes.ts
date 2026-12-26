@@ -57,6 +57,7 @@ import { m74Handlers } from "../handlers/m74";
 import { m74DashboardHandlers } from "../handlers/m74-dashboards";
 import { m74SharingHandlers } from "../handlers/m74-sharing";
 import { m74WriteHandlers } from "../handlers/m74-writes";
+import { connectorSetupHandlers } from "../handlers/connector-setup";
 import { m75Handlers } from "../handlers/m75";
 import { m75HubWriteHandlers } from "../handlers/m75-hub-writes";
 import { m75WriteHandlers } from "../handlers/m75-writes";
@@ -265,7 +266,7 @@ const MODULE_HANDLERS = {
   ],
   M73: [...m73WriteHandlers, ...m73Handlers],
   M74: [...m74DashboardHandlers, ...m74SharingHandlers, ...m74WriteHandlers, ...m74Handlers],
-  M75: [...m75HubWriteHandlers, ...m75WriteHandlers, ...m75Handlers],
+  M75: [...m75HubWriteHandlers, ...m75WriteHandlers, ...connectorSetupHandlers, ...m75Handlers],
   M76: [...m76WriteHandlers, ...m76Handlers],
   M77: [...m77ReleaseHandlers, ...m77WriteHandlers, ...m77Handlers],
   M78: [...m78PageHandlers, ...m78WriteHandlers, ...m78Handlers],

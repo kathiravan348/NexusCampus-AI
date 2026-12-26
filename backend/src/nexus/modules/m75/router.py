@@ -9,7 +9,7 @@ from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m02.schemas import PermissionOut
 from nexus.modules.m47.service import read_page
-from nexus.modules.m75 import service
+from nexus.modules.m75 import service, setup
 from nexus.modules.m75.models import ApiClient, Connection, Delivery, Mapping, Suggestion, SyncJob, Webhook
 from nexus.modules.m75.schemas import (
     ApiClientOut,
@@ -27,7 +27,7 @@ from nexus.modules.m75.schemas import (
     WebhookOut,
     WebhookStatus,
 )
-from nexus.modules.online import filter_value, out, own_filter, read_any
+from nexus.modules.online import filter_value, out, own_filter, own_row, read_any
 
 router = APIRouter(prefix="/api/v1", tags=["m75"])
 Read = Annotated[Authorized, Depends(read_any("M75", service.READ, service.MANAGE), scope="function")]
@@ -129,3 +129,8 @@ async def deliveries(
     if (wanted := filter_value(status, "status", get_args(DeliveryStatus))) is not None:
         query = query.where(Delivery.status == wanted)
     return await read_page(auth, query, DeliveryOut, page)
+
+
+@router.get("/integration-connections/{row_id}/setup")
+async def connector_setup(auth: Manage, row_id: str) -> setup.Status:
+    return await setup.status(auth, await own_row(auth, Connection, row_id))

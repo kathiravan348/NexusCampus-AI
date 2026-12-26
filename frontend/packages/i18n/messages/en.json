@@ -41723,6 +41723,78 @@
     "message": "Other",
     "description": "Kind of connected service."
   },
+  "m75.setup.school": {
+    "message": "School software",
+    "description": "Integration setup and recovery — school"
+  },
+  "m75.setup.payments": {
+    "message": "Payments",
+    "description": "Integration setup and recovery — payments"
+  },
+  "m75.setup.sms": {
+    "message": "SMS",
+    "description": "Integration setup and recovery — sms"
+  },
+  "m75.setup.whatsapp": {
+    "message": "WhatsApp",
+    "description": "Integration setup and recovery — whatsapp"
+  },
+  "m75.setup.email": {
+    "message": "Email",
+    "description": "Integration setup and recovery — email"
+  },
+  "m75.setup.devices": {
+    "message": "Campus devices",
+    "description": "Integration setup and recovery — devices"
+  },
+  "m75.setup.unavailable": {
+    "message": "{category} — no adapter installed for this service",
+    "description": "Integration setup and recovery — unavailable"
+  },
+  "m75.setup.last": {
+    "message": "Last successful sync {time}",
+    "description": "Integration setup and recovery — last"
+  },
+  "m75.setup.none": {
+    "message": "No successful sync recorded",
+    "description": "Integration setup and recovery — none"
+  },
+  "m75.setup.silent": {
+    "message": "No successful sync in the last {minutes} minutes. Check the connection.",
+    "description": "Integration setup and recovery — silent"
+  },
+  "m75.setup.adapter": {
+    "message": "Installed adapter",
+    "description": "Integration setup and recovery — adapter"
+  },
+  "m75.setup.interval": {
+    "message": "Warn after this many minutes without a successful sync",
+    "description": "Integration setup and recovery — interval"
+  },
+  "m75.setup.passed": {
+    "message": "Sample test passed. Enable within ten minutes.",
+    "description": "Integration setup and recovery — passed"
+  },
+  "m75.setup.test": {
+    "message": "Test with sample data",
+    "description": "Integration setup and recovery — test"
+  },
+  "m75.setup.enable": {
+    "message": "Enable service",
+    "description": "Integration setup and recovery — enable"
+  },
+  "m75.setup.preview": {
+    "message": "Preview retry",
+    "description": "Integration setup and recovery — preview"
+  },
+  "m75.setup.retry": {
+    "message": "Retry import",
+    "description": "Integration setup and recovery — retry"
+  },
+  "m75.setup.details": {
+    "message": "Import {entity} using these fields only — {fields}. No messages or payments will be sent.",
+    "description": "Integration setup and recovery — details"
+  },
   "m75.connection.empty": {
     "message": "No services are connected.",
     "description": "Empty state of the connections list."

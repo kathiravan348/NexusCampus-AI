@@ -5300,6 +5300,10 @@
     "valid": true
   },
   {
+    "text": "Campus devices",
+    "valid": true
+  },
+  {
     "text": "Campus emergency started and linked.",
     "valid": true
   },
@@ -10428,6 +10432,10 @@
     "valid": true
   },
   {
+    "text": "Enable service",
+    "valid": true
+  },
+  {
     "text": "Enable the AI tutor",
     "valid": true
   },
@@ -14092,6 +14100,10 @@
     "valid": true
   },
   {
+    "text": "Import {entity} using these fields only — {fields}. No messages or payments will be sent.",
+    "valid": true
+  },
+  {
     "text": "Imported",
     "valid": true
   },
@@ -14305,6 +14317,10 @@
   },
   {
     "text": "Installed",
+    "valid": true
+  },
+  {
+    "text": "Installed adapter",
     "valid": true
   },
   {
@@ -15273,6 +15289,10 @@
   },
   {
     "text": "Last sign-in",
+    "valid": true
+  },
+  {
+    "text": "Last successful sync {time}",
     "valid": true
   },
   {
@@ -19536,6 +19556,14 @@
     "valid": true
   },
   {
+    "text": "No successful sync in the last {minutes} minutes. Check the connection.",
+    "valid": true
+  },
+  {
+    "text": "No successful sync recorded",
+    "valid": true
+  },
+  {
     "text": "No suggestions.",
     "valid": true
   },
@@ -22420,6 +22448,10 @@
     "valid": true
   },
   {
+    "text": "Preview retry",
+    "valid": true
+  },
+  {
     "text": "Preview with sample values",
     "valid": true
   },
@@ -24888,6 +24920,10 @@
     "valid": true
   },
   {
+    "text": "Retry import",
+    "valid": true
+  },
+  {
     "text": "Return",
     "valid": true
   },
@@ -25756,6 +25792,10 @@
     "valid": true
   },
   {
+    "text": "Sample test passed. Enable within ten minutes.",
+    "valid": true
+  },
+  {
     "text": "Saturday",
     "valid": true
   },
@@ -26153,6 +26193,10 @@
   },
   {
     "text": "School phone number for every bus",
+    "valid": true
+  },
+  {
+    "text": "School software",
     "valid": true
   },
   {
@@ -29065,6 +29109,10 @@
   },
   {
     "text": "Test series, ranks, doubts and learner reports.",
+    "valid": true
+  },
+  {
+    "text": "Test with sample data",
     "valid": true
   },
   {
@@ -32716,6 +32764,10 @@
     "valid": true
   },
   {
+    "text": "Warn after this many minutes without a successful sync",
+    "valid": true
+  },
+  {
     "text": "Warning",
     "valid": true
   },
@@ -34213,6 +34265,18 @@
   },
   {
     "text": "{cap} இல் {used}",
+    "valid": true
+  },
+  {
+    "text": "{category} — no adapter installed for this service",
+    "valid": true
+  },
+  {
+    "text": "{category} — इस सेवा के लिए अडैप्टर स्थापित नहीं है",
+    "valid": true
+  },
+  {
+    "text": "{category} — இந்தச் சேவைக்கான இணைப்பி நிறுவப்படவில்லை",
     "valid": true
   },
   {
@@ -38648,6 +38712,10 @@
     "valid": true
   },
   {
+    "text": "अंतिम सफल सिंक {time}",
+    "valid": true
+  },
+  {
     "text": "अंतिम समय {time}",
     "valid": true
   },
@@ -42468,6 +42536,10 @@
     "valid": true
   },
   {
+    "text": "इन फ़ील्ड से {entity} आयात करें — {fields}। कोई संदेश या भुगतान नहीं भेजा जाएगा।",
+    "valid": true
+  },
+  {
     "text": "इनकार किया",
     "valid": true
   },
@@ -44789,6 +44861,10 @@
   },
   {
     "text": "एशिया-प्रशांत (APAC)",
+    "valid": true
+  },
+  {
+    "text": "एसएमएस",
     "valid": true
   },
   {
@@ -47709,6 +47785,10 @@
   },
   {
     "text": "कोई सत्र पैक नहीं।",
+    "valid": true
+  },
+  {
+    "text": "कोई सफल सिंक दर्ज नहीं है",
     "valid": true
   },
   {
@@ -52344,6 +52424,14 @@
     "valid": true
   },
   {
+    "text": "नमूना डेटा से जाँचें",
+    "valid": true
+  },
+  {
+    "text": "नमूना परीक्षण सफल। दस मिनट के भीतर चालू करें।",
+    "valid": true
+  },
+  {
     "text": "नमूना फ़ील्ड",
     "valid": true
   },
@@ -53816,6 +53904,10 @@
     "valid": true
   },
   {
+    "text": "परिसर के उपकरण",
+    "valid": true
+  },
+  {
     "text": "परिसर चुनें",
     "valid": true
   },
@@ -54617,6 +54709,10 @@
   },
   {
     "text": "पिछले 7 दिनों का समय दर्ज करें, भविष्य का नहीं।",
+    "valid": true
+  },
+  {
+    "text": "पिछले {minutes} मिनट में सिंक सफल नहीं हुआ। कनेक्शन जाँचें।",
     "valid": true
   },
   {
@@ -57184,6 +57280,10 @@
     "valid": true
   },
   {
+    "text": "फिर से आयात करें",
+    "valid": true
+  },
+  {
     "text": "फिर से कोशिश करें",
     "valid": true
   },
@@ -57193,6 +57293,10 @@
   },
   {
     "text": "फिर से जमा करने का अनुरोध",
+    "valid": true
+  },
+  {
+    "text": "फिर से प्रयास का पूर्वावलोकन",
     "valid": true
   },
   {
@@ -65728,6 +65832,10 @@
     "valid": true
   },
   {
+    "text": "सफल सिंक के बिना इतने मिनट बाद चेतावनी दें",
+    "valid": true
+  },
+  {
     "text": "सफ़ाई",
     "valid": true
   },
@@ -67792,6 +67900,10 @@
     "valid": true
   },
   {
+    "text": "सेवा चालू करें",
+    "valid": true
+  },
+  {
     "text": "सेवा जोड़ें",
     "valid": true
   },
@@ -67885,6 +67997,10 @@
   },
   {
     "text": "स्कूल संपर्क फोन (ड्राइवर शीट हेतु)",
+    "valid": true
+  },
+  {
+    "text": "स्कूल सॉफ़्टवेयर",
     "valid": true
   },
   {
@@ -68265,6 +68381,10 @@
   },
   {
     "text": "स्थापित",
+    "valid": true
+  },
+  {
+    "text": "स्थापित अडैप्टर",
     "valid": true
   },
   {
@@ -74676,6 +74796,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் புலங்களுடன் மட்டும் {entity} இறக்குமதி செய்யப்படும் — {fields}. செய்திகளோ கட்டணங்களோ அனுப்பப்படாது.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் புலத்தில் சரியான மதிப்பை உள்ளிடவும்.",
     "valid": true
   },
@@ -79196,6 +79320,10 @@
     "valid": true
   },
   {
+    "text": "கடந்த {minutes} நிமிடங்களில் ஒத்திசைவு வெற்றிபெறவில்லை. இணைப்பைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "கடன் பெறுபவரைத் தேர்வுசெய்க",
     "valid": true
   },
@@ -79321,6 +79449,10 @@
   },
   {
     "text": "கடைசி நாள்: {date}",
+    "valid": true
+  },
+  {
+    "text": "கடைசி வெற்றிகரமான ஒத்திசைவு {time}",
     "valid": true
   },
   {
@@ -84528,6 +84660,10 @@
     "valid": true
   },
   {
+    "text": "சேவையை இயக்கு",
+    "valid": true
+  },
+  {
     "text": "சேவையைச் சேர்",
     "valid": true
   },
@@ -88612,6 +88748,10 @@
     "valid": true
   },
   {
+    "text": "நிறுவப்பட்ட இணைப்பி",
+    "valid": true
+  },
+  {
     "text": "நிறுவப்பட்டது",
     "valid": true
   },
@@ -91652,6 +91792,10 @@
     "valid": true
   },
   {
+    "text": "பள்ளி மென்பொருள்",
+    "valid": true
+  },
+  {
     "text": "பள்ளி வாகனம்",
     "valid": true
   },
@@ -94568,6 +94712,14 @@
     "valid": true
   },
   {
+    "text": "மாதிரிச் சோதனை வெற்றி. பத்து நிமிடங்களில் இயக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "மாதிரித் தரவுடன் சோதிக்கவும்",
+    "valid": true
+  },
+  {
     "text": "மாதிரித் தேர்வுத் தொடர்கள், பதில்கள், ஒவ்வொரு மாணவரின் முன்னேற்றத்தைப் பின்தொடருங்கள். AI திட்டங்களும் பதில்களும் குறிக்கப்பட்டுள்ளன.",
     "valid": true
   },
@@ -94984,6 +95136,10 @@
     "valid": true
   },
   {
+    "text": "மீண்டும் இறக்குமதி செய்",
+    "valid": true
+  },
+  {
     "text": "மீண்டும் ஏற்று",
     "valid": true
   },
@@ -95061,6 +95217,10 @@
   },
   {
     "text": "மீண்டும் முயலவும்",
+    "valid": true
+  },
+  {
+    "text": "மீண்டும் முயல்வதன் முன்னோட்டம்",
     "valid": true
   },
   {
@@ -97828,6 +97988,10 @@
     "valid": true
   },
   {
+    "text": "வளாகச் சாதனங்கள்",
+    "valid": true
+  },
+  {
     "text": "வளாகச் சேவையகங்கள்",
     "valid": true
   },
@@ -99657,6 +99821,14 @@
   },
   {
     "text": "வெற்றி",
+    "valid": true
+  },
+  {
+    "text": "வெற்றிகரமான ஒத்திசைவு இல்லாமல் இத்தனை நிமிடங்களுக்குப் பின் எச்சரிக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "வெற்றிகரமான ஒத்திசைவு பதிவாகவில்லை",
     "valid": true
   },
   {

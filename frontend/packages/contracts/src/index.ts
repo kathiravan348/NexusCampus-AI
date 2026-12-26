@@ -1,3 +1,4 @@
+export * from "./connector-setup";
 export * from "./gate-pickup";
 export * from "./common";
 export * from "./error";

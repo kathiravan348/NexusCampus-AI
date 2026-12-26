@@ -184,3 +184,5 @@ NEX-836 — m66/{occasions,away,consents}.py (0192_trip_occasions) connects Occa
 NEX-837 — m66/{readiness,messages}.py (0193_trip_messages) connects TripReadiness, ConsentChanges and TripMessages through m66-readiness.ts and trip-readiness.ts; writes.py refuses confirm and start while a safety item is open.
 
 NEX-839 — m60/pickup.py and 0195_gate_pickup store attempted checks and confirmed collections. GatePickup.tsx uses services and contracts in gate-pickup.ts.
+
+NEX-840 — m75/setup.py and 0196_connector_setup support ConnectorSetup.tsx through connector-setup.ts in contracts, services and mocks.

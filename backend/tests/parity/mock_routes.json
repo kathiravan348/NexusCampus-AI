@@ -3602,6 +3602,11 @@
   {
     "module": "M75",
     "method": "GET",
+    "path": "/integration-connections/{id}/setup"
+  },
+  {
+    "module": "M75",
+    "method": "GET",
     "path": "/integration-mapping-sets"
   },
   {
@@ -3648,6 +3653,26 @@
     "module": "M75",
     "method": "POST",
     "path": "/integration-connections/{id}/disconnect"
+  },
+  {
+    "module": "M75",
+    "method": "POST",
+    "path": "/integration-connections/{id}/enable"
+  },
+  {
+    "module": "M75",
+    "method": "POST",
+    "path": "/integration-connections/{id}/monitor"
+  },
+  {
+    "module": "M75",
+    "method": "POST",
+    "path": "/integration-connections/{id}/probe"
+  },
+  {
+    "module": "M75",
+    "method": "POST",
+    "path": "/integration-connections/{id}/retry"
   },
   {
     "module": "M75",
