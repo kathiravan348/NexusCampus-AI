@@ -20,8 +20,8 @@ export function GatePickup() {
   const release = useGateRelease();
   const action = useOnlineAction();
   const data = desk.data;
-  const live = online && !desk.isError && !desk.isPaused && !!data && !desk.isFetching;
-  if (!data && online) return <TimeQueryState query={desk} />;
+  const live = online && !desk.isError && !desk.isPaused && !!data;
+  if (desk.isError || (!data && online)) return <TimeQueryState query={desk} />;
   return (
     <section className="space-y-3">
       <h2>{t("m60.pickup.title")}</h2>
@@ -40,13 +40,21 @@ export function GatePickup() {
       <Button disabled={!online || desk.isFetching} onClick={() => void desk.refetch()}>
         {t("m60.pickup.refresh")}
       </Button>
-      {release.isSuccess && release.data.released && (
-        <p role="status">
-          {t("m60.pickup.saved", {
-            name: data?.items.find((r) => r.learnerId === release.variables.learnerId)?.name ?? "",
-          })}
-        </p>
-      )}
+      {release.isSuccess &&
+        release.data.released &&
+        data?.items.some(
+          (r) =>
+            r.learnerId === release.variables.learnerId &&
+            r.day === release.variables.day &&
+            r.collected,
+        ) && (
+          <p role="status">
+            {t("m60.pickup.saved", {
+              name:
+                data?.items.find((r) => r.learnerId === release.variables.learnerId)?.name ?? "",
+            })}
+          </p>
+        )}
       {(attempt.isError || release.isError) && <p role="alert">{t("m60.pickup.failed")}</p>}
       {attempt.data?.queued && <p role="status">{t("m60.pickup.queued")}</p>}
       {data?.items.length === 0 && <p>{t("common.empty")}</p>}
@@ -84,7 +92,7 @@ export function GatePickup() {
                   release.reset();
                   setChoice("");
                 }}
-                ready={!!guardian}
+                ready={!!guardian && !desk.isFetching}
                 onConfirm={async () => {
                   if (!guardian) return false;
                   const success = await action.run(async () => {
