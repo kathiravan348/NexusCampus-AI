@@ -3995,6 +3995,11 @@
     "path": "/iot-energy-suggestions/{id}/decision"
   },
   {
+    "module": "M80",
+    "method": "POST",
+    "path": "/iot-simulations"
+  },
+  {
     "module": "M81",
     "method": "DELETE",
     "path": "/esg-carbon-reports/{id}"

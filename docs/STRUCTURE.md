@@ -186,3 +186,5 @@ NEX-837 — m66/{readiness,messages}.py (0193_trip_messages) connects TripReadin
 NEX-839 — m60/pickup.py and 0195_gate_pickup store attempted checks and confirmed collections. GatePickup.tsx uses services and contracts in gate-pickup.ts.
 
 NEX-840 — m75/setup.py and 0196_connector_setup support ConnectorSetup.tsx through connector-setup.ts in contracts, services and mocks.
+
+NEX-841 — M80 adapters.py translates signed batches through messages.py. DeviceSimulator.tsx uses device-adapter.ts in contracts, services and mocks.

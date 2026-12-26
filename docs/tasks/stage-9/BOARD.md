@@ -61,7 +61,7 @@
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
 | NEX-840 | Connector setup (M75): choose, enter settings, test, switch on, warn when one goes silent — **SP** | done | Codex | 820 | M75-001, M75-002 |
-| NEX-841 | Device adapters and a simulator (M80): attendance readers, gates and trackers — **SP** | planned | → Codex | 840 | M80-001 |
+| NEX-841 | Device adapters and a simulator (M80): attendance readers, gates and trackers — **SP** | done | Codex | 840 | M80-001 |
 | NEX-842 | Attendance readers that name a person (M80, M60); ordinary door readers still never do — **SP** | planned | → Codex | 821, 841 | M80-002, M60-002 |
 | NEX-843 | Reader in-charge (M80): check scans, hand over, take over when unavailable — **SP** | draft | — | 842 | M80-006 |
 | NEX-844 | Trial week (M80): readers run beside manual attendance and are compared | draft | — | 843 | M80-003 |

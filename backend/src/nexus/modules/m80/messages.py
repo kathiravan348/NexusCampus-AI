@@ -14,6 +14,7 @@ from cryptography.hazmat.primitives.asymmetric.ec import EllipticCurvePrivateKey
 from pydantic import Field, model_validator
 
 from nexus.modules.m60.write_router import RecordId, UtcInstant, WriteInput
+from nexus.modules.m80.adapters import normalize
 from nexus.modules.m80.schemas import Credential, DeniedReason, Direction, Metric, Outcome, SubjectKind
 
 PATH = "/api/v1/device-gateway/messages"
@@ -60,6 +61,8 @@ class PositionIn(WriteInput):
 
 
 class Message(WriteInput):
+    _translate = model_validator(mode="before")(normalize)
+
     sent_at: UtcInstant
     state: Literal["ok", "faulty"] | None = None
     readings: Annotated[list[ReadingIn], Field(max_length=200)] = Field(default_factory=list)

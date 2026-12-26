@@ -43807,6 +43807,54 @@
     "message": "See the devices on your campus, what they measure and what the doors recorded.",
     "description": "Introduction of the smart campus."
   },
+  "m80.sim.title": {
+    "message": "Device simulator",
+    "description": "Smart campus device simulator — title"
+  },
+  "m80.sim.note": {
+    "message": "Check three examples. No attendance, gate events or bus positions are saved.",
+    "description": "Smart campus device simulator — note"
+  },
+  "m80.sim.adapter": {
+    "message": "Device adapter",
+    "description": "Smart campus device simulator — adapter"
+  },
+  "m80.sim.scenario": {
+    "message": "Sample set",
+    "description": "Smart campus device simulator — scenario"
+  },
+  "m80.sim.gate": {
+    "message": "Anonymous gate",
+    "description": "Smart campus device simulator — gate"
+  },
+  "m80.sim.tracker": {
+    "message": "Bus tracker",
+    "description": "Smart campus device simulator — tracker"
+  },
+  "m80.sim.attendance": {
+    "message": "Attendance reader",
+    "description": "Smart campus device simulator — attendance"
+  },
+  "m80.sim.normal": {
+    "message": "Three valid records",
+    "description": "Smart campus device simulator — normal"
+  },
+  "m80.sim.duplicate": {
+    "message": "One repeated record",
+    "description": "Smart campus device simulator — duplicate"
+  },
+  "m80.sim.invalid": {
+    "message": "One invalid record",
+    "description": "Smart campus device simulator — invalid"
+  },
+  "m80.sim.run": {
+    "message": "Run simulation",
+    "description": "Smart campus device simulator — run"
+  },
+  "m80.sim.report": {
+    "message": "{accepted} accepted, {duplicates} duplicate, {rejected} rejected",
+    "description": "Smart campus device simulator — report"
+  },
   "m80.tab.devices": {
     "message": "Devices",
     "description": "Tab and heading for the devices."

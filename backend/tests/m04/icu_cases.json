@@ -3456,6 +3456,10 @@
     "valid": true
   },
   {
+    "text": "Anonymous gate",
+    "valid": true
+  },
+  {
     "text": "Anonymous — no names are stored",
     "valid": true
   },
@@ -4301,6 +4305,10 @@
   },
   {
     "text": "Attendance rate",
+    "valid": true
+  },
+  {
+    "text": "Attendance reader",
     "valid": true
   },
   {
@@ -5153,6 +5161,10 @@
   },
   {
     "text": "Bus staff acknowledged",
+    "valid": true
+  },
+  {
+    "text": "Bus tracker",
     "valid": true
   },
   {
@@ -6045,6 +6057,10 @@
   },
   {
     "text": "Check this rider",
+    "valid": true
+  },
+  {
+    "text": "Check three examples. No attendance, gate events or bus positions are saved.",
     "valid": true
   },
   {
@@ -9200,7 +9216,15 @@
     "valid": true
   },
   {
+    "text": "Device adapter",
+    "valid": true
+  },
+  {
     "text": "Device disconnected",
+    "valid": true
+  },
+  {
+    "text": "Device simulator",
     "valid": true
   },
   {
@@ -20448,6 +20472,10 @@
     "valid": true
   },
   {
+    "text": "One invalid record",
+    "valid": true
+  },
+  {
     "text": "One learner",
     "valid": true
   },
@@ -20465,6 +20493,10 @@
   },
   {
     "text": "One or more selected teachers are not valid for this institution.",
+    "valid": true
+  },
+  {
+    "text": "One repeated record",
     "valid": true
   },
   {
@@ -25652,6 +25684,10 @@
     "valid": true
   },
   {
+    "text": "Run simulation",
+    "valid": true
+  },
+  {
     "text": "Run the report again and print up to 500 rows. Use PDF for larger reports.",
     "valid": true
   },
@@ -25789,6 +25825,10 @@
   },
   {
     "text": "Sample overview",
+    "valid": true
+  },
+  {
+    "text": "Sample set",
     "valid": true
   },
   {
@@ -30684,6 +30724,10 @@
     "valid": true
   },
   {
+    "text": "Three valid records",
+    "valid": true
+  },
+  {
     "text": "Through the API:",
     "valid": true
   },
@@ -34113,6 +34157,14 @@
   },
   {
     "text": "xAPI",
+    "valid": true
+  },
+  {
+    "text": "{accepted} accepted, {duplicates} duplicate, {rejected} rejected",
+    "valid": true
+  },
+  {
+    "text": "{accepted} स्वीकृत, {duplicates} दोहराए गए, {rejected} अस्वीकृत",
     "valid": true
   },
   {
@@ -39184,6 +39236,10 @@
     "valid": true
   },
   {
+    "text": "अनाम गेट",
+    "valid": true
+  },
+  {
     "text": "अनिर्धारित: {confirmed}/{expected}",
     "valid": true
   },
@@ -43984,6 +44040,10 @@
     "valid": true
   },
   {
+    "text": "उपकरण अडैप्टर",
+    "valid": true
+  },
+  {
     "text": "उपकरण की जाँच करें",
     "valid": true
   },
@@ -43997,6 +44057,10 @@
   },
   {
     "text": "उपकरण प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "उपकरण सिम्युलेटर",
     "valid": true
   },
   {
@@ -44216,6 +44280,10 @@
     "valid": true
   },
   {
+    "text": "उपस्थिति रीडर",
+    "valid": true
+  },
+  {
     "text": "उपस्थिति ली जाए",
     "valid": true
   },
@@ -44416,6 +44484,10 @@
     "valid": true
   },
   {
+    "text": "एक अमान्य रिकॉर्ड",
+    "valid": true
+  },
+  {
     "text": "एक आँकड़ा",
     "valid": true
   },
@@ -44465,6 +44537,10 @@
   },
   {
     "text": "एक टीम में केवल एक कप्तान हो सकता है",
+    "valid": true
+  },
+  {
+    "text": "एक दोहराया गया रिकॉर्ड",
     "valid": true
   },
   {
@@ -51440,6 +51516,14 @@
     "valid": true
   },
   {
+    "text": "तीन उदाहरण जाँचें। उपस्थिति, गेट की घटनाएँ या बस की स्थिति सहेजी नहीं जाती।",
+    "valid": true
+  },
+  {
+    "text": "तीन मान्य रिकॉर्ड",
+    "valid": true
+  },
+  {
     "text": "तुरंत",
     "valid": true
   },
@@ -52445,6 +52529,10 @@
   },
   {
     "text": "नमूना संख्या",
+    "valid": true
+  },
+  {
+    "text": "नमूना समूह",
     "valid": true
   },
   {
@@ -57701,6 +57789,10 @@
   },
   {
     "text": "बस जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "बस ट्रैकर",
     "valid": true
   },
   {
@@ -67440,6 +67532,10 @@
     "valid": true
   },
   {
+    "text": "सिम्युलेशन चलाएँ",
+    "valid": true
+  },
+  {
     "text": "सिस्टम",
     "valid": true
   },
@@ -69641,6 +69737,10 @@
   },
   {
     "text": "அடையாளச் சான்று",
+    "valid": true
+  },
+  {
+    "text": "அடையாளமற்ற வாயில்",
     "valid": true
   },
   {
@@ -76904,6 +77004,10 @@
     "valid": true
   },
   {
+    "text": "உருவகப்படுத்தலை இயக்கு",
+    "valid": true
+  },
+  {
     "text": "உருவாகிறது",
     "valid": true
   },
@@ -78140,6 +78244,10 @@
     "valid": true
   },
   {
+    "text": "ஏற்றவை {accepted}, மறுபதிவுகள் {duplicates}, நிராகரித்தவை {rejected}",
+    "valid": true
+  },
+  {
     "text": "ஏற்றுகிறது…",
     "valid": true
   },
@@ -78664,6 +78772,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு தவறான பதிவு",
+    "valid": true
+  },
+  {
     "text": "ஒரு தொகுதியைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
@@ -78729,6 +78841,10 @@
   },
   {
     "text": "ஒரு பதிவு மாற்றப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஒரு பதிவு மீண்டும் வருகிறது",
     "valid": true
   },
   {
@@ -83205,6 +83321,14 @@
   },
   {
     "text": "சல்பைட்டுகள்",
+    "valid": true
+  },
+  {
+    "text": "சாதன இணைப்பி",
+    "valid": true
+  },
+  {
+    "text": "சாதன உருவகப்படுத்தி",
     "valid": true
   },
   {
@@ -93408,6 +93532,10 @@
     "valid": true
   },
   {
+    "text": "பேருந்து கண்காணிப்பான்",
+    "valid": true
+  },
+  {
     "text": "பேருந்து காலியாக இருப்பது உறுதியானது",
     "valid": true
   },
@@ -96380,6 +96508,14 @@
     "valid": true
   },
   {
+    "text": "மூன்று செல்லுபடியான பதிவுகள்",
+    "valid": true
+  },
+  {
+    "text": "மூன்று மாதிரிகளைச் சரிபார்க்கவும். வருகை, வாயில் நிகழ்வுகள் அல்லது பேருந்தின் இருப்பிடம் சேமிக்கப்படாது.",
+    "valid": true
+  },
+  {
     "text": "மூன்று வழிப் பொருத்தம்",
     "valid": true
   },
@@ -97641,6 +97777,10 @@
   },
   {
     "text": "வருகைப் பதிவு எடு",
+    "valid": true
+  },
+  {
+    "text": "வருகைப் பதிவு சாதனம்",
     "valid": true
   },
   {
