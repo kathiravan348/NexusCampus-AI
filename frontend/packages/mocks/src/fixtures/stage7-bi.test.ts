@@ -16,6 +16,7 @@ import {
   BI_REPORT_RUNS,
   BI_REPORT_SCHEDULES,
 } from "./bi-reports";
+import { biRows } from "./bi-rows";
 import { roleId, TENANT } from "./ids";
 import {
   BI_DASHBOARD,
@@ -86,6 +87,10 @@ describe("Stage 7 M74 fixtures (NEX-745)", () => {
   });
 
   it("provides the global catalogue with the required permissions and sensitivity", () => {
+    for (const { code, fields } of BI_DATASETS) {
+      const row = biRows(TENANT.riverside, code)[0]!;
+      expect(Object.keys(row).sort(), code).toEqual(fields.map((field) => field.key).sort());
+    }
     expect(
       BI_DATASETS.map(({ code, moduleId, permission }) => [code, moduleId, permission]),
     ).toEqual([
@@ -93,6 +98,11 @@ describe("Stage 7 M74 fixtures (NEX-745)", () => {
       ["fee_collections", "M18", "m18.fees.read"],
       ["enrolment_summary", "M17", "m17.attendance.read"],
       ["staff_attendance", "M49", "m49.attendance.read"],
+      ["assessment_marks", "M20", "m20.marks.read"],
+      ["exam_seats", "M21", "m21.exams.read"],
+      ["admissions", "M12", "m12.admissions.read"],
+      ["transport_trips", "M52", "m52.transport.manage"],
+      ["library_loans", "M39", "m39.circulation.manage"],
     ]);
     const fields = BI_DATASETS.flatMap((row) => row.fields);
     expect(fields.filter((field) => field.sensitivity === "public").length).toBeGreaterThan(

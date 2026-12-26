@@ -5,7 +5,7 @@ import { Input, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { ActionResult, ConfirmButton, useOnlineAction } from "../../app/OnlineAction";
 import { toForm, toInput, type FieldUse, type ReportForm } from "./reportForm";
-import { useFieldLabel } from "./shared";
+import { useFieldLabel, useSourceName } from "./shared";
 import { ShareReport } from "./ShareReport";
 
 const USE_KEY = {
@@ -36,6 +36,7 @@ export function NewReport({ datasets }: { readonly datasets: readonly Dataset[] 
   const t = useText();
   const action = useOnlineAction();
   const create = useCreateReport();
+  const sourceName = useSourceName();
   const [form, setForm] = useState(() => empty(datasets[0]));
   const dataset = datasets.find((row) => row.code === form.datasetCode);
   const input = dataset ? toInput(form, dataset) : null;
@@ -57,7 +58,7 @@ export function NewReport({ datasets }: { readonly datasets: readonly Dataset[] 
         <div className="max-h-96 space-y-3 overflow-y-auto p-1">
           <Select
             label={t("m74.edit.source")}
-            options={datasets.map((row) => ({ value: row.code, label: row.name }))}
+            options={datasets.map((row) => ({ value: row.code, label: sourceName(row) }))}
             value={form.datasetCode}
             onChange={(event) =>
               setForm({

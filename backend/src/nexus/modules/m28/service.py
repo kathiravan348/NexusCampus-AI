@@ -21,6 +21,7 @@ from nexus.modules.m13.models import Enrolment, Learner
 from nexus.modules.m15.models import ClassGroup, SubjectOffering
 from nexus.modules.m15.places import learners_at
 from nexus.modules.m16.models import TimetableSlot
+from nexus.modules.m17.latest import latest_mark
 from nexus.modules.m17.models import AttendanceMark, AttendanceSession, LeaveRequest
 from nexus.modules.m17.places import sessions_at
 from nexus.modules.m18.models import FeeInvoice
@@ -102,6 +103,7 @@ async def learner_cards(auth: Authorized, learner_ids: list[str], now: datetime)
         AttendanceMark.status == "absent",
         AttendanceMark.learner_id.in_(learner_ids),
         AttendanceMark.session_id.in_(sessions),
+        latest_mark(),
     )
     unpaid = select(FeeInvoice.id).where(
         FeeInvoice.learner_id.in_(learner_ids), _open_balance(), FeeInvoice.total > FeeInvoice.paid
@@ -167,7 +169,7 @@ async def dashboard_kpis(auth: Authorized, now: datetime) -> list[KpiOut]:
 
     if may("M17", right := "m17.attendance.read"):
         totals = select(func.count(), func.count().filter(AttendanceMark.status.in_(ATTENDED))).where(
-            AttendanceMark.session_id.in_(sessions_at(auth, right))
+            AttendanceMark.session_id.in_(sessions_at(auth, right)), latest_mark()
         )
         marks, attended = (await db.execute(totals)).one()
         metric("attendance", 0 if marks == 0 else attended / marks * 100, "percent")

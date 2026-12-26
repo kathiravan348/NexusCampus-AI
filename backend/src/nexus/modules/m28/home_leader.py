@@ -8,6 +8,7 @@ from sqlalchemy import ColumnElement, Integer, cast, func, select
 from nexus.modules.m12.models import Application
 from nexus.modules.m12.places import applications_at
 from nexus.modules.m15.places import learners_at
+from nexus.modules.m17.latest import latest_mark
 from nexus.modules.m17.models import AttendanceMark, AttendanceSession
 from nexus.modules.m17.places import sessions_at
 from nexus.modules.m18.models import FeeInvoice, FeePayment
@@ -31,6 +32,7 @@ async def attendance_days(v: Viewer, right: str, *only: ColumnElement[bool]) -> 
             session.date > v.today - timedelta(days=LOOK_BACK_DAYS),
             session.date <= v.today,
             session.id.in_(sessions_at(v.auth, right)),
+            latest_mark(),
             *only,
         )
         .group_by(session.date)

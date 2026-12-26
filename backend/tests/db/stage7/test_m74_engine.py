@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Connection, Engine, text
 
 from nexus.modules.m74 import engine as report_engine
+from nexus.modules.m74.sources import QUERIES
 from tests.db.stage7 import TENANT, audited, insert, owner, person, send, staff_of
 from tests.db.stage7 import stage7_db as stage7_db
 from tests.db.stage7.test_m74 import TOM, without
@@ -258,8 +259,8 @@ def test_enrolment_and_rights(
     owner(client, kc)
     monkeypatch.setattr(report_engine, "TIMEOUT_MS", 1)
     slow = """
-        SELECT pg_sleep(1)::text AS "classGroup", 1::bigint AS "learnerCount", 1::bigint AS capacity
-        WHERE CAST(:own_rows AS varchar[]) IS NULL
+        SELECT pg_sleep(1)::text AS "classGroup", 1::bigint AS "learnerCount", 1::bigint AS capacity,
+            '2026' AS "academicYear", pg_sleep(1)::text AS row_place WHERE CAST(:own_rows AS varchar[]) IS NULL
     """
-    monkeypatch.setattr("nexus.modules.m74.sources.ENROLMENT", slow)
+    monkeypatch.setitem(QUERIES, "enrolment_summary", slow)
     send(client, "POST", path, None, 503)

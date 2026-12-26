@@ -9,6 +9,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, tenantDate, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
+import { latestMarks } from "./latest-marks";
 import { allowedAt } from "./m02Granting";
 import { tenantRow, input } from "./m52-trip-writes";
 import { get, list, ok } from "./route";
@@ -94,7 +95,7 @@ function rows(viewer: Viewer): GatePickupRow[] {
       );
       const missingClass =
         moves.some((e) => e.direction === "in") &&
-        !ofTenant(mockDb.attendanceMarks, tenantId).some(
+        !latestMarks(ofTenant(mockDb.attendanceMarks, tenantId)).some(
           (m) =>
             m.learnerId === l.id &&
             ["present", "late"].includes(m.status) &&
