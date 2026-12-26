@@ -30331,6 +30331,78 @@
     "message": "Learner and staff signature",
     "description": "Gate desk visitor list or printed register — sign"
   },
+  "m60.pickup.saved": {
+    "message": "Handover recorded here for {name}.",
+    "description": "Successful gate pickup at this desk only"
+  },
+  "m60.pickup.title": {
+    "message": "Gate pickup",
+    "description": "Gate collection check for staff — title"
+  },
+  "m60.pickup.hold": {
+    "message": "Live check unavailable. Wait for verification before releasing anyone.",
+    "description": "Gate collection check for staff — hold"
+  },
+  "m60.pickup.device": {
+    "message": "Register this device to record checks.",
+    "description": "Gate collection check for staff — device"
+  },
+  "m60.pickup.refresh": {
+    "message": "Check gates again",
+    "description": "Gate collection check for staff — refresh"
+  },
+  "m60.pickup.failed": {
+    "message": "Hold pickup. Check all gates again before proceeding.",
+    "description": "Gate collection check for staff — failed"
+  },
+  "m60.pickup.queued": {
+    "message": "Attempt saved. This does not release the learner.",
+    "description": "Gate collection check for staff — queued"
+  },
+  "m60.pickup.absent": {
+    "message": "Arrived without a class attendance mark",
+    "description": "Gate collection check for staff — absent"
+  },
+  "m60.pickup.pass": {
+    "message": "Departure without an out-pass",
+    "description": "Gate collection check for staff — pass"
+  },
+  "m60.pickup.overdue": {
+    "message": "Still waiting after dismissal",
+    "description": "Gate collection check for staff — overdue"
+  },
+  "m60.pickup.collected": {
+    "message": "Already collected. Do not release again.",
+    "description": "Gate collection check for staff — collected"
+  },
+  "m60.pickup.attempt": {
+    "message": "Record attempted check only",
+    "description": "Gate collection check for staff — attempt"
+  },
+  "m60.pickup.blocked": {
+    "message": "No verified collector. Hold pickup.",
+    "description": "Gate collection check for staff — blocked"
+  },
+  "m60.pickup.check": {
+    "message": "Verify collector",
+    "description": "Gate collection check for staff — check"
+  },
+  "m60.pickup.verify": {
+    "message": "Check the collector’s identity for {name}. Wait for confirmation before handover.",
+    "description": "Gate collection check for staff — verify"
+  },
+  "m60.pickup.confirm": {
+    "message": "Identity checked, confirm handover",
+    "description": "Gate collection check for staff — confirm"
+  },
+  "m60.pickup.guardian": {
+    "message": "Guardian collecting",
+    "description": "Gate collection check for staff — guardian"
+  },
+  "m60.pickup.choose": {
+    "message": "Select a guardian",
+    "description": "Gate collection check for staff — choose"
+  },
   "m60.gate.desk": {
     "message": "Recorded at the desk",
     "description": "Entry typed at the gate desk, not by a device"

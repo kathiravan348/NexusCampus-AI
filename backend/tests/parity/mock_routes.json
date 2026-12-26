@@ -2052,6 +2052,11 @@
   {
     "module": "M60",
     "method": "GET",
+    "path": "/gate-pickups"
+  },
+  {
+    "module": "M60",
+    "method": "GET",
     "path": "/gate-restrictions"
   },
   {
@@ -2083,6 +2088,16 @@
     "module": "M60",
     "method": "POST",
     "path": "/gate-log"
+  },
+  {
+    "module": "M60",
+    "method": "POST",
+    "path": "/gate-pickups/attempt"
+  },
+  {
+    "module": "M60",
+    "method": "POST",
+    "path": "/gate-pickups/release"
   },
   {
     "module": "M60",

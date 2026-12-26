@@ -9,7 +9,7 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m47.service import forbidden, not_found
-from nexus.modules.m60 import service
+from nexus.modules.m60 import pickup, service, write_router, writes
 from nexus.modules.m60.models import GateLogEntry, GateRestriction, VisitorPass
 from nexus.modules.m60.schemas import GateLogEntryOut, GateRestrictionOut, VisitorPassOut
 
@@ -155,3 +155,24 @@ async def get_gate_restriction(auth: RestrictionRead, cipher: Cipher, restrictio
     if row is None:
         raise not_found()
     return await service.restriction_out(row, cipher)
+
+
+Verify = Annotated[Authorized, Depends(require(service.PICKUP_VERIFY, "M60"), scope="function")]
+Verifier = Annotated[
+    writes.Writer, Depends(write_router._guard(service.PICKUP_VERIFY, require_idempotency=True), scope="function")
+]
+
+
+@router.get("/gate-pickups")
+async def gate_pickups(auth: Verify, page: Paging) -> Page[pickup.DeskRow]:
+    return await pickup.listing(auth, page)
+
+
+@router.post("/gate-pickups/attempt")
+async def attempt_pickup(writer: Verifier, request: Request) -> pickup.Receipt:
+    return await pickup.record(writer, write_router._parse(pickup.Attempt, await request.body()))
+
+
+@router.post("/gate-pickups/release")
+async def release_pickup(writer: Verifier, request: Request) -> pickup.Receipt:
+    return await pickup.record(writer, write_router._parse(pickup.Release, await request.body()))

@@ -7,6 +7,7 @@ import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { Forbidden } from "../../pages/Forbidden";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { GatePickup } from "./GatePickup";
 import { GateLogTab } from "./GateLogTab";
 import { PassesTab } from "./PassesTab";
 import { RestrictionsTab } from "./RestrictionsTab";
@@ -38,6 +39,9 @@ export function VisitorsGatePage() {
       label: t("m60.tab.gate"),
       content: <GateLogTab visitorRead={visitorRead} />,
     });
+  }
+  if (permissions.includes("m60.pickup.verify")) {
+    items.push({ value: "pickup", label: t("m60.pickup.title"), content: <GatePickup /> });
   }
   if (restrictionRead) {
     items.push({

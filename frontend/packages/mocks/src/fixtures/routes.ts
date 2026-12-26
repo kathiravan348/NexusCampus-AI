@@ -88,6 +88,7 @@ import { m90PolicyWriteHandlers } from "../handlers/m90-policy-writes";
 import { m91Handlers } from "../handlers/m91";
 import { m60PhotoHandlers } from "../handlers/m60-photos";
 import { m60WriteHandlers } from "../handlers/m60-writes";
+import { gatePickupHandlers } from "../handlers/gate-pickup";
 import { m60Handlers } from "../handlers/m60";
 import { m85RollWriteHandlers } from "../handlers/m85-roll-writes";
 import { m85WriteHandlers } from "../handlers/m85-writes";
@@ -196,7 +197,7 @@ const MODULE_HANDLERS = {
   M88: [...m88Handlers, ...m88WriteHandlers],
   M89: [...m89Handlers, ...m89WriteHandlers],
   M90: [...m90Handlers, ...m90WriteHandlers, ...m90PolicyWriteHandlers],
-  M60: [...m60PhotoHandlers, ...m60WriteHandlers, ...m60Handlers],
+  M60: [...m60PhotoHandlers, ...m60WriteHandlers, ...gatePickupHandlers, ...m60Handlers],
   M85: [...m85RollWriteHandlers, ...m85WriteHandlers, ...m85Handlers],
   M61: [
     // Care writes include file handlers; signed object-store requests are outside the Campus API.

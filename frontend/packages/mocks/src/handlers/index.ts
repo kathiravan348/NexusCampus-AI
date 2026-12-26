@@ -90,6 +90,7 @@ import { m90PolicyWriteHandlers } from "./m90-policy-writes";
 import { m90WriteHandlers } from "./m90-writes";
 import { m90Handlers } from "./m90";
 import { m91Handlers, m91StorageHandlers } from "./m91";
+import { gatePickupHandlers } from "./gate-pickup";
 import { m60Handlers } from "./m60";
 import { m60PhotoHandlers, m60StorageHandlers } from "./m60-photos";
 import { m60WriteHandlers } from "./m60-writes";
@@ -291,6 +292,7 @@ export const handlers: HttpHandler[] = [
   ...m60PhotoHandlers,
   ...m60StorageHandlers,
   ...m60WriteHandlers,
+  ...gatePickupHandlers,
   ...m60Handlers,
   ...m85WriteHandlers,
   ...m85RollWriteHandlers,
