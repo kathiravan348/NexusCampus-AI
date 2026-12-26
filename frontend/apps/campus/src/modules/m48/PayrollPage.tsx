@@ -3,6 +3,7 @@ import { useMe } from "@nexus/services";
 import { EmptyState, Tabs } from "@nexus/ui-core";
 import { WifiOff } from "lucide-react";
 import { useState } from "react";
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
@@ -45,6 +46,7 @@ export function PayrollPage() {
         <h1 className="text-page-title font-semibold text-text-primary">{t("m48.nav.title")}</h1>
         <p className="text-body text-text-secondary">{t("m48.page.intro")}</p>
       </header>
+      <ModuleFigures moduleId="M48" />
       {!online ? (
         <EmptyState icon={<WifiOff className="h-6 w-6" />} title={t("m48.offline.title")} />
       ) : !me.data || readFailed(me) ? (

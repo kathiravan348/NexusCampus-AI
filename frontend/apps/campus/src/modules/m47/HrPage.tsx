@@ -2,6 +2,7 @@ import { getDirection, useText } from "@nexus/i18n";
 import { useMe, useStaffEmployments } from "@nexus/services";
 import { Tabs } from "@nexus/ui-core";
 import { useState } from "react";
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { LastSynced } from "../../app/LastSynced";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
@@ -35,6 +36,7 @@ export function HrPage() {
         <p className="text-body text-text-secondary">{t("m47.page.intro")}</p>
         <LastSynced updatedAt={staff.dataUpdatedAt} />
       </header>
+      <ModuleFigures moduleId="M47" />
       <Tabs
         ariaLabel={t("m47.page.tabs")}
         dir={getDirection(locale)}

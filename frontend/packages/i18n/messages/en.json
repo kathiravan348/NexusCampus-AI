@@ -11079,6 +11079,82 @@
     "message": "Day summaries not sent today",
     "description": "Figure: today's summaries for families that are still drafts."
   },
+  "m28.figures.name.staffActive": {
+    "message": "Staff at work here",
+    "description": "Figure: people with a current employment, also those who gave notice."
+  },
+  "m28.figures.name.positionsOpen": {
+    "message": "Positions to fill",
+    "description": "Figure: open positions with fewer people than planned."
+  },
+  "m28.figures.name.joiningTasks": {
+    "message": "Open joining tasks",
+    "description": "Figure: tasks for new staff that are not done yet."
+  },
+  "m28.figures.name.contractsEnding": {
+    "message": "Contracts ending in 30 days",
+    "description": "Figure: employments with an end date soon."
+  },
+  "m28.figures.name.payRunsOpen": {
+    "message": "Pay runs in preparation",
+    "description": "Figure: pay runs that are a draft or calculated, not approved."
+  },
+  "m28.figures.name.payRunsToPay": {
+    "message": "Pay runs approved, not paid",
+    "description": "Figure: approved pay runs that wait for payment."
+  },
+  "m28.figures.name.leaveToDecide": {
+    "message": "Leave requests to decide",
+    "description": "Figure: leave requests of staff that wait for an answer."
+  },
+  "m28.figures.name.staffOnLeave": {
+    "message": "Staff on leave today",
+    "description": "Figure: staff with approved leave today."
+  },
+  "m28.figures.name.staffAbsent": {
+    "message": "Staff absent today",
+    "description": "Figure: staff marked absent today."
+  },
+  "m28.figures.name.stockLow": {
+    "message": "Items below their reorder level",
+    "description": "Figure: stock items in a store with less than the reorder level."
+  },
+  "m28.figures.name.stockOut": {
+    "message": "Items that ran out",
+    "description": "Figure: stock items in a store with nothing left."
+  },
+  "m28.figures.name.assetsRepair": {
+    "message": "Assets under repair",
+    "description": "Figure: assets that are being repaired."
+  },
+  "m28.figures.name.requestsToDecide": {
+    "message": "Purchase requests to decide",
+    "description": "Figure: purchase requests that wait for an answer."
+  },
+  "m28.figures.name.ordersWaiting": {
+    "message": "Orders waiting for goods",
+    "description": "Figure: purchase orders whose goods have not all arrived."
+  },
+  "m28.figures.name.invoicesToCheck": {
+    "message": "Supplier invoices to check",
+    "description": "Figure: supplier invoices that are new or do not match the order."
+  },
+  "m28.figures.name.invoicesToPay": {
+    "message": "Supplier invoices due in 7 days",
+    "description": "Figure: checked supplier invoices to pay soon or already late."
+  },
+  "m28.figures.name.ticketsOpen": {
+    "message": "Open requests",
+    "description": "Figure: service desk requests that are not solved yet."
+  },
+  "m28.figures.name.ticketsLate": {
+    "message": "Requests past their due time",
+    "description": "Figure: open service desk requests that should have been solved."
+  },
+  "m28.figures.name.ticketsNoOwner": {
+    "message": "Requests without a person",
+    "description": "Figure: open service desk requests nobody is working on."
+  },
   "m28.figures.series.ownAttendanceDays": {
     "message": "Attendance of your classes on the last school days",
     "description": "Title of the attendance trend of the teacher's own classes."

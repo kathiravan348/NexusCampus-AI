@@ -2,6 +2,7 @@ import { getDirection, useText } from "@nexus/i18n";
 import { useInventoryStores, useMe } from "@nexus/services";
 import { EmptyState, Select, Tabs } from "@nexus/ui-core";
 import { useState } from "react";
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
@@ -51,6 +52,7 @@ export function InventoryPage() {
         <h1 className="text-page-title font-semibold text-text-primary">{t("m57.nav.title")}</h1>
         <p className="text-body text-text-secondary">{t("m57.page.intro")}</p>
       </header>
+      <ModuleFigures moduleId="M57" />
       {!online && (
         <p role="status" className="text-body-sm text-text-secondary">
           {t("m57.offline.note")}

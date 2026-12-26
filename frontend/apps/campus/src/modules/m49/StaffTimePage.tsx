@@ -2,6 +2,7 @@ import { getDirection, useText } from "@nexus/i18n";
 import { useMe, useStaffAttendanceDays } from "@nexus/services";
 import { Tabs } from "@nexus/ui-core";
 import { useState } from "react";
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { LastSynced } from "../../app/LastSynced";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
@@ -52,6 +53,7 @@ export function StaffTimePage() {
         <p className="text-body text-text-secondary">{t("m49.page.intro")}</p>
         <LastSynced updatedAt={attendanceDays.dataUpdatedAt} />
       </header>
+      <ModuleFigures moduleId="M49" />
       {canPickStaff && (
         <StaffPicker
           value={selectedStaffId}

@@ -2,6 +2,7 @@ import { getDirection, useText } from "@nexus/i18n";
 import { useEntitlements, useMe, useVendors } from "@nexus/services";
 import { Badge, EmptyState, Tabs } from "@nexus/ui-core";
 import { useId, useState } from "react";
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
@@ -113,6 +114,7 @@ export function ProcurementPage() {
         <h1 className="text-page-title font-semibold text-text-primary">{t("m58.nav.title")}</h1>
         <p className="text-body text-text-secondary">{t("m58.page.intro")}</p>
       </header>
+      <ModuleFigures moduleId="M58" />
       {!online && (
         <p role="status" className="text-body-sm text-text-secondary">
           {t("m58.offline.note")}

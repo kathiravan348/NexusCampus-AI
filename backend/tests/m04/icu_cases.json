@@ -764,11 +764,19 @@
     "valid": true
   },
   {
+    "text": "30 दिनों में समाप्त होने वाले अनुबंध",
+    "valid": true
+  },
+  {
     "text": "30 से अधिक विद्यार्थी न चुनें।",
     "valid": true
   },
   {
     "text": "30 கற்பவர்களுக்கு மேல் தேர்ந்தெடுக்க வேண்டாம்.",
+    "valid": true
+  },
+  {
+    "text": "30 நாட்களில் முடியும் ஒப்பந்தங்கள்",
     "valid": true
   },
   {
@@ -837,6 +845,14 @@
   },
   {
     "text": "500 வரிகளுக்கு மேல் உள்ளன. PDF தேர்ந்தெடுக்கவும் அல்லது அறிக்கையைச் சுருக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "7 दिनों में देय आपूर्तिकर्ता बिल",
+    "valid": true
+  },
+  {
+    "text": "7 நாட்களில் செலுத்த வேண்டிய சப்ளையர் விலைப்பட்டியல்கள்",
     "valid": true
   },
   {
@@ -4133,6 +4149,10 @@
   },
   {
     "text": "Assets could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "Assets under repair",
     "valid": true
   },
   {
@@ -8061,6 +8081,10 @@
   },
   {
     "text": "Contractor",
+    "valid": true
+  },
+  {
+    "text": "Contracts ending in 30 days",
     "valid": true
   },
   {
@@ -15256,7 +15280,15 @@
     "valid": true
   },
   {
+    "text": "Items below their reorder level",
+    "valid": true
+  },
+  {
     "text": "Items on loan",
+    "valid": true
+  },
+  {
+    "text": "Items that ran out",
     "valid": true
   },
   {
@@ -16025,6 +16057,10 @@
   },
   {
     "text": "Leave requests of staff",
+    "valid": true
+  },
+  {
+    "text": "Leave requests to decide",
     "valid": true
   },
   {
@@ -21320,6 +21356,10 @@
     "valid": true
   },
   {
+    "text": "Open joining tasks",
+    "valid": true
+  },
+  {
     "text": "Open menu",
     "valid": true
   },
@@ -21337,6 +21377,10 @@
   },
   {
     "text": "Open plan",
+    "valid": true
+  },
+  {
+    "text": "Open requests",
     "valid": true
   },
   {
@@ -21557,6 +21601,10 @@
   },
   {
     "text": "Orders & receipts",
+    "valid": true
+  },
+  {
+    "text": "Orders waiting for goods",
     "valid": true
   },
   {
@@ -22276,6 +22324,14 @@
     "valid": true
   },
   {
+    "text": "Pay runs approved, not paid",
+    "valid": true
+  },
+  {
+    "text": "Pay runs in preparation",
+    "valid": true
+  },
+  {
     "text": "Payment",
     "valid": true
   },
@@ -22981,6 +23037,10 @@
   },
   {
     "text": "Positions",
+    "valid": true
+  },
+  {
+    "text": "Positions to fill",
     "valid": true
   },
   {
@@ -25372,7 +25432,15 @@
     "valid": true
   },
   {
+    "text": "Requests past their due time",
+    "valid": true
+  },
+  {
     "text": "Requests per minute (10 to 6000)",
+    "valid": true
+  },
+  {
+    "text": "Requests without a person",
     "valid": true
   },
   {
@@ -28532,7 +28600,15 @@
     "valid": true
   },
   {
+    "text": "Staff absent today",
+    "valid": true
+  },
+  {
     "text": "Staff are trained",
+    "valid": true
+  },
+  {
+    "text": "Staff at work here",
     "valid": true
   },
   {
@@ -28605,6 +28681,10 @@
   },
   {
     "text": "Staff on duty every night",
+    "valid": true
+  },
+  {
+    "text": "Staff on leave today",
     "valid": true
   },
   {
@@ -29417,6 +29497,14 @@
   },
   {
     "text": "Supervisors: {names}",
+    "valid": true
+  },
+  {
+    "text": "Supplier invoices due in 7 days",
+    "valid": true
+  },
+  {
+    "text": "Supplier invoices to check",
     "valid": true
   },
   {
@@ -42596,6 +42684,10 @@
     "valid": true
   },
   {
+    "text": "आज अनुपस्थित कर्मचारी",
+    "valid": true
+  },
+  {
     "text": "आज आने वाले आगंतुक",
     "valid": true
   },
@@ -42621,6 +42713,10 @@
   },
   {
     "text": "आज के पिकअप बदलाव",
+    "valid": true
+  },
+  {
+    "text": "आज छुट्टी पर कर्मचारी",
     "valid": true
   },
   {
@@ -50080,6 +50176,10 @@
     "valid": true
   },
   {
+    "text": "खुले अनुरोध",
+    "valid": true
+  },
+  {
     "text": "खुले आवेदन",
     "valid": true
   },
@@ -51556,6 +51656,10 @@
     "valid": true
   },
   {
+    "text": "जाँच के लिए आपूर्तिकर्ता बिल",
+    "valid": true
+  },
+  {
     "text": "जाँच जारी",
     "valid": true
   },
@@ -53005,6 +53109,10 @@
   },
   {
     "text": "तैयार हो रहा है",
+    "valid": true
+  },
+  {
+    "text": "तैयारी में वेतन प्रक्रियाएँ",
     "valid": true
   },
   {
@@ -54613,6 +54721,14 @@
   },
   {
     "text": "निर्णय की प्रतीक्षा",
+    "valid": true
+  },
+  {
+    "text": "निर्णय की प्रतीक्षा में खरीद अनुरोध",
+    "valid": true
+  },
+  {
+    "text": "निर्णय की प्रतीक्षा में छुट्टी के अनुरोध",
     "valid": true
   },
   {
@@ -56517,6 +56633,10 @@
   },
   {
     "text": "पुनः ऑर्डर सुझाव",
+    "valid": true
+  },
+  {
+    "text": "पुनः ऑर्डर स्तर से कम सामग्री",
     "valid": true
   },
   {
@@ -59800,6 +59920,10 @@
     "valid": true
   },
   {
+    "text": "बिना ज़िम्मेदार व्यक्ति के अनुरोध",
+    "valid": true
+  },
+  {
     "text": "बिना जाँच के मद खराब माने जाएँगे। खराबी होने पर न चलें।",
     "valid": true
   },
@@ -60261,6 +60385,10 @@
   },
   {
     "text": "भरपाई नहीं",
+    "valid": true
+  },
+  {
+    "text": "भरे जाने वाले पद",
     "valid": true
   },
   {
@@ -60813,6 +60941,10 @@
   },
   {
     "text": "मरम्मत में",
+    "valid": true
+  },
+  {
+    "text": "मरम्मत में परिसंपत्तियाँ",
     "valid": true
   },
   {
@@ -62985,6 +63117,10 @@
   },
   {
     "text": "यहाँ काम शुरू करने की तारीख",
+    "valid": true
+  },
+  {
+    "text": "यहाँ कार्यरत कर्मचारी",
     "valid": true
   },
   {
@@ -66660,6 +66796,10 @@
     "valid": true
   },
   {
+    "text": "शेष कार्यग्रहण कार्य",
+    "valid": true
+  },
+  {
     "text": "शेष समय: {minutes} मिनट {seconds} सेकंड",
     "valid": true
   },
@@ -68228,6 +68368,10 @@
     "valid": true
   },
   {
+    "text": "समय सीमा पार अनुरोध",
+    "valid": true
+  },
+  {
     "text": "समय सीमा पूरी हुई",
     "valid": true
   },
@@ -68381,6 +68525,10 @@
   },
   {
     "text": "समाप्त प्रस्ताव बंद करें",
+    "valid": true
+  },
+  {
+    "text": "समाप्त सामग्री",
     "valid": true
   },
   {
@@ -69349,6 +69497,10 @@
   },
   {
     "text": "सामाजिक और भावनात्मक",
+    "valid": true
+  },
+  {
+    "text": "सामान की प्रतीक्षा में ऑर्डर",
     "valid": true
   },
   {
@@ -70889,6 +71041,10 @@
   },
   {
     "text": "स्वीकृत, अभी प्रकाशित नहीं",
+    "valid": true
+  },
+  {
+    "text": "स्वीकृत, पर भुगतान बाकी वेतन प्रक्रियाएँ",
     "valid": true
   },
   {
@@ -74380,6 +74536,10 @@
     "valid": true
   },
   {
+    "text": "இங்கு பணிபுரியும் பணியாளர்கள்",
+    "valid": true
+  },
+  {
     "text": "இங்கு பணியாளராகப் பணிபுரிந்து, இன்னும் பதிவு இல்லாதவர்கள்.",
     "valid": true
   },
@@ -77736,6 +77896,14 @@
     "valid": true
   },
   {
+    "text": "இன்று வராத பணியாளர்கள்",
+    "valid": true
+  },
+  {
+    "text": "இன்று விடுப்பில் உள்ள பணியாளர்கள்",
+    "valid": true
+  },
+  {
     "text": "இன்றைய அழைத்துச் செல்லும் மாற்றங்கள்",
     "valid": true
   },
@@ -80976,6 +81144,10 @@
     "valid": true
   },
   {
+    "text": "ஒப்புதல் பெற்று, செலுத்தப்படாத ஊதியச் சுற்றுகள்",
+    "valid": true
+  },
+  {
     "text": "ஒப்புதல்: {time}",
     "valid": true
   },
@@ -83596,6 +83768,10 @@
     "valid": true
   },
   {
+    "text": "காலக்கெடு கடந்த கோரிக்கைகள்",
+    "valid": true
+  },
+  {
     "text": "காலக்கெடு சேமிக்கப்பட்டது.",
     "valid": true
   },
@@ -85485,6 +85661,10 @@
   },
   {
     "text": "சரிபார்",
+    "valid": true
+  },
+  {
+    "text": "சரிபார்க்க வேண்டிய சப்ளையர் விலைப்பட்டியல்கள்",
     "valid": true
   },
   {
@@ -87880,6 +88060,10 @@
     "valid": true
   },
   {
+    "text": "தயாரிப்பில் உள்ள ஊதியச் சுற்றுகள்",
+    "valid": true
+  },
+  {
     "text": "தயார்",
     "valid": true
   },
@@ -88960,6 +89144,10 @@
     "valid": true
   },
   {
+    "text": "திறந்த கோரிக்கைகள்",
+    "valid": true
+  },
+  {
     "text": "திறந்த நாள்",
     "valid": true
   },
@@ -89069,6 +89257,10 @@
   },
   {
     "text": "தீர்ந்தது",
+    "valid": true
+  },
+  {
+    "text": "தீர்ந்துபோன பொருட்கள்",
     "valid": true
   },
   {
@@ -90933,6 +91125,10 @@
   },
   {
     "text": "நிரந்தரப் பணி",
+    "valid": true
+  },
+  {
+    "text": "நிரப்ப வேண்டிய பணியிடங்கள்",
     "valid": true
   },
   {
@@ -94656,6 +94852,10 @@
     "valid": true
   },
   {
+    "text": "பழுதுபார்ப்பில் உள்ள சொத்துகள்",
+    "valid": true
+  },
+  {
     "text": "பழைய அமைப்பின் வகுப்பு எண்ணிக்கையையும் நிலுவைகளையும் உள்ளிடவும். அவை இந்த உலாவியிலேயே இருக்கும், சேமிக்கப்படாது.",
     "valid": true
   },
@@ -96408,6 +96608,10 @@
     "valid": true
   },
   {
+    "text": "பொருட்களுக்குக் காத்திருக்கும் ஆர்டர்கள்",
+    "valid": true
+  },
+  {
     "text": "பொருட்களை மறை",
     "valid": true
   },
@@ -96553,6 +96757,10 @@
   },
   {
     "text": "பொறுப்பாளர்",
+    "valid": true
+  },
+  {
+    "text": "பொறுப்பாளர் இல்லாத கோரிக்கைகள்",
     "valid": true
   },
   {
@@ -97209,6 +97417,10 @@
   },
   {
     "text": "மறு",
+    "valid": true
+  },
+  {
+    "text": "மறு ஆர்டர் அளவுக்குக் கீழ் உள்ள பொருட்கள்",
     "valid": true
   },
   {
@@ -98428,6 +98640,10 @@
     "valid": true
   },
   {
+    "text": "முடியாத சேர்க்கைப் பணிகள்",
+    "valid": true
+  },
+  {
     "text": "முடியும் தேதி",
     "valid": true
   },
@@ -98633,6 +98849,14 @@
   },
   {
     "text": "முடிவுக்குக் காத்திருக்கிறது",
+    "valid": true
+  },
+  {
+    "text": "முடிவுக்குக் காத்திருக்கும் கொள்முதல் கோரிக்கைகள்",
+    "valid": true
+  },
+  {
+    "text": "முடிவுக்குக் காத்திருக்கும் விடுப்புக் கோரிக்கைகள்",
     "valid": true
   },
   {

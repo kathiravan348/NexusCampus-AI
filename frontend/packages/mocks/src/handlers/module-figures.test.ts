@@ -44,7 +44,20 @@ const CORE_IDS = ["M12", "M13", "M17", "M18", "M20", "M21"];
 describe("Module figures handler", () => {
   it("gives a leader the figures of each core module, and nothing for others", async () => {
     const user = userWith("staff", "m28.dashboards.read");
-    for (const moduleId of [...CORE_IDS, "M30", "M32", "M33", "M37", "M39"]) {
+    for (const moduleId of [
+      ...CORE_IDS,
+      "M47",
+      "M48",
+      "M49",
+      "M57",
+      "M58",
+      "M63",
+      "M30",
+      "M32",
+      "M33",
+      "M37",
+      "M39",
+    ]) {
       const { figures } = await show(moduleId, user);
       const on = mockDb.entitlements.some(
         (row) => row.tenantId === TENANT.littleSteps && row.moduleId === moduleId && row.enabled,
