@@ -1,3 +1,4 @@
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { PickupChanges } from "../m52/PickupChanges";
 import { getDirection, useText } from "@nexus/i18n";
 import { useMe, useServices } from "@nexus/services";
@@ -120,6 +121,7 @@ export function TransportPage() {
         <h1 className="text-page-title font-semibold text-text-primary">{t("m52.nav.title")}</h1>
         <p className="text-body text-text-secondary">{t("m52.page.intro")}</p>
       </header>
+      <ModuleFigures moduleId="M52" />
       {!online && (
         <p role="status" className="text-body-sm text-text-secondary">
           {t("m52.page.offline")}

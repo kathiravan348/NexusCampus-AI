@@ -11155,6 +11155,70 @@
     "message": "Requests without a person",
     "description": "Figure: open service desk requests nobody is working on."
   },
+  "m28.figures.name.bedsInUse": {
+    "message": "Beds in use",
+    "description": "Figure: hostel beds given to a learner."
+  },
+  "m28.figures.name.bedsFree": {
+    "message": "Free beds",
+    "description": "Figure: hostel beds nobody has."
+  },
+  "m28.figures.name.outPassesToDecide": {
+    "message": "Out-passes to decide",
+    "description": "Figure: requests of boarders to leave the hostel that wait for an answer."
+  },
+  "m28.figures.name.boardersLate": {
+    "message": "Boarders not back in time",
+    "description": "Figure: boarders who are out after the time they had to be back."
+  },
+  "m28.figures.name.mealsOrdered": {
+    "message": "Pre-orders for today",
+    "description": "Figure: meals ordered ahead for today that were not collected yet."
+  },
+  "m28.figures.name.canteenSales": {
+    "message": "Canteen sales today",
+    "description": "Figure: how many sales the canteen made today, not the money."
+  },
+  "m28.figures.name.mealPlansActive": {
+    "message": "Meal plans in use",
+    "description": "Figure: meal plans of learners that run today."
+  },
+  "m28.figures.name.shopToPrepare": {
+    "message": "Orders to prepare",
+    "description": "Figure: paid orders of the campus store that are not ready."
+  },
+  "m28.figures.name.shopToCollect": {
+    "message": "Orders ready to collect",
+    "description": "Figure: orders of the campus store that wait for the buyer."
+  },
+  "m28.figures.name.shopSales": {
+    "message": "Store sales today",
+    "description": "Figure: how many sales the campus store made today, not the money."
+  },
+  "m28.figures.name.eventsSoon": {
+    "message": "Events in the next 7 days",
+    "description": "Figure: published events that start soon."
+  },
+  "m28.figures.name.eventsDraft": {
+    "message": "Events in draft",
+    "description": "Figure: events that are not published yet."
+  },
+  "m28.figures.name.eventRegistrations": {
+    "message": "Registrations for coming events",
+    "description": "Figure: people registered for events that have not started."
+  },
+  "m28.figures.name.outingsNow": {
+    "message": "Trips on the way now",
+    "description": "Figure: school trips and outings that have left and are not back."
+  },
+  "m28.figures.name.outingsSoon": {
+    "message": "Trips leaving in 14 days",
+    "description": "Figure: school trips and outings that leave soon."
+  },
+  "m28.figures.name.consentsOpen": {
+    "message": "Consents still open",
+    "description": "Figure: learners on open trips whose family has not answered."
+  },
   "m28.figures.series.ownAttendanceDays": {
     "message": "Attendance of your classes on the last school days",
     "description": "Title of the attendance trend of the teacher's own classes."

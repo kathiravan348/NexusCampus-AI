@@ -9,6 +9,7 @@ import { TEACHER } from "./figures-teacher";
 import { tenantLocale } from "./m28";
 import { CORE } from "./module-figures-core";
 import { TEACHING } from "./module-figures-teaching";
+import { CAMPUS } from "./module-figures-campus-modules";
 import { OFFICE } from "./module-figures-office-modules";
 import { get, ok } from "./route";
 
@@ -16,7 +17,7 @@ import { get, ok } from "./route";
 const HOMES: readonly Home[] = [LEADER, TEACHER, ACCOUNTS, TRANSPORT, GATE];
 /** The backend's `m28/module_figures.py` (D343). */
 const DASHBOARDS: ReadonlyMap<string, Dashboard> = new Map(
-  Object.entries({ ...CORE, ...TEACHING, ...OFFICE }),
+  Object.entries({ ...CORE, ...TEACHING, ...OFFICE, ...CAMPUS }),
 );
 
 function contextOf(viewer: Viewer, now: Date): Ctx {
