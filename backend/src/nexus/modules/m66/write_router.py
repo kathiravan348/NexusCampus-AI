@@ -31,6 +31,7 @@ from nexus.modules.m66 import (
     refunds,
     service,
     stays,
+    travel,
     writes,
 )
 from nexus.modules.m66.journey_group_schemas import (
@@ -78,6 +79,12 @@ from nexus.modules.m66.schemas import (
     VersionIn,
 )
 from nexus.modules.m66.stay_schemas import TripRoomPlacementIn, TripStaysPlanIn, TripStaysViewOut
+from nexus.modules.m66.travel_schemas import (
+    DrivingRuleIn,
+    HiredBusIn,
+    TripBusTravelPlanIn,
+    TripTravelViewOut,
+)
 
 router = APIRouter(prefix="/api/v1", tags=["m66"])
 _HEADER = idempotency.HEADER.lower().encode()
@@ -317,6 +324,28 @@ async def trip_missing_action(
 async def trip_missing_escalate(writer: Recorder, request: Request, case_id: str) -> TripMovementsViewOut:
     await claim(writer, request)
     return await missing.escalate_missing_case(writer, case_id, _parse(TripMissingEscalateIn, await request.body()))
+
+
+@router.post("/trips/{row_id}/driving-rule")
+async def trip_driving_rule(writer: Manager, request: Request, row_id: str) -> TripTravelViewOut:
+    await claim(writer, request)
+    return await travel.save_driving_rule(writer, row_id, _parse(DrivingRuleIn, await request.body()))
+
+
+@router.post("/trips/{row_id}/buses/{bus_id}/travel")
+async def trip_bus_travel_plan(
+    writer: Recorder, request: Request, row_id: str, bus_id: str
+) -> TripTravelViewOut:
+    await claim(writer, request)
+    return await travel.save_bus_travel_plan(writer, row_id, bus_id, _parse(TripBusTravelPlanIn, await request.body()))
+
+
+@router.post("/trips/{row_id}/buses/{bus_id}/hired")
+async def trip_bus_hired(writer: Recorder, request: Request, row_id: str, bus_id: str) -> TripTravelViewOut:
+    await claim(writer, request)
+    return await travel.save_hired_bus(
+        writer, row_id, bus_id, _parse(HiredBusIn, await request.body()), request.app.state.field_cipher
+    )
 
 
 @router.post("/trip-consent-files/uploads", status_code=201)

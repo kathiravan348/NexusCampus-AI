@@ -105,6 +105,8 @@ ENCRYPTED_COLUMNS: dict[tuple[str, str], EncryptedField] = {
     ),
     ("gate_restrictions", "note"): EncryptedField("tenant_data", "gate_restrictions.note"),
     ("trip_journey_clearances", "reason"): EncryptedField("tenant_data", "trip_journey_clearances.reason"),
+    ("trip_hired_buses", "driver_name"): EncryptedField("tenant_data", "trip_hired_buses.driver_name"),
+    ("trip_hired_buses", "driver_phone"): EncryptedField("tenant_data", "trip_hired_buses.driver_phone"),
     ("crisis_log_entries", "text"): EncryptedField("tenant_data", "crisis_log_entries.text"),
     ("visitor_passes", "denied_reason"): EncryptedField("tenant_data", "visitor_passes.denied_reason"),
     ("appraisal_ai_suggestions", "text"): EncryptedField("tenant_data", "appraisal_ai_suggestions.text"),

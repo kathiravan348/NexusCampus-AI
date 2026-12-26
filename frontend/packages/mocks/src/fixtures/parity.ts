@@ -1186,6 +1186,132 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
     ],
   ],
   [
+    "TripTravelView",
+    C.TripTravelViewSchema,
+    [
+      {
+        tripId: "trip-sample",
+        tripVersion: 1,
+        returnDate: "2026-12-22",
+        timeZone: "UTC",
+        canManage: true,
+        canEditRule: true,
+        drivingRule: {
+          institutionId: "inst-1",
+          maxDriveMinutes: 240,
+          minBreakMinutes: 45,
+          maxDailyDriveMinutes: 540,
+          source: "Regional Transport Act s.14",
+          verifiedByStaffProfileId: "rp-1",
+          verifiedByName: "Alex Morgan",
+          verifiedAt: "2026-12-10T09:00:00Z",
+        },
+        ruleStatus: "within_rule",
+        breaches: [],
+        buses: [
+          {
+            busId: "trip-bus-1",
+            label: "Coach 1",
+            seats: 40,
+            isHired: true,
+            vehicleId: null,
+            ownVehiclePlate: null,
+            ownFitnessExpiresOn: null,
+            ownFitnessValid: null,
+            schoolPhone: "+442079460000",
+            stops: [
+              {
+                id: "trip-bus-stop-1",
+                position: 0,
+                kind: "rest",
+                place: "Highway Plaza",
+                plannedAt: "2026-12-20T09:00:00Z",
+                minutes: 30,
+                checkpointId: null,
+              },
+            ],
+            drivers: [
+              {
+                id: "trip-bus-driver-1",
+                position: 0,
+                role: "primary",
+                staffProfileId: null,
+                driverName: null,
+                startsAt: "2026-12-20T06:00:00Z",
+                endsAt: "2026-12-20T09:00:00Z",
+              },
+            ],
+            hired: {
+              company: "Premier Coaches",
+              plate: "KA01AB1234",
+              seats: 40,
+              hasDriverContact: true,
+              papers: [
+                {
+                  kind: "registration",
+                  last4: "AB12",
+                  validUntil: "2026-12-31",
+                  validForReturn: true,
+                  checkedByName: "Alex Morgan",
+                  checkedAt: "2026-12-10T09:00:00Z",
+                },
+              ],
+              missingPapers: ["insurance", "permit", "fitness", "driver_licence"],
+              expiredPapers: [],
+              readyForDeparture: false,
+            },
+            readyForDeparture: false,
+          },
+        ],
+        allBusesReady: false,
+      },
+    ],
+  ],
+  [
+    "HiredDriverContacts",
+    C.HiredDriverContactsSchema,
+    [
+      {
+        tripId: "trip-sample",
+        tripVersion: 1,
+        items: [
+          {
+            busId: "trip-bus-1",
+            busLabel: "Coach 1",
+            company: "Premier Coaches",
+            plate: "KA01AB1234",
+            driverName: "Ramesh Driver",
+            driverPhone: "+919876543210",
+          },
+        ],
+      },
+    ],
+  ],
+  [
+    "TripDriverSheet",
+    C.TripDriverSheetSchema,
+    [
+      {
+        tripTitle: "Science camp",
+        busLabel: "Coach 1",
+        destination: "Hill Station",
+        departsAt: "2026-12-20T06:00:00Z",
+        returnsAt: "2026-12-22T18:00:00Z",
+        timeZone: "UTC",
+        schoolName: "Riverside School",
+        schoolPhone: "+442079460000",
+        stops: [
+          {
+            kind: "rest",
+            place: "Highway Plaza",
+            plannedAt: "2026-12-20T09:00:00Z",
+            minutes: 30,
+          },
+        ],
+      },
+    ],
+  ],
+  [
     "TripMovementsView",
     C.TripMovementsViewSchema,
     [

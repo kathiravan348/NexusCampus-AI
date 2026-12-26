@@ -395,6 +395,7 @@ from nexus.modules.m66.schemas import (
     TripVersionOut,
 )
 from nexus.modules.m66.stay_schemas import TripStaysViewOut
+from nexus.modules.m66.travel_schemas import HiredDriverContactsOut, TripDriverSheetOut, TripTravelViewOut
 from nexus.modules.m67.schemas import ApplicationOut as PlacementApplicationOut
 from nexus.modules.m67.schemas import DriveOut as PlacementDriveOut
 from nexus.modules.m67.schemas import GuidanceOut as GuidanceSessionOut
@@ -923,6 +924,9 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "TripGroupsView": TripGroupsViewOut,
     "TripStaysView": TripStaysViewOut,
     "TripMovementsView": TripMovementsViewOut,
+    "TripTravelView": TripTravelViewOut,
+    "HiredDriverContacts": HiredDriverContactsOut,
+    "TripDriverSheet": TripDriverSheetOut,
     "StudentBusList": StudentBusListOut,
     "StudentMarkReceipt": StudentMarkReceiptOut,
     "TripConsentFile": TripConsentFileOut,

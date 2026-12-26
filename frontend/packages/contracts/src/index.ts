@@ -96,6 +96,7 @@ export * from "./journey";
 export * from "./trip-groups";
 export * from "./trip-stays";
 export * from "./trip-movements";
+export * from "./trip-travel";
 export * from "./placement";
 export * from "./placement-files";
 export * from "./internships";

@@ -23,6 +23,7 @@ import { RollCallForm } from "./RollCallForm";
 import { TripGroups } from "./TripGroups";
 import { TripMovements } from "./TripMovements";
 import { TripStays } from "./TripStays";
+import { TripTravel } from "./TripTravel";
 import { NewVersionDialog } from "./VersionDialogs";
 import { TripStatusActions } from "./TripStatusActions";
 
@@ -104,6 +105,8 @@ export function TripDetail({
       {canViewMedical && <MedicalSummarySection tripId={trip.id} />}
 
       <TripGroups trip={trip} canViewStaff={canViewRisks} onNotice={onNotice} />
+
+      {canViewRisks && <TripTravel trip={trip} onNotice={onNotice} />}
 
       {canViewRisks && current?.overnight && <TripStays trip={trip} onNotice={onNotice} />}
 

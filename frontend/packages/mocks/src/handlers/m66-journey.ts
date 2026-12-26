@@ -9,6 +9,7 @@ import { ApiFailure } from "../context";
 import { groupsStore, latestPlacements } from "./m66-groups-store";
 import { ensureMockMissingCase, expectedAtCheckpoint, movementsStore } from "./m66-movements-store";
 import { requireNightCheckActor } from "./m66-stays-store";
+import { mockBusesReadyForDeparture } from "./m66-travel-store";
 import { input } from "./m53-writes";
 import {
   buildJourneyView,
@@ -130,6 +131,9 @@ function recordMark(ctx: Context): RunResult | Response {
   if (!cp) throw new ApiFailure("not_found");
   if (cp.tripVersion !== trip.currentVersion) throw new ApiFailure("conflict");
   requireNightCheckActor(ctx.viewer, trip, cp, ctx.staffId!);
+  if (cp.kind === "departure" && !mockBusesReadyForDeparture(trip)) {
+    throw new ApiFailure("conflict");
+  }
   const allCps = s.checkpoints
     .filter((c) => c.tripId === trip.id && c.tripVersion === trip.currentVersion)
     .sort((a, b) => a.position - b.position);
@@ -247,6 +251,9 @@ function recordClearance(ctx: Context): RunResult | Response {
   if (!cp) throw new ApiFailure("not_found");
   if (cp.tripVersion !== trip.currentVersion) throw new ApiFailure("conflict");
   requireNightCheckActor(ctx.viewer, trip, cp, ctx.staffId!);
+  if (cp.kind === "departure" && !mockBusesReadyForDeparture(trip)) {
+    throw new ApiFailure("conflict");
+  }
   if (body.exceptedPeople.length > 0 && ctx.staffId !== trip.leaderStaffProfileId) {
     throw new ApiFailure("forbidden");
   }

@@ -12,6 +12,7 @@ import { ApiFailure, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { checkpointBreakdowns } from "./m66-groups-store";
 import { expectedAtCheckpoint } from "./m66-movements-store";
+import { mockBusesReadyForDeparture } from "./m66-travel-store";
 import { allowedAt } from "./m02Granting";
 import { activeProfile, tenantRow } from "./m53-writes";
 
@@ -291,7 +292,7 @@ export function departureCleared(trip: Trip): boolean {
     .sort((a, b) => a.position - b.position);
   const departures = allCps.filter((c) => c.kind === "departure");
   // Fail closed: a version without a planned departure count has not been counted.
-  if (departures.length === 0) return false;
+  if (departures.length === 0 || !mockBusesReadyForDeparture(trip)) return false;
   const roster = journeyParticipants(trip);
   const ids = new Set(departures.map((d) => d.id));
   const marksMap = latestMarksMap(s.marks.filter((m) => ids.has(m.checkpointId)));
