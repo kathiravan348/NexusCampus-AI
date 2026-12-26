@@ -6,7 +6,7 @@
 
 **Step:** in build since 2026-12-26 (D340). List and order approved by the Owner on 2026-12-24 (D310).
 **Goal:** each person opens the product and sees what needs doing, and the people chosen by the admin can view cameras safely.
-**Builder:** Claude, one task at a time (D340); both full checks on `main` once per 5 to 10 tasks (last: 2026-12-26 after NEX-884, green) · **Tasks:** 25 (NEX-851–873, 883, 884), checked again when the stage opens
+**Builder:** Claude, one task at a time (D340); both full checks on `main` once per 5 to 10 tasks (last: 2026-12-27 after NEX-867: frontend green; backend green but for one test of the night hours, fixed and green alone, see NEX-885) · **Tasks:** 26 (NEX-851–873, 883–885), checked again when the stage opens
 
 ## How this stage works
 - Dashboards come first; cameras do not depend on them and can move earlier if the Owner wants.
@@ -75,6 +75,7 @@
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
 | NEX-883 | Test with a real reader and tracker (M80, M52), with the [steps](../../review/STAGE-9-DEVICE-TEST.md) and results table; starts when the Owner has the devices, any other task may go first (D339) — **SP** | draft | — | the Owner's devices | M80-001 |
+| NEX-885 | Access ends with the day at the school: role assignments, class reach and the other rules that count days in UTC, so in India a right that ended yesterday lasts until 05:30 — **SP** | draft | — | — | V-1 |
 
 ## Not in this stage
 - Clip sharing with approval, anonymous alerts and the coverage test (CAM-005 to CAM-007); campus displays and bells; AI summaries.
