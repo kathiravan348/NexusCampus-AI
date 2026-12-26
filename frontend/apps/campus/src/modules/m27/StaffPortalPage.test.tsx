@@ -31,7 +31,7 @@ describe("StaffPortalPage", () => {
 
     for (const [title, href] of [
       [/Attendance/, "/attendance"],
-      [/Pending leave requests/, "/attendance/leave"],
+      [/Pending leave requests/, "/attendance"],
       [/Unread messages/, "/messages"],
       [/Notices/, "/notices"],
     ] as const) {

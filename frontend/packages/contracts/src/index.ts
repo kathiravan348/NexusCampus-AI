@@ -70,6 +70,7 @@ export * from "./communication";
 export * from "./attention";
 export * from "./homes";
 export * from "./figures";
+export * from "./children";
 export * from "./rollover";
 export * from "./hr";
 export * from "./recruitment";

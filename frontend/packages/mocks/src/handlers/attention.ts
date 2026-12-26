@@ -174,7 +174,7 @@ const SOURCES: readonly Source[] = [
   source("tripsNoTaker", "M52", "m52.transport.manage", "/campus/transport", (ctx) =>
     tripsNoTaker(ctx, "m52.transport.manage").map((row) => ({ since: row.date, late: false })),
   ),
-  source("learnerLeave", "M17", "m17.leave.decide", "/attendance/leave", learnerLeave),
+  source("learnerLeave", "M17", "m17.leave.decide", "/attendance", learnerLeave),
   source("marks", "M20", "m20.marks.enter", "/gradebook", marks),
   source("reportCards", "M22", "m22.reports.publish", "/report-cards", reportCards),
   source("lessonPlans", "M29", "m29.lessonplan.review", "/teaching/curriculum", (ctx) =>

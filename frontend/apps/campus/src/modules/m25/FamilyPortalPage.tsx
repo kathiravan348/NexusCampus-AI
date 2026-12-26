@@ -14,7 +14,8 @@ import { useOnline } from "../../app/RouteGuard";
 import { useShellContext } from "../../app/Shell";
 import { Forbidden } from "../../pages/Forbidden";
 import { AssistPanel } from "../m11/AssistPanel";
-import { ChildSwitcher } from "./ChildSwitcher";
+import { ChildHome } from "./ChildHome";
+import { ChildSwitcher, useSelectedChild } from "./ChildSwitcher";
 import { HomeCards } from "./HomeCards";
 
 function isForbidden(error: unknown): boolean {
@@ -28,6 +29,7 @@ export function FamilyPortalPage() {
   const entitlements = useEntitlements();
   const home = useRoleHome();
   const { visibleModules } = useShellContext();
+  const child = useSelectedChild(home.data?.learnerIds ?? []);
   const [assistOpen, setAssistOpen] = useState(false);
 
   const visibleModuleIds = useMemo(
@@ -82,6 +84,7 @@ export function FamilyPortalPage() {
       ) : (
         <div className="space-y-6">
           <ChildSwitcher learnerIds={home.data.learnerIds} visibleModuleIds={visibleModuleIds} />
+          <ChildHome learnerId={child} />
           <HomeCards cards={home.data.cards} childCount={home.data.learnerIds.length} />
         </div>
       )}

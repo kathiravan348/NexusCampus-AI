@@ -31,6 +31,8 @@ from nexus.modules.m28.schemas import HomeCard, KpiOut, RoleHomeOut
 DASHBOARDS_READ = "m28.dashboards.read"
 MESSAGES_READ, NOTICES_READ = "m24.messages.read", "m24.notices.read"
 OPEN_APPLICATIONS = ("draft", "submitted", "under_review", "test_scheduled", "offered", "waitlisted")
+#: A home lists this many children of one family.
+CHILDREN_MAX = 10
 ATTENDED = ("present", "late", "remote")
 
 
@@ -133,7 +135,7 @@ async def staff_cards(auth: Authorized, staff_ids: list[str], now: datetime) -> 
     pending = select(LeaveRequest.id).where(LeaveRequest.status == "pending", LeaveRequest.learner_id.in_(learners))
     return [
         card("attendance", "M17", "/attendance", await _count(auth, sessions)),
-        card("leave", "M17", "/attendance/leave", await _count(auth, pending)),
+        card("leave", "M17", "/attendance", await _count(auth, pending)),
         *await communication_cards(auth, now),
     ]
 
@@ -186,6 +188,18 @@ async def dashboard_kpis(auth: Authorized, now: datetime) -> list[KpiOut]:
     return found
 
 
+async def family_learners(auth: Authorized) -> list[str]:
+    """The children of a guardian today, or the learner; none for leaders and staff, whose home is about work."""
+    db, person = auth.ctx.db, auth.ctx.person_id
+    kinds = set(await db.scalars(select(RoleProfile.kind).where(RoleProfile.person_id == person)))
+    if auth.grants.has(DASHBOARDS_READ) or "staff" in kinds or not kinds & {"guardian", "learner"}:
+        return []
+    people = await family_of(db, person) if "guardian" in kinds else {person}
+    hidden = await hidden_from(db, person)  # an institution in setup shows its families nothing yet (NEX-792)
+    learners = select(Learner.id).where(Learner.person_id.in_(people), Learner.institution_id.not_in(hidden))
+    return list(dict.fromkeys(await db.scalars(learners.order_by(Learner.id))))
+
+
 async def role_home(auth: Authorized) -> RoleHomeOut:
     db = auth.ctx.db
     now = datetime.now(UTC)
@@ -197,7 +211,7 @@ async def role_home(auth: Authorized) -> RoleHomeOut:
         kpis = await dashboard_kpis(auth, now)
         here = LeaveRequest.learner_id.in_(learners_at(auth, "m17.leave.decide"))
         alerts = await _count(auth, select(LeaveRequest.id).where(LeaveRequest.status == "pending", here))
-        cards = [card("kpi", "M28", "/dashboards", len(kpis)), card("alerts", "M17", "/attendance/leave", alerts)]
+        cards = [card("kpi", "M28", "/dashboards", len(kpis)), card("alerts", "M17", "/attendance", alerts)]
         return RoleHomeOut(role="leader", person_id=person, learner_ids=[], cards=cards, generated_at=now)
     staff = [row.id for row in profiles if row.kind == "staff"]
     if staff:
@@ -206,15 +220,12 @@ async def role_home(auth: Authorized) -> RoleHomeOut:
     guardian = any(row.kind == "guardian" for row in profiles)
     if not guardian and not any(row.kind == "learner" for row in profiles):
         raise ApiError(403, "forbidden", "You do not have permission to do this.")
-    people = await family_of(db, person) if guardian else {person}
-    hidden = await hidden_from(db, person)  # an institution in setup shows its families nothing yet (NEX-792)
-    learners = select(Learner.id).where(Learner.person_id.in_(people), Learner.institution_id.not_in(hidden))
-    learner_ids = list(dict.fromkeys(await db.scalars(learners.order_by(Learner.id))))
+    learner_ids = await family_learners(auth)
     cards = await learner_cards(auth, learner_ids, now)
     return RoleHomeOut(
         role="family" if guardian else "learner",
         person_id=person,
-        learner_ids=learner_ids[:10],
+        learner_ids=learner_ids[:CHILDREN_MAX],
         cards=cards,
         generated_at=now,
     )

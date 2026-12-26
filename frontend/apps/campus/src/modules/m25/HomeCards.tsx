@@ -8,7 +8,7 @@ import {
   type MessageKey,
 } from "@nexus/i18n";
 import { Badge, Card, type BadgeProps } from "@nexus/ui-core";
-import { Link } from "react-router";
+import { PageLink } from "../../app/PageLink";
 import { useRuntime } from "../../app/TenantRuntime";
 
 type BadgeTone = NonNullable<BadgeProps["tone"]>;
@@ -36,8 +36,8 @@ function HomeCardItem({ card, locale }: HomeCardItemProps) {
 
   return (
     <li>
-      <Link to={card.href} className={CARD_LINK_CLASS}>
-        <Card className="h-full min-h-11 transition-colors hover:bg-bg-raised">
+      <PageLink to={card.href} className={CARD_LINK_CLASS}>
+        <Card className="h-full min-h-11 transition-colors [a:hover_&]:bg-bg-raised">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 space-y-2">
               <span className="block break-words text-body font-medium text-text-primary">
@@ -54,7 +54,7 @@ function HomeCardItem({ card, locale }: HomeCardItemProps) {
             )}
           </div>
         </Card>
-      </Link>
+      </PageLink>
     </li>
   );
 }

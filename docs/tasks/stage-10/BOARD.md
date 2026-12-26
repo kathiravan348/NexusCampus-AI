@@ -21,6 +21,7 @@
 | What | Before |
 |---|---|
 | The three or four figures each role should see first; until then the planner's choice (D342) | any time |
+| OK to add NEX-884: learner leave has no screen in the app | any time |
 | OK for the new camera module (M92) and its rights | NEX-865 |
 | A legal check of classroom viewing and of how long recordings are kept, for each country | NEX-868 |
 | Which open-source video server is shipped to show camera video in the browser | NEX-869 |
@@ -37,8 +38,8 @@
 | NEX-854 | Home for teachers and class teachers (M27, M28) | done | Claude | 852 | M28-001, M27-002 |
 | NEX-855 | Home for accountants (M28) | done | Claude | 852 | M28-001 |
 | NEX-856 | Home for transport and gate staff (M28) | done | Claude | 852 | M28-001 |
-| NEX-857 | Home for parents and learners (M25, M26) — **SP** | draft | — | 851 | M28-001, M25-003 |
-| NEX-858 | More report sources (M74): marks, exams, admissions, transport and library — **SP** | draft | — | 850 | M74-001 |
+| NEX-857 | Home for parents and learners (M25, M26) — **SP** | done | Claude | 851 | M28-001, M25-003 |
+| NEX-858 | More report sources (M74): marks, exams, admissions, transport and library — **SP** | planned | → Claude | 850 | M74-001 |
 | NEX-859 | Deeper reports (M74): trends, comparisons, and open a number to see its rows — **SP** | draft | — | 858 | M74-002 |
 
 ## A dashboard in each module
@@ -50,6 +51,7 @@
 | NEX-862 | Staff and office modules: HR, leave, payroll, stock, purchasing, service desk — **SP** | draft | — | 851, 859 | M28-001 |
 | NEX-863 | Campus modules: transport, hostel, canteen, store, events, trips; health and safeguarding are left out | draft | — | 851, 859 | M28-001 |
 | NEX-864 | Saved views and a weekly summary (M28) — **SP** | draft | — | 853 | M28-002 |
+| NEX-884 | Learner leave screens (M17): a family asks, staff decide; the server has it, the app has no page — **SP** (found in NEX-857, waits for the OK of the Owner) | draft | — | 857 | M25-003 |
 
 ## Cameras
 

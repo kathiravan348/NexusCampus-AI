@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { RoleFigures } from "./RoleFigures";
 
 const state = vi.hoisted(() => ({ data: undefined as HomeFigures | undefined, isError: false }));
+vi.mock("./RouteGuard", () => ({ useModuleAccess: () => ({ isVisible: () => true }) }));
 vi.mock("@nexus/services", () => ({ useHomeFigures: () => state }));
 vi.mock("./TenantRuntime", () => ({
   useRuntime: () => ({ locale: "en", timeZone: "Asia/Kolkata" }),

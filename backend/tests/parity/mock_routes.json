@@ -1262,6 +1262,11 @@
   {
     "module": "M52",
     "method": "GET",
+    "path": "/me/children"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
     "path": "/me/figures"
   },
   {

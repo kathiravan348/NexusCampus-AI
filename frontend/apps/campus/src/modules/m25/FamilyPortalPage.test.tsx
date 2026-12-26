@@ -39,10 +39,9 @@ describe("FamilyPortalPage", () => {
 
     expect(screen.getAllByText("Totals for all your children")).toHaveLength(1);
     const cards = screen.getByRole("list", { name: "Summary cards" });
-    expect(within(cards).getByRole("link", { name: /Absences this week/ })).toHaveAttribute(
-      "href",
-      "/attendance",
-    );
+    // Families have no attendance page of their own, so the number stands without a link.
+    expect(within(cards).getByText(/Absences this week/)).toBeVisible();
+    expect(within(cards).queryByRole("link", { name: /Absences this week/ })).toBeNull();
     expect(within(cards).getByRole("link", { name: /Unread messages/ })).toHaveAttribute(
       "href",
       "/messages",

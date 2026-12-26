@@ -25,6 +25,8 @@ export const HomeFigureCodeSchema = z.enum([
   "visitorsExpected",
   "visitorsLate",
   "childrenCollected",
+  "childAttendance",
+  "feesOpen",
 ]);
 export type HomeFigureCode = z.infer<typeof HomeFigureCodeSchema>;
 

@@ -1,4 +1,10 @@
-import { AttentionSchema, HomeFiguresSchema, KpiSchema, RoleHomeSchema } from "@nexus/contracts";
+import {
+  AttentionSchema,
+  ChildrenHomeSchema,
+  HomeFiguresSchema,
+  KpiSchema,
+  RoleHomeSchema,
+} from "@nexus/contracts";
 import { queryKeys } from "../keys";
 import { useScopedQuery } from "../query";
 
@@ -21,6 +27,13 @@ export function useAttention() {
 export function useHomeFigures() {
   return useScopedQuery(queryKeys.m28.figures, (c, signal) =>
     c.get("/me/figures", HomeFiguresSchema, undefined, { signal }),
+  );
+}
+
+/** What waits and the first figures for each child of a guardian, or for the learner. */
+export function useChildrenHome() {
+  return useScopedQuery(queryKeys.m28.children, (c, signal) =>
+    c.get("/me/children", ChildrenHomeSchema, undefined, { signal }),
   );
 }
 

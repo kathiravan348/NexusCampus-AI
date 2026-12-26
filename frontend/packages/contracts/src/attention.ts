@@ -21,6 +21,10 @@ export const AttentionCodeSchema = z.enum([
   "serviceRequests",
   "tripsNoTaker",
   "visitorsLate",
+  "feesDue",
+  "tripConsents",
+  "assignmentsDue",
+  "leaveWaiting",
 ]);
 export type AttentionCode = z.infer<typeof AttentionCodeSchema>;
 

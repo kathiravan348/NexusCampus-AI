@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { NeedsAttention } from "./NeedsAttention";
 
 const state = vi.hoisted(() => ({ data: undefined as Attention | undefined, isError: false }));
+vi.mock("./RouteGuard", () => ({ useModuleAccess: () => ({ isVisible: () => true }) }));
 vi.mock("@nexus/services", () => ({ useAttention: () => state }));
 vi.mock("./TenantRuntime", () => ({
   useRuntime: () => ({ locale: "en", timeZone: "Asia/Kolkata" }),

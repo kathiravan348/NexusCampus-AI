@@ -10519,6 +10519,10 @@
     "message": "Child pages",
     "description": "Accessible label for the list of module links under the child switcher."
   },
+  "m25.child.figures": {
+    "message": "At a glance",
+    "description": "Heading of the first figures of one child in the family or learner portal."
+  },
   "m25.cards.listLabel": {
     "message": "Summary cards",
     "description": "Accessible label for the list of family portal summary cards."
@@ -10946,6 +10950,30 @@
   "m28.attention.kind.visitorsLate": {
     "message": "Visitors still inside after their time",
     "description": "Kind of waiting work: visitors who should have left."
+  },
+  "m28.attention.kind.feesDue": {
+    "message": "Fees to pay",
+    "description": "Kind of waiting work for a family: open invoices of one child."
+  },
+  "m28.attention.kind.tripConsents": {
+    "message": "Trips waiting for your answer",
+    "description": "Kind of waiting work for a family: trips or events of one child without a consent decision."
+  },
+  "m28.attention.kind.assignmentsDue": {
+    "message": "Work to hand in",
+    "description": "Kind of waiting work for a learner: assignments not handed in yet."
+  },
+  "m28.attention.kind.leaveWaiting": {
+    "message": "Leave waiting for a decision",
+    "description": "Kind of waiting work for a family: leave requests that staff have not decided."
+  },
+  "m28.figures.name.childAttendance": {
+    "message": "Attendance in the last 30 days",
+    "description": "Label of the share of sessions one learner attended."
+  },
+  "m28.figures.name.feesOpen": {
+    "message": "Fees still to pay",
+    "description": "Label of the amount one learner's family still owes."
   },
   "m28.figures.series.ownAttendanceDays": {
     "message": "Attendance of your classes on the last school days",
