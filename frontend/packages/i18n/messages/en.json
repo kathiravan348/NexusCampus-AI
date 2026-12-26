@@ -10799,6 +10799,74 @@
     "message": "Service desk requests",
     "description": "Item: open service desk requests."
   },
+  "m28.figures.home.leader": {
+    "message": "Your institution at a glance",
+    "description": "Heading of the first figures on a principal's or administrator's home."
+  },
+  "m28.figures.failed": {
+    "message": "These figures could not be updated.",
+    "description": "Warning on figures when the last request failed and older ones are shown."
+  },
+  "m28.figures.day": {
+    "message": "For {date}",
+    "description": "The day a figure is about; date is already formatted."
+  },
+  "m28.figures.missing": {
+    "message": "{count, plural, one {# register of this day is} other {# registers of this day are}} not handed in yet.",
+    "description": "Warning that an attendance figure is incomplete."
+  },
+  "m28.figures.name.attendance": {
+    "message": "Attendance on the last school day",
+    "description": "Label of the share of learners who attended on the last day with registers."
+  },
+  "m28.figures.name.feesMonth": {
+    "message": "Fees received this month",
+    "description": "Label of the sum of payments since the first day of this month."
+  },
+  "m28.figures.name.feesOverdue": {
+    "message": "Overdue fees",
+    "description": "Label of the sum still owed on invoices past their due date."
+  },
+  "m28.figures.name.applications": {
+    "message": "Open applications",
+    "description": "Label of the number of admission applications without a final outcome."
+  },
+  "m28.figures.before.day": {
+    "message": "{direction, select, up {Up from {value} on the school day before} down {Down from {value} on the school day before} other {Same as on the school day before}}",
+    "description": "Change of a daily figure; value is already formatted."
+  },
+  "m28.figures.before.month": {
+    "message": "{direction, select, up {Up from {value} by this day last month} down {Down from {value} by this day last month} other {Same as by this day last month}}",
+    "description": "Change of a monthly figure against the same days of last month; value is already formatted."
+  },
+  "m28.figures.series.attendanceDays": {
+    "message": "Attendance on the last school days",
+    "description": "Title of the attendance trend."
+  },
+  "m28.figures.series.feesMonths": {
+    "message": "Fees received in the last six months",
+    "description": "Title of the monthly fees trend; the current month is not finished."
+  },
+  "m28.figures.table": {
+    "message": "Show the numbers",
+    "description": "Control that opens the table behind a chart."
+  },
+  "m28.figures.column.day": {
+    "message": "Day",
+    "description": "Column heading of a table with one row per day."
+  },
+  "m28.figures.column.month": {
+    "message": "Month",
+    "description": "Column heading of a table with one row per month."
+  },
+  "m28.figures.column.value": {
+    "message": "Figure",
+    "description": "Column heading of the numbers behind a chart."
+  },
+  "m28.page.totals": {
+    "message": "Totals so far",
+    "description": "Heading above the older dashboard totals."
+  },
   "m86.nav.title": {
     "message": "Year-end rollover",
     "description": "Navigation label for reviewing year-end rollover."

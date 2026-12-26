@@ -201,6 +201,7 @@ export const queryKeys = {
   m28: {
     roleHome: (s: KeyScope) => scoped(s, "m28", "me", "home"),
     attention: (s: KeyScope) => scoped(s, "m28", "me", "attention"),
+    figures: (s: KeyScope) => scoped(s, "m28", "me", "figures"),
     dashboardKpis: (s: KeyScope) => scoped(s, "m28", "dashboards", "kpis"),
   },
   m29: {

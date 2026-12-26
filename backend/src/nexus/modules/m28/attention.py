@@ -6,15 +6,13 @@ behind it. No name, reason or record id leaves this file. Health and safeguardin
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import UTC, date, datetime, timedelta
+from datetime import datetime, timedelta
 from typing import Any
-from zoneinfo import ZoneInfo
 
 from sqlalchemy import ColumnElement, Select, and_, false, func, or_, select, true
 
 from nexus.core.entitlements import enabled_modules
 from nexus.core.permissions import Authorized
-from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m06.models import DataSubjectRequest
 from nexus.modules.m12.models import Application
 from nexus.modules.m12.places import applications_at
@@ -28,7 +26,7 @@ from nexus.modules.m18.places import payments_within
 from nexus.modules.m20.models import Assessment
 from nexus.modules.m22.models import ReportCard
 from nexus.modules.m28.schemas import AttentionEntryOut, AttentionOut
-from nexus.modules.m28.service import DASHBOARDS_READ, first_institution
+from nexus.modules.m28.viewer import Viewer, viewer_of
 from nexus.modules.m29.models import LessonPlan
 from nexus.modules.m49.models import StaffLeaveRequest
 from nexus.modules.m53.models import OutPass
@@ -40,19 +38,6 @@ from nexus.modules.m63.service import visible_requests
 REGISTER_DAYS = 14
 #: Late here means a legal date has passed or a child is not back.
 CRITICAL = frozenset({"dataRequests", "boardersLate"})
-
-
-@dataclass(frozen=True)
-class Viewer:
-    auth: Authorized
-    staff_ids: list[str]
-    leader: bool
-    now: datetime
-    zone: ZoneInfo
-
-    @property
-    def today(self) -> date:
-        return self.now.astimezone(self.zone).date()
 
 
 @dataclass(frozen=True)
@@ -225,20 +210,10 @@ async def _entry(v: Viewer, source: Source) -> AttentionEntryOut | None:
 
 
 async def attention(auth: Authorized, now: datetime | None = None) -> AttentionOut:
-    db, now = auth.ctx.db, now or datetime.now(UTC)
-    staff = await db.scalars(
-        select(RoleProfile.id).where(RoleProfile.person_id == auth.ctx.person_id, RoleProfile.kind == "staff")
-    )
-    viewer = Viewer(
-        auth=auth,
-        staff_ids=list(staff),
-        leader=auth.grants.has(DASHBOARDS_READ),
-        now=now,
-        zone=ZoneInfo((await first_institution(auth)).time_zone),
-    )
-    on = await enabled_modules(db, auth.ctx.tenant.tenant_id)
+    viewer = await viewer_of(auth, now)
+    on = await enabled_modules(auth.ctx.db, auth.ctx.tenant.tenant_id)
     mine = [source for source in SOURCES if source.module in on and auth.grants.has(source.right)]
     found = [entry for source in mine if (entry := await _entry(viewer, source)) is not None]
     entries = sorted(found, key=lambda entry: _RANK[entry.urgency])
     checked = [source.code for source in mine]
-    return AttentionOut.model_validate({"entries": entries, "checked": checked, "generated_at": now})
+    return AttentionOut.model_validate({"entries": entries, "checked": checked, "generated_at": viewer.now})

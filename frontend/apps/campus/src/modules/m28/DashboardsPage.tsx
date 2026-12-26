@@ -10,6 +10,7 @@ import { Button, EmptyState, Skeleton } from "@nexus/ui-core";
 import { useState } from "react";
 import { LastSynced } from "../../app/LastSynced";
 import { NeedsAttention } from "../../app/NeedsAttention";
+import { RoleFigures } from "../../app/RoleFigures";
 import { useOnline } from "../../app/RouteGuard";
 import { Forbidden } from "../../pages/Forbidden";
 import { AssistPanel } from "../m11/AssistPanel";
@@ -56,6 +57,7 @@ export function DashboardsPage() {
         )}
       </header>
       <NeedsAttention />
+      <RoleFigures trends />
       {metrics.data === undefined ? (
         metrics.isError || !online ? (
           <EmptyState
@@ -81,11 +83,16 @@ export function DashboardsPage() {
       ) : metrics.data.length === 0 ? (
         <EmptyState title={t("m28.page.empty")} />
       ) : (
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {metrics.data.map((kpi) => (
-            <KpiTile key={kpi.code} kpi={kpi} />
-          ))}
-        </ul>
+        <section aria-labelledby="dashboard-totals" className="space-y-3">
+          <h2 id="dashboard-totals" className="text-section-title font-semibold text-text-primary">
+            {t("m28.page.totals")}
+          </h2>
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {metrics.data.map((kpi) => (
+              <KpiTile key={kpi.code} kpi={kpi} />
+            ))}
+          </ul>
+        </section>
       )}
       {showAssist && <AssistPanel open={assistOpen} onOpenChange={setAssistOpen} />}
     </div>

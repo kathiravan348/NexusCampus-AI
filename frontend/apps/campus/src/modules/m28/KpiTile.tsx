@@ -33,6 +33,7 @@ export function KpiTile({ kpi }: { readonly kpi: Kpi }) {
   return (
     <li className="min-w-0">
       <FigureCard
+        headingAs="h3"
         label={isKnownMessageKey(kpi.labelKey) ? t(kpi.labelKey) : t("m28.page.unknownKpi")}
         value={formatValue(kpi, displayLocale, t)}
         change={kpi.trend ? { direction: kpi.trend, text: t(`m28.trend.${kpi.trend}`) } : undefined}

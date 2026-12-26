@@ -10,11 +10,12 @@ import { ApiFailure, entitled, familyOf, ofTenant, tenantDate, type Viewer } fro
 import { mockDb } from "../db";
 import { MESSAGES_READ, NOTICES_READ, viewerNotices, viewerThreads } from "./m24";
 import { hiddenFrom } from "./live";
+import { applicationsAt, learnersAt, sessionsAt } from "./places";
 import { found, get, ok } from "./route";
 
 const M = { module: "M28" } as const;
 const DASHBOARDS_READ = "m28.dashboards.read";
-const openApplicationStatuses: ReadonlySet<ApplicationStatus> = new Set([
+export const OPEN_APPLICATIONS: ReadonlySet<ApplicationStatus> = new Set([
   "draft",
   "submitted",
   "under_review",
@@ -22,6 +23,7 @@ const openApplicationStatuses: ReadonlySet<ApplicationStatus> = new Set([
   "offered",
   "waitlisted",
 ]);
+export const ATTENDED: ReadonlySet<string> = new Set(["present", "late", "remote"]);
 
 function card(
   kind: HomeCard["kind"],
@@ -33,7 +35,7 @@ function card(
   return { kind, titleKey, moduleId, count, severity: null, href };
 }
 
-function tenantLocale(tenantId: string) {
+export function tenantLocale(tenantId: string) {
   return found(ofTenant(mockDb.institutions, tenantId)[0]).locale;
 }
 
@@ -142,21 +144,12 @@ function staffCards(viewer: Viewer, staffIds: ReadonlySet<string>, now: Date): H
   ];
 }
 
-function dashboardKpis(tenantId: string, asOf: string): Kpi[] {
+/** Totals of the modules this leader may read, at the places of each right (D342). */
+function dashboardKpis(viewer: Viewer, asOf: string): Kpi[] {
+  const { tenantId } = viewer;
   const { currency } = tenantLocale(tenantId);
-  const marks = ofTenant(mockDb.attendanceMarks, tenantId);
-  const attended = marks.filter(
-    (row) => row.status === "present" || row.status === "late" || row.status === "remote",
-  ).length;
-  const fees = ofTenant(mockDb.feeInvoices, tenantId).filter(
-    (row) => row.currency === currency && row.status !== "draft" && row.status !== "void",
-  );
-  const admissions = ofTenant(mockDb.applications, tenantId).filter((row) =>
-    openApplicationStatuses.has(row.status),
-  ).length;
-  const activeLearners = ofTenant(mockDb.learners, tenantId).filter(
-    (row) => row.status === "enrolled" || row.status === "on_leave",
-  ).length;
+  const may = (moduleId: HomeCard["moduleId"], right: string) =>
+    entitled(tenantId, moduleId) && viewer.permissions.has(right);
   const metric = (code: string, value: number, unit: Kpi["unit"]): Kpi => ({
     code,
     labelKey: `m28.kpi.${code}`,
@@ -166,17 +159,44 @@ function dashboardKpis(tenantId: string, asOf: string): Kpi[] {
     trend: null,
     asOf,
   });
-  const attendanceRate = marks.length === 0 ? 0 : (attended / marks.length) * 100;
-  const feesCollected = fees.reduce((total, row) => total + row.paid, 0);
-  const feesOutstanding = fees.reduce((total, row) => total + outstanding(row), 0);
+  const metrics: Kpi[] = [];
 
-  return [
-    metric("attendance", attendanceRate, "percent"),
-    metric("collected", feesCollected, "minor_units"),
-    metric("outstanding", feesOutstanding, "minor_units"),
-    metric("admissions", admissions, "count"),
-    metric("learners", activeLearners, "count"),
-  ];
+  if (may("M17", "m17.attendance.read")) {
+    const reach = sessionsAt(viewer, "m17.attendance.read");
+    const marks = ofTenant(mockDb.attendanceMarks, tenantId).filter((row) =>
+      reach.has(row.sessionId),
+    );
+    const attended = marks.filter((row) => ATTENDED.has(row.status)).length;
+    const rate = marks.length === 0 ? 0 : (attended / marks.length) * 100;
+    metrics.push(metric("attendance", rate, "percent"));
+  }
+  if (may("M18", "m18.fees.read")) {
+    const reach = learnersAt(viewer, "m18.fees.read");
+    const fees = ofTenant(mockDb.feeInvoices, tenantId)
+      .filter((row) => row.currency === currency && row.status !== "draft" && row.status !== "void")
+      .filter((row) => reach.has(row.learnerId));
+    const collected = fees.reduce((total, row) => total + row.paid, 0);
+    const owed = fees.reduce((total, row) => total + outstanding(row), 0);
+    metrics.push(
+      metric("collected", collected, "minor_units"),
+      metric("outstanding", owed, "minor_units"),
+    );
+  }
+  if (may("M12", "m12.admissions.read")) {
+    const reach = applicationsAt(viewer, "m12.admissions.read");
+    const open = ofTenant(mockDb.applications, tenantId).filter(
+      (row) => OPEN_APPLICATIONS.has(row.status) && reach.has(row.id),
+    );
+    metrics.push(metric("admissions", open.length, "count"));
+  }
+  if (may("M13", "m13.learner.read")) {
+    const reach = learnersAt(viewer, "m13.learner.read");
+    const active = ofTenant(mockDb.learners, tenantId)
+      .filter((row) => row.status === "enrolled" || row.status === "on_leave")
+      .filter((row) => reach.has(row.id));
+    metrics.push(metric("learners", active.length, "count"));
+  }
+  return metrics;
 }
 
 function roleHome(viewer: Viewer, now: Date): RoleHome {
@@ -188,9 +208,10 @@ function roleHome(viewer: Viewer, now: Date): RoleHome {
   const generatedAt = now.toISOString();
 
   if (permissions.has(DASHBOARDS_READ)) {
-    const kpis = dashboardKpis(tenantId, generatedAt);
+    const kpis = dashboardKpis(viewer, generatedAt);
+    const reach = learnersAt(viewer, "m17.leave.decide");
     const alerts = ofTenant(mockDb.leaveRequests, tenantId).filter(
-      (row) => row.status === "pending",
+      (row) => row.status === "pending" && reach.has(row.learnerId),
     ).length;
     return {
       role: "leader",
@@ -241,6 +262,6 @@ function roleHome(viewer: Viewer, now: Date): RoleHome {
 export const m28Handlers = [
   get("/me/home", M, (ctx) => ok(RoleHomeSchema, roleHome(ctx.viewer, new Date()))),
   get("/dashboards/kpis", { ...M, permission: DASHBOARDS_READ }, (ctx) =>
-    ok(KpiSchema.array(), dashboardKpis(ctx.viewer.tenantId, new Date().toISOString())),
+    ok(KpiSchema.array(), dashboardKpis(ctx.viewer, new Date().toISOString())),
   ),
 ];
