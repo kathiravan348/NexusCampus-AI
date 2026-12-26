@@ -5268,6 +5268,14 @@
     "valid": true
   },
   {
+    "text": "Bus trips today",
+    "valid": true
+  },
+  {
+    "text": "Bus trips without someone for attendance",
+    "valid": true
+  },
+  {
     "text": "Buses and groups",
     "valid": true
   },
@@ -6305,6 +6313,10 @@
   },
   {
     "text": "Children and quick links",
+    "valid": true
+  },
+  {
+    "text": "Children collected today",
     "valid": true
   },
   {
@@ -30096,6 +30108,10 @@
     "valid": true
   },
   {
+    "text": "The gate at a glance",
+    "valid": true
+  },
+  {
     "text": "The go-live list could not be loaded.",
     "valid": true
   },
@@ -31704,6 +31720,10 @@
     "valid": true
   },
   {
+    "text": "Transport at a glance",
+    "valid": true
+  },
+  {
     "text": "Travel",
     "valid": true
   },
@@ -31800,7 +31820,19 @@
     "valid": true
   },
   {
+    "text": "Trips on the road",
+    "valid": true
+  },
+  {
+    "text": "Trips running late",
+    "valid": true
+  },
+  {
     "text": "Trips saved: {scheduled, number}. Dates skipped: {skipped, number}. Riders missing from the original list: {missing, number}.",
+    "valid": true
+  },
+  {
+    "text": "Trips without someone for attendance",
     "valid": true
   },
   {
@@ -33304,7 +33336,23 @@
     "valid": true
   },
   {
+    "text": "Visitors expected today",
+    "valid": true
+  },
+  {
+    "text": "Visitors inside",
+    "valid": true
+  },
+  {
     "text": "Visitors no longer see it. It stays here as archived. The start page can go only while the site is offline.",
+    "valid": true
+  },
+  {
+    "text": "Visitors past their time",
+    "valid": true
+  },
+  {
+    "text": "Visitors still inside after their time",
     "valid": true
   },
   {
@@ -39612,6 +39660,10 @@
     "valid": true
   },
   {
+    "text": "अंदर मौजूद आगंतुक",
+    "valid": true
+  },
+  {
     "text": "अंदर स्थानांतरण",
     "valid": true
   },
@@ -41420,6 +41472,10 @@
     "valid": true
   },
   {
+    "text": "अभी चल रही यात्राएँ",
+    "valid": true
+  },
+  {
     "text": "अभी जमा नहीं हुआ",
     "valid": true
   },
@@ -42244,11 +42300,19 @@
     "valid": true
   },
   {
+    "text": "आज आने वाले आगंतुक",
+    "valid": true
+  },
+  {
     "text": "आज का सारांश देखें और पढ़ाने के लिए ज़रूरी साधन खोलें।",
     "valid": true
   },
   {
     "text": "आज की तारीख और समय",
+    "valid": true
+  },
+  {
+    "text": "आज की बस यात्राएँ",
     "valid": true
   },
   {
@@ -42281,6 +42345,10 @@
   },
   {
     "text": "आज से कोई दिन चुनें, वर्तमान अंत के बाद नहीं",
+    "valid": true
+  },
+  {
+    "text": "आज सौंपे गए बच्चे",
     "valid": true
   },
   {
@@ -49996,6 +50064,10 @@
     "valid": true
   },
   {
+    "text": "गेट एक नज़र में",
+    "valid": true
+  },
+  {
     "text": "गेट कर्मचारियों के लिए नोट दर्ज करें।",
     "valid": true
   },
@@ -53260,6 +53332,10 @@
     "valid": true
   },
   {
+    "text": "देर से चल रही यात्राएँ",
+    "valid": true
+  },
+  {
     "text": "देर से जमा करने की समय सीमा {time}",
     "valid": true
   },
@@ -54937,6 +55013,10 @@
   },
   {
     "text": "परिवहन",
+    "valid": true
+  },
+  {
+    "text": "परिवहन एक नज़र में",
     "valid": true
   },
   {
@@ -59325,6 +59405,14 @@
   },
   {
     "text": "बिना समाप्ति",
+    "valid": true
+  },
+  {
+    "text": "बिना हाज़िरी लेने वाले की बस यात्राएँ",
+    "valid": true
+  },
+  {
+    "text": "बिना हाज़िरी लेने वाले की यात्राएँ",
     "valid": true
   },
   {
@@ -67597,6 +67685,10 @@
   },
   {
     "text": "समय {zone} में है।",
+    "valid": true
+  },
+  {
+    "text": "समय के बाद भी अंदर मौजूद आगंतुक",
     "valid": true
   },
   {
@@ -77092,6 +77184,14 @@
     "valid": true
   },
   {
+    "text": "இன்று எதிர்பார்க்கப்படும் பார்வையாளர்கள்",
+    "valid": true
+  },
+  {
+    "text": "இன்று ஒப்படைக்கப்பட்ட குழந்தைகள்",
+    "valid": true
+  },
+  {
     "text": "இன்று பெற்ற கட்டணம்",
     "valid": true
   },
@@ -77132,6 +77232,10 @@
     "valid": true
   },
   {
+    "text": "இன்றைய பேருந்துப் பயணங்கள்",
+    "valid": true
+  },
+  {
     "text": "இன்றைய வருகைப் பதிவு அமர்வுகள், நிலுவையிலுள்ள விடுப்புக் கோரிக்கைகள், புதிய செய்திகள் மற்றும் அறிவிப்புகளைப் பார்க்கவும்.",
     "valid": true
   },
@@ -77161,6 +77265,10 @@
   },
   {
     "text": "இப்போது ஒத்திசை",
+    "valid": true
+  },
+  {
+    "text": "இப்போது நடைபெறும் பயணங்கள்",
     "valid": true
   },
   {
@@ -78949,6 +79057,10 @@
   },
   {
     "text": "உள்ளே",
+    "valid": true
+  },
+  {
+    "text": "உள்ளே உள்ள பார்வையாளர்கள்",
     "valid": true
   },
   {
@@ -87620,6 +87732,10 @@
     "valid": true
   },
   {
+    "text": "தாமதமாகச் செல்லும் பயணங்கள்",
+    "valid": true
+  },
+  {
     "text": "தாமதமாகத் திருப்பியது",
     "valid": true
   },
@@ -91164,6 +91280,10 @@
     "valid": true
   },
   {
+    "text": "நுழைவாயில் ஒரு பார்வையில்",
+    "valid": true
+  },
+  {
     "text": "நுழைவு இல்லை",
     "valid": true
   },
@@ -91389,6 +91509,10 @@
   },
   {
     "text": "நேரம்",
+    "valid": true
+  },
+  {
+    "text": "நேரம் கடந்தும் உள்ளே உள்ள பார்வையாளர்கள்",
     "valid": true
   },
   {
@@ -95808,6 +95932,10 @@
     "valid": true
   },
   {
+    "text": "போக்குவரத்து ஒரு பார்வையில்",
+    "valid": true
+  },
+  {
     "text": "போக்குவரத்து வழித்தடத்தைத் திருத்து",
     "valid": true
   },
@@ -99745,6 +99873,14 @@
   },
   {
     "text": "வருகை இணைப்பு சேமிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வருகை எடுப்பவர் இல்லாத பயணங்கள்",
+    "valid": true
+  },
+  {
+    "text": "வருகை எடுப்பவர் இல்லாத பேருந்துப் பயணங்கள்",
     "valid": true
   },
   {

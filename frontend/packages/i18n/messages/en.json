@@ -10899,6 +10899,54 @@
     "message": "Fees due in the next 7 days",
     "description": "Label of the sum still to be paid on invoices due from today to seven days ahead."
   },
+  "m28.figures.home.transport": {
+    "message": "Transport at a glance",
+    "description": "Heading of the first figures for people who manage transport."
+  },
+  "m28.figures.home.gate": {
+    "message": "The gate at a glance",
+    "description": "Heading of the first figures for people who work at the gate."
+  },
+  "m28.figures.name.tripsToday": {
+    "message": "Bus trips today",
+    "description": "Label of the number of trips of today that are not cancelled."
+  },
+  "m28.figures.name.tripsRunning": {
+    "message": "Trips on the road",
+    "description": "Label of the number of trips running now."
+  },
+  "m28.figures.name.tripsDelayed": {
+    "message": "Trips running late",
+    "description": "Label of the number of running trips with a reported delay."
+  },
+  "m28.figures.name.tripsNoTaker": {
+    "message": "Trips without someone for attendance",
+    "description": "Label of the number of trips of today with nobody chosen to take bus attendance."
+  },
+  "m28.figures.name.visitorsInside": {
+    "message": "Visitors inside",
+    "description": "Label of the number of visitors who checked in and have not left."
+  },
+  "m28.figures.name.visitorsExpected": {
+    "message": "Visitors expected today",
+    "description": "Label of the number of announced visitors who have not arrived yet."
+  },
+  "m28.figures.name.visitorsLate": {
+    "message": "Visitors past their time",
+    "description": "Label of the number of visitors still inside after the end of their visit."
+  },
+  "m28.figures.name.childrenCollected": {
+    "message": "Children collected today",
+    "description": "Label of the number of children handed over to a guardian today."
+  },
+  "m28.attention.kind.tripsNoTaker": {
+    "message": "Bus trips without someone for attendance",
+    "description": "Kind of waiting work: trips of today with nobody chosen to take bus attendance."
+  },
+  "m28.attention.kind.visitorsLate": {
+    "message": "Visitors still inside after their time",
+    "description": "Kind of waiting work: visitors who should have left."
+  },
   "m28.figures.series.ownAttendanceDays": {
     "message": "Attendance of your classes on the last school days",
     "description": "Title of the attendance trend of the teacher's own classes."

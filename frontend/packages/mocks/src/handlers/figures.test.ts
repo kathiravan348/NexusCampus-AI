@@ -1,4 +1,4 @@
-import { HomeFiguresSchema, KpiSchema, type FiguresHome } from "@nexus/contracts";
+import { AttentionSchema, HomeFiguresSchema, KpiSchema, type FiguresHome } from "@nexus/contracts";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { MOCK_HEADER } from "../context";
 import { mockDb, resetMockDb } from "../db";
@@ -173,6 +173,52 @@ describe("Home figures handler", () => {
     expect(accounts.figure("feesOverdue")?.value).toBe(1);
     expect(accounts.figure("feesWeek")?.value).toBe(110);
     expect((await home("accounts", USER.lsPriya)).figure("feesToday")).toBeUndefined();
+  });
+
+  it("shows transport and gate staff the numbers of today", async () => {
+    useNow();
+    const { tenantId } = mockDb.transportRoutes.find((row) => row.tenantId === TENANT.littleSteps)!;
+    const role = mockDb.roles.find((row) => row.tenantId === tenantId && row.system)!;
+    const permissions = ["m52.transport.manage", "m60.visitor.read", "m60.visitor.manage"];
+    mockDb.roles.push({ ...role, id: "role-856", permissions } as typeof role);
+    const own = mockDb.roleAssignments.find((row) => row.userId === USER.lsPriya)!;
+    const assignment = mockDb.roleAssignments.find((row) => row.userId === USER.lsArjun)!;
+    Object.assign(assignment, { roleId: "role-856", scope: own.scope });
+    const trip = mockDb.transportTrips.find((row) => row.tenantId === tenantId)!;
+    const today = { ...trip, date: "2026-11-24", startedAt: null, endedAt: null };
+    mockDb.transportTrips = [
+      { ...today, id: "t-1", status: "scheduled", delayMinutes: null },
+      { ...today, id: "t-2", status: "running", startedAt: NOW, delayMinutes: 5 },
+      { ...today, id: "t-3", status: "cancelled", delayMinutes: null },
+      { ...today, id: "t-4", status: "scheduled", delayMinutes: null, date: "2026-11-25" },
+    ];
+    const pass = mockDb.visitorPasses.find((row) => row.tenantId === tenantId)!;
+    const visit = (id: string, status: typeof pass.status, from: string, to: string) => ({
+      ...pass,
+      id,
+      status,
+      expectedFrom: `2026-11-24T${from}:00Z`,
+      expectedTo: `2026-11-24T${to}:00Z`,
+    });
+    mockDb.visitorPasses = [
+      visit("v-1", "checked_in", "06:00", "09:00"),
+      visit("v-2", "checked_in", "05:00", "07:00"),
+      visit("v-3", "pre_registered", "09:00", "10:00"),
+      visit("v-4", "pre_registered", "05:00", "07:00"),
+      visit("v-5", "pre_registered", "19:00", "20:00"), // 25 November in India
+    ];
+    const transport = await home("transport", USER.lsArjun);
+    const codes = ["tripsToday", "tripsRunning", "tripsDelayed", "tripsNoTaker"];
+    expect(codes.map((code) => transport.figure(code)?.value)).toEqual([2, 1, 1, 1]);
+    const gate = await home("gate", USER.lsArjun);
+    const visits = ["visitorsInside", "visitorsExpected", "visitorsLate"];
+    expect(visits.map((code) => gate.figure(code)?.value)).toEqual([2, 1, 1]);
+    expect(gate.figure("childrenCollected")).toBeUndefined();
+    const list = AttentionSchema.parse(await get("/me/attention", USER.lsArjun, tenantId));
+    expect(list.entries.map((row) => [row.code, row.count, row.late])).toEqual([
+      ["visitorsLate", 1, 1],
+      ["tripsNoTaker", 1, 0],
+    ]);
   });
 
   it("gives families nothing", async () => {

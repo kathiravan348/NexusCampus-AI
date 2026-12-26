@@ -29,8 +29,10 @@ export interface Home {
   readonly series: readonly SeriesSource[];
 }
 
-export const rows = <T extends { tenantId: string }>({ viewer }: Ctx, items: readonly T[]) =>
-  ofTenant(items, viewer.tenantId);
+export const rows = <T extends { tenantId: string }>(
+  { viewer }: Pick<Ctx, "viewer">,
+  items: readonly T[],
+) => ofTenant(items, viewer.tenantId);
 
 export function daysBefore(day: string, days: number): string {
   const date = new Date(`${day}T00:00:00Z`);
