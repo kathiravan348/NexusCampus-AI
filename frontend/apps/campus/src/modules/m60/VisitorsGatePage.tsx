@@ -33,7 +33,11 @@ export function VisitorsGatePage() {
     items.push({ value: "passes", label: t("m60.tab.passes"), content: <PassesTab /> });
   }
   if (gateRecord) {
-    items.push({ value: "gate", label: t("m60.tab.gate"), content: <GateLogTab /> });
+    items.push({
+      value: "gate",
+      label: t("m60.tab.gate"),
+      content: <GateLogTab visitorRead={visitorRead} />,
+    });
   }
   if (restrictionRead) {
     items.push({

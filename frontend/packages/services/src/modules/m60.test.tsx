@@ -1,5 +1,6 @@
 import type { GateLogEntryInput } from "@nexus/contracts";
 import {
+  mockDb,
   CAMPUS,
   GATE,
   GATE_RESTRICTION,
@@ -13,6 +14,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   useCheckInVisitor,
   useCreateVisitorPass,
+  useGateRegister,
   useGateLog,
   useGateLogEntry,
   useGateRestriction,
@@ -33,6 +35,16 @@ const admin = { ...ADMIN, tenantId: TENANT.northbridge, userId: USER.nbRobert };
 const wait = { timeout: 5000 };
 
 describe("M60 hooks", () => {
+  it("reads every register page for the signed-in tenant", async () => {
+    signInAs(admin);
+    const entries = mockDb.gateLogEntries;
+    const source = entries.find((e) => e.tenantId === admin.tenantId)!;
+    for (let i = 0; i < 201; i++) entries.push({ ...source, id: "extra-" + i });
+    const { result } = renderHook(() => useGateRegister(), { wrapper: wrapper({ db: freshDb() }) });
+    const rows = await result.current({}, new AbortController().signal);
+    expect(rows).toHaveLength(entries.filter((e) => e.tenantId === admin.tenantId).length);
+    expect(rows.every((e) => e.tenantId === admin.tenantId)).toBe(true);
+  });
   it("loads visitor passes, the gate log and gate restrictions with filters", async () => {
     signInAs(admin);
     const { result } = renderHook(

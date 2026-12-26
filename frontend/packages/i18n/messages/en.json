@@ -30275,6 +30275,62 @@
     "message": "Corrects an earlier entry",
     "description": "This entry corrects a previous one"
   },
+  "m60.desk.title": {
+    "message": "Visitor status",
+    "description": "Gate desk visitor list or printed register — title"
+  },
+  "m60.desk.inside": {
+    "message": "Inside",
+    "description": "Gate desk visitor list or printed register — inside"
+  },
+  "m60.desk.waiting": {
+    "message": "Awaiting check-in (arrival unconfirmed)",
+    "description": "Gate desk visitor list or printed register — waiting"
+  },
+  "m60.desk.updated": {
+    "message": "Last checked {time}",
+    "description": "Gate desk visitor list or printed register — updated"
+  },
+  "m60.desk.refresh": {
+    "message": "Refresh visitors",
+    "description": "Gate desk visitor list or printed register — refresh"
+  },
+  "m60.desk.slip": {
+    "message": "Late slip",
+    "description": "Gate desk visitor list or printed register — slip"
+  },
+  "m60.desk.time": {
+    "message": "Time",
+    "description": "Gate desk visitor list or printed register — time"
+  },
+  "m60.desk.direction": {
+    "message": "Direction",
+    "description": "Gate desk visitor list or printed register — direction"
+  },
+  "m60.desk.method": {
+    "message": "Method",
+    "description": "Gate desk visitor list or printed register — method"
+  },
+  "m60.desk.note": {
+    "message": "Correction",
+    "description": "Gate desk visitor list or printed register — note"
+  },
+  "m60.desk.print": {
+    "message": "Print register or save PDF",
+    "description": "Gate desk visitor list or printed register — print"
+  },
+  "m60.desk.excel": {
+    "message": "Download register in Excel",
+    "description": "Gate desk visitor list or printed register — excel"
+  },
+  "m60.desk.prepared": {
+    "message": "Document prepared",
+    "description": "Gate desk visitor list or printed register — prepared"
+  },
+  "m60.desk.sign": {
+    "message": "Learner and staff signature",
+    "description": "Gate desk visitor list or printed register — sign"
+  },
   "m60.gate.desk": {
     "message": "Recorded at the desk",
     "description": "Entry typed at the gate desk, not by a device"

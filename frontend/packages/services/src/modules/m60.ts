@@ -28,6 +28,7 @@ const GateLogPage = pageSchema(GateLogEntrySchema);
 const GateRestrictionPage = pageSchema(GateRestrictionSchema);
 
 export interface VisitorPassFilters {
+  readonly page?: number;
   readonly status?: VisitorPassStatus;
   readonly campusId?: string;
   /** UTC instants over `expectedFrom`. */
@@ -36,6 +37,7 @@ export interface VisitorPassFilters {
 }
 
 export interface GateLogFilters {
+  readonly page?: number;
   readonly campusId?: string;
   readonly gateId?: string;
   readonly subjectKind?: GateSubjectKind;
@@ -50,10 +52,11 @@ export interface GateRestrictionFilters {
   readonly active?: boolean;
 }
 
-export function useVisitorPasses(filters: VisitorPassFilters = {}) {
+export function useVisitorPasses(filters: VisitorPassFilters = {}, enabled = true) {
   return useScopedQuery(
     (s) => queryKeys.m60.visitorPasses(s, filters),
     (c, signal) => c.get("/visitor-passes", VisitorPassPage, { ...all, ...filters }, { signal }),
+    enabled,
   );
 }
 
@@ -71,6 +74,36 @@ export function useGateLog(filters: GateLogFilters = {}) {
     (s) => queryKeys.m60.gateLog(s, filters),
     (c, signal) => c.get("/gate-log", GateLogPage, { ...all, ...filters }, { signal }),
   );
+}
+
+/** Fetch a fresh register only on request. Never silently truncate or combine moving pages. */
+export function useGateRegister() {
+  const { client } = useServices();
+  return async (filters: Omit<GateLogFilters, "page">, signal: AbortSignal) => {
+    const rows = new Map<string, GateLogEntry>();
+    let total: number | undefined;
+    for (let page = 1; ; page++) {
+      const result = await client.get(
+        "/gate-log",
+        GateLogPage,
+        { ...all, ...filters, page },
+        { signal },
+      );
+      total ??= result.total;
+      if (
+        total !== result.total ||
+        result.page !== page ||
+        (result.items.length === 0 && rows.size < total)
+      )
+        throw new Error("Register changed");
+      for (const item of result.items) {
+        if (rows.has(item.id)) throw new Error("Register changed");
+        rows.set(item.id, item);
+      }
+      if (rows.size === total) return Array.from(rows.values());
+      if (rows.size > total) throw new Error("Register changed");
+    }
+  };
 }
 
 export function useGateLogEntry(entryId: string | null) {
