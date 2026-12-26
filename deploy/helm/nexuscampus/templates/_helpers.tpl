@@ -86,6 +86,8 @@ app.kubernetes.io/component: {{ .component }}
   value: {{ .Values.trustedProxies | quote }}
 - name: NEXUS_RESIDENCY_STORES
   value: {{ .Values.residencyStores | default list | toJson | quote }}
+- name: NEXUS_CAMERA_NETWORKS
+  value: {{ .Values.cameraNetworks | default list | toJson | quote }}
 - name: NEXUS_DB_PASSWORD
   valueFrom:
     secretKeyRef:

@@ -149,5 +149,7 @@ so with more than one replica the claim must allow reading from several nodes. L
 - Default-deny `NetworkPolicy` allows only `web → api`, `api/worker/migrate → db/valkey/openbao/keycloak`,
   `keycloak → db`, DNS, and (only when `control.url` is set and `control.airGapped: false`) outbound HTTPS (`443`) for
   the `agent` job.
+- `cameraNetworks: ["192.168.10.0/24"]` lets the `worker`, and nothing else, reach the recorders of the school (M92,
+  D348). Empty by default: no recorder is contacted. Never name a network of the cluster.
 - With `control.url` set and not air-gapped, a `CronJob` (`agent.schedule`, every six hours) sends the launch progress of
   the institutions on this cell to Nexus Control: counts and days only, never names (D326).

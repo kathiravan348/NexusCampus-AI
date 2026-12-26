@@ -1,5 +1,6 @@
 import {
   CameraPlacesSchema,
+  CameraProblemSchema,
   CameraRecorderSchema,
   CameraSchema,
   PAGE_SIZE_MAX,
@@ -17,12 +18,14 @@ import { useOnlineWrite } from "./online-write";
 const all = { pageSize: PAGE_SIZE_MAX };
 const RecorderPage = pageSchema(CameraRecorderSchema);
 const CameraPage = pageSchema(CameraSchema);
+const ProblemPage = pageSchema(CameraProblemSchema);
 interface Change<T> {
   readonly id: string;
   readonly input: T;
 }
 const recorders = (s: KeyScope) => queryKeys.m92.recorders(s);
 const cameras = (s: KeyScope) => queryKeys.m92.cameras(s);
+const problems = (s: KeyScope) => queryKeys.m92.problems(s);
 
 export const useCameraRecorders = () =>
   useScopedQuery(
@@ -36,6 +39,15 @@ export const useCameras = () =>
   useScopedQuery(
     cameras,
     (c, signal) => c.get("/cameras", CameraPage, all, { signal }),
+    true,
+    NO_PERSIST,
+  );
+
+/** Problems now first, then the earlier ones. */
+export const useCameraProblems = () =>
+  useScopedQuery(
+    problems,
+    (c, signal) => c.get("/camera-problems", ProblemPage, all, { signal }),
     true,
     NO_PERSIST,
   );
@@ -65,7 +77,7 @@ export const useChangeCameraRecorder = () =>
       body: input,
     }),
     CameraRecorderSchema,
-    [recorders],
+    [recorders, problems],
   );
 
 export const useAddCamera = () =>
@@ -81,5 +93,5 @@ export const useChangeCamera = () =>
       body: input,
     }),
     CameraSchema,
-    [cameras],
+    [cameras, problems],
   );

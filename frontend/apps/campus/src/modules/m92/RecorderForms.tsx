@@ -14,7 +14,9 @@ const PROTOCOLS = [
   { value: "onvif", label: "ONVIF" },
   { value: "rtsp", label: "RTSP" },
 ] as const;
-const NO_ACCESS = { address: "", port: "554", username: "", password: "" };
+const NO_ACCESS = { address: "", port: "80", username: "", password: "" };
+/** The usual port of each connection; the school can type another one. */
+const USUAL_PORT: Readonly<Record<string, string>> = { onvif: "80", rtsp: "554" };
 type AccessForm = typeof NO_ACCESS;
 const accessOf = (form: AccessForm) => ({
   ...form,
@@ -114,7 +116,12 @@ export function AddRecorder({ campuses }: { readonly campuses: CameraPlaces["cam
             label={t("m92.recorder.protocol")}
             options={[...PROTOCOLS]}
             value={form.protocol}
-            onChange={(event) => setForm({ ...form, protocol: event.target.value })}
+            onChange={(event) => {
+              const protocol = event.target.value;
+              if (access.port === USUAL_PORT[form.protocol])
+                setAccess({ ...access, port: USUAL_PORT[protocol]! });
+              setForm({ ...form, protocol });
+            }}
           />
           <AccessFields value={access} onChange={setAccess} />
           {action.result?.ok === false && <ActionResult action={action} />}
@@ -150,7 +157,7 @@ export function ChangeRecorder({ recorder }: { readonly recorder: CameraRecorder
         onOpen={() => {
           setForm(now);
           setReplace(!recorder.accessSaved);
-          setAccess(NO_ACCESS);
+          setAccess({ ...NO_ACCESS, port: USUAL_PORT[recorder.protocol]! });
         }}
         onConfirm={async () => {
           if (input === undefined) return false;

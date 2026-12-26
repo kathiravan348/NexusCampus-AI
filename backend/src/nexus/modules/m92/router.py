@@ -17,7 +17,8 @@ from nexus.modules.m47.service import read_page
 from nexus.modules.m52.models import Vehicle
 from nexus.modules.m78.pages import now
 from nexus.modules.m83.keys import cipher_of
-from nexus.modules.m92.models import Camera, CameraRecorder
+from nexus.modules.m92.health import end_problems
+from nexus.modules.m92.models import FIELD, Camera, CameraProblem, CameraRecorder
 from nexus.modules.m92.schemas import (
     AccessIn,
     CameraChangeIn,
@@ -25,6 +26,7 @@ from nexus.modules.m92.schemas import (
     CameraOut,
     CampusOption,
     PlacesOut,
+    ProblemOut,
     RecorderChangeIn,
     RecorderIn,
     RecorderOut,
@@ -38,7 +40,6 @@ router = APIRouter(prefix="/api/v1", tags=["m92"])
 Reader = Annotated[Authorized, Depends(read_any("M92", READ, MANAGE), scope="function")]
 Manager = Annotated[Writer, Depends(online_writer("M92", MANAGE), scope="function")]
 Paging = Annotated[PageQuery, Depends(page_query)]
-FIELD = "m92.recorder.access"
 #: Nobody can tell what a room of the kind "other" is, so no camera is added there (D347).
 TEACHING_ROOMS = ("classroom", "lab", "hall", "library", "sports")
 
@@ -86,6 +87,13 @@ async def recorders(auth: Reader, page: Paging) -> Page[RecorderOut]:
 async def cameras(auth: Reader, page: Paging) -> Page[CameraOut]:
     query = _here(auth, Camera, READ, MANAGE).order_by(Camera.recorder_id, Camera.channel, Camera.id)
     return await read_page(auth, query, CameraOut, page)
+
+
+@router.get("/camera-problems")
+async def problems(auth: Reader, page: Paging) -> Page[ProblemOut]:
+    """Problems now first, then the earlier ones, newest first."""
+    order = (CameraProblem.ended_at.is_not(None), CameraProblem.started_at.desc(), CameraProblem.id)
+    return await read_page(auth, _here(auth, CameraProblem, READ, MANAGE).order_by(*order), ProblemOut, page)
 
 
 def _room_at(campuses: Select[str]) -> ColumnElement[bool]:
@@ -137,6 +145,7 @@ async def add_recorder(writer: Manager, request: Request) -> RecorderOut:
         name=body.name,
         protocol=body.protocol,
         access=await _seal(request, tenant_id, body.access),
+        reports=[],
         active=True,
         created_at=now(),
     )
@@ -154,6 +163,10 @@ async def change_recorder(writer: Manager, request: Request, row_id: str) -> Rec
     if body.access is not None:
         recorder.access = await _seal(request, recorder.tenant_id, body.access)
         fields.append("access")
+    if body.access is not None or not body.active:
+        # What was found is about the old address, or about a recorder that is no longer used.
+        recorder.health, recorder.checked_at, recorder.clock_offset_seconds, recorder.reports = None, None, None, []
+        await end_problems(writer.auth.ctx.db, now(), recorder_id=recorder.id)
     if fields:
         await writer.audit("cameraRecorder", recorder.id, *fields)
     return out(RecorderOut, recorder)
@@ -215,6 +228,8 @@ async def change_camera(writer: Manager, request: Request, row_id: str) -> Camer
         await _free(writer, camera.recorder_id, camera.channel)
     fields = [name for name in ("name", "active") if getattr(camera, name) != getattr(body, name)]
     camera.name, camera.active = body.name, body.active
+    if not body.active:
+        await end_problems(writer.auth.ctx.db, now(), recorder_id=camera.recorder_id, camera_id=camera.id)
     if fields:
         await writer.audit("camera", camera.id, *fields)
     return out(CameraOut, camera)

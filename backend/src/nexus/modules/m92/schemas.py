@@ -35,6 +35,10 @@ class RecorderOut(Contract):
     name: str
     protocol: Protocol
     access_saved: bool
+    health: Literal["ok", "unreachable", "sign_in_refused"] | None
+    checked_at: datetime | None
+    clock_offset_seconds: int | None
+    reports: list[Literal["clock", "signal", "picture", "recording"]]
     active: bool
     created_at: datetime
 
@@ -51,6 +55,18 @@ class CameraOut(Contract):
     place_id: str | None
     active: bool
     created_at: datetime
+
+
+class ProblemOut(Contract):
+    id: str
+    tenant_id: str
+    institution_id: str
+    campus_id: str
+    recorder_id: str
+    camera_id: str | None
+    kind: Literal["offline", "sign_in", "clock", "covered", "gap"]
+    started_at: datetime
+    ended_at: datetime | None
 
 
 class CampusOption(Contract):

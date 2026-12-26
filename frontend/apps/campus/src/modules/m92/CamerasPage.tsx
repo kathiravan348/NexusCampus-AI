@@ -1,11 +1,18 @@
-import type { Camera, CameraPlaces, CameraRecorder } from "@nexus/contracts";
+import type { Camera, CameraPlaces, CameraProblem, CameraRecorder } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import { useCameraPlaces, useCameraRecorders, useCameras, useMe } from "@nexus/services";
+import {
+  useCameraPlaces,
+  useCameraProblems,
+  useCameraRecorders,
+  useCameras,
+  useMe,
+} from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { Forbidden } from "../../pages/Forbidden";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { card, MoreRows, useFormats } from "../m80/shared";
 import { AddCamera, ChangeCamera, PLACE_KEY } from "./CameraForms";
+import { PROBLEM_KEY, Problems, RecorderHealth } from "./Health";
 import { AddRecorder, ChangeRecorder } from "./RecorderForms";
 
 /**
@@ -35,36 +42,42 @@ function Recorders({ manage }: { readonly manage: boolean }) {
   const recorders = useCameraRecorders();
   const cameras = useCameras();
   const places = useCameraPlaces();
-  const waiting = [recorders, cameras, places].find((query) => !query.data);
-  if (waiting || !recorders.data || !cameras.data || !places.data)
+  const problems = useCameraProblems();
+  const waiting = [recorders, cameras, places, problems].find((query) => !query.data);
+  if (waiting || !recorders.data || !cameras.data || !places.data || !problems.data)
     return <TimeQueryState query={waiting ?? recorders} />;
   const rows = recorders.data.items;
   const all = cameras.data.items;
   const names = places.data;
+  const open = problems.data.items.filter((problem) => problem.endedAt === null);
   return (
-    <section aria-labelledby="camera-recorders" className="space-y-4">
-      <h2 id="camera-recorders" className="text-section-title font-semibold">
-        {t("m92.recorder.list")}
-      </h2>
-      {manage && <AddRecorder campuses={names.campuses} />}
-      {rows.length === 0 ? (
-        <EmptyState title={t("m92.recorder.empty")} />
-      ) : (
-        <ul aria-labelledby="camera-recorders" className="space-y-3">
-          {rows.map((row) => (
-            <RecorderCard
-              key={row.id}
-              recorder={row}
-              cameras={all.filter((camera) => camera.recorderId === row.id)}
-              places={names}
-              manage={manage}
-            />
-          ))}
-        </ul>
-      )}
-      <MoreRows page={recorders.data} />
-      <MoreRows page={cameras.data} />
-    </section>
+    <div className="space-y-6">
+      <Problems page={problems.data} recorders={rows} cameras={all} />
+      <section aria-labelledby="camera-recorders" className="space-y-4">
+        <h2 id="camera-recorders" className="text-section-title font-semibold">
+          {t("m92.recorder.list")}
+        </h2>
+        {manage && <AddRecorder campuses={names.campuses} />}
+        {rows.length === 0 ? (
+          <EmptyState title={t("m92.recorder.empty")} />
+        ) : (
+          <ul aria-labelledby="camera-recorders" className="space-y-3">
+            {rows.map((row) => (
+              <RecorderCard
+                key={row.id}
+                recorder={row}
+                cameras={all.filter((camera) => camera.recorderId === row.id)}
+                problems={open}
+                places={names}
+                manage={manage}
+              />
+            ))}
+          </ul>
+        )}
+        <MoreRows page={recorders.data} />
+        <MoreRows page={cameras.data} />
+      </section>
+    </div>
   );
 }
 
@@ -80,11 +93,13 @@ function State({ active }: { readonly active: boolean }) {
 function RecorderCard({
   recorder,
   cameras,
+  problems,
   places,
   manage,
 }: {
   readonly recorder: CameraRecorder;
   readonly cameras: readonly Camera[];
+  readonly problems: readonly CameraProblem[];
   readonly places: CameraPlaces;
   readonly manage: boolean;
 }) {
@@ -97,11 +112,7 @@ function RecorderCard({
         <State active={recorder.active} />
       </div>
       {campus && <p className="text-body-sm text-text-secondary">{campus.name}</p>}
-      {manage && (
-        <p className="text-body-sm text-text-secondary">
-          {t(recorder.accessSaved ? "m92.recorder.saved" : "m92.recorder.missing")}
-        </p>
-      )}
+      <RecorderHealth recorder={recorder} />
       {cameras.length === 0 ? (
         <p>{t("m92.camera.empty")}</p>
       ) : (
@@ -110,7 +121,13 @@ function RecorderCard({
           className="divide-y divide-border-default"
         >
           {cameras.map((camera) => (
-            <CameraRow key={camera.id} camera={camera} places={places} manage={manage} />
+            <CameraRow
+              key={camera.id}
+              camera={camera}
+              problems={problems.filter((problem) => problem.cameraId === camera.id)}
+              places={places}
+              manage={manage}
+            />
           ))}
         </ul>
       )}
@@ -126,10 +143,12 @@ function RecorderCard({
 
 function CameraRow({
   camera,
+  problems,
   places,
   manage,
 }: {
   readonly camera: Camera;
+  readonly problems: readonly CameraProblem[];
   readonly places: CameraPlaces;
   readonly manage: boolean;
 }) {
@@ -143,6 +162,11 @@ function CameraRow({
       <div className="flex flex-wrap items-center gap-2">
         <h4 className="font-semibold text-text-primary">{camera.name}</h4>
         <State active={camera.active} />
+        {problems.map((problem) => (
+          <Badge key={problem.id} tone="warning">
+            {t(PROBLEM_KEY[problem.kind])}
+          </Badge>
+        ))}
       </div>
       <p>{t(PLACE_KEY[camera.placeKind])}</p>
       {where !== undefined && <p>{where}</p>}

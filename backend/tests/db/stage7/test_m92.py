@@ -12,7 +12,7 @@ from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.exc import IntegrityError, ProgrammingError
 
 from nexus.core.vault import key_name
-from nexus.modules.m92.router import FIELD
+from nexus.modules.m92.models import FIELD
 from tests.db.stage7 import TENANT, audited, insert, owner, person, read, send
 from tests.db.stage7 import stage7_db as stage7_db
 from tests.db.stage7.test_m79 import TOM

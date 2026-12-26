@@ -17,6 +17,10 @@ const recorder = {
   name: "Main building",
   protocol: "onvif",
   accessSaved: true,
+  health: null,
+  checkedAt: null,
+  clockOffsetSeconds: null,
+  reports: [],
   active: true,
   createdAt: at,
 };

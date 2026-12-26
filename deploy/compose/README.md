@@ -123,6 +123,10 @@ it too. For the data residency report, state in `NEXUS_RESIDENCY_STORES` (`.env`
 only stores that are encrypted at rest, with `kind` (`database`, `object_storage`, `backup`, `search`, `cache`, `logs`),
 `region` (`in`, `eu`, `us`, `me`, `apac`) and `country`. Without it there is no report — it is never guessed.
 
+**Recorders of the cameras (M92).** The worker checks the recorders of the school every 5 minutes, but only in networks
+that you name: set `NEXUS_CAMERA_NETWORKS=["192.168.10.0/24"]` in `.env` and restart the worker. Name the camera network
+only, never a network of Docker or of other servers. Without it no recorder is contacted.
+
 ### Offline updates (no internet on the server)
 
 Every release comes with a signed manifest, and for servers without internet an offline bundle

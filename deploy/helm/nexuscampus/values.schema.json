@@ -72,6 +72,10 @@
         "provider": { "type": "string", "enum": ["fake", "anthropic", "bedrock"] }
       }
     },
+    "cameraNetworks": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[0-9]{1,3}(\\.[0-9]{1,3}){3}/[0-9]{1,2}$" }
+    },
     "residencyStores": {
       "type": "array",
       "items": {
