@@ -11,7 +11,7 @@
 ## How this stage works
 - Dashboards come first; cameras do not depend on them and can move earlier if the Owner wants.
 - A dashboard shows only what the viewer may already see. A figure says when it was last updated and when data is incomplete.
-- Cameras are a new module, planned as M92. Video stays on the school's own recorder and never reaches Nexus Control.
+- Cameras are the new module M92 (D346). Video stays on the school's own recorder and never reaches Nexus Control.
 - Parents, learners and support staff such as drivers and cleaners can never be chosen as camera viewers.
 - No face recognition and no automatic attendance from cameras.
 - The Owner tries the build after **Dashboards**, after **Cameras** and at NEX-872.
@@ -21,7 +21,6 @@
 | What | Before |
 |---|---|
 | The three or four figures each role should see first; until then the planner's choice (D342) | any time |
-| OK for the new camera module (M92) and its rights | NEX-865 |
 | A legal check of classroom viewing and of how long recordings are kept, for each country | NEX-868 |
 | Which open-source video server is shipped to show camera video in the browser | NEX-869 |
 | A real camera and recorder to test with | NEX-871 |
@@ -56,7 +55,7 @@
 
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
-| NEX-865 | Camera module (M92): shapes, rights and catalogue entry — **SP** | draft | — | 850 | CAM-001, CAM-003 |
+| NEX-865 | Camera module (M92): shapes, rights and catalogue entry — **SP** | planned | — | 850 | CAM-001, CAM-003 |
 | NEX-866 | Camera and recorder list: building, gate, classroom, bus; private places refused — **SP** | draft | — | 865 | CAM-001 |
 | NEX-867 | Recorder health: offline, covered, wrong clock, gaps in recording | draft | — | 866 | CAM-002 |
 | NEX-868 | Who may watch: the admin chooses people, rooms and hours; people are told about cameras — **SP** | draft | — | 866 | CAM-003 |
