@@ -4,6 +4,7 @@ import {
   AttendanceMarkSchema,
   AttendanceRosterEntrySchema,
   AttendanceSessionSchema,
+  DayAwaySchema,
   LeaveRequestSchema,
   pageSchema,
   type AttendanceSession,
@@ -23,6 +24,7 @@ import { applyScenario, readScenario } from "../scenarios";
 import { API_BASE, found, get, list, param } from "./route";
 
 import { snapshot } from "./m52-clearance";
+import { daysAwayForSession } from "./m66-occasions-store";
 import { paperHandler } from "./m17Papers";
 import { access, sessionHandlers } from "./m17Sessions";
 import { classesAt, learnersAt, sessionsAt } from "./places";
@@ -138,6 +140,15 @@ export const m17Handlers = [
         .map(({ learnerId }) => ({ learnerId })),
       pageSchema(ArrivalSchema),
     );
+  }),
+  get("/attendance-sessions/:id/days-away", { ...M, permission: READ }, (ctx) => {
+    const v = ctx.viewer;
+    if (!isStaff(v)) throw new ApiFailure("forbidden");
+    const session = sessionFor(v, ctx.params["id"]);
+    if (!sessionsAt(v, READ).has(session.id) || !sessionsAt(v, MARK).has(session.id))
+      throw new ApiFailure("not_found");
+    const rosterIds = new Set(rosterFor(session).map((x) => x.learnerId));
+    return list(ctx, daysAwayForSession(v, session, rosterIds), pageSchema(DayAwaySchema));
   }),
   get("/attendance-sessions/:id/roster", { ...M, permission: READ }, (ctx) => {
     if (!isStaff(ctx.viewer)) throw new ApiFailure("forbidden");

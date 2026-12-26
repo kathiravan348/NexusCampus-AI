@@ -15,7 +15,7 @@ from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m56.writes import Writer
 from nexus.modules.m60.service import tenant_today
 from nexus.modules.m60.writes import invalid_field
-from nexus.modules.m66 import journey_checks, service
+from nexus.modules.m66 import journey_checks, occasions, service
 from nexus.modules.m66.models import (
     RiskAssessment,
     Trip,
@@ -53,7 +53,7 @@ async def own_row[Row: (Trip, TripVersion, RiskAssessment, TripAiDraft, TripCons
     return row
 
 
-async def references(auth: Authorized, body: TripIn) -> None:
+async def references(auth: Authorized, body: TripIn, current: Trip | None = None) -> None:
     await own_row(auth, Campus, body.campus_id)
     today = await tenant_today(auth)
     for row_id in [body.leader_staff_profile_id, *body.staff_staff_profile_ids]:
@@ -67,6 +67,9 @@ async def references(auth: Authorized, body: TripIn) -> None:
             raise not_found()
     for row_id in body.learner_ids:
         await own_row(auth, Learner, row_id)
+    # A link that stays the same was checked when it was made; its source may have changed or gone since.
+    if current is None or (current.occasion_kind, current.source_ref_id) != (body.occasion_kind, body.source_ref_id):
+        await occasions.validate_source_link(auth, body.occasion_kind, body.source_ref_id)
 
 
 async def links(auth: Authorized, row: Trip, body: TripIn) -> None:
@@ -137,7 +140,7 @@ async def create(writer: Writer, body: CreateIn) -> TripOut:
 async def patch(writer: Writer, row: Trip, body: TripIn) -> TripOut:
     if row.status not in ("planning", "open_for_consent"):
         raise conflict()
-    await references(writer.auth, body)
+    await references(writer.auth, body, row)
     for name, value in body.model_dump(exclude={"staff_staff_profile_ids", "learner_ids"}).items():
         setattr(row, name, value)
     row.updated_at = datetime.now(UTC)

@@ -13,8 +13,10 @@ import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { BusTravelDialog } from "./BusTravelDialog";
 import { DrivingRuleDialog } from "./DrivingRuleDialog";
 import { HiredBusDialog } from "./HiredBusDialog";
+import type { StaffOption } from "./TripDialogs";
 
 /**
  * M66 long journeys and hired buses section (NEX-835, ENH-M52-013, D333 (5)):
@@ -24,9 +26,11 @@ import { HiredBusDialog } from "./HiredBusDialog";
  */
 export function TripTravel({
   trip,
+  staffOptions,
   onNotice,
 }: {
   readonly trip: Trip;
+  readonly staffOptions: readonly StaffOption[];
   readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
@@ -102,7 +106,9 @@ export function TripTravel({
             >
               {t(`m66.travel.breach.${camel(b.kind)}` as MessageKey, {
                 bus: b.busLabel,
-                driver: b.driverLabel,
+                driver:
+                  b.driverLabel ??
+                  t("m66.travel.hiredDriverRole", { role: t(`m66.travel.role.${b.driverRole}`) }),
                 actual: b.actualMinutes,
                 limit: b.limitMinutes,
                 source: b.source,
@@ -133,6 +139,12 @@ export function TripTravel({
                     </Badge>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
+                    <BusTravelDialog
+                      view={view}
+                      bus={bus}
+                      staffOptions={staffOptions}
+                      onNotice={onNotice}
+                    />
                     <HiredBusDialog view={view} bus={bus} onNotice={onNotice} />
                     <Button
                       type="button"
@@ -145,6 +157,16 @@ export function TripTravel({
                     </Button>
                   </div>
                 </div>
+
+                {!bus.isHired && bus.vehicleId === null && (
+                  <p className="text-danger-text">{t("m66.travel.vehicleMissing")}</p>
+                )}
+                {bus.ownVehiclePlate && (
+                  <p className="text-text-secondary">{bus.ownVehiclePlate}</p>
+                )}
+                {bus.ownFitnessValid === false && (
+                  <p className="text-danger-text">{t("m66.travel.fitnessMissing")}</p>
+                )}
 
                 {bus.hired && (
                   <div className="space-y-1 text-text-secondary">
@@ -175,8 +197,23 @@ export function TripTravel({
                     {bus.stops.map((s) => (
                       <li key={s.id}>
                         {t(`m66.travel.stopKind.${camel(s.kind)}` as MessageKey)} · {s.place} ·{" "}
-                        {formatDateTime(s.plannedAt, { locale: safeLocale, timeZone })} ({s.minutes}
-                        m)
+                        {formatDateTime(s.plannedAt, { locale: safeLocale, timeZone })} ·{" "}
+                        {t("m66.travel.stopMinutes", { minutes: s.minutes })}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {bus.drivers.length > 0 && (
+                  <ul className="space-y-1 text-text-secondary">
+                    {bus.drivers.map((d) => (
+                      <li key={d.id}>
+                        {t("m66.travel.driverLine", {
+                          role: t(`m66.travel.role.${d.role}`),
+                          name: d.driverName ?? t("m66.travel.hiredDriver"),
+                          from: formatDateTime(d.startsAt, { locale: safeLocale, timeZone }),
+                          to: formatDateTime(d.endsAt, { locale: safeLocale, timeZone }),
+                        })}
                       </li>
                     ))}
                   </ul>
@@ -200,37 +237,43 @@ export function TripTravel({
         ) : (
           <div className="space-y-3 text-body-sm">
             <p className="text-text-secondary">{t("m66.travel.driverSheetHint")}</p>
-            <div className="space-y-1 rounded-md border border-border-default p-3">
-              <p className="font-medium text-text-primary">
-                {sheet.data.tripTitle} · {sheet.data.busLabel}
-              </p>
-              <p className="text-text-secondary">{sheet.data.destination}</p>
-              <p className="text-text-primary">
-                {t("m66.travel.driverSheetSchool", {
-                  school: sheet.data.schoolName,
-                  phone: sheet.data.schoolPhone ?? t("m66.missing.noPhone"),
-                })}
-              </p>
+            <div
+              data-print-area
+              data-theme="light"
+              className="space-y-3 bg-bg-surface text-text-primary"
+            >
+              <div className="space-y-1 rounded-md border border-border-default p-3">
+                <p className="font-medium text-text-primary">
+                  {sheet.data.tripTitle} · {sheet.data.busLabel}
+                </p>
+                <p className="text-text-secondary">{sheet.data.destination}</p>
+                <p className="text-text-primary">
+                  {t("m66.travel.driverSheetSchool", {
+                    school: sheet.data.schoolName,
+                    phone: sheet.data.schoolPhone ?? t("m66.missing.noPhone"),
+                  })}
+                </p>
+              </div>
+              {sheet.data.stops.length === 0 ? (
+                <EmptyState title={t("m66.travel.noStops")} />
+              ) : (
+                <ol className="space-y-1.5">
+                  {sheet.data.stops.map((s, idx) => (
+                    <li
+                      key={`${s.plannedAt}-${idx}`}
+                      className="rounded-md border border-border-default p-2"
+                    >
+                      <span className="font-medium text-text-primary">{s.place}</span> ·{" "}
+                      {formatDateTime(s.plannedAt, {
+                        locale: safeLocale,
+                        timeZone: sheet.data.timeZone,
+                      })}{" "}
+                      · {t("m66.travel.stopMinutes", { minutes: s.minutes })}
+                    </li>
+                  ))}
+                </ol>
+              )}
             </div>
-            {sheet.data.stops.length === 0 ? (
-              <EmptyState title={t("m66.travel.noStops")} />
-            ) : (
-              <ol className="space-y-1.5">
-                {sheet.data.stops.map((s, idx) => (
-                  <li
-                    key={`${s.plannedAt}-${idx}`}
-                    className="rounded-md border border-border-default p-2"
-                  >
-                    <span className="font-medium text-text-primary">{s.place}</span> ·{" "}
-                    {formatDateTime(s.plannedAt, {
-                      locale: safeLocale,
-                      timeZone: sheet.data.timeZone,
-                    })}{" "}
-                    ({s.minutes}m)
-                  </li>
-                ))}
-              </ol>
-            )}
             <div className="flex justify-end gap-2">
               <Button
                 type="button"

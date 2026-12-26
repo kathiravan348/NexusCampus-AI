@@ -26,7 +26,22 @@ class Trip(Base):
         ),
         sa.CheckConstraint("updated_at >= created_at", name="rule_3"),
         sa.CheckConstraint(_label("title", 200), name="rule_4"),
+        sa.CheckConstraint(
+            "occasion_kind IN ('trip','event','match','exam','camp','industrial_visit')",
+            name="occasion_kind",
+        ),
+        sa.CheckConstraint(
+            "(occasion_kind IN ('event','match','exam')) = (source_ref_id IS NOT NULL)",
+            name="occasion_source",
+        ),
         sa.Index("ix_trips_tenant_updated_at", "tenant_id", "updated_at"),
+        sa.Index(
+            "ix_trips_tenant_occasion_source",
+            "tenant_id",
+            "occasion_kind",
+            "source_ref_id",
+            postgresql_where=sa.text("source_ref_id IS NOT NULL"),
+        ),
     )
 
     id: Mapped[str] = mapped_column(sa.String(128), primary_key=True)
@@ -36,6 +51,8 @@ class Trip(Base):
     leader_staff_profile_id: Mapped[str] = mapped_column(sa.String(128))
     current_version: Mapped[int] = mapped_column(sa.Integer())
     status: Mapped[str] = mapped_column(sa.Text())
+    occasion_kind: Mapped[str] = mapped_column(sa.String(24), server_default=sa.text("'trip'"))
+    source_ref_id: Mapped[str | None] = mapped_column(sa.String(128))
     created_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
     updated_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
 

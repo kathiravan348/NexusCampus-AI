@@ -14,7 +14,7 @@ from nexus.modules.m14 import collectors
 from nexus.modules.m47.service import conflict, forbidden, not_found
 from nexus.modules.m56.writes import Writer
 from nexus.modules.m60.writes import invalid_field
-from nexus.modules.m66 import groups_view, journey, service
+from nexus.modules.m66 import groups_view, journey, movement_checks, service
 from nexus.modules.m66.journey_models import TripJourneyCheckpoint, TripJourneyClearance, TripJourneyMark
 from nexus.modules.m66.journey_schemas import JourneyParticipantOut, PersonKind
 from nexus.modules.m66.models import Trip, TripLearner, TripStaff
@@ -257,17 +257,23 @@ async def build_movements_view(
         .order_by(TripLearner.position)
     )
     learners = [TripLearnerAgeOut(learner_id=lid, is_minor=is_minor) for lid, is_minor in learner_rows]
-    allowed_map = await collectors.allowed_collectors_for_learners(
-        auth, [lr.learner_id for lr in learners], datetime.now(UTC), trip.campus_id
-    )
     can_manage, _ = await groups_view.can_manage_groups(auth, trip)
     staff_member = await journey.is_trip_staff(auth, trip, active_staff)
+    can_record = can_manage or (staff_member and auth.grants.allows(service.RECORD, resource))
+    # Names of family collectors go only to a person who may record a handover.
+    allowed_map = (
+        await collectors.allowed_collectors_for_learners(
+            auth, [lr.learner_id for lr in learners], datetime.now(UTC), trip.campus_id
+        )
+        if can_record
+        else {}
+    )
     return TripMovementsViewOut(
         trip_id=trip.id,
         trip_version=trip.current_version,
         trip_status=cast(Status, trip.status),
         can_manage=can_manage,
-        can_record=can_manage or (staff_member and auth.grants.allows(service.RECORD, resource)),
+        can_record=can_record,
         is_leader=active_staff is not None and active_staff == trip.leader_staff_profile_id,
         missing_alert_minutes=alert_minutes,
         steps=list(MISSING_STEPS),
@@ -382,6 +388,7 @@ async def record_movement(writer: Writer, body: TripMovementIn) -> tuple[TripMov
     roster = {(p.kind, p.ref_id) for p in await journey.participants(auth, trip)}
     if (body.person_kind, body.person_ref_id) not in roster:
         raise conflict()
+    await movement_checks.require_real_exit(auth, trip, body)
 
     if body.kind == "handed_over":
         person = await db.scalar(
@@ -401,6 +408,16 @@ async def record_movement(writer: Writer, body: TripMovementIn) -> tuple[TripMov
                 collector_ref_id=body.collector_ref_id,
                 at=body.recorded_at,
                 campus_id=trip.campus_id,
+            )
+            # A late or back-dated entry must not get round a restriction added since.
+            await collectors.verify_collector(
+                auth,
+                learner_id=body.person_ref_id,
+                collector_kind=body.collector_kind,
+                collector_ref_id=body.collector_ref_id,
+                at=datetime.now(UTC),
+                campus_id=trip.campus_id,
+                restrictions_only=True,
             )
     elif body.kind == "hospital":
         staff_set = {

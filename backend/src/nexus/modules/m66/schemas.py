@@ -12,6 +12,9 @@ from nexus.modules.m60.writes import invalid_field
 from nexus.modules.m66.models import TripAiDraft
 
 Status = Literal["planning", "open_for_consent", "confirmed", "running", "completed", "cancelled"]
+OccasionKind = Literal["trip", "event", "match", "exam", "camp", "industrial_visit"]
+LinkedOccasionKind = Literal["event", "match", "exam"]
+LINKED_OCCASIONS = ("event", "match", "exam")
 Decision = Literal["given", "refused", "withdrawn"]
 Signature = Literal["portal_click", "otp", "paper_scan"]
 Payment = Literal["wallet", "online", "waived"]
@@ -53,6 +56,8 @@ class TripOut(Contract):
     leader_staff_profile_id: str
     current_version: int
     status: str
+    occasion_kind: OccasionKind = "trip"
+    source_ref_id: str | None = None
     created_at: datetime
     updated_at: datetime
     staff_staff_profile_ids: list[str]
@@ -209,6 +214,8 @@ class TripIn(WriteInput):
     leader_staff_profile_id: RecordId
     staff_staff_profile_ids: Annotated[list[RecordId], Field(max_length=20)]
     learner_ids: Annotated[list[RecordId], Field(min_length=1, max_length=500)]
+    occasion_kind: OccasionKind = "trip"
+    source_ref_id: RecordId | None = None
 
     @model_validator(mode="after")
     def rules(self) -> Self:
@@ -218,6 +225,8 @@ class TripIn(WriteInput):
             raise invalid_field("staffStaffProfileIds")
         if len(set(self.learner_ids)) != len(self.learner_ids):
             raise invalid_field("learnerIds")
+        if (self.occasion_kind in LINKED_OCCASIONS) != (self.source_ref_id is not None):
+            raise invalid_field("sourceRefId")
         return self
 
 

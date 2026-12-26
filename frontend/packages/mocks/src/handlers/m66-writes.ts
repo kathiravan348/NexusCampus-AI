@@ -14,6 +14,7 @@ import { ApiFailure, apiError, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
 import { departureCleared } from "./m66-journey-store";
+import { validateMockSourceLink } from "./m66-occasions-store";
 import { activeProfile, create, input, tenantRow, update } from "./m53-writes";
 import { found } from "./route";
 import { appendAudit, json, newId, writeRoute } from "./write";
@@ -145,7 +146,7 @@ export function writeM66(
   );
 }
 
-function references(ctx: Context, body: TripInput) {
+function references(ctx: Context, body: TripInput, current?: Trip) {
   tenantRow(mockDb.campuses, ctx.tenantId, body.campusId);
   for (const id of [body.leaderStaffProfileId, ...body.staffStaffProfileIds]) {
     const staff = tenantRow(mockDb.roleProfiles, ctx.tenantId, id);
@@ -153,6 +154,7 @@ function references(ctx: Context, body: TripInput) {
       throw new ApiFailure("not_found");
   }
   for (const id of body.learnerIds) tenantRow(mockDb.learners, ctx.tenantId, id);
+  validateMockSourceLink(ctx.viewer, body.occasionKind, body.sourceRefId, current);
 }
 
 function version(ctx: Context, trip: Trip, body: TripVersionInput) {
@@ -206,7 +208,7 @@ function patchTrip(ctx: Context) {
   const body = input(TripInputSchema, ctx.raw);
   if (old.status !== "planning" && old.status !== "open_for_consent")
     throw new ApiFailure("conflict");
-  references(ctx, body);
+  references(ctx, body, old);
   const row = input(TripSchema, { ...old, ...body, updatedAt: ctx.now });
   return update(mockDb.trips, old, row, "trip", Object.keys(body));
 }

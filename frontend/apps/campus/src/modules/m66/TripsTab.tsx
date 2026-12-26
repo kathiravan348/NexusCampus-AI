@@ -1,8 +1,14 @@
-import { TripStatusSchema, type Trip, type TripStatus } from "@nexus/contracts";
+import {
+  LinkedTripOccasionKindSchema,
+  TripStatusSchema,
+  type Trip,
+  type TripStatus,
+} from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
 import { useMe, useTrips } from "@nexus/services";
 import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router";
 import { useOnline } from "../../app/RouteGuard";
 import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
@@ -37,6 +43,17 @@ export function TripsTab({
   const [status, setStatus] = useState<TripStatus | "">("");
   const [openTripId, setOpenTripId] = useState<string | null>(null);
   const [notice, setNotice] = useState<MessageKey | null>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const initialOccasion = useMemo(() => {
+    const rawKind = searchParams.get("occasion");
+    const sourceId = searchParams.get("sourceId");
+    const parsed = LinkedTripOccasionKindSchema.safeParse(rawKind);
+    if (parsed.success && sourceId) {
+      return { kind: parsed.data, sourceId };
+    }
+    return undefined;
+  }, [searchParams]);
 
   const trips = useTrips(status === "" ? {} : { status });
   const staffName = useStaffName();
@@ -74,7 +91,18 @@ export function TripsTab({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-section-title font-semibold">{t("m66.tab.trips")}</h2>
         <div className="flex flex-wrap items-center gap-2">
-          <TripDialog staffOptions={staffOptions} onNotice={setNotice} />
+          <TripDialog
+            key={initialOccasion ? `${initialOccasion.kind}:${initialOccasion.sourceId}` : "new"}
+            {...(initialOccasion
+              ? {
+                  initialOccasion,
+                  defaultOpen: true,
+                  onCloseInitial: () => setSearchParams({}, { replace: true }),
+                }
+              : {})}
+            staffOptions={staffOptions}
+            onNotice={setNotice}
+          />
           {canManage && !online && (
             <p className="text-body-sm text-text-secondary">{t("m66.action.offline")}</p>
           )}
@@ -187,6 +215,7 @@ function TripCard({
           canViewRisks={canViewRisks}
           isTripLeader={isTripLeader}
           isTripStaff={isTripStaff}
+          staffOptions={staffOptions}
           onNotice={onNotice}
         />
       )}

@@ -3,7 +3,7 @@
 from collections.abc import Iterator
 
 import pytest
-from sqlalchemy import Engine, text
+from sqlalchemy import Connection, Engine, text
 
 from tests.db.m64 import activities_db as activities_db
 
@@ -83,8 +83,23 @@ def trips_db(activities_db: Engine) -> Iterator[Engine]:
             ):
                 conn.execute(text(f"DELETE FROM {table}"))  # noqa: S608
             conn.execute(text("DELETE FROM learners WHERE id = 'm66-lrn-2'"))
+            conn.execute(text("DELETE FROM vehicles WHERE id LIKE 'm66-veh-%'"))
             for table in append_only:
                 conn.execute(text(f"ALTER TABLE {table} ENABLE TRIGGER {table}_append_only"))
+
+
+def school_vehicles(conn: Connection) -> tuple[str, str]:
+    """Two own buses whose fitness runs past every trip in these tests."""
+    ids = ("m66-veh-1", "m66-veh-2")
+    for i, vehicle in enumerate(ids, start=1):
+        conn.execute(
+            text(
+                "INSERT INTO vehicles (id, tenant_id, plate, seats, kind, fitness_certificate_expires_on, active) "
+                "VALUES (:id, 'ten-nb', :plate, 50, 'bus', '2099-12-31', true) ON CONFLICT (id) DO NOTHING"
+            ),
+            {"id": vehicle, "plate": f"M66 {i}"},
+        )
+    return ids
 
 
 def trip_input(ids: dict[str, str]) -> dict[str, object]:

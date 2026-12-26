@@ -177,6 +177,26 @@ def test_missing_case_replay_family_call_close_and_m85_escalation(
     stop_person = next(p for p in jv["checkpoints"][1]["people"] if p["refId"] == ids["learner"])
     assert stop_person["status"] == "missing"
 
+    # An offline "missing" mark made before the case was closed joins that case; it does not start a new alert.
+    post(
+        client,
+        "trip-journey-marks",
+        {
+            "tripId": trip_id,
+            "tripVersion": 1,
+            "checkpointId": cp_stop,
+            "personKind": "learner",
+            "personRefId": ids["learner"],
+            "status": "missing",
+            "recordedAt": t2,
+            "clientId": str(uuid4()),
+            "deviceId": "dev-9",
+        },
+        201,
+    )
+    mv = client.get(API + f"trips/{trip_id}/movements").json()
+    assert [c["status"] for c in mv["missingCases"]] == ["found"]
+
     # Second missing case (lrn2): test two-confirmation M85 escalation & linking active campus emergency.
     post(
         client,
@@ -252,8 +272,7 @@ def test_missing_case_replay_family_call_close_and_m85_escalation(
         with trips_db.connect() as conn:
             audits = conn.execute(
                 text(
-                    "SELECT changes FROM audit_events "
-                    "WHERE target_type IN ('tripMissingCase','tripMissingCaseAction')"
+                    "SELECT changes FROM audit_events WHERE target_type IN ('tripMissingCase','tripMissingCaseAction')"
                 )
             ).all()
             assert audits and all(lrn1_name not in str(ch) for (ch,) in audits)

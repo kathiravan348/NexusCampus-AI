@@ -3,7 +3,7 @@
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
-from sqlalchemy import or_, select
+from sqlalchemy import or_, select, true
 
 from nexus.core.permissions import Authorized
 from nexus.modules.m01.models import Campus, Institution
@@ -61,8 +61,12 @@ async def verify_collector(
     collector_ref_id: str | None,
     at: datetime,
     campus_id: str | None = None,
+    restrictions_only: bool = False,
 ) -> None:
-    """Verify collector rights for `at` in the institution's time zone; refuse with no detail."""
+    """Verify collector rights for `at` in the institution's time zone; refuse with no detail.
+
+    With `restrictions_only`, a pickup right that has ended since is fine but a court or gate restriction is not.
+    """
     ctx = auth.ctx
     db = ctx.db
     learner = await db.scalar(select(Learner).where(Learner.id == learner_id))
@@ -85,7 +89,7 @@ async def verify_collector(
             )
             .limit(1)
         )
-        if allowed is None:
+        if allowed is None and not restrictions_only:
             raise invalid_field("collectorRefId")
         restricted = await db.scalar(
             select(GuardianRelationship.id)
@@ -118,8 +122,10 @@ async def verify_collector(
                 AuthorisedPickup.tenant_id == ctx.tenant.tenant_id,
                 AuthorisedPickup.id == collector_ref_id,
                 AuthorisedPickup.learner_person_id == learner.person_id,
-                AuthorisedPickup.valid_from <= day,
-                or_(AuthorisedPickup.valid_to.is_(None), AuthorisedPickup.valid_to >= day),
+                true()
+                if restrictions_only
+                else (AuthorisedPickup.valid_from <= day)
+                & or_(AuthorisedPickup.valid_to.is_(None), AuthorisedPickup.valid_to >= day),
             )
         )
         if pickup is None:

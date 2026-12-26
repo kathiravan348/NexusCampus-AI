@@ -139,6 +139,8 @@ export const queryKeys = {
       scoped(s, "m17", "attendance-sessions", sessionId, "roster"),
     attendanceMarks: (s: KeyScope, sessionId: string | null) =>
       scoped(s, "m17", "attendance-sessions", sessionId, "marks"),
+    daysAway: (s: KeyScope, sessionId: string | null) =>
+      scoped(s, "m17", "attendance-sessions", sessionId, "days-away"),
     leaveRequests: (s: KeyScope) => scoped(s, "m17", "leave-requests"),
   },
   m18: {
@@ -870,6 +872,9 @@ export const queryKeys = {
       scoped(s, "m66", "trip-hired-contacts", tripId),
     tripDriverSheet: (s: KeyScope, tripId: string, busId: string) =>
       scoped(s, "m66", "trip-driver-sheet", tripId, busId),
+    occasionPrefill: (s: KeyScope, kind: string, sourceId: string) =>
+      scoped(s, "m66", "occasion-prefill", kind, sourceId),
+    occasionSync: (s: KeyScope, tripId: string) => scoped(s, "m66", "occasion-sync", tripId),
     studentBusList: (s: KeyScope, tripId: string, busId: string) =>
       scoped(s, "m66", "student-bus-list", tripId, busId),
   },

@@ -1,9 +1,10 @@
 import type { AttendanceMark, AttendanceMarkInput, AttendanceSession } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
 import {
-  useBusArrivals,
   useAttendanceMarks,
   useAttendanceRoster,
+  useBusArrivals,
+  useDaysAway,
   useLearners,
   usePeople,
   type useSaveAttendanceMark,
@@ -36,7 +37,9 @@ const blank: Draft = { status: null, minutesLate: null, note: null };
 export function RollCall({ session, canMark, writer }: RollCallProps) {
   const t = useText();
   const [reviewId, review] = useState("");
+  const [awayReviewId, reviewAway] = useState("");
   const arrivals = useBusArrivals(session.id, canMark && reviewId === session.id);
+  const daysAway = useDaysAway(session.id, canMark && awayReviewId === session.id);
   const roster = useAttendanceRoster(session.id);
   const marks = useAttendanceMarks(session.id);
   const learners = useLearners();
@@ -96,16 +99,28 @@ export function RollCall({ session, canMark, writer }: RollCallProps) {
     <section className="min-w-0 space-y-3">
       <h2 className="text-section-title font-semibold">{t("m17.rollCall.title")}</h2>
       {editable && (
-        <Button
-          variant="secondary"
-          disabled={arrivals.isFetching}
-          onClick={() => {
-            if (reviewId === session.id) void arrivals.refetch();
-            else review(session.id);
-          }}
-        >
-          {t("m52.clear.review")}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            variant="secondary"
+            disabled={arrivals.isFetching}
+            onClick={() => {
+              if (reviewId === session.id) void arrivals.refetch();
+              else review(session.id);
+            }}
+          >
+            {t("m52.clear.review")}
+          </Button>
+          <Button
+            variant="secondary"
+            disabled={daysAway.isFetching}
+            onClick={() => {
+              if (awayReviewId === session.id) void daysAway.refetch();
+              else reviewAway(session.id);
+            }}
+          >
+            {t("m17.daysAway.review")}
+          </Button>
+        </div>
       )}
       {editable &&
         reviewId === session.id &&
@@ -113,6 +128,13 @@ export function RollCall({ session, canMark, writer }: RollCallProps) {
           <p role="alert">{t("common.error")}</p>
         ) : arrivals.data?.total === 0 ? (
           <p role="status">{t("m52.clear.none")}</p>
+        ) : null)}
+      {editable &&
+        awayReviewId === session.id &&
+        (daysAway.isError ? (
+          <p role="alert">{t("common.error")}</p>
+        ) : daysAway.data?.total === 0 ? (
+          <p role="status">{t("m17.daysAway.none")}</p>
         ) : null)}
       {editable && entries.length > 0 && (
         <Button
@@ -169,6 +191,13 @@ export function RollCall({ session, canMark, writer }: RollCallProps) {
                 !arrivals.isError &&
                 arrivals.data?.items.some((a) => a.learnerId === learnerId) && (
                   <p>{t("m52.clear.hint")}</p>
+                )}
+              {editable &&
+                awayReviewId === session.id &&
+                !saved &&
+                !daysAway.isError &&
+                daysAway.data?.items.some((a) => a.learnerId === learnerId) && (
+                  <p className="text-body-sm text-text-secondary">{t("m17.daysAway.hint")}</p>
                 )}
               <div className="flex flex-wrap gap-2" aria-live="polite">
                 <Badge tone="neutral">

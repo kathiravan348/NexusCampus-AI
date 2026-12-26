@@ -68,6 +68,8 @@ class TripBusDriverIn(WriteInput):
 
 class TripBusTravelPlanIn(WriteInput):
     trip_version: Annotated[int, Field(ge=1)]
+    # Left out: the bus keeps its school vehicle. Null: it has none.
+    vehicle_id: RecordId | None = None
     school_phone: PhoneText | None = None
     stops: Annotated[list[TripBusStopIn], Field(max_length=50)] = Field(default_factory=list)
     drivers: Annotated[list[TripBusDriverIn], Field(max_length=20)] = Field(default_factory=list)
@@ -118,7 +120,8 @@ class DrivingBreachOut(Contract):
     bus_id: str
     bus_label: str
     kind: DrivingBreachKind
-    driver_label: str
+    driver_label: str | None
+    driver_role: DriverRole
     actual_minutes: int
     limit_minutes: int
     source: str

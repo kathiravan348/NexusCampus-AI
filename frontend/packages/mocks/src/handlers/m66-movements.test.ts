@@ -1,6 +1,7 @@
 import { describe, expect, it, afterEach, beforeAll, afterAll } from "vitest";
 import { setupServer } from "msw/node";
 import { handlers } from "./index";
+import { journeyStore } from "./m66-journey-store";
 import { MOCK_HEADER } from "../context";
 import { mockDb, resetMockDb } from "../db";
 import { TENANT, USER } from "../fixtures";
@@ -115,5 +116,38 @@ describe("m66-movements MSW handlers", () => {
       missingCases: { id: string }[];
     };
     expect(mv.missingCases).toHaveLength(1);
+
+    // Once the departure is cleared, a counted learner can no longer be put down as not travelling.
+    const base = { tripId: trip.id, tripVersion: trip.currentVersion, deviceId: "dev-rv-1" };
+    const present = {
+      ...base,
+      checkpointId: cpDep!.id,
+      personKind: "learner",
+      personRefId: LEARNER.rvLeo,
+      recordedAt: "2026-12-12T09:00:00Z",
+    };
+    await req("/trip-journey-marks", admin, {
+      method: "POST",
+      body: { ...present, status: "present", clientId: "33333333-3333-4333-8333-333333333333" },
+    });
+    const left = {
+      ...present,
+      kind: "not_travelling",
+      clientId: "44444444-4444-4444-8444-444444444444",
+    };
+    journeyStore().clearances.push({
+      id: "clear-1",
+      tenantId: TENANT.riverside,
+      tripId: trip.id,
+      tripVersion: trip.currentVersion,
+      checkpointId: cpDep!.id,
+      clearedByStaffProfileId: GATE_STAFF.rv,
+      clearedAt: "2026-12-12T09:05:00Z",
+      exceptedPeople: [],
+      reason: null,
+      clientId: "55555555-5555-4555-8555-555555555555",
+      deviceId: "dev-rv-1",
+    });
+    expect((await req("/trip-movements", admin, { method: "POST", body: left })).status).toBe(409);
   });
 });

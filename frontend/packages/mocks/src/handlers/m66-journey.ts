@@ -9,6 +9,7 @@ import { ApiFailure } from "../context";
 import { groupsStore, latestPlacements } from "./m66-groups-store";
 import { ensureMockMissingCase, expectedAtCheckpoint, movementsStore } from "./m66-movements-store";
 import { requireNightCheckActor } from "./m66-stays-store";
+import { relinkMockStops } from "./m66-travel-checkpoints";
 import { mockBusesReadyForDeparture } from "./m66-travel-store";
 import { input } from "./m53-writes";
 import {
@@ -69,6 +70,7 @@ function savePlan(ctx: Context): RunResult {
     name: h.name,
     roleLabel: h.roleLabel,
   }));
+  const oldCps = s.checkpoints;
   s.checkpoints = s.checkpoints.filter(
     (c) =>
       !(
@@ -82,6 +84,7 @@ function savePlan(ctx: Context): RunResult {
     (h) => !(h.tripId === trip.id && h.tripVersion === trip.currentVersion),
   );
   s.checkpoints.push(...newCps);
+  relinkMockStops(trip, oldCps);
   s.helpers.push(...newHelpers);
   return {
     body: buildJourneyView(ctx.viewer, trip),

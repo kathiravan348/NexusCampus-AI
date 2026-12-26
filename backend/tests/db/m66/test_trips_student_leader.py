@@ -9,6 +9,7 @@ from sqlalchemy import Engine, text
 from tests.db.m52 import key, manager, post
 from tests.db.m60 import API, TENANT_A, tenant_ids
 from tests.db.m64 import activities_db as activities_db
+from tests.db.m66 import school_vehicles
 from tests.db.m66 import trips_db as trips_db
 from tests.db.m66.test_trips_groups import ensure_second_learner
 from tests.db.m66.test_trips_journey import iso, jpost, sample_plan, setup_confirmed_trip, sign_as
@@ -23,6 +24,7 @@ def test_student_bus_leader_permissions_age_and_confirmation(
     with trips_db.begin() as conn:
         ids = tenant_ids(conn, TENANT_A)
         lrn2 = ensure_second_learner(conn)
+        veh_1, veh_2 = school_vehicles(conn)
         staff_sql = text(
             "SELECT u.id, u.email FROM users u JOIN role_profiles rp ON rp.person_id=u.person_id WHERE rp.id=:rp"
         )
@@ -60,7 +62,10 @@ def test_student_bus_leader_permissions_age_and_confirmation(
             f"trips/{trip_id}/groups/plan",
             {
                 "tripVersion": 1,
-                "buses": [{"label": "Bus 1", "seats": 5}, {"label": "Bus 2", "seats": 5}],
+                "buses": [
+                    {"label": "Bus 1", "seats": 5, "vehicleId": veh_1},
+                    {"label": "Bus 2", "seats": 5, "vehicleId": veh_2},
+                ],
                 "groups": [
                     {"busIndex": 0, "label": "G1", "staffProfileId": ids["staff1"]},
                     {"busIndex": 1, "label": "G2", "staffProfileId": ids["staff2"]},

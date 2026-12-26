@@ -282,6 +282,44 @@ def test_movements_expected_counts_collector_checks_hospital_and_access(
             text_err = str(r).lower()
             assert "court" not in text_err and "expired" not in text_err and "future" not in text_err
 
+        # A learner who left school with the trip cannot be written off as "not travelling".
+        gone = {
+            "tripId": trip_id,
+            "tripVersion": 1,
+            "checkpointId": cp_arr,
+            "personKind": "learner",
+            "personRefId": ids["learner"],
+            "kind": "not_travelling",
+            "recordedAt": t2,
+            "clientId": str(uuid4()),
+            "deviceId": "dev-1",
+        }
+        post(client, "trip-movements", gone, 409)
+
+        # A handover dated before a court restriction is refused once that restriction exists.
+        with trips_db.begin() as conn:
+            conn.execute(
+                text("""
+                    INSERT INTO guardian_relationships
+                    (id, tenant_id, guardian_person_id, learner_person_id, kind, parental_responsibility,
+                     lives_with_learner, contact_priority, pickup_right, court_order_note, effective_from)
+                    VALUES ('m66-new-court', :t, :g, :p1, 'parent', false, false, 9, 'court_restricted',
+                     :note, CURRENT_DATE - 1)
+                """),
+                {"t": TENANT_A, "g": guardian_person, "p1": lrn1_person, "note": "v1:1:YQ==:YQ=="},
+            )
+        back_dated = {
+            **gone,
+            "kind": "handed_over",
+            "collectorKind": "guardian",
+            "collectorRefId": guardian_person,
+            "verification": "photo_id",
+            "recordedAt": iso(now - timedelta(days=2)),
+        }
+        post(client, "trip-movements", back_dated, 422)
+        with trips_db.begin() as conn:
+            conn.execute(text("DELETE FROM guardian_relationships WHERE id = 'm66-new-court'"))
+
         # Valid guardian handover at Museum arrival -> Return bus expects 3, Museum arrival stays 4!
         post(
             client,
@@ -306,6 +344,9 @@ def test_movements_expected_counts_collector_checks_hospital_and_access(
         assert jv["checkpoints"][1]["expectedCount"] == 4
         assert jv["checkpoints"][2]["expectedCount"] == 3
         assert all(p["refId"] != ids["learner"] for p in jv["checkpoints"][2]["people"])
+
+        # The learner has already left with a guardian; a second handover is refused.
+        post(client, "trip-movements", {**back_dated, "clientId": str(uuid4()), "recordedAt": t3}, 409)
 
         # 4. Hospital with staff2 removes BOTH lrn2 and staff2 from Return bus (only staff1 left -> 1)!
         post(
@@ -409,7 +450,7 @@ def test_movements_expected_counts_collector_checks_hospital_and_access(
         with trips_db.begin() as conn:
             conn.execute(text("UPDATE people SET is_minor = :m WHERE id = :p"), {"m": orig_minor1, "p": lrn1_person})
             conn.execute(text("UPDATE people SET is_minor = :m WHERE id = :p"), {"m": orig_minor2, "p": lrn2_person})
+            conn.execute(text("DELETE FROM authorised_pickups WHERE id IN ('m66-exp-pu','m66-fut-pu','m66-oth-pu')"))
             conn.execute(
-                text("DELETE FROM authorised_pickups WHERE id IN ('m66-exp-pu','m66-fut-pu','m66-oth-pu')")
+                text("DELETE FROM guardian_relationships WHERE id IN ('m66-court-rel','m66-allow-rel','m66-new-court')")
             )
-            conn.execute(text("DELETE FROM guardian_relationships WHERE id IN ('m66-court-rel','m66-allow-rel')"))

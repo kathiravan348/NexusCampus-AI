@@ -37,6 +37,21 @@ export const TripStatusSchema = z.enum([
 ]);
 export type TripStatus = z.infer<typeof TripStatusSchema>;
 
+export const TripOccasionKindSchema = z.enum([
+  "trip",
+  "event",
+  "match",
+  "exam",
+  "camp",
+  "industrial_visit",
+]);
+export type TripOccasionKind = z.infer<typeof TripOccasionKindSchema>;
+
+export const LinkedTripOccasionKindSchema = z.enum(["event", "match", "exam"]);
+export type LinkedTripOccasionKind = z.infer<typeof LinkedTripOccasionKindSchema>;
+
+const LINKED_OCCASIONS = new Set<TripOccasionKind>(["event", "match", "exam"]);
+
 export const TripSchema = z
   .strictObject({
     id: IdSchema,
@@ -49,6 +64,8 @@ export const TripSchema = z
     consentLearnerIds: z.array(IdSchema).optional(),
     currentVersion: z.int().min(1),
     status: TripStatusSchema,
+    occasionKind: TripOccasionKindSchema.optional(),
+    sourceRefId: IdSchema.nullable().optional(),
     createdAt: UtcDateTimeSchema,
     updatedAt: UtcDateTimeSchema,
   })
@@ -61,6 +78,12 @@ export const TripSchema = z
     if (!isUnique(trip.learnerIds)) issue(ctx, "learnerIds", "Learners must be unique");
     if (at(trip.updatedAt) < at(trip.createdAt))
       issue(ctx, "updatedAt", "updatedAt is before createdAt");
+    if (trip.occasionKind !== undefined) {
+      const linked = LINKED_OCCASIONS.has(trip.occasionKind);
+      if (linked !== (trip.sourceRefId != null)) {
+        issue(ctx, "sourceRefId", "sourceRefId is set iff occasionKind is event, match or exam");
+      }
+    }
   });
 export type Trip = z.infer<typeof TripSchema>;
 
@@ -301,13 +324,22 @@ export const TripInputSchema = z
     leaderStaffProfileId: IdSchema,
     staffStaffProfileIds: TripSchema.shape.staffStaffProfileIds,
     learnerIds: TripSchema.shape.learnerIds,
+    occasionKind: TripOccasionKindSchema.optional(),
+    sourceRefId: IdSchema.nullable().optional(),
   })
   .refine(
     (t) =>
       isUnique(t.staffStaffProfileIds) && !t.staffStaffProfileIds.includes(t.leaderStaffProfileId),
     { path: ["staffStaffProfileIds"] },
   )
-  .refine((t) => isUnique(t.learnerIds), { path: ["learnerIds"] });
+  .refine((t) => isUnique(t.learnerIds), { path: ["learnerIds"] })
+  .superRefine((t, ctx) => {
+    const kind = t.occasionKind ?? "trip";
+    const linked = LINKED_OCCASIONS.has(kind);
+    if (linked !== (t.sourceRefId != null)) {
+      issue(ctx, "sourceRefId", "sourceRefId is set iff occasionKind is event, match or exam");
+    }
+  });
 export type TripInput = z.infer<typeof TripInputSchema>;
 
 export const TripVersionInputSchema = z

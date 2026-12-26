@@ -4,6 +4,7 @@ import { useIssueHallTickets, useMoveExam } from "@nexus/services";
 import { Button, useToast } from "@nexus/ui-core";
 import { useState } from "react";
 import { FormAlert, refusedPath } from "../m15/structureForm";
+import { PlanJourneyLink } from "../m66/OccasionPicker";
 
 interface Step {
   readonly to: ExamStatus;
@@ -83,6 +84,7 @@ export function ExamActions({ exam, online, onEdit, onAddPaper }: ExamActionsPro
             {t("m21.steps.tickets")}
           </Button>
         )}
+        <PlanJourneyLink kind="exam" sourceId={exam.id} disabled={!online} />
         {STEPS[exam.status].map((step) => (
           <Button
             key={step.to}

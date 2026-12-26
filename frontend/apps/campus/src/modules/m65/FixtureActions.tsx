@@ -10,6 +10,7 @@ import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { camel } from "../m38/SupportPlanList";
+import { PlanJourneyLink } from "../m66/OccasionPicker";
 import {
   localDateTimeToUtc,
   m65ErrorKey,
@@ -227,13 +228,19 @@ export function FixtureActions({
   const canManage = useM65Permission("m65.sports.manage");
   const [editOpen, setEditOpen] = useState(false);
   const [resultOpen, setResultOpen] = useState(false);
-  if (!canManage) return null;
+  const isAwayOrNeutral = fixture.homeAway === "away" || fixture.homeAway === "neutral";
+  const journeyAction =
+    isAwayOrNeutral && fixture.status !== "cancelled" ? (
+      <PlanJourneyLink kind="match" sourceId={fixture.id} />
+    ) : null;
+  if (!canManage) return journeyAction;
 
   const canEdit = fixture.status === "scheduled" || fixture.status === "postponed";
   const team = teams.find((x) => x.id === fixture.teamId);
 
   return (
     <>
+      {journeyAction}
       {canEdit && (
         <Modal
           open={editOpen}

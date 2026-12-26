@@ -1,11 +1,19 @@
-import { TripCreateInputSchema, TripInputSchema, type Trip } from "@nexus/contracts";
+import {
+  TripCreateInputSchema,
+  TripInputSchema,
+  type LinkedTripOccasionKind,
+  type Trip,
+  type TripOccasionKind,
+  type TripOccasionPrefill,
+} from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
 import { useCreateTrip, useLearners, usePeople, useTenant, useUpdateTrip } from "@nexus/services";
 import { Button, Input, Modal, Select } from "@nexus/ui-core";
-import { useMemo, useState, type FormEvent } from "react";
+import { useCallback, useMemo, useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import {
   initialVersion,
+  isoToLocalInput,
   m66ErrorKey,
   serverFieldPaths,
   useM66Permission,
@@ -13,11 +21,12 @@ import {
   type VerField,
   type VersionDraft,
 } from "./actionError";
+import { isLinkedOccasion, OccasionPicker } from "./OccasionPicker";
 import { RiskFooter as Footer } from "./RiskDialogs";
 import { VersionFields } from "./VersionDialogs";
 
 export type StaffOption = { readonly id: string; readonly label: string };
-type TripField = "campusId" | "title" | "leaderStaffProfileId" | "learnerIds";
+type TripField = "campusId" | "title" | "leaderStaffProfileId" | "learnerIds" | "sourceRefId";
 
 function CheckGroup(props: {
   readonly legend: string;
@@ -55,11 +64,13 @@ function CheckGroup(props: {
 
 function TripForm({
   trip,
+  initialOccasion,
   staffOptions,
   onClose,
   onSuccess,
 }: {
   readonly trip?: Trip;
+  readonly initialOccasion?: { readonly kind: LinkedTripOccasionKind; readonly sourceId: string };
   readonly staffOptions: readonly StaffOption[];
   readonly onClose: () => void;
   readonly onSuccess: (key: MessageKey) => void;
@@ -89,15 +100,41 @@ function TripForm({
   const [leaderId, setLeaderId] = useState(trip?.leaderStaffProfileId ?? "");
   const [staffIds, setStaffIds] = useState<readonly string[]>(trip?.staffStaffProfileIds ?? []);
   const [selected, setSelected] = useState<readonly string[]>(trip?.learnerIds ?? []);
+  const [occasionKind, setOccasionKind] = useState<TripOccasionKind>(
+    trip?.occasionKind ?? initialOccasion?.kind ?? "trip",
+  );
+  const [sourceRefId, setSourceRefId] = useState<string>(
+    trip?.sourceRefId ?? initialOccasion?.sourceId ?? "",
+  );
   const [version, setVersion] = useState<VersionDraft>(() => initialVersion(undefined, "GBP"));
   const [tripErr, setTripErr] = useState<Partial<Record<TripField, MessageKey>>>({});
   const [verErr, setVerErr] = useState<Partial<Record<VerField, MessageKey>>>({});
   const [submitErr, setSubmitErr] = useState<MessageKey | null>(null);
 
+  const handleApplyPrefill = useCallback((prefill: TripOccasionPrefill) => {
+    if (prefill.campusId) setCampusId(prefill.campusId);
+    setTitle(prefill.suggestedTitle);
+    // An empty list stays empty, so the form asks for learners instead of guessing one.
+    setSelected(prefill.learnerIds);
+    setVersion((prev) => ({
+      ...prev,
+      departsAt: isoToLocalInput(prefill.suggestedDepartsAt),
+      returnsAt: isoToLocalInput(prefill.suggestedReturnsAt),
+      destination: prefill.suggestedDestination,
+      stopAt: isoToLocalInput(prefill.suggestedDepartsAt),
+      stopPlace: prefill.suggestedDestination.slice(0, 100),
+      stopActivity: prefill.suggestedTitle.slice(0, 200),
+    }));
+  }, []);
+
   const effCampus = campusId || campuses[0]?.id || "";
   const effLeader = leaderId || staffOptions[0]?.id || "";
   const effLearners =
-    selected.length > 0 ? selected : !trip && learnerOptions[0] ? [learnerOptions[0].id] : [];
+    selected.length > 0
+      ? selected
+      : !trip && occasionKind === "trip" && learnerOptions[0]
+        ? [learnerOptions[0].id]
+        : [];
   const otherStaff = staffOptions.filter((s) => s.id !== effLeader);
   const toggle = (list: readonly string[], id: string, set: (v: readonly string[]) => void) =>
     set(list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
@@ -111,6 +148,9 @@ function TripForm({
     if (!title.trim()) tErr.title = "m66.trip.form.titleRequired";
     if (!effLeader) tErr.leaderStaffProfileId = "m66.trip.form.leaderRequired";
     if (effLearners.length === 0) tErr.learnerIds = "m66.trip.form.learnersRequired";
+    if (isLinkedOccasion(occasionKind) && !sourceRefId) {
+      tErr.sourceRefId = "m66.occasion.sourceRequired";
+    }
     const vCheck = trip ? null : validateVersion(version, false);
     if (Object.keys(tErr).length > 0 || (vCheck && !vCheck.ok)) {
       return (
@@ -125,6 +165,8 @@ function TripForm({
       leaderStaffProfileId: effLeader,
       staffStaffProfileIds: staffIds.filter((id) => id !== effLeader),
       learnerIds: [...effLearners],
+      occasionKind,
+      sourceRefId: isLinkedOccasion(occasionKind) ? sourceRefId : null,
     };
     setTripErr({});
     setVerErr({});
@@ -151,6 +193,15 @@ function TripForm({
 
   return (
     <form noValidate onSubmit={(e) => void handleSubmit(e)} className="space-y-3">
+      <OccasionPicker
+        occasionKind={occasionKind}
+        sourceRefId={sourceRefId}
+        savedLink={trip ? `${trip.occasionKind}:${trip.sourceRefId}` : ""}
+        onOccasionChange={setOccasionKind}
+        onSourceChange={setSourceRefId}
+        onApplyPrefill={handleApplyPrefill}
+        {...ep(tripErr.sourceRefId)}
+      />
       <Select
         label={t("m66.trip.form.campus")}
         options={campuses.map((c) => ({ value: c.id, label: c.name }))}
@@ -213,16 +264,30 @@ function TripForm({
 /** Online-only Plan trip / Edit trip dialog (`m66.trips.manage`). */
 export function TripDialog(props: {
   readonly trip?: Trip;
+  readonly initialOccasion?: { readonly kind: LinkedTripOccasionKind; readonly sourceId: string };
+  readonly defaultOpen?: boolean;
+  readonly onCloseInitial?: () => void;
   readonly staffOptions: readonly StaffOption[];
   readonly onNotice: (key: MessageKey) => void;
 }) {
-  const { trip, staffOptions, onNotice } = props;
+  const {
+    trip,
+    initialOccasion,
+    defaultOpen = false,
+    onCloseInitial,
+    staffOptions,
+    onNotice,
+  } = props;
   const t = useText();
   const online = useOnline();
   const canManage = useM66Permission("m66.trips.manage");
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   if (!canManage || (trip && trip.status !== "planning" && trip.status !== "open_for_consent"))
     return null;
+  function handleOpenChange(next: boolean) {
+    setOpen(next);
+    if (!next && onCloseInitial) onCloseInitial();
+  }
   const trigger = (
     <Button
       type="button"
@@ -237,15 +302,16 @@ export function TripDialog(props: {
   return (
     <Modal
       open={open}
-      onOpenChange={setOpen}
+      onOpenChange={handleOpenChange}
       trigger={trigger}
       title={t(trip ? "m66.trip.editTitle" : "m66.trip.planTitle")}
     >
       {open && (
         <TripForm
           {...(trip ? { trip } : {})}
+          {...(initialOccasion ? { initialOccasion } : {})}
           staffOptions={staffOptions}
-          onClose={() => setOpen(false)}
+          onClose={() => handleOpenChange(false)}
           onSuccess={onNotice}
         />
       )}

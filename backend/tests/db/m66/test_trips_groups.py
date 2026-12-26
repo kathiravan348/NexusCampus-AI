@@ -11,6 +11,7 @@ from tests.db.auth_fixtures import PRIYA, sign_in
 from tests.db.m52 import manager, post
 from tests.db.m60 import API, GUARDIAN, TENANT_A, tenant_ids
 from tests.db.m64 import activities_db as activities_db
+from tests.db.m66 import school_vehicles
 from tests.db.m66 import trips_db as trips_db
 from tests.db.m66.test_trips_journey import iso, jpost, sample_plan, setup_confirmed_trip, sign_as
 from tests.fake_keycloak import FakeKeycloak
@@ -34,6 +35,7 @@ def test_groups_placements_offline_union_and_move_lock(client: TestClient, kc: F
     with trips_db.begin() as conn:
         ids = tenant_ids(conn, TENANT_A)
         lrn2 = ensure_second_learner(conn)
+        veh_a, veh_b = school_vehicles(conn)
         staff_sql = text(
             "SELECT u.id, u.email FROM users u JOIN role_profiles rp ON rp.person_id=u.person_id WHERE rp.id=:rp"
         )
@@ -79,7 +81,10 @@ def test_groups_placements_offline_union_and_move_lock(client: TestClient, kc: F
             f"trips/{trip_id}/groups/plan",
             {
                 "tripVersion": 1,
-                "buses": [{"label": "Bus A", "seats": 3}, {"label": "Bus B", "seats": 3}],
+                "buses": [
+                    {"label": "Bus A", "seats": 3, "vehicleId": veh_a},
+                    {"label": "Bus B", "seats": 3, "vehicleId": veh_b},
+                ],
                 "groups": [
                     {"busIndex": 0, "label": "Blue", "staffProfileId": ids["staff1"]},
                     {"busIndex": 1, "label": "Green", "staffProfileId": ids["staff2"]},

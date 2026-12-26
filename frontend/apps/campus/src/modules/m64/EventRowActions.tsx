@@ -2,6 +2,7 @@ import type { CampusEvent } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
 import { Button } from "@nexus/ui-core";
 import { useOnline } from "../../app/RouteGuard";
+import { PlanJourneyLink } from "../m66/OccasionPicker";
 import { EventDialog } from "./EventDialog";
 import { EventStatusActions } from "./EventStatusActions";
 
@@ -54,6 +55,7 @@ export function EventRowActions({
     <div className="flex flex-wrap items-center gap-2">
       <EventDialog event={event} onNotice={onNotice} />
       <EventStatusActions event={event} onNotice={onNotice} />
+      {event.status !== "cancelled" && <PlanJourneyLink kind="event" sourceId={event.id} />}
       <Button
         type="button"
         variant="secondary"

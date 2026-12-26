@@ -85,16 +85,18 @@ async def ensure_case_for_short_mark(
         )
     )
     if cases:
-        closed_ids = set(
-            await db.scalars(
-                select(TripMissingCaseAction.case_id).where(
+        closed_at = {
+            case_id: at
+            for case_id, at in await db.execute(
+                select(TripMissingCaseAction.case_id, TripMissingCaseAction.at).where(
                     TripMissingCaseAction.case_id.in_([c.id for c in cases]),
                     TripMissingCaseAction.kind.in_(("closed_found", "closed_emergency")),
                 )
             )
-        )
+        }
         for c in cases:
-            if c.id not in closed_ids:
+            # An offline mark made before the case was closed belongs to that case, not to a new one.
+            if c.id not in closed_at or body.recorded_at <= closed_at[c.id]:
                 return c
 
     # Find last confirmed present mark for this person on this trip version.
@@ -138,9 +140,7 @@ async def ensure_case_for_short_mark(
     )
     db.add(row)
     await db.flush()
-    await writer.audit(
-        "tripMissingCase", row.id, "tripId", "tripVersion", "checkpointId", "personKind", "openedAt"
-    )
+    await writer.audit("tripMissingCase", row.id, "tripId", "tripVersion", "checkpointId", "personKind", "openedAt")
     return row
 
 
@@ -248,9 +248,7 @@ async def record_missing_action(
     return await movements.build_movements_view(auth, trip, resource, active_staff), True
 
 
-async def escalate_missing_case(
-    writer: Writer, case_id: str, body: TripMissingEscalateIn
-) -> TripMovementsViewOut:
+async def escalate_missing_case(writer: Writer, case_id: str, body: TripMissingEscalateIn) -> TripMovementsViewOut:
     """Start a real M85 emergency or link an already active campus emergency after two confirmations."""
     if writer.staff_id is None:
         raise forbidden()

@@ -178,3 +178,6 @@ NEX-829 — m52/transfer.py and transfer_models.py handle breakdown changes and 
 NEX-830 — m66/service.py scopes consentLearnerIds. m66/family.py validates adult and guardian decisions. stage6-access.ts supplies all-type demo entitlements.
 NEX-831 — m66/journey*.py (0187_journey_checkpoints) connects JourneyCheckpointsSection, JourneyPlanDialog, JourneyClearanceDialog, JourneyPrintSheet and journeyPending.ts (waiting offline writes) through m66-journey.ts and journey.ts contracts.
 NEX-832 — m66/{groups,group_models,journey_groups,journey_leaders,journey_group_schemas}.py (0188_trip_groups) connects TripGroups, TripGroupDialog, TripLeaderDialog and TripStudentLeader through m66-groups.ts and trip-groups.ts contracts.
+NEX-834 — m66/{movements,movement_checks,missing}.py (0190_trip_movements) connects TripMovements, MovementDialog and MissingLearner; journeyPending.ts adds waiting movements.
+NEX-835 — m66/{travel,travel_view,travel_checkpoints}.py (0191_trip_travel) connects TripTravel, BusTravelDialog, HiredBusDialog and DrivingRuleDialog.
+NEX-836 — m66/{occasions,away,consents}.py (0192_trip_occasions) connects OccasionPicker, OccasionSync and the M17 days-away hint; consents.py decides who has consent.

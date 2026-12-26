@@ -102,7 +102,7 @@ export function TripMovements({
         </p>
       )}
 
-      <MissingLearner journey={jView} movements={view} onNotice={onNotice} />
+      <MissingLearner journey={journey.data} movements={view} onNotice={onNotice} />
 
       {view.movements.length === 0 ? (
         <EmptyState title={t("m66.movements.empty")} />

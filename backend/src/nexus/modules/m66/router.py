@@ -19,6 +19,7 @@ from nexus.modules.m66 import (
     journey_leaders,
     medical,
     movements,
+    occasions,
     service,
     stays_view,
     travel_view,
@@ -37,7 +38,9 @@ from nexus.modules.m66.models import (
     TripVersion,
 )
 from nexus.modules.m66.movement_schemas import TripMovementsViewOut
+from nexus.modules.m66.occasions import TripOccasionPrefillOut, TripOccasionSyncOut
 from nexus.modules.m66.schemas import (
+    LinkedOccasionKind,
     RiskAssessmentOut,
     TripAiDraftOut,
     TripConsentOut,
@@ -226,6 +229,20 @@ async def trip_hired_contacts(
 @router.get("/trips/{row_id}/buses/{bus_id}/driver-sheet")
 async def trip_driver_sheet(auth: Read, row_id: str, bus_id: str) -> TripDriverSheetOut:
     return await travel_view.get_driver_sheet(auth, row_id, bus_id)
+
+
+@router.get("/trips/occasion-prefill")
+async def trip_occasion_prefill(
+    auth: Manage,
+    kind: Annotated[LinkedOccasionKind, Query()],
+    source_id: Annotated[str, Query(alias="sourceId")],
+) -> TripOccasionPrefillOut:
+    return await occasions.prefill_occasion(auth, kind, source_id)
+
+
+@router.get("/trips/{row_id}/occasion-sync")
+async def trip_occasion_sync(auth: Read, row_id: str) -> TripOccasionSyncOut:
+    return await occasions.get_occasion_sync(auth, row_id)
 
 
 @router.get("/trips/{row_id}/buses/{bus_id}/student-leader-list")

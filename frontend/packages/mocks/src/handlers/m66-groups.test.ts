@@ -6,6 +6,7 @@ import { TENANT, USER } from "../fixtures";
 import { TRIP } from "../fixtures/ids-stage6-trips";
 import { server } from "../node";
 import { journeyStore } from "./m66-journey-store";
+import { groupsStore } from "./m66-groups-store";
 
 const tenant = TENANT.riverside;
 const campId = TRIP.rv.camp;
@@ -236,6 +237,10 @@ describe("M66 trip buses, groups, placements and student bus leader handlers", (
       );
       expect(after.checkpoints[0]!.confirmedCount).toBe(1);
     }
+
+    // A bus leaves only with a checked school vehicle or hire.
+    for (const bus of groupsStore().buses)
+      bus.vehicleId = mockDb.vehicles.find((v) => v.tenantId === TENANT.riverside && v.active)!.id;
 
     // Between-counts move lock: refused after departure mark, allowed once stop checkpoint starts.
     const now = new Date(Date.now() - 1000).toISOString();

@@ -12,17 +12,15 @@ from nexus.core.permissions import Authorized
 from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m47.service import conflict, forbidden, not_found
-from nexus.modules.m52.models import RouteStop, TransportTrip
+from nexus.modules.m52.models import RouteStop, TransportTrip, Vehicle
 from nexus.modules.m56.writes import Writer
-from nexus.modules.m66 import groups_view, journey, travel_view
+from nexus.modules.m66 import groups_view, journey, travel_checkpoints, travel_view
 from nexus.modules.m66.group_models import TripBus
-from nexus.modules.m66.journey_models import TripJourneyCheckpoint
 from nexus.modules.m66.models import Trip
 from nexus.modules.m66.travel_models import (
     InstitutionDrivingRule,
     TripBusDriver,
     TripBusPaper,
-    TripBusStop,
     TripHiredBus,
 )
 from nexus.modules.m66.travel_schemas import (
@@ -58,6 +56,10 @@ async def _check_own_driver_available(
     for d in own:
         assert d.staff_profile_id is not None
         by_staff.setdefault(d.staff_profile_id, []).append(d)
+    # Two trips saved at the same moment must not both take one driver.
+    for sid in sorted(by_staff):
+        lock_key = f"m66:driver:{trip.tenant_id}:{sid}"
+        await db.execute(select(func.pg_advisory_xact_lock(func.hashtextextended(lock_key, 0))))
     for sid, periods in by_staff.items():
         periods.sort(key=lambda p: p.starts_at)
         for a, b in pairwise(periods):
@@ -65,9 +67,7 @@ async def _check_own_driver_available(
                 raise conflict()
 
         # 2. Active staff profile across the driving days.
-        profile = await db.scalar(
-            select(RoleProfile).where(RoleProfile.id == sid, RoleProfile.kind == "staff")
-        )
+        profile = await db.scalar(select(RoleProfile).where(RoleProfile.id == sid, RoleProfile.kind == "staff"))
         if profile is None or profile.status != "active":
             raise conflict()
         for p in periods:
@@ -85,6 +85,7 @@ async def _check_own_driver_available(
                 .where(
                     TripBusDriver.staff_profile_id == sid,
                     TripBusDriver.bus_id != bus_id,
+                    TripBusDriver.trip_version == Trip.current_version,
                     Trip.status != "cancelled",
                     TripBusDriver.starts_at < p.ends_at,
                     TripBusDriver.ends_at > p.starts_at,
@@ -171,6 +172,16 @@ async def save_driving_rule(writer: Writer, trip_id: str, body: DrivingRuleIn) -
     return await travel_view.build_travel_view(auth, trip, resource, active_staff)
 
 
+async def _set_vehicle(auth: Authorized, bus: TripBus, vehicle_id: str | None) -> None:
+    if vehicle_id is not None:
+        vehicle = await auth.ctx.db.scalar(select(Vehicle).where(Vehicle.id == vehicle_id))
+        if vehicle is None:
+            raise not_found()
+        if bus.is_hired or not vehicle.active or bus.seats > vehicle.seats:
+            raise conflict()
+    bus.vehicle_id = vehicle_id
+
+
 async def save_bus_travel_plan(
     writer: Writer, trip_id: str, bus_id: str, body: TripBusTravelPlanIn
 ) -> TripTravelViewOut:
@@ -197,59 +208,12 @@ async def save_bus_travel_plan(
     if body.school_phone is not None:
         bus.school_phone = body.school_phone
 
-    await db.execute(delete(TripBusStop).where(TripBusStop.bus_id == bus.id))
+    if "vehicle_id" in body.model_fields_set and body.vehicle_id != bus.vehicle_id:
+        await _set_vehicle(auth, bus, body.vehicle_id)
+
+    await travel_checkpoints.replace_stops(writer, trip, bus.id, body.stops)
     await db.execute(delete(TripBusDriver).where(TripBusDriver.bus_id == bus.id))
     await db.flush()
-
-    max_pos = await db.scalar(
-        select(func.max(TripJourneyCheckpoint.position)).where(
-            TripJourneyCheckpoint.trip_id == trip.id,
-            TripJourneyCheckpoint.trip_version == trip.current_version,
-            TripJourneyCheckpoint.position < 100,
-        )
-    )
-    next_pos = (max_pos + 1) if max_pos is not None else 0
-    now = datetime.now(UTC)
-
-    for i, s in enumerate(body.stops):
-        cp_id: str | None = None
-        if s.create_checkpoint:
-            if next_pos >= 100:
-                raise conflict()
-            cp_id = f"trip-checkpoint-{uuid4()}"
-            label = f"{s.kind.replace('_', ' ').title()}: {s.place}"[:100].strip()
-            db.add(
-                TripJourneyCheckpoint(
-                    id=cp_id,
-                    tenant_id=trip.tenant_id,
-                    trip_id=trip.id,
-                    trip_version=trip.current_version,
-                    position=next_pos,
-                    kind="stop",
-                    name=label,
-                    place=s.place,
-                    planned_at=s.planned_at,
-                    created_by_staff_profile_id=writer.staff_id,
-                    created_at=now,
-                )
-            )
-            next_pos += 1
-        db.add(
-            TripBusStop(
-                id=f"trip-bus-stop-{uuid4()}",
-                tenant_id=trip.tenant_id,
-                trip_id=trip.id,
-                trip_version=trip.current_version,
-                bus_id=bus.id,
-                position=i,
-                kind=s.kind,
-                place=s.place,
-                planned_at=s.planned_at,
-                minutes=s.minutes,
-                checkpoint_id=cp_id,
-            )
-        )
-
     for i, d in enumerate(body.drivers):
         db.add(
             TripBusDriver(
@@ -266,7 +230,7 @@ async def save_bus_travel_plan(
             )
         )
     await db.flush()
-    await writer.audit("tripBusTravel", bus.id, "tripId", "stops", "drivers", "schoolPhone")
+    await writer.audit("tripBusTravel", bus.id, "tripId", "stops", "drivers", "schoolPhone", "vehicleId")
     return await travel_view.build_travel_view(auth, trip, resource, active_staff)
 
 

@@ -202,10 +202,14 @@ def upgrade() -> None:
 
     op.execute("GRANT SELECT, INSERT, UPDATE ON institution_driving_rules TO nexus_app")
     op.execute("GRANT SELECT, INSERT, DELETE ON trip_bus_stops, trip_bus_drivers TO nexus_app")
+    op.execute("GRANT UPDATE (checkpoint_id) ON trip_bus_stops TO nexus_app")
+    # A long-journey stop is placed between existing count points, so later points move one place on.
+    op.execute("GRANT UPDATE (position) ON trip_journey_checkpoints TO nexus_app")
     op.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON trip_hired_buses, trip_bus_papers TO nexus_app")
 
 
 def downgrade() -> None:
+    op.execute("REVOKE UPDATE (position) ON trip_journey_checkpoints FROM nexus_app")
     op.drop_table("trip_bus_papers")
     op.drop_table("trip_hired_buses")
     op.drop_table("trip_bus_drivers")

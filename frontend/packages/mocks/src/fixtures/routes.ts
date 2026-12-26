@@ -138,6 +138,7 @@ import { m66GroupsHandlers } from "../handlers/m66-groups";
 import { m66StaysHandlers } from "../handlers/m66-stays";
 import { m66MovementsHandlers } from "../handlers/m66-movements";
 import { m66TravelHandlers } from "../handlers/m66-travel";
+import { m66OccasionsHandlers } from "../handlers/m66-occasions";
 import { m66JourneyHandlers } from "../handlers/m66-journey";
 import { m66Handlers } from "../handlers/m66";
 import { storageHandlers as m66StorageHandlers } from "../handlers/m66-file-store";
@@ -238,6 +239,7 @@ const MODULE_HANDLERS = {
     ...m66StaysHandlers,
     ...m66MovementsHandlers,
     ...m66TravelHandlers,
+    ...m66OccasionsHandlers,
     ...m66JourneyHandlers,
     ...m66Handlers,
   ],

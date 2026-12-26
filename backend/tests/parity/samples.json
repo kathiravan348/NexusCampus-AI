@@ -307597,6 +307597,1650 @@
       ]
     },
     {
+      "contract": "TripOccasionPrefill",
+      "samples": [
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": null,
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": 12345,
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": null,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": 12345,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": null,
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": 12345,
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": null,
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": 12345,
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": null,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": "yes",
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": null,
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": 12345,
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": null,
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": 12345,
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": null,
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": 12345,
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": null,
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": 12345,
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": null,
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": 12345,
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": null,
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": "not-a-list",
+            "learners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "published",
+            "sourceCancelled": false,
+            "campusId": "cmp-sample",
+            "suggestedTitle": "Science Fair",
+            "suggestedDestination": "City Hall",
+            "suggestedDepartsAt": "2026-12-20T09:00:00Z",
+            "suggestedReturnsAt": "2026-12-20T15:00:00Z",
+            "learnerIds": [
+              "lrn-sample"
+            ],
+            "learners": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "TripOccasionSync",
+      "samples": [
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true,
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": null,
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": 12345,
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": null,
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": 12345,
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": null,
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": 12345,
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": null,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": "yes",
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": null,
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": 12345,
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": null,
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": 12345,
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": null,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": "yes",
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": null,
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": "not-a-list",
+            "removedLearners": [],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": null,
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": "not-a-list",
+            "canApply": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": []
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "occasionKind": "event",
+            "sourceRefId": "evt-sample",
+            "sourceAvailable": true,
+            "sourceTitle": "Science Fair",
+            "sourceStatus": "cancelled",
+            "sourceCancelled": true,
+            "addedLearners": [
+              {
+                "learnerId": "lrn-sample",
+                "name": "Mia"
+              }
+            ],
+            "removedLearners": [],
+            "canApply": "yes"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "DayAway",
+      "samples": [
+        {
+          "sample": {
+            "learnerId": "lrn-sample",
+            "suggestedStatus": "excused"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "learnerId": "lrn-sample",
+            "suggestedStatus": "excused",
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "suggestedStatus": "excused"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "learnerId": null,
+            "suggestedStatus": "excused"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "learnerId": 12345,
+            "suggestedStatus": "excused"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "learnerId": "lrn-sample"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "learnerId": "lrn-sample",
+            "suggestedStatus": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "learnerId": "lrn-sample",
+            "suggestedStatus": 12345
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "StudentBusList",
       "samples": [
         {

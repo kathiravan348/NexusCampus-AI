@@ -77,23 +77,24 @@ def _compute_breaches(
     if rule is None:
         return []
     bus_labels = {b.id: b.label for b in buses}
+    # Own staff are followed across every bus of the trip; a hired driver has no identity beyond the bus.
     grouped: dict[tuple[str, str], list[TripBusDriver]] = {}
     for d in drivers:
-        key = (d.bus_id, d.staff_profile_id if d.staff_profile_id else f"hired:{d.role}")
+        key = ("", d.staff_profile_id) if d.staff_profile_id else (d.bus_id, f"hired:{d.role}")
         grouped.setdefault(key, []).append(d)
 
     breaches: list[DrivingBreachOut] = []
-    for (bus_id, driver_key), periods in grouped.items():
+    for (_, driver_key), periods in grouped.items():
         periods.sort(key=lambda r: (r.starts_at, r.id))
-        label = (
-            staff_names.get(driver_key, driver_key)
-            if not driver_key.startswith("hired:")
-            else driver_key.replace("hired:", "Hired ")
-        )
+        # A hired driver's name is sealed: the screen says "hired driver" in the reader's language.
+        label = None if driver_key.startswith("hired:") else staff_names.get(driver_key, driver_key)
+        role = cast(DriverRole, periods[0].role)
         stretch = 0
         prev_end: datetime | None = None
         daily: dict[date, int] = {}
+        day_bus: dict[date, str] = {}
         for p in periods:
+            bus_id = p.bus_id
             dur = int((p.ends_at - p.starts_at).total_seconds() // 60)
             if prev_end is not None:
                 gap = int((p.starts_at - prev_end).total_seconds() // 60)
@@ -104,6 +105,7 @@ def _compute_breaches(
                             bus_label=bus_labels.get(bus_id, bus_id),
                             kind="break_too_short",
                             driver_label=label,
+                            driver_role=role,
                             actual_minutes=gap,
                             limit_minutes=rule.min_break_minutes,
                             source=rule.source,
@@ -123,6 +125,7 @@ def _compute_breaches(
                         bus_label=bus_labels.get(bus_id, bus_id),
                         kind="stretch_too_long",
                         driver_label=label,
+                        driver_role=role,
                         actual_minutes=stretch,
                         limit_minutes=rule.max_drive_minutes,
                         source=rule.source,
@@ -137,8 +140,10 @@ def _compute_breaches(
                 seg_end = min(end, next_day)
                 mins = int((seg_end - cur).total_seconds() // 60)
                 daily[cur.date()] = daily.get(cur.date(), 0) + mins
+                day_bus[cur.date()] = bus_id
                 cur = seg_end
-        for _, day_mins in sorted(daily.items()):
+        for day, day_mins in sorted(daily.items()):
+            bus_id = day_bus[day]
             if day_mins > rule.max_daily_drive_minutes:
                 breaches.append(
                     DrivingBreachOut(
@@ -146,6 +151,7 @@ def _compute_breaches(
                         bus_label=bus_labels.get(bus_id, bus_id),
                         kind="daily_limit_exceeded",
                         driver_label=label,
+                        driver_role=role,
                         actual_minutes=day_mins,
                         limit_minutes=rule.max_daily_drive_minutes,
                         source=rule.source,
@@ -175,11 +181,12 @@ def _bus_readiness(
             and vehicle.fitness_certificate_expires_on >= return_date
         )
         return valid, valid, [], []
-    return True, None, [], []
+    # Neither a school vehicle nor a hired bus is named, so nothing about it has been checked.
+    return False, None, [], []
 
 
 async def buses_ready_for_departure(auth: Authorized, trip: Trip) -> bool:
-    """True iff every hired bus has vehicle/contact/5 valid papers and every own bus has valid fitness."""
+    """True iff each bus is a hired one with contact and 5 valid papers, or an own vehicle with valid fitness."""
     db = auth.ctx.db
     tv = (trip.id, trip.current_version)
     buses = list(
@@ -191,9 +198,7 @@ async def buses_ready_for_departure(auth: Authorized, trip: Trip) -> bool:
         return True
     _, _, return_date = await trip_school_context(auth, trip)
     v_ids = [b.vehicle_id for b in buses if b.vehicle_id is not None]
-    vehicles = (
-        {v.id: v for v in await db.scalars(select(Vehicle).where(Vehicle.id.in_(v_ids)))} if v_ids else {}
-    )
+    vehicles = {v.id: v for v in await db.scalars(select(Vehicle).where(Vehicle.id.in_(v_ids)))} if v_ids else {}
     hired_map = {
         h.bus_id: h
         for h in await db.scalars(
@@ -244,22 +249,14 @@ async def build_travel_view(
         )
     )
     hired_rows = list(
-        await db.scalars(
-            select(TripHiredBus).where(TripHiredBus.trip_id == tv[0], TripHiredBus.trip_version == tv[1])
-        )
+        await db.scalars(select(TripHiredBus).where(TripHiredBus.trip_id == tv[0], TripHiredBus.trip_version == tv[1]))
     )
     paper_rows = list(
-        await db.scalars(
-            select(TripBusPaper).where(TripBusPaper.trip_id == tv[0], TripBusPaper.trip_version == tv[1])
-        )
+        await db.scalars(select(TripBusPaper).where(TripBusPaper.trip_id == tv[0], TripBusPaper.trip_version == tv[1]))
     )
-    rule = await db.scalar(
-        select(InstitutionDrivingRule).where(InstitutionDrivingRule.institution_id == school.id)
-    )
+    rule = await db.scalar(select(InstitutionDrivingRule).where(InstitutionDrivingRule.institution_id == school.id))
     v_ids = [b.vehicle_id for b in buses if b.vehicle_id is not None]
-    vehicles = (
-        {v.id: v for v in await db.scalars(select(Vehicle).where(Vehicle.id.in_(v_ids)))} if v_ids else {}
-    )
+    vehicles = {v.id: v for v in await db.scalars(select(Vehicle).where(Vehicle.id.in_(v_ids)))} if v_ids else {}
     actor_ids = (
         {d.staff_profile_id for d in drivers if d.staff_profile_id}
         | {p.checked_by_staff_profile_id for p in paper_rows}
@@ -278,9 +275,7 @@ async def build_travel_view(
         papers_by_bus.setdefault(p.bus_id, []).append(p)
 
     breaches = _compute_breaches(rule, buses, drivers, s_names, tz)
-    rule_status: DrivingRuleStatus = (
-        "unconfigured" if rule is None else "breaches_found" if breaches else "within_rule"
-    )
+    rule_status: DrivingRuleStatus = "unconfigured" if rule is None else "breaches_found" if breaches else "within_rule"
     can_manage, _ = await groups_view.can_manage_groups(auth, trip)
     can_edit_rule = auth.grants.allows(service.MANAGE, resource) and active_staff is not None
 

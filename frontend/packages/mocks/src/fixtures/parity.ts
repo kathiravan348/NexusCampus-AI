@@ -1516,6 +1516,54 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
     ],
   ],
   [
+    "TripOccasionPrefill",
+    C.TripOccasionPrefillSchema,
+    [
+      {
+        occasionKind: "event",
+        sourceRefId: "evt-sample",
+        sourceTitle: "Science Fair",
+        sourceStatus: "published",
+        sourceCancelled: false,
+        campusId: "cmp-sample",
+        suggestedTitle: "Science Fair",
+        suggestedDestination: "City Hall",
+        suggestedDepartsAt: "2026-12-20T09:00:00Z",
+        suggestedReturnsAt: "2026-12-20T15:00:00Z",
+        learnerIds: ["lrn-sample"],
+        learners: [{ learnerId: "lrn-sample", name: "Mia" }],
+      },
+    ],
+  ],
+  [
+    "TripOccasionSync",
+    C.TripOccasionSyncSchema,
+    [
+      {
+        tripId: "trip-sample",
+        occasionKind: "event",
+        sourceRefId: "evt-sample",
+        sourceAvailable: true,
+        sourceTitle: "Science Fair",
+        sourceStatus: "cancelled",
+        sourceCancelled: true,
+        addedLearners: [{ learnerId: "lrn-sample", name: "Mia" }],
+        removedLearners: [],
+        canApply: true,
+      },
+    ],
+  ],
+  [
+    "DayAway",
+    C.DayAwaySchema,
+    [
+      {
+        learnerId: "lrn-sample",
+        suggestedStatus: "excused",
+      },
+    ],
+  ],
+  [
     "StudentBusList",
     C.StudentBusListSchema,
     [

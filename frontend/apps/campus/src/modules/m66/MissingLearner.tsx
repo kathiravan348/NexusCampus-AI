@@ -57,9 +57,12 @@ export function MissingLearner({
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [error, setError] = useState<MessageKey | null>(null);
   const [foundTarget, setFoundTarget] = useState<string | null>(null);
-  const [foundCp, setFoundCp] = useState(journey.checkpoints[0]?.id ?? "");
+  const [foundCp, setFoundCp] = useState("");
   const [escalateTarget, setEscalateTarget] = useState<string | null>(null);
   const [secondConfirm, setSecondConfirm] = useState(false);
+
+  // A learner is found at a point of the day; night checks still give a case its place name.
+  const dayPoints = journey.checkpoints.filter((cp) => !cp.kind.endsWith("_check"));
 
   const cases: readonly DisplayMissingCase[] = useMemo(() => {
     const list: DisplayMissingCase[] = movements.missingCases.map((c) => ({
@@ -95,7 +98,11 @@ export function MissingLearner({
       let lastAt: string | null = null;
       for (const c of journey.checkpoints) {
         const st = c.people.find((p) => p.kind === mark.personKind && p.refId === mark.personRefId);
-        if (st?.status === "present" && st.recordedAt) {
+        if (
+          st?.status === "present" &&
+          st.recordedAt &&
+          (lastAt === null || Date.parse(st.recordedAt) > Date.parse(lastAt))
+        ) {
           lastCpName = c.name;
           lastAt = st.recordedAt;
         }
@@ -288,7 +295,7 @@ export function MissingLearner({
                     size="sm"
                     className="min-h-11"
                     onClick={() => {
-                      setFoundCp(journey.checkpoints[0]?.id ?? "");
+                      setFoundCp(dayPoints[0]?.id ?? "");
                       setFoundTarget(c.id);
                     }}
                   >
@@ -363,7 +370,7 @@ export function MissingLearner({
           <p className="text-body-sm text-text-secondary">{t("m66.missing.closeFoundHint")}</p>
           <Select
             label={t("m66.movements.pointLabel")}
-            options={journey.checkpoints.map((cp) => ({ value: cp.id, label: cp.name }))}
+            options={dayPoints.map((cp) => ({ value: cp.id, label: cp.name }))}
             value={foundCp}
             className="min-h-11"
             onChange={(e) => setFoundCp(e.target.value)}
