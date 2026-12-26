@@ -1272,6 +1272,11 @@
   {
     "module": "M52",
     "method": "GET",
+    "path": "/module-figures/{moduleId}"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
     "path": "/position-phones"
   },
   {

@@ -37,6 +37,14 @@ class Series:
 
 
 @dataclass(frozen=True)
+class Dashboard:
+    """What the page of one module shows first; the figures check their own rights."""
+
+    figures: tuple[Figure, ...]
+    series: tuple[Series, ...] = ()
+
+
+@dataclass(frozen=True)
 class Home:
     code: str
     #: Whether this home is for this person; the figures check their own rights.

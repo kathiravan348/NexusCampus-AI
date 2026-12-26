@@ -212,3 +212,5 @@ NEX-857 — M28 children.py answers `/me/children`: what waits and the first fig
 NEX-858 — M74 sources.py keeps every report source to the places of its right through `row_place`; a new source needs a line in `QUERIES`, `ROWS_AT` and first_year/test_report_places.py. m17/latest.py (latest-marks.ts in mocks) holds the rule that only the last attendance mark counts.
 
 NEX-859 — contracts/bi-view.ts holds the rules for looking at a report (periods, days before, the fields that name a line); m74/engine.py (`View`, `rows_behind`) and mocks report-engine.ts, m74-analysis.ts follow them. Campus m74: RunReport (choices), ResultTable (table, chart, comparison), ReportRows (rows behind a number).
+
+NEX-860 — m28/module_figures.py holds the dashboards of the modules (D343); module_core.py has the core ones, and a new module adds its `Dashboard` there or in a file of its own. Mocks: module-figures-core.ts, listed in figures.ts. Campus: `ModuleFigures` under the header of the module's first page; FigureTrends is shared with the home.

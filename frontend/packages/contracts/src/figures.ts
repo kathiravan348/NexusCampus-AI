@@ -27,6 +27,16 @@ export const HomeFigureCodeSchema = z.enum([
   "childrenCollected",
   "childAttendance",
   "feesOpen",
+  "enquiriesOpen",
+  "offersOpen",
+  "learnersEnrolled",
+  "learnersNew",
+  "learnersNoClass",
+  "registersOpen",
+  "assessmentsDue",
+  "marksWaiting",
+  "papersSoon",
+  "papersNoSeats",
 ]);
 export type HomeFigureCode = z.infer<typeof HomeFigureCodeSchema>;
 
@@ -86,3 +96,12 @@ export const HomeFiguresSchema = z.strictObject({
   generatedAt: UtcDateTimeSchema,
 });
 export type HomeFigures = z.infer<typeof HomeFiguresSchema>;
+
+/** The dashboard of one module (NEX-860, D343); empty when the person has none there. */
+export const ModuleFiguresSchema = z.strictObject({
+  moduleId: ModuleIdSchema,
+  figures: z.array(HomeFigureSchema).max(8),
+  series: z.array(FigureSeriesSchema).max(4),
+  generatedAt: UtcDateTimeSchema,
+});
+export type ModuleFigures = z.infer<typeof ModuleFiguresSchema>;

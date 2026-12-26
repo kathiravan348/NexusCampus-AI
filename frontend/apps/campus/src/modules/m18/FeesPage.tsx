@@ -10,6 +10,7 @@ import {
 import { Button, EmptyState, Skeleton, Tabs, type TabItem } from "@nexus/ui-core";
 import { Plus, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { LastSynced } from "../../app/LastSynced";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
@@ -130,6 +131,7 @@ export function FeesPage() {
           )}
         </div>
       </header>
+      <ModuleFigures moduleId="M18" />
 
       {recordPayment.replayFailed && (
         <p

@@ -1,6 +1,7 @@
 import { getDirection, useText } from "@nexus/i18n";
 import { useHallTickets, useMe } from "@nexus/services";
 import { Tabs, type TabItem } from "@nexus/ui-core";
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { LastSynced } from "../../app/LastSynced";
 import { useRuntime } from "../../app/TenantRuntime";
 import { Forbidden } from "../../pages/Forbidden";
@@ -47,6 +48,7 @@ export function ExamsPage() {
         <p className="text-body text-text-secondary">{t("m21.page.intro")}</p>
         <LastSynced updatedAt={tickets.dataUpdatedAt} />
       </header>
+      <ModuleFigures moduleId="M21" />
       <div className="[&_[role=tablist]]:h-auto [&_[role=tablist]]:max-w-full [&_[role=tablist]]:flex-wrap [&_[role=tab]]:min-h-11 [&_[role=tab]]:whitespace-normal">
         <Tabs
           key={String(staff)}

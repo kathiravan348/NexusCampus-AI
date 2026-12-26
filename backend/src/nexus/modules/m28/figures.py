@@ -3,6 +3,7 @@
 A home is one block of figures. A leader gets the leader home; other staff get every home that fits their work.
 """
 
+from collections.abc import Container, Sequence
 from datetime import datetime
 from typing import Any
 
@@ -14,36 +15,42 @@ from nexus.modules.m28.home_office import ACCOUNTS
 from nexus.modules.m28.home_parts import Figure, Series
 from nexus.modules.m28.home_teacher import TEACHER
 from nexus.modules.m28.schemas import FigureSeriesOut, FiguresOut
-from nexus.modules.m28.viewer import viewer_of
+from nexus.modules.m28.viewer import Viewer, viewer_of
 
 HOMES = (LEADER, TEACHER, ACCOUNTS, TRANSPORT, GATE)
 
 
-async def role_figures(auth: Authorized, now: datetime | None = None) -> FiguresOut:
-    v = await viewer_of(auth, now)
-    on = await enabled_modules(auth.ctx.db, auth.ctx.tenant.tenant_id)
+async def block(v: Viewer, on: Container[str], figures: Sequence[Figure], series: Sequence[Series]) -> dict[str, Any]:
+    """The figures and series that this person may open, of the modules in `on`."""
 
     def open_(source: Figure | Series) -> bool:
-        return source.module in on and auth.grants.has(source.right)
+        return source.module in on and v.auth.grants.has(source.right)
 
     def shape(source: Figure | Series) -> dict[str, Any]:
         currency = v.currency if source.unit == "minor_units" else None
         return {"code": source.code, "module_id": source.module, "unit": source.unit, "currency": currency}
 
+    shown = []
+    for source in filter(open_, figures):
+        found = await source.find(v, source.right)
+        if found is not None:
+            shown.append(shape(source) | {"href": source.href} | vars(found))
+    lines = []
+    for line in filter(open_, series):
+        points = [{"on": day, "value": value} for day, value in await line.find(v, line.right)]
+        if points:
+            lines.append(FigureSeriesOut.model_validate(shape(line) | {"points": points}))
+    return {"figures": shown, "series": lines}
+
+
+async def role_figures(auth: Authorized, now: datetime | None = None) -> FiguresOut:
+    v = await viewer_of(auth, now)
+    on = await enabled_modules(auth.ctx.db, auth.ctx.tenant.tenant_id)
     homes = []
     for home in HOMES if v.staff_ids or v.leader else ():
         if not await home.fits(v):
             continue
-        figures = []
-        for source in filter(open_, home.figures):
-            found = await source.find(v, source.right)
-            if found is not None:
-                figures.append(shape(source) | {"href": source.href} | vars(found))
-        series = []
-        for line in filter(open_, home.series):
-            points = [{"on": day, "value": value} for day, value in await line.find(v, line.right)]
-            if points:
-                series.append(FigureSeriesOut.model_validate(shape(line) | {"points": points}))
-        if figures:
-            homes.append({"home": home.code, "figures": figures, "series": series})
+        found = await block(v, on, home.figures, home.series)
+        if found["figures"]:
+            homes.append({"home": home.code} | found)
     return FiguresOut.model_validate({"homes": homes, "generated_at": v.now})

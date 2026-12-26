@@ -34,8 +34,15 @@ export function useAmount() {
   };
 }
 
-/** Figure cards that open the page behind each number. */
-export function FigureList({ figures }: { readonly figures: readonly HomeFigure[] }) {
+/** Figure cards; on another page each opens the page behind its number. */
+export function FigureList({
+  figures,
+  linked = true,
+}: {
+  readonly figures: readonly HomeFigure[];
+  /** False on the page the figures lead to. */
+  readonly linked?: boolean;
+}) {
   const t = useText();
   const { locale } = useRuntime();
   const shown = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
@@ -57,18 +64,27 @@ export function FigureList({ figures }: { readonly figures: readonly HomeFigure[
   }
 
   return (
-    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <ul
+      className={`grid gap-4 sm:grid-cols-2 xl:grid-cols-4 ${
+        // Amounts of money need the whole width of a phone; the work of the page starts sooner without them.
+        linked || figures.some(({ currency }) => currency !== null) ? "grid-cols-1" : "grid-cols-2"
+      }`}
+    >
       {figures.map((figure) => (
         <li key={figure.code} className="min-w-0">
           <FigureCard
             headingAs="h3"
             label={
-              <PageLink
-                to={figure.href}
-                className="rounded-md text-brand-primary-text underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
-              >
-                {t(`m28.figures.name.${figure.code}`)}
-              </PageLink>
+              linked ? (
+                <PageLink
+                  to={figure.href}
+                  className="rounded-md text-brand-primary-text underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                >
+                  {t(`m28.figures.name.${figure.code}`)}
+                </PageLink>
+              ) : (
+                t(`m28.figures.name.${figure.code}`)
+              )
             }
             value={amount(figure.value, figure)}
             change={change(figure)}

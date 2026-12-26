@@ -3,6 +3,7 @@ import { useAiSettings, useEntitlements, useMe, useEnquiries } from "@nexus/serv
 import { Button, EmptyState, Skeleton, Tabs } from "@nexus/ui-core";
 import { Sparkles } from "lucide-react";
 import { useState } from "react";
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { LastSynced } from "../../app/LastSynced";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
@@ -70,6 +71,7 @@ export function AdmissionsPage() {
           </Button>
         )}
       </header>
+      <ModuleFigures moduleId="M12" />
 
       <Tabs
         ariaLabel={t("m12.page.tabsLabel")}

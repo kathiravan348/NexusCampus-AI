@@ -34,14 +34,16 @@ async def _fees_week(v: Viewer, right: str) -> Found:
     return Found(int(await v.auth.ctx.db.scalar(due) or 0))
 
 
+FEES_TODAY = Figure("feesToday", "M18", FEES_READ, "minor_units", "/fees", _fees_today)
+FEES_WEEK = Figure("feesWeek", "M18", FEES_READ, "minor_units", "/fees", _fees_week)
 ACCOUNTS = Home(
     "accounts",
     _fits,
     (
-        Figure("feesToday", "M18", FEES_READ, "minor_units", "/fees", _fees_today),
+        FEES_TODAY,
         FEES_MONTH,
         FEES_OVERDUE,
-        Figure("feesWeek", "M18", FEES_READ, "minor_units", "/fees", _fees_week),
+        FEES_WEEK,
     ),
     (FEES_MONTHS,),
 )

@@ -10975,6 +10975,54 @@
     "message": "Fees still to pay",
     "description": "Label of the amount one learner's family still owes."
   },
+  "m28.figures.module": {
+    "message": "At a glance",
+    "description": "Heading of the figures at the top of a module's page."
+  },
+  "m28.figures.overTime": {
+    "message": "Show over time",
+    "description": "Opens the charts under the figures of a module."
+  },
+  "m28.figures.name.enquiriesOpen": {
+    "message": "Open enquiries",
+    "description": "Figure: enquiries that did not become an application and are not lost."
+  },
+  "m28.figures.name.offersOpen": {
+    "message": "Offers without an answer",
+    "description": "Figure: admission offers the family has not answered yet."
+  },
+  "m28.figures.name.learnersEnrolled": {
+    "message": "Learners",
+    "description": "Figure: learners who are enrolled or on leave."
+  },
+  "m28.figures.name.learnersNew": {
+    "message": "New this month",
+    "description": "Figure: learners who joined this month."
+  },
+  "m28.figures.name.learnersNoClass": {
+    "message": "Without a class",
+    "description": "Figure: learners who are in no class now."
+  },
+  "m28.figures.name.registersOpen": {
+    "message": "Registers still open, last 14 days",
+    "description": "Figure: attendance registers that were not handed in."
+  },
+  "m28.figures.name.assessmentsDue": {
+    "message": "Assessments in the next 7 days",
+    "description": "Figure: assessments due soon."
+  },
+  "m28.figures.name.marksWaiting": {
+    "message": "Past assessments not closed",
+    "description": "Figure: assessments whose day has passed and that are still open or being marked."
+  },
+  "m28.figures.name.papersSoon": {
+    "message": "Exam papers in the next 14 days",
+    "description": "Figure: exam papers that are held soon."
+  },
+  "m28.figures.name.papersNoSeats": {
+    "message": "Of these, without seats",
+    "description": "Figure: exam papers held soon for which no seat is given yet."
+  },
   "m28.figures.series.ownAttendanceDays": {
     "message": "Attendance of your classes on the last school days",
     "description": "Title of the attendance trend of the teacher's own classes."

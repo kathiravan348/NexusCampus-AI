@@ -53,3 +53,26 @@ def test_only_leaders_get_the_leader_home(client: TestClient, kc: FakeKeycloak, 
     finally:
         with homes.begin() as conn:
             conn.execute(text(switch), {"e": row.enabled, "s": row.source})
+
+
+def test_module_figures_are_for_staff_and_modules_that_are_on(
+    client: TestClient, kc: FakeKeycloak, homes: Engine
+) -> None:
+    guardian(client, kc, homes)
+    nothing = client.get("/api/v1/module-figures/M18").json()
+    assert (nothing["moduleId"], nothing["figures"], nothing["series"]) == ("M18", [], [])
+    sign_in(client, kc)
+    fees = client.get("/api/v1/module-figures/M18").json()
+    home = home_of(client, "leader")
+    assert next(row for row in fees["figures"] if row["code"] == "feesOverdue") == home["feesOverdue"]
+    switch = "UPDATE entitlements SET enabled = :e, source = :s WHERE tenant_id = 'ten-ls' AND module_id = 'M18'"
+    with homes.begin() as conn:
+        row = conn.execute(
+            text("SELECT enabled, source FROM entitlements WHERE tenant_id = 'ten-ls' AND module_id = 'M18'")
+        ).one()
+        conn.execute(text(switch), {"e": False, "s": "plan"})
+    try:
+        assert client.get("/api/v1/module-figures/M18").json()["figures"] == []
+    finally:
+        with homes.begin() as conn:
+            conn.execute(text(switch), {"e": row.enabled, "s": row.source})

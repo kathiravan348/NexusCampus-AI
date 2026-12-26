@@ -3,6 +3,7 @@ import {
   ChildrenHomeSchema,
   HomeFiguresSchema,
   KpiSchema,
+  ModuleFiguresSchema,
   RoleHomeSchema,
 } from "@nexus/contracts";
 import { queryKeys } from "../keys";
@@ -27,6 +28,14 @@ export function useAttention() {
 export function useHomeFigures() {
   return useScopedQuery(queryKeys.m28.figures, (c, signal) =>
     c.get("/me/figures", HomeFiguresSchema, undefined, { signal }),
+  );
+}
+
+/** The dashboard of one module: sums and shares only. */
+export function useModuleFigures(moduleId: string) {
+  return useScopedQuery(
+    (scope) => queryKeys.m28.moduleFigures(scope, moduleId),
+    (c, signal) => c.get(`/module-figures/${moduleId}`, ModuleFiguresSchema, undefined, { signal }),
   );
 }
 

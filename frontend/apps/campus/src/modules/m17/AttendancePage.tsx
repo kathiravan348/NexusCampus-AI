@@ -8,6 +8,7 @@ import {
 } from "@nexus/services";
 import { EmptyState, Select } from "@nexus/ui-core";
 import { useSearchParams } from "react-router";
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { LastSynced } from "../../app/LastSynced";
 import { Forbidden } from "../../pages/Forbidden";
 import { AttendancePapers } from "./AttendancePapers";
@@ -44,6 +45,7 @@ export function AttendancePage() {
         <p className="text-body text-text-secondary">{t("m17.page.intro")}</p>
         <LastSynced updatedAt={sessions.dataUpdatedAt} />
       </header>
+      <ModuleFigures moduleId="M17" />
       {failed ? (
         <EmptyState tone="error" title={t("common.error")} />
       ) : !groups.data || !sessions.data || !me.data ? (
