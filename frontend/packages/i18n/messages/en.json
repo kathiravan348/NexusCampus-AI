@@ -41715,6 +41715,74 @@
     "message": "No",
     "description": "A false value in a report."
   },
+  "m74.view.by": {
+    "message": "Put dates together",
+    "description": "Choice of how the dates of a report are put together."
+  },
+  "m74.view.day": {
+    "message": "Each day",
+    "description": "Choice: one line for each day."
+  },
+  "m74.view.week": {
+    "message": "Each week",
+    "description": "Choice: one line for each week."
+  },
+  "m74.view.month": {
+    "message": "Each month",
+    "description": "Choice: one line for each month."
+  },
+  "m74.view.compare": {
+    "message": "Compare with the days before",
+    "description": "Checkbox that shows the figures of the same number of days just before."
+  },
+  "m74.view.compared": {
+    "message": "Before: {from} to {to}, the same number of days.",
+    "description": "Says which days the figures are compared with."
+  },
+  "m74.view.before": {
+    "message": "{field}, before",
+    "description": "Column with the figure of the days before."
+  },
+  "m74.view.change": {
+    "message": "{field}, change",
+    "description": "Column with the difference from the days before."
+  },
+  "m74.view.weekOf": {
+    "message": "Week from {date}",
+    "description": "Name of a week in a report, by its first day."
+  },
+  "m74.view.incomplete": {
+    "message": "Not complete",
+    "description": "Mark on a period that is not over or only partly in the report."
+  },
+  "m74.view.unfinished": {
+    "message": "This report runs up to today or later, so its last figures can still change.",
+    "description": "Note under a report whose days are not over."
+  },
+  "m74.view.tooLong": {
+    "message": "There are too many lines to compare. Add a filter and try again.",
+    "description": "Shown when a comparison would miss lines."
+  },
+  "m74.rows.open": {
+    "message": "{value}: open the rows behind it",
+    "description": "Name of the button on a number in a report."
+  },
+  "m74.rows.hint": {
+    "message": "Choose a number to see the rows behind it.",
+    "description": "Hint above a report."
+  },
+  "m74.rows.title": {
+    "message": "Rows behind {line}",
+    "description": "Heading of the rows that one line of a report was made of."
+  },
+  "m74.rows.all": {
+    "message": "all",
+    "description": "Stands for the whole report where it has a single line."
+  },
+  "m74.rows.close": {
+    "message": "Close the rows",
+    "description": "Button that closes the rows behind a number."
+  },
   "m74.runStatus.queued": {
     "message": "Waiting",
     "description": "Status of a run."

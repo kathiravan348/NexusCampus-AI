@@ -4852,6 +4852,10 @@
     "valid": true
   },
   {
+    "text": "Before: {from} to {to}, the same number of days.",
+    "valid": true
+  },
+  {
     "text": "Beginner",
     "valid": true
   },
@@ -6568,6 +6572,10 @@
     "valid": true
   },
   {
+    "text": "Choose a number to see the rows behind it.",
+    "valid": true
+  },
+  {
     "text": "Choose a pack",
     "valid": true
   },
@@ -7276,6 +7284,10 @@
     "valid": true
   },
   {
+    "text": "Close the rows",
+    "valid": true
+  },
+  {
     "text": "Close this doubt? No more answers can be added.",
     "valid": true
   },
@@ -7525,6 +7537,10 @@
   },
   {
     "text": "Compare seven days of scans with submitted daily rolls. This does not change attendance or pay.",
+    "valid": true
+  },
+  {
+    "text": "Compare with the days before",
     "valid": true
   },
   {
@@ -10168,6 +10184,10 @@
     "valid": true
   },
   {
+    "text": "Each day",
+    "valid": true
+  },
+  {
     "text": "Each due date must be later than the one before.",
     "valid": true
   },
@@ -10184,11 +10204,19 @@
     "valid": true
   },
   {
+    "text": "Each month",
+    "valid": true
+  },
+  {
     "text": "Each person is sent the report as their own rights show it. Somebody who may not open the report is sent nothing.",
     "valid": true
   },
   {
     "text": "Each row becomes one open invoice with its old number. Enter what is still owed, for example 150050 for 1,500.50.",
+    "valid": true
+  },
+  {
+    "text": "Each week",
     "valid": true
   },
   {
@@ -20304,6 +20332,10 @@
     "valid": true
   },
   {
+    "text": "Not complete",
+    "valid": true
+  },
+  {
     "text": "Not decided",
     "valid": true
   },
@@ -23600,6 +23632,10 @@
     "valid": true
   },
   {
+    "text": "Put dates together",
+    "valid": true
+  },
+  {
     "text": "Put on hold",
     "valid": true
   },
@@ -26237,6 +26273,10 @@
   },
   {
     "text": "Row {row}",
+    "valid": true
+  },
+  {
+    "text": "Rows behind {line}",
     "valid": true
   },
   {
@@ -30608,6 +30648,10 @@
     "valid": true
   },
   {
+    "text": "There are too many lines to compare. Add a filter and try again.",
+    "valid": true
+  },
+  {
     "text": "There is a problem we have no text for yet.",
     "valid": true
   },
@@ -31261,6 +31305,10 @@
   },
   {
     "text": "This report is shared: it changes for everyone who uses it.",
+    "valid": true
+  },
+  {
+    "text": "This report runs up to today or later, so its last figures can still change.",
     "valid": true
   },
   {
@@ -33668,6 +33716,10 @@
     "valid": true
   },
   {
+    "text": "Week from {date}",
+    "valid": true
+  },
+  {
     "text": "Week returned",
     "valid": true
   },
@@ -34677,6 +34729,10 @@
   },
   {
     "text": "a family member",
+    "valid": true
+  },
+  {
+    "text": "all",
     "valid": true
   },
   {
@@ -36844,6 +36900,10 @@
     "valid": true
   },
   {
+    "text": "{date} முதல் வாரம்",
+    "valid": true
+  },
+  {
     "text": "{date} வரை ஆதரவு",
     "valid": true
   },
@@ -37144,11 +37204,27 @@
     "valid": true
   },
   {
+    "text": "{field}, before",
+    "valid": true
+  },
+  {
+    "text": "{field}, change",
+    "valid": true
+  },
+  {
     "text": "{field}, highest or latest first",
     "valid": true
   },
   {
     "text": "{field}, lowest or earliest first",
+    "valid": true
+  },
+  {
+    "text": "{field}, पहले",
+    "valid": true
+  },
+  {
+    "text": "{field}, बदलाव",
     "valid": true
   },
   {
@@ -37165,6 +37241,14 @@
   },
   {
     "text": "{field}, குறைந்தது அல்லது முந்தையது முதலில்",
+    "valid": true
+  },
+  {
+    "text": "{field}, மாற்றம்",
+    "valid": true
+  },
+  {
+    "text": "{field}, முன்பு",
     "valid": true
   },
   {
@@ -37545,6 +37629,14 @@
   },
   {
     "text": "{limit} இல் {used}",
+    "valid": true
+  },
+  {
+    "text": "{line} के पीछे की पंक्तियाँ",
+    "valid": true
+  },
+  {
+    "text": "{line} பின்னுள்ள வரிகள்",
     "valid": true
   },
   {
@@ -39377,6 +39469,18 @@
   },
   {
     "text": "{value}%",
+    "valid": true
+  },
+  {
+    "text": "{value}: open the rows behind it",
+    "valid": true
+  },
+  {
+    "text": "{value}: इसके पीछे की पंक्तियाँ खोलें",
+    "valid": true
+  },
+  {
+    "text": "{value}: இதன் பின்னுள்ள வரிகளைத் திற",
     "valid": true
   },
   {
@@ -52668,6 +52772,10 @@
     "valid": true
   },
   {
+    "text": "तारीखें इस तरह जोड़ें",
+    "valid": true
+  },
+  {
     "text": "तालिका",
     "valid": true
   },
@@ -52721,6 +52829,10 @@
   },
   {
     "text": "तुरंत",
+    "valid": true
+  },
+  {
+    "text": "तुलना के लिए पंक्तियाँ बहुत ज़्यादा हैं। फ़िल्टर जोड़कर फिर कोशिश करें।",
     "valid": true
   },
   {
@@ -54740,6 +54852,10 @@
     "valid": true
   },
   {
+    "text": "पंक्तियाँ बंद करें",
+    "valid": true
+  },
+  {
     "text": "पंक्तियाँ: {count}",
     "valid": true
   },
@@ -55792,6 +55908,10 @@
     "valid": true
   },
   {
+    "text": "पहले: {from} से {to} तक, उतने ही दिन।",
+    "valid": true
+  },
+  {
     "text": "पहुँच",
     "valid": true
   },
@@ -56192,6 +56312,10 @@
     "valid": true
   },
   {
+    "text": "पिछले दिनों से तुलना करें",
+    "valid": true
+  },
+  {
     "text": "पिछले संस्करण",
     "valid": true
   },
@@ -56221,6 +56345,10 @@
   },
   {
     "text": "पिन कोड",
+    "valid": true
+  },
+  {
+    "text": "पीछे की पंक्तियाँ देखने के लिए कोई संख्या चुनें।",
     "valid": true
   },
   {
@@ -56585,6 +56713,10 @@
   },
   {
     "text": "पूरी बिक्री रद्द करें",
+    "valid": true
+  },
+  {
+    "text": "पूरी रिपोर्ट",
     "valid": true
   },
   {
@@ -62409,6 +62541,10 @@
   },
   {
     "text": "यह रिकॉर्ड बदल गया है। रीफ़्रेश करके फिर कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "यह रिपोर्ट आज या उसके बाद तक की है, इसलिए इसके आख़िरी आँकड़े अभी बदल सकते हैं।",
     "valid": true
   },
   {
@@ -70744,6 +70880,10 @@
     "valid": true
   },
   {
+    "text": "हर महीना",
+    "valid": true
+  },
+  {
     "text": "हर महीने",
     "valid": true
   },
@@ -74861,6 +75001,10 @@
   },
   {
     "text": "இந்த அமர்வைப் பதிவு செய்யவும்",
+    "valid": true
+  },
+  {
+    "text": "இந்த அறிக்கை இன்று அல்லது அதற்குப் பிறகு வரை உள்ளது, எனவே கடைசி எண்கள் இன்னும் மாறலாம்.",
     "valid": true
   },
   {
@@ -80488,6 +80632,10 @@
     "valid": true
   },
   {
+    "text": "ஒப்பிட வரிகள் அதிகமாக உள்ளன. வடிகட்டியைச் சேர்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "ஒப்புக்கொள்",
     "valid": true
   },
@@ -81145,6 +81293,10 @@
   },
   {
     "text": "ஒவ்வொரு தேவையான புலத்தையும் ஒருமுறை பொருத்தி மற்ற நிரல்களைத் தவிர்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வொரு நாளும்",
     "valid": true
   },
   {
@@ -88812,6 +88964,10 @@
     "valid": true
   },
   {
+    "text": "தேதிகளைச் சேர்க்கும் விதம்",
+    "valid": true
+  },
+  {
     "text": "தேதிகளையும் வரிசை எண்ணையும் சரிபார்த்து பதிவை மீண்டும் திறக்கவும்.",
     "valid": true
   },
@@ -94892,6 +95048,10 @@
     "valid": true
   },
   {
+    "text": "பின்னுள்ள வரிகளைப் பார்க்க ஓர் எண்ணைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "பிரசாரம்",
     "valid": true
   },
@@ -98540,6 +98700,10 @@
     "valid": true
   },
   {
+    "text": "முந்தைய நாட்களுடன் ஒப்பிடு",
+    "valid": true
+  },
+  {
     "text": "முந்தைய பக்கம்",
     "valid": true
   },
@@ -98776,6 +98940,10 @@
     "valid": true
   },
   {
+    "text": "முன்பு: {from} முதல் {to} வரை, அதே எண்ணிக்கையிலான நாட்கள்.",
+    "valid": true
+  },
+  {
     "text": "முன்மொழியப்பட்டது",
     "valid": true
   },
@@ -98844,6 +99012,10 @@
     "valid": true
   },
   {
+    "text": "முழு அறிக்கை",
+    "valid": true
+  },
+  {
     "text": "முழு ஆண்டு",
     "valid": true
   },
@@ -98897,6 +99069,10 @@
   },
   {
     "text": "முழுப் பெயர்",
+    "valid": true
+  },
+  {
+    "text": "முழுமையடையவில்லை",
     "valid": true
   },
   {
@@ -100013,6 +100189,10 @@
   },
   {
     "text": "வரி: {amount}",
+    "valid": true
+  },
+  {
+    "text": "வரிகளை மூடு",
     "valid": true
   },
   {

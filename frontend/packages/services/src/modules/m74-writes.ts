@@ -3,15 +3,18 @@ import {
   DashboardSchema,
   FileLinkSchema,
   NlReportDraftSchema,
+  ReportAnalysisSchema,
   ReportDefinitionSchema,
   ReportResultSchema,
   ReportRunSchema,
   ReportScheduleSchema,
   type DashboardEmbedInput,
   type DashboardInput,
+  type ReportAnalysisInput,
   type ReportDraftDecisionInput,
   type ReportExportInput,
   type ReportInput,
+  type ReportRowsInput,
   type ReportScheduleInput,
   type ReportScheduleStatusInput,
   type ReportSharingInput,
@@ -51,11 +54,27 @@ export function useSetReportScheduleStatus() {
   );
 }
 
-/** Runs a report on screen. The rows are only in the answer: they are kept in no list and never on the device. */
-export function useRunReport() {
+/** Runs a report with its dates put together, and beside the days before. The rows are only in the answer: they are kept in no list and never on the device. */
+export function useAnalyseReport() {
   return useOnlineWrite(
     "POST",
-    (id: string) => ({ path: `/report-definitions/${encodeURIComponent(id)}/runs` }),
+    ({ id, input }: { readonly id: string; readonly input: ReportAnalysisInput }) => ({
+      path: `/report-definitions/${encodeURIComponent(id)}/analysis`,
+      body: input,
+    }),
+    ReportAnalysisSchema,
+    [runs],
+  );
+}
+
+/** Opens the rows behind one line of a report. Kept nowhere, like a run. */
+export function useReportRows() {
+  return useOnlineWrite(
+    "POST",
+    ({ id, input }: { readonly id: string; readonly input: ReportRowsInput }) => ({
+      path: `/report-definitions/${encodeURIComponent(id)}/rows`,
+      body: input,
+    }),
     ReportResultSchema,
     [runs],
   );

@@ -3592,12 +3592,22 @@
   {
     "module": "M74",
     "method": "POST",
+    "path": "/report-definitions/{id}/analysis"
+  },
+  {
+    "module": "M74",
+    "method": "POST",
     "path": "/report-definitions/{id}/exports"
   },
   {
     "module": "M74",
     "method": "POST",
     "path": "/report-definitions/{id}/print"
+  },
+  {
+    "module": "M74",
+    "method": "POST",
+    "path": "/report-definitions/{id}/rows"
   },
   {
     "module": "M74",

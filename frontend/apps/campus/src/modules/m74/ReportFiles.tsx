@@ -12,7 +12,7 @@ import { Button, Select, Paper, printPaper } from "@nexus/ui-core";
 import { useState, useRef } from "react";
 import { flushSync } from "react-dom";
 import { useRuntime } from "../../app/TenantRuntime";
-import { ResultTable } from "./RunReport";
+import { ResultTable } from "./ResultTable";
 import { ActionResult, ConfirmButton, useOnlineAction } from "../../app/OnlineAction";
 import { useFormatLocale } from "./shared";
 

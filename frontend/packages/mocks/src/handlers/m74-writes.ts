@@ -1,5 +1,8 @@
 import {
   canTotal,
+  ReportAnalysisSchema,
+  type ReportAnalysis,
+  type ReportResult,
   FileLinkSchema,
   hasReportFile,
   NlReportDraftSchema,
@@ -61,10 +64,15 @@ export function ownReport(viewer: Viewer, id: string) {
 }
 
 /** Runs a report the viewer may open now; anything else is 404, also a report of their own (D263). */
-function openAndRun(viewer: Viewer, id: string) {
+export function openReport(viewer: Viewer, id: string) {
   const report = found(scopeOf(viewer).reports.find((row) => row.id === id));
   const dataset = found(visibleDatasets(viewer).find((row) => row.code === report.datasetCode));
-  return { report, ...runReport(report, dataset, biRows(viewer.tenantId, dataset.code)) };
+  return { report, dataset, source: biRows(viewer.tenantId, dataset.code) };
+}
+
+function openAndRun(viewer: Viewer, id: string) {
+  const { report, dataset, source } = openReport(viewer, id);
+  return { report, ...runReport(report, dataset, source) };
 }
 
 export const m74WriteHandlers = [
@@ -240,11 +248,23 @@ export const m74WriteHandlers = [
   }),
 ];
 function screenResult(ctx: OnlineWrite, printing: boolean): OnlineWriteResult {
-  const { report, columns, rows } = openAndRun(ctx.viewer, ctx.id);
+  const { report, ...result } = openAndRun(ctx.viewer, ctx.id);
+  return shownResult(ctx, report.id, result, printing ? "reportPrint" : "reportRun", printing);
+}
+
+/** Records a run on screen and answers its first rows. */
+export function shownResult(
+  ctx: OnlineWrite,
+  reportId: string,
+  { columns, rows }: Pick<ReportResult, "columns" | "rows">,
+  targetType: string,
+  once: boolean,
+  more?: Omit<ReportAnalysis, keyof ReportResult>,
+): OnlineWriteResult {
   const row = ReportRunSchema.parse({
     id: newId("report-run"),
     tenantId: ctx.viewer.tenantId,
-    reportId: report.id,
+    reportId,
     requestedByStaffProfileId: ctx.staffId,
     status: "succeeded",
     format: "screen",
@@ -257,13 +277,14 @@ function screenResult(ctx: OnlineWrite, printing: boolean): OnlineWriteResult {
   });
   return {
     row,
-    body: ReportResultSchema.parse({
+    body: (more ? ReportAnalysisSchema : ReportResultSchema).parse({
+      ...more,
       run: row,
       columns,
       rows: rows.slice(0, REPORT_RESULT_ROWS),
     }),
-    targetType: printing ? "reportPrint" : "reportRun",
-    once: printing,
+    targetType,
+    once,
     fields: ["reportId", "format", "rowCount"],
     status: 201,
     apply: () => {

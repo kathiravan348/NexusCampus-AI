@@ -120,6 +120,7 @@ export * from "./alumni";
 export * from "./alumni-inputs";
 export * from "./group-console";
 export * from "./bi";
+export * from "./bi-view";
 export * as Trust from "./trust";
 export * from "./integrations";
 export * from "./extensions";
