@@ -143,7 +143,8 @@ export const queryKeys = {
       scoped(s, "m17", "attendance-sessions", sessionId, "marks"),
     daysAway: (s: KeyScope, sessionId: string | null) =>
       scoped(s, "m17", "attendance-sessions", sessionId, "days-away"),
-    leaveRequests: (s: KeyScope) => scoped(s, "m17", "leave-requests"),
+    leaveRequests: (s: KeyScope, waiting: boolean | null) =>
+      scoped(s, "m17", "leave-requests", waiting === null ? "all" : String(waiting)),
   },
   m18: {
     feeHeads: (s: KeyScope) => scoped(s, "m18", "fee-heads"),

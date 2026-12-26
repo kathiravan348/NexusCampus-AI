@@ -2,9 +2,17 @@ import { useText } from "@nexus/i18n";
 import { useChildrenHome } from "@nexus/services";
 import { AttentionBlock } from "../../app/NeedsAttention";
 import { FigureList } from "../../app/FigureList";
+import { ChildLeave } from "./ChildLeave";
 
 /** What waits and the first figures for one child, or for the learner (NEX-857). */
-export function ChildHome({ learnerId }: { readonly learnerId: string | undefined }) {
+export function ChildHome({
+  learnerId,
+  mayAsk = true,
+}: {
+  readonly learnerId: string | undefined;
+  /** False for a learner under age on their own home: the family asks for leave (D345). */
+  readonly mayAsk?: boolean;
+}) {
   const t = useText();
   const home = useChildrenHome();
   const child = home.data?.children.find((row) => row.learnerId === learnerId);
@@ -26,6 +34,9 @@ export function ChildHome({ learnerId }: { readonly learnerId: string | undefine
           </h2>
           <FigureList figures={child.figures} />
         </section>
+      )}
+      {child.checked.includes("leaveWaiting") && (
+        <ChildLeave key={child.learnerId} learnerId={child.learnerId} mayAsk={mayAsk} />
       )}
     </div>
   );

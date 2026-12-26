@@ -3572,6 +3572,10 @@
     "valid": true
   },
   {
+    "text": "Answered or withdrawn",
+    "valid": true
+  },
+  {
     "text": "Answers",
     "valid": true
   },
@@ -4053,6 +4057,10 @@
   },
   {
     "text": "Ask for a résumé review",
+    "valid": true
+  },
+  {
+    "text": "Ask for leave",
     "valid": true
   },
   {
@@ -14136,6 +14144,10 @@
     "valid": true
   },
   {
+    "text": "Hide leave requests",
+    "valid": true
+  },
+  {
     "text": "Hide lines",
     "valid": true
   },
@@ -15901,6 +15913,10 @@
   },
   {
     "text": "Learner has no bed in this block",
+    "valid": true
+  },
+  {
+    "text": "Learner leave",
     "valid": true
   },
   {
@@ -19564,6 +19580,10 @@
     "valid": true
   },
   {
+    "text": "No leave requests yet.",
+    "valid": true
+  },
+  {
     "text": "No ledger accounts yet.",
     "valid": true
   },
@@ -19969,6 +19989,10 @@
   },
   {
     "text": "No reports for you yet.",
+    "valid": true
+  },
+  {
+    "text": "No request is waiting.",
     "valid": true
   },
   {
@@ -21065,6 +21089,10 @@
   },
   {
     "text": "On",
+    "valid": true
+  },
+  {
+    "text": "On approved leave — suggested: On leave",
     "valid": true
   },
   {
@@ -27724,6 +27752,10 @@
     "valid": true
   },
   {
+    "text": "Send request",
+    "valid": true
+  },
+  {
     "text": "Send to",
     "valid": true
   },
@@ -28169,6 +28201,10 @@
   },
   {
     "text": "Show learners of",
+    "valid": true
+  },
+  {
+    "text": "Show leave requests",
     "valid": true
   },
   {
@@ -30368,6 +30404,10 @@
     "valid": true
   },
   {
+    "text": "The decision was saved.",
+    "valid": true
+  },
+  {
     "text": "The demo institutions could not be loaded.",
     "valid": true
   },
@@ -30429,6 +30469,10 @@
   },
   {
     "text": "The expiry date must be after today",
+    "valid": true
+  },
+  {
+    "text": "The family gets a message. The decision cannot be changed afterwards.",
     "valid": true
   },
   {
@@ -30749,6 +30793,14 @@
   },
   {
     "text": "The schedule is not ready. Add papers and solve what each paper shows.",
+    "valid": true
+  },
+  {
+    "text": "The school decides about your request. A leave can last {max, number} days at most.",
+    "valid": true
+  },
+  {
+    "text": "The school will no longer decide about this request. You can send a new one.",
     "valid": true
   },
   {
@@ -34484,6 +34536,10 @@
     "valid": true
   },
   {
+    "text": "Write only what the school needs to know.",
+    "valid": true
+  },
+  {
     "text": "Write remarks",
     "valid": true
   },
@@ -34949,6 +35005,14 @@
   },
   {
     "text": "Your reply could not be posted. Try again.",
+    "valid": true
+  },
+  {
+    "text": "Your request was sent.",
+    "valid": true
+  },
+  {
+    "text": "Your request was withdrawn.",
     "valid": true
   },
   {
@@ -42024,6 +42088,10 @@
     "valid": true
   },
   {
+    "text": "अभी तक छुट्टी का कोई अनुरोध नहीं है।",
+    "valid": true
+  },
+  {
     "text": "अभी तक न दिए गए रिफ़ंड",
     "valid": true
   },
@@ -43096,6 +43164,14 @@
     "valid": true
   },
   {
+    "text": "आपका अनुरोध भेजा गया।",
+    "valid": true
+  },
+  {
+    "text": "आपका अनुरोध वापस लिया गया।",
+    "valid": true
+  },
+  {
     "text": "आपका अपना",
     "valid": true
   },
@@ -43261,6 +43337,10 @@
   },
   {
     "text": "आपकी स्टाफ़ प्रोफ़ाइल इस सत्र की मेज़बानी नहीं कर सकती।",
+    "valid": true
+  },
+  {
+    "text": "आपके अनुरोध पर निर्णय स्कूल करता है। छुट्टी अधिकतम {max, number} दिन की हो सकती है।",
     "valid": true
   },
   {
@@ -45441,6 +45521,10 @@
   },
   {
     "text": "उत्तर छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "उत्तर दिए गए या वापस लिए गए",
     "valid": true
   },
   {
@@ -48724,6 +48808,10 @@
     "valid": true
   },
   {
+    "text": "केवल वही लिखें जो स्कूल को जानना ज़रूरी है।",
+    "valid": true
+  },
+  {
     "text": "केवल वे विद्यार्थी दिखाए गए हैं जिनके अभिभावकों ने साझा करने की सहमति दी है। हर बार देखना दर्ज होता है।",
     "valid": true
   },
@@ -48949,6 +49037,10 @@
   },
   {
     "text": "कोई अनुमोदन कार्यप्रवाह नहीं है",
+    "valid": true
+  },
+  {
+    "text": "कोई अनुरोध प्रतीक्षा में नहीं है।",
     "valid": true
   },
   {
@@ -51596,6 +51688,14 @@
     "valid": true
   },
   {
+    "text": "छुट्टी के अनुरोध छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "छुट्टी के अनुरोध दिखाएँ",
+    "valid": true
+  },
+  {
     "text": "छुट्टी के अनुरोध मंज़ूर करें",
     "valid": true
   },
@@ -51620,7 +51720,15 @@
     "valid": true
   },
   {
+    "text": "छुट्टी माँगें",
+    "valid": true
+  },
+  {
     "text": "छुट्टी शेष",
+    "valid": true
+  },
+  {
+    "text": "छुट्टी स्वीकृत है — सुझाव: अवकाश पर",
     "valid": true
   },
   {
@@ -54896,6 +55004,10 @@
     "valid": true
   },
   {
+    "text": "निर्णय की प्रतीक्षा में",
+    "valid": true
+  },
+  {
     "text": "निर्णय की प्रतीक्षा में आउट-पास",
     "valid": true
   },
@@ -54981,6 +55093,10 @@
   },
   {
     "text": "निर्णय सहेजने से पहले अनुमानित हिस्से समायोजित करें।",
+    "valid": true
+  },
+  {
+    "text": "निर्णय सहेजा गया।",
     "valid": true
   },
   {
@@ -55765,6 +55881,10 @@
   },
   {
     "text": "परिवार को भाग लेने के लिए आमंत्रित किया गया",
+    "valid": true
+  },
+  {
+    "text": "परिवार को संदेश मिलेगा। बाद में निर्णय बदला नहीं जा सकता।",
     "valid": true
   },
   {
@@ -66580,6 +66700,10 @@
     "valid": true
   },
   {
+    "text": "शिक्षार्थियों की छुट्टी",
+    "valid": true
+  },
+  {
     "text": "शिक्षार्थियों की प्रतिबंधित जानकारी देखें",
     "valid": true
   },
@@ -70397,6 +70521,10 @@
   },
   {
     "text": "सौर ऊर्जा",
+    "valid": true
+  },
+  {
+    "text": "स्कूल अब इस अनुरोध पर निर्णय नहीं करेगा। आप नया अनुरोध भेज सकते हैं।",
     "valid": true
   },
   {
@@ -75412,6 +75540,10 @@
     "valid": true
   },
   {
+    "text": "இதுவரை விடுப்புக் கோரிக்கை இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இதுவரை விண்ணப்பங்கள் இல்லை",
     "valid": true
   },
@@ -76813,6 +76945,10 @@
   },
   {
     "text": "இந்தக் கோரிக்கையைத் திரும்பப் பெறவா? சேவை மையம் இதைத் தொடர்ந்து கையாளாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கோரிக்கையைப் பள்ளி இனி முடிவு செய்யாது. புதிய கோரிக்கை அனுப்பலாம்.",
     "valid": true
   },
   {
@@ -78901,6 +79037,18 @@
   },
   {
     "text": "உங்கள் கேள்வி",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் கோரிக்கை அனுப்பப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் கோரிக்கை திரும்பப் பெறப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் கோரிக்கையைப் பள்ளி முடிவு செய்யும். விடுப்பு அதிகபட்சம் {max, number} நாட்கள்.",
     "valid": true
   },
   {
@@ -83208,6 +83356,10 @@
     "valid": true
   },
   {
+    "text": "கற்பவர் விடுப்பு",
+    "valid": true
+  },
+  {
     "text": "கற்பவர், தொகுப்பு, கட்டணத் தொகுப்பெனில் அதன் விலைப்பட்டியலைத் தேர்வுசெய்க.",
     "valid": true
   },
@@ -83769,6 +83921,10 @@
   },
   {
     "text": "காத்திருக்கிறது. முதன்மை மூலம் வேலை செய்கிறது.",
+    "valid": true
+  },
+  {
+    "text": "காத்திருக்கும் கோரிக்கை இல்லை.",
     "valid": true
   },
   {
@@ -84373,6 +84529,10 @@
   },
   {
     "text": "குடும்பத்திற்குக் காட்டு",
+    "valid": true
+  },
+  {
+    "text": "குடும்பத்திற்குச் செய்தி செல்லும். பின்னர் முடிவை மாற்ற முடியாது.",
     "valid": true
   },
   {
@@ -85481,6 +85641,10 @@
   },
   {
     "text": "கோரிக்கைகள், புகார்கள் மற்றும் முறையீடுகளைச் சமர்ப்பிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "கோரிக்கையை அனுப்பு",
     "valid": true
   },
   {
@@ -93912,6 +94076,10 @@
     "valid": true
   },
   {
+    "text": "பதிலளிக்கப்பட்டவை அல்லது திரும்பப் பெறப்பட்டவை",
+    "valid": true
+  },
+  {
     "text": "பதிலளிக்காத கேள்விகள்: {count, number}",
     "valid": true
   },
@@ -95109,6 +95277,10 @@
   },
   {
     "text": "பள்ளி வாகனம் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "பள்ளிக்குத் தெரிய வேண்டியதை மட்டும் எழுதவும்.",
     "valid": true
   },
   {
@@ -99020,6 +99192,10 @@
     "valid": true
   },
   {
+    "text": "முடிவு சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "முடிவு தேதி",
     "valid": true
   },
@@ -99129,6 +99305,10 @@
   },
   {
     "text": "முடிவுக்காகக் காத்திருக்கும் விடுப்பு",
+    "valid": true
+  },
+  {
+    "text": "முடிவுக்காகக் காத்திருப்பவை",
     "valid": true
   },
   {
@@ -102708,7 +102888,15 @@
     "valid": true
   },
   {
+    "text": "விடுப்பு அனுமதிக்கப்பட்டது — பரிந்துரை: விடுப்பில்",
+    "valid": true
+  },
+  {
     "text": "விடுப்பு இருப்பு",
+    "valid": true
+  },
+  {
+    "text": "விடுப்பு கேள்",
     "valid": true
   },
   {
@@ -102753,6 +102941,14 @@
   },
   {
     "text": "விடுப்புக் கோரிக்கைகளை அங்கீகரி",
+    "valid": true
+  },
+  {
+    "text": "விடுப்புக் கோரிக்கைகளை மறை",
+    "valid": true
+  },
+  {
+    "text": "விடுப்புக் கோரிக்கைகளைக் காட்டு",
     "valid": true
   },
   {

@@ -4,7 +4,7 @@ import { LinkedTripOccasionKindSchema, TripOccasionKindSchema } from "./trips";
 
 /**
  * M66 trip occasions & M17 class-attendance days-away suggestions (NEX-836, ENH-M66-009, ENH-M17-007).
- * DayAway intentionally carries ONLY learnerId and suggestedStatus ('excused') — never destination,
+ * DayAway intentionally carries ONLY learnerId and suggestedStatus ('excused' on a trip, 'on_leave' with an approved leave) — never destination,
  * health, consent or payment detail.
  */
 
@@ -48,6 +48,6 @@ export type TripOccasionSync = z.infer<typeof TripOccasionSyncSchema>;
 
 export const DayAwaySchema = z.strictObject({
   learnerId: IdSchema,
-  suggestedStatus: z.literal("excused"),
+  suggestedStatus: z.enum(["excused", "on_leave"]),
 });
 export type DayAway = z.infer<typeof DayAwaySchema>;

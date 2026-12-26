@@ -20,20 +20,19 @@ from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m02.service import family_of
 from nexus.modules.m13.models import Enrolment, Learner
 from nexus.modules.m15.models import ClassGroup
-from nexus.modules.m15.places import classes_at, learners_at
-from nexus.modules.m17.models import AttendanceMark, AttendanceSession, LeaveRequest
+from nexus.modules.m15.places import classes_at
+from nexus.modules.m17.models import AttendanceMark, AttendanceSession
 from nexus.modules.m17.places import sessions_at, within
 from nexus.modules.m17.roll import roll_marked
 from nexus.modules.m17.schemas import (
     AttendanceMarkIn,
     AttendanceMarkOut,
     AttendanceSessionOut,
-    LeaveRequestOut,
     RosterEntryOut,
 )
 
 READ, MARK, DECIDE = "m17.attendance.read", "m17.attendance.mark", "m17.leave.decide"
-NOTE_FIELD, REASON_FIELD = "attendance_marks.note", "leave_requests.reason"
+NOTE_FIELD = "attendance_marks.note"
 
 
 def forbidden() -> ApiError:
@@ -141,7 +140,7 @@ async def _mark_out(auth: Authorized, row: AttendanceMark, cipher: FieldCipher, 
     return stored(AttendanceMarkOut, {**fields, "note": note})
 
 
-async def _sensitive_read(auth: Authorized, action: str, target_type: str, target_id: str, field: str) -> None:
+async def sensitive_read(auth: Authorized, action: str, target_type: str, target_id: str, field: str) -> None:
     await record_audit(
         auth.ctx.db,
         auth.ctx.tenant,
@@ -173,31 +172,7 @@ async def mark_page(auth: Authorized, page: PageQuery, session_id: str, cipher: 
     ).all()
     items = [await _mark_out(auth, row, cipher, show_note) for row in rows]
     if any(item.note is not None for item in items):
-        await _sensitive_read(auth, "m17.attendanceMark.sensitiveRead", "attendanceSession", session.id, "note")
-    return Page.of(items, total or 0, page)
-
-
-async def leave_page(auth: Authorized, page: PageQuery, cipher: FieldCipher) -> Page[LeaveRequestOut]:
-    db = auth.ctx.db
-    can_decide = auth.grants.has(DECIDE)
-    # Staff need the decision permission even if they also have a family link.
-    if not can_decide and await is_staff(auth):
-        raise forbidden()
-    reach = learners_at(auth, DECIDE) if can_decide else await family_learners(auth)
-    query = select(LeaveRequest).where(LeaveRequest.learner_id.in_(reach))
-    total = await db.scalar(select(func.count()).select_from(query.subquery()))
-    rows = (
-        await db.scalars(
-            query.order_by(LeaveRequest.list_order, LeaveRequest.id).limit(page.page_size).offset(page.offset)
-        )
-    ).all()
-    items = []
-    for row in rows:
-        reason = await cipher.decrypt(key_name(row.tenant_id, "tenant_data"), REASON_FIELD, row.reason)
-        fields = {key: getattr(row, key) for key in LeaveRequestOut.model_fields if key != "reason"}
-        items.append(stored(LeaveRequestOut, {**fields, "reason": reason}))
-    if items:
-        await _sensitive_read(auth, "m17.leaveRequest.sensitiveRead", "leaveRequest", "leaveRequestList", "reason")
+        await sensitive_read(auth, "m17.attendanceMark.sensitiveRead", "attendanceSession", session.id, "note")
     return Page.of(items, total or 0, page)
 
 

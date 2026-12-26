@@ -170,6 +170,26 @@ export const LeaveRequestSchema = z
   .refine(timestampsInOrder, timestampIssue);
 export type LeaveRequest = z.infer<typeof LeaveRequestSchema>;
 
+/** What a family sends to ask for leave (NEX-884, D345). */
+export const LEAVE_DAYS_MAX = 60;
+export const LeaveRequestInputSchema = z
+  .strictObject({
+    learnerId: IdSchema,
+    from: IsoDateSchema,
+    to: IsoDateSchema,
+    reason: z.string().trim().min(1).max(500),
+  })
+  .refine((request) => request.to >= request.from, {
+    message: "to must be on or after from",
+    path: ["to"],
+  });
+export type LeaveRequestInput = z.infer<typeof LeaveRequestInputSchema>;
+
+export const LearnerLeaveDecisionSchema = z.strictObject({
+  decision: z.enum(["approved", "rejected"]),
+});
+export type LearnerLeaveDecision = z.infer<typeof LearnerLeaveDecisionSchema>;
+
 export const AttendanceSessionInputSchema = z
   .object({ classGroupId: IdSchema, date: IsoDateSchema, timetableSlotId: IdSchema.nullable() })
   .strict();

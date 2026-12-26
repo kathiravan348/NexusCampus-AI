@@ -169,6 +169,9 @@ export function RollCall({ session, canMark, writer }: RollCallProps) {
           const name = labels.get(learnerId);
           const saved = savedMark(learnerId);
           const draft = drafts[learnerId] ?? saved ?? blank;
+          const awayStatus = daysAway.data?.items.find(
+            (row) => row.learnerId === learnerId,
+          )?.suggestedStatus;
           const change = (fields: Partial<Draft>) =>
             setDrafts((current) => ({
               ...current,
@@ -193,8 +196,10 @@ export function RollCall({ session, canMark, writer }: RollCallProps) {
                 awayReviewId === session.id &&
                 !saved &&
                 !daysAway.isError &&
-                daysAway.data?.items.some((a) => a.learnerId === learnerId) && (
-                  <p className="text-body-sm text-text-secondary">{t("m17.daysAway.hint")}</p>
+                awayStatus && (
+                  <p className="text-body-sm text-text-secondary">
+                    {t(awayStatus === "on_leave" ? "m17.daysAway.leaveHint" : "m17.daysAway.hint")}
+                  </p>
                 )}
               <div className="flex flex-wrap gap-2" aria-live="polite">
                 <Badge tone="neutral">

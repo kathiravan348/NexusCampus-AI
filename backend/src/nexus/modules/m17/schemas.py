@@ -99,6 +99,23 @@ class LeaveRequestOut(Timestamped):
         return self
 
 
+class LeaveRequestIn(Contract):
+    learner_id: Id
+    from_: date = Field(alias="from")
+    to: date
+    reason: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+
+    @model_validator(mode="after")
+    def rules(self) -> Self:
+        if self.to < self.from_:
+            raise ValueError("to must be on or after from")
+        return self
+
+
+class LeaveDecisionIn(Contract):
+    decision: Literal["approved", "rejected"]
+
+
 class PaperIn(Contract):
     kind: Literal["register", "card", "shortage"]
     output: Literal["print", "xlsx"]
