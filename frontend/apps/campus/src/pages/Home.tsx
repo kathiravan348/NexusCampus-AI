@@ -3,6 +3,7 @@ import { useMe } from "@nexus/services";
 import { Card, EmptyState } from "@nexus/ui-core";
 import { LayoutGrid } from "lucide-react";
 import { Link } from "react-router";
+import { MyNumbers } from "../app/MyNumbers";
 import { NeedsAttention } from "../app/NeedsAttention";
 import { RoleFigures } from "../app/RoleFigures";
 import { useShellContext } from "../app/Shell";
@@ -28,6 +29,7 @@ export function Home() {
         </p>
       </div>
       <NeedsAttention />
+      <MyNumbers />
       <RoleFigures />
       {visibleModules.length === 0 ? (
         <EmptyState

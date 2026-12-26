@@ -51,6 +51,7 @@ Migrations: product `0155_first_calendar`, Nexus Control `c0022_public_trust`.
 | M21 | Exams | [m21.md](database/core/m21.md) |
 | M22–M23 | Report cards and issued documents | [m22-m23.md](database/core/m22-m23.md) |
 | M24 | Communication | [m24.md](database/core/m24.md) |
+| M28 | My numbers on the home page | [m28.md](database/core/m28.md) |
 | M86 | Year-end rollover | [m86.md](database/core/m86.md) |
 
 ## Teaching

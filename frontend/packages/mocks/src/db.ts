@@ -167,6 +167,12 @@ function createDb() {
     rooms: clone(F.ROOMS),
     bellSchedules: clone(F.BELL_SCHEDULES),
     draftSlots: [] as string[],
+    homeViews: [] as {
+      tenantId: string;
+      userId: string;
+      codes: import("@nexus/contracts").HomeFigureCode[];
+      weekly: boolean;
+    }[],
     timetableSlots: clone(F.TIMETABLE_SLOTS),
     attendanceSessions: clone(F.ATTENDANCE_SESSIONS),
     attendanceMarks: clone(F.ATTENDANCE_MARKS),

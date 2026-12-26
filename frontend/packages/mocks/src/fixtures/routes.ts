@@ -2,6 +2,7 @@ import type { HttpHandler } from "msw";
 import { attentionHandlers } from "../handlers/attention";
 import { childrenHandlers } from "../handlers/children";
 import { figuresHandlers } from "../handlers/figures";
+import { myNumbersHandlers } from "../handlers/my-numbers";
 import { m29Handlers } from "../handlers/m29";
 import { m30Handlers } from "../handlers/m30";
 import { m31Handlers } from "../handlers/m31";
@@ -240,6 +241,7 @@ const MODULE_HANDLERS = {
     ...m52WriteHandlers,
     ...attentionHandlers,
     ...figuresHandlers,
+    ...myNumbersHandlers,
     ...childrenHandlers,
     ...busMapHandlers,
     ...positionHandlers,

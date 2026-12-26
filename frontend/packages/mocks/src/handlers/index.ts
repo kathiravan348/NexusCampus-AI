@@ -124,6 +124,7 @@ import { m52TripWriteHandlers } from "./m52-trip-writes";
 import { attentionHandlers } from "./attention";
 import { childrenHandlers } from "./children";
 import { figuresHandlers } from "./figures";
+import { myNumbersHandlers } from "./my-numbers";
 import { busMapHandlers } from "./bus-map";
 import { positionHandlers } from "./position-sources";
 import { m52Handlers } from "./m52";
@@ -334,6 +335,7 @@ export const handlers: HttpHandler[] = [
   ...m52TripWriteHandlers,
   ...attentionHandlers,
   ...figuresHandlers,
+  ...myNumbersHandlers,
   ...childrenHandlers,
   ...busMapHandlers,
   ...positionHandlers,

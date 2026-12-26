@@ -9,6 +9,7 @@ from time import monotonic
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from nexus.modules.m28.weekly import summarise_all
 from nexus.modules.m53.overdue import sweep_all
 from nexus.modules.m60 import retention as visitors
 from nexus.modules.m73.figures import compute_all
@@ -31,6 +32,7 @@ JOBS: tuple[tuple[str, float, Job], ...] = (
     ("service syncs", 30, sync_all),
     ("campus servers", 60, watch_all),
     ("meter usage", 3600, take_all),
+    ("weekly summaries", 1800, summarise_all),
     ("old visitor passes", 3600, visitors.sweep_all),
 )
 

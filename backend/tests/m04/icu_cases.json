@@ -6972,6 +6972,10 @@
     "valid": true
   },
   {
+    "text": "Choose my numbers",
+    "valid": true
+  },
+  {
     "text": "Choose settings to set up this tutor.",
     "valid": true
   },
@@ -8441,6 +8445,10 @@
   },
   {
     "text": "Counted at: {date}",
+    "valid": true
+  },
+  {
+    "text": "Counted on Monday, {date}",
     "valid": true
   },
   {
@@ -12233,6 +12241,10 @@
   },
   {
     "text": "Events in the next 7 days",
+    "valid": true
+  },
+  {
+    "text": "Every Monday you get a message when your summary is ready. The message shows no numbers.",
     "valid": true
   },
   {
@@ -18096,6 +18108,10 @@
     "valid": true
   },
   {
+    "text": "My numbers",
+    "valid": true
+  },
+  {
     "text": "My payslips",
     "valid": true
   },
@@ -22713,6 +22729,10 @@
   },
   {
     "text": "Pick colour for {token}",
+    "valid": true
+  },
+  {
+    "text": "Pick up to {max, number} numbers for your home. You only see numbers your role may open.",
     "valid": true
   },
   {
@@ -34024,6 +34044,10 @@
     "valid": true
   },
   {
+    "text": "Weekly summary",
+    "valid": true
+  },
+  {
     "text": "Weekly timetable",
     "valid": true
   },
@@ -34896,6 +34920,10 @@
     "valid": true
   },
   {
+    "text": "Your numbers were saved.",
+    "valid": true
+  },
+  {
     "text": "Your own",
     "valid": true
   },
@@ -34937,6 +34965,10 @@
   },
   {
     "text": "Your teaching at a glance",
+    "valid": true
+  },
+  {
+    "text": "Your week",
     "valid": true
   },
   {
@@ -35521,6 +35553,10 @@
   },
   {
     "text": "{count, number} of {max, number} characters",
+    "valid": true
+  },
+  {
+    "text": "{count, number} of {max, number} chosen",
     "valid": true
   },
   {
@@ -37272,6 +37308,18 @@
     "valid": true
   },
   {
+    "text": "{direction, select, up {{value}, up from {before} a week before} down {{value}, down from {before} a week before} same {{value}, the same as a week before} other {{value}}}",
+    "valid": true
+  },
+  {
+    "text": "{direction, select, up {{value}, एक सप्ताह पहले के {before} से अधिक} down {{value}, एक सप्ताह पहले के {before} से कम} same {{value}, एक सप्ताह पहले जितना ही} other {{value}}}",
+    "valid": true
+  },
+  {
+    "text": "{direction, select, up {{value}, ஒரு வாரத்திற்கு முன் இருந்த {before} ஐ விட அதிகம்} down {{value}, ஒரு வாரத்திற்கு முன் இருந்த {before} ஐ விடக் குறைவு} same {{value}, ஒரு வாரத்திற்கு முன் இருந்த அதே அளவு} other {{value}}}",
+    "valid": true
+  },
+  {
     "text": "{direction, select, up {उससे पहले के स्कूल दिन के {value} से ज़्यादा} down {उससे पहले के स्कूल दिन के {value} से कम} other {उससे पहले के स्कूल दिन जितना}}",
     "valid": true
   },
@@ -37916,6 +37964,10 @@
     "valid": true
   },
   {
+    "text": "{max, number} में से {count, number} चुने गए",
+    "valid": true
+  },
+  {
     "text": "{max, number} में से {used, number} बार उपयोग",
     "valid": true
   },
@@ -37929,6 +37981,10 @@
   },
   {
     "text": "{max, number} இல் {count, number} தேர்ந்தெடுக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{max, number} இல் {count, number} தேர்ந்தெடுக்கப்பட்டன",
     "valid": true
   },
   {
@@ -41108,6 +41164,10 @@
     "valid": true
   },
   {
+    "text": "अपने होम के लिए अधिकतम {max, number} आँकड़े चुनें। आपको केवल वही आँकड़े दिखते हैं जिन्हें आपकी भूमिका खोल सकती है।",
+    "valid": true
+  },
+  {
     "text": "अपर किंडरगार्टन",
     "valid": true
   },
@@ -43112,6 +43172,10 @@
     "valid": true
   },
   {
+    "text": "आपका सप्ताह",
+    "valid": true
+  },
+  {
     "text": "आपका सारा डेटा आपके मूल क्षेत्र में रखा है।",
     "valid": true
   },
@@ -43209,6 +43273,10 @@
   },
   {
     "text": "आपके अपने सर्वर पर चलता है",
+    "valid": true
+  },
+  {
+    "text": "आपके आँकड़े सहेजे गए।",
     "valid": true
   },
   {
@@ -62084,6 +62152,14 @@
     "valid": true
   },
   {
+    "text": "मेरे आँकड़े",
+    "valid": true
+  },
+  {
+    "text": "मेरे आँकड़े चुनें",
+    "valid": true
+  },
+  {
     "text": "मेरे आवेदन",
     "valid": true
   },
@@ -69580,6 +69656,10 @@
     "valid": true
   },
   {
+    "text": "साप्ताहिक सारांश",
+    "valid": true
+  },
+  {
     "text": "साप्ताहिक सीमा ({currency})",
     "valid": true
   },
@@ -70269,6 +70349,10 @@
   },
   {
     "text": "सोमवार",
+    "valid": true
+  },
+  {
+    "text": "सोमवार, {date} को गिना गया",
     "valid": true
   },
   {
@@ -71413,6 +71497,10 @@
   },
   {
     "text": "हर साल बिल",
+    "valid": true
+  },
+  {
+    "text": "हर सोमवार सारांश तैयार होने पर आपको संदेश मिलता है। संदेश में कोई आँकड़ा नहीं होता।",
     "valid": true
   },
   {
@@ -78768,6 +78856,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் எண்கள் சேமிக்கப்பட்டன.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் எல்லாத் தரவும் உங்கள் சொந்தப் பகுதியில் உள்ளது.",
     "valid": true
   },
@@ -79128,6 +79220,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் முகப்புக்கு அதிகபட்சம் {max, number} எண்களைத் தேர்ந்தெடுக்கவும். உங்கள் பொறுப்பு திறக்கக்கூடிய எண்கள் மட்டுமே தெரியும்.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் முகப்பை ஏற்ற முடியவில்லை.",
     "valid": true
   },
@@ -79161,6 +79257,10 @@
   },
   {
     "text": "உங்கள் வளாகத்தின் சாதனங்கள், அவற்றின் அளவீடுகள், கதவுப் பதிவுகளைப் பாருங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் வாரம்",
     "valid": true
   },
   {
@@ -80536,6 +80636,14 @@
     "valid": true
   },
   {
+    "text": "என் எண்களைத் தேர்ந்தெடு",
+    "valid": true
+  },
+  {
+    "text": "என் எண்கள்",
+    "valid": true
+  },
+  {
     "text": "என் குழந்தைகளின் நிறுத்தங்கள்",
     "valid": true
   },
@@ -81833,6 +81941,10 @@
   },
   {
     "text": "ஒவ்வொரு தாளும் தயாரானதும் அட்டவணையை இறுதி செய்யலாம்: அறைகள், ஒவ்வொரு கற்பவருக்கும் இருக்கை, மோதல் எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வொரு திங்கட்கிழமையும் சுருக்கம் தயாரானதும் செய்தி வரும். செய்தியில் எண்கள் இருக்காது.",
     "valid": true
   },
   {
@@ -88717,6 +88829,10 @@
   },
   {
     "text": "திங்கள்",
+    "valid": true
+  },
+  {
+    "text": "திங்கள், {date} அன்று எண்ணப்பட்டது",
     "valid": true
   },
   {
@@ -102357,6 +102473,10 @@
   },
   {
     "text": "வாராந்திர விடுமுறை",
+    "valid": true
+  },
+  {
+    "text": "வாராந்திரச் சுருக்கம்",
     "valid": true
   },
   {

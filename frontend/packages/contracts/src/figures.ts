@@ -154,3 +154,37 @@ export const ModuleFiguresSchema = z.strictObject({
   generatedAt: UtcDateTimeSchema,
 });
 export type ModuleFigures = z.infer<typeof ModuleFiguresSchema>;
+
+export const MY_NUMBERS_MAX = 8;
+const chosen = z
+  .array(HomeFigureCodeSchema)
+  .max(MY_NUMBERS_MAX)
+  .refine((codes) => new Set(codes).size === codes.length, "codes must be unique");
+
+/** What a person saves for their own home (NEX-864, D344). */
+export const MyNumbersInputSchema = z
+  .strictObject({ codes: chosen, weekly: z.boolean() })
+  .refine(({ codes, weekly }) => !weekly || codes.length > 0, {
+    message: "a weekly summary needs a figure",
+    path: ["weekly"],
+  });
+export type MyNumbersInput = z.infer<typeof MyNumbersInputSchema>;
+
+/** The person's own numbers: what they may choose, what they chose, and the last weekly summary. */
+export const MyNumbersSchema = z.strictObject({
+  codes: chosen,
+  weekly: z.boolean(),
+  choices: z
+    .array(z.strictObject({ code: HomeFigureCodeSchema, moduleId: ModuleIdSchema }))
+    .max(100),
+  figures: z.array(HomeFigureSchema).max(MY_NUMBERS_MAX),
+  /** `previous` of these figures is the Monday before. */
+  week: z
+    .strictObject({
+      startsOn: IsoDateSchema,
+      figures: z.array(HomeFigureSchema).min(1).max(MY_NUMBERS_MAX),
+    })
+    .nullable(),
+  generatedAt: UtcDateTimeSchema,
+});
+export type MyNumbers = z.infer<typeof MyNumbersSchema>;

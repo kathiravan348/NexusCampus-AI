@@ -20,7 +20,7 @@ const DASHBOARDS: ReadonlyMap<string, Dashboard> = new Map(
   Object.entries({ ...CORE, ...TEACHING, ...OFFICE, ...CAMPUS }),
 );
 
-function contextOf(viewer: Viewer, now: Date): Ctx {
+export function contextOf(viewer: Viewer, now: Date): Ctx {
   return {
     viewer,
     staffIds: new Set(
@@ -34,10 +34,24 @@ function contextOf(viewer: Viewer, now: Date): Ctx {
   };
 }
 
-const isStaff = (ctx: Ctx) => ctx.staffIds.size > 0 || ctx.leader;
+export const isStaff = (ctx: Ctx) => ctx.staffIds.size > 0 || ctx.leader;
+
+/** Every figure this person may open now, in the order of the homes and the modules. */
+export function openFigures(ctx: Ctx): ReadonlyMap<string, FigureSource> {
+  const found = new Map<string, FigureSource>();
+  if (!isStaff(ctx)) return found;
+  const blocks = [...HOMES.filter((home) => home.fits(ctx)), ...DASHBOARDS.values()];
+  for (const row of blocks.flatMap(({ figures }) => figures)) {
+    const open = entitled(ctx.viewer.tenantId, row.moduleId);
+    if (open && ctx.viewer.permissions.has(row.right) && !found.has(row.code)) {
+      found.set(row.code, row);
+    }
+  }
+  return found;
+}
 
 /** The figures and series that this person may open, of the modules that are on. */
-function block(ctx: Ctx, { figures, series }: Dashboard) {
+export function block(ctx: Ctx, { figures, series }: Dashboard) {
   const open = (row: FigureSource | SeriesSource) =>
     entitled(ctx.viewer.tenantId, row.moduleId) && ctx.viewer.permissions.has(row.right);
   const currency = (unit: Unit) => (unit === "minor_units" ? ctx.currency : null);
