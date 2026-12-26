@@ -2,10 +2,10 @@
 
 from typing import Any
 
-from sqlalchemy import ColumnElement, false, or_, select
+from sqlalchemy import ColumnElement, Select, false, or_, select
 
 from nexus.core.permissions import Authorized, Resource
-from nexus.modules.m01.models import Institution
+from nexus.modules.m01.models import Campus, Institution
 
 
 async def allowed_at(auth: Authorized, permission: str, institution_id: str, campus_id: str | None) -> bool:
@@ -27,3 +27,9 @@ def in_places(auth: Authorized, permission: str, institution_id: Any, campus_id:
         institution_id.in_(within["institution"]),
         campus_id.in_(within["campus"]),
     )
+
+
+def campuses_at(auth: Authorized, *permissions: str) -> Select[str]:
+    """The campuses at a place of one of `permissions`, for rows that only know their campus (NEX-882)."""
+    here = (in_places(auth, permission, Campus.institution_id, Campus.id) for permission in permissions)
+    return select(Campus.id).where(or_(false(), *here))

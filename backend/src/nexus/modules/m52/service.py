@@ -6,6 +6,7 @@ from sqlalchemy import Select, func, or_, select
 
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
+from nexus.modules.m01.places import campuses_at
 from nexus.modules.m13.models import Learner
 from nexus.modules.m14.models import current_guardians
 from nexus.modules.m47.service import not_found
@@ -19,8 +20,14 @@ MANAGE = "m52.transport.manage"
 RECORD = "m52.boarding.record"
 
 
-def crew(auth: Authorized) -> bool:
-    return auth.grants.has(MANAGE) or auth.grants.has(RECORD)
+def crew_trips(auth: Authorized) -> Select[str]:
+    """Trips that office and crew see as staff; their own children are a different matter."""
+    return select(TransportTrip.id).where(TransportTrip.route_id.in_(routes_at(auth, MANAGE, RECORD)))
+
+
+def routes_at(auth: Authorized, *rights: str) -> Select[str]:
+    """Routes of the campuses where the person holds one of `rights` (NEX-882)."""
+    return select(TransportRoute.id).where(TransportRoute.campus_id.in_(campuses_at(auth, *rights)))
 
 
 def own_learners(auth: Authorized) -> Select[str]:
@@ -30,24 +37,21 @@ def own_learners(auth: Authorized) -> Select[str]:
 
 
 async def scoped_trips(auth: Authorized) -> Select[str]:
-    stmt = select(TransportTrip.id)
-    if crew(auth):
-        return stmt
     today = await tenant_today(auth)
     routes = select(StopAssignment.route_id).where(
         StopAssignment.learner_id.in_(own_learners(auth)),
         StopAssignment.valid_from <= today,
         or_(StopAssignment.valid_to.is_(None), StopAssignment.valid_to >= today),
     )
-    return stmt.where(TransportTrip.route_id.in_(routes))
+    return select(TransportTrip.id).where(
+        or_(TransportTrip.id.in_(crew_trips(auth)), TransportTrip.route_id.in_(routes))
+    )
 
 
-async def require_trip(auth: Authorized, trip_id: str) -> None:
+async def is_crew_trip(auth: Authorized, trip_id: str) -> bool:
     if "\x00" in trip_id:
         raise not_found()
-    stmt = (await scoped_trips(auth)).where(TransportTrip.id == trip_id)
-    if await auth.ctx.db.scalar(stmt) is None:
-        raise not_found()
+    return await auth.ctx.db.scalar(crew_trips(auth).where(TransportTrip.id == trip_id)) is not None
 
 
 async def route_out(auth: Authorized, route: TransportRoute) -> TransportRouteOut:

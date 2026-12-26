@@ -14,6 +14,7 @@ import { allowedAt } from "./m02Granting";
 import { journeyStore } from "./m66-journey-store";
 import { movementsStore } from "./m66-movements-store";
 import { mockConsentStates } from "./m66-consents-store";
+import { managedTripIds } from "./m66";
 import { learnersAt } from "./places";
 
 const M66_MANAGE = "m66.trips.manage";
@@ -260,7 +261,7 @@ export function validateMockSourceLink(
 }
 
 export function fullTripScope(viewer: Viewer, trip: Trip): boolean {
-  if (viewer.permissions.has(M66_MANAGE)) return true;
+  if (managedTripIds(viewer).has(trip.id)) return true;
   const staffIds = new Set(
     ofTenant(mockDb.roleProfiles, viewer.tenantId)
       .filter((p) => p.kind === "staff" && p.personId === viewer.personId)
@@ -296,7 +297,7 @@ export function buildSyncView(viewer: Viewer, trip: Trip): TripOccasionSync {
     const addedIds = resolved.learnerIds.filter((id) => !currentSet.has(id));
     const removedIds = trip.learnerIds.filter((id) => !sourceSet.has(id));
     const canApply =
-      viewer.permissions.has(M66_MANAGE) &&
+      managedTripIds(viewer).has(trip.id) &&
       (trip.status === "planning" || trip.status === "open_for_consent") &&
       resolved.learnerIds.length > 0 &&
       resolved.hiddenLearnerIds.length === 0 &&

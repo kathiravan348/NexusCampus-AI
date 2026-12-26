@@ -7,8 +7,9 @@ import {
   VisitorPassStatusSchema,
   pageSchema,
 } from "@nexus/contracts";
-import { ApiFailure, ofTenant } from "../context";
+import { ApiFailure, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
+import { campusesWithin, learnersWithin } from "./m61Places";
 import { found, get, list, ok, param } from "./route";
 
 /**
@@ -23,8 +24,6 @@ const RESTRICTION = {
   permission: ["m60.gate.record", "m60.pickup.verify"],
 } as const;
 
-type Row = { readonly id: string; readonly tenantId: string };
-
 /** A filter id that must belong to the viewer's tenant: another tenant's (or an unknown) id → 404. */
 function ownId(ids: ReadonlySet<string>, url: URL, key: string): string | null {
   const id = param(url, key);
@@ -32,8 +31,27 @@ function ownId(ids: ReadonlySet<string>, url: URL, key: string): string | null {
   return id;
 }
 
-const idsOf = (rows: readonly Row[], tenantId: string) =>
-  new Set(ofTenant(rows, tenantId).map((row) => row.id));
+/** Passes and gate entries follow the campus, restrictions the learner, as the backend's `m60/places.py` (NEX-882). */
+function passesOf(viewer: Viewer) {
+  const campuses = campusesWithin(viewer, VISITOR.permission);
+  return ofTenant(mockDb.visitorPasses, viewer.tenantId).filter((row) =>
+    campuses.has(row.campusId),
+  );
+}
+
+function entriesOf(viewer: Viewer) {
+  const campuses = campusesWithin(viewer, GATE.permission);
+  return ofTenant(mockDb.gateLogEntries, viewer.tenantId).filter((row) =>
+    campuses.has(row.campusId),
+  );
+}
+
+function restrictionsOf(viewer: Viewer) {
+  const learners = learnersWithin(viewer, ...RESTRICTION.permission);
+  return ofTenant(mockDb.gateRestrictions, viewer.tenantId).filter(
+    (row) => row.learnerId === null || learners.has(row.learnerId),
+  );
+}
 
 function oneOf<T extends string>(
   url: URL,
@@ -83,11 +101,10 @@ function activeOnly(url: URL): boolean {
 
 export const m60Handlers = [
   get("/visitor-passes", VISITOR, (ctx) => {
-    const tenantId = ctx.viewer.tenantId;
     const status = oneOf(ctx.url, "status", VisitorPassStatusSchema);
-    const campusId = ownId(idsOf(mockDb.campuses, tenantId), ctx.url, "campusId");
+    const campusId = ownId(campusesWithin(ctx.viewer, VISITOR.permission), ctx.url, "campusId");
     const span = window(ctx.url);
-    const rows = ofTenant(mockDb.visitorPasses, tenantId).filter(
+    const rows = passesOf(ctx.viewer).filter(
       (row) =>
         (status === null || row.status === status) &&
         (campusId === null || row.campusId === campusId) &&
@@ -96,15 +113,12 @@ export const m60Handlers = [
     return list(ctx, rows, pageSchema(VisitorPassSchema));
   }),
   get("/visitor-passes/:id", VISITOR, (ctx) => {
-    const row = found(
-      ofTenant(mockDb.visitorPasses, ctx.viewer.tenantId).find((r) => r.id === ctx.params["id"]),
-    );
+    const row = found(passesOf(ctx.viewer).find((r) => r.id === ctx.params["id"]));
     return ok(VisitorPassSchema, row);
   }),
   get("/gate-log", GATE, (ctx) => {
-    const tenantId = ctx.viewer.tenantId;
-    const own = ofTenant(mockDb.gateLogEntries, tenantId);
-    const campusId = ownId(idsOf(mockDb.campuses, tenantId), ctx.url, "campusId");
+    const own = entriesOf(ctx.viewer);
+    const campusId = ownId(campusesWithin(ctx.viewer, GATE.permission), ctx.url, "campusId");
     const gateId = ownId(new Set(own.map((row) => row.gateId)), ctx.url, "gateId");
     const subjectKind = oneOf(ctx.url, "subjectKind", GateSubjectKindSchema);
     const span = window(ctx.url);
@@ -120,17 +134,18 @@ export const m60Handlers = [
     return list(ctx, rows, pageSchema(GateLogEntrySchema));
   }),
   get("/gate-log/:id", GATE, (ctx) => {
-    const row = found(
-      ofTenant(mockDb.gateLogEntries, ctx.viewer.tenantId).find((r) => r.id === ctx.params["id"]),
-    );
+    const row = found(entriesOf(ctx.viewer).find((r) => r.id === ctx.params["id"]));
     return ok(GateLogEntrySchema, row);
   }),
   get("/gate-restrictions", RESTRICTION, (ctx) => {
-    const tenantId = ctx.viewer.tenantId;
-    const learnerId = ownId(idsOf(mockDb.learners, tenantId), ctx.url, "learnerId");
+    const learnerId = ownId(
+      learnersWithin(ctx.viewer, ...RESTRICTION.permission),
+      ctx.url,
+      "learnerId",
+    );
     const active = activeOnly(ctx.url);
     const today = new Date().toISOString().slice(0, 10);
-    const rows = ofTenant(mockDb.gateRestrictions, tenantId).filter(
+    const rows = restrictionsOf(ctx.viewer).filter(
       (row) =>
         (learnerId === null || row.learnerId === learnerId) &&
         (!active || row.activeTo === null || row.activeTo >= today),
@@ -138,9 +153,7 @@ export const m60Handlers = [
     return list(ctx, rows, pageSchema(GateRestrictionSchema));
   }),
   get("/gate-restrictions/:id", RESTRICTION, (ctx) => {
-    const row = found(
-      ofTenant(mockDb.gateRestrictions, ctx.viewer.tenantId).find((r) => r.id === ctx.params["id"]),
-    );
+    const row = found(restrictionsOf(ctx.viewer).find((r) => r.id === ctx.params["id"]));
     return ok(GateRestrictionSchema, row);
   }),
 ];

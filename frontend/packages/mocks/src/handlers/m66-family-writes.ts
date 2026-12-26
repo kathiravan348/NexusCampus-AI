@@ -9,9 +9,9 @@ import {
 import { ApiFailure } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
-import { maySign, scopedTrip, staffedTripIds } from "./m66";
+import { managedTripIds, maySign, scopedTrip, staffedTripIds } from "./m66";
 import { checkTripConsentFile, m66FileHandlers } from "./m66-files";
-import { currentVersion, FAMILY, MANAGE, RECORD, writeM66, type Context } from "./m66-writes";
+import { currentVersion, FAMILY, RECORD, writeM66, type Context } from "./m66-writes";
 import { create, input, tenantRow } from "./m53-writes";
 import { found } from "./route";
 import { appendWalletEntry, prepareWalletEntry } from "./wallet-ledger";
@@ -32,7 +32,7 @@ function familyTrip(ctx: Context, tripId: string, learnerId: string, paper: bool
   if (
     !trip.learnerIds.includes(learnerId) ||
     (paper
-      ? !ctx.staffId || !ctx.viewer.permissions.has(MANAGE)
+      ? !ctx.staffId || !managedTripIds(ctx.viewer).has(tripId)
       : !ctx.guardian ||
         !ctx.viewer.permissions.has(FAMILY) ||
         !ownLearnerIds(ctx.viewer).has(learnerId) ||
@@ -156,7 +156,7 @@ function pay(ctx: Context) {
 
 function rollScope(ctx: Context, tripId: string) {
   const trip = scopedTrip(ctx.viewer, tripId);
-  if (!ctx.viewer.permissions.has(MANAGE) && !staffedTripIds(ctx.viewer).has(tripId))
+  if (!managedTripIds(ctx.viewer).has(tripId) && !staffedTripIds(ctx.viewer).has(tripId))
     throw new ApiFailure("not_found");
   return trip;
 }

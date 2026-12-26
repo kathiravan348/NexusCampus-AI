@@ -1,8 +1,9 @@
 """M66 tenant and trip scope."""
 
-from sqlalchemy import Select, false, or_, select
+from sqlalchemy import ColumnElement, Select, false, or_, select
 
 from nexus.core.permissions import Authorized
+from nexus.modules.m01.places import campuses_at
 from nexus.modules.m02.models import Person
 from nexus.modules.m13.models import Learner
 from nexus.modules.m14.models import current_guardians
@@ -30,6 +31,20 @@ async def staffed(auth: Authorized) -> Select[str]:
     )
 
 
+def managed(auth: Authorized) -> Select[str]:
+    """Trips of the campuses where the person may manage trips (NEX-882)."""
+    return select(Trip.id).where(Trip.campus_id.in_(campuses_at(auth, MANAGE)))
+
+
+async def manages(auth: Authorized, trip_id: str) -> bool:
+    return await auth.ctx.db.scalar(managed(auth).where(Trip.id == trip_id)) is not None
+
+
+async def full(auth: Authorized) -> ColumnElement[bool]:
+    """Trips seen as staff, with everybody on them."""
+    return or_(Trip.id.in_(managed(auth)), Trip.id.in_(await staffed(auth)))
+
+
 def family(auth: Authorized) -> Select[str]:
     return select(Trip.id).where(
         Trip.status != "planning",
@@ -38,10 +53,7 @@ def family(auth: Authorized) -> Select[str]:
 
 
 async def scope(auth: Authorized) -> Select[Trip]:
-    stmt = select(Trip)
-    if not auth.grants.has(MANAGE):
-        stmt = stmt.where(or_(Trip.id.in_(await staffed(auth)), Trip.id.in_(family(auth))))
-    return stmt
+    return select(Trip).where(or_(await full(auth), Trip.id.in_(family(auth))))
 
 
 async def scoped_trip(auth: Authorized, trip_id: str, *, lock: bool = False) -> Trip:
@@ -57,9 +69,7 @@ async def scoped_trip(auth: Authorized, trip_id: str, *, lock: bool = False) -> 
 
 
 async def full_scope(auth: Authorized, trip_id: str) -> bool:
-    return (
-        auth.grants.has(MANAGE) or await auth.ctx.db.scalar((await staffed(auth)).where(Trip.id == trip_id)) is not None
-    )
+    return await auth.ctx.db.scalar(select(Trip.id).where(Trip.id == trip_id, await full(auth))) is not None
 
 
 async def signable(auth: Authorized) -> Select[str]:

@@ -192,14 +192,11 @@ describe("M60 read handlers", () => {
   });
 
   it("lets teachers read passes and restrictions but not the gate log", async () => {
-    for (const path of [
-      RV_ROUTES.passes,
-      RV_ROUTES.pass,
-      RV_ROUTES.restrictions,
-      RV_ROUTES.restriction,
-    ]) {
+    for (const path of [RV_ROUTES.passes, RV_ROUTES.pass, RV_ROUTES.restrictions]) {
       expect((await get(path, USER.rvTom)).status, path).toBe(200);
     }
+    // It protects a learner of the other campus (NEX-882).
+    expect((await get(RV_ROUTES.restriction, USER.rvTom)).status).toBe(404);
     for (const path of [RV_ROUTES.gate, RV_ROUTES.gateEntry]) {
       const response = await get(path, USER.rvTom);
       expect(response.status, path).toBe(403);

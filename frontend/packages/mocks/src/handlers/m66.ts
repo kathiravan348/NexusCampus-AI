@@ -15,12 +15,23 @@ import {
 import { ApiFailure, apiError, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
+import { campusesWithin } from "./m61Places";
 import { found, get, list } from "./route";
 import { appendAudit } from "./write";
 
 const READ = { module: "M66", permission: "m66.trips.read" } as const;
 const MANAGE = { module: "M66", permission: "m66.trips.manage" } as const;
-const canManage = (viewer: Viewer) => viewer.permissions.has(MANAGE.permission);
+
+/** Trips of the campuses where the viewer manages trips, as the backend's `managed` (NEX-882). */
+export function managedTripIds(viewer: Viewer): ReadonlySet<string> {
+  const campuses = campusesWithin(viewer, MANAGE.permission);
+  return new Set(
+    ofTenant(mockDb.trips, viewer.tenantId)
+      .filter((row) => campuses.has(row.campusId))
+      .map((row) => row.id),
+  );
+}
+
 const allergySeverityRank = { anaphylaxis: 0, severe: 1, moderate: 2, mild: 3 } as const;
 
 export function maySign(viewer: Viewer, id: string) {
@@ -82,12 +93,13 @@ export function familyTripIds(viewer: Viewer): Set<string> {
 }
 
 export function scopedTrip(viewer: Viewer, tripId: string) {
+  const managed = managedTripIds(viewer);
   const staffed = staffedTripIds(viewer);
   const family = familyTripIds(viewer);
   return found(
     ofTenant(mockDb.trips, viewer.tenantId).find(
       (row) =>
-        row.id === tripId && (canManage(viewer) || staffed.has(row.id) || family.has(row.id)),
+        row.id === tripId && (managed.has(row.id) || staffed.has(row.id) || family.has(row.id)),
     ),
   );
 }
@@ -209,7 +221,7 @@ export const m66Handlers = [
   get("/trips", READ, (ctx) => {
     const { viewer } = ctx;
     const status = filterValue(ctx.url, "status", TripStatusSchema);
-    const manage = canManage(viewer);
+    const managed = managedTripIds(viewer);
     const staffed = staffedTripIds(viewer);
     const family = familyTripIds(viewer);
     const own = ownLearnerIds(viewer);
@@ -217,10 +229,10 @@ export const m66Handlers = [
       .filter(
         (row) =>
           (status === null || row.status === status) &&
-          (manage || staffed.has(row.id) || family.has(row.id)),
+          (managed.has(row.id) || staffed.has(row.id) || family.has(row.id)),
       )
       .map((row) =>
-        manage || staffed.has(row.id)
+        managed.has(row.id) || staffed.has(row.id)
           ? row
           : {
               ...row,
@@ -240,7 +252,7 @@ export const m66Handlers = [
   }),
   get("/risk-assessments", READ, (ctx) => {
     const trip = scopedTrip(ctx.viewer, requiredTripId(ctx.url));
-    if (!canManage(ctx.viewer) && !staffedTripIds(ctx.viewer).has(trip.id)) {
+    if (!managedTripIds(ctx.viewer).has(trip.id) && !staffedTripIds(ctx.viewer).has(trip.id)) {
       throw new ApiFailure("not_found");
     }
     const versions = new Map(
@@ -258,7 +270,7 @@ export const m66Handlers = [
     const tripId = filterValue(ctx.url, "tripId", IdSchema);
     const learnerId = filterValue(ctx.url, "learnerId", IdSchema);
     if (tripId !== null) scopedTrip(viewer, tripId);
-    const manage = canManage(viewer);
+    const managed = managedTripIds(viewer);
     const staffed = staffedTripIds(viewer);
     const family = familyTripIds(viewer);
     const own = ownLearnerIds(viewer);
@@ -272,7 +284,7 @@ export const m66Handlers = [
         (row) =>
           (tripId === null || row.tripId === tripId) &&
           (learnerId === null || row.learnerId === learnerId) &&
-          (manage ||
+          (managed.has(row.tripId) ||
             staffed.has(row.tripId) ||
             (family.has(row.tripId) &&
               own.has(row.learnerId) &&
@@ -285,20 +297,20 @@ export const m66Handlers = [
     const { viewer } = ctx;
     const tripId = filterValue(ctx.url, "tripId", IdSchema);
     if (tripId !== null) scopedTrip(viewer, tripId);
-    const manage = canManage(viewer);
+    const managed = managedTripIds(viewer);
     const family = familyTripIds(viewer);
     const own = ownLearnerIds(viewer);
     const rows = ofTenant(mockDb.tripPayments, viewer.tenantId).filter(
       (row) =>
         (tripId === null || row.tripId === tripId) &&
-        (manage || (family.has(row.tripId) && own.has(row.learnerId))),
+        (managed.has(row.tripId) || (family.has(row.tripId) && own.has(row.learnerId))),
     );
     return list(ctx, rows, pageSchema(TripPaymentSchema));
   }),
   get("/trip-roll-calls", READ, (ctx) => {
     const { viewer } = ctx;
     const trip = scopedTrip(viewer, requiredTripId(ctx.url));
-    const full = canManage(viewer) || staffedTripIds(viewer).has(trip.id);
+    const full = managedTripIds(viewer).has(trip.id) || staffedTripIds(viewer).has(trip.id);
     const own = ownLearnerIds(viewer);
     const rows = ofTenant(mockDb.tripRollCalls, viewer.tenantId)
       .filter((row) => row.tripId === trip.id)
@@ -314,9 +326,10 @@ export const m66Handlers = [
     const tripId = filterValue(ctx.url, "tripId", IdSchema);
     const decision = filterValue(ctx.url, "decision", TripAiDecisionSchema);
     if (tripId !== null) scopedTrip(viewer, tripId);
+    const managed = managedTripIds(viewer);
     const versions = new Set(
       ofTenant(mockDb.tripVersions, viewer.tenantId)
-        .filter((row) => tripId === null || row.tripId === tripId)
+        .filter((row) => managed.has(row.tripId) && (tripId === null || row.tripId === tripId))
         .map((row) => row.id),
     );
     const rows = ofTenant(mockDb.tripAiDrafts, viewer.tenantId)

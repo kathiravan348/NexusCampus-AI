@@ -137,18 +137,18 @@ async def consents(
         stmt = stmt.where(TripConsent.trip_id == trip_id)
     if learner_id is not None:
         stmt = stmt.where(TripConsent.learner_id == learner_id)
-    if not auth.grants.has(service.MANAGE):
-        stmt = stmt.where(
-            or_(
-                TripConsent.trip_id.in_(await service.staffed(auth)),
-                TripConsent.trip_id.in_(service.family(auth))
-                & TripConsent.learner_id.in_(own_learners(auth))
-                & or_(
-                    TripConsent.guardian_person_id == auth.ctx.person_id,
-                    TripConsent.learner_id.in_(service.self_learners(auth)),
-                ),
-            )
+    stmt = stmt.where(
+        or_(
+            TripConsent.trip_id.in_(service.managed(auth)),
+            TripConsent.trip_id.in_(await service.staffed(auth)),
+            TripConsent.trip_id.in_(service.family(auth))
+            & TripConsent.learner_id.in_(own_learners(auth))
+            & or_(
+                TripConsent.guardian_person_id == auth.ctx.person_id,
+                TripConsent.learner_id.in_(service.self_learners(auth)),
+            ),
         )
+    )
     return await read_page(auth, stmt, TripConsentOut, page)
 
 
@@ -158,8 +158,12 @@ async def payments(auth: Read, page: Paging, trip_id: TripId = None) -> Page[Tri
     stmt = select(TripPayment).order_by(TripPayment.at, TripPayment.id)
     if trip_id is not None:
         stmt = stmt.where(TripPayment.trip_id == trip_id)
-    if not auth.grants.has(service.MANAGE):
-        stmt = stmt.where(TripPayment.trip_id.in_(service.family(auth)), TripPayment.learner_id.in_(own_learners(auth)))
+    stmt = stmt.where(
+        or_(
+            TripPayment.trip_id.in_(service.managed(auth)),
+            TripPayment.trip_id.in_(service.family(auth)) & TripPayment.learner_id.in_(own_learners(auth)),
+        )
+    )
     return await read_page(auth, stmt, TripPaymentOut, page)
 
 
@@ -169,8 +173,12 @@ async def trip_refunds(auth: Read, page: Paging, trip_id: TripId = None) -> Page
     stmt = select(TripRefund).order_by(TripRefund.at, TripRefund.id)
     if trip_id is not None:
         stmt = stmt.where(TripRefund.trip_id == trip_id)
-    if not auth.grants.has(service.MANAGE):
-        stmt = stmt.where(TripRefund.trip_id.in_(service.family(auth)), TripRefund.learner_id.in_(own_learners(auth)))
+    stmt = stmt.where(
+        or_(
+            TripRefund.trip_id.in_(service.managed(auth)),
+            TripRefund.trip_id.in_(service.family(auth)) & TripRefund.learner_id.in_(own_learners(auth)),
+        )
+    )
     return await read_page(auth, stmt, TripRefundOut, page)
 
 
@@ -273,6 +281,8 @@ async def drafts(
     decision = filter_value(decision, "decision", ("pending", "accepted", "edited", "rejected"))
     await trip_filter(auth, trip_id)
     stmt = select(TripAiDraft).order_by(TripAiDraft.created_at.desc(), TripAiDraft.id)
+    here = select(TripVersion.id).where(TripVersion.trip_id.in_(service.managed(auth)))
+    stmt = stmt.where(TripAiDraft.trip_version_id.in_(here))
     if trip_id is not None:
         stmt = stmt.where(TripAiDraft.trip_version_id.in_(select(TripVersion.id).where(TripVersion.trip_id == trip_id)))
     if decision is not None:

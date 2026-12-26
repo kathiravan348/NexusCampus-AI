@@ -5,7 +5,7 @@
 **Planning lock:** —
 **Next builder:** Claude (D334)
 **Current stage:** [9 — Connected campus](stage-9/BOARD.md)
-**Next free task ID:** NEX-882 · **Next decision:** D337
+**Next free task ID:** NEX-883 · **Next decision:** D338
 
 | Stage | Name | Tasks | Released |
 |---|---|---|---|

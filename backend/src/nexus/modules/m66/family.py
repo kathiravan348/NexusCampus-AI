@@ -56,7 +56,7 @@ async def family_trip(
     ):
         raise not_found()
     if paper:
-        if writer.staff_id is None or not auth.grants.has(service.MANAGE):
+        if writer.staff_id is None or not await service.manages(auth, trip.id):
             raise not_found()
     elif signing:
         eligible = await service.signable(auth)
