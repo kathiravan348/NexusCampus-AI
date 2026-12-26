@@ -53,8 +53,8 @@
 
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
-| NEX-838 | Gate desk (M60): who is inside, late slips, register in Excel and PDF — **SP** | draft | — | 820 | M60-001 |
-| NEX-839 | Pickup at the gate (M60): check rights, one handover for each child, several gates — **SP** | draft | — | 828, 838 | M60-003, M60-004 |
+| NEX-838 | Gate desk (M60): who is inside, late slips, register in Excel and PDF — **SP** | planned | → Codex | 820 | M60-001 |
+| NEX-839 | Pickup at the gate (M60): check rights, one handover for each child, several gates — **SP** | planned | → Codex | 828, 838 | M60-003, M60-004 |
 
 ## Connections and devices
 
