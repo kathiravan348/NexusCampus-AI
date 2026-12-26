@@ -40,7 +40,7 @@ def test_missing_case_replay_family_call_close_and_m85_escalation(
             )
         )
 
-    trip_id = _setup_confirmed_trip(client, ids, [ids["staff2"]])
+    trip_id = _setup_confirmed_trip(client, ids, [ids["staff2"]], trips_db)
     with trips_db.begin() as conn:
         conn.execute(
             text("INSERT INTO trip_learners(tenant_id,trip_id,position,learner_id) VALUES(:t,:trip,1,:l)"),

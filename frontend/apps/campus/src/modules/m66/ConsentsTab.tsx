@@ -15,6 +15,7 @@ import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { useM66Permission } from "./actionError";
+import { MissingConsents } from "./ConsentChanges";
 import { GiveConsentDialog, isFamilyTrip, WithdrawConsentDialog } from "./ConsentPaymentDialogs";
 import { ConsentScanLink } from "./ConsentScanLink";
 import { PaperConsentDialog } from "./PaperConsentDialog";
@@ -35,6 +36,7 @@ export function ConsentsTab() {
   const online = useOnline();
   const canConsent = useM66Permission("m66.consent.give");
   const canManage = useM66Permission("m66.trips.manage");
+  const canCount = useM66Permission("m66.rollcall.record");
   const [tripId, setTripId] = useState("");
   const [notice, setNotice] = useState<MessageKey | null>(null);
 
@@ -85,6 +87,7 @@ export function ConsentsTab() {
           onChange={(event) => setTripId(event.target.value)}
         />
       </div>
+      {(canManage || canCount) && selectedTrip && <MissingConsents trip={selectedTrip} />}
       {!sorted ? (
         <TimeQueryState query={consents} />
       ) : sorted.length === 0 ? (

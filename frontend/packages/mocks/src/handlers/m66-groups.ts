@@ -122,7 +122,9 @@ function recordPlacement(ctx: Context): RunResult {
     gs.placements.filter((p) => p.tripId === trip.id && p.tripVersion === trip.currentVersion),
   );
   const leaving = latest.get(key)?.busId;
-  if (busesInTransit(trip, new Set(leaving ? [bus.id, leaving] : [bus.id])))
+  // A first place before the trip runs moves nobody, and without it the trip could never start.
+  const firstPlace = leaving === undefined && trip.status !== "running";
+  if (!firstPlace && busesInTransit(trip, new Set(leaving ? [bus.id, leaving] : [bus.id])))
     throw new ApiFailure("conflict");
   const already = leaving === bus.id;
   const used = [...latest.entries()].filter(

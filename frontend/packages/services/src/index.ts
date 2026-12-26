@@ -170,6 +170,7 @@ export * from "./modules/m66-stays";
 export * from "./modules/m66-movements";
 export * from "./modules/m66-travel";
 export * from "./modules/m66-occasions";
+export * from "./modules/m66-readiness";
 export * from "./modules/m66-writes";
 export * from "./modules/m67";
 export * from "./modules/m67-writes";

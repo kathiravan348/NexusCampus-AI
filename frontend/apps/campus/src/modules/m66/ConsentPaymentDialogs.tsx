@@ -10,7 +10,9 @@ import { Button, Modal, Select, Switch } from "@nexus/ui-core";
 import { useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { camel } from "../m38/SupportPlanList";
+import { TimeQueryState } from "../m49/StaffPicker";
 import { m66ErrorKey, useM66Permission } from "./actionError";
+import { ConsentChanges, useConsentChanges } from "./ConsentChanges";
 import { RiskFooter as Footer } from "./RiskDialogs";
 
 export const isFamilyTrip = (tr: Trip) =>
@@ -114,6 +116,7 @@ function ConsentForm(props: {
   const effLearnerId = effTrip.learnerIds.includes(learnerId)
     ? learnerId
     : (effTrip.learnerIds[0] ?? "");
+  const changes = useConsentChanges(effTrip, effLearnerId);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -155,6 +158,12 @@ function ConsentForm(props: {
         value={effLearnerId}
         onChange={setLearnerId}
       />
+      {changes.changed &&
+        (changes.before && changes.now && changes.loaded ? (
+          <ConsentChanges before={changes.before} now={changes.now} />
+        ) : (
+          <TimeQueryState query={changes.query} />
+        ))}
       <Select
         label={t("m66.consent.form.decision")}
         options={(["given", "refused"] as const).map((v) => ({
@@ -179,7 +188,7 @@ function ConsentForm(props: {
       )}
       <Footer
         online={online}
-        pending={recordConsent.isPending}
+        pending={recordConsent.isPending || !changes.loaded}
         submitKey="m66.consent.form.submit"
         onClose={onClose}
       />

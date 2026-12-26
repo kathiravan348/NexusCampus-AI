@@ -8,13 +8,14 @@ export type MockConsentState = "given" | "refused" | "missing";
 export function mockConsentStates(
   trip: Trip,
   learnerIds: readonly string[],
+  version = trip.currentVersion,
 ): Map<string, MockConsentState> {
   const { tenantId } = trip;
   const today = tenantDate(tenantId);
   const learners = new Map(ofTenant(mockDb.learners, tenantId).map((l) => [l.id, l.personId]));
   const people = new Map(ofTenant(mockDb.people, tenantId).map((p) => [p.id, p]));
   const consents = ofTenant(mockDb.tripConsents, tenantId)
-    .filter((c) => c.tripId === trip.id && c.tripVersion === trip.currentVersion)
+    .filter((c) => c.tripId === trip.id && c.tripVersion === version)
     .sort((a, b) => Date.parse(a.at) - Date.parse(b.at) || a.id.localeCompare(b.id));
   return new Map(
     learnerIds.map((learnerId) => {

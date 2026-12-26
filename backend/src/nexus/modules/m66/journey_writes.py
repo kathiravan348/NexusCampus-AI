@@ -13,6 +13,7 @@ from nexus.modules.m66 import (
     journey,
     journey_checks,
     journey_groups,
+    messages,
     missing,
     movements,
     stays_view,
@@ -228,6 +229,7 @@ async def record_mark(writer: Writer, body: JourneyMarkIn) -> tuple[JourneyViewO
     await db.flush()
     if body.status == "missing":
         await missing.ensure_case_for_short_mark(writer, trip, cp, body)
+    await messages.notify(writer, trip, cp)
     await writer.audit(
         "tripJourneyMark", row.id, "tripId", "tripVersion", "checkpointId", "personKind", "status", "recordedAt"
     )
@@ -346,6 +348,7 @@ async def record_clearance(
     )
     db.add(row)
     await db.flush()
+    await messages.notify(writer, trip, cp)
     await writer.audit(
         "tripJourneyClearance", row.id, "tripId", "tripVersion", "checkpointId", "clearedAt", "exceptedPeople", "reason"
     )

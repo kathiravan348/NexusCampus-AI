@@ -11,7 +11,7 @@ from tests.db.auth_fixtures import PRIYA, sign_in
 from tests.db.m52 import manager, post
 from tests.db.m60 import API, GUARDIAN, TENANT_A, tenant_ids
 from tests.db.m64 import activities_db as activities_db
-from tests.db.m66 import school_vehicles
+from tests.db.m66 import record_consent, school_vehicles
 from tests.db.m66 import trips_db as trips_db
 from tests.db.m66.test_trips_journey import iso, jpost, sample_plan, setup_confirmed_trip, sign_as
 from tests.fake_keycloak import FakeKeycloak
@@ -55,7 +55,7 @@ def test_groups_placements_offline_union_and_move_lock(client: TestClient, kc: F
         )
 
     try:
-        trip_id = str(setup_confirmed_trip(client, ids)["id"])
+        trip_id = str(setup_confirmed_trip(client, ids, trips_db)["id"])
         with trips_db.begin() as conn:
             conn.execute(
                 text("INSERT INTO trip_learners(tenant_id,trip_id,position,learner_id) VALUES(:t,:trip,1,:l)"),
@@ -219,6 +219,7 @@ def test_groups_placements_offline_union_and_move_lock(client: TestClient, kc: F
             201,
         )
         manager(client, kc)
+        record_consent(trips_db, trip_id)
         post(client, f"trips/{trip_id}/status", {"action": "start"}, 200)
         post(
             client,
@@ -299,4 +300,3 @@ def test_groups_placements_offline_union_and_move_lock(client: TestClient, kc: F
         with trips_db.begin() as conn:
             conn.execute(text("DELETE FROM guardian_relationships WHERE id='m66-grp-rel'"))
             conn.execute(text("DELETE FROM trip_learners WHERE learner_id='m66-lrn-2'"))
-            conn.execute(text("DELETE FROM learners WHERE id='m66-lrn-2'"))

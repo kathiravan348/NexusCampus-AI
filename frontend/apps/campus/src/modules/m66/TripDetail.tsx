@@ -22,7 +22,9 @@ import { OccasionSyncCard } from "./OccasionPicker";
 import { RiskAssessmentsSection } from "./RiskAssessments";
 import { RollCallForm } from "./RollCallForm";
 import { TripGroups } from "./TripGroups";
+import { TripMessages } from "./TripMessages";
 import { TripMovements } from "./TripMovements";
+import { TripReadiness } from "./TripReadiness";
 import { TripStays } from "./TripStays";
 import { TripTravel } from "./TripTravel";
 import type { StaffOption } from "./TripDialogs";
@@ -95,6 +97,12 @@ export function TripDetail({
           <CurrentVersionBlock version={current} />
           {earlier.length > 0 && <EarlierVersionsBlock versions={earlier} />}
         </>
+      )}
+
+      <TripMessages trip={trip} />
+
+      {canViewRisks && trip.status !== "completed" && trip.status !== "cancelled" && (
+        <TripReadiness trip={trip} />
       )}
 
       {canViewRisks && <OccasionSyncCard trip={trip} onNotice={onNotice} />}

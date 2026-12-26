@@ -8,6 +8,7 @@ import {
 import { ApiFailure } from "../context";
 import { groupsStore, latestPlacements } from "./m66-groups-store";
 import { ensureMockMissingCase, expectedAtCheckpoint, movementsStore } from "./m66-movements-store";
+import { notifyCount } from "./m66-messages-store";
 import { requireNightCheckActor } from "./m66-stays-store";
 import { relinkMockStops } from "./m66-travel-checkpoints";
 import { mockBusesReadyForDeparture } from "./m66-travel-store";
@@ -200,6 +201,7 @@ function recordMark(ctx: Context): RunResult | Response {
   if (body.status === "missing") {
     ensureMockMissingCase(trip, ctx.staffId!, body);
   }
+  notifyCount(trip, row.checkpointId);
   return {
     body: buildJourneyView(ctx.viewer, trip),
     status: 201,
@@ -294,6 +296,7 @@ function recordClearance(ctx: Context): RunResult | Response {
     deviceId: body.deviceId,
   };
   s.clearances.push(row);
+  notifyCount(trip, row.checkpointId);
   return {
     body: buildJourneyView(ctx.viewer, trip),
     status: 201,

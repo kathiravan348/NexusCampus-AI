@@ -211,7 +211,8 @@ describe("M66 journey checkpoint handlers", () => {
       "Parent notified delay at gate",
     );
 
-    // Trip can now start.
+    // Trip can now start; the nights of the camp are covered in m66-readiness.test.ts.
+    mockDb.tripVersions.find((v) => v.tripId === campId && v.version === 2)!.overnight = false;
     expect(
       (
         await req(

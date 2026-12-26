@@ -44851,6 +44851,186 @@
     "message": "Industrial visit",
     "description": "Trip occasion kind: industrial visit."
   },
+  "m66.readiness.heading": {
+    "message": "Ready to leave",
+    "description": "Trip readiness list (NEX-837): heading of the list of open items before a trip leaves."
+  },
+  "m66.readiness.ready": {
+    "message": "Nothing open",
+    "description": "Trip readiness list (NEX-837): badge when no safety item is open."
+  },
+  "m66.readiness.notReady": {
+    "message": "Not ready",
+    "description": "Trip readiness list (NEX-837): badge when a safety item is open."
+  },
+  "m66.readiness.safety": {
+    "message": "Safety: the trip waits for these",
+    "description": "Trip readiness list (NEX-837): group label of items that stop confirm and start."
+  },
+  "m66.readiness.other": {
+    "message": "Other items: these do not stop the trip",
+    "description": "Trip readiness list (NEX-837): group label of items that never stop the trip."
+  },
+  "m66.readiness.state.done": {
+    "message": "Done",
+    "description": "Trip readiness list (NEX-837): state of an item with nothing open."
+  },
+  "m66.readiness.state.open": {
+    "message": "Open",
+    "description": "Trip readiness list (NEX-837): state of an item that still needs work."
+  },
+  "m66.readiness.state.unchecked": {
+    "message": "Not checked",
+    "description": "Trip readiness list (NEX-837): state when nobody could check the item."
+  },
+  "m66.readiness.people": {
+    "message": "{count, plural, one {# person: {names}} other {# people: {names}}}",
+    "description": "Trip readiness list (NEX-837): who the open item is about; {names} is a comma-separated list."
+  },
+  "m66.readiness.openCount": {
+    "message": "{count, plural, one {# still open} other {# still open}}",
+    "description": "Trip readiness list (NEX-837): number of buses or nights still open."
+  },
+  "m66.readiness.noDrivingRule": {
+    "message": "No driving rule is saved, so the hours were not checked.",
+    "description": "Trip readiness list (NEX-837): why the driving hours are not checked."
+  },
+  "m66.readiness.waived": {
+    "message": "{count, plural, one {# cost waived} other {# costs waived}}",
+    "description": "Trip readiness list (NEX-837): number of waived costs, managers only."
+  },
+  "m66.readiness.blocked": {
+    "message": "The trip cannot go on while these safety items are open.",
+    "description": "Trip readiness list (NEX-837): error above the item names when confirm or start is refused."
+  },
+  "m66.readiness.item.riskApproval": {
+    "message": "Risk check approved for this plan",
+    "description": "Trip readiness list (NEX-837): item name."
+  },
+  "m66.readiness.item.consent": {
+    "message": "Consent of every traveller",
+    "description": "Trip readiness list (NEX-837): item name."
+  },
+  "m66.readiness.item.staffActive": {
+    "message": "Leader and staff active on the dates",
+    "description": "Trip readiness list (NEX-837): item name."
+  },
+  "m66.readiness.item.busPlaces": {
+    "message": "A bus place for everyone",
+    "description": "Trip readiness list (NEX-837): item name."
+  },
+  "m66.readiness.item.busChecks": {
+    "message": "Buses and papers checked",
+    "description": "Trip readiness list (NEX-837): item name."
+  },
+  "m66.readiness.item.drivingHours": {
+    "message": "Driving hours within your rule",
+    "description": "Trip readiness list (NEX-837): item name."
+  },
+  "m66.readiness.item.nightDuty": {
+    "message": "Staff on duty every night",
+    "description": "Trip readiness list (NEX-837): item name."
+  },
+  "m66.readiness.item.nightRooms": {
+    "message": "A room for every learner every night",
+    "description": "Trip readiness list (NEX-837): item name."
+  },
+  "m66.readiness.item.cost": {
+    "message": "Trip cost paid or waived",
+    "description": "Trip readiness list (NEX-837): item name."
+  },
+  "m66.readiness.item.schoolContact": {
+    "message": "School phone number for every bus",
+    "description": "Trip readiness list (NEX-837): item name."
+  },
+  "m66.readiness.item.groups": {
+    "message": "A group for every learner",
+    "description": "Trip readiness list (NEX-837): item name."
+  },
+  "m66.missingConsents.heading": {
+    "message": "Consent by plan version",
+    "description": "Consents tab (NEX-837): heading of the list of missing consents by trip version."
+  },
+  "m66.missingConsents.given": {
+    "message": "{count, plural, one {# learner agreed} other {# learners agreed}}",
+    "description": "Consents tab (NEX-837): learners whose consent is complete for this version."
+  },
+  "m66.missingConsents.state.missing": {
+    "message": "No answer yet",
+    "description": "Consents tab (NEX-837): nobody has decided for this learner."
+  },
+  "m66.missingConsents.state.refused": {
+    "message": "Said no",
+    "description": "Consents tab (NEX-837): a guardian refused or took consent back."
+  },
+  "m66.consentChanges.heading": {
+    "message": "What changed in this trip",
+    "description": "Consent form (NEX-837): accessible table caption."
+  },
+  "m66.consentChanges.intro": {
+    "message": "The plan has changed. Compare it before you decide.",
+    "description": "Consent form (NEX-837): line above the old and new plan."
+  },
+  "m66.consentChanges.detail": {
+    "message": "Detail",
+    "description": "Consent form (NEX-837): first column heading of the comparison."
+  },
+  "m66.consentChanges.before": {
+    "message": "Before",
+    "description": "Consent form (NEX-837): column with the plan the family last answered."
+  },
+  "m66.consentChanges.now": {
+    "message": "Now",
+    "description": "Consent form (NEX-837): column with the current plan."
+  },
+  "m66.consentChanges.changed": {
+    "message": "Changed",
+    "description": "Consent form (NEX-837): badge on a row that differs."
+  },
+  "m66.consentChanges.leaves": {
+    "message": "Leaves",
+    "description": "Consent form (NEX-837): row label, departure time."
+  },
+  "m66.consentChanges.returns": {
+    "message": "Returns",
+    "description": "Consent form (NEX-837): row label, return time."
+  },
+  "m66.consentChanges.place": {
+    "message": "Destination",
+    "description": "Consent form (NEX-837): row label, destination."
+  },
+  "m66.consentChanges.stops": {
+    "message": "Stops",
+    "description": "Consent form (NEX-837): row label, planned stops."
+  },
+  "m66.consentChanges.cost": {
+    "message": "Cost",
+    "description": "Consent form (NEX-837): row label, cost per learner."
+  },
+  "m66.messages.heading": {
+    "message": "Counts of your child",
+    "description": "Family view of a trip (NEX-837): heading of the completed counts."
+  },
+  "m66.messages.empty": {
+    "message": "No count has been completed yet.",
+    "description": "Family view of a trip (NEX-837): empty state."
+  },
+  "m66.messages.kind.left": {
+    "message": "{name} left school",
+    "description": "Family view of a trip (NEX-837): learner counted when leaving school."
+  },
+  "m66.messages.kind.arrived": {
+    "message": "{name} reached the place",
+    "description": "Family view of a trip (NEX-837): learner counted at the destination."
+  },
+  "m66.messages.kind.returned": {
+    "message": "{name} is back at school",
+    "description": "Family view of a trip (NEX-837): learner counted back at school."
+  },
+  "m66.messages.countedAt": {
+    "message": "Counted at {time}",
+    "description": "Family view of a trip (NEX-837): time of the count."
+  },
   "m17.daysAway.review": {
     "message": "Check days away",
     "description": "Button on class attendance roll call to check learners away on a school trip."

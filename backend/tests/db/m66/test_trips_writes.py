@@ -10,7 +10,7 @@ from sqlalchemy import Engine, text
 from tests.db.m52 import key, manager, post
 from tests.db.m60 import API, TENANT_A, tenant_ids
 from tests.db.m64 import activities_db as activities_db
-from tests.db.m66 import trip_input, version_input
+from tests.db.m66 import record_consent, trip_input, version_input
 from tests.db.m66 import trips_db as trips_db
 from tests.fake_keycloak import FakeKeycloak
 
@@ -80,6 +80,7 @@ def test_lifecycle(client: TestClient, kc: FakeKeycloak, trips_db: Engine) -> No
     post(client, f"risk-assessments/{risk['id']}/approve", {}, 200)
     post(client, f"risk-assessments/{risk['id']}/approve", {}, 409)
     post(client, path + "/status", {"action": "open_consent"}, 200)
+    record_consent(trips_db, trip["id"])
     post(client, path + "/status", {"action": "confirm"}, 200)
     clear_departure(client, plan_departure(client, trip["id"], 1))
     assert client.patch(API + path, json=body["trip"], headers=key()).status_code == 409
@@ -87,6 +88,12 @@ def test_lifecycle(client: TestClient, kc: FakeKeycloak, trips_db: Engine) -> No
     version = post(client, path + "/versions", {**version_input(), "changeSummary": "New plan"}, 201)
     assert version["version"] == 2
     assert client.get(API + "trips?status=open_for_consent").json()["total"] == 1
+    refused = post(client, path + "/status", {"action": "confirm"}, 409)
+    assert [d["path"] for d in refused["error"]["details"]] == ["risk_approval", "consent"]
+    hazards = [{"hazard": "Traffic", "likelihood": 2, "severity": 3, "controls": "Cross together"}]
+    second = post(client, "risk-assessments", {"tripId": trip["id"], "hazards": hazards}, 201)
+    post(client, f"risk-assessments/{second['id']}/approve", {}, 200)
+    record_consent(trips_db, trip["id"])
     post(client, path + "/status", {"action": "confirm"}, 200)
     # The count of version 1 does not carry over, and a plan without a departure count is no count.
     post(client, path + "/status", {"action": "start"}, 409)

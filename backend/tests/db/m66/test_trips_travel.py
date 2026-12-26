@@ -9,10 +9,10 @@ from sqlalchemy import Engine, text
 
 from nexus.agent.tenant_export import ENCRYPTED_COLUMNS
 from tests.db.auth_fixtures import PRIYA, sign_in
-from tests.db.m52 import manager, post
+from tests.db.m52 import key, manager, post
 from tests.db.m60 import API, GUARDIAN, TENANT_A, tenant_ids
 from tests.db.m64 import activities_db as activities_db
-from tests.db.m66 import school_vehicles, trip_input, version_input
+from tests.db.m66 import record_consent, school_vehicles, trip_input, version_input
 from tests.db.m66 import trips_db as trips_db
 from tests.db.m66.test_trips_journey import iso, jpost
 from tests.fake_keycloak import FakeKeycloak
@@ -20,7 +20,7 @@ from tests.fake_keycloak import FakeKeycloak
 Row = dict[str, object]
 
 
-def _make_confirmed_trip(client: TestClient, ids: dict[str, str], *, departs: str, returns: str) -> str:
+def _make_confirmed_trip(client: TestClient, ids: dict[str, str], *, departs: str, returns: str, db: Engine) -> str:
     trip = jpost(
         client,
         "trips",
@@ -42,6 +42,18 @@ def _make_confirmed_trip(client: TestClient, ids: dict[str, str], *, departs: st
     )
     post(client, f"risk-assessments/{risk['id']}/approve", {}, 200)
     post(client, f"trips/{trip_id}/status", {"action": "open_consent"}, 200)
+    record_consent(db, trip_id)
+    learner_room = {"stayPlace": "Lodge", "label": "Room 1", "beds": 2, "occupantKind": "learner"}
+    nights = [f"2026-12-{day}" for day in range(int(departs[8:10]), int(returns[8:10]) + 1)]
+    for last in (len(nights) - 1, len(nights)):
+        # The last night depends on the local return date.
+        duties = [{"night": night, "staffProfileIds": [ids["staff1"]]} for night in nights[:last]]
+        body = {"tripVersion": 1, "rooms": [learner_room], "duties": duties}
+        stays = client.post(API + f"trips/{trip_id}/stays/plan", json=body, headers=key())
+        if stays.status_code == 200 and not stays.json()["nightsWithoutDuty"]:
+            break
+    room = {"tripVersion": 1, "personKind": "learner", "personRefId": ids["learner"], "fromNight": nights[0]}
+    post(client, f"trips/{trip_id}/room-placements", {**room, "roomId": stays.json()["rooms"][0]["id"]}, 201)
     post(client, f"trips/{trip_id}/status", {"action": "confirm"}, 200)
     return trip_id
 
@@ -75,7 +87,9 @@ def test_long_journey_hired_papers_driving_rules_overlap_sealing_and_sheet(
             )
         )
 
-    trip_id = _make_confirmed_trip(client, ids, departs="2026-12-20T06:00:00Z", returns="2026-12-22T18:00:00Z")
+    trip_id = _make_confirmed_trip(
+        client, ids, departs="2026-12-20T06:00:00Z", returns="2026-12-22T18:00:00Z", db=trips_db
+    )
     # Create two buses: Bus 1 (hired), Bus 2 (own/plain)
     gv = jpost(
         client,
@@ -91,6 +105,7 @@ def test_long_journey_hired_papers_driving_rules_overlap_sealing_and_sheet(
         200,
     )
     bus1_id, bus2_id = gv["buses"][0]["id"], gv["buses"][1]["id"]
+    group = gv["groups"][0]["id"]
 
     # A bus with no school vehicle and no hired record has had nothing checked, so it is not ready to leave.
     assert client.get(API + f"trips/{trip_id}/travel").json()["allBusesReady"] is False
@@ -254,6 +269,14 @@ def test_long_journey_hired_papers_driving_rules_overlap_sealing_and_sheet(
     tv = post(client, f"trips/{trip_id}/buses/{bus1_id}/hired", {**hired_payload, "papers": good_papers}, 200)
     assert tv["buses"][0]["readyForDeparture"] is True
     post(client, "trip-journey-clearances", clear_body, 201)
+    # Two safety items are left: nobody has a bus place, and the driving plan breaks the institution's own rule.
+    refused = post(client, f"trips/{trip_id}/status", {"action": "start"}, 409)
+    assert [d["path"] for d in refused["error"]["details"]] == ["bus_places", "driving_hours"]
+    for kind, ref in (("learner", ids["learner"]), ("staff", ids["staff1"]), ("staff", ids["staff2"])):
+        place = {"tripVersion": 1, "personKind": kind, "personRefId": ref, "busId": bus1_id}
+        post(client, f"trips/{trip_id}/placements", {**place, "groupId": group} if kind == "learner" else place, 201)
+    rule = {"maxDriveMinutes": 400, "minBreakMinutes": 45, "maxDailyDriveMinutes": 540, "source": "Local rule"}
+    post(client, f"trips/{trip_id}/driving-rule", rule, 200)
     post(client, f"trips/{trip_id}/status", {"action": "start"}, 200)
 
     # 6. DB sealing & audit check: no plain driver name or phone in DB or audit logs!
@@ -296,7 +319,9 @@ def test_stop_count_points_keep_their_place_and_survive_a_new_plan(
     with trips_db.begin() as conn:
         ids = tenant_ids(conn, TENANT_A)
         vehicle1, vehicle2 = school_vehicles(conn)
-    trip_id = _make_confirmed_trip(client, ids, departs="2026-12-20T06:00:00Z", returns="2026-12-22T18:00:00Z")
+    trip_id = _make_confirmed_trip(
+        client, ids, departs="2026-12-20T06:00:00Z", returns="2026-12-22T18:00:00Z", db=trips_db
+    )
     gv = jpost(
         client,
         f"trips/{trip_id}/groups/plan",
@@ -327,7 +352,7 @@ def test_stop_count_points_keep_their_place_and_survive_a_new_plan(
 
     def places() -> list[str]:
         view = client.get(API + f"trips/{trip_id}/journey").json()
-        return [cp["name"] for cp in view["checkpoints"]]
+        return [cp["name"] for cp in view["checkpoints"] if cp["kind"] not in ("night_check", "morning_check")]
 
     # A stop goes where its time belongs: before a later point and always before the return.
     morning, late = stop("Lake view", "2026-12-20T09:00:00Z"), stop("Hill cafe", "2026-12-22T15:00:00Z")
@@ -347,7 +372,11 @@ def test_stop_count_points_keep_their_place_and_survive_a_new_plan(
 
     # A new journey plan that still has the point keeps the link; one without it leaves the stop alone.
     view = client.get(API + f"trips/{trip_id}/journey").json()
-    same = [{k: cp[k] for k in ("kind", "name", "place", "plannedAt")} for cp in view["checkpoints"]]
+    same = [
+        {k: cp[k] for k in ("kind", "name", "place", "plannedAt")}
+        for cp in view["checkpoints"]
+        if cp["name"] in ("School gate", "Lake view", "Museum", "Hill cafe", "Back at school")
+    ]
     jpost(client, f"trips/{trip_id}/journey/plan", {"tripVersion": 1, "checkpoints": same, "helpers": []}, 200)
     linked = client.get(API + f"trips/{trip_id}/travel").json()["buses"][0]["stops"][0]
     ids_now = {cp["name"]: cp["id"] for cp in client.get(API + f"trips/{trip_id}/journey").json()["checkpoints"]}

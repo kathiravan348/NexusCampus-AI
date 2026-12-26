@@ -1312,6 +1312,61 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
     ],
   ],
   [
+    "TripReadiness",
+    C.TripReadinessSchema,
+    [
+      {
+        tripId: "trip-sample",
+        tripVersion: 2,
+        tripStatus: "open_for_consent",
+        ready: false,
+        items: [
+          {
+            code: "consent",
+            safety: true,
+            state: "open",
+            openCount: 1,
+            people: [{ kind: "learner", refId: "learner-1", name: "Sample learner" }],
+            waivedCount: null,
+          },
+          {
+            code: "cost",
+            safety: false,
+            state: "open",
+            openCount: null,
+            people: [],
+            waivedCount: null,
+          },
+        ],
+        consentVersions: [
+          {
+            version: 2,
+            givenCount: 0,
+            waiting: [{ learnerId: "learner-1", name: "Sample learner", state: "missing" }],
+          },
+        ],
+      },
+    ],
+  ],
+  [
+    "TripMessages",
+    C.TripMessagesSchema,
+    [
+      {
+        tripId: "trip-sample",
+        items: [
+          {
+            id: "tmg-sample",
+            learnerId: "learner-1",
+            name: "Sample learner",
+            kind: "left",
+            countedAt: "2026-12-20T07:00:00Z",
+          },
+        ],
+      },
+    ],
+  ],
+  [
     "TripMovementsView",
     C.TripMovementsViewSchema,
     [

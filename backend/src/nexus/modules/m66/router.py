@@ -18,8 +18,10 @@ from nexus.modules.m66 import (
     journey_checks,
     journey_leaders,
     medical,
+    messages,
     movements,
     occasions,
+    readiness,
     service,
     stays_view,
     travel_view,
@@ -197,6 +199,16 @@ async def trip_journey_exceptions(
     return result
 
 
+@router.get("/trips/{row_id}/readiness")
+async def trip_readiness(auth: Read, row_id: str) -> readiness.TripReadinessOut:
+    return await readiness.get_readiness(auth, row_id)
+
+
+@router.get("/trips/{row_id}/messages")
+async def trip_messages(auth: Read, row_id: str) -> messages.TripMessagesOut:
+    return await messages.get_messages(auth, row_id)
+
+
 @router.get("/trips/{row_id}/groups")
 async def trip_groups(auth: Read, row_id: str) -> TripGroupsViewOut:
     return await groups.get_groups_view(auth, row_id)
@@ -218,9 +230,7 @@ async def trip_travel(auth: Read, row_id: str) -> TripTravelViewOut:
 
 
 @router.get("/trips/{row_id}/travel/hired-contacts")
-async def trip_hired_contacts(
-    auth: Read, row_id: str, request: Request, response: Response
-) -> HiredDriverContactsOut:
+async def trip_hired_contacts(auth: Read, row_id: str, request: Request, response: Response) -> HiredDriverContactsOut:
     result = await travel_view.get_hired_contacts(auth, row_id, request.app.state.field_cipher)
     response.headers["Cache-Control"] = "no-store"
     return result

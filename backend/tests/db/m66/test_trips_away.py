@@ -11,7 +11,7 @@ from tests.db.m52 import manager, post
 from tests.db.m60 import API, TENANT_A, TENANT_B, tenant_ids
 from tests.db.m64 import activities_db as activities_db
 from tests.db.m66 import minor_participant as minor_participant
-from tests.db.m66 import trip_input, version_input
+from tests.db.m66 import record_consent, trip_input, version_input
 from tests.db.m66 import trips_db as trips_db
 from tests.db.m66.test_trips_groups import ensure_second_learner
 from tests.db.m66.test_trips_journey import iso, jpost
@@ -249,6 +249,9 @@ def test_days_away_suggestions_rules_privacy_and_isolation(
             )
 
         # Manager confirms, plans checkpoints, confirms learner 1 & 2 present, clears departure, starts.
+        # The trip waits for learner 2, whose family then says yes and takes it back once the trip runs.
+        post(client, f"trips/{trip_id}/status", {"action": "confirm"}, 409)
+        record_consent(trips_db, trip_id)
         post(client, f"trips/{trip_id}/status", {"action": "confirm"}, 200)
         plan = jpost(
             client,
@@ -306,8 +309,19 @@ def test_days_away_suggestions_rules_privacy_and_isolation(
             201,
         )
         post(client, f"trips/{trip_id}/status", {"action": "start"}, 200)
+        with trips_db.begin() as conn:
+            conn.execute(
+                text(
+                    "INSERT INTO trip_consents (id, tenant_id, trip_id, trip_version, learner_id, "
+                    "guardian_person_id, decision, medical_note_shared, at, signature_method) "
+                    "SELECT gen_random_uuid()::text, tenant_id, trip_id, trip_version, learner_id, "
+                    "guardian_person_id, 'withdrawn', false, now(), 'portal_click' FROM trip_consents "
+                    "WHERE trip_id=:trip AND learner_id<>:l"
+                ),
+                {"trip": trip_id, "l": ids["learner"]},
+            )
 
-        # 1. During-period session suggests ONLY learner 1 (consented + present); learner 2 (no consent) excluded.
+        # 1. During-period session suggests ONLY learner 1 (consented, present), not learner 2 (withdrawn).
         # Privacy check: only learnerId and suggestedStatus ('excused'), no destination/health/consent/payment.
         during = client.get(f"{API}attendance-sessions/{ses['during']}/days-away")
         assert during.status_code == 200, during.text

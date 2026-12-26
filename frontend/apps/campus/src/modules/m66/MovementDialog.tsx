@@ -46,7 +46,11 @@ export function MovementDialog({
   const deviceId = useThisDeviceId();
   const record = useRecordTripMovement();
   const [open, setOpen] = useState(false);
-  const [kind, setKind] = useState<MovementKind>("joined");
+  const [kindChoice, setKind] = useState<MovementKind>("joined");
+  // Before the trip is confirmed only "not travelling" can be recorded, for a learner without consent.
+  const beforeConfirm = movements.tripStatus === "open_for_consent";
+  const kinds = beforeConfirm ? KINDS.slice(0, 1) : KINDS;
+  const kind = beforeConfirm ? "not_travelling" : kindChoice;
   const [checkpointId, setCheckpointId] = useState(journey.checkpoints[0]?.id ?? "");
   const [personKey, setPersonKey] = useState("");
   const [collectorChoice, setCollectorChoice] = useState("");
@@ -57,7 +61,7 @@ export function MovementDialog({
 
   const canAct =
     movements.canRecord &&
-    (movements.tripStatus === "confirmed" || movements.tripStatus === "running") &&
+    (beforeConfirm || movements.tripStatus === "confirmed" || movements.tripStatus === "running") &&
     journey.checkpoints.length > 0;
 
   const people = useMemo(
@@ -178,7 +182,7 @@ export function MovementDialog({
           )}
           <Select
             label={t("m66.movements.kindLabel")}
-            options={KINDS.map((k) => ({ value: k, label: t(`m66.movements.kind.${camel(k)}`) }))}
+            options={kinds.map((k) => ({ value: k, label: t(`m66.movements.kind.${camel(k)}`) }))}
             value={kind}
             className="min-h-11"
             onChange={(e) => setKind(e.target.value as MovementKind)}

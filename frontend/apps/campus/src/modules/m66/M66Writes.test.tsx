@@ -187,6 +187,42 @@ describe("M66 manager writes and offline roll calls (Trips & consent)", () => {
       ).closest("li")!;
       fireEvent.click(within(gardenCard).getByRole("button", { name: "Show details" }));
       fireEvent.click(await within(gardenCard).findByRole("button", { name: "Confirm trip" }, T));
+      // The new version has neither an approved risk check nor consent, so the trip waits.
+      await within(gardenCard).findByText(
+        "The trip cannot go on while these safety items are open.",
+        {},
+        T,
+      );
+      const open = within(gardenCard).getAllByRole("list", { name: /^Safety/ })[0]!;
+      expect(within(open).getByText("Consent of every traveller")).toBeVisible();
+      fireEvent.click(await within(gardenCard).findByRole("button", { name: "Approve" }, T));
+      await screen.findByText("Risk assessment approved", {}, T);
+      const planned = mockDb.trips.find((tr) => tr.id === createdTrip.id)!;
+      v2.overnight = false;
+      for (const learnerId of planned.learnerIds) {
+        const { personId } = mockDb.learners.find((l) => l.id === learnerId)!;
+        const minor = mockDb.people.find((p) => p.id === personId)!.isMinor;
+        const signers = minor
+          ? mockDb.guardianRelationships
+              .filter((r) => r.learnerPersonId === personId)
+              .map((r) => r.guardianPersonId)
+          : [personId];
+        for (const guardianPersonId of signers)
+          mockDb.tripConsents.push({
+            id: `consent-${learnerId}-${guardianPersonId}`,
+            tenantId: TENANT.riverside,
+            tripId: planned.id,
+            tripVersion: 2,
+            learnerId,
+            guardianPersonId,
+            decision: "given",
+            medicalNoteShared: false,
+            at: new Date().toISOString(),
+            signatureMethod: "portal_click",
+            paperFileId: null,
+          });
+      }
+      fireEvent.click(within(gardenCard).getByRole("button", { name: "Confirm trip" }));
       await waitFor(
         () =>
           expect(

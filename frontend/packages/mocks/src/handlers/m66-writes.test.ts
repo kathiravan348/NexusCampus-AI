@@ -1,3 +1,4 @@
+import { ApiErrorSchema, type TripConsent } from "@nexus/contracts";
 import { afterAll, afterEach, beforeAll, expect, it } from "vitest";
 import { MOCK_HEADER } from "../context";
 import { mockDb, resetMockDb } from "../db";
@@ -20,6 +21,31 @@ function post(
       "Idempotency-Key": key,
     },
     body: JSON.stringify(body),
+  });
+}
+function consentOfAll(tripId: string, tripVersion: number): TripConsent[] {
+  const trip = mockDb.trips.find((t) => t.id === tripId)!;
+  return trip.learnerIds.flatMap((learnerId) => {
+    const { personId } = mockDb.learners.find((l) => l.id === learnerId)!;
+    const minor = mockDb.people.find((p) => p.id === personId)!.isMinor;
+    const signers = minor
+      ? mockDb.guardianRelationships
+          .filter((r) => r.learnerPersonId === personId)
+          .map((r) => r.guardianPersonId)
+      : [personId];
+    return signers.map((guardianPersonId) => ({
+      id: `consent-${learnerId}-${guardianPersonId}`,
+      tenantId: tenant,
+      tripId,
+      tripVersion,
+      learnerId,
+      guardianPersonId,
+      decision: "given" as const,
+      medicalNoteShared: false,
+      at: new Date().toISOString(),
+      signatureMethod: "portal_click" as const,
+      paperFileId: null,
+    }));
   });
 }
 beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
@@ -67,6 +93,12 @@ it("creates a trip and requires human risk approval before opening consent", asy
   const risk = mockDb.riskAssessments.at(-1)!;
   expect((await post(`/risk-assessments/${risk.id}/approve`)).status).toBe(200);
   expect((await post(path, { action: "open_consent" })).status).toBe(200);
+  const refused = await post(path, { action: "confirm" });
+  expect(refused.status).toBe(409);
+  const { error } = ApiErrorSchema.parse(await refused.json());
+  expect(error.details?.map((d) => d.path)).toContain("consent");
+  mockDb.tripVersions.at(-1)!.overnight = false;
+  mockDb.tripConsents.push(...consentOfAll(trip.id, 1));
   expect((await post(path, { action: "confirm" })).status).toBe(200);
   expect(
     (await post(`/trips/${trip.id}/versions`, { ...body.version, changeSummary: "Updated plan" }))

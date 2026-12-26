@@ -370,7 +370,11 @@ async def record_movement(writer: Writer, body: TripMovementIn) -> tuple[TripMov
 
     if (
         body.recorded_at > datetime.now(UTC)
-        or trip.status not in ("confirmed", "running")
+        # Before the trip is confirmed, a learner without consent can only be recorded as not travelling (NEX-837).
+        or (
+            trip.status not in ("confirmed", "running")
+            and not (trip.status == "open_for_consent" and body.kind == "not_travelling")
+        )
         or body.trip_version != trip.current_version
     ):
         raise conflict()

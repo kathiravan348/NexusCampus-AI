@@ -844,6 +844,10 @@
     "valid": true
   },
   {
+    "text": "A bus place for everyone",
+    "valid": true
+  },
+  {
     "text": "A campus",
     "valid": true
   },
@@ -889,6 +893,10 @@
   },
   {
     "text": "A gate pass was changed",
+    "valid": true
+  },
+  {
+    "text": "A group for every learner",
     "valid": true
   },
   {
@@ -993,6 +1001,10 @@
   },
   {
     "text": "A rollover run is already open for this year.",
+    "valid": true
+  },
+  {
+    "text": "A room for every learner every night",
     "valid": true
   },
   {
@@ -4720,6 +4732,10 @@
     "valid": true
   },
   {
+    "text": "Before",
+    "valid": true
+  },
+  {
     "text": "Beginner",
     "valid": true
   },
@@ -5125,6 +5141,10 @@
   },
   {
     "text": "Buses and groups",
+    "valid": true
+  },
+  {
+    "text": "Buses and papers checked",
     "valid": true
   },
   {
@@ -5713,6 +5733,10 @@
   },
   {
     "text": "Change {count, number} decisions",
+    "valid": true
+  },
+  {
+    "text": "Changed",
     "valid": true
   },
   {
@@ -7672,6 +7696,14 @@
     "valid": true
   },
   {
+    "text": "Consent by plan version",
+    "valid": true
+  },
+  {
+    "text": "Consent of every traveller",
+    "valid": true
+  },
+  {
     "text": "Consent on file",
     "valid": true
   },
@@ -7881,6 +7913,10 @@
   },
   {
     "text": "Corrects an earlier entry",
+    "valid": true
+  },
+  {
+    "text": "Cost",
     "valid": true
   },
   {
@@ -8100,6 +8136,10 @@
     "valid": true
   },
   {
+    "text": "Counted at {time}",
+    "valid": true
+  },
+  {
     "text": "Counted at: {date}",
     "valid": true
   },
@@ -8137,6 +8177,10 @@
   },
   {
     "text": "Counts & audits",
+    "valid": true
+  },
+  {
+    "text": "Counts of your child",
     "valid": true
   },
   {
@@ -9096,6 +9140,10 @@
     "valid": true
   },
   {
+    "text": "Detail",
+    "valid": true
+  },
+  {
     "text": "Details",
     "valid": true
   },
@@ -9685,6 +9733,10 @@
   },
   {
     "text": "Drives",
+    "valid": true
+  },
+  {
+    "text": "Driving hours within your rule",
     "valid": true
   },
   {
@@ -15220,6 +15272,10 @@
     "valid": true
   },
   {
+    "text": "Leader and staff active on the dates",
+    "valid": true
+  },
+  {
     "text": "Leader exception reason",
     "valid": true
   },
@@ -15461,6 +15517,10 @@
   },
   {
     "text": "Leave {leave} · Return by {returnBy}",
+    "valid": true
+  },
+  {
+    "text": "Leaves",
     "valid": true
   },
   {
@@ -18028,6 +18088,10 @@
     "valid": true
   },
   {
+    "text": "No answer yet",
+    "valid": true
+  },
+  {
     "text": "No answers yet.",
     "valid": true
   },
@@ -18288,6 +18352,10 @@
     "valid": true
   },
   {
+    "text": "No count has been completed yet.",
+    "valid": true
+  },
+  {
     "text": "No coupons yet.",
     "valid": true
   },
@@ -18413,6 +18481,10 @@
   },
   {
     "text": "No doubts to show.",
+    "valid": true
+  },
+  {
+    "text": "No driving rule is saved, so the hours were not checked.",
     "valid": true
   },
   {
@@ -19748,6 +19820,10 @@
     "valid": true
   },
   {
+    "text": "Not ready",
+    "valid": true
+  },
+  {
     "text": "Not ready. Maintenance report submitted.",
     "valid": true
   },
@@ -19912,6 +19988,10 @@
     "valid": true
   },
   {
+    "text": "Nothing open",
+    "valid": true
+  },
+  {
     "text": "Nothing recorded yet",
     "valid": true
   },
@@ -19949,6 +20029,10 @@
   },
   {
     "text": "Notify",
+    "valid": true
+  },
+  {
+    "text": "Now",
     "valid": true
   },
   {
@@ -20773,6 +20857,10 @@
   },
   {
     "text": "Other document",
+    "valid": true
+  },
+  {
+    "text": "Other items: these do not stop the trip",
     "valid": true
   },
   {
@@ -23084,6 +23172,10 @@
     "valid": true
   },
   {
+    "text": "Ready to leave",
+    "valid": true
+  },
+  {
     "text": "Ready to send",
     "valid": true
   },
@@ -24784,6 +24876,10 @@
     "valid": true
   },
   {
+    "text": "Returns",
+    "valid": true
+  },
+  {
     "text": "Returns at",
     "valid": true
   },
@@ -25073,6 +25169,10 @@
   },
   {
     "text": "Risk assessments",
+    "valid": true
+  },
+  {
+    "text": "Risk check approved for this plan",
     "valid": true
   },
   {
@@ -25520,6 +25620,14 @@
     "valid": true
   },
   {
+    "text": "Safety: the trip waits for these",
+    "valid": true
+  },
+  {
+    "text": "Said no",
+    "valid": true
+  },
+  {
     "text": "Sale",
     "valid": true
   },
@@ -25945,6 +26053,10 @@
   },
   {
     "text": "School contact phone (for driver sheet)",
+    "valid": true
+  },
+  {
+    "text": "School phone number for every bus",
     "valid": true
   },
   {
@@ -27517,6 +27629,10 @@
   },
   {
     "text": "Staff must confirm these marks before they count.",
+    "valid": true
+  },
+  {
+    "text": "Staff on duty every night",
     "valid": true
   },
   {
@@ -29336,6 +29452,10 @@
     "valid": true
   },
   {
+    "text": "The plan has changed. Compare it before you decide.",
+    "valid": true
+  },
+  {
     "text": "The post you replied to is no longer available.",
     "valid": true
   },
@@ -29537,6 +29657,10 @@
   },
   {
     "text": "The totals could not be loaded.",
+    "valid": true
+  },
+  {
+    "text": "The trip cannot go on while these safety items are open.",
     "valid": true
   },
   {
@@ -30773,6 +30897,10 @@
   },
   {
     "text": "Trip cancelled",
+    "valid": true
+  },
+  {
+    "text": "Trip cost paid or waived",
     "valid": true
   },
   {
@@ -32636,6 +32764,10 @@
     "valid": true
   },
   {
+    "text": "What changed in this trip",
+    "valid": true
+  },
+  {
     "text": "What changes for each learner",
     "valid": true
   },
@@ -34256,6 +34388,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# cost waived} other {# costs waived}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# day} other {# days}} left to roll back.",
     "valid": true
   },
@@ -34305,6 +34441,10 @@
   },
   {
     "text": "{count, plural, one {# item} other {# items}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# learner agreed} other {# learners agreed}}",
     "valid": true
   },
   {
@@ -34368,6 +34508,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# person: {names}} other {# people: {names}}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# photo} other {# photos}}",
     "valid": true
   },
@@ -34405,6 +34549,10 @@
   },
   {
     "text": "{count, plural, one {# step} other {# steps}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# still open} other {# still open}}",
     "valid": true
   },
   {
@@ -34644,6 +34792,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# बाकी} other {# बाकी}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# बिस्तर} other {# बिस्तर}}",
     "valid": true
   },
@@ -34672,6 +34824,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# विद्यार्थी की सहमति मिली} other {# विद्यार्थियों की सहमति मिली}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# विषय जोड़ें} other {# विषय जोड़ें}}",
     "valid": true
   },
@@ -34692,6 +34848,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# व्यक्ति: {names}} other {# लोग: {names}}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# व्यक्ति} other {# लोग}} अभी तक उपस्थित पुष्ट नहीं हुए हैं।",
     "valid": true
   },
@@ -34701,6 +34861,10 @@
   },
   {
     "text": "{count, plural, one {# शिक्षार्थी} other {# शिक्षार्थी}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# शुल्क माफ} other {# शुल्क माफ}}",
     "valid": true
   },
   {
@@ -34800,6 +34964,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# கட்டணம் தள்ளுபடி} other {# கட்டணங்கள் தள்ளுபடி}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# கட்டணம் திருப்பப்பட்டது} other {# கட்டணங்கள் திருப்பப்பட்டன}}",
     "valid": true
   },
@@ -34845,6 +35013,10 @@
   },
   {
     "text": "{count, plural, one {# நபரிடம் ஏற்கனவே இருந்தது} other {# நபர்களிடம் ஏற்கனவே இருந்தது}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# நபர்: {names}} other {# பேர்: {names}}}",
     "valid": true
   },
   {
@@ -34944,6 +35116,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# மாணவருக்கு ஒப்புதல்} other {# மாணவர்களுக்கு ஒப்புதல்}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# மாணவர் ஆய்வாளர்} other {# மாணவர் ஆய்வாளர்கள்}}",
     "valid": true
   },
@@ -34969,6 +35145,10 @@
   },
   {
     "text": "{count, plural, one {# மாற்றம் ஒத்திசைக்கக் காத்திருக்கிறது} other {# மாற்றங்கள் ஒத்திசைக்கக் காத்திருக்கின்றன}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# மீதமுள்ளது} other {# மீதமுள்ளன}}",
     "valid": true
   },
   {
@@ -36564,11 +36744,23 @@
     "valid": true
   },
   {
+    "text": "{name} is back at school",
+    "valid": true
+  },
+  {
     "text": "{name} is closed",
     "valid": true
   },
   {
     "text": "{name} is live",
+    "valid": true
+  },
+  {
+    "text": "{name} left school",
+    "valid": true
+  },
+  {
+    "text": "{name} reached the place",
     "valid": true
   },
   {
@@ -36732,6 +36924,10 @@
     "valid": true
   },
   {
+    "text": "{name} गंतव्य पर पहुंचे",
+    "valid": true
+  },
+  {
     "text": "{name} द्वारा {date} को निपटाया गया",
     "valid": true
   },
@@ -36820,11 +37016,19 @@
     "valid": true
   },
   {
+    "text": "{name} वापस स्कूल में",
+    "valid": true
+  },
+  {
     "text": "{name} संपादित करें",
     "valid": true
   },
   {
     "text": "{name} से मिलने आए हैं",
+    "valid": true
+  },
+  {
+    "text": "{name} स्कूल से रवाना",
     "valid": true
   },
   {
@@ -36928,6 +37132,10 @@
     "valid": true
   },
   {
+    "text": "{name} சேருமிடத்தை அடைந்தார்",
+    "valid": true
+  },
+  {
     "text": "{name} சேவையகத்துக்குப் புதிய குறியீட்டை உருவாக்கவா?",
     "valid": true
   },
@@ -37013,6 +37221,14 @@
   },
   {
     "text": "{name} பருவத்தில் கற்பித்தல் நாள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "{name} பள்ளிக்குத் திரும்பினார்",
+    "valid": true
+  },
+  {
+    "text": "{name} பள்ளியிலிருந்து புறப்பட்டார்",
     "valid": true
   },
   {
@@ -39116,6 +39332,10 @@
     "valid": true
   },
   {
+    "text": "अन्य बातें: इनसे यात्रा नहीं रुकती",
+    "valid": true
+  },
+  {
     "text": "अन्य योजना",
     "valid": true
   },
@@ -39401,6 +39621,10 @@
   },
   {
     "text": "अप्रत्यक्ष खर्च",
+    "valid": true
+  },
+  {
+    "text": "अब",
     "valid": true
   },
   {
@@ -39729,6 +39953,10 @@
   },
   {
     "text": "अभी कोई गतिविधि नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई गिनती पूरी नहीं हुई है।",
     "valid": true
   },
   {
@@ -40101,6 +40329,10 @@
   },
   {
     "text": "अभी जमा नहीं हुआ",
+    "valid": true
+  },
+  {
+    "text": "अभी जवाब नहीं",
     "valid": true
   },
   {
@@ -41316,6 +41548,10 @@
     "valid": true
   },
   {
+    "text": "आपके बच्चे की गिनती",
+    "valid": true
+  },
+  {
     "text": "आपके बच्चों के प्रमाण-पत्र",
     "valid": true
   },
@@ -42080,6 +42316,10 @@
     "valid": true
   },
   {
+    "text": "इन तारीखों पर प्रभारी और कर्मचारी सक्रिय",
+    "valid": true
+  },
+  {
     "text": "इन प्रविष्टियों की पुष्टि कर्मचारी करेंगे, तभी ये मान्य होंगी।",
     "valid": true
   },
@@ -42744,6 +42984,10 @@
     "valid": true
   },
   {
+    "text": "इस यात्रा में क्या बदला",
+    "valid": true
+  },
+  {
     "text": "इस यात्रा संस्करण के लिए अभी कोई उपस्थिति बिंदु योजनाबद्ध नहीं है।",
     "valid": true
   },
@@ -42753,6 +42997,10 @@
   },
   {
     "text": "इस यात्री की जाँच करें",
+    "valid": true
+  },
+  {
+    "text": "इस योजना की जोखिम जांच स्वीकृत",
     "valid": true
   },
   {
@@ -46348,6 +46596,10 @@
     "valid": true
   },
   {
+    "text": "कुछ बाकी नहीं",
+    "valid": true
+  },
+  {
     "text": "कुछ हिस्से काम नहीं कर रहे हैं।",
     "valid": true
   },
@@ -48369,6 +48621,10 @@
   },
   {
     "text": "गिनती का नोट",
+    "valid": true
+  },
+  {
+    "text": "गिनती का समय {time}",
     "valid": true
   },
   {
@@ -50716,6 +50972,10 @@
     "valid": true
   },
   {
+    "text": "ड्राइविंग के घंटे आपके नियम के भीतर",
+    "valid": true
+  },
+  {
     "text": "ड्राइविंग नियम उल्लंघन",
     "valid": true
   },
@@ -50729,6 +50989,10 @@
   },
   {
     "text": "ड्राइविंग नियम सहेजा गया।",
+    "valid": true
+  },
+  {
+    "text": "ड्राइविंग नियम सहेजा नहीं गया है, इसलिए घंटे जांचे नहीं गए।",
     "valid": true
   },
   {
@@ -50941,6 +51205,10 @@
   },
   {
     "text": "तैयार चिह्नित करें",
+    "valid": true
+  },
+  {
+    "text": "तैयार नहीं",
     "valid": true
   },
   {
@@ -53633,6 +53901,10 @@
   },
   {
     "text": "पहली बिलिंग",
+    "valid": true
+  },
+  {
+    "text": "पहले",
     "valid": true
   },
   {
@@ -56972,6 +57244,10 @@
     "valid": true
   },
   {
+    "text": "बदला",
+    "valid": true
+  },
+  {
     "text": "बदला गया",
     "valid": true
   },
@@ -57184,6 +57460,10 @@
     "valid": true
   },
   {
+    "text": "बसें और कागज़ात जांचे गए",
+    "valid": true
+  },
+  {
     "text": "बसें और समूह",
     "valid": true
   },
@@ -57201,6 +57481,10 @@
   },
   {
     "text": "बहुत कम",
+    "valid": true
+  },
+  {
+    "text": "बाकी",
     "valid": true
   },
   {
@@ -58333,6 +58617,10 @@
   },
   {
     "text": "मध्यवर्ती",
+    "valid": true
+  },
+  {
+    "text": "मना किया",
     "valid": true
   },
   {
@@ -60652,6 +60940,10 @@
     "valid": true
   },
   {
+    "text": "यात्रा शुल्क चुकाया या माफ",
+    "valid": true
+  },
+  {
     "text": "यात्रा संपादित करें",
     "valid": true
   },
@@ -60752,6 +61044,10 @@
     "valid": true
   },
   {
+    "text": "ये सुरक्षा बातें बाकी रहने तक यात्रा आगे नहीं बढ़ सकती।",
+    "valid": true
+  },
+  {
     "text": "योग लोड नहीं हो सके।",
     "valid": true
   },
@@ -60848,6 +61144,10 @@
     "valid": true
   },
   {
+    "text": "योजना के हर संस्करण की सहमति",
+    "valid": true
+  },
+  {
     "text": "योजना खोलें",
     "valid": true
   },
@@ -60865,6 +61165,10 @@
   },
   {
     "text": "योजना प्रारूप स्वीकृत — कुछ भी स्वचालित रूप से नहीं बनाया गया",
+    "valid": true
+  },
+  {
+    "text": "योजना बदल गई है। निर्णय से पहले तुलना करें।",
     "valid": true
   },
   {
@@ -60957,6 +61261,10 @@
   },
   {
     "text": "रन",
+    "valid": true
+  },
+  {
+    "text": "रवाना होने की तैयारी",
     "valid": true
   },
   {
@@ -65208,6 +65516,10 @@
     "valid": true
   },
   {
+    "text": "सबके लिए बस में जगह",
+    "valid": true
+  },
+  {
     "text": "सबसे अधिक",
     "valid": true
   },
@@ -67076,6 +67388,10 @@
     "valid": true
   },
   {
+    "text": "सुरक्षा: यात्रा इनके पूरे होने तक रुकेगी",
+    "valid": true
+  },
+  {
     "text": "सुरक्षित",
     "valid": true
   },
@@ -68268,6 +68584,10 @@
     "valid": true
   },
   {
+    "text": "हर बस के लिए स्कूल का फ़ोन नंबर",
+    "valid": true
+  },
+  {
     "text": "हर बैकअप लिखे जाने से पहले आपकी कुंजियों से एन्क्रिप्ट होता है।",
     "valid": true
   },
@@ -68288,6 +68608,18 @@
     "valid": true
   },
   {
+    "text": "हर यात्री की सहमति",
+    "valid": true
+  },
+  {
+    "text": "हर रात ड्यूटी पर कर्मचारी",
+    "valid": true
+  },
+  {
+    "text": "हर रात हर विद्यार्थी के लिए कमरा",
+    "valid": true
+  },
+  {
     "text": "हर रुकने की जगह का नाम, समय और 5 से 480 मिनट दें, और हर चलाने के समय के लिए चालक, शुरू और बाद का अंत दें।",
     "valid": true
   },
@@ -68297,6 +68629,10 @@
   },
   {
     "text": "हर विकल्प को एक अलग मान्य कुंजी और कम से कम एक लेबल दें। कम से कम एक विकल्प जोड़ें।",
+    "valid": true
+  },
+  {
+    "text": "हर विद्यार्थी के लिए समूह",
     "valid": true
   },
   {
@@ -69404,6 +69740,10 @@
     "valid": true
   },
   {
+    "text": "அந்தத் தேதிகளில் தலைவரும் பணியாளர்களும் செயலில்",
+    "valid": true
+  },
+  {
     "text": "அந்தப் பதிவிலிருந்து விவரங்களை ஏற்ற முடியவில்லை.",
     "valid": true
   },
@@ -69733,6 +70073,10 @@
   },
   {
     "text": "அனைவருக்கும்",
+    "valid": true
+  },
+  {
+    "text": "அனைவருக்கும் பேருந்தில் இடம்",
     "valid": true
   },
   {
@@ -73672,6 +74016,10 @@
     "valid": true
   },
   {
+    "text": "இந்தத் திட்டத்தின் இடர் மதிப்பீடு அங்கீகரிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "இந்தத் திட்டத்தை AI உருவாக்கியது. கற்பவருடன் பகிரவா?",
     "valid": true
   },
@@ -73964,6 +74312,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பயணத்தில் என்ன மாறியது",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பயணத்தில் வரும் பணியாளர்களைத் தேர்ந்தெடுக்கவும். பணியை முடிக்க இரு தேர்வுகளையும் நீக்கவும்.",
     "valid": true
   },
@@ -74045,6 +74397,10 @@
   },
   {
     "text": "இந்தப் பாடவேளைக்கு வேறொரு பணியாளரைத் தேர்ந்தெடுத்து ஒதுக்கீட்டை உறுதிசெய்யுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பாதுகாப்பு விஷயங்கள் முடியும் வரை பயணம் தொடர முடியாது.",
     "valid": true
   },
   {
@@ -74277,6 +74633,10 @@
   },
   {
     "text": "இன்னும் எதுவும் சேர்க்கப்படவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் எந்த எண்ணிக்கையும் முடிக்கப்படவில்லை.",
     "valid": true
   },
   {
@@ -74516,6 +74876,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் பதில் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இன்னும் பதில்கள் இல்லை.",
     "valid": true
   },
@@ -74717,6 +75081,10 @@
   },
   {
     "text": "இன்றைய வருகைப் பதிவு அமர்வுகள், நிலுவையிலுள்ள விடுப்புக் கோரிக்கைகள், புதிய செய்திகள் மற்றும் அறிவிப்புகளைப் பார்க்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இப்போது",
     "valid": true
   },
   {
@@ -75377,6 +75745,10 @@
   },
   {
     "text": "உங்கள் குழந்தைகளுக்கான புதுப்பிப்புகளைப் பார்த்து, வருகை, கட்டணம், மதிப்பெண் அறிக்கைகள் மற்றும் ஆவணங்களைத் திறக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் குழந்தையின் எண்ணிக்கை பதிவு",
     "valid": true
   },
   {
@@ -76840,6 +77212,10 @@
     "valid": true
   },
   {
+    "text": "எண்ணிய நேரம் {time}",
+    "valid": true
+  },
+  {
     "text": "எண்ணிய நேரம்: {date}",
     "valid": true
   },
@@ -76965,6 +77341,10 @@
   },
   {
     "text": "எதுவும் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "எதுவும் மீதமில்லை",
     "valid": true
   },
   {
@@ -78268,6 +78648,14 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு இரவும் ஒவ்வொரு மாணவருக்கும் அறை",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வொரு இரவும் பணியில் பணியாளர்",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு கற்பவருக்கும் அடுத்த ஆண்டு வகுப்பைத் திட்டமிடுங்கள். நீங்கள் உறுதிசெய்யும் வரை எதுவும் மாறாது.",
     "valid": true
   },
@@ -78320,11 +78708,23 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு பயணியின் ஒப்புதல்",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு புலத்திற்கும் என்ன செய்வது எனத் தேர்ந்தெடுங்கள். நீங்கள் தேர்ந்தெடுக்கும் வரிசையில் நெடுவரிசைகள் தோன்றும். கூட்டுத்தொகை அல்லது சராசரி சேர்த்தால், காட்டப்படும் ஒவ்வொரு புலத்திற்கும் அது கணக்கிடப்படும்.",
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு பேருந்துக்கும் பள்ளித் தொலைபேசி எண்",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு மதிப்பீட்டுக்கும் 200 எழுத்துகளுக்குள் தனித்த அளவுகோலை உள்ளிட்டு மதிப்பெண்ணைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஒவ்வொரு மாணவருக்கும் குழு",
     "valid": true
   },
   {
@@ -78444,6 +78844,10 @@
     "valid": true
   },
   {
+    "text": "ஓட்டுநர் விதி சேமிக்கப்படவில்லை, எனவே நேரங்கள் சரிபார்க்கப்படவில்லை.",
+    "valid": true
+  },
+  {
     "text": "ஓட்டுநர் விதி சேமிக்கப்பட்டது.",
     "valid": true
   },
@@ -78473,6 +78877,10 @@
   },
   {
     "text": "ஓட்டும் நேரத்தை நீக்கு",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டும் நேரம் உங்கள் விதிக்குள்",
     "valid": true
   },
   {
@@ -83636,6 +84044,10 @@
     "valid": true
   },
   {
+    "text": "சேருமிடம்",
+    "valid": true
+  },
+  {
     "text": "சேருமிடம்: {place}",
     "valid": true
   },
@@ -84404,6 +84816,10 @@
     "valid": true
   },
   {
+    "text": "தயாராக இல்லை",
+    "valid": true
+  },
+  {
     "text": "தயாராக இல்லை. பராமரிப்பு அறிக்கை அனுப்பப்பட்டது.",
     "valid": true
   },
@@ -85016,6 +85432,10 @@
     "valid": true
   },
   {
+    "text": "திட்டப் பதிப்பு வாரியான ஒப்புதல்",
+    "valid": true
+  },
+  {
     "text": "திட்டப் புலங்களைச் சரிபார்த்து, செயலில் உள்ள ஆய்வுக் குழுவைத் தேர்ந்தெடுங்கள். ஒருவரை இருமுறை தேர்ந்தெடுக்க வேண்டாம்.",
     "valid": true
   },
@@ -85085,6 +85505,10 @@
   },
   {
     "text": "திட்டம் மற்றும் பயன்பாட்டைப் பார்",
+    "valid": true
+  },
+  {
+    "text": "திட்டம் மாறியுள்ளது. முடிவெடுக்கும் முன் ஒப்பிடுங்கள்.",
     "valid": true
   },
   {
@@ -90228,6 +90652,10 @@
     "valid": true
   },
   {
+    "text": "பயணக் கட்டணம் செலுத்தப்பட்டது அல்லது தள்ளுபடி",
+    "valid": true
+  },
+  {
     "text": "பயணக் கட்டணம் செலுத்து",
     "valid": true
   },
@@ -91324,6 +91752,10 @@
     "valid": true
   },
   {
+    "text": "பாதுகாப்பு: இவை முடியும் வரை பயணம் காத்திருக்கும்",
+    "valid": true
+  },
+  {
     "text": "பாதுகாப்புக்கு AI ஐ அனுமதி",
     "valid": true
   },
@@ -92100,6 +92532,10 @@
     "valid": true
   },
   {
+    "text": "புறப்படத் தயார்நிலை",
+    "valid": true
+  },
+  {
     "text": "புறப்படும் நேரம்",
     "valid": true
   },
@@ -92557,6 +92993,10 @@
   },
   {
     "text": "பேருந்து வருகைகள் உறுதியாகவில்லை",
+    "valid": true
+  },
+  {
+    "text": "பேருந்துகளும் ஆவணங்களும் சரிபார்க்கப்பட்டன",
     "valid": true
   },
   {
@@ -93544,6 +93984,10 @@
     "valid": true
   },
   {
+    "text": "மற்றவை: இவை பயணத்தை நிறுத்தாது",
+    "valid": true
+  },
+  {
     "text": "மற்றொன்று வழங்கு",
     "valid": true
   },
@@ -93873,6 +94317,10 @@
   },
   {
     "text": "மானியம் வழங்கிய தேதி மற்றும் நிதிக்கான தேதிகளை உள்ளிடுங்கள். நிதி முடியும் தேதி தொடக்கத் தேதிக்குப் பிந்தையதாக இருக்க வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "மாறியது",
     "valid": true
   },
   {
@@ -94329,6 +94777,10 @@
   },
   {
     "text": "மீதமுள்ள நேரம்: {minutes} நிமி {seconds} வி",
+    "valid": true
+  },
+  {
+    "text": "மீதமுள்ளது",
     "valid": true
   },
   {
@@ -95269,6 +95721,10 @@
   },
   {
     "text": "முன்பதிவை வைத்திரு",
+    "valid": true
+  },
+  {
+    "text": "முன்பு",
     "valid": true
   },
   {
@@ -98809,6 +99265,10 @@
   },
   {
     "text": "விவரங்கள்",
+    "valid": true
+  },
+  {
+    "text": "விவரம்",
     "valid": true
   },
   {

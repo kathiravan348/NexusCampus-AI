@@ -1,14 +1,17 @@
 import {
   TripLifecycleInputSchema,
+  TripSafetyCodeSchema,
   type Trip,
   type TripLifecycleInput,
+  type TripSafetyCode,
   type TripStatus,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { useSetExcursionStatus } from "@nexus/services";
+import { ApiRequestError, useSetExcursionStatus } from "@nexus/services";
 import { Button, Modal } from "@nexus/ui-core";
 import { useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
+import { camel } from "../m38/SupportPlanList";
 import { m66ErrorKey, useM66Permission } from "./actionError";
 
 type StepAction = Exclude<TripLifecycleInput["action"], "cancel">;
@@ -20,6 +23,15 @@ const NEXT_STEP: Readonly<Partial<Record<TripStatus, { action: StepAction; label
     confirmed: { action: "start", label: "m66.status.start" },
     running: { action: "complete", label: "m66.status.complete" },
   };
+
+/** The open safety items the server names in a refused confirm or start; its own message text is never shown. */
+function openSafetyItems(error: unknown): TripSafetyCode[] {
+  if (!(error instanceof ApiRequestError) || error.status !== 409) return [];
+  return (error.error.details ?? []).flatMap(({ path }) => {
+    const code = TripSafetyCodeSchema.safeParse(path);
+    return code.success ? [code.data] : [];
+  });
+}
 
 /**
  * Online-only trip lifecycle transitions (`m66.trips.manage`).
@@ -38,6 +50,7 @@ export function TripStatusActions({
   const setStatus = useSetExcursionStatus();
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [error, setError] = useState<MessageKey | null>(null);
+  const [blockedBy, setBlockedBy] = useState<readonly TripSafetyCode[]>([]);
 
   const next = NEXT_STEP[trip.status];
   if (!canManage || !next) return null;
@@ -53,11 +66,15 @@ export function TripStatusActions({
       return;
     }
     setError(null);
+    setBlockedBy([]);
     try {
       await setStatus.mutateAsync({ tripId: trip.id, input: parsed.data });
       if (action === "cancel") setConfirmCancel(false);
       onNotice("m66.status.updated");
     } catch (err) {
+      const open = openSafetyItems(err);
+      setBlockedBy(open);
+      if (open.length > 0) return setError("m66.readiness.blocked");
       setError(
         m66ErrorKey(
           err,
@@ -130,6 +147,13 @@ export function TripStatusActions({
         <p role="alert" className="text-body-sm text-danger-text">
           {t(error)}
         </p>
+      )}
+      {blockedBy.length > 0 && (
+        <ul aria-label={t("m66.readiness.safety")} className="list-disc ps-5 text-body-sm">
+          {blockedBy.map((code) => (
+            <li key={code}>{t(`m66.readiness.item.${camel(code)}`)}</li>
+          ))}
+        </ul>
       )}
     </div>
   );

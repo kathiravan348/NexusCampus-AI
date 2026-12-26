@@ -9,6 +9,9 @@ from nexus.modules.m66.models import Trip
 from nexus.modules.m66.movement_models import TripMovement
 from nexus.modules.m66.movement_schemas import TripMovementIn
 
+# A person whose latest movement is one of these is not with the trip.
+LEAVES = frozenset({"not_travelling", "handed_over", "hospital"})
+
 
 async def _left_school_with_trip(auth: Authorized, trip: Trip, body: TripMovementIn) -> bool:
     """The departure count is cleared and this learner was marked present at it or at any later count."""

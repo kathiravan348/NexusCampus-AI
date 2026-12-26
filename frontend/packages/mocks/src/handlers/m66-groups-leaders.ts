@@ -21,6 +21,7 @@ import {
 } from "./m66-groups-store";
 import { buildGroupsView } from "./m66-groups-view";
 import { journeyParticipants, journeyStore, scopedJourneyTrip } from "./m66-journey-store";
+import { notifyCount } from "./m66-messages-store";
 import { RECORD, writeM66, type Context, type RunResult } from "./m66-writes";
 import { get, ok } from "./route";
 import { appendAudit, json, newId, writeRoute } from "./write";
@@ -129,6 +130,7 @@ function confirmStudentMark(ctx: Context): RunResult {
     groupId: pl.groupId,
   });
   gs.confirmedMarkIds.add(mark.id);
+  notifyCount(trip, mark.checkpointId);
   return {
     body: StudentMarkReceiptSchema.parse({ id: officialId }),
     audits: [

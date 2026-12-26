@@ -11,8 +11,8 @@ from tests.db.auth_fixtures import sign_in
 from tests.db.m52 import key, manager, post
 from tests.db.m60 import API, GUARDIAN, TENANT_A, TENANT_B, tenant_ids
 from tests.db.m64 import activities_db as activities_db
+from tests.db.m66 import record_consent, version_input
 from tests.db.m66 import trips_db as trips_db
-from tests.db.m66 import version_input
 from tests.db.m66.test_trips_journey import iso, jpost, sample_plan, setup_confirmed_trip, sign_as
 from tests.fake_keycloak import FakeKeycloak
 
@@ -27,12 +27,17 @@ def test_journey_role_tenant_and_stale_version_isolation(
             text("SELECT id, email FROM users WHERE tenant_id = :t ORDER BY id LIMIT 1"),
             {"t": TENANT_B},
         ).one()
-    trip_id = str(setup_confirmed_trip(client, ids)["id"])
+    trip_id = str(setup_confirmed_trip(client, ids, trips_db)["id"])
     v1_view = jpost(client, f"trips/{trip_id}/journey/plan", sample_plan(1), 200)
     v1_cp_id = v1_view["checkpoints"][0]["id"]
 
     # Publishing version 2 makes version 1 checkpoints stale (409).
     post(client, f"trips/{trip_id}/versions", {**version_input(), "changeSummary": "Revised route"}, 201)
+    post(client, f"trips/{trip_id}/status", {"action": "confirm"}, 409)
+    risk = {"tripId": trip_id, "hazards": [{"hazard": "Road", "likelihood": 2, "severity": 3, "controls": "Pairs"}]}
+    approved = post(client, "risk-assessments", risk, 201)
+    post(client, f"risk-assessments/{approved['id']}/approve", {}, 200)
+    record_consent(trips_db, trip_id)
     post(client, f"trips/{trip_id}/status", {"action": "confirm"}, 200)
     stale_mark = {
         "tripId": trip_id,

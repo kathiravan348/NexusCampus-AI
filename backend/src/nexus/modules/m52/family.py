@@ -15,6 +15,7 @@ from nexus.core.schemas import Contract
 from nexus.modules.m07.models import NotificationTemplate
 from nexus.modules.m52.models import BoardingScan
 from nexus.modules.m52.writes import Writer
+from nexus.modules.m56.writes import Writer as AuditWriter
 
 EVENT = "m52.busMessage.sent"
 _TEXTS = {
@@ -71,16 +72,13 @@ async def notify_transfer(writer: Writer, source: str) -> None:
     )
 
 
-async def _send(writer: Writer, source: str, event: str, texts: dict[str, str]) -> None:
+async def ensure_push_templates(writer: Writer | AuditWriter, event: str, texts: dict[str, str]) -> None:
+    """Default push texts on first use; a text the institution changed stays."""
     ctx = writer.auth.ctx
-    event_id = source if event == EVENT else "transfer-" + source
-    persons = await recipients(ctx.db, source)
-    if not persons:
-        return
     for locale, body in texts.items():
         stmt = insert(NotificationTemplate).values(
             id=new_id("ntp"),
-            tenant_id=writer.tenant_id,
+            tenant_id=ctx.tenant.tenant_id,
             event_type=event,
             channel="push",
             locale=locale,
@@ -94,6 +92,15 @@ async def _send(writer: Writer, source: str, event: str, texts: dict[str, str]) 
         )
         if created:
             await writer.audit("notificationTemplate", created, "eventType", "channel", "locale", "enabled")
+
+
+async def _send(writer: Writer, source: str, event: str, texts: dict[str, str]) -> None:
+    ctx = writer.auth.ctx
+    event_id = source if event == EVENT else "transfer-" + source
+    persons = await recipients(ctx.db, source)
+    if not persons:
+        return
+    await ensure_push_templates(writer, event, texts)
     await emit_event(
         ctx.db,
         ctx.tenant,

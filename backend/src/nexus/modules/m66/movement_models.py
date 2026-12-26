@@ -183,3 +183,33 @@ class TripMissingCaseAction(Base):
     emergency_event_id: Mapped[str | None] = mapped_column(sa.String(128))
     client_id: Mapped[UUID] = mapped_column(sa.UUID(as_uuid=True))
     device_id: Mapped[str | None] = mapped_column(sa.String(128))
+
+
+class TripMessage(Base):
+    """A family message about one completed count (NEX-837): one per learner and checkpoint."""
+
+    __tablename__ = "trip_messages"
+    __table_args__ = (
+        sa.ForeignKeyConstraint(
+            ["tenant_id", "trip_id", "trip_version"],
+            ["trip_versions.tenant_id", "trip_versions.trip_id", "trip_versions.version"],
+        ),
+        sa.ForeignKeyConstraint(
+            ["checkpoint_id", "tenant_id"],
+            ["trip_journey_checkpoints.id", "trip_journey_checkpoints.tenant_id"],
+        ),
+        sa.ForeignKeyConstraint(["learner_id", "tenant_id"], ["learners.id", "learners.tenant_id"]),
+        sa.UniqueConstraint("tenant_id", "checkpoint_id", "learner_id", name="uq_trip_messages_point_learner"),
+        sa.CheckConstraint("kind IN ('left','arrived','returned')", name="rule_1"),
+        sa.Index("ix_trip_messages_trip", "tenant_id", "trip_id", "learner_id", "counted_at"),
+    )
+
+    id: Mapped[str] = mapped_column(sa.String(128), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(sa.String(128), sa.ForeignKey("tenants.id"))
+    trip_id: Mapped[str] = mapped_column(sa.String(128))
+    trip_version: Mapped[int] = mapped_column(sa.Integer())
+    checkpoint_id: Mapped[str] = mapped_column(sa.String(128))
+    learner_id: Mapped[str] = mapped_column(sa.String(128))
+    kind: Mapped[str] = mapped_column(sa.Text())
+    counted_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))

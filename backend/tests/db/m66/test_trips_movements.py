@@ -12,14 +12,14 @@ from tests.db.auth_fixtures import PRIYA, sign_in
 from tests.db.m52 import manager, post
 from tests.db.m60 import API, GUARDIAN, TENANT_A, tenant_ids
 from tests.db.m64 import activities_db as activities_db
-from tests.db.m66 import trip_input, version_input
+from tests.db.m66 import record_consent, trip_input, version_input
 from tests.db.m66 import trips_db as trips_db
 from tests.db.m66.test_trips_groups import ensure_second_learner
 from tests.db.m66.test_trips_journey import iso, jpost
 from tests.fake_keycloak import FakeKeycloak
 
 
-def _setup_confirmed_trip(client: TestClient, ids: dict[str, str], extra_staff: list[str]) -> str:
+def _setup_confirmed_trip(client: TestClient, ids: dict[str, str], extra_staff: list[str], db: Engine) -> str:
     trip = jpost(
         client,
         "trips",
@@ -38,6 +38,7 @@ def _setup_confirmed_trip(client: TestClient, ids: dict[str, str], extra_staff: 
     )
     post(client, f"risk-assessments/{risk['id']}/approve", {}, 200)
     post(client, f"trips/{trip_id}/status", {"action": "open_consent"}, 200)
+    record_consent(db, trip_id)
     post(client, f"trips/{trip_id}/status", {"action": "confirm"}, 200)
     return trip_id
 
@@ -75,7 +76,7 @@ def test_movements_expected_counts_collector_checks_hospital_and_access(
             {"t": TENANT_A, "g": guardian_person, "p1": lrn1_person},
         )
 
-    trip_id = _setup_confirmed_trip(client, ids, [ids["staff2"]])
+    trip_id = _setup_confirmed_trip(client, ids, [ids["staff2"]], trips_db)
     with trips_db.begin() as conn:
         conn.execute(
             text("INSERT INTO trip_learners(tenant_id,trip_id,position,learner_id) VALUES(:t,:trip,1,:l)"),
@@ -163,6 +164,7 @@ def test_movements_expected_counts_collector_checks_hospital_and_access(
         },
         201,
     )
+    record_consent(trips_db, trip_id)
     post(client, f"trips/{trip_id}/status", {"action": "start"}, 200)
 
     # 2. lrn2 joins at Museum arrival -> departure still expects 3, Museum arrival & later expect 4!

@@ -14,8 +14,10 @@ from nexus.modules.m66.models import Trip, TripConsent
 ConsentState = Literal["given", "refused", "missing"]
 
 
-async def consent_states(auth: Authorized, trip: Trip, learner_ids: set[str]) -> dict[str, ConsentState]:
-    """Latest decision of each current guardian, or of the adult learner, for the trip's current version."""
+async def consent_states(
+    auth: Authorized, trip: Trip, learner_ids: set[str], version: int | None = None
+) -> dict[str, ConsentState]:
+    """Latest decision of each current guardian, or of the adult learner, for one version (default: the current)."""
     states: dict[str, ConsentState] = {lid: "missing" for lid in learner_ids}
     if not learner_ids:
         return states
@@ -40,7 +42,7 @@ async def consent_states(auth: Authorized, trip: Trip, learner_ids: set[str]) ->
         select(TripConsent.learner_id, TripConsent.guardian_person_id, TripConsent.decision)
         .where(
             TripConsent.trip_id == trip.id,
-            TripConsent.trip_version == trip.current_version,
+            TripConsent.trip_version == (version or trip.current_version),
             TripConsent.learner_id.in_(people),
         )
         .ext(distinct_on(TripConsent.learner_id, TripConsent.guardian_person_id))

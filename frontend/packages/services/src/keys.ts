@@ -867,6 +867,8 @@ export const queryKeys = {
     tripGroups: (s: KeyScope, tripId: string) => scoped(s, "m66", "trip-groups", tripId),
     tripStays: (s: KeyScope, tripId: string) => scoped(s, "m66", "trip-stays", tripId),
     tripMovements: (s: KeyScope, tripId: string) => scoped(s, "m66", "trip-movements", tripId),
+    tripReadiness: (s: KeyScope, tripId: string) => scoped(s, "m66", "trip-readiness", tripId),
+    tripMessages: (s: KeyScope, tripId: string) => scoped(s, "m66", "trip-messages", tripId),
     tripTravel: (s: KeyScope, tripId: string) => scoped(s, "m66", "trip-travel", tripId),
     tripHiredContacts: (s: KeyScope, tripId: string) =>
       scoped(s, "m66", "trip-hired-contacts", tripId),
