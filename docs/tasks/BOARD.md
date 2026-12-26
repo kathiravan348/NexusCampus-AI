@@ -5,7 +5,7 @@
 **Planning lock:** —
 **Next builder:** Claude (D340)
 **Current stage:** 10, in build since 2026-12-26 (D340): [`stage-10/BOARD.md`](stage-10/BOARD.md)
-**Next free task ID:** NEX-884 · **Next decision:** D341
+**Next free task ID:** NEX-884 · **Next decision:** D342
 
 | Stage | Name | Tasks | Released |
 |---|---|---|---|
