@@ -31,7 +31,7 @@
 
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
-| NEX-851 | Shared dashboard parts: figure, trend, comparison and "needs attention" card, with last update | planned | Claude | 850 | M28-001 |
+| NEX-851 | Shared dashboard parts: figure, trend, comparison and "needs attention" card, with last update | done | Claude | 850 | M28-001 |
 | NEX-852 | Needs-attention list (M27, M28): approvals, overdue work and unfinished registers in one place — **SP** | planned | Claude | 851 | SHARED-008 |
 | NEX-853 | Home for principals and administrators (M28) | draft | — | 852 | M28-001 |
 | NEX-854 | Home for teachers and class teachers (M27, M28) | draft | — | 852 | M28-001, M27-002 |
