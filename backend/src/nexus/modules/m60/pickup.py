@@ -11,6 +11,7 @@ from nexus.core.models import Base
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized, Resource
 from nexus.core.schemas import Contract
+from nexus.modules.m17.latest import LATEST
 from nexus.modules.m47.service import conflict, not_found, own_active_staff
 from nexus.modules.m60.service import PICKUP_VERIFY
 from nexus.modules.m60.write_router import ClientId, Day, RecordId, WriteInput
@@ -82,7 +83,7 @@ class Receipt(Contract):
     collected: bool
 
 
-_ROWS = sa.text("""
+_ROWS = sa.text(f"""
 SELECT l.id AS learner_id,p.legal_name AS name,l.campus_id,l.institution_id,i.group_id,
  d.today AS day, bell.finish AS dismissal, bell.finish::time < d.local_time AS overdue,
  EXISTS(SELECT FROM gate_pickups h WHERE h.learner_id=l.id AND h.day=d.today AND h.guardian_id IS NOT NULL)
@@ -98,7 +99,8 @@ SELECT l.id AS learner_id,p.legal_name AS name,l.campus_id,l.institution_id,i.gr
  AND x.direction='in' AND (x.at AT TIME ZONE i.time_zone)::date=d.today
  AND NOT EXISTS(SELECT FROM gate_log_entries y WHERE y.corrects_entry_id=x.id))
  AND NOT EXISTS(SELECT FROM attendance_marks m JOIN attendance_sessions s ON m.session_id=s.id
- WHERE m.learner_id=l.id AND s.date=d.today AND s.status<>'open' AND m.status IN ('present','late')) AS missing_class,
+ WHERE m.learner_id=l.id AND s.date=d.today AND s.status<>'open' AND m.status IN ('present','late')
+ AND {LATEST}) AS missing_class,
  ARRAY(SELECT DISTINCT ARRAY[g.id,g.legal_name] FROM guardian_relationships r
  JOIN people g ON g.id=r.guardian_person_id WHERE r.learner_person_id=l.person_id
  AND r.parental_responsibility AND r.pickup_right='allowed'
@@ -122,7 +124,7 @@ CROSS JOIN LATERAL (
 ) bell
 WHERE l.status='enrolled' AND l.retention_state='active' AND l.id=ANY(CAST(:learners AS varchar[]))
 ORDER BY p.legal_name,l.id
-""")
+""")  # noqa: S608
 
 
 async def visible(auth: Authorized, learners: list[str]) -> list[DeskRow]:

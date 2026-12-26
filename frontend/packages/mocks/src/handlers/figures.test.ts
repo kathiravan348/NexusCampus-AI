@@ -54,7 +54,9 @@ describe("Home figures handler", () => {
     const mark = mockDb.attendanceMarks.find((row) => row.tenantId === TENANT.littleSteps)!;
     mockDb.attendanceMarks = [
       { ...mark, id: "m-1", sessionId: first.id, status: "present" },
-      { ...mark, id: "m-2", sessionId: first.id, status: "absent" },
+      { ...mark, id: "m-2", learnerId: "other", sessionId: first.id, status: "present" },
+      // A correction is a new mark; only the last one counts.
+      { ...mark, id: "m-4", learnerId: "other", sessionId: first.id, status: "absent" },
       { ...mark, id: "m-3", sessionId: second.id, status: "late" },
     ];
     const leader = await home("leader", USER.lsPriya);

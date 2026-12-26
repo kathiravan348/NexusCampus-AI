@@ -27,7 +27,50 @@ const FIELD_KEY: Readonly<Record<string, MessageKey>> = {
   capacity: "m74.field.capacity",
   department: "m74.field.department",
   staffCount: "m74.field.staffCount",
+  subject: "m74.field.subject",
+  markedCount: "m74.field.markedCount",
+  missedCount: "m74.field.missedCount",
+  markPercent: "m74.field.markPercent",
+  exam: "m74.field.exam",
+  seatCount: "m74.field.seatCount",
+  program: "m74.field.program",
+  applicationCount: "m74.field.applicationCount",
+  offeredCount: "m74.field.offeredCount",
+  enrolledCount: "m74.field.enrolledCount",
+  rejectedCount: "m74.field.rejectedCount",
+  withdrawnCount: "m74.field.withdrawnCount",
+  route: "m74.field.route",
+  tripCount: "m74.field.tripCount",
+  completedCount: "m74.field.completedCount",
+  cancelledCount: "m74.field.cancelledCount",
+  lateCount: "m74.field.lateCount",
+  delayMinutes: "m74.field.delayMinutes",
+  campus: "m74.field.campus",
+  loanCount: "m74.field.loanCount",
+  returnedCount: "m74.field.returnedCount",
+  overdueCount: "m74.field.overdueCount",
 };
+
+/** Plain names of the data sources; any other source shows the name the server sends. */
+const SOURCE_KEY: Readonly<Record<string, MessageKey>> = {
+  attendance_daily: "m74.source.attendanceDaily",
+  fee_collections: "m74.source.feeCollections",
+  enrolment_summary: "m74.source.enrolmentSummary",
+  staff_attendance: "m74.source.staffAttendance",
+  assessment_marks: "m74.source.assessmentMarks",
+  exam_seats: "m74.source.examSeats",
+  admissions: "m74.source.admissions",
+  transport_trips: "m74.source.transportTrips",
+  library_loans: "m74.source.libraryLoans",
+};
+
+export function useSourceName() {
+  const t = useText();
+  return ({ code, name }: Pick<Dataset, "code" | "name">) => {
+    const known = Object.hasOwn(SOURCE_KEY, code) ? SOURCE_KEY[code] : undefined;
+    return known ? t(known) : name;
+  };
+}
 
 const FN_KEY = {
   count: "m74.fn.count",
@@ -91,6 +134,7 @@ export function ReportShape({ report }: { readonly report: Shape }) {
   const dataset = data?.items.find((row) => row.code === report.datasetCode);
   const typeOf = (key: string) => dataset?.fields.find((field) => field.key === key)?.type;
   const label = useFieldLabel();
+  const sourceName = useSourceName();
   const one = (key: string, value: unknown): string => {
     const type = typeOf(key);
     if (typeof value === "number") {
@@ -117,7 +161,7 @@ export function ReportShape({ report }: { readonly report: Shape }) {
     });
   };
   const rows: readonly (readonly [MessageKey, readonly string[]])[] = [
-    ["m74.shape.source", [dataset?.name ?? report.datasetCode]],
+    ["m74.shape.source", [dataset ? sourceName(dataset) : report.datasetCode]],
     ["m74.shape.columns", report.columns.map((key) => label(key))],
     ["m74.shape.groupBy", report.groupBy.map((key) => label(key))],
     ["m74.shape.filters", report.filters.map(filter)],

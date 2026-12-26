@@ -12,6 +12,7 @@ import {
   type Home,
   type Points,
 } from "./figures-parts";
+import { latestMarks } from "./latest-marks";
 import { ATTENDED, OPEN_APPLICATIONS } from "./m28";
 import { applicationsAt, learnersAt, sessionsAt } from "./places";
 
@@ -32,7 +33,7 @@ export function attendanceDays(ctx: Ctx, right: string, only: SessionFilter = ()
       .map((row) => [row.id, row.date]),
   );
   const sums = new Map<string, { marks: number; attended: number }>();
-  for (const mark of rows(ctx, mockDb.attendanceMarks)) {
+  for (const mark of latestMarks(rows(ctx, mockDb.attendanceMarks))) {
     const day = days.get(mark.sessionId);
     if (day === undefined) continue;
     const sum = sums.get(day) ?? { marks: 0, attended: 0 };

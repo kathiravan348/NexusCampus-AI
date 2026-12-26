@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from nexus.core.errors import ApiError
 from nexus.core.tenancy import TenantContext, tenant_transaction
 from nexus.modules.m01.models import Campus, Institution
+from nexus.modules.m17.latest import LATEST
 from nexus.modules.m73.models import KpiValue
 from nexus.settings import Settings
 
@@ -34,13 +35,14 @@ _STAFF = """
     FROM staff_employments e JOIN role_profiles r ON r.id = e.staff_profile_id
     LEFT JOIN positions p ON p.id = e.position_id
     WHERE e.status IN ('active', 'on_notice') GROUP BY 1, 2"""
-_ATTENDANCE = """
+_ATTENDANCE = f"""
     SELECT l.institution_id, l.campus_id, count(DISTINCT m.learner_id) AS people,
            count(*) FILTER (WHERE m.status IN ('present', 'late', 'remote')) AS top, count(*) AS bottom,
            NULL AS currency
     FROM attendance_marks m JOIN attendance_sessions s ON s.id = m.session_id JOIN learners l ON l.id = m.learner_id
     WHERE s.status IN ('submitted', 'locked') AND s.date BETWEEN :from AND :to
-      AND m.status IN ('present', 'late', 'remote', 'absent') GROUP BY 1, 2"""
+      AND m.status IN ('present', 'late', 'remote', 'absent')
+      AND {LATEST} GROUP BY 1, 2"""  # noqa: S608
 _STAFF_ATTENDANCE = """
     SELECT r.institution_id, r.campus_id, count(DISTINCT d.staff_profile_id) AS people,
            count(*) FILTER (WHERE d.status IN ('present', 'late', 'half_day')) AS top, count(*) AS bottom,

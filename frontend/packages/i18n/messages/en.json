@@ -41251,6 +41251,130 @@
     "message": "Amount still owed",
     "description": "Report field: part of the invoices that is not paid yet. Only for people who manage fees."
   },
+  "m74.field.subject": {
+    "message": "Subject",
+    "description": "Report field."
+  },
+  "m74.field.markedCount": {
+    "message": "Marks entered",
+    "description": "Report field: number of these."
+  },
+  "m74.field.missedCount": {
+    "message": "Absent",
+    "description": "Report field: number of these."
+  },
+  "m74.field.markPercent": {
+    "message": "Mark in percent",
+    "description": "Report field: a mark as a percentage of the highest possible mark."
+  },
+  "m74.field.exam": {
+    "message": "Exam",
+    "description": "Report field."
+  },
+  "m74.field.seatCount": {
+    "message": "Seats given",
+    "description": "Report field: number of exam seats given to learners."
+  },
+  "m74.field.program": {
+    "message": "Program",
+    "description": "Report field."
+  },
+  "m74.field.applicationCount": {
+    "message": "Applications",
+    "description": "Report field: number of these."
+  },
+  "m74.field.offeredCount": {
+    "message": "Offered a place",
+    "description": "Report field: number of applications that were offered a place."
+  },
+  "m74.field.enrolledCount": {
+    "message": "Enrolled",
+    "description": "Report field: number of these."
+  },
+  "m74.field.rejectedCount": {
+    "message": "Not accepted",
+    "description": "Report field: number of applications that were not accepted."
+  },
+  "m74.field.withdrawnCount": {
+    "message": "Withdrawn",
+    "description": "Report field: number of these."
+  },
+  "m74.field.route": {
+    "message": "Route",
+    "description": "Report field."
+  },
+  "m74.field.tripCount": {
+    "message": "Trips",
+    "description": "Report field: number of these."
+  },
+  "m74.field.completedCount": {
+    "message": "Completed",
+    "description": "Report field: number of these."
+  },
+  "m74.field.cancelledCount": {
+    "message": "Cancelled",
+    "description": "Report field: number of these."
+  },
+  "m74.field.lateCount": {
+    "message": "Late trips",
+    "description": "Report field: number of these."
+  },
+  "m74.field.delayMinutes": {
+    "message": "Minutes late",
+    "description": "Report field: how many minutes a transport trip was late."
+  },
+  "m74.field.campus": {
+    "message": "Campus",
+    "description": "Report field."
+  },
+  "m74.field.loanCount": {
+    "message": "Loans",
+    "description": "Report field: number of library loans."
+  },
+  "m74.field.returnedCount": {
+    "message": "Returned",
+    "description": "Report field: number of these."
+  },
+  "m74.field.overdueCount": {
+    "message": "Overdue",
+    "description": "Report field: number of these."
+  },
+  "m74.source.attendanceDaily": {
+    "message": "Daily attendance",
+    "description": "Name of a data source that reports can use."
+  },
+  "m74.source.feeCollections": {
+    "message": "Fee collections",
+    "description": "Name of a data source that reports can use."
+  },
+  "m74.source.enrolmentSummary": {
+    "message": "Enrolment summary",
+    "description": "Name of a data source that reports can use."
+  },
+  "m74.source.staffAttendance": {
+    "message": "Staff attendance",
+    "description": "Name of a data source that reports can use."
+  },
+  "m74.source.assessmentMarks": {
+    "message": "Marks",
+    "description": "Name of a data source that reports can use."
+  },
+  "m74.source.examSeats": {
+    "message": "Exam seats",
+    "description": "Name of a data source that reports can use."
+  },
+  "m74.source.admissions": {
+    "message": "Admissions",
+    "description": "Name of a data source that reports can use."
+  },
+  "m74.source.transportTrips": {
+    "message": "Transport trips",
+    "description": "Name of a data source that reports can use."
+  },
+  "m74.source.libraryLoans": {
+    "message": "Library loans",
+    "description": "Name of a data source that reports can use."
+  },
   "m74.value.minorUnits": {
     "message": "{value} (smallest currency unit)",
     "description": "An amount in minor units whose currency is not known."

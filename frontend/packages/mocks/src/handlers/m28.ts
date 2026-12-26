@@ -9,6 +9,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, entitled, familyOf, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
+import { latestMarks } from "./latest-marks";
 import { MESSAGES_READ, NOTICES_READ, viewerNotices, viewerThreads } from "./m24";
 import { hiddenFrom } from "./live";
 import { applicationsAt, learnersAt, sessionsAt } from "./places";
@@ -85,7 +86,7 @@ function learnerCards(viewer: Viewer, learnerIds: readonly string[], now: Date):
       .filter((row) => row.date >= monday && row.date <= today)
       .map((row) => row.id),
   );
-  const absences = ofTenant(mockDb.attendanceMarks, tenantId).filter(
+  const absences = latestMarks(ofTenant(mockDb.attendanceMarks, tenantId)).filter(
     (row) =>
       row.status === "absent" && learners.has(row.learnerId) && sessionIds.has(row.sessionId),
   ).length;
@@ -164,7 +165,7 @@ function dashboardKpis(viewer: Viewer, asOf: string): Kpi[] {
 
   if (may("M17", "m17.attendance.read")) {
     const reach = sessionsAt(viewer, "m17.attendance.read");
-    const marks = ofTenant(mockDb.attendanceMarks, tenantId).filter((row) =>
+    const marks = latestMarks(ofTenant(mockDb.attendanceMarks, tenantId)).filter((row) =>
       reach.has(row.sessionId),
     );
     const attended = marks.filter((row) => ATTENDED.has(row.status)).length;

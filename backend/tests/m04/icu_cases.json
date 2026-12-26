@@ -10920,6 +10920,10 @@
     "valid": true
   },
   {
+    "text": "Enrolment summary",
+    "valid": true
+  },
+  {
     "text": "Enrolment updated",
     "valid": true
   },
@@ -12264,6 +12268,10 @@
     "valid": true
   },
   {
+    "text": "Exam seats",
+    "valid": true
+  },
+  {
     "text": "Exams",
     "valid": true
   },
@@ -12581,6 +12589,10 @@
   },
   {
     "text": "Fee certificate",
+    "valid": true
+  },
+  {
+    "text": "Fee collections",
     "valid": true
   },
   {
@@ -15644,6 +15656,10 @@
     "valid": true
   },
   {
+    "text": "Late trips",
+    "valid": true
+  },
+  {
     "text": "Late work accepted until {time}",
     "valid": true
   },
@@ -16137,6 +16153,10 @@
   },
   {
     "text": "Library",
+    "valid": true
+  },
+  {
+    "text": "Library loans",
     "valid": true
   },
   {
@@ -17012,6 +17032,10 @@
     "valid": true
   },
   {
+    "text": "Mark in percent",
+    "valid": true
+  },
+  {
     "text": "Mark left",
     "valid": true
   },
@@ -17137,6 +17161,10 @@
   },
   {
     "text": "Marks changed",
+    "valid": true
+  },
+  {
+    "text": "Marks entered",
     "valid": true
   },
   {
@@ -20789,6 +20817,10 @@
   },
   {
     "text": "Offered",
+    "valid": true
+  },
+  {
+    "text": "Offered a place",
     "valid": true
   },
   {
@@ -26940,6 +26972,10 @@
     "valid": true
   },
   {
+    "text": "Seats given",
+    "valid": true
+  },
+  {
     "text": "Seats per year",
     "valid": true
   },
@@ -31741,6 +31777,10 @@
   },
   {
     "text": "Transport at a glance",
+    "valid": true
+  },
+  {
+    "text": "Transport trips",
     "valid": true
   },
   {
@@ -39460,6 +39500,10 @@
     "valid": true
   },
   {
+    "text": "अंक प्रतिशत में",
+    "valid": true
+  },
+  {
     "text": "अंक बदल गए हैं। कक्षा फिर जाँचें।",
     "valid": true
   },
@@ -45021,6 +45065,10 @@
   },
   {
     "text": "उधार {issued} · देय {due}",
+    "valid": true
+  },
+  {
+    "text": "उधार दी गई सामग्री",
     "valid": true
   },
   {
@@ -52808,6 +52856,10 @@
     "valid": true
   },
   {
+    "text": "दर्ज अंक",
+    "valid": true
+  },
+  {
     "text": "दर्ज करने का समय: {date}",
     "valid": true
   },
@@ -53212,6 +53264,10 @@
     "valid": true
   },
   {
+    "text": "दी गई सीटें",
+    "valid": true
+  },
+  {
     "text": "दीर्घकालिक सहायता",
     "valid": true
   },
@@ -53377,6 +53433,10 @@
   },
   {
     "text": "देर से चल रही यात्राएँ",
+    "valid": true
+  },
+  {
+    "text": "देर से चली यात्राएँ",
     "valid": true
   },
   {
@@ -54005,6 +54065,10 @@
   },
   {
     "text": "नामांकन सहेजें",
+    "valid": true
+  },
+  {
+    "text": "नामांकन सारांश",
     "valid": true
   },
   {
@@ -55084,6 +55148,10 @@
     "valid": true
   },
   {
+    "text": "परिवहन यात्राएँ",
+    "valid": true
+  },
+  {
     "text": "परिवार",
     "valid": true
   },
@@ -55377,6 +55445,10 @@
   },
   {
     "text": "परीक्षा की तैयारी",
+    "valid": true
+  },
+  {
+    "text": "परीक्षा की सीटें",
     "valid": true
   },
   {
@@ -56360,6 +56432,10 @@
     "valid": true
   },
   {
+    "text": "पुस्तकालय से उधार",
+    "valid": true
+  },
+  {
     "text": "पूँजी",
     "valid": true
   },
@@ -56517,6 +56593,10 @@
   },
   {
     "text": "पूरी हुई",
+    "valid": true
+  },
+  {
+    "text": "पूरी हुईं",
     "valid": true
   },
   {
@@ -57649,6 +57729,10 @@
   },
   {
     "text": "प्रवेश प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "प्रवेश प्रस्ताव मिले",
     "valid": true
   },
   {
@@ -64260,6 +64344,10 @@
     "valid": true
   },
   {
+    "text": "लौटाने की तारीख बीती",
+    "valid": true
+  },
+  {
     "text": "लौटाने की राशि: {amount}",
     "valid": true
   },
@@ -64529,6 +64617,10 @@
   },
   {
     "text": "वापस लाएँ",
+    "valid": true
+  },
+  {
+    "text": "वापस लिए गए",
     "valid": true
   },
   {
@@ -66213,6 +66305,10 @@
   },
   {
     "text": "शुल्क रियायत",
+    "valid": true
+  },
+  {
+    "text": "शुल्क वसूली",
     "valid": true
   },
   {
@@ -70372,6 +70468,10 @@
     "valid": true
   },
   {
+    "text": "स्वीकार नहीं हुए",
+    "valid": true
+  },
+  {
     "text": "स्वीकृत",
     "valid": true
   },
@@ -74065,6 +74165,10 @@
   },
   {
     "text": "இடம் பதிவு செய்யப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "இடம் வழங்கப்பட்டவை",
     "valid": true
   },
   {
@@ -80004,6 +80108,10 @@
     "valid": true
   },
   {
+    "text": "ஏற்கப்படாதவை",
+    "valid": true
+  },
+  {
     "text": "ஏற்கப்பட்ட மற்றும் ஆணையிடப்பட்ட அளவு வேறுபாடு: {quantity}",
     "valid": true
   },
@@ -80177,6 +80285,10 @@
   },
   {
     "text": "ஒதுக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஒதுக்கிய இருக்கைகள்",
     "valid": true
   },
   {
@@ -81316,6 +81428,10 @@
     "valid": true
   },
   {
+    "text": "கடன் வழங்கல்கள்",
+    "valid": true
+  },
+  {
     "text": "கடவுச்சாவி",
     "valid": true
   },
@@ -81593,6 +81709,10 @@
   },
   {
     "text": "கட்டண வகைகள்",
+    "valid": true
+  },
+  {
+    "text": "கட்டண வசூல்",
     "valid": true
   },
   {
@@ -86580,6 +86700,10 @@
     "valid": true
   },
   {
+    "text": "சேர்க்கை சுருக்கம்",
+    "valid": true
+  },
+  {
     "text": "சேர்க்கை சேமிக்கப்பட்டது",
     "valid": true
   },
@@ -86685,6 +86809,10 @@
   },
   {
     "text": "சேர்ந்தது",
+    "valid": true
+  },
+  {
+    "text": "சேர்ந்தவர்கள்",
     "valid": true
   },
   {
@@ -87700,6 +87828,10 @@
     "valid": true
   },
   {
+    "text": "தவணை கடந்தவை",
+    "valid": true
+  },
+  {
     "text": "தவணை பதிவுசெய்யப்பட்டது",
     "valid": true
   },
@@ -87821,6 +87953,10 @@
   },
   {
     "text": "தாமதமான நிமிடங்கள்",
+    "valid": true
+  },
+  {
+    "text": "தாமதமான பயணங்கள்",
     "valid": true
   },
   {
@@ -88252,6 +88388,10 @@
     "valid": true
   },
   {
+    "text": "திருப்பித் தந்தவை",
+    "valid": true
+  },
+  {
     "text": "திருப்பித் தர வேண்டிய தேதி",
     "valid": true
   },
@@ -88337,6 +88477,10 @@
   },
   {
     "text": "திரும்பப் பெற்றதாகக் குறி",
+    "valid": true
+  },
+  {
+    "text": "திரும்பப் பெற்றவை",
     "valid": true
   },
   {
@@ -88849,6 +88993,10 @@
   },
   {
     "text": "தேர்வு அட்டவணைகள், இருக்கைத் திட்டங்கள் மற்றும் தேர்வு நுழைவுச்சீட்டுகள்",
+    "valid": true
+  },
+  {
+    "text": "தேர்வு இருக்கைகள்",
     "valid": true
   },
   {
@@ -91432,6 +91580,10 @@
     "valid": true
   },
   {
+    "text": "நூலகக் கடன்கள்",
+    "valid": true
+  },
+  {
     "text": "நூலகத்தின் டிஜிட்டல் வழங்குநர் மூலம் இணையத்தில் படியுங்கள்; இரவல் பெற படிகள் இல்லை.",
     "valid": true
   },
@@ -92953,6 +93105,10 @@
   },
   {
     "text": "பதிவான பயணத்தின் வரைபடம்",
+    "valid": true
+  },
+  {
+    "text": "பதிவான மதிப்பெண்கள்",
     "valid": true
   },
   {
@@ -96024,6 +96180,10 @@
     "valid": true
   },
   {
+    "text": "போக்குவரத்துப் பயணங்கள்",
+    "valid": true
+  },
+  {
     "text": "போக்குவரத்தை நிர்வகி",
     "valid": true
   },
@@ -96329,6 +96489,10 @@
   },
   {
     "text": "மதிப்பெண் அலகுகள் (விருப்பம்)",
+    "valid": true
+  },
+  {
+    "text": "மதிப்பெண் சதவீதம்",
     "valid": true
   },
   {
@@ -96933,6 +97097,10 @@
   },
   {
     "text": "மாணவர் சேர்க்கை",
+    "valid": true
+  },
+  {
+    "text": "மாணவர் சேர்க்கை விண்ணப்பங்கள்",
     "valid": true
   },
   {
@@ -97817,6 +97985,10 @@
   },
   {
     "text": "முடிந்தது: {time}",
+    "valid": true
+  },
+  {
+    "text": "முடிந்தவை",
     "valid": true
   },
   {
@@ -99232,6 +99404,10 @@
     "valid": true
   },
   {
+    "text": "ரத்தானவை",
+    "valid": true
+  },
+  {
     "text": "ரத்து",
     "valid": true
   },
@@ -99793,6 +99969,10 @@
   },
   {
     "text": "வராதவர்",
+    "valid": true
+  },
+  {
+    "text": "வராதவர்கள்",
     "valid": true
   },
   {

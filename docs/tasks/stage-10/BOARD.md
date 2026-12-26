@@ -39,7 +39,7 @@
 | NEX-855 | Home for accountants (M28) | done | Claude | 852 | M28-001 |
 | NEX-856 | Home for transport and gate staff (M28) | done | Claude | 852 | M28-001 |
 | NEX-857 | Home for parents and learners (M25, M26) — **SP** | done | Claude | 851 | M28-001, M25-003 |
-| NEX-858 | More report sources (M74): marks, exams, admissions, transport and library — **SP** | planned | → Claude | 850 | M74-001 |
+| NEX-858 | More report sources (M74): marks, exams, admissions, transport and library — **SP** | done | Claude | 850 | M74-001 |
 | NEX-859 | Deeper reports (M74): trends, comparisons, and open a number to see its rows — **SP** | draft | — | 858 | M74-002 |
 
 ## A dashboard in each module

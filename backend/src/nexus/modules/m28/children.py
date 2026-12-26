@@ -15,6 +15,7 @@ from nexus.core.entitlements import enabled_modules
 from nexus.core.permissions import Authorized
 from nexus.modules.m01.models import Institution
 from nexus.modules.m13.models import Enrolment, Learner
+from nexus.modules.m17.latest import latest_mark
 from nexus.modules.m17.models import AttendanceMark, AttendanceSession, LeaveRequest
 from nexus.modules.m18.models import FeeInvoice
 from nexus.modules.m28.home_leader import HANDED_IN
@@ -130,6 +131,7 @@ async def _attendance(v: Viewer, child: Child) -> float | None:
                 session.status.in_(HANDED_IN),
                 session.date > v.today - timedelta(days=ATTENDANCE_DAYS),
                 session.date <= v.today,
+                latest_mark(),
             )
         )
     ).one()

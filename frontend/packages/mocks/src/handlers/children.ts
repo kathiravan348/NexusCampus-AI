@@ -7,6 +7,7 @@ import {
 } from "@nexus/contracts";
 import { entitled, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
+import { latestMarks } from "./latest-marks";
 import { daysBefore, rows } from "./figures-parts";
 import { learningSpaceAccess } from "./m32";
 import { maySign } from "./m66";
@@ -158,7 +159,7 @@ function attendance({ viewer, learner, today }: Ctx): number | null {
       .filter((row) => row.date > from && row.date <= today)
       .map((row) => row.id),
   );
-  const marks = rows({ viewer }, mockDb.attendanceMarks).filter(
+  const marks = latestMarks(rows({ viewer }, mockDb.attendanceMarks)).filter(
     (row) => row.learnerId === learner.id && sessions.has(row.sessionId),
   );
   const attended = marks.filter((row) => ATTENDED.has(row.status)).length;
