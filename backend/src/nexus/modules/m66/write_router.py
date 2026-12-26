@@ -28,6 +28,7 @@ from nexus.modules.m66 import (
     journey_writes,
     missing,
     movements,
+    occasions,
     refunds,
     service,
     stays,
@@ -57,6 +58,7 @@ from nexus.modules.m66.movement_schemas import (
     TripMovementIn,
     TripMovementsViewOut,
 )
+from nexus.modules.m66.occasions import TripOccasionSyncOut
 from nexus.modules.m66.schemas import (
     ConsentIn,
     CreateIn,
@@ -346,6 +348,12 @@ async def trip_bus_hired(writer: Recorder, request: Request, row_id: str, bus_id
     return await travel.save_hired_bus(
         writer, row_id, bus_id, _parse(HiredBusIn, await request.body()), request.app.state.field_cipher
     )
+
+
+@router.post("/trips/{row_id}/occasion-sync")
+async def trip_occasion_sync_apply(writer: Manager, request: Request, row_id: str) -> TripOccasionSyncOut:
+    await claim(writer, request)
+    return await occasions.apply_occasion_sync(writer, row_id)
 
 
 @router.post("/trip-consent-files/uploads", status_code=201)

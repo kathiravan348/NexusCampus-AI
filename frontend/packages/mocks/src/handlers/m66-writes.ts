@@ -14,6 +14,7 @@ import { ApiFailure, apiError, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
 import { departureCleared } from "./m66-journey-store";
+import { validateMockSourceLink } from "./m66-occasions-store";
 import { activeProfile, create, input, tenantRow, update } from "./m53-writes";
 import { found } from "./route";
 import { appendAudit, json, newId, writeRoute } from "./write";
@@ -153,6 +154,7 @@ function references(ctx: Context, body: TripInput) {
       throw new ApiFailure("not_found");
   }
   for (const id of body.learnerIds) tenantRow(mockDb.learners, ctx.tenantId, id);
+  validateMockSourceLink(ctx.viewer, body.occasionKind, body.sourceRefId);
 }
 
 function version(ctx: Context, trip: Trip, body: TripVersionInput) {

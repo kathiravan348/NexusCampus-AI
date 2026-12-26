@@ -2780,6 +2780,10 @@
     "valid": true
   },
   {
+    "text": "Added in source since saved: {names}",
+    "valid": true
+  },
+  {
     "text": "Added to fees",
     "valid": true
   },
@@ -4500,6 +4504,14 @@
     "valid": true
   },
   {
+    "text": "Away match",
+    "valid": true
+  },
+  {
+    "text": "Away with the school — suggested: Excused",
+    "valid": true
+  },
+  {
     "text": "A–Z, 0–9 और - का उपयोग करके बड़े अक्षरों में SKU दर्ज करें।",
     "valid": true
   },
@@ -5216,6 +5228,10 @@
     "valid": true
   },
   {
+    "text": "Camp",
+    "valid": true
+  },
+  {
     "text": "Campaign",
     "valid": true
   },
@@ -5793,6 +5809,10 @@
   },
   {
     "text": "Check cleared.",
+    "valid": true
+  },
+  {
+    "text": "Check days away",
     "valid": true
   },
   {
@@ -6580,6 +6600,10 @@
     "valid": true
   },
   {
+    "text": "Choose an event, match or exam",
+    "valid": true
+  },
+  {
     "text": "Choose an item and a quantity between 1 and 20.",
     "valid": true
   },
@@ -6681,6 +6705,10 @@
   },
   {
     "text": "Choose the campus, date, service and active items.",
+    "valid": true
+  },
+  {
+    "text": "Choose the event, match or exam this journey is for.",
     "valid": true
   },
   {
@@ -7873,6 +7901,10 @@
   },
   {
     "text": "Could not load change history.",
+    "valid": true
+  },
+  {
+    "text": "Could not load details from that record.",
     "valid": true
   },
   {
@@ -11712,6 +11744,10 @@
     "valid": true
   },
   {
+    "text": "Event registration, a squad place or a hall ticket is not trip consent. Risk assessment, consent and counts still apply.",
+    "valid": true
+  },
+  {
     "text": "Event started",
     "valid": true
   },
@@ -11845,6 +11881,10 @@
   },
   {
     "text": "Exam attendance sheet",
+    "valid": true
+  },
+  {
+    "text": "Exam away",
     "valid": true
   },
   {
@@ -14056,6 +14096,10 @@
     "valid": true
   },
   {
+    "text": "Industrial visit",
+    "valid": true
+  },
+  {
     "text": "Info",
     "valid": true
   },
@@ -15637,6 +15681,14 @@
   },
   {
     "text": "Linked clinic visit",
+    "valid": true
+  },
+  {
+    "text": "Linked occasion",
+    "valid": true
+  },
+  {
+    "text": "Linked record",
     "valid": true
   },
   {
@@ -18260,6 +18312,10 @@
     "valid": true
   },
   {
+    "text": "No days-away suggestions for this session.",
+    "valid": true
+  },
+  {
     "text": "No decisions match this filter.",
     "valid": true
   },
@@ -19940,6 +19996,10 @@
     "valid": true
   },
   {
+    "text": "Occasion",
+    "valid": true
+  },
+  {
     "text": "Occurred at",
     "valid": true
   },
@@ -20753,6 +20813,10 @@
   },
   {
     "text": "Outline",
+    "valid": true
+  },
+  {
+    "text": "Outside event",
     "valid": true
   },
   {
@@ -21825,6 +21889,10 @@
   },
   {
     "text": "Plan status",
+    "valid": true
+  },
+  {
+    "text": "Plan the journey",
     "valid": true
   },
   {
@@ -23993,6 +24061,10 @@
   },
   {
     "text": "Removed",
+    "valid": true
+  },
+  {
+    "text": "Removed in source since saved: {names}",
     "valid": true
   },
   {
@@ -29320,6 +29392,10 @@
     "valid": true
   },
   {
+    "text": "The source record was cancelled. This journey was not cancelled automatically — review and cancel it if needed.",
+    "valid": true
+  },
+  {
     "text": "The statement is issued.",
     "valid": true
   },
@@ -30608,6 +30684,10 @@
     "valid": true
   },
   {
+    "text": "Trip learners updated from source.",
+    "valid": true
+  },
+  {
     "text": "Trip planned",
     "valid": true
   },
@@ -31005,6 +31085,10 @@
   },
   {
     "text": "Update hired bus",
+    "valid": true
+  },
+  {
+    "text": "Update learners from source",
     "valid": true
   },
   {
@@ -38904,6 +38988,10 @@
     "valid": true
   },
   {
+    "text": "अन्य केंद्र पर परीक्षा",
+    "valid": true
+  },
+  {
     "text": "अन्य दस्तावेज़",
     "valid": true
   },
@@ -40201,6 +40289,10 @@
   },
   {
     "text": "अवशिष्ट मूल्य",
+    "valid": true
+  },
+  {
+    "text": "अवसर",
     "valid": true
   },
   {
@@ -42792,6 +42884,10 @@
     "valid": true
   },
   {
+    "text": "इस सत्र के लिए बाहर रहने के कोई सुझाव नहीं हैं।",
+    "valid": true
+  },
+  {
     "text": "इस सत्र के लिए ब्राउज़र, AI या स्टाफ़ की कोई चेतावनी दर्ज नहीं की गई।",
     "valid": true
   },
@@ -43573,6 +43669,10 @@
   },
   {
     "text": "उल्लिखित नहीं",
+    "valid": true
+  },
+  {
+    "text": "उस रिकॉर्ड से विवरण लोड नहीं हो सका।",
     "valid": true
   },
   {
@@ -44561,6 +44661,10 @@
   },
   {
     "text": "औद्योगिक प्रशिक्षण",
+    "valid": true
+  },
+  {
+    "text": "औद्योगिक भ्रमण",
     "valid": true
   },
   {
@@ -45656,6 +45760,10 @@
     "valid": true
   },
   {
+    "text": "कार्यक्रम पंजीकरण, टीम स्थान या प्रवेश पत्र यात्रा की सहमति नहीं है। जोखिम मूल्यांकन, सहमति और गणनाएँ अभी भी लागू हैं।",
+    "valid": true
+  },
+  {
     "text": "कार्यक्रम परिणाम",
     "valid": true
   },
@@ -46677,6 +46785,10 @@
   },
   {
     "text": "कोई कार्बन रिपोर्ट नहीं।",
+    "valid": true
+  },
+  {
+    "text": "कोई कार्यक्रम, मैच या परीक्षा चुनें",
     "valid": true
   },
   {
@@ -49525,6 +49637,14 @@
   },
   {
     "text": "जुड़ा हुआ",
+    "valid": true
+  },
+  {
+    "text": "जुड़ा हुआ अवसर",
+    "valid": true
+  },
+  {
+    "text": "जुड़ा हुआ रिकॉर्ड",
     "valid": true
   },
   {
@@ -56964,7 +57084,15 @@
     "valid": true
   },
   {
+    "text": "बाहर रहने के दिन जाँचें",
+    "valid": true
+  },
+  {
     "text": "बाहर स्थानांतरण",
+    "valid": true
+  },
+  {
+    "text": "बाहरी कार्यक्रम",
     "valid": true
   },
   {
@@ -56997,6 +57125,10 @@
   },
   {
     "text": "बाहरी प्रायोजक",
+    "valid": true
+  },
+  {
+    "text": "बाहरी मैच",
     "valid": true
   },
   {
@@ -61928,6 +62060,10 @@
     "valid": true
   },
   {
+    "text": "वह कार्यक्रम, मैच या परीक्षा चुनें जिसके लिए यह यात्रा है।",
+    "valid": true
+  },
+  {
     "text": "वह खाता जिसमें दान दर्ज हुआ था",
     "valid": true
   },
@@ -63453,6 +63589,10 @@
   },
   {
     "text": "शिफ्ट, दैनिक उपस्थिति, क्लॉक प्रविष्टियाँ, छुट्टी शेष और अनुरोध।",
+    "valid": true
+  },
+  {
+    "text": "शिविर",
     "valid": true
   },
   {
@@ -65976,6 +66116,14 @@
     "valid": true
   },
   {
+    "text": "सहेजने के बाद स्रोत में जोड़े गए: {names}",
+    "valid": true
+  },
+  {
+    "text": "सहेजने के बाद स्रोत से हटाए गए: {names}",
+    "valid": true
+  },
+  {
     "text": "सहेजने के लिए इंटरनेट से जुड़ें",
     "valid": true
   },
@@ -66964,6 +67112,10 @@
     "valid": true
   },
   {
+    "text": "स्कूल के साथ बाहर — सुझाव: क्षमाप्राप्त",
+    "valid": true
+  },
+  {
     "text": "स्कूल ने बदलाव की पुष्टि की। यह गेट पास नहीं है।",
     "valid": true
   },
@@ -67477,6 +67629,18 @@
   },
   {
     "text": "स्रोत रिकॉर्ड चुनें",
+    "valid": true
+  },
+  {
+    "text": "स्रोत रिकॉर्ड रद्द कर दिया गया था। यह यात्रा स्वतः रद्द नहीं हुई — समीक्षा करें और आवश्यकता हो तो रद्द करें।",
+    "valid": true
+  },
+  {
+    "text": "स्रोत से यात्रा के शिक्षार्थी अपडेट किए गए।",
+    "valid": true
+  },
+  {
+    "text": "स्रोत से शिक्षार्थियों को अपडेट करें",
     "valid": true
   },
   {
@@ -69017,6 +69181,10 @@
   },
   {
     "text": "அந்தச் செயலை நிறைவு செய்ய முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "அந்தப் பதிவிலிருந்து விவரங்களை ஏற்ற முடியவில்லை.",
     "valid": true
   },
   {
@@ -71324,6 +71492,14 @@
     "valid": true
   },
   {
+    "text": "இணைக்கப்பட்ட நிகழ்வு",
+    "valid": true
+  },
+  {
+    "text": "இணைக்கப்பட்ட பதிவு",
+    "valid": true
+  },
+  {
     "text": "இணைக்கப்பட்ட பதிவுகளைச் சரிபார்க்கவும்",
     "valid": true
   },
@@ -71869,6 +72045,10 @@
   },
   {
     "text": "இந்த அமர்வுக்கு முன்பதிவுகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த அமர்வுக்கு வெளியே உள்ள நாட்கள் பரிந்துரைகள் இல்லை.",
     "valid": true
   },
   {
@@ -73545,6 +73725,10 @@
   },
   {
     "text": "இந்தப் பயணத்தின் நிறுத்தத்தில் மாணவர் ஏறியது, இறங்கியது அல்லது வராததைப் பதிவுசெய்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பயணத்திற்கான நிகழ்வு, போட்டி அல்லது தேர்வைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
   {
@@ -83164,6 +83348,14 @@
     "valid": true
   },
   {
+    "text": "சேமித்த பிறகு மூலத்திலிருந்து நீக்கப்பட்டவர்கள்: {names}",
+    "valid": true
+  },
+  {
+    "text": "சேமித்த பிறகு மூலத்தில் சேர்க்கப்பட்டவர்கள்: {names}",
+    "valid": true
+  },
+  {
     "text": "சேமித்தால் இந்தத் தாளின் இருக்கைத் திட்டம் நீக்கப்படும். பிறகு அதை மீண்டும் உருவாக்கவும்.",
     "valid": true
   },
@@ -86136,6 +86328,10 @@
     "valid": true
   },
   {
+    "text": "தொழில்துறைப் பார்வை",
+    "valid": true
+  },
+  {
     "text": "தொழில்நுட்பப் பதிவுகள்",
     "valid": true
   },
@@ -86680,6 +86876,10 @@
     "valid": true
   },
   {
+    "text": "நிகழ்வு பதிவு, அணி இடம் அல்லது தேர்வு நுழைவுச்சீட்டு பயண ஒப்புதல் அல்ல. ஆபத்து மதிப்பீடு, ஒப்புதல் மற்றும் எண்ணிக்கைகள் தொடரும்.",
+    "valid": true
+  },
+  {
     "text": "நிகழ்வு பதிவுசெய்யப்பட்டது",
     "valid": true
   },
@@ -86696,7 +86896,15 @@
     "valid": true
   },
   {
+    "text": "நிகழ்வு வகை",
+    "valid": true
+  },
+  {
     "text": "நிகழ்வு வெளியிடப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்வு, போட்டி அல்லது தேர்வைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -90441,6 +90649,10 @@
   },
   {
     "text": "பள்ளியின் உறுதிப்படுத்தலுக்காகக் காத்திருக்கிறது",
+    "valid": true
+  },
+  {
+    "text": "பள்ளியுடன் வெளியே — பரிந்துரை: அனுமதிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -94960,7 +95172,19 @@
     "valid": true
   },
   {
+    "text": "மூலத்திலிருந்து கற்போரைப் புதுப்பி",
+    "valid": true
+  },
+  {
+    "text": "மூலத்திலிருந்து பயணக் கற்போர் புதுப்பிக்கப்பட்டனர்.",
+    "valid": true
+  },
+  {
     "text": "மூலப் பதிவு",
+    "valid": true
+  },
+  {
+    "text": "மூலப் பதிவு ரத்து செய்யப்பட்டது. இந்தப் பயணம் தானாக ரத்து செய்யப்படவில்லை — சரிபார்த்து தேவைப்பட்டால் ரத்து செய்யவும்.",
     "valid": true
   },
   {
@@ -98340,6 +98564,10 @@
     "valid": true
   },
   {
+    "text": "வெளி நிகழ்வு",
+    "valid": true
+  },
+  {
     "text": "வெளி நிதியளிப்பவர்",
     "valid": true
   },
@@ -98365,6 +98593,10 @@
   },
   {
     "text": "வெளி மைதானம்",
+    "valid": true
+  },
+  {
+    "text": "வெளி மையத் தேர்வு",
     "valid": true
   },
   {
@@ -98417,6 +98649,10 @@
   },
   {
     "text": "வெளிப் பாடம்",
+    "valid": true
+  },
+  {
+    "text": "வெளிப் போட்டி",
     "valid": true
   },
   {
@@ -98517,6 +98753,10 @@
   },
   {
     "text": "வெளியே",
+    "valid": true
+  },
+  {
+    "text": "வெளியே உள்ள நாட்களைச் சரிபார்",
     "valid": true
   },
   {

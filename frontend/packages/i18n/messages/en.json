@@ -44646,5 +44646,93 @@
   "m82.store.logs": {
     "message": "Technical logs",
     "description": "Kind of data store."
+  },
+  "m66.occasion.planJourney": {
+    "message": "Plan the journey",
+    "description": "Button on an event, away/neutral match or exam to open the prefilled trip form."
+  },
+  "m66.occasion.heading": {
+    "message": "Linked occasion",
+    "description": "Section heading in trip details showing the linked event, match or exam."
+  },
+  "m66.occasion.field.kind": {
+    "message": "Occasion",
+    "description": "Select label for the kind of trip occasion."
+  },
+  "m66.occasion.field.source": {
+    "message": "Linked record",
+    "description": "Select label for picking the event, match or exam linked to this trip."
+  },
+  "m66.occasion.pickSource": {
+    "message": "Choose an event, match or exam",
+    "description": "Placeholder option when picking a source record for a trip."
+  },
+  "m66.occasion.sourceRequired": {
+    "message": "Choose the event, match or exam this journey is for.",
+    "description": "Validation error when a linked occasion has no source record selected."
+  },
+  "m66.occasion.prefillFailed": {
+    "message": "Could not load details from that record.",
+    "description": "Error shown when prefilling a trip from an event, match or exam fails."
+  },
+  "m66.occasion.sourceCancelledWarning": {
+    "message": "The source record was cancelled. This journey was not cancelled automatically — review and cancel it if needed.",
+    "description": "Warning shown when the linked event or match was cancelled."
+  },
+  "m66.occasion.consentNote": {
+    "message": "Event registration, a squad place or a hall ticket is not trip consent. Risk assessment, consent and counts still apply.",
+    "description": "Note reminding staff that trip rules still apply to linked occasions."
+  },
+  "m66.occasion.addedLearners": {
+    "message": "Added in source since saved: {names}",
+    "description": "Lists learners added to the linked event, match or exam since the trip was saved."
+  },
+  "m66.occasion.removedLearners": {
+    "message": "Removed in source since saved: {names}",
+    "description": "Lists learners removed from the linked event, match or exam since the trip was saved."
+  },
+  "m66.occasion.applySync": {
+    "message": "Update learners from source",
+    "description": "Button to copy the current source learner list onto a planning or open-for-consent trip."
+  },
+  "m66.occasion.syncApplied": {
+    "message": "Trip learners updated from source.",
+    "description": "Confirmation toast after updating trip learners from the linked source."
+  },
+  "m66.occasion.kind.trip": {
+    "message": "Trip",
+    "description": "Trip occasion kind: general trip."
+  },
+  "m66.occasion.kind.event": {
+    "message": "Outside event",
+    "description": "Trip occasion kind: linked M64 campus event."
+  },
+  "m66.occasion.kind.match": {
+    "message": "Away match",
+    "description": "Trip occasion kind: linked M65 away or neutral match."
+  },
+  "m66.occasion.kind.exam": {
+    "message": "Exam away",
+    "description": "Trip occasion kind: linked M21 exam at another centre."
+  },
+  "m66.occasion.kind.camp": {
+    "message": "Camp",
+    "description": "Trip occasion kind: camp."
+  },
+  "m66.occasion.kind.industrialVisit": {
+    "message": "Industrial visit",
+    "description": "Trip occasion kind: industrial visit."
+  },
+  "m17.daysAway.review": {
+    "message": "Check days away",
+    "description": "Button on class attendance roll call to check learners away on a school trip."
+  },
+  "m17.daysAway.none": {
+    "message": "No days-away suggestions for this session.",
+    "description": "Status message when no learners in the class roster are away on a covering trip."
+  },
+  "m17.daysAway.hint": {
+    "message": "Away with the school — suggested: Excused",
+    "description": "Read-only hint shown to a teacher for a learner confirmed away on a school trip."
   }
 }

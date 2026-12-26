@@ -15,7 +15,7 @@ from nexus.modules.m47.service import conflict, not_found
 from nexus.modules.m56.writes import Writer
 from nexus.modules.m60.service import tenant_today
 from nexus.modules.m60.writes import invalid_field
-from nexus.modules.m66 import journey_checks, service
+from nexus.modules.m66 import journey_checks, occasions, service
 from nexus.modules.m66.models import (
     RiskAssessment,
     Trip,
@@ -67,6 +67,7 @@ async def references(auth: Authorized, body: TripIn) -> None:
             raise not_found()
     for row_id in body.learner_ids:
         await own_row(auth, Learner, row_id)
+    await occasions.validate_source_link(auth, body.occasion_kind, body.source_ref_id)
 
 
 async def links(auth: Authorized, row: Trip, body: TripIn) -> None:

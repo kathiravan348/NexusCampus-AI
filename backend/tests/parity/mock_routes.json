@@ -2647,6 +2647,11 @@
   {
     "module": "M66",
     "method": "GET",
+    "path": "/trips/{id}/occasion-sync"
+  },
+  {
+    "module": "M66",
+    "method": "GET",
     "path": "/trips/{id}/stays"
   },
   {
@@ -2658,6 +2663,11 @@
     "module": "M66",
     "method": "GET",
     "path": "/trips/{id}/travel/hired-contacts"
+  },
+  {
+    "module": "M66",
+    "method": "GET",
+    "path": "/trips/occasion-prefill"
   },
   {
     "module": "M66",
@@ -2778,6 +2788,11 @@
     "module": "M66",
     "method": "POST",
     "path": "/trips/{id}/missing-setting"
+  },
+  {
+    "module": "M66",
+    "method": "POST",
+    "path": "/trips/{id}/occasion-sync"
   },
   {
     "module": "M66",

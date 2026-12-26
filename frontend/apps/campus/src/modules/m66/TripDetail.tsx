@@ -18,6 +18,7 @@ import { usePatientName } from "../m61/usePatientName";
 import { useM66Permission } from "./actionError";
 import { JourneyCheckpointsSection } from "./JourneyCheckpointsSection";
 import { MedicalSummarySection } from "./MedicalSummarySection";
+import { OccasionSyncCard } from "./OccasionPicker";
 import { RiskAssessmentsSection } from "./RiskAssessments";
 import { RollCallForm } from "./RollCallForm";
 import { TripGroups } from "./TripGroups";
@@ -92,6 +93,8 @@ export function TripDetail({
           {earlier.length > 0 && <EarlierVersionsBlock versions={earlier} />}
         </>
       )}
+
+      {canViewRisks && <OccasionSyncCard trip={trip} onNotice={onNotice} />}
 
       {canViewRisks && (
         <RiskAssessmentsSection

@@ -31,6 +31,7 @@ from nexus.modules.m17.service import (
     session_page,
 )
 from nexus.modules.m52 import clearance
+from nexus.modules.m66 import away
 from nexus.modules.m83.keys import cipher_of
 
 router = APIRouter(prefix="/api/v1", tags=["m17 attendance"])
@@ -113,3 +114,12 @@ async def bus_arrivals(auth: StaffReader, session_id: str, page: Paging) -> Page
     await session_of(auth, session_id, right=READ)
     roster = {entry.learner_id for entry in await roster_of(auth, session)}
     return await clearance.suggestions(auth, session.date, roster, page)
+
+
+@router.get("/attendance-sessions/{session_id}/days-away")
+async def days_away(auth: StaffReader, session_id: str, page: Paging) -> Page[away.DayAway]:
+    await active_staff(auth)
+    session = await session_of(auth, session_id, right="m17.attendance.mark")
+    await session_of(auth, session_id, right=READ)
+    roster = {entry.learner_id for entry in await roster_of(auth, session)}
+    return await away.suggestions(auth, session, roster, page)
