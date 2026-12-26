@@ -1,5 +1,7 @@
 import { mockDb, resetMockDb, TENANT, TRIP } from "@nexus/mocks";
-import { fireEvent, screen, within } from "@testing-library/react";
+import { server } from "@nexus/mocks/node";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { http, HttpResponse } from "msw";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { MODULES } from "../../app/modules";
 import { freshDb, persona, renderApp } from "../../test/renderApp";
@@ -57,5 +59,33 @@ describe("Consent changes (NEX-837)", () => {
     const section = await screen.findByRole("region", { name: "Consent by plan version" }, T);
     expect(within(section).getByText("No answer yet")).toBeVisible();
     expect(within(section).getByText("1 learner agreed")).toBeVisible();
+  });
+
+  it("hides the list from staff who may not open the readiness of the trip", async () => {
+    server.use(
+      http.get("*/api/v1/trips/:id/readiness", () =>
+        HttpResponse.json(
+          {
+            error: { code: "not_found", message: "Not found", details: null, correlationId: "c-1" },
+          },
+          { status: 404 },
+        ),
+      ),
+    );
+    renderApp("/campus/trips", {
+      as: persona(TENANT.riverside, "admin"),
+      modules: MODULES,
+      db: freshDb(),
+    });
+    fireEvent.mouseDown(await screen.findByRole("tab", { name: "Consents" }, T));
+    const pick = await screen.findByLabelText("Trip", {}, T);
+    await screen.findByRole("option", { name: "Outdoor learning camp" }, T);
+    fireEvent.change(pick, { target: { value: TRIP.rv.camp } });
+    await waitFor(() => expect(screen.queryByRole("status", { name: /Loading/ })).toBeNull(), T);
+    await waitFor(
+      () => expect(screen.queryByRole("region", { name: "Consent by plan version" })).toBeNull(),
+      T,
+    );
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
   });
 });

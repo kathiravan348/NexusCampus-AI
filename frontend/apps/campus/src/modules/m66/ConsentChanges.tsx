@@ -1,6 +1,11 @@
 import type { Trip, TripVersion } from "@nexus/contracts";
 import { formatDateTime, formatMoney, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { useTripConsents, useTripReadiness, useTripVersions } from "@nexus/services";
+import {
+  ApiRequestError,
+  useTripConsents,
+  useTripReadiness,
+  useTripVersions,
+} from "@nexus/services";
 import { Badge } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -103,6 +108,8 @@ export function ConsentChanges({
 export function MissingConsents({ trip }: { readonly trip: Trip }) {
   const t = useText();
   const readiness = useTripReadiness(trip.id);
+  // Staff who see this trip only as a parent do not get the list.
+  if (readiness.error instanceof ApiRequestError && readiness.error.status === 404) return null;
   if (!readiness.data) return <TimeQueryState query={readiness} />;
   return (
     <section aria-label={t("m66.missingConsents.heading")} className="space-y-1.5">
