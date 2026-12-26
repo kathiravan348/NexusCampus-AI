@@ -78,7 +78,10 @@ export function LearnerPortalPage() {
         </div>
       ) : (
         <div className="space-y-6">
-          <ChildHome learnerId={home.data.learnerIds[0]} />
+          <ChildHome
+            learnerId={home.data.learnerIds[0]}
+            mayAsk={me.data?.person.isMinor === false}
+          />
           <HomeCards cards={home.data.cards} childCount={1} />
           <QuickLinks visibleModuleIds={visibleModuleIds} />
         </div>

@@ -29,7 +29,7 @@ CLOSED_MISSING_ACTIONS = frozenset({"closed_found", "closed_emergency"})
 
 class DayAway(Contract):
     learner_id: str
-    suggested_status: Literal["excused"]
+    suggested_status: Literal["excused", "on_leave"]
 
 
 def _parse_hhmm(value: str) -> time:
@@ -198,7 +198,10 @@ async def _confirmed_at_last_count(auth: Authorized, trip: Trip, candidates: set
     return present
 
 
-async def suggestions(auth: Authorized, session: AttendanceSession, roster: set[str], page: PageQuery) -> Page[DayAway]:
+async def suggestions(
+    auth: Authorized, session: AttendanceSession, roster: set[str], on_leave: set[str], page: PageQuery
+) -> Page[DayAway]:
+    """Away on a school trip, or on approved leave (`on_leave`, NEX-884); the trip counts first."""
     db = auth.ctx.db
     ids: set[str] = set()
     if roster and await module_enabled(db, auth.ctx.tenant.tenant_id, "M66"):
@@ -238,5 +241,8 @@ async def suggestions(auth: Authorized, session: AttendanceSession, roster: set[
             confirmed = await _confirmed_at_last_count(auth, trip, eligible)
             ids.update(confirmed)
 
-    items = [DayAway(learner_id=lid, suggested_status="excused") for lid in sorted(ids)]
+    items = [
+        DayAway(learner_id=lid, suggested_status="excused" if lid in ids else "on_leave")
+        for lid in sorted(ids | on_leave)
+    ]
     return Page.of(items[page.offset : page.offset + page.page_size], len(items), page)

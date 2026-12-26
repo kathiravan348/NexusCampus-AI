@@ -12,6 +12,7 @@ import { ModuleFigures } from "../../app/ModuleFigures";
 import { LastSynced } from "../../app/LastSynced";
 import { Forbidden } from "../../pages/Forbidden";
 import { AttendancePapers } from "./AttendancePapers";
+import { LeaveDecisions } from "./LeaveDecisions";
 import { RollCall } from "./RollCall";
 import { SessionSetup } from "./SessionSetup";
 import { SessionList } from "./SessionList";
@@ -46,6 +47,7 @@ export function AttendancePage() {
         <LastSynced updatedAt={sessions.dataUpdatedAt} />
       </header>
       <ModuleFigures moduleId="M17" />
+      {me.data?.permissions.includes("m17.leave.decide") && <LeaveDecisions />}
       {failed ? (
         <EmptyState tone="error" title={t("common.error")} />
       ) : !groups.data || !sessions.data || !me.data ? (

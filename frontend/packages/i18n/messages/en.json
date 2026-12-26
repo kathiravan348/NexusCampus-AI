@@ -46143,6 +46143,118 @@
     "message": "Away with the school — suggested: Excused",
     "description": "Read-only hint shown to a teacher for a learner confirmed away on a school trip."
   },
+  "m17.leave.title": {
+    "message": "Learner leave",
+    "description": "Heading of the learner leave requests staff decide."
+  },
+  "m17.leave.show": {
+    "message": "Show leave requests",
+    "description": "Button that opens the leave requests."
+  },
+  "m17.leave.hide": {
+    "message": "Hide leave requests",
+    "description": "Button that closes the leave requests."
+  },
+  "m17.leave.waiting": {
+    "message": "Waiting for a decision",
+    "description": "Heading of undecided leave requests."
+  },
+  "m17.leave.answered": {
+    "message": "Answered or withdrawn",
+    "description": "Heading of leave requests that are no longer waiting."
+  },
+  "m17.leave.nothingWaiting": {
+    "message": "No request is waiting.",
+    "description": "Empty list of undecided leave requests."
+  },
+  "m17.leave.none": {
+    "message": "No leave requests yet.",
+    "description": "Empty list of leave requests."
+  },
+  "m17.leave.days": {
+    "message": "{from} to {to}",
+    "description": "First and last day of a leave; both are already formatted."
+  },
+  "m17.leave.reason": {
+    "message": "Reason",
+    "description": "Label of the reason of a leave request."
+  },
+  "m17.leave.approve": {
+    "message": "Approve",
+    "description": "Button to approve a leave request."
+  },
+  "m17.leave.reject": {
+    "message": "Reject",
+    "description": "Button to reject a leave request."
+  },
+  "m17.leave.decideHelp": {
+    "message": "The family gets a message. The decision cannot be changed afterwards.",
+    "description": "Explains a leave decision before it is made."
+  },
+  "m17.leave.decided": {
+    "message": "The decision was saved.",
+    "description": "Confirmation after deciding a leave request."
+  },
+  "m17.leave.status.pending": {
+    "message": "Waiting",
+    "description": "State of a leave request."
+  },
+  "m17.leave.status.approved": {
+    "message": "Approved",
+    "description": "State of a leave request."
+  },
+  "m17.leave.status.rejected": {
+    "message": "Rejected",
+    "description": "State of a leave request."
+  },
+  "m17.leave.status.cancelled": {
+    "message": "Withdrawn",
+    "description": "State of a leave request."
+  },
+  "m17.leave.ask": {
+    "message": "Ask for leave",
+    "description": "Button and heading of the form for a leave request."
+  },
+  "m17.leave.askHelp": {
+    "message": "The school decides about your request. A leave can last {max, number} days at most.",
+    "description": "Explains the form for a leave request."
+  },
+  "m17.leave.from": {
+    "message": "First day",
+    "description": "Label of the first day of a leave."
+  },
+  "m17.leave.to": {
+    "message": "Last day",
+    "description": "Label of the last day of a leave."
+  },
+  "m17.leave.reasonHelp": {
+    "message": "Write only what the school needs to know.",
+    "description": "Hint below the reason of a leave request."
+  },
+  "m17.leave.send": {
+    "message": "Send request",
+    "description": "Button that sends a leave request."
+  },
+  "m17.leave.sent": {
+    "message": "Your request was sent.",
+    "description": "Confirmation after asking for leave."
+  },
+  "m17.leave.withdraw": {
+    "message": "Withdraw",
+    "description": "Button to take a waiting leave request back."
+  },
+  "m17.leave.withdrawHelp": {
+    "message": "The school will no longer decide about this request. You can send a new one.",
+    "description": "Explains taking a leave request back."
+  },
+  "m17.leave.withdrawn": {
+    "message": "Your request was withdrawn.",
+    "description": "Confirmation after taking a leave request back."
+  },
+  "m17.daysAway.leaveHint": {
+    "message": "On approved leave — suggested: On leave",
+    "description": "Hint in the roll call for a learner whose leave was approved."
+  },
   "m80.duty.title": {
     "message": "Reader duty",
     "description": "Attendance reader responsibility and review — title"

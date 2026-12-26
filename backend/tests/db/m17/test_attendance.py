@@ -339,7 +339,16 @@ def test_storage_rls_grants_and_models(test_db: DbUrls, attendance: Engine) -> N
                 ),
                 {"n": name},
             ).one()
-            assert tuple(flags) == (True, True, True, name == "attendance_marks", False)
+            written = name in ("attendance_marks", "leave_requests")
+            assert tuple(flags) == (True, True, True, written, False)
             assert conn.scalar(text("SELECT policyname FROM pg_policies WHERE tablename = :n"), {"n": name}) == (
                 "tenant_isolation"
             )
+        # What was asked for never changes, only its state (NEX-884).
+        changeable = conn.scalars(
+            text(
+                "SELECT attname FROM pg_attribute WHERE attrelid = to_regclass('leave_requests') AND attnum > 0 "
+                "AND has_column_privilege('nexus_app', attrelid, attnum, 'UPDATE')"
+            )
+        )
+        assert set(changeable) == {"status", "decided_by_staff_profile_id", "decided_at", "updated_at"}

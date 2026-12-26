@@ -5,7 +5,6 @@ import {
   AttendanceRosterEntrySchema,
   AttendanceSessionSchema,
   DayAwaySchema,
-  LeaveRequestSchema,
   pageSchema,
   type AttendanceSession,
 } from "@nexus/contracts";
@@ -14,7 +13,6 @@ import {
   ApiFailure,
   entitled,
   failureResponse,
-  familyOf,
   ofTenant,
   readViewer,
   type Viewer,
@@ -26,30 +24,14 @@ import { API_BASE, found, get, list, param } from "./route";
 import { arrivalCheck } from "./arrival-check";
 import { snapshot } from "./m52-clearance";
 import { daysAwayForSession } from "./m66-occasions-store";
+import { familyLearners, isStaff } from "./m17Family";
+import { leaveHandlers, withLeave } from "./m17Leave";
 import { paperHandler } from "./m17Papers";
 import { access, sessionHandlers } from "./m17Sessions";
-import { classesAt, learnersAt, sessionsAt } from "./places";
+import { classesAt, sessionsAt } from "./places";
 const M = { module: "M17" } as const;
 const READ = "m17.attendance.read";
 const MARK = "m17.attendance.mark";
-const DECIDE = "m17.leave.decide";
-
-function isStaff(viewer: Viewer): boolean {
-  return ofTenant(mockDb.roleProfiles, viewer.tenantId).some(
-    (row) => row.kind === "staff" && row.personId === viewer.personId,
-  );
-}
-
-function familyLearners(viewer: Viewer): Set<string> {
-  const family = familyOf(viewer);
-  const learners = new Set(
-    ofTenant(mockDb.learners, viewer.tenantId)
-      .filter((row) => family.has(row.personId))
-      .map((row) => row.id),
-  );
-  if (learners.size === 0) throw new ApiFailure("forbidden");
-  return learners;
-}
 
 function sessionFor(viewer: Viewer, id: unknown) {
   return found(ofTenant(mockDb.attendanceSessions, viewer.tenantId).find((row) => row.id === id));
@@ -157,7 +139,11 @@ export const m17Handlers = [
     if (!sessionsAt(v, READ).has(session.id) || !sessionsAt(v, MARK).has(session.id))
       throw new ApiFailure("not_found");
     const rosterIds = new Set(rosterFor(session).map((x) => x.learnerId));
-    return list(ctx, daysAwayForSession(v, session, rosterIds), pageSchema(DayAwaySchema));
+    return list(
+      ctx,
+      withLeave(session, rosterIds, daysAwayForSession(v, session, rosterIds)),
+      pageSchema(DayAwaySchema),
+    );
   }),
   get("/attendance-sessions/:id/roster", { ...M, permission: READ }, (ctx) => {
     if (!isStaff(ctx.viewer)) throw new ApiFailure("forbidden");
@@ -232,15 +218,5 @@ export const m17Handlers = [
       throw error;
     }
   }),
-  get("/leave-requests", M, (ctx) => {
-    const { viewer } = ctx;
-    const canDecide = viewer.permissions.has(DECIDE);
-    // Staff need decision permission even if they also have a family link.
-    if (!canDecide && isStaff(viewer)) throw new ApiFailure("forbidden");
-    const reach = canDecide ? learnersAt(viewer, DECIDE) : familyLearners(viewer);
-    const requests = ofTenant(mockDb.leaveRequests, viewer.tenantId).filter((row) =>
-      reach.has(row.learnerId),
-    );
-    return list(ctx, requests, pageSchema(LeaveRequestSchema));
-  }),
+  ...leaveHandlers,
 ];

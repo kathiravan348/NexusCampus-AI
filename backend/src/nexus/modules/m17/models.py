@@ -89,6 +89,7 @@ class LeaveRequest(AttendanceRow, Base):
         ForeignKeyConstraint(
             ["decided_by_staff_profile_id", "tenant_id"], ["role_profiles.id", "role_profiles.tenant_id"]
         ),
+        Index("ix_leave_requests_learner", "tenant_id", "learner_id", "from"),
         CheckConstraint('"to" >= "from"', name="dates_valid"),
         CheckConstraint(f"reason ~ {CIPHER}", name="reason_encrypted"),
     )

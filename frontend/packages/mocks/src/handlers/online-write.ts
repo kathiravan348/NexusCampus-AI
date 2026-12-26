@@ -40,7 +40,7 @@ class BadBody extends Error {
   }
 }
 
-function activeStaffId(viewer: Viewer): string {
+export function activeStaffId(viewer: Viewer): string {
   const today = tenantDate(viewer.tenantId);
   const staff = mockDb.roleProfiles.find(
     (row) =>

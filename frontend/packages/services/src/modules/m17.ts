@@ -10,6 +10,8 @@ import {
   pageSchema,
   type AttendanceMark,
   type AttendanceMarkInput,
+  type LearnerLeaveDecision,
+  type LeaveRequestInput,
   type Page,
 } from "@nexus/contracts";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -54,9 +56,54 @@ export function useAttendanceMarks(sessionId: string | null) {
   );
 }
 
-export function useLeaveRequests() {
-  return useScopedQuery(queryKeys.m17.leaveRequests, (c, signal) =>
-    c.get("/leave-requests", LeaveRequestPage, all, { signal }),
+/** Leave requests in reach: all, those waiting for a decision, or the newest of the others. */
+export function useLeaveRequests(waiting: boolean | null = null, enabled = true) {
+  return useScopedQuery(
+    (s) => queryKeys.m17.leaveRequests(s, waiting),
+    (c, signal) => {
+      const read = (page: number) =>
+        c.get("/leave-requests", LeaveRequestPage, { ...all, page, waiting }, { signal });
+      return waiting === false ? read(1) : collectPages(read);
+    },
+    enabled,
+  );
+}
+
+const leaveChanged = [
+  (s: KeyScope) => queryKeys.m17.leaveRequests(s, null).slice(0, -1),
+  queryKeys.m28.attention,
+  queryKeys.m28.children,
+];
+const leavePath = (id: string, action: string) =>
+  `/leave-requests/${encodeURIComponent(id)}/${action}`;
+
+export function useAskForLeave() {
+  return useOnlineWrite(
+    "POST",
+    (body: LeaveRequestInput) => ({ path: "/leave-requests", body }),
+    LeaveRequestSchema,
+    leaveChanged,
+  );
+}
+
+export function useWithdrawLeave() {
+  return useOnlineWrite(
+    "POST",
+    (id: string) => ({ path: leavePath(id, "cancel") }),
+    LeaveRequestSchema,
+    leaveChanged,
+  );
+}
+
+export function useDecideLearnerLeave() {
+  return useOnlineWrite(
+    "POST",
+    ({ id, decision }: { id: string } & LearnerLeaveDecision) => ({
+      path: leavePath(id, "decision"),
+      body: { decision },
+    }),
+    LeaveRequestSchema,
+    leaveChanged,
   );
 }
 
