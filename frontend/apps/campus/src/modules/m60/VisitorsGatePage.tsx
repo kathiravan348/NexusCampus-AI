@@ -7,6 +7,7 @@ import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { Forbidden } from "../../pages/Forbidden";
 import { TimeQueryState } from "../m49/StaffPicker";
+import { ReaderResults } from "./ReaderResults";
 import { GatePickup } from "./GatePickup";
 import { GateLogTab } from "./GateLogTab";
 import { PassesTab } from "./PassesTab";
@@ -19,7 +20,8 @@ export function VisitorsGatePage() {
   const { scope } = useServices();
   const online = useOnline();
   const me = useMe();
-  const transport = useEntitlements().data?.items.some((e) => e.moduleId === "M52" && e.enabled);
+  const modules = useEntitlements().data?.items;
+  const transport = modules?.some((e) => e.moduleId === "M52" && e.enabled);
   const [tab, setTab] = useState("passes");
   if (!me.data) return <TimeQueryState query={me} />;
 
@@ -42,6 +44,17 @@ export function VisitorsGatePage() {
   }
   if (permissions.includes("m60.pickup.verify")) {
     items.push({ value: "pickup", label: t("m60.pickup.title"), content: <GatePickup /> });
+  }
+  if (
+    gateRecord &&
+    permissions.includes("m80.reader.supervise") &&
+    modules?.some((e) => e.moduleId === "M80" && e.enabled)
+  ) {
+    items.push({
+      value: "readerResults",
+      label: t("m80.reader.results"),
+      content: <ReaderResults />,
+    });
   }
   if (restrictionRead) {
     items.push({

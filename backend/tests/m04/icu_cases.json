@@ -1008,6 +1008,10 @@
     "valid": true
   },
   {
+    "text": "A scan never authorises pickup or changes the class register.",
+    "valid": true
+  },
+  {
     "text": "A selected teacher is already scheduled at this day and time.",
     "valid": true
   },
@@ -2197,6 +2201,10 @@
   },
   {
     "text": "Activate",
+    "valid": true
+  },
+  {
+    "text": "Activate a new reader first.",
     "valid": true
   },
   {
@@ -3672,6 +3680,10 @@
     "valid": true
   },
   {
+    "text": "Apply to",
+    "valid": true
+  },
+  {
     "text": "Apply to drive",
     "valid": true
   },
@@ -4284,6 +4296,10 @@
     "valid": true
   },
   {
+    "text": "Attendance link saved",
+    "valid": true
+  },
+  {
     "text": "Attendance mark recorded.",
     "valid": true
   },
@@ -4309,6 +4325,10 @@
   },
   {
     "text": "Attendance reader",
+    "valid": true
+  },
+  {
+    "text": "Attendance readers",
     "valid": true
   },
   {
@@ -6188,6 +6208,10 @@
     "valid": true
   },
   {
+    "text": "Choose",
+    "valid": true
+  },
+  {
     "text": "Choose Confirm or Dismiss.",
     "valid": true
   },
@@ -6629,6 +6653,10 @@
   },
   {
     "text": "Choose an active goal.",
+    "valid": true
+  },
+  {
+    "text": "Choose an active reader with no door history. The first link reserves it for attendance only. Use the machine code, never a biometric template.",
     "valid": true
   },
   {
@@ -8796,6 +8824,14 @@
     "valid": true
   },
   {
+    "text": "Days count from the event. Expired entries leave the list. The original records stay in the database.",
+    "valid": true
+  },
+  {
+    "text": "Days to keep visible",
+    "valid": true
+  },
+  {
     "text": "Days: {days}",
     "valid": true
   },
@@ -8937,6 +8973,10 @@
   },
   {
     "text": "Decreasing",
+    "valid": true
+  },
+  {
+    "text": "Dedicated reader",
     "valid": true
   },
   {
@@ -9541,6 +9581,10 @@
   },
   {
     "text": "Donor segments",
+    "valid": true
+  },
+  {
+    "text": "Door event retention",
     "valid": true
   },
   {
@@ -15888,7 +15932,15 @@
     "valid": true
   },
   {
+    "text": "Link for attendance",
+    "valid": true
+  },
+  {
     "text": "Link to this risk score",
+    "valid": true
+  },
+  {
+    "text": "Link {name} to {device} for the selected dates? Check the code before confirming.",
     "valid": true
   },
   {
@@ -16145,6 +16197,10 @@
   },
   {
     "text": "MFA",
+    "valid": true
+  },
+  {
+    "text": "Machine code",
     "valid": true
   },
   {
@@ -17796,6 +17852,14 @@
     "valid": true
   },
   {
+    "text": "New door events",
+    "valid": true
+  },
+  {
+    "text": "New events remain visible for {days} days.",
+    "valid": true
+  },
+  {
     "text": "New fitness entry",
     "valid": true
   },
@@ -18697,6 +18761,10 @@
   },
   {
     "text": "No expiry date",
+    "valid": true
+  },
+  {
+    "text": "No expiry set for new events",
     "valid": true
   },
   {
@@ -21888,6 +21956,10 @@
     "valid": true
   },
   {
+    "text": "Person to link",
+    "valid": true
+  },
+  {
     "text": "Person's name",
     "valid": true
   },
@@ -23288,6 +23360,10 @@
     "valid": true
   },
   {
+    "text": "Reader results",
+    "valid": true
+  },
+  {
     "text": "Reader: {reader}",
     "valid": true
   },
@@ -23965,6 +24041,10 @@
   },
   {
     "text": "Refresh",
+    "valid": true
+  },
+  {
+    "text": "Refresh results",
     "valid": true
   },
   {
@@ -24933,6 +25013,10 @@
   },
   {
     "text": "Retain until {date}",
+    "valid": true
+  },
+  {
+    "text": "Retention setting saved",
     "valid": true
   },
   {
@@ -26137,6 +26221,10 @@
   },
   {
     "text": "Scan uploaded",
+    "valid": true
+  },
+  {
+    "text": "Scanned {scan} · Received {received}",
     "valid": true
   },
   {
@@ -31877,6 +31965,10 @@
   },
   {
     "text": "Valid rows",
+    "valid": true
+  },
+  {
+    "text": "Valid through",
     "valid": true
   },
   {
@@ -40828,6 +40920,10 @@
     "valid": true
   },
   {
+    "text": "अवधि सहेजी गई",
+    "valid": true
+  },
+  {
     "text": "अवधि: {period}",
     "valid": true
   },
@@ -44232,6 +44328,10 @@
     "valid": true
   },
   {
+    "text": "उपस्थिति के लिए लिंक करें",
+    "valid": true
+  },
+  {
     "text": "उपस्थिति घटी है",
     "valid": true
   },
@@ -44281,6 +44381,10 @@
   },
   {
     "text": "उपस्थिति रीडर",
+    "valid": true
+  },
+  {
+    "text": "उपस्थिति लिंक सहेजा गया",
     "valid": true
   },
   {
@@ -49624,6 +49728,10 @@
     "valid": true
   },
   {
+    "text": "चुनी हुई तारीखों के लिए {name} को {device} से जोड़ें? पुष्टि से पहले कोड जाँचें।",
+    "valid": true
+  },
+  {
     "text": "चुने गए एक या अधिक अधिगम परिणाम इस संस्थान के लिए मान्य नहीं हैं।",
     "valid": true
   },
@@ -49645,6 +49753,10 @@
   },
   {
     "text": "चुने हुए बदलें ({count, number})",
+    "valid": true
+  },
+  {
+    "text": "चुनें",
     "valid": true
   },
   {
@@ -51636,6 +51748,10 @@
     "valid": true
   },
   {
+    "text": "दरवाज़े की घटनाओं का संग्रह",
+    "valid": true
+  },
+  {
     "text": "दरवाज़े जाँचे गए",
     "valid": true
   },
@@ -51888,6 +52004,10 @@
     "valid": true
   },
   {
+    "text": "दिखाने के दिन",
+    "valid": true
+  },
+  {
     "text": "दिखाने के लिए कोई अंतरराष्ट्रीय शिक्षार्थी नहीं",
     "valid": true
   },
@@ -51977,6 +52097,10 @@
   },
   {
     "text": "दिन",
+    "valid": true
+  },
+  {
+    "text": "दिन घटना से गिने जाते हैं। अवधि समाप्त होने पर प्रविष्टियाँ सूची से हटती हैं। मूल रिकॉर्ड डेटाबेस में रहते हैं।",
     "valid": true
   },
   {
@@ -52412,11 +52536,23 @@
     "valid": true
   },
   {
+    "text": "नई घटनाएँ {days} दिन दिखती हैं।",
+    "valid": true
+  },
+  {
+    "text": "नई घटनाओं के लिए अवधि तय नहीं है",
+    "valid": true
+  },
+  {
     "text": "नई घोषणा",
     "valid": true
   },
   {
     "text": "नई डायरी प्रविष्टि",
+    "valid": true
+  },
+  {
+    "text": "नई दरवाज़ा घटनाएँ",
     "valid": true
   },
   {
@@ -53668,6 +53804,10 @@
     "valid": true
   },
   {
+    "text": "परिणाम ताज़ा करें",
+    "valid": true
+  },
+  {
     "text": "परिणाम दर्ज करें",
     "valid": true
   },
@@ -54321,6 +54461,10 @@
   },
   {
     "text": "पहले दिन हर खाते का शेष लिखें। हर मुद्रा के लिए यह एक बार होता है; बाद में सुधार जर्नल प्रविष्टि से करें।",
+    "valid": true
+  },
+  {
+    "text": "पहले नया रीडर सक्रिय करें।",
     "valid": true
   },
   {
@@ -58024,6 +58168,10 @@
     "valid": true
   },
   {
+    "text": "बिना गेट इतिहास वाला सक्रिय रीडर चुनें। पहला लिंक इसे केवल उपस्थिति के लिए आरक्षित करता है। मशीन कोड दें, बायोमेट्रिक टेम्पलेट नहीं।",
+    "valid": true
+  },
+  {
     "text": "बिना जाँच के मद खराब माने जाएँगे। खराबी होने पर न चलें।",
     "valid": true
   },
@@ -59017,6 +59165,10 @@
   },
   {
     "text": "मरम्मत में",
+    "valid": true
+  },
+  {
+    "text": "मशीन कोड",
     "valid": true
   },
   {
@@ -62136,6 +62288,10 @@
     "valid": true
   },
   {
+    "text": "रीडर के परिणाम",
+    "valid": true
+  },
+  {
     "text": "रीडर: {reader}",
     "valid": true
   },
@@ -62468,6 +62624,10 @@
     "valid": true
   },
   {
+    "text": "लागू करें",
+    "valid": true
+  },
+  {
     "text": "लागू नहीं",
     "valid": true
   },
@@ -62501,6 +62661,10 @@
   },
   {
     "text": "लिंक",
+    "valid": true
+  },
+  {
+    "text": "लिंक करने वाला व्यक्ति",
     "valid": true
   },
   {
@@ -66384,6 +66548,10 @@
     "valid": true
   },
   {
+    "text": "समर्पित रीडर",
+    "valid": true
+  },
+  {
     "text": "समस्या",
     "valid": true
   },
@@ -68104,6 +68272,10 @@
     "valid": true
   },
   {
+    "text": "स्कैन {scan} · प्राप्त {received}",
+    "valid": true
+  },
+  {
     "text": "स्कैन अपलोड हो गया",
     "valid": true
   },
@@ -68125,6 +68297,10 @@
   },
   {
     "text": "स्कैन सहेजें",
+    "valid": true
+  },
+  {
+    "text": "स्कैन से सुपुर्दगी की अनुमति या कक्षा रजिस्टर में बदलाव नहीं होता।",
     "valid": true
   },
   {
@@ -72524,6 +72700,10 @@
     "valid": true
   },
   {
+    "text": "இணைக்க வேண்டிய நபர்",
+    "valid": true
+  },
+  {
     "text": "இணைக்கப்பட்ட நிகழ்வு",
     "valid": true
   },
@@ -75648,6 +75828,10 @@
     "valid": true
   },
   {
+    "text": "இயந்திரக் குறியீடு",
+    "valid": true
+  },
+  {
     "text": "இயற்பியல்",
     "valid": true
   },
@@ -75977,6 +76161,10 @@
   },
   {
     "text": "இறுதி மதிப்பெண்களை உள்ளிடவும். போட்டி முடிவை சேவையகம் கணக்கிடும்.",
+    "valid": true
+  },
+  {
+    "text": "இறுதித் தேதி",
     "valid": true
   },
   {
@@ -80924,6 +81112,10 @@
     "valid": true
   },
   {
+    "text": "காண்பிக்க வேண்டிய நாட்கள்",
+    "valid": true
+  },
+  {
     "text": "காத்திருக்கிறது",
     "valid": true
   },
@@ -81213,6 +81405,10 @@
   },
   {
     "text": "காலம்: {period}",
+    "valid": true
+  },
+  {
+    "text": "காலவரம்பு சேமிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -83332,6 +83528,10 @@
     "valid": true
   },
   {
+    "text": "சாதன முடிவுகள்",
+    "valid": true
+  },
+  {
     "text": "சாதனங்களை அழித்து முரண்பாடுகளைத் தீர்",
     "valid": true
   },
@@ -85280,6 +85480,10 @@
     "valid": true
   },
   {
+    "text": "தனி வருகைச் சாதனம்",
+    "valid": true
+  },
+  {
     "text": "தனித்தனி குறியீடுகளையும் ஒரு பாடவேளையையும் சேர்த்து நேரங்கள் ஒன்றுடன் ஒன்று மோதாதபடி வரிசைப்படுத்தவும்.",
     "valid": true
   },
@@ -86692,6 +86896,10 @@
     "valid": true
   },
   {
+    "text": "தேர்ந்தெடு",
+    "valid": true
+  },
+  {
     "text": "தேர்ந்தெடுக்கப்படவில்லை",
     "valid": true
   },
@@ -86769,6 +86977,10 @@
   },
   {
     "text": "தேர்ந்தெடுத்த கோப்பு வகைக்கு ஏற்ற வடிவத்தைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "தேர்ந்தெடுத்த தேதிகளுக்கு {name} என்பவரை {device} உடன் இணைக்கவா? உறுதிப்படுத்தும் முன் குறியீட்டைச் சரிபார்க்கவும்.",
     "valid": true
   },
   {
@@ -88049,6 +88261,10 @@
   },
   {
     "text": "நிகழ்விற்கு ஒரு தலைப்பை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
+    "text": "நிகழ்விலிருந்து நாட்கள் கணக்கிடப்படும். காலாவதியான பதிவுகள் பட்டியலில் மறையும். மூலப் பதிவுகள் தரவுத்தளத்தில் இருக்கும்.",
     "valid": true
   },
   {
@@ -92952,6 +93168,14 @@
     "valid": true
   },
   {
+    "text": "புதிய நிகழ்வுகளுக்கு காலவரம்பு இல்லை",
+    "valid": true
+  },
+  {
+    "text": "புதிய நிகழ்வுகள் {days} நாட்களுக்குத் தெரியும்.",
+    "valid": true
+  },
+  {
     "text": "புதிய நிலை",
     "valid": true
   },
@@ -93025,6 +93249,10 @@
   },
   {
     "text": "புதிய வயது வந்தவர்",
+    "valid": true
+  },
+  {
+    "text": "புதிய வாயில் நிகழ்வுகள்",
     "valid": true
   },
   {
@@ -93713,6 +93941,10 @@
   },
   {
     "text": "பொருந்தும் தணிக்கை நிகழ்வுகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "பொருந்தும் நிகழ்வுகள்",
     "valid": true
   },
   {
@@ -95724,6 +95956,10 @@
     "valid": true
   },
   {
+    "text": "முடிவுகளைப் புதுப்பி",
+    "valid": true
+  },
+  {
     "text": "முடிவுகள்",
     "valid": true
   },
@@ -95989,6 +96225,10 @@
   },
   {
     "text": "முதலில் பாதுகாவலர் ஒப்புதல் தேவை அல்லது ஏற்கனவே முடிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "முதலில் புதிய சாதனத்தைச் செயல்படுத்தவும்.",
     "valid": true
   },
   {
@@ -97668,6 +97908,10 @@
     "valid": true
   },
   {
+    "text": "வருகை இணைப்பு சேமிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "வருகை எனக் குறி",
     "valid": true
   },
@@ -97752,6 +97996,10 @@
     "valid": true
   },
   {
+    "text": "வருகைக்காக இணை",
+    "valid": true
+  },
+  {
     "text": "வருகைப் பணியாளர்",
     "valid": true
   },
@@ -97777,6 +98025,10 @@
   },
   {
     "text": "வருகைப் பதிவு எடு",
+    "valid": true
+  },
+  {
+    "text": "வருகைப் பதிவு சாதனங்கள்",
     "valid": true
   },
   {
@@ -98812,6 +99064,10 @@
     "valid": true
   },
   {
+    "text": "வாயில் நிகழ்வுகளைத் தக்கவைத்தல்",
+    "valid": true
+  },
+  {
     "text": "வாயில் பணியாளர்களுக்கான குறிப்பை உள்ளிடவும்.",
     "valid": true
   },
@@ -98825,6 +99081,10 @@
   },
   {
     "text": "வாயில் பதிவைத் திருத்து",
+    "valid": true
+  },
+  {
+    "text": "வாயில் வரலாறு இல்லாத செயலில் உள்ள சாதனத்தைத் தேர்ந்தெடுக்கவும். முதல் இணைப்புக்குப் பிறகு வருகைக்கு மட்டுமே பயன்படுத்த முடியும். இயந்திரக் குறியீட்டை மட்டும் உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -100456,6 +100716,10 @@
     "valid": true
   },
   {
+    "text": "ஸ்கேன் {scan} · பெறப்பட்டது {received}",
+    "valid": true
+  },
+  {
     "text": "ஸ்கேன் பதிவுசெய்யப்பட்டது",
     "valid": true
   },
@@ -100465,6 +100729,10 @@
   },
   {
     "text": "ஸ்கேன் பதிவேற்றப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "ஸ்கேன் மூலம் ஒப்படைக்க அனுமதி கிடைக்காது. வகுப்பு வருகைப் பதிவும் மாறாது.",
     "valid": true
   },
   {

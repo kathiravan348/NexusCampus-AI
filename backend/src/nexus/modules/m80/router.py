@@ -9,6 +9,7 @@ from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized
 from nexus.modules.m47.service import read_page
 from nexus.modules.m79.models import EdgeNode
+from nexus.modules.m80 import reader_schemas, readers, retention
 from nexus.modules.m80.models import IotAccessEvent, IotDevice, IotIdentity, IotMeter, IotReading, IotSuggestion
 from nexus.modules.m80.schemas import (
     AccessEventOut,
@@ -81,13 +82,17 @@ async def access_events(
     """Never by person: the list must not become one person's movement history (D246)."""
     if "subjectId" in request.query_params:
         filter_value("x", "subjectId", ())
-    query = select(IotAccessEvent)
+    query = select(IotAccessEvent).where(retention.visible())
     if (device := await own_filter(auth, IotDevice, device_id, "deviceId")) is not None:
         query = query.where(IotAccessEvent.device_id == device)
     if (wanted := filter_value(outcome, "outcome", get_args(Outcome))) is not None:
         query = query.where(IotAccessEvent.outcome == wanted)
     order = (IotAccessEvent.occurred_at.desc(), IotAccessEvent.id)
-    return await read_page(auth, query.order_by(*order), AccessEventOut, page)
+    result = await read_page(auth, query.order_by(*order), AccessEventOut, page)
+    # Device-provided replay identifiers are also unsuitable for display.
+    return Page.of(
+        [row.model_copy(update={"subject_id": None, "client_id": row.id}) for row in result.items], result.total, page
+    )
 
 
 @router.get("/iot-energy-suggestions")
@@ -103,3 +108,29 @@ async def suggestions(auth: EnergyReader, page: Paging, decision: str | None = N
 async def servers(auth: ManageReader) -> list[ServerOption]:
     rows = await auth.ctx.db.scalars(select(EdgeNode).where(IN_USE).order_by(EdgeNode.name, EdgeNode.id))
     return [ServerOption(id=row.id, name=row.name) for row in rows]
+
+
+Supervisor = Annotated[Authorized, Depends(read_any("M80", readers.RIGHT), scope="function")]
+
+
+@router.get("/attendance-reader-people")
+async def reader_people(auth: ManageReader, page: Paging) -> Page[reader_schemas.Candidate]:
+    items = list((await readers.people(auth)).values())
+    return Page.of(items[page.offset : page.offset + page.page_size], len(items), page)
+
+
+@router.get("/attendance-reader-links")
+async def reader_links(auth: ManageReader, page: Paging) -> Page[reader_schemas.LinkOut]:
+    items = await readers.links(auth)
+    return Page.of(items[page.offset : page.offset + page.page_size], len(items), page)
+
+
+@router.get("/attendance-reader-scans")
+async def reader_scans(auth: Supervisor, page: Paging) -> Page[reader_schemas.ScanOut]:
+    items = await readers.scans(auth)
+    return Page.of(items[page.offset : page.offset + page.page_size], len(items), page)
+
+
+@router.get("/door-retention")
+async def door_retention(auth: ManageReader) -> retention.Answer:
+    return retention.Answer(days=await retention.current(auth.ctx.db))

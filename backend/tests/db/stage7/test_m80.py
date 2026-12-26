@@ -125,6 +125,8 @@ def test_door_events_are_never_searched_by_person(client: TestClient, kc: FakeKe
     device(stage7_db, "iod-far", tenant=OTHER)
     event(stage7_db, "ev-far", "iod-far", tenant=OTHER)
     owner(client, kc)
+    for row in read(client, "iot-access-events?deviceId=iod-1"):
+        assert row["subjectId"] is None and row["clientId"] == row["id"]
     assert {row["id"] for row in read(client, "iot-access-events?deviceId=iod-1")} == {"ev-1", "ev-2"}
     assert [row["id"] for row in read(client, "iot-access-events?outcome=denied")] == ["ev-2"]
     for query in ("subjectId=lrn-1", "subjectId=", "outcome=maybe"):

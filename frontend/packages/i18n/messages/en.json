@@ -43855,6 +43855,102 @@
     "message": "{accepted} accepted, {duplicates} duplicate, {rejected} rejected",
     "description": "Smart campus device simulator — report"
   },
+  "m80.reader.title": {
+    "message": "Attendance readers",
+    "description": "Dedicated attendance reader setup and checks — title"
+  },
+  "m80.reader.results": {
+    "message": "Reader results",
+    "description": "Dedicated attendance reader setup and checks — results"
+  },
+  "m80.reader.notice": {
+    "message": "Choose an active reader with no door history. The first link reserves it for attendance only. Use the machine code, never a biometric template.",
+    "description": "Dedicated attendance reader setup and checks — notice"
+  },
+  "m80.reader.none": {
+    "message": "Activate a new reader first.",
+    "description": "Dedicated attendance reader setup and checks — none"
+  },
+  "m80.reader.device": {
+    "message": "Dedicated reader",
+    "description": "Dedicated attendance reader setup and checks — device"
+  },
+  "m80.reader.person": {
+    "message": "Person to link",
+    "description": "Dedicated attendance reader setup and checks — person"
+  },
+  "m80.reader.choose": {
+    "message": "Choose",
+    "description": "Dedicated attendance reader setup and checks — choose"
+  },
+  "m80.reader.code": {
+    "message": "Machine code",
+    "description": "Dedicated attendance reader setup and checks — code"
+  },
+  "m80.reader.from": {
+    "message": "Valid from",
+    "description": "Dedicated attendance reader setup and checks — from"
+  },
+  "m80.reader.until": {
+    "message": "Valid through",
+    "description": "Dedicated attendance reader setup and checks — until"
+  },
+  "m80.reader.link": {
+    "message": "Link for attendance",
+    "description": "Dedicated attendance reader setup and checks — link"
+  },
+  "m80.reader.confirm": {
+    "message": "Link {name} to {device} for the selected dates? Check the code before confirming.",
+    "description": "Dedicated attendance reader setup and checks — confirm"
+  },
+  "m80.reader.saved": {
+    "message": "Attendance link saved",
+    "description": "Dedicated attendance reader setup and checks — saved"
+  },
+  "m80.reader.warning": {
+    "message": "A scan never authorises pickup or changes the class register.",
+    "description": "Dedicated attendance reader setup and checks — warning"
+  },
+  "m80.reader.refresh": {
+    "message": "Refresh results",
+    "description": "Dedicated attendance reader setup and checks — refresh"
+  },
+  "m80.reader.times": {
+    "message": "Scanned {scan} · Received {received}",
+    "description": "Dedicated attendance reader setup and checks — times"
+  },
+  "m80.retention.title": {
+    "message": "Door event retention",
+    "description": "Door event retention control — title"
+  },
+  "m80.retention.note": {
+    "message": "Days count from the event. Expired entries leave the list. The original records stay in the database.",
+    "description": "Door event retention control — note"
+  },
+  "m80.retention.current": {
+    "message": "New events remain visible for {days} days.",
+    "description": "Door event retention control — current"
+  },
+  "m80.retention.unset": {
+    "message": "No expiry set for new events",
+    "description": "Door event retention control — unset"
+  },
+  "m80.retention.target": {
+    "message": "Apply to",
+    "description": "Door event retention control — target"
+  },
+  "m80.retention.future": {
+    "message": "New door events",
+    "description": "Door event retention control — future"
+  },
+  "m80.retention.days": {
+    "message": "Days to keep visible",
+    "description": "Door event retention control — days"
+  },
+  "m80.retention.saved": {
+    "message": "Retention setting saved",
+    "description": "Door event retention control — saved"
+  },
   "m80.tab.devices": {
     "message": "Devices",
     "description": "Tab and heading for the devices."

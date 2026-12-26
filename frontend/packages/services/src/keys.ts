@@ -986,6 +986,7 @@ export const queryKeys = {
     conflicts: (s: KeyScope, filters: unknown) => scoped(s, "m79", "conflicts", filters),
   },
   m80: {
+    reader: (s: KeyScope, kind: string) => scoped(s, "m80", "reader", kind),
     devices: (s: KeyScope, filters: unknown) => scoped(s, "m80", "devices", filters),
     identities: (s: KeyScope, filters: unknown) => scoped(s, "m80", "identities", filters),
     readings: (s: KeyScope, filters: unknown) => scoped(s, "m80", "readings", filters),

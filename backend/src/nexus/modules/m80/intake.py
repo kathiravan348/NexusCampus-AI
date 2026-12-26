@@ -18,6 +18,7 @@ from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m52.models import TransportTrip, Vehicle, VehiclePosition
 from nexus.modules.m56.models import CampusCard
 from nexus.modules.m60.models import VisitorPass
+from nexus.modules.m80 import retention
 from nexus.modules.m80.messages import EventIn, PositionIn, ReadingIn
 from nexus.modules.m80.models import IotAccessEvent, IotDevice, IotMeter, IotReading
 
@@ -97,6 +98,7 @@ async def _subject(db: AsyncSession, item: EventIn) -> tuple[str | None, str]:
 
 async def events(db: AsyncSession, device: IotDevice, items: Sequence[EventIn], now: datetime) -> list[Refused]:
     bad: list[Refused] = []
+    days = await retention.current(db) if items else None
     for index, item in enumerate(items):
         subject, reason = await _subject(db, item)
         if device.kind != "access_reader":
@@ -118,6 +120,7 @@ async def events(db: AsyncSession, device: IotDevice, items: Sequence[EventIn], 
             row = insert(IotAccessEvent).values(
                 id=new_id("ioe"),
                 tenant_id=device.tenant_id,
+                expires_at=min(item.occurred_at, now) + timedelta(days=days) if days else None,
                 occurred_at=min(item.occurred_at, now),
                 synced_at=now,
                 **values,

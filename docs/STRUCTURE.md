@@ -188,3 +188,5 @@ NEX-839 — m60/pickup.py and 0195_gate_pickup store attempted checks and confir
 NEX-840 — m75/setup.py and 0196_connector_setup support ConnectorSetup.tsx through connector-setup.ts in contracts, services and mocks.
 
 NEX-841 — M80 adapters.py translates signed batches through messages.py. DeviceSimulator.tsx uses device-adapter.ts in contracts, services and mocks.
+
+NEX-842 — M80 readers.py, reader_models.py, reader_schemas.py and retention.py (0197_reader_results) serve AttendanceReaders, ReaderResults and door visibility controls via reader-results.ts.

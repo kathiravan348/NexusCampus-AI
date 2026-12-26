@@ -1,5 +1,5 @@
 import {
-  IotAccessEventSchema,
+  IotDoorEventSchema,
   IotDeviceIdentitySchema,
   IotDeviceKindSchema,
   IotDeviceSchema,
@@ -9,6 +9,7 @@ import {
   pageSchema,
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant } from "../context";
+import { visibleDoor } from "./reader-results";
 import { mockDb } from "../db";
 import { get, list, param, type RouteContext } from "./route";
 
@@ -80,11 +81,16 @@ export const m80Handlers = [
       ]);
     }
     const ids = deviceIds(ctx);
-    const outcome = oneOf(ctx.url, "outcome", IotAccessEventSchema.shape.outcome.options);
+    const outcome = oneOf(ctx.url, "outcome", IotDoorEventSchema.shape.outcome.options);
     const rows = ofTenant(mockDb.iotAccessEvents, ctx.viewer.tenantId)
+      .filter(visibleDoor)
       .filter((row) => ids.has(row.deviceId) && (outcome === null || row.outcome === outcome))
       .sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt));
-    return list(ctx, rows, pageSchema(IotAccessEventSchema));
+    return list(
+      ctx,
+      rows.map((r) => ({ ...r, subjectId: null, clientId: r.id })),
+      pageSchema(IotDoorEventSchema),
+    );
   }),
   get("/iot-energy-suggestions", ENERGY, (ctx) => {
     const decision = oneOf(ctx.url, "decision", IotEnergySuggestionSchema.shape.decision.options);

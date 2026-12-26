@@ -150,6 +150,17 @@ export const IotAccessEventSchema = z
   );
 export type IotAccessEvent = z.infer<typeof IotAccessEventSchema>;
 
+/** Public list never exposes the stored subject or the reader's own identifier. */
+export const IotDoorEventSchema = z
+  .strictObject({ ...IotAccessEventSchema.shape, subjectId: z.null() })
+  .refine(
+    (e) =>
+      e.clientId === e.id &&
+      (e.deniedReason !== null) === (e.outcome === "denied") &&
+      (e.recordedOffline || e.syncedAt !== null) &&
+      (e.syncedAt === null || Date.parse(e.syncedAt) >= Date.parse(e.occurredAt)),
+  );
+
 const utilityUnits = { electricity: "kwh", water: "litres", gas: "m3", solar: "kwh" } as const;
 
 export const IotEnergyMeterSchema = z

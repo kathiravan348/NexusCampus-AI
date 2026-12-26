@@ -3932,6 +3932,26 @@
   {
     "module": "M80",
     "method": "GET",
+    "path": "/attendance-reader-links"
+  },
+  {
+    "module": "M80",
+    "method": "GET",
+    "path": "/attendance-reader-people"
+  },
+  {
+    "module": "M80",
+    "method": "GET",
+    "path": "/attendance-reader-scans"
+  },
+  {
+    "module": "M80",
+    "method": "GET",
+    "path": "/door-retention"
+  },
+  {
+    "module": "M80",
+    "method": "GET",
     "path": "/iot-access-events"
   },
   {
@@ -3968,6 +3988,16 @@
     "module": "M80",
     "method": "PATCH",
     "path": "/iot-devices/{id}"
+  },
+  {
+    "module": "M80",
+    "method": "POST",
+    "path": "/attendance-reader-links"
+  },
+  {
+    "module": "M80",
+    "method": "POST",
+    "path": "/door-retention"
   },
   {
     "module": "M80",
