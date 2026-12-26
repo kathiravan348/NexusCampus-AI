@@ -1,10 +1,11 @@
 import { TransferList } from "./TransferList";
-import type {
-  BoardingEvent,
-  BoardingScan,
-  RouteStop,
-  TransportRoute,
-  TransportTrip,
+import {
+  hasLocation,
+  type BoardingEvent,
+  type BoardingScan,
+  type RouteStop,
+  type TransportRoute,
+  type TransportTrip,
 } from "@nexus/contracts";
 import {
   formatDateTime,
@@ -36,10 +37,11 @@ const SCAN_EVENT_TONE: Readonly<Record<BoardingEvent, "success" | "info" | "warn
 };
 
 function closestStop(
-  stops: readonly RouteStop[],
+  routeStops: readonly RouteStop[],
   latitude: number,
   longitude: number,
 ): RouteStop | null {
+  const stops = routeStops.filter(hasLocation);
   if (stops.length === 0) return null;
   const cosLat = Math.cos((latitude * Math.PI) / 180);
   let best = stops[0]!;

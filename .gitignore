@@ -49,3 +49,6 @@ deploy/compose/.secrets/
 # Key-storage backups made by the OpenBao migration (NEX-066): encrypted, but never in git
 deploy/compose/backups/
 docs/manual/.parts/
+
+# Map data of an installation (NEX-875)
+*.pmtiles

@@ -45686,5 +45686,65 @@
   "m52.phone.failed": {
     "message": "Not sent. Check the connection. Trying again.",
     "description": "The position could not be sent"
+  },
+  "m52.place.latitude": {
+    "message": "Latitude of stop {number}",
+    "description": "Field; {number} is the position of the stop on the route"
+  },
+  "m52.place.longitude": {
+    "message": "Longitude of stop {number}",
+    "description": "Field; {number} is the position of the stop on the route"
+  },
+  "m52.place.unset": {
+    "message": "Place not set yet. This stop is left out of maps and arrival times.",
+    "description": "Shown under a stop without coordinates"
+  },
+  "m52.place.invalid": {
+    "message": "Enter both values: latitude from -90 to 90 and longitude from -180 to 180, or leave both empty.",
+    "description": "Error for stop coordinates"
+  },
+  "m52.place.showMap": {
+    "message": "Set stop {number} on the map",
+    "description": "Button that opens the map for one stop"
+  },
+  "m52.place.hideMap": {
+    "message": "Close the map of stop {number}",
+    "description": "Button that closes the map for one stop"
+  },
+  "m52.place.pick": {
+    "message": "Choose the place of stop {number} on the map. The other stops of this route are shown too.",
+    "description": "Instruction above the map"
+  },
+  "m52.place.mapLabel": {
+    "message": "Map of the stops on this route",
+    "description": "Name of the map for screen readers"
+  },
+  "m52.place.missing": {
+    "message": "{count, plural, one {# stop has no place yet} other {# stops have no place yet}}",
+    "description": "Heading of the list of stops without coordinates"
+  },
+  "m52.place.missingHelp": {
+    "message": "They are left out of maps, nearest stop and arrival times until you edit the route and set them.",
+    "description": "Help for the list of stops without coordinates"
+  },
+  "m52.map.none": {
+    "message": "This installation has no map data. Everything also works without the map.",
+    "description": "Shown instead of a map"
+  },
+  "m52.map.failed": {
+    "message": "The map cannot be shown on this device. Everything also works without it.",
+    "description": "Shown when the map could not start"
+  },
+  "m52.map.credit": {
+    "message": "© OpenStreetMap contributors",
+    "description": "Required credit under the map; keep the name OpenStreetMap"
+  },
+  "m52.map.zoomIn": {
+    "message": "Zoom in",
+    "description": "Button on the bus and stop map"
+  },
+  "m52.map.zoomOut": {
+    "message": "Zoom out",
+    "description": "Button on the bus and stop map"
   }
 }

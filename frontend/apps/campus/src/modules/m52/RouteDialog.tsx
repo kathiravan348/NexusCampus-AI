@@ -13,6 +13,7 @@ import { camel } from "../m38/SupportPlanList";
 import { isConflictError, m52ErrorKey, serverFieldPaths, useM52Permission } from "./actionError";
 import { DialogFooter, FormStatus } from "./RoutesTab";
 import { initialStops, RouteStopsEditor, type DraftStop } from "./RouteStopsEditor";
+import { parsePlace } from "./mapData";
 
 type FieldName = "campusId" | "code" | "name" | "stops";
 type FieldErrors = Partial<Record<FieldName, MessageKey>>;
@@ -74,6 +75,8 @@ function RouteForm({
       stops.some((s, i) => i > 0 && s.scheduledTime.trim() < stops[i - 1]!.scheduledTime.trim())
     ) {
       errors.stops = "m52.route.stopsOrder";
+    } else if (stops.some((s) => !parsePlace(s.latitude, s.longitude))) {
+      errors.stops = "m52.place.invalid";
     }
     if (Object.keys(errors).length > 0) return (setFieldErrors(errors), setSubmitError(null));
 
@@ -88,8 +91,7 @@ function RouteForm({
         name: s.name.trim(),
         order: index + 1,
         scheduledTime: s.scheduledTime.trim(),
-        latitude: s.latitude,
-        longitude: s.longitude,
+        ...parsePlace(s.latitude, s.longitude),
       })),
     });
     if (!parsed.success) return setSubmitError("m52.action.invalid");

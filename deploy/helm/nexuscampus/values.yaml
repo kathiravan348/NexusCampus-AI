@@ -106,6 +106,8 @@ agent:
 
 web:
   replicas: 2
+  # Existing volume claim that holds region.pmtiles, the map data (README, Map data). Empty: no map.
+  mapsClaim: ""
   resources:
     requests:
       cpu: "50m"

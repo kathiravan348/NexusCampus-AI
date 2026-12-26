@@ -313,3 +313,21 @@ def test_external_services_ingress_and_air_gapped_control_egress(tmp_path: Path)
     air_netpols = {d["metadata"]["name"]: d for d in air_docs if d.get("kind") == "NetworkPolicy"}
     air_ports = [p["port"] for rule in air_netpols["campus-nexuscampus-api"]["spec"]["egress"] for p in rule["ports"]]
     assert 443 not in air_ports
+
+
+def test_map_claim_is_mounted_read_only_only_when_set() -> None:
+    for claim in ("", "campus-maps"):
+        res = _run_helm("template", "campus", str(CHART), "--set", f"web.mapsClaim={claim}")
+        assert res.returncode == 0, res.stderr
+        web = next(
+            spec
+            for doc in _load_k8s_docs(res.stdout)
+            if (spec := _pod_spec(doc)) and doc["metadata"]["labels"]["app.kubernetes.io/component"] == "web"
+        )
+        mounts = [m for m in web["containers"][0]["volumeMounts"] if m["name"] == "maps"]
+        volumes = [v for v in web["volumes"] if v["name"] == "maps"]
+        if not claim:
+            assert mounts == volumes == []
+            continue
+        assert mounts[0]["mountPath"] == "/usr/share/nginx/maps" and mounts[0]["readOnly"] is True
+        assert volumes[0]["persistentVolumeClaim"] == {"claimName": claim, "readOnly": True}

@@ -233,6 +233,9 @@ services:
         condition: service_healthy
         # nginx resolves the API at startup. Refresh it after Compose replaces the API.
         restart: true
+    volumes:
+      # Map data (README, Map data): put region.pmtiles here. An empty folder means no map.
+      - ${NEXUS_MAPS_DIR:-./maps}:/usr/share/nginx/maps:ro
     mem_limit: 128m
     restart: unless-stopped
 

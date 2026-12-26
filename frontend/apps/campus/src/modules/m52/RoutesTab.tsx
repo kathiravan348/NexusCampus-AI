@@ -7,6 +7,7 @@ import { useOnline } from "../../app/RouteGuard";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { RouteDialog } from "./RouteDialog";
+import { StopLocations } from "./StopLocations";
 
 export const card = "min-w-0 space-y-2 break-words rounded-lg border border-border-default p-3";
 
@@ -111,6 +112,7 @@ export function RoutesTab({ canManage }: { readonly canManage: boolean }) {
           </p>
         )}
       </div>
+      {canManage && <StopLocations onNotice={setNotice} />}
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-48 max-w-xs flex-1">
           <Select

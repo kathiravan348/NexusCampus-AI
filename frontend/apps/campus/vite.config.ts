@@ -60,7 +60,8 @@ export default defineConfig(({ mode }) => {
         injectManifest: {
           globPatterns: ["**/*.{js,css,html,woff2,svg,png,ico}"],
           // The MSW worker is a dev/demo tool, never part of the precache (mock builds import it instead).
-          globIgnores: ["**/mockServiceWorker.js"],
+          // The map needs a connection for its data, so its library is fetched only when a map opens (NEX-875).
+          globIgnores: ["**/mockServiceWorker.js", "**/mapLibrary-*", "**/maplibre-gl-worker-*"],
           rollupFormat: "iife",
         },
       }),
@@ -71,6 +72,17 @@ export default defineConfig(({ mode }) => {
         "@nexus/mocks/browser": path.join(mocksSrc, "browser.ts"),
         "@nexus/mocks/node": path.join(mocksSrc, "node.ts"),
         ...nexusAliases,
+      },
+    },
+    build: {
+      rollupOptions: {
+        output: {
+          // Not every web server knows `.mjs` as a script, and a worker with another type is refused (NEX-875).
+          assetFileNames: (asset) =>
+            asset.names.some((name) => name.endsWith(".mjs"))
+              ? "assets/[name]-[hash].js"
+              : "assets/[name]-[hash][extname]",
+        },
       },
     },
     server: {

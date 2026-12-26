@@ -72,7 +72,7 @@
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
 | NEX-846 | Bus position sources (M52, M80): tracker, GPS company, driver or staff phone, main and backup; changes D303 — **SP** | done | Claude | 822, 841 | M52-002 |
-| NEX-875 | Open-source map (D315) and stop locations (M52): staff set each stop on the map; stops saved at 0, 0 are listed and left out until set — **SP** | planned | → Codex | 821 | M52-014 |
+| NEX-875 | Open-source map (D315) and stop locations (M52): staff set each stop on the map; stops saved at 0, 0 are listed and left out until set — **SP** | ready-for-review | Claude | 821 | M52-014 |
 | NEX-847 | Live bus map (M52): arrival times, trip replay, delay and silent-tracker alerts; families see their own bus — **SP** | draft | — | 827, 846, 875 | M52-002, M52-003 |
 
 ## Finish

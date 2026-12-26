@@ -227,3 +227,5 @@ M80 (NEX-844) · reader-trial.ts validates ReaderTrialSchema, one mapped learner
 M17 (NEX-845) · arrival-check.ts defines ArrivalCheckSchema. Each exception contains only learnerId and reason (arrival, pending, missing or absent).
 
 M52 (NEX-846) · position-sources.ts defines SourceSettings, SourceStatus, TrackerRegistration (public certificate only), PositionExpiry, PhoneOption, PhoneSample and PositionReceipt. VehiclePosition is unchanged and never names its source.
+
+M52 (NEX-875) · hasLocation(stop) in transport.ts is the one rule for a stop that has a place: 0, 0 means not set. Use it before any map, distance or arrival time.

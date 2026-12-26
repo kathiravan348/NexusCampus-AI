@@ -213,6 +213,20 @@ docker run --rm --entrypoint sh -v nexuscampus-install_storage-data:/data -v "$P
 scripts/install.sh
 ```
 
+## Map data
+
+The bus maps draw OpenStreetMap data from this server and never call an outside map service (D315). The product ships
+no map data; without it the screens say that no map is installed and coordinates can be typed.
+
+1. Get one PMTiles file for your region in the Protomaps basemap layer schema (vector tiles with the layers `earth`,
+   `water`, `buildings`, `roads` and `places`), for example an extract made with the open-source `pmtiles` tool. The
+   data is under the ODbL; the map shows the OpenStreetMap credit.
+2. Save it as `deploy/compose/maps/region.pmtiles`, or set `NEXUS_MAPS_DIR` in `.env` to the folder that holds
+   `region.pmtiles`. It must be readable by the web server, which mounts the folder read-only.
+3. Reload the page. To update the map, replace the file. Roads change slowly: once or twice a year is enough.
+
+Anyone who can open the app address can read this file, so put only public map data in the folder.
+
 ## Stop and uninstall
 
 ```bash
