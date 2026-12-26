@@ -3,6 +3,7 @@ import { useMe } from "@nexus/services";
 import { Card, EmptyState } from "@nexus/ui-core";
 import { LayoutGrid } from "lucide-react";
 import { Link } from "react-router";
+import { NeedsAttention } from "../app/NeedsAttention";
 import { useShellContext } from "../app/Shell";
 import { useRuntime } from "../app/TenantRuntime";
 
@@ -25,6 +26,7 @@ export function Home() {
           {t("common.shell.introLine", { institution: tenantName })}
         </p>
       </div>
+      <NeedsAttention />
       {visibleModules.length === 0 ? (
         <EmptyState
           icon={<LayoutGrid className="h-6 w-6" />}

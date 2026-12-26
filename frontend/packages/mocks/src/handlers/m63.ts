@@ -22,7 +22,7 @@ function canManage(viewer: Viewer): boolean {
  * - A grievance naming the viewer is always hidden (managers included).
  * - Without `m63.ticket.manage`, only requests raised by the viewer (never anonymous grievances).
  */
-function visibleRequests(viewer: Viewer): ServiceRequest[] {
+export function visibleRequests(viewer: Viewer): ServiceRequest[] {
   const manage = canManage(viewer);
   return ofTenant(mockDb.serviceRequests, viewer.tenantId).filter((row) => {
     if (row.kind === "grievance" && row.namedPersonIds.includes(viewer.personId)) {

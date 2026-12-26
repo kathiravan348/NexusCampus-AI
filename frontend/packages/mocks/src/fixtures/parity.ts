@@ -566,6 +566,27 @@ const CONTRACTS: readonly (readonly [string, z.ZodType, readonly unknown[]])[] =
     ],
   ],
   [
+    "Attention",
+    C.AttentionSchema,
+    [
+      {
+        entries: [
+          {
+            code: "registers",
+            moduleId: "M17",
+            count: 3,
+            late: 2,
+            oldestOn: "2026-11-24",
+            urgency: "warning",
+            href: "/attendance",
+          },
+        ],
+        checked: ["registers", "marks"],
+        generatedAt: "2026-11-26T08:00:00Z",
+      },
+    ],
+  ],
+  [
     "Kpi",
     C.KpiSchema,
     [

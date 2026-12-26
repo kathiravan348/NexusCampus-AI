@@ -9,6 +9,7 @@ import {
 import { Button, EmptyState, Skeleton } from "@nexus/ui-core";
 import { useState } from "react";
 import { LastSynced } from "../../app/LastSynced";
+import { NeedsAttention } from "../../app/NeedsAttention";
 import { useOnline } from "../../app/RouteGuard";
 import { Forbidden } from "../../pages/Forbidden";
 import { AssistPanel } from "../m11/AssistPanel";
@@ -54,6 +55,7 @@ export function DashboardsPage() {
           </div>
         )}
       </header>
+      <NeedsAttention />
       {metrics.data === undefined ? (
         metrics.isError || !online ? (
           <EmptyState

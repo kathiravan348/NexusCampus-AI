@@ -83,7 +83,7 @@ from nexus.modules.m22.schemas import (
     ReportCardPrintOut,
 )
 from nexus.modules.m24.schemas import MeetingBookingOut, MeetingSlotOut, MessageThreadOut, NoticeOut, ThreadMessageOut
-from nexus.modules.m28.schemas import KpiOut, RoleHomeOut
+from nexus.modules.m28.schemas import AttentionOut, KpiOut, RoleHomeOut
 from nexus.modules.m29.schemas import (
     CoverageEntryOut,
     LessonPlanOut,
@@ -625,6 +625,7 @@ CONTRACT_MODELS: dict[str, type[BaseModel]] = {
     "MeetingBooking": MeetingBookingOut,
     "RoleHome": RoleHomeOut,
     "Kpi": KpiOut,
+    "Attention": AttentionOut,
     "RolloverRun": RolloverRunOut,
     "PromotionDecision": PromotionDecisionOut,
     "DecisionsChanged": DecisionsChangedOut,

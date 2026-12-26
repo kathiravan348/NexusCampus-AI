@@ -1257,6 +1257,11 @@
   {
     "module": "M52",
     "method": "GET",
+    "path": "/me/attention"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
     "path": "/position-phones"
   },
   {

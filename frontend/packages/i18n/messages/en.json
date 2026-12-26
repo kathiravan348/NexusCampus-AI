@@ -10703,6 +10703,102 @@
     "message": "No change",
     "description": "Text for a flat trend."
   },
+  "m28.attention.title": {
+    "message": "Needs your attention",
+    "description": "Heading of the list of work that waits for the signed-in staff member."
+  },
+  "m28.attention.empty": {
+    "message": "Nothing is waiting for you.",
+    "description": "Shown when no work waits."
+  },
+  "m28.attention.failed": {
+    "message": "This list could not be updated.",
+    "description": "Warning when the list of waiting work could not be loaded or refreshed."
+  },
+  "m28.attention.due": {
+    "message": "Earliest date: {date}",
+    "description": "Why an item is on the list: the earliest date among the waiting items."
+  },
+  "m28.attention.late": {
+    "message": "{late, plural, one {# is late} other {# are late}}. Earliest date: {date}",
+    "description": "Why an item is on the list: how many passed their date, and the earliest date."
+  },
+  "m28.attention.undated": {
+    "message": "Waiting for you",
+    "description": "Why an item is on the list when it has no date."
+  },
+  "m28.attention.urgency.critical": {
+    "message": "Urgent",
+    "description": "Badge: a legal date has passed or a child is not back in time."
+  },
+  "m28.attention.urgency.warning": {
+    "message": "Late",
+    "description": "Badge: some of this work has passed its date."
+  },
+  "m28.attention.urgency.info": {
+    "message": "To do",
+    "description": "Badge: work that waits and is not late."
+  },
+  "m28.attention.kind.boardersLate": {
+    "message": "Boarders not back in time",
+    "description": "Item: hostel out-passes whose return time has passed."
+  },
+  "m28.attention.kind.dataRequests": {
+    "message": "Requests about personal data",
+    "description": "Item: open requests of people to see, correct or delete their data."
+  },
+  "m28.attention.kind.registers": {
+    "message": "Attendance registers to finish",
+    "description": "Item: attendance registers of the last 14 days that are still open."
+  },
+  "m28.attention.kind.learnerLeave": {
+    "message": "Leave requests of learners",
+    "description": "Item: leave requests of learners that wait for a decision."
+  },
+  "m28.attention.kind.marks": {
+    "message": "Marks to enter",
+    "description": "Item: assessments whose date has passed and whose marks are not finished."
+  },
+  "m28.attention.kind.reportCards": {
+    "message": "Report cards to publish",
+    "description": "Item: approved report cards that are not published yet."
+  },
+  "m28.attention.kind.lessonPlans": {
+    "message": "Lesson plans to review",
+    "description": "Item: lesson plans of colleagues that wait for a review."
+  },
+  "m28.attention.kind.applications": {
+    "message": "Admission applications to decide",
+    "description": "Item: submitted admission applications without a decision."
+  },
+  "m28.attention.kind.overdueFees": {
+    "message": "Fee invoices past their date",
+    "description": "Item: unpaid or part-paid fee invoices whose due date has passed."
+  },
+  "m28.attention.kind.refunds": {
+    "message": "Fee refunds to decide",
+    "description": "Item: fee refund requests that wait for a decision."
+  },
+  "m28.attention.kind.staffLeave": {
+    "message": "Leave requests of staff",
+    "description": "Item: leave requests of colleagues that wait for a decision."
+  },
+  "m28.attention.kind.outPasses": {
+    "message": "Hostel out-passes to decide",
+    "description": "Item: hostel out-pass requests that wait for a decision."
+  },
+  "m28.attention.kind.purchases": {
+    "message": "Purchase requests to decide",
+    "description": "Item: submitted purchase requests that wait for a decision."
+  },
+  "m28.attention.kind.repairs": {
+    "message": "Repairs nobody has taken",
+    "description": "Item: open repair tickets that are not assigned yet."
+  },
+  "m28.attention.kind.serviceRequests": {
+    "message": "Service desk requests",
+    "description": "Item: open service desk requests."
+  },
   "m86.nav.title": {
     "message": "Year-end rollover",
     "description": "Navigation label for reviewing year-end rollover."

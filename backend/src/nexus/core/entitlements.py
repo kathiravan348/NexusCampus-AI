@@ -27,3 +27,15 @@ async def module_enabled(db: AsyncSession, tenant_id: str, module: str) -> bool:
 async def ensure_module_enabled(db: AsyncSession, tenant_id: str, module: str) -> None:
     if not await module_enabled(db, tenant_id, module):
         raise ApiError(403, "module_disabled", "This module is not switched on for your institution.")
+
+
+async def enabled_modules(db: AsyncSession, tenant_id: str) -> frozenset[str]:
+    """Every module that is on for the tenant now, by the same rule as `module_enabled`."""
+    rows = await db.execute(
+        text(
+            "SELECT module_id FROM entitlements WHERE tenant_id = :t AND enabled "
+            "AND (expires_at IS NULL OR expires_at > :now)"
+        ),
+        {"t": tenant_id, "now": datetime.now(UTC)},
+    )
+    return frozenset(rows.scalars())

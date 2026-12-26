@@ -1,4 +1,5 @@
 import type { HttpHandler } from "msw";
+import { attentionHandlers } from "../handlers/attention";
 import { m29Handlers } from "../handlers/m29";
 import { m30Handlers } from "../handlers/m30";
 import { m31Handlers } from "../handlers/m31";
@@ -234,6 +235,7 @@ const MODULE_HANDLERS = {
     ...m52TripStatusHandlers,
     ...m52TripWriteHandlers,
     ...m52WriteHandlers,
+    ...attentionHandlers,
     ...busMapHandlers,
     ...positionHandlers,
     ...m52Handlers,
