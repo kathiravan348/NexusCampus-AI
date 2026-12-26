@@ -9,7 +9,7 @@ import { NO_PERSIST, useServices } from "../query";
  * After it, the lists in `refresh` are read again. The answer is never saved on the device and forgotten once unused.
  */
 export function useOnlineWrite<T, R>(
-  method: "POST" | "PATCH" | "DELETE",
+  method: "POST" | "PUT" | "PATCH" | "DELETE",
   request: (vars: T) => { readonly path: string; readonly body?: unknown },
   schema: Parser<R>,
   refresh: readonly ((scope: KeyScope) => QueryKey)[],

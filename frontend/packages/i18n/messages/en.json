@@ -10983,6 +10983,50 @@
     "message": "Show over time",
     "description": "Opens the charts under the figures of a module."
   },
+  "m28.numbers.title": {
+    "message": "My numbers",
+    "description": "Heading above the figures a person chose for their own home."
+  },
+  "m28.numbers.choose": {
+    "message": "Choose my numbers",
+    "description": "Button that opens the list of figures to put on the own home."
+  },
+  "m28.numbers.chooseHelp": {
+    "message": "Pick up to {max, number} numbers for your home. You only see numbers your role may open.",
+    "description": "Explains the list of figures."
+  },
+  "m28.numbers.count": {
+    "message": "{count, number} of {max, number} chosen",
+    "description": "How many figures are ticked in the list."
+  },
+  "m28.numbers.other": {
+    "message": "Other",
+    "description": "Heading of figures whose module has no page in the menu."
+  },
+  "m28.numbers.weekly": {
+    "message": "Weekly summary",
+    "description": "Switch for a summary of the chosen numbers every Monday."
+  },
+  "m28.numbers.weeklyHelp": {
+    "message": "Every Monday you get a message when your summary is ready. The message shows no numbers.",
+    "description": "Explains the weekly summary switch."
+  },
+  "m28.numbers.saved": {
+    "message": "Your numbers were saved.",
+    "description": "Confirmation after saving the chosen figures."
+  },
+  "m28.numbers.week": {
+    "message": "Your week",
+    "description": "Heading of the weekly summary."
+  },
+  "m28.numbers.weekOf": {
+    "message": "Counted on Monday, {date}",
+    "description": "The day of the weekly summary; date is already formatted."
+  },
+  "m28.numbers.change": {
+    "message": "{direction, select, up {{value}, up from {before} a week before} down {{value}, down from {before} a week before} same {{value}, the same as a week before} other {{value}}}",
+    "description": "One line of the weekly summary; value and before are already formatted."
+  },
   "m28.figures.name.enquiriesOpen": {
     "message": "Open enquiries",
     "description": "Figure: enquiries that did not become an application and are not lost."

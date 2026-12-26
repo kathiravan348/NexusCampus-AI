@@ -4,10 +4,13 @@ import {
   HomeFiguresSchema,
   KpiSchema,
   ModuleFiguresSchema,
+  MyNumbersSchema,
   RoleHomeSchema,
+  type MyNumbersInput,
 } from "@nexus/contracts";
 import { queryKeys } from "../keys";
 import { useScopedQuery } from "../query";
+import { useOnlineWrite } from "./online-write";
 
 const DashboardKpis = KpiSchema.array();
 
@@ -36,6 +39,22 @@ export function useModuleFigures(moduleId: string) {
   return useScopedQuery(
     (scope) => queryKeys.m28.moduleFigures(scope, moduleId),
     (c, signal) => c.get(`/module-figures/${moduleId}`, ModuleFiguresSchema, undefined, { signal }),
+  );
+}
+
+/** The person's own numbers and their last weekly summary. */
+export function useMyNumbers() {
+  return useScopedQuery(queryKeys.m28.numbers, (c, signal) =>
+    c.get("/me/numbers", MyNumbersSchema, undefined, { signal }),
+  );
+}
+
+export function useSaveMyNumbers() {
+  return useOnlineWrite(
+    "PUT",
+    (body: MyNumbersInput) => ({ path: "/me/numbers", body }),
+    MyNumbersSchema,
+    [queryKeys.m28.numbers],
   );
 }
 

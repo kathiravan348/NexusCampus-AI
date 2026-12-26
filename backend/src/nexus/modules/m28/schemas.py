@@ -6,7 +6,7 @@ Home cards and KPIs carry counts and aggregates only, never other people's perso
 from datetime import date, datetime
 from typing import Annotated, Literal, Self
 
-from pydantic import Field, StrictInt, StringConstraints, model_validator
+from pydantic import Field, StrictBool, StrictInt, StringConstraints, model_validator
 
 from nexus.core.schemas import Contract
 from nexus.modules.m15.schemas import Id
@@ -246,6 +246,42 @@ class ModuleFiguresOut(Contract):
     module_id: ModuleId
     figures: Annotated[list[FigureOut], Field(max_length=8)]
     series: Annotated[list[FigureSeriesOut], Field(max_length=4)]
+    generated_at: datetime
+
+
+class NumberChoiceOut(Contract):
+    code: FigureCode
+    module_id: ModuleId
+
+
+class WeekSummaryOut(Contract):
+    """The chosen figures on the Monday of a week; `previous` is the Monday before."""
+
+    starts_on: date
+    figures: Annotated[list[FigureOut], Field(min_length=1, max_length=8)]
+
+
+class MyNumbersIn(Contract):
+    codes: Annotated[list[FigureCode], Field(max_length=8)]
+    weekly: StrictBool
+
+    @model_validator(mode="after")
+    def fits(self) -> Self:
+        if len(set(self.codes)) != len(self.codes):
+            raise ValueError("codes must be unique")
+        if self.weekly and not self.codes:
+            raise ValueError("a weekly summary needs a figure")
+        return self
+
+
+class MyNumbersOut(Contract):
+    """The person's own numbers (D344): what they may choose, what they chose, and the last weekly summary."""
+
+    codes: Annotated[list[FigureCode], Field(max_length=8)]
+    weekly: bool
+    choices: Annotated[list[NumberChoiceOut], Field(max_length=100)]
+    figures: Annotated[list[FigureOut], Field(max_length=8)]
+    week: WeekSummaryOut | None
     generated_at: datetime
 
 

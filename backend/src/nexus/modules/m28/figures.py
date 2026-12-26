@@ -20,26 +20,28 @@ from nexus.modules.m28.viewer import Viewer, viewer_of
 HOMES = (LEADER, TEACHER, ACCOUNTS, TRANSPORT, GATE)
 
 
+def may_open(v: Viewer, on: Container[str], source: Figure | Series) -> bool:
+    return source.module in on and v.auth.grants.has(source.right)
+
+
+def shape(v: Viewer, source: Figure | Series) -> dict[str, Any]:
+    currency = v.currency if source.unit == "minor_units" else None
+    link = {"href": source.href} if isinstance(source, Figure) else {}
+    return {"code": source.code, "module_id": source.module, "unit": source.unit, "currency": currency} | link
+
+
 async def block(v: Viewer, on: Container[str], figures: Sequence[Figure], series: Sequence[Series]) -> dict[str, Any]:
     """The figures and series that this person may open, of the modules in `on`."""
-
-    def open_(source: Figure | Series) -> bool:
-        return source.module in on and v.auth.grants.has(source.right)
-
-    def shape(source: Figure | Series) -> dict[str, Any]:
-        currency = v.currency if source.unit == "minor_units" else None
-        return {"code": source.code, "module_id": source.module, "unit": source.unit, "currency": currency}
-
     shown = []
-    for source in filter(open_, figures):
+    for source in (row for row in figures if may_open(v, on, row)):
         found = await source.find(v, source.right)
         if found is not None:
-            shown.append(shape(source) | {"href": source.href} | vars(found))
+            shown.append(shape(v, source) | vars(found))
     lines = []
-    for line in filter(open_, series):
+    for line in (row for row in series if may_open(v, on, row)):
         points = [{"on": day, "value": value} for day, value in await line.find(v, line.right)]
         if points:
-            lines.append(FigureSeriesOut.model_validate(shape(line) | {"points": points}))
+            lines.append(FigureSeriesOut.model_validate(shape(v, line) | {"points": points}))
     return {"figures": shown, "series": lines}
 
 

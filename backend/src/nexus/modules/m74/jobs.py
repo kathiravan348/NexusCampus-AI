@@ -9,14 +9,12 @@ from datetime import UTC, datetime, timedelta
 from typing import cast
 
 from sqlalchemy import or_, select, text, update
-from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from starlette.concurrency import run_in_threadpool
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.entitlements import module_enabled
 from nexus.core.errors import ApiError
-from nexus.core.events import emit_event
 from nexus.core.ids import new_id
 from nexus.core.permissions import Authorized, load_grants
 from nexus.core.request_context import RequestContext
@@ -24,7 +22,7 @@ from nexus.core.storage import ObjectStore
 from nexus.core.tenancy import TenantContext, tenant_transaction
 from nexus.modules.m01.models import Institution
 from nexus.modules.m02.models import Person, RoleProfile, User
-from nexus.modules.m07.models import NotificationTemplate
+from nexus.modules.m07.notices import tell
 from nexus.modules.m48.service import object_store
 from nexus.modules.m60.service import tenant_today
 from nexus.modules.m74 import engine, files, service
@@ -38,7 +36,6 @@ Sessions = async_sessionmaker[AsyncSession]
 FILES_PER_TURN = 5
 LOST_AFTER = timedelta(minutes=15)
 EVENT = "m74.reportFile.ready"
-CHANNELS = ["push", "email"]
 MESSAGES = {
     "en": ("Report ready", "A scheduled report is ready. Open NexusCampus to download it."),
     "hi": ("रिपोर्ट तैयार है", "एक निर्धारित रिपोर्ट तैयार है। डाउनलोड करने के लिए NexusCampus खोलें।"),
@@ -127,26 +124,10 @@ async def _claim(
 
 
 async def _notify(session: AsyncSession, ctx: TenantContext, run: Run, now: datetime) -> None:
-    for channel in CHANNELS:
-        for locale, (subject, body) in MESSAGES.items():
-            template = insert(NotificationTemplate).values(
-                id=new_id("ntp"),
-                tenant_id=ctx.tenant_id,
-                event_type=EVENT,
-                channel=channel,
-                locale=locale,
-                subject=subject if channel == "email" else None,
-                body=body,
-                version=1,
-                enabled=True,
-                updated_at=now,
-            )
-            await session.execute(template.on_conflict_do_nothing(constraint="one_per_event_channel_locale"))
-    person = await session.scalar(
+    people = await session.scalars(
         select(RoleProfile.person_id).where(RoleProfile.id == run.requested_by_staff_profile_id)
     )
-    payload = {"recipientPersonIds": [person], "values": {}, "channels": CHANNELS}
-    await emit_event(session, ctx, event_type=EVENT, actor_id=None, correlation_id=f"m74-{run.id}", payload=payload)
+    await tell(session, ctx, EVENT, MESSAGES, list(people), f"m74-{run.id}", now)
 
 
 async def _make(session: AsyncSession, ctx: TenantContext, store: ObjectStore, run: Run) -> str | None:

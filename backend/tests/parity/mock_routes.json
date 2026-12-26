@@ -1272,6 +1272,11 @@
   {
     "module": "M52",
     "method": "GET",
+    "path": "/me/numbers"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
     "path": "/module-figures/{moduleId}"
   },
   {
@@ -1478,6 +1483,11 @@
     "module": "M52",
     "method": "POST",
     "path": "/vehicles"
+  },
+  {
+    "module": "M52",
+    "method": "PUT",
+    "path": "/me/numbers"
   },
   {
     "module": "M53",
