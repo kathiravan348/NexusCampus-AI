@@ -13,6 +13,7 @@ import { useOnline } from "../../app/RouteGuard";
 import { useShellContext } from "../../app/Shell";
 import { Forbidden } from "../../pages/Forbidden";
 import { AssistPanel } from "../m11/AssistPanel";
+import { ChildHome } from "../m25/ChildHome";
 import { HomeCards } from "../m25/HomeCards";
 import { QuickLinks } from "./QuickLinks";
 
@@ -77,6 +78,7 @@ export function LearnerPortalPage() {
         </div>
       ) : (
         <div className="space-y-6">
+          <ChildHome learnerId={home.data.learnerIds[0]} />
           <HomeCards cards={home.data.cards} childCount={1} />
           <QuickLinks visibleModuleIds={visibleModuleIds} />
         </div>

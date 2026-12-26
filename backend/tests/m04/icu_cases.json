@@ -4268,6 +4268,10 @@
     "valid": true
   },
   {
+    "text": "At a glance",
+    "valid": true
+  },
+  {
     "text": "At least five, so that nobody's trips can be recognised.",
     "valid": true
   },
@@ -4325,6 +4329,10 @@
   },
   {
     "text": "Attendance has dropped",
+    "valid": true
+  },
+  {
+    "text": "Attendance in the last 30 days",
     "valid": true
   },
   {
@@ -12684,6 +12692,14 @@
     "valid": true
   },
   {
+    "text": "Fees still to pay",
+    "valid": true
+  },
+  {
+    "text": "Fees to pay",
+    "valid": true
+  },
+  {
     "text": "Female",
     "valid": true
   },
@@ -15929,6 +15945,10 @@
   },
   {
     "text": "Leave type",
+    "valid": true
+  },
+  {
+    "text": "Leave waiting for a decision",
     "valid": true
   },
   {
@@ -31832,6 +31852,10 @@
     "valid": true
   },
   {
+    "text": "Trips waiting for your answer",
+    "valid": true
+  },
+  {
     "text": "Trips without someone for attendance",
     "valid": true
   },
@@ -34009,6 +34033,10 @@
   },
   {
     "text": "Work placement",
+    "valid": true
+  },
+  {
+    "text": "Work to hand in",
     "valid": true
   },
   {
@@ -42736,6 +42764,10 @@
     "valid": true
   },
   {
+    "text": "आपके जवाब का इंतज़ार कर रही यात्राएँ",
+    "valid": true
+  },
+  {
     "text": "आपके देखने योग्य कोई पथ सलाह नहीं।",
     "valid": true
   },
@@ -45561,6 +45593,10 @@
   },
   {
     "text": "एक नई विपरीत प्रविष्टि दर्ज करें। मूल प्रविष्टि लॉग में बनी रहती है।",
+    "valid": true
+  },
+  {
+    "text": "एक नज़र में",
     "valid": true
   },
   {
@@ -51144,6 +51180,10 @@
     "valid": true
   },
   {
+    "text": "जमा करने का काम",
+    "valid": true
+  },
+  {
     "text": "जमा करने का विवरण दर्ज करें",
     "valid": true
   },
@@ -53284,6 +53324,10 @@
     "valid": true
   },
   {
+    "text": "देने के लिए शुल्क",
+    "valid": true
+  },
+  {
     "text": "देय {date}",
     "valid": true
   },
@@ -54221,6 +54265,10 @@
   },
   {
     "text": "निर्णय एक व्यक्ति लेता है। केवल टिकट की श्रेणी और प्राथमिकता बदलती है; किसी को सौंपा नहीं जाता और कुछ बंद नहीं होता।",
+    "valid": true
+  },
+  {
+    "text": "निर्णय का इंतज़ार कर रही छुट्टी",
     "valid": true
   },
   {
@@ -56049,6 +56097,10 @@
   },
   {
     "text": "पिछले",
+    "valid": true
+  },
+  {
+    "text": "पिछले 30 दिनों की उपस्थिति",
     "valid": true
   },
   {
@@ -59209,6 +59261,10 @@
   },
   {
     "text": "बाकी मात्रा: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "बाकी शुल्क",
     "valid": true
   },
   {
@@ -76920,6 +76976,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் செலுத்த வேண்டிய கட்டணம்",
+    "valid": true
+  },
+  {
     "text": "இன்னும் தரமதிப்பீட்டு முறை இல்லை.",
     "valid": true
   },
@@ -78185,6 +78245,10 @@
   },
   {
     "text": "உங்கள் பணியைச் சேமிக்க முடியவில்லை. காலக்கெடுவைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் பதிலுக்காகக் காத்திருக்கும் பயணங்கள்",
     "valid": true
   },
   {
@@ -80220,6 +80284,10 @@
     "valid": true
   },
   {
+    "text": "ஒப்படைக்க வேண்டிய பணிகள்",
+    "valid": true
+  },
+  {
     "text": "ஒப்படைக்கப்பட்டது",
     "valid": true
   },
@@ -80649,6 +80717,10 @@
   },
   {
     "text": "ஒரு பாடவேளையையும் பணியாளரையும் தேர்ந்தெடுத்து ஒதுக்கீட்டை உறுதிசெய்யுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "ஒரு பார்வையில்",
     "valid": true
   },
   {
@@ -81205,6 +81277,10 @@
   },
   {
     "text": "ஓவியமும் கைவினையும்",
+    "valid": true
+  },
+  {
+    "text": "கடந்த 30 நாட்களின் வருகை",
     "valid": true
   },
   {
@@ -86153,6 +86229,10 @@
   },
   {
     "text": "செலவு வரம்பை அமை",
+    "valid": true
+  },
+  {
+    "text": "செலுத்த வேண்டிய கட்டணம்",
     "valid": true
   },
   {
@@ -97941,6 +98021,10 @@
   },
   {
     "text": "முடிவுக் குறிப்பு: {text}",
+    "valid": true
+  },
+  {
+    "text": "முடிவுக்காகக் காத்திருக்கும் விடுப்பு",
     "valid": true
   },
   {

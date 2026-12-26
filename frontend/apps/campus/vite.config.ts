@@ -77,6 +77,9 @@ export default defineConfig(({ mode }) => {
     build: {
       rollupOptions: {
         output: {
+          // The English texts grow with every screen. In a file of their own they keep the main file below the
+          // offline limit of 2 MiB, and an update of the code does not download them again (NEX-857).
+          manualChunks: (id) => (id.includes("i18n/vite/english-messages") ? "english" : undefined),
           // Not every web server knows `.mjs` as a script, and a worker with another type is refused (NEX-875).
           assetFileNames: (asset) =>
             asset.names.some((name) => name.endsWith(".mjs"))

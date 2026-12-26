@@ -31,6 +31,13 @@ export interface ChildSwitcherProps {
   readonly visibleModuleIds?: ReadonlySet<ModuleId>;
 }
 
+/** The child chosen in the address (`?child=`), else the first one. */
+export function useSelectedChild(learnerIds: readonly string[]): string | undefined {
+  const [params] = useSearchParams();
+  const requested = params.get("child");
+  return requested && learnerIds.includes(requested) ? requested : learnerIds[0];
+}
+
 /** Child display or `?child=` switcher plus quick links to visible child module pages. */
 export function ChildSwitcher({ learnerIds, visibleModuleIds }: ChildSwitcherProps) {
   const t = useText();
@@ -66,8 +73,7 @@ export function ChildSwitcher({ learnerIds, visibleModuleIds }: ChildSwitcherPro
   );
 
   const firstId = learnerIds[0] ?? "";
-  const requested = params.get("child");
-  const selectedId = requested && learnerIds.includes(requested) ? requested : firstId;
+  const selectedId = useSelectedChild(learnerIds) ?? firstId;
 
   const labelOf = (id: string) => names.get(id) ?? t("m25.child.fallback");
 

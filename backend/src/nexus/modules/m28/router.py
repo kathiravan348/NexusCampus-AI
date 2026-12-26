@@ -7,8 +7,9 @@ from fastapi import APIRouter, Depends
 
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m28.attention import attention
+from nexus.modules.m28.children import children
 from nexus.modules.m28.figures import role_figures
-from nexus.modules.m28.schemas import AttentionOut, FiguresOut, KpiOut, RoleHomeOut
+from nexus.modules.m28.schemas import AttentionOut, ChildrenOut, FiguresOut, KpiOut, RoleHomeOut
 from nexus.modules.m28.service import DASHBOARDS_READ, dashboard_kpis, role_home
 
 router = APIRouter(prefix="/api/v1", tags=["m28 homes and dashboards"])
@@ -29,6 +30,11 @@ async def me_attention(auth: Member) -> AttentionOut:
 @router.get("/me/figures")
 async def me_figures(auth: Member) -> FiguresOut:
     return await role_figures(auth)
+
+
+@router.get("/me/children")
+async def me_children(auth: Member) -> ChildrenOut:
+    return await children(auth)
 
 
 @router.get("/dashboards/kpis")

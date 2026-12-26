@@ -206,3 +206,5 @@ NEX-846 — M52 position_sources.py, position_tracker.py, position_retention.py,
 NEX-852 — M28 attention.py lists what waits for a person from 15 sources, each with the rule of its own module. app/NeedsAttention.tsx shows it on Home, M27 and M28 through attention.ts in contracts and mocks.
 
 NEX-853 — M28 figures.py holds the first figures of each role as a list of homes; home_parts.py has the shapes and there is one home_*.py file per home (figures-*.ts in mocks); viewer.py says who looks, on which day and in which currency. app/RoleFigures.tsx shows them on Home and M28 through figures.ts in contracts and mocks.
+
+NEX-857 — M28 children.py answers `/me/children`: what waits and the first figures per child, by the family rule. m25/ChildHome.tsx shows them in the family and learner portals. app/FigureList.tsx and AttentionBlock are the shared lists; app/PageLink.tsx links only to pages the viewer may open.

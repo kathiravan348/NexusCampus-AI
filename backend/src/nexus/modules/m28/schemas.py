@@ -92,6 +92,10 @@ AttentionCode = Literal[
     "serviceRequests",
     "tripsNoTaker",
     "visitorsLate",
+    "feesDue",
+    "tripConsents",
+    "assignmentsDue",
+    "leaveWaiting",
 ]
 
 
@@ -132,6 +136,8 @@ FigureCode = Literal[
     "visitorsExpected",
     "visitorsLate",
     "childrenCollected",
+    "childAttendance",
+    "feesOpen",
 ]
 FigureUnit = Literal["count", "percent", "minor_units", "days"]
 ModuleId = Annotated[str, StringConstraints(pattern=r"^[MP](0[1-9]|[1-9]\d)$")]
@@ -172,4 +178,18 @@ class FigureHomeOut(Contract):
 
 class FiguresOut(Contract):
     homes: Annotated[list[FigureHomeOut], Field(max_length=8)]
+    generated_at: datetime
+
+
+class ChildHomeOut(Contract):
+    """One child of a guardian, or the learner's own entry (`contracts/src/children.ts`): no name and no reason."""
+
+    learner_id: Id
+    waiting: Annotated[list[AttentionEntryOut], Field(max_length=8)]
+    checked: Annotated[list[AttentionCode], Field(max_length=8)]
+    figures: Annotated[list[FigureOut], Field(max_length=8)]
+
+
+class ChildrenOut(Contract):
+    children: Annotated[list[ChildHomeOut], Field(max_length=10)]
     generated_at: datetime

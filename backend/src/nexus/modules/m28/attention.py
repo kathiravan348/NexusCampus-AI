@@ -182,7 +182,7 @@ SOURCES = (
     Source("registers", "M17", "m17.attendance.mark", "/attendance", _registers),
     Source("visitorsLate", "M60", "m60.visitor.manage", "/campus/visitors", _visitors_late),
     Source("tripsNoTaker", "M52", "m52.transport.manage", "/campus/transport", _trips_no_taker),
-    Source("learnerLeave", "M17", "m17.leave.decide", "/attendance/leave", _learner_leave),
+    Source("learnerLeave", "M17", "m17.leave.decide", "/attendance", _learner_leave),
     Source("marks", "M20", "m20.marks.enter", "/gradebook", _marks),
     Source("reportCards", "M22", "m22.reports.publish", "/report-cards", _report_cards),
     Source("lessonPlans", "M29", "m29.lessonplan.review", "/teaching/curriculum", _lesson_plans),

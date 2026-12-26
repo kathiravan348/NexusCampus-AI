@@ -4,6 +4,7 @@ import {
   type ApplicationStatus,
   type HomeCard,
   type Kpi,
+  type Learner,
   type RoleHome,
 } from "@nexus/contracts";
 import { ApiFailure, entitled, familyOf, ofTenant, tenantDate, type Viewer } from "../context";
@@ -139,7 +140,7 @@ function staffCards(viewer: Viewer, staffIds: ReadonlySet<string>, now: Date): H
   ).length;
   return [
     card("attendance", "M17", "/attendance", sessions),
-    card("leave", "M17", "/attendance/leave", pending),
+    card("leave", "M17", "/attendance", pending),
     ...communicationCards(viewer, now),
   ];
 }
@@ -199,6 +200,23 @@ function dashboardKpis(viewer: Viewer, asOf: string): Kpi[] {
   return metrics;
 }
 
+/** The children of a guardian today, or the learner; none for leaders and staff. */
+export function familyLearners(viewer: Viewer): Learner[] {
+  const { tenantId, personId, permissions } = viewer;
+  const kinds = new Set(
+    ofTenant(mockDb.roleProfiles, tenantId)
+      .filter((row) => row.personId === personId)
+      .map((row) => row.kind),
+  );
+  if (permissions.has(DASHBOARDS_READ) || kinds.has("staff")) return [];
+  if (!kinds.has("guardian") && !kinds.has("learner")) return [];
+  const people = kinds.has("guardian") ? familyOf(viewer) : new Set([personId]);
+  const hidden = hiddenFrom(viewer);
+  return ofTenant(mockDb.learners, tenantId).filter(
+    (row) => people.has(row.personId) && !hidden.has(row.institutionId),
+  );
+}
+
 function roleHome(viewer: Viewer, now: Date): RoleHome {
   const { tenantId, personId, permissions } = viewer;
   const profiles = ofTenant(mockDb.roleProfiles, tenantId).filter(
@@ -220,7 +238,7 @@ function roleHome(viewer: Viewer, now: Date): RoleHome {
       learnerIds: [],
       cards: [
         card("kpi", "M28", "/dashboards", kpis.length),
-        card("alerts", "M17", "/attendance/leave", alerts),
+        card("alerts", "M17", "/attendance", alerts),
       ],
     };
   }
@@ -240,15 +258,7 @@ function roleHome(viewer: Viewer, now: Date): RoleHome {
   if (!isGuardian && !profiles.some((row) => row.kind === "learner")) {
     throw new ApiFailure("forbidden");
   }
-  const people = isGuardian ? familyOf(viewer) : new Set([personId]);
-  const hidden = hiddenFrom(viewer);
-  const learnerIds = [
-    ...new Set(
-      ofTenant(mockDb.learners, tenantId)
-        .filter((row) => people.has(row.personId) && !hidden.has(row.institutionId))
-        .map((row) => row.id),
-    ),
-  ];
+  const learnerIds = familyLearners(viewer).map((row) => row.id);
 
   return {
     role: isGuardian ? "family" : "learner",

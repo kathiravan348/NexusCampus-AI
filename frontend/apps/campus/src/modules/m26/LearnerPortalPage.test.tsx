@@ -33,9 +33,9 @@ describe("LearnerPortalPage", () => {
     expect(within(main).queryByText(learner.learnerNumber)).toBeNull();
 
     const cards = screen.getByRole("list", { name: "Summary cards" });
-    const attendanceCard = within(cards).getByRole("link", { name: /Absences this week/ });
-    expect(attendanceCard).toHaveAttribute("href", "/attendance");
-    expect(within(attendanceCard).getByText(/^\d+$/)).toBeVisible();
+    // Learners have no attendance page of their own, so the number stands without a link.
+    expect(within(cards).getByText(/Absences this week/)).toBeVisible();
+    expect(within(cards).queryByRole("link", { name: /Absences this week/ })).toBeNull();
 
     const feesCard = within(cards).getByRole("link", { name: /Unpaid invoices/ });
     expect(feesCard).toHaveAttribute("href", "/fees");
@@ -96,10 +96,9 @@ describe("LearnerPortalPage", () => {
     const messagesCard = within(cards).getByRole("link", { name: /Unread messages/ });
     expect(messagesCard).toHaveAttribute("href", "/messages");
     expect(within(messagesCard).getByText(/^\d+$/)).toBeVisible();
-    expect(within(cards).getByRole("link", { name: /Absences this week/ })).toHaveAttribute(
-      "href",
-      "/attendance",
-    );
+    // Learners have no attendance page of their own, so the number stands without a link.
+    expect(within(cards).getByText(/Absences this week/)).toBeVisible();
+    expect(within(cards).queryByRole("link", { name: /Absences this week/ })).toBeNull();
     expect(within(cards).getByRole("link", { name: /Unpaid invoices/ })).toHaveAttribute(
       "href",
       "/fees",

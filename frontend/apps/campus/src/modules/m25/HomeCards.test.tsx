@@ -23,7 +23,8 @@ function renderCards(cards: readonly HomeCard[], childCount: number) {
 }
 
 describe("HomeCards", () => {
-  it("renders titles, counts, severity text, links, and a single combined note", () => {
+  it("renders titles, counts, severity text, links, and a single combined note", async () => {
+    signInAs(persona(TENANT.riverside, "admin"));
     const cards: readonly HomeCard[] = [
       {
         kind: "attendance",
@@ -61,10 +62,10 @@ describe("HomeCards", () => {
 
     renderCards(cards, 2);
 
-    expect(screen.getAllByText("Totals for all your children")).toHaveLength(1);
+    expect(await screen.findAllByText("Totals for all your children")).toHaveLength(1);
     const list = screen.getByRole("list", { name: "Summary cards" });
 
-    const attendanceLink = within(list).getByRole("link", { name: /Attendance/ });
+    const attendanceLink = await within(list).findByRole("link", { name: /Attendance/ });
     expect(attendanceLink).toHaveAttribute("href", "/attendance");
     expect(within(attendanceLink).getByText("1,234")).toBeVisible();
     expect(within(attendanceLink).getByText("Warning")).toBeVisible();
@@ -103,7 +104,8 @@ describe("HomeCards", () => {
       1,
     );
 
-    expect(await screen.findByText(formatNumber(100000, "en-IN"))).toBeVisible();
+    const fees = await screen.findByRole("link", { name: /Unpaid invoices/ });
+    expect(within(fees).getByText(formatNumber(100000, "en-IN"))).toBeVisible();
     expect(screen.queryByText("Totals for all your children")).toBeNull();
   });
 });
