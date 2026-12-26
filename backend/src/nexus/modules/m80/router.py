@@ -9,7 +9,7 @@ from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized
 from nexus.modules.m47.service import read_page
 from nexus.modules.m79.models import EdgeNode
-from nexus.modules.m80 import reader_schemas, readers, retention
+from nexus.modules.m80 import duty_schemas, reader_duties, reader_schemas, readers, retention
 from nexus.modules.m80.models import IotAccessEvent, IotDevice, IotIdentity, IotMeter, IotReading, IotSuggestion
 from nexus.modules.m80.schemas import (
     AccessEventOut,
@@ -134,3 +134,9 @@ async def reader_scans(auth: Supervisor, page: Paging) -> Page[reader_schemas.Sc
 @router.get("/door-retention")
 async def door_retention(auth: ManageReader) -> retention.Answer:
     return retention.Answer(days=await retention.current(auth.ctx.db))
+
+
+@router.get("/reader-duties")
+async def duties(auth: Supervisor, page: Paging) -> Page[duty_schemas.Rota]:
+    items = await reader_duties.listing(auth)
+    return Page.of(items[page.offset : page.offset + page.page_size], len(items), page)

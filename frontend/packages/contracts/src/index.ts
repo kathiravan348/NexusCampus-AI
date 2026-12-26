@@ -1,3 +1,4 @@
+export * from "./reader-duties";
 export * from "./reader-results";
 export * from "./device-adapter";
 export * from "./connector-setup";

@@ -72,6 +72,7 @@ import { m78WriteHandlers } from "../handlers/m78-writes";
 import { m79Handlers } from "../handlers/m79";
 import { m79WriteHandlers } from "../handlers/m79-writes";
 import { deviceAdapterHandlers } from "../handlers/device-adapter";
+import { readerDutyHandlers } from "../handlers/reader-duties";
 import { readerHandlers } from "../handlers/reader-results";
 import { m80Handlers } from "../handlers/m80";
 import { m80WriteHandlers } from "../handlers/m80-writes";
@@ -273,7 +274,13 @@ const MODULE_HANDLERS = {
   M77: [...m77ReleaseHandlers, ...m77WriteHandlers, ...m77Handlers],
   M78: [...m78PageHandlers, ...m78WriteHandlers, ...m78Handlers],
   M79: [...m79WriteHandlers, ...m79Handlers],
-  M80: [...m80WriteHandlers, ...deviceAdapterHandlers, ...readerHandlers, ...m80Handlers],
+  M80: [
+    ...m80WriteHandlers,
+    ...deviceAdapterHandlers,
+    ...readerDutyHandlers,
+    ...readerHandlers,
+    ...m80Handlers,
+  ],
   M81: [...m81ReportHandlers, ...m81WriteHandlers, ...m81Handlers],
   M82: [...m82Handlers],
 } satisfies Record<string, readonly HttpHandler[]>;

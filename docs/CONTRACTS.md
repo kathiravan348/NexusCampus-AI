@@ -219,3 +219,5 @@ control schema gains a field about an institution's learners, families or staff 
 - M80 (NEX-841) · `device-adapter.ts` defines DeviceSimulation and DeviceReportSchema. Three samples per run. See the [device API](guides/api/enterprise/m80.md).
 
 - M80 (NEX-842) · `reader-results.ts` defines reader candidates, dated assignments, named scan results and door retention settings. `iot.ts` provides IotDoorEventSchema for anonymous public responses.
+
+M80 (NEX-843) · `reader-duties.ts` validates ReaderDuty, DutyChange and DutySummarySchema. Versions apply per device.

@@ -45386,5 +45386,65 @@
   "m17.daysAway.hint": {
     "message": "Away with the school — suggested: Excused",
     "description": "Read-only hint shown to a teacher for a learner confirmed away on a school trip."
+  },
+  "m80.duty.title": {
+    "message": "Reader duty",
+    "description": "Attendance reader responsibility and review — title"
+  },
+  "m80.duty.empty": {
+    "message": "No attendance readers are assigned here yet.",
+    "description": "Attendance reader responsibility and review — empty"
+  },
+  "m80.duty.holder": {
+    "message": "Person in charge",
+    "description": "Attendance reader responsibility and review — holder"
+  },
+  "m80.duty.vacant": {
+    "message": "No active person in charge",
+    "description": "Attendance reader responsibility and review — vacant"
+  },
+  "m80.duty.backups": {
+    "message": "Approved backups",
+    "description": "Attendance reader responsibility and review — backups"
+  },
+  "m80.duty.assign": {
+    "message": "Save assignment",
+    "description": "Attendance reader responsibility and review — assign"
+  },
+  "m80.duty.handover": {
+    "message": "Hand over",
+    "description": "Attendance reader responsibility and review — handover"
+  },
+  "m80.duty.takeover": {
+    "message": "Take over",
+    "description": "Attendance reader responsibility and review — takeover"
+  },
+  "m80.duty.confirm": {
+    "message": "Change responsibility for {device}? The current and new staff and the administrator will be notified.",
+    "description": "Attendance reader responsibility and review — confirm"
+  },
+  "m80.duty.review": {
+    "message": "Review the scans at the gate desk. Record the finding here without changing attendance.",
+    "description": "Attendance reader responsibility and review — review"
+  },
+  "m80.duty.day": {
+    "message": "Scan date",
+    "description": "Attendance reader responsibility and review — day"
+  },
+  "m80.duty.missed": {
+    "message": "Record missed scan",
+    "description": "Attendance reader responsibility and review — missed"
+  },
+  "m80.duty.wrong": {
+    "message": "Record incorrect scan",
+    "description": "Attendance reader responsibility and review — wrong"
+  },
+  "m80.duty.saved": {
+    "message": "Reader duty updated",
+    "description": "Attendance reader responsibility and review — saved"
+  },
+  "m80.duty.history": {
+    "message": "Recent actions",
+    "description": "Attendance reader responsibility and review — history"
   }
 }

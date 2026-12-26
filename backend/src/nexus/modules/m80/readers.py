@@ -88,13 +88,15 @@ async def link(writer: Writer, body: LinkIn) -> LinkOut:
     return LinkOut(id=row.id, device_id=device.id, name=person.name, starts_on=row.starts_on, ends_on=row.ends_on)
 
 
-async def scans(auth: Authorized) -> list[ScanOut]:
+async def scans(auth: Authorized, device_id: str | None = None) -> list[ScanOut]:
     allowed = await people(auth, False)
     stmt = (
         select(ReaderScan, ReaderLink.profile_id)
         .join(ReaderLink, ReaderLink.id == ReaderScan.link_id)
         .order_by(ReaderScan.received_at.desc(), ReaderScan.id)
     )
+    if device_id is not None:
+        stmt = stmt.where(ReaderScan.device_id == device_id, ReaderLink.profile_id.in_(allowed.keys())).limit(20)
     return [
         ScanOut.model_validate(
             {
