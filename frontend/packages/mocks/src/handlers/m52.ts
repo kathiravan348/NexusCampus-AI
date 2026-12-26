@@ -18,6 +18,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
+import { ownBuses } from "./bus-map";
 import { ownLearnerIds } from "./m37";
 import { visible } from "./position-sources";
 import { found, get, list } from "./route";
@@ -37,7 +38,8 @@ function ownRouteIds(viewer: Viewer): Set<string> {
       .filter(
         (row) =>
           learners.has(row.learnerId) &&
-          (row.validTo === null || (row.validFrom <= today && today <= row.validTo)),
+          row.validFrom <= today &&
+          (row.validTo === null || today <= row.validTo),
       )
       .map((row) => row.routeId),
   );
@@ -129,6 +131,9 @@ export const m52Handlers = [
   }),
   get("/transport-trips/:id/positions", READ, (ctx) => {
     const trip = found(scopedTrips(ctx.viewer).find((row) => row.id === ctx.params["id"]));
+    // Families see their own child's bus, and only while its trip runs (M52-003).
+    if (!isCrew(ctx.viewer) && !ownBuses(ctx.viewer).has(trip.id))
+      throw new ApiFailure("not_found");
     const rows = mockDb.vehiclePositions
       .filter((row) => row.tripId === trip.id && visible(row))
       .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));

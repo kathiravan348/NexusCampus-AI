@@ -57,6 +57,9 @@ function rule(vehicleId: string): SourceSettings {
   );
 }
 
+/** Seconds without a position after which a vehicle counts as silent. */
+export const silenceOf = (vehicleId: string): number => rule(vehicleId).silence;
+
 function active(trip: TransportTrip): PositionSource | null {
   const { main, backup, silence } = rule(trip.vehicleId);
   const recent = new Set(

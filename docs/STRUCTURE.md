@@ -199,4 +199,6 @@ NEX-845 — M17 arrival_check.py compares roster evidence for RollCall, ArrivalC
 
 NEX-875 — M52 StopMap.tsx draws points on the installation's own map; mapLibrary.ts loads MapLibre and PMTiles only when a map opens, mapData.ts holds the map file check, coordinate rules and theme style. StopPlace.tsx and StopLocations.tsx set and list stop places. deploy/compose/maps holds the map file, which is never in git.
 
+NEX-847 — M52 live_map.py decides who sees which running bus; arrivals.py works out progress and arrival times (D336). LiveMap.tsx and TripReplay.tsx draw on StopMap.tsx and use bus-map.ts in contracts, services and mocks.
+
 NEX-846 — M52 position_sources.py, position_tracker.py, position_retention.py, position_models.py and position_schemas.py use migration 0199; write_guard.py holds the shared M52 write guard. PositionSources.tsx, PositionExpiry.tsx and PhoneSharing.tsx use position-sources.ts in contracts, services and mocks.

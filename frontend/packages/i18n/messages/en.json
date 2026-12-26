@@ -45746,5 +45746,97 @@
   "m52.map.zoomOut": {
     "message": "Zoom out",
     "description": "Button on the bus and stop map"
+  },
+  "m52.live.title": {
+    "message": "Live map",
+    "description": "Tab and heading: where the buses are now"
+  },
+  "m52.live.help": {
+    "message": "Buses on a trip now. Expected times are estimates from the timetable and the bus's position. This page updates by itself.",
+    "description": "Explanation above the live bus list"
+  },
+  "m52.live.offline": {
+    "message": "Connect to the internet to see where the bus is.",
+    "description": "Shown on the live map without a connection"
+  },
+  "m52.live.stale": {
+    "message": "The latest positions could not be loaded. You see the last known ones.",
+    "description": "Shown when refreshing the live map failed"
+  },
+  "m52.live.empty": {
+    "message": "No bus is on a trip now",
+    "description": "Empty state heading of the live map"
+  },
+  "m52.live.emptyHelp": {
+    "message": "A bus appears here when its trip starts and leaves when the trip ends.",
+    "description": "Empty state help of the live map"
+  },
+  "m52.live.attention": {
+    "message": "{count, plural, one {# bus needs attention} other {# buses need attention}}",
+    "description": "Heading of the list of late or silent buses for transport managers"
+  },
+  "m52.live.silentHelp": {
+    "message": "No position is arriving. Call the driver and check the tracker or phone.",
+    "description": "What to do when a bus sends no position"
+  },
+  "m52.live.lateHelp": {
+    "message": "About {minutes} minutes late. You can tell families from the trip in Trips.",
+    "description": "What to do when a bus is late; Trips is the name of a tab"
+  },
+  "m52.live.silent": {
+    "message": "No signal",
+    "description": "Badge on a bus that sends no position"
+  },
+  "m52.live.onTime": {
+    "message": "On time",
+    "description": "Badge on a bus that is not late"
+  },
+  "m52.live.lastSeen": {
+    "message": "Last position: {time}",
+    "description": "When the bus last sent its position"
+  },
+  "m52.live.neverSeen": {
+    "message": "No position received on this trip yet.",
+    "description": "Shown before the first position of a trip"
+  },
+  "m52.live.choose": {
+    "message": "Show the stops of {plate}",
+    "description": "Button that shows one bus's stops on the map; {plate} is the number plate"
+  },
+  "m52.live.passed": {
+    "message": "Passed",
+    "description": "A stop the bus has already gone past"
+  },
+  "m52.live.expected": {
+    "message": "Expected {time}",
+    "description": "Estimated arrival time at a stop"
+  },
+  "m52.live.planned": {
+    "message": "Planned {time}",
+    "description": "Timetable time of a stop, when there is no estimate"
+  },
+  "m52.replay.show": {
+    "message": "Replay this trip",
+    "description": "Button that opens the replay of a trip"
+  },
+  "m52.replay.hide": {
+    "message": "Close the replay",
+    "description": "Button that closes the replay of a trip"
+  },
+  "m52.replay.map": {
+    "message": "Map of the recorded trip",
+    "description": "Name of the replay map for screen readers"
+  },
+  "m52.replay.position": {
+    "message": "Move through the trip",
+    "description": "Label of the replay slider"
+  },
+  "m52.replay.play": {
+    "message": "Play",
+    "description": "Button that starts the replay"
+  },
+  "m52.replay.pause": {
+    "message": "Pause",
+    "description": "Button that pauses the replay"
   }
 }

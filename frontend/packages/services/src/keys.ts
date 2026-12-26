@@ -768,6 +768,8 @@ export const queryKeys = {
   },
   m52: {
     source: (s: KeyScope, id: string) => scoped(s, "m52", "sources", id),
+    map: (s: KeyScope) => scoped(s, "m52", "map"),
+    path: (s: KeyScope, tripId: string) => scoped(s, "m52", "path", tripId),
     phones: (s: KeyScope) => scoped(s, "m52", "phones"),
     manifest: (s: KeyScope, id: string, manager: boolean) =>
       scoped(s, "m52", "manifest", id, manager),

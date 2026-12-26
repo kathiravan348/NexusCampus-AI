@@ -125,6 +125,7 @@ import { dailyTripsHandler } from "../handlers/m52-daily";
 import { m52TripStatusHandlers } from "../handlers/m52-trip-status";
 import { m52TripWriteHandlers } from "../handlers/m52-trip-writes";
 import { m52WriteHandlers } from "../handlers/m52-writes";
+import { busMapHandlers } from "../handlers/bus-map";
 import { positionHandlers } from "../handlers/position-sources";
 import { m52Handlers } from "../handlers/m52";
 import { storageHandlers } from "../handlers/m61-file-store";
@@ -233,6 +234,7 @@ const MODULE_HANDLERS = {
     ...m52TripStatusHandlers,
     ...m52TripWriteHandlers,
     ...m52WriteHandlers,
+    ...busMapHandlers,
     ...positionHandlers,
     ...m52Handlers,
   ],

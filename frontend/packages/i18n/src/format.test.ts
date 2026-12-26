@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, formatDateTime, formatMoney, formatNumber, formatPhone } from "./format";
+import {
+  formatDate,
+  formatDateTime,
+  formatMoney,
+  formatNumber,
+  formatPhone,
+  formatTime,
+} from "./format";
 
 /** ICU uses narrow and normal no-break spaces; compare with plain spaces. */
 const plain = (s: string) => s.replace(/\s/g, " ");
@@ -97,5 +104,13 @@ describe("formatPhone", () => {
   it("returns anything that is not E.164 unchanged", () => {
     for (const raw of ["9876543210", "+0123456789", "+91 98765 43210", ""])
       expect(formatPhone(raw)).toBe(raw);
+  });
+});
+
+describe("formatTime", () => {
+  it("shows only the clock time in the institution's zone", () => {
+    expect(formatTime("2026-12-26T02:05:00Z", { locale: "en-GB", timeZone: "Asia/Kolkata" })).toBe(
+      "07:35",
+    );
   });
 });

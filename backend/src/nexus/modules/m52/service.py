@@ -36,10 +36,8 @@ async def scoped_trips(auth: Authorized) -> Select[str]:
     today = await tenant_today(auth)
     routes = select(StopAssignment.route_id).where(
         StopAssignment.learner_id.in_(own_learners(auth)),
-        or_(
-            StopAssignment.valid_to.is_(None),
-            (StopAssignment.valid_from <= today) & (StopAssignment.valid_to >= today),
-        ),
+        StopAssignment.valid_from <= today,
+        or_(StopAssignment.valid_to.is_(None), StopAssignment.valid_to >= today),
     )
     return stmt.where(TransportTrip.route_id.in_(routes))
 

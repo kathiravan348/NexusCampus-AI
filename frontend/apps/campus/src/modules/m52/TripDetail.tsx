@@ -1,9 +1,7 @@
 import { TransferList } from "./TransferList";
 import {
-  hasLocation,
   type BoardingEvent,
   type BoardingScan,
-  type RouteStop,
   type TransportRoute,
   type TransportTrip,
 } from "@nexus/contracts";
@@ -29,34 +27,14 @@ import { usePatientName } from "../m61/usePatientName";
 import { useM52Permission } from "./actionError";
 import { PositionExpiry } from "./PositionExpiry";
 import { BoardingScanForm } from "./BoardingScanForm";
+import { closestStop } from "./closestStop";
+import { TripReplay } from "./TripReplay";
 
 const SCAN_EVENT_TONE: Readonly<Record<BoardingEvent, "success" | "info" | "warning">> = {
   boarded: "success",
   alighted: "info",
   absent: "warning",
 };
-
-function closestStop(
-  routeStops: readonly RouteStop[],
-  latitude: number,
-  longitude: number,
-): RouteStop | null {
-  const stops = routeStops.filter(hasLocation);
-  if (stops.length === 0) return null;
-  const cosLat = Math.cos((latitude * Math.PI) / 180);
-  let best = stops[0]!;
-  let bestDist = Number.POSITIVE_INFINITY;
-  for (const stop of stops) {
-    const dLat = stop.latitude - latitude;
-    const dLon = (stop.longitude - longitude) * cosLat;
-    const dist = dLat * dLat + dLon * dLon;
-    if (dist < bestDist) {
-      bestDist = dist;
-      best = stop;
-    }
-  }
-  return best;
-}
 
 /**
  * Trip detail panel (M52): positions as closest stop (no raw coordinates), boarding scans (server-scoped),
@@ -122,6 +100,9 @@ export function TripDetail({
         <h4 className="text-body-sm font-semibold text-text-primary">
           {t("m52.trip.positionsHeading")}
         </h4>
+        {canManage && (trip.status === "running" || trip.status === "completed") && (
+          <TripReplay key={trip.id} tripId={trip.id} stops={stops} />
+        )}
         {positionsNotScoped ? (
           <p className="text-body-sm text-text-secondary">{t("m52.trip.noPositions")}</p>
         ) : !positions.data ? (
