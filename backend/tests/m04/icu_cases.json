@@ -3936,6 +3936,18 @@
     "valid": true
   },
   {
+    "text": "Arrival recorded. Class mark pending.",
+    "valid": true
+  },
+  {
+    "text": "Arrival recorded. Marked absent in class.",
+    "valid": true
+  },
+  {
+    "text": "Arrival recorded. No manual class mark found.",
+    "valid": true
+  },
+  {
     "text": "Arrival: {date}",
     "valid": true
   },
@@ -4744,6 +4756,10 @@
     "valid": true
   },
   {
+    "text": "Based on synced records only. Check missing evidence with staff before changing a mark.",
+    "valid": true
+  },
+  {
     "text": "Based on {count, plural, one {# response} other {# responses}}",
     "valid": true
   },
@@ -4917,6 +4933,10 @@
   },
   {
     "text": "Boarded",
+    "valid": true
+  },
+  {
+    "text": "Boarded the bus. Check arrival at school.",
     "valid": true
   },
   {
@@ -5881,6 +5901,10 @@
   },
   {
     "text": "Check a file",
+    "valid": true
+  },
+  {
+    "text": "Check arrivals",
     "valid": true
   },
   {
@@ -18865,6 +18889,10 @@
   },
   {
     "text": "No franchise agreements yet.",
+    "valid": true
+  },
+  {
+    "text": "No gaps found in available records",
     "valid": true
   },
   {
@@ -41528,6 +41556,10 @@
     "valid": true
   },
   {
+    "text": "आगमन जाँचें",
+    "valid": true
+  },
+  {
     "text": "आगमन तिथि (वैकल्पिक)",
     "valid": true
   },
@@ -41541,6 +41573,18 @@
   },
   {
     "text": "आगमन दर्ज है, कक्षा में उपस्थिति नहीं",
+    "valid": true
+  },
+  {
+    "text": "आगमन दर्ज है। कक्षा की हाज़िरी बाकी है।",
+    "valid": true
+  },
+  {
+    "text": "आगमन दर्ज है। कक्षा की हाज़िरी हाथ से दर्ज नहीं हुई।",
+    "valid": true
+  },
+  {
+    "text": "आगमन दर्ज है। कक्षा में अनुपस्थित दर्ज हैं।",
     "valid": true
   },
   {
@@ -44393,6 +44437,10 @@
   },
   {
     "text": "उपलब्ध मात्रा: {quantity} {unit}",
+    "valid": true
+  },
+  {
+    "text": "उपलब्ध रिकॉर्ड में कोई अंतर नहीं मिला",
     "valid": true
   },
   {
@@ -47341,6 +47389,10 @@
   },
   {
     "text": "केवल सक्रिय",
+    "valid": true
+  },
+  {
+    "text": "केवल सिंक किए गए रिकॉर्ड पर आधारित। हाज़िरी बदलने से पहले कर्मचारियों से अधूरी जानकारी की पुष्टि करें।",
     "valid": true
   },
   {
@@ -58093,6 +58145,10 @@
   },
   {
     "text": "बस में चढ़ना",
+    "valid": true
+  },
+  {
+    "text": "बस में चढ़े। स्कूल पहुँचने की पुष्टि करें।",
     "valid": true
   },
   {
@@ -78784,6 +78840,10 @@
     "valid": true
   },
   {
+    "text": "ஒத்திசைத்த பதிவுகள் மட்டும். வருகையை மாற்றும் முன் விடுபட்ட தகவலைப் பணியாளர்களிடம் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "ஒத்திசைவு",
     "valid": true
   },
@@ -81757,6 +81817,10 @@
   },
   {
     "text": "கிடைக்கிறது",
+    "valid": true
+  },
+  {
+    "text": "கிடைக்கும் பதிவுகளில் வேறுபாடு இல்லை",
     "valid": true
   },
   {
@@ -93964,6 +94028,10 @@
     "valid": true
   },
   {
+    "text": "பேருந்தில் ஏறியுள்ளார். பள்ளிக்கு வந்ததைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "பேருந்தில் வந்தவர்களைச் சரிபார்க்கவும்",
     "valid": true
   },
@@ -97884,6 +97952,18 @@
     "valid": true
   },
   {
+    "text": "வந்ததாகப் பதிவு உள்ளது. வகுப்பில் கைமுறை வருகைப் பதிவு இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "வந்ததாகப் பதிவு உள்ளது. வகுப்பில் வரவில்லை எனப் பதிவாகியுள்ளது.",
+    "valid": true
+  },
+  {
+    "text": "வந்ததாகப் பதிவு உள்ளது. வகுப்பு வருகை நிலுவையில் உள்ளது.",
+    "valid": true
+  },
+  {
     "text": "வந்தவர்",
     "valid": true
   },
@@ -98237,6 +98317,10 @@
   },
   {
     "text": "வருகை: {percent}",
+    "valid": true
+  },
+  {
+    "text": "வருகைகளைச் சரிபார்",
     "valid": true
   },
   {

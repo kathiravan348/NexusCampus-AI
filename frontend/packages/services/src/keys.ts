@@ -133,6 +133,8 @@ export const queryKeys = {
       scoped(s, "m16", "teacher-load", academicYearId),
   },
   m17: {
+    arrivalCheck: (s: KeyScope, id: string) =>
+      scoped(s, "m17", "attendance-sessions", id, "arrival-check"),
     attendanceSessions: (s: KeyScope, classGroupId: string | null) =>
       scoped(s, "m17", "attendance-sessions", classGroupId),
     attendanceRoster: (s: KeyScope, sessionId: string | null) =>

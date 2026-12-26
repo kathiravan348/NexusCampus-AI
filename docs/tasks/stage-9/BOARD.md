@@ -65,7 +65,7 @@
 | NEX-842 | Attendance readers that name a person (M80, M60); ordinary door readers still never do — **SP** | done | Codex | 821, 841 | M80-002, M60-002 |
 | NEX-843 | Reader in-charge (M80): check scans, hand over, take over when unavailable — **SP** | done | Codex | 842 | M80-006 |
 | NEX-844 | Trial week (M80): readers run beside manual attendance and are compared — **SP** | done | Codex | 843 | M80-003 |
-| NEX-845 | Bus, gate and class compared (M17): boarded but not at school, at school but not in class — **SP** | planned | → Codex | 826, 839, 842 | M17-004 |
+| NEX-845 | Bus, gate and class compared (M17): boarded but not at school, at school but not in class — **SP** | done | Codex | 826, 839, 842 | M17-004 |
 
 ## Live bus
 

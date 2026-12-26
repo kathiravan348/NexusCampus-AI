@@ -1,5 +1,5 @@
 import type { AttendanceMark, AttendanceMarkInput, AttendanceSession } from "@nexus/contracts";
-import { useText, type MessageKey } from "@nexus/i18n";
+import { useText } from "@nexus/i18n";
 import {
   useAttendanceMarks,
   useAttendanceRoster,
@@ -12,21 +12,14 @@ import {
 import { Badge, Button, EmptyState, Input } from "@nexus/ui-core";
 import { useRef, useState } from "react";
 
+import { rollLabels, markLabels, statuses } from "./rollLabels";
+import { ArrivalCheck } from "./ArrivalCheck";
+
 interface RollCallProps {
   session: AttendanceSession;
   canMark: boolean;
   writer: ReturnType<typeof useSaveAttendanceMark>;
 }
-
-const statuses = ["present", "absent", "late", "excused"] as const;
-const markLabels: Record<AttendanceMarkInput["status"], MessageKey> = {
-  present: "m17.mark.present",
-  absent: "m17.mark.absent",
-  late: "m17.mark.late",
-  excused: "m17.mark.excused",
-  on_leave: "m17.mark.onLeave",
-  remote: "m17.mark.remote",
-};
 
 type Draft = Pick<AttendanceMarkInput, "minutesLate" | "note"> & {
   status: AttendanceMarkInput["status"] | null;
@@ -64,6 +57,7 @@ export function RollCall({ session, canMark, writer }: RollCallProps) {
       peopleById.get(row.personId),
     ]),
   );
+  const labels = rollLabels(entries, names, t);
   const latest = new Map<string, AttendanceMark>();
   for (const mark of marks.data.items) {
     const previous = latest.get(mark.learnerId);
@@ -98,6 +92,13 @@ export function RollCall({ session, canMark, writer }: RollCallProps) {
   return (
     <section className="min-w-0 space-y-3">
       <h2 className="text-section-title font-semibold">{t("m17.rollCall.title")}</h2>
+      {canMark && session.classGroupId && pending.size === 0 && !busy && (
+        <ArrivalCheck
+          key={session.id + ":" + marks.dataUpdatedAt + ":" + session.status}
+          sessionId={session.id}
+          labels={labels}
+        />
+      )}
       {editable && (
         <div className="flex flex-wrap gap-2">
           <Button
@@ -164,12 +165,8 @@ export function RollCall({ session, canMark, writer }: RollCallProps) {
       )}
       {entries.length === 0 && <EmptyState title={t("m17.rollCall.empty")} />}
       <ul className="space-y-3">
-        {entries.map(({ learnerId, rollNumber }, index) => {
-          const name =
-            names.get(learnerId) ||
-            (rollNumber
-              ? t("m17.rollCall.learner", { roll: rollNumber })
-              : t("m17.rollCall.unnumbered"));
+        {entries.map(({ learnerId }, index) => {
+          const name = labels.get(learnerId);
           const saved = savedMark(learnerId);
           const draft = drafts[learnerId] ?? saved ?? blank;
           const change = (fields: Partial<Draft>) =>

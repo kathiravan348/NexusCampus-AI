@@ -8,7 +8,7 @@ from nexus.core.bodies import parse_body
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
-from nexus.modules.m17 import papers, sessions
+from nexus.modules.m17 import arrival_check, papers, sessions
 from nexus.modules.m17.schemas import (
     AttendanceMarkIn,
     AttendanceMarkOut,
@@ -123,3 +123,13 @@ async def days_away(auth: StaffReader, session_id: str, page: Paging) -> Page[aw
     await session_of(auth, session_id, right=READ)
     roster = {entry.learner_id for entry in await roster_of(auth, session)}
     return await away.suggestions(auth, session, roster, page)
+
+
+@router.get("/attendance-sessions/{session_id}/arrival-check")
+async def arrival_gaps(auth: StaffReader, session_id: str, page: Paging) -> Page[arrival_check.Gap]:
+    await active_staff(auth)
+    session = await session_of(auth, session_id, right="m17.attendance.mark")
+    await session_of(auth, session_id, right=READ)
+    roster = {entry.learner_id for entry in await roster_of(auth, session)}
+    items = await arrival_check.compare(auth, session, roster)
+    return Page.of(items[page.offset : page.offset + page.page_size], len(items), page)

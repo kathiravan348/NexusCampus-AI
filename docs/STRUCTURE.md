@@ -194,3 +194,5 @@ NEX-842 — M80 readers.py, reader_models.py, reader_schemas.py and retention.py
 NEX-843 — M80 reader_duties.py, duty_models.py and duty_schemas.py use migration 0198, reader-duties.ts and ReaderDuties.tsx for reader responsibility and reviews.
 
 NEX-844 — M80 reader_trial.py and ReaderTrial.tsx compare seven days of reader scans against M17 daily manual marks through reader-trial.ts.
+
+NEX-845 — M17 arrival_check.py compares roster evidence for RollCall, ArrivalCheck.tsx and rollLabels.ts, using arrival-check.ts in contracts, services and mocks.
