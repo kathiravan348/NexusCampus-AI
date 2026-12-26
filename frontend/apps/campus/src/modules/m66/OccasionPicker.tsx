@@ -115,6 +115,7 @@ function SourceSelect({
 export function OccasionPicker({
   occasionKind,
   sourceRefId,
+  savedLink = "",
   onOccasionChange,
   onSourceChange,
   onApplyPrefill,
@@ -122,6 +123,8 @@ export function OccasionPicker({
 }: {
   readonly occasionKind: TripOccasionKind;
   readonly sourceRefId: string;
+  /** `kind:source` of a saved trip: opening Edit must not overwrite it with the source's details. */
+  readonly savedLink?: string;
   readonly onOccasionChange: (kind: TripOccasionKind) => void;
   readonly onSourceChange: (sourceId: string) => void;
   readonly onApplyPrefill: (prefill: TripOccasionPrefill) => void;
@@ -152,7 +155,7 @@ export function OccasionPicker({
     sourceRefId || null,
     Boolean(linkedKind && sourceRefId),
   );
-  const lastApplied = useRef<string>("");
+  const lastApplied = useRef<string>(savedLink);
 
   useEffect(() => {
     if (!prefill.data) return;

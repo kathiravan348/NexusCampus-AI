@@ -13,6 +13,7 @@ import { mockDb } from "../db";
 import { allowedAt } from "./m02Granting";
 import { journeyStore } from "./m66-journey-store";
 import { movementsStore } from "./m66-movements-store";
+import { mockConsentStates } from "./m66-consents-store";
 import { learnersAt } from "./places";
 
 const M66_MANAGE = "m66.trips.manage";
@@ -33,6 +34,8 @@ export interface ResolvedSource {
   suggestedDepartsAt: string;
   suggestedReturnsAt: string;
   learnerIds: string[];
+  /** Learners of the source that this viewer may not see; never named. */
+  hiddenLearnerIds: string[];
 }
 
 export function occasionLearnerNames(tenantId: string, ids: readonly string[]) {
@@ -124,6 +127,7 @@ function resolveEvent(viewer: Viewer, sourceId: string): ResolvedSource {
       learnerIds.push(lid);
     }
   }
+  const visible = learnersAt(viewer, M64_READ);
   return {
     occasionKind: "event",
     sourceRefId: event.id,
@@ -135,7 +139,8 @@ function resolveEvent(viewer: Viewer, sourceId: string): ResolvedSource {
     suggestedDestination: event.venue.slice(0, 200),
     suggestedDepartsAt: event.startsAt,
     suggestedReturnsAt: event.endsAt,
-    learnerIds,
+    learnerIds: learnerIds.filter((id) => visible.has(id)),
+    hiddenLearnerIds: learnerIds.filter((id) => !visible.has(id)),
   };
 }
 
@@ -168,6 +173,7 @@ function resolveMatch(viewer: Viewer, sourceId: string): ResolvedSource {
     suggestedDepartsAt: fixture.startsAt,
     suggestedReturnsAt: returnsAt,
     learnerIds,
+    hiddenLearnerIds: squad.filter((id) => !visible.has(id)),
   };
 }
 
@@ -187,14 +193,9 @@ function resolveExam(viewer: Viewer, sourceId: string): ResolvedSource {
   const seen = new Set<string>();
   const learnerIds: string[] = [];
   for (const ht of ofTenant(mockDb.hallTickets, viewer.tenantId)) {
-    if (
-      ht.examId === exam.id &&
-      !ht.revoked &&
-      visible.has(ht.learnerId) &&
-      !seen.has(ht.learnerId)
-    ) {
+    if (ht.examId === exam.id && !ht.revoked && !seen.has(ht.learnerId)) {
       seen.add(ht.learnerId);
-      learnerIds.push(ht.learnerId);
+      if (visible.has(ht.learnerId)) learnerIds.push(ht.learnerId);
     }
   }
   const inst = ofTenant(mockDb.institutions, viewer.tenantId).find(
@@ -228,6 +229,7 @@ function resolveExam(viewer: Viewer, sourceId: string): ResolvedSource {
     suggestedDepartsAt: departsAt,
     suggestedReturnsAt: returnsAt,
     learnerIds,
+    hiddenLearnerIds: [...seen].filter((id) => !visible.has(id)),
   };
 }
 
@@ -248,7 +250,10 @@ export function validateMockSourceLink(
   viewer: Viewer,
   kind: TripOccasionKind | undefined,
   sourceId: string | null | undefined,
+  current?: Trip,
 ): void {
+  // A link that stays the same was checked when it was made; its source may have changed since.
+  if (current && current.occasionKind === kind && current.sourceRefId === sourceId) return;
   if (!kind || !["event", "match", "exam"].includes(kind)) return;
   if (!sourceId) throw new ApiFailure("conflict");
   resolveMockSource(viewer, kind as LinkedTripOccasionKind, sourceId);
@@ -287,13 +292,14 @@ export function buildSyncView(viewer: Viewer, trip: Trip): TripOccasionSync {
   try {
     const resolved = resolveMockSource(viewer, kind as LinkedTripOccasionKind, sourceRefId);
     const currentSet = new Set(trip.learnerIds);
-    const sourceSet = new Set(resolved.learnerIds);
+    const sourceSet = new Set([...resolved.learnerIds, ...resolved.hiddenLearnerIds]);
     const addedIds = resolved.learnerIds.filter((id) => !currentSet.has(id));
     const removedIds = trip.learnerIds.filter((id) => !sourceSet.has(id));
     const canApply =
       viewer.permissions.has(M66_MANAGE) &&
       (trip.status === "planning" || trip.status === "open_for_consent") &&
       resolved.learnerIds.length > 0 &&
+      resolved.hiddenLearnerIds.length === 0 &&
       (addedIds.length > 0 || removedIds.length > 0);
     return TripOccasionSyncSchema.parse({
       tripId: trip.id,
@@ -307,7 +313,8 @@ export function buildSyncView(viewer: Viewer, trip: Trip): TripOccasionSync {
       removedLearners: occasionLearnerNames(trip.tenantId, removedIds),
       canApply,
     });
-  } catch {
+  } catch (error) {
+    if (!(error instanceof ApiFailure)) throw error;
     return TripOccasionSyncSchema.parse({
       tripId: trip.id,
       occasionKind: kind,
@@ -360,16 +367,6 @@ export function daysAwayForSession(
     sessionEndMs = Date.parse(localToUtcIso(nextDate, "00:00", tz));
   }
 
-  const learnersById = new Map(ofTenant(mockDb.learners, viewer.tenantId).map((l) => [l.id, l]));
-  const peopleById = new Map(ofTenant(mockDb.people, viewer.tenantId).map((p) => [p.id, p]));
-  const guardiansByLearnerPerson = new Map<string, Set<string>>();
-  for (const rel of ofTenant(mockDb.guardianRelationships, viewer.tenantId)) {
-    if (rel.effectiveTo !== null) continue;
-    const set = guardiansByLearnerPerson.get(rel.learnerPersonId) ?? new Set<string>();
-    set.add(rel.guardianPersonId);
-    guardiansByLearnerPerson.set(rel.learnerPersonId, set);
-  }
-
   const js = journeyStore();
   const ms = movementsStore();
   const suggested = new Set<string>();
@@ -387,19 +384,7 @@ export function daysAwayForSession(
     const candidates = trip.learnerIds.filter((lid) => rosterIds.has(lid));
     if (candidates.length === 0) continue;
 
-    const consents = ofTenant(mockDb.tripConsents, viewer.tenantId)
-      .filter((c) => c.tripId === trip.id && c.tripVersion === trip.currentVersion)
-      .sort((a, b) => Date.parse(a.at) - Date.parse(b.at) || a.id.localeCompare(b.id));
-    const latestConsent = new Map<string, string>();
-    for (const c of consents) {
-      const lrn = learnersById.get(c.learnerId);
-      const person = lrn ? peopleById.get(lrn.personId) : undefined;
-      if (!person || person.retentionState !== "active") continue;
-      const validSigner = person.isMinor
-        ? (guardiansByLearnerPerson.get(person.id)?.has(c.guardianPersonId) ?? false)
-        : c.guardianPersonId === person.id;
-      if (validSigner) latestConsent.set(c.learnerId, c.decision);
-    }
+    const consents = mockConsentStates(trip, candidates);
 
     const latestMov = new Map<string, string>();
     for (const m of ms.movements
@@ -428,34 +413,39 @@ export function daysAwayForSession(
       if (!closed) openMissing.add(c.personRefId);
     }
 
-    const checkpoints = js.checkpoints
-      .filter((cp) => cp.tripId === trip.id && cp.tripVersion === trip.currentVersion)
-      .sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
+    const checkpoints = js.checkpoints.filter(
+      (cp) => cp.tripId === trip.id && cp.tripVersion === trip.currentVersion,
+    );
     const confirmed = new Set<string>();
     if (checkpoints.length > 0) {
-      const cpPos = new Map(checkpoints.map((cp, idx) => [cp.id, idx]));
-      const latestMark = new Map<string, { pos: number; at: number; id: string; status: string }>();
-      for (const m of js.marks) {
-        if (
-          m.tripId !== trip.id ||
-          m.tripVersion !== trip.currentVersion ||
-          m.personKind !== "learner"
-        )
-          continue;
-        const pos = cpPos.get(m.checkpointId);
-        if (pos === undefined) continue;
-        const at = Date.parse(m.recordedAt);
-        const prev = latestMark.get(m.personRefId);
-        if (
-          !prev ||
-          pos > prev.pos ||
-          (pos === prev.pos && (at > prev.at || (at === prev.at && m.id > prev.id)))
-        ) {
-          latestMark.set(m.personRefId, { pos, at, id: m.id, status: m.status });
-        }
+      const byTime = (a: { at: string; id: string }, b: { at: string; id: string }) =>
+        Date.parse(a.at) - Date.parse(b.at) || a.id.localeCompare(b.id);
+      const onPlan = (row: { tripId: string; tripVersion: number }) =>
+        row.tripId === trip.id && row.tripVersion === trip.currentVersion;
+      const cleared = js.clearances
+        .filter(onPlan)
+        .map((c) => ({ at: c.clearedAt, id: c.id, checkpointId: c.checkpointId }))
+        .sort(byTime)
+        .at(-1);
+      // By time, not by place in the plan: overnight checks are stored after the return.
+      const latest = new Map<string, { status: string; at: string }>();
+      const atLastCount = new Map<string, string>();
+      for (const m of js.marks
+        .filter((row) => onPlan(row) && row.personKind === "learner")
+        .map((row) => ({ ...row, at: row.recordedAt }))
+        .sort(byTime)) {
+        latest.set(m.personRefId, m);
+        if (cleared && m.checkpointId === cleared.checkpointId)
+          atLastCount.set(m.personRefId, m.status);
       }
-      for (const [lid, entry] of latestMark) {
-        if (entry.status === "present") confirmed.add(lid);
+      for (const [lid, mark] of latest) {
+        if (
+          mark.status === "present" &&
+          (!cleared ||
+            atLastCount.get(lid) === "present" ||
+            Date.parse(mark.at) >= Date.parse(cleared.at))
+        )
+          confirmed.add(lid);
       }
     } else {
       const lastCall = ofTenant(mockDb.tripRollCalls, viewer.tenantId)
@@ -471,7 +461,7 @@ export function daysAwayForSession(
     }
 
     for (const lid of candidates) {
-      if (latestConsent.get(lid) !== "given") continue;
+      if (consents.get(lid) !== "given") continue;
       const mov = latestMov.get(lid);
       if (mov === "not_travelling" || mov === "handed_over" || mov === "hospital") continue;
       if (openMissing.has(lid)) continue;

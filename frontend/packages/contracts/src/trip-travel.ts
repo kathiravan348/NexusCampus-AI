@@ -83,6 +83,8 @@ export type TripBusDriverInput = z.infer<typeof TripBusDriverInputSchema>;
 export const TripBusTravelPlanInputSchema = z
   .strictObject({
     tripVersion: z.int().min(1),
+    /** Left out: the bus keeps its school vehicle. Null: it has none. */
+    vehicleId: IdSchema.nullable().optional(),
     schoolPhone: phoneSchema.nullable().optional(),
     stops: z.array(TripBusStopInputSchema).max(50).default([]),
     drivers: z.array(TripBusDriverInputSchema).max(20).default([]),
@@ -139,7 +141,9 @@ export const DrivingBreachSchema = z.strictObject({
   busId: IdSchema,
   busLabel: trimmed(80),
   kind: DrivingBreachKindSchema,
-  driverLabel: trimmed(200),
+  /** Null for a hired driver: the name is sealed, so the screen says "hired driver". */
+  driverLabel: trimmed(200).nullable(),
+  driverRole: DriverRoleSchema,
   actualMinutes: z.int().min(0),
   limitMinutes: z.int().min(1),
   source: trimmed(200),

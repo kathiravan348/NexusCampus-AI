@@ -1,4 +1,9 @@
-import type { JourneyClearanceInput, JourneyMarkInput, JourneyView } from "@nexus/contracts";
+import type {
+  JourneyClearanceInput,
+  JourneyMarkInput,
+  JourneyView,
+  TripMovementInput,
+} from "@nexus/contracts";
 import { describe, expect, it } from "vitest";
 import { personKey, withPendingJourney } from "./journeyPending";
 
@@ -68,8 +73,23 @@ const clearance = (over: Partial<JourneyClearanceInput> = {}): JourneyClearanceI
   deviceId: "dev",
   ...over,
 });
-const only = (marks: JourneyMarkInput[], clearances: JourneyClearanceInput[] = []) => {
-  const result = withPendingJourney(view, { marks, clearances });
+const move = (kind: TripMovementInput["kind"], personRefId = "a"): TripMovementInput => ({
+  tripId: "trip",
+  tripVersion: 2,
+  checkpointId: "cp",
+  personKind: "learner",
+  personRefId,
+  kind,
+  recordedAt: "2026-12-25T08:03:00.000Z",
+  clientId: "00000000-0000-4000-8000-000000000003",
+  deviceId: "dev",
+});
+const only = (
+  marks: JourneyMarkInput[],
+  clearances: JourneyClearanceInput[] = [],
+  movements: TripMovementInput[] = [],
+) => {
+  const result = withPendingJourney(view, { marks, clearances, movements });
   return { cp: result.view.checkpoints[0]!, waiting: result.waiting };
 };
 
@@ -99,7 +119,7 @@ describe("withPendingJourney", () => {
         unplacedCount: counts,
       })),
     };
-    const cp = withPendingJourney(buses, { marks: [mark("a")], clearances: [] }).view
+    const cp = withPendingJourney(buses, { marks: [mark("a")], clearances: [], movements: [] }).view
       .checkpoints[0]!;
     expect(cp.busCounts?.[0]?.confirmedCount).toBe(1);
     expect(cp.groupCounts?.[0]?.missingCount).toBe(0);
@@ -129,8 +149,31 @@ describe("withPendingJourney", () => {
     const { view: merged, waiting } = withPendingJourney(server, {
       marks: [mark("a")],
       clearances: [],
+      movements: [],
     });
     expect(merged.checkpoints[0]!.confirmedCount).toBe(0);
     expect(waiting.size).toBe(0);
+  });
+
+  it("moves people in and out of the counts for movements waiting on this device", () => {
+    const names = (r: ReturnType<typeof only>) => r.cp.people.map((p) => p.refId);
+    expect(names(only([], [], [move("not_travelling")]))).toEqual(["b"]);
+    expect(only([mark("b")], [clearance()], [move("not_travelling")]).cp.cleared).toBe(true);
+    // Counted here first, then taken home: this count keeps the learner.
+    expect(names(only([mark("a")], [], [move("handed_over")]))).toEqual(["a", "b"]);
+    const without: JourneyView = {
+      ...view,
+      checkpoints: view.checkpoints.map((cp) => ({
+        ...cp,
+        expectedCount: 1,
+        people: cp.people.filter((p) => p.refId === "b"),
+      })),
+    };
+    const joined = withPendingJourney(without, {
+      marks: [mark("a", { recordedAt: "2026-12-25T08:04:00.000Z" })],
+      clearances: [],
+      movements: [move("joined")],
+    }).view.checkpoints[0]!;
+    expect([joined.expectedCount, joined.confirmedCount]).toEqual([2, 1]);
   });
 });

@@ -9,9 +9,10 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant } from "../context";
 import { mockDb } from "../db";
-import { input } from "./m53-writes";
+import { input, tenantRow } from "./m53-writes";
 import { canManageGroups, groupsStore } from "./m66-groups-store";
-import { journeyStore, scopedJourneyTrip } from "./m66-journey-store";
+import { scopedJourneyTrip } from "./m66-journey-store";
+import { replaceMockStops } from "./m66-travel-checkpoints";
 import {
   buildDriverSheet,
   buildHiredContacts,
@@ -61,7 +62,8 @@ function checkDriverOverlap(
       const clash = ts.drivers.some((other) => {
         if (other.staffProfileId !== sid || other.busId === busId) return false;
         const otherTrip = ofTenant(mockDb.trips, trip.tenantId).find((t) => t.id === other.tripId);
-        if (otherTrip?.status === "cancelled") return false;
+        if (otherTrip?.status === "cancelled" || otherTrip?.currentVersion !== other.tripVersion)
+          return false;
         return Date.parse(other.startsAt) < eMs && Date.parse(other.endsAt) > sMs;
       });
       if (clash) throw new ApiFailure("conflict");
@@ -141,51 +143,16 @@ function saveBusTravel(ctx: Context): RunResult {
   if (body.schoolPhone !== undefined && body.schoolPhone !== null) {
     ts.schoolPhones.set(bus.id, body.schoolPhone);
   }
-  ts.stops = ts.stops.filter((s) => s.busId !== bus.id);
-  ts.drivers = ts.drivers.filter((d) => d.busId !== bus.id);
-
-  const js = journeyStore();
-  let nextPos =
-    Math.max(
-      -1,
-      ...js.checkpoints
-        .filter(
-          (c) => c.tripId === trip.id && c.tripVersion === trip.currentVersion && c.position < 100,
-        )
-        .map((c) => c.position),
-    ) + 1;
-
-  body.stops.forEach((s, position) => {
-    let checkpointId: string | null = null;
-    if (s.createCheckpoint) {
-      if (nextPos >= 100) throw new ApiFailure("conflict");
-      checkpointId = newId("trip-checkpoint");
-      const prefix = s.kind.replace("_", " ").replace(/^./, (c) => c.toUpperCase());
-      js.checkpoints.push({
-        id: checkpointId,
-        tripId: trip.id,
-        tripVersion: trip.currentVersion,
-        position: nextPos++,
-        kind: "stop",
-        name: `${prefix}: ${s.place}`.slice(0, 100).trim(),
-        place: s.place,
-        plannedAt: s.plannedAt,
-      });
+  if (body.vehicleId !== undefined && body.vehicleId !== bus.vehicleId) {
+    if (body.vehicleId !== null) {
+      const vehicle = tenantRow(mockDb.vehicles, trip.tenantId, body.vehicleId);
+      if (ts.hiredBusIds.has(bus.id) || !vehicle.active || bus.seats > vehicle.seats)
+        throw new ApiFailure("conflict");
     }
-    ts.stops.push({
-      id: newId("trip-bus-stop"),
-      tenantId: trip.tenantId,
-      tripId: trip.id,
-      tripVersion: trip.currentVersion,
-      busId: bus.id,
-      position,
-      kind: s.kind,
-      place: s.place,
-      plannedAt: s.plannedAt,
-      minutes: s.minutes,
-      checkpointId,
-    });
-  });
+    bus.vehicleId = body.vehicleId;
+  }
+  replaceMockStops(trip, bus.id, body.stops);
+  ts.drivers = ts.drivers.filter((d) => d.busId !== bus.id);
 
   body.drivers.forEach((d, position) => {
     ts.drivers.push({
@@ -208,7 +175,7 @@ function saveBusTravel(ctx: Context): RunResult {
       {
         targetType: "tripBusTravel",
         targetId: bus.id,
-        fields: ["tripId", "stops", "drivers", "schoolPhone"],
+        fields: ["tripId", "stops", "drivers", "schoolPhone", "vehicleId"],
       },
     ],
     apply: () => undefined,

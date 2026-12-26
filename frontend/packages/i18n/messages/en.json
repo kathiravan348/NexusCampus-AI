@@ -36099,6 +36099,134 @@
     "message": "Print driver sheet",
     "description": "Button to print the learner-free driver sheet (M66)"
   },
+  "m66.travel.planButton": {
+    "message": "Plan stops and drivers",
+    "description": "Button that opens one trip bus's stops, drivers and vehicle (M66)"
+  },
+  "m66.travel.planDialogTitle": {
+    "message": "Stops and drivers – {bus}",
+    "description": "Dialog title; {bus} is the bus label (M66)"
+  },
+  "m66.travel.vehicleLabel": {
+    "message": "School vehicle",
+    "description": "Field to choose one of the school's own vehicles for a trip bus (M66)"
+  },
+  "m66.travel.noVehicle": {
+    "message": "No school vehicle",
+    "description": "Option when the trip bus uses no vehicle of the school (M66)"
+  },
+  "m66.travel.vehicleOption": {
+    "message": "{plate} ({seats} seats)",
+    "description": "Vehicle choice; {plate} is the number plate and {seats} the seat count (M66)"
+  },
+  "m66.travel.vehicleMissing": {
+    "message": "Choose a school vehicle or record a hired bus before departure.",
+    "description": "Shown on a trip bus that has neither a school vehicle nor a hired bus (M66)"
+  },
+  "m66.travel.fitnessMissing": {
+    "message": "The vehicle's fitness certificate does not cover the return date.",
+    "description": "Shown when a school vehicle's fitness certificate is missing or ends before the trip returns (M66)"
+  },
+  "m66.travel.stopNumber": {
+    "message": "Stop {number}",
+    "description": "Heading of one stop in the bus plan; {number} counts from 1 (M66)"
+  },
+  "m66.travel.stopKindLabel": {
+    "message": "Kind of stop",
+    "description": "Field for rest, meal or driver change (M66)"
+  },
+  "m66.travel.stopPlaceLabel": {
+    "message": "Place",
+    "description": "Field for the place name of a bus stop on the way (M66)"
+  },
+  "m66.travel.stopTimeLabel": {
+    "message": "Planned time",
+    "description": "Field for the planned time of a bus stop on the way (M66)"
+  },
+  "m66.travel.stopMinutesLabel": {
+    "message": "Length in minutes",
+    "description": "Field for how long a bus stop lasts (M66)"
+  },
+  "m66.travel.stopMinutes": {
+    "message": "{minutes} min",
+    "description": "Length of a stop; {minutes} is a number (M66)"
+  },
+  "m66.travel.countHere": {
+    "message": "Count everyone at this stop",
+    "description": "Checkbox that adds an attendance point at the stop (M66)"
+  },
+  "m66.travel.addStop": {
+    "message": "Add stop",
+    "description": "Button to add a stop to the bus plan (M66)"
+  },
+  "m66.travel.removeStop": {
+    "message": "Remove stop",
+    "description": "Button to remove a stop from the bus plan (M66)"
+  },
+  "m66.travel.driverNumber": {
+    "message": "Driver {number}",
+    "description": "Heading of one driving period in the bus plan; {number} counts from 1 (M66)"
+  },
+  "m66.travel.driverRoleLabel": {
+    "message": "Role",
+    "description": "Field for main or relief driver (M66)"
+  },
+  "m66.travel.role.primary": {
+    "message": "Main driver",
+    "description": "Driver role (M66)"
+  },
+  "m66.travel.role.relief": {
+    "message": "Relief driver",
+    "description": "Driver role: takes over from the main driver (M66)"
+  },
+  "m66.travel.driverLabel": {
+    "message": "Driver",
+    "description": "Field to choose the member of staff who drives (M66)"
+  },
+  "m66.travel.pickDriver": {
+    "message": "Choose a driver",
+    "description": "Empty choice in the driver field (M66)"
+  },
+  "m66.travel.hiredDriver": {
+    "message": "Hired driver",
+    "description": "Name shown for the driver of a hired bus, whose real name is sealed (M66)"
+  },
+  "m66.travel.hiredDriverRole": {
+    "message": "Hired driver, {role}",
+    "description": "Hired driver in a driving-rule warning; {role} is main or relief driver (M66)"
+  },
+  "m66.travel.driverFromLabel": {
+    "message": "Starts driving",
+    "description": "Field for the start of a driving period (M66)"
+  },
+  "m66.travel.driverToLabel": {
+    "message": "Stops driving",
+    "description": "Field for the end of a driving period (M66)"
+  },
+  "m66.travel.addDriver": {
+    "message": "Add driving period",
+    "description": "Button to add a driver and a time to the bus plan (M66)"
+  },
+  "m66.travel.removeDriver": {
+    "message": "Remove driving period",
+    "description": "Button to remove a driver and a time from the bus plan (M66)"
+  },
+  "m66.travel.driverLine": {
+    "message": "{role}: {name} · {from} – {to}",
+    "description": "One driving period; {from} and {to} are dates with times (M66)"
+  },
+  "m66.travel.planInvalid": {
+    "message": "Give each stop a place, a time and 5 to 480 minutes, and each driving period a driver, a start and a later end.",
+    "description": "Error in the bus plan dialog (M66)"
+  },
+  "m66.travel.planSaved": {
+    "message": "Stops and drivers saved.",
+    "description": "Notice after saving the bus plan (M66)"
+  },
+  "m66.travel.planConflict": {
+    "message": "Not saved. The driver may be busy at that time, the vehicle may not fit this bus, or the trip has changed.",
+    "description": "Error when the server refuses the bus plan (M66)"
+  },
   "m67.permission.placementRead": {
     "message": "View placements",
     "description": "Permission description: View recruiters, drives and offers."

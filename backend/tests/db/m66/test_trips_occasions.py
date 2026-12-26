@@ -1,10 +1,12 @@
 """M66 trip occasions: M64 event, M65 away/neutral match, M21 exam prefills, source diff/sync and refusals (NEX-836)."""
 
 from datetime import UTC, datetime, timedelta
+from uuid import uuid4
 
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
+from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
 from tests.db.m52 import manager, post
 from tests.db.m60 import (
     API,
@@ -29,9 +31,7 @@ def _seed_occasion_sources(conn, ids: dict[str, str], ids_b: dict[str, str]) -> 
 
     # Use the shared second learner in TENANT_A so we can verify exact learner filtering and source diff.
     lrn2 = ensure_second_learner(conn)
-    rp_l1 = str(
-        conn.scalar(text("SELECT role_profile_id FROM learners WHERE id = :l"), {"l": ids["learner"]})
-    )
+    rp_l1 = str(conn.scalar(text("SELECT role_profile_id FROM learners WHERE id = :l"), {"l": ids["learner"]}))
     rp_l2 = str(conn.scalar(text("SELECT role_profile_id FROM learners WHERE id = :l"), {"l": lrn2}))
 
     # M64 event in TENANT_A: learner 1 registered, learner 2 cancelled.
@@ -254,14 +254,8 @@ def test_occasions_prefill_create_diff_sync_and_refusals(
 
         # 6. Source changes later: learner 2 registers and event is cancelled; trip list is a copy until manager syncs.
         with trips_db.begin() as conn:
-            conn.execute(
-                text(
-                    "UPDATE event_registrations SET status = 'registered' WHERE id = 'm66-ereg-2'"
-                )
-            )
-            conn.execute(
-                text("UPDATE campus_events SET status = 'cancelled' WHERE id = 'm66-evt-1'")
-            )
+            conn.execute(text("UPDATE event_registrations SET status = 'registered' WHERE id = 'm66-ereg-2'"))
+            conn.execute(text("UPDATE campus_events SET status = 'cancelled' WHERE id = 'm66-evt-1'"))
         sync_view = client.get(f"{API}trips/{ev_trip['id']}/occasion-sync")
         assert sync_view.status_code == 200, sync_view.text
         sv = sync_view.json()
@@ -290,6 +284,21 @@ def test_occasions_prefill_create_diff_sync_and_refusals(
             )
         off_res = client.get(f"{API}trips/occasion-prefill", params={"kind": "event", "sourceId": src["event"]})
         assert off_res.status_code == 403
+        # The trip itself can still be edited: its link did not change. A new link is still checked.
+        same_link = {
+            **trip_input(ids),
+            "title": "Science fair team",
+            "learnerIds": [ids["learner"], "m66-lrn-2"],
+            "occasionKind": "event",
+            "sourceRefId": src["event"],
+        }
+        headers = {CSRF_HEADER: client.cookies[CSRF_COOKIE], "Idempotency-Key": str(uuid4())}
+        edited = client.patch(f"{API}trips/{ev_trip['id']}", json=same_link, headers=headers)
+        assert edited.status_code == 200, edited.text
+        headers["Idempotency-Key"] = str(uuid4())
+        other_link = {**same_link, "sourceRefId": src["event_b"]}
+        assert client.patch(f"{API}trips/{ev_trip['id']}", json=other_link, headers=headers).status_code == 403
+        assert client.get(f"{API}trips/{ev_trip['id']}/occasion-sync").json()["sourceAvailable"] is False
         with trips_db.begin() as conn:
             conn.execute(
                 text("UPDATE entitlements SET enabled = true WHERE tenant_id = :t AND module_id = 'M64'"),

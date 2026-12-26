@@ -4,6 +4,8 @@ import {
   TripMissingEscalateInputSchema,
   TripMovementInputSchema,
   TripMovementsViewSchema,
+  type Trip,
+  type TripMovementInput,
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant } from "../context";
 import { mockDb } from "../db";
@@ -37,6 +39,47 @@ function updateSetting(ctx: Context): RunResult {
     ],
     apply: () => undefined,
   };
+}
+
+/** A learner who left school with the trip leaves it only by handover or hospital, and only once. */
+function requireRealExit(trip: Trip, body: TripMovementInput) {
+  if (body.personKind !== "learner") return;
+  const js = journeyStore();
+  if (body.kind === "not_travelling") {
+    const points = js.checkpoints.filter(
+      (c) => c.tripId === trip.id && c.tripVersion === trip.currentVersion,
+    );
+    const left = points.find(
+      (c) => c.kind === "departure" && js.clearances.some((row) => row.checkpointId === c.id),
+    );
+    const later = new Set(
+      points.filter((c) => left && c.position >= left.position).map((c) => c.id),
+    );
+    if (
+      js.marks.some(
+        (m) =>
+          m.personKind === "learner" &&
+          m.personRefId === body.personRefId &&
+          m.status === "present" &&
+          later.has(m.checkpointId),
+      )
+    )
+      throw new ApiFailure("conflict");
+  }
+  if (body.kind === "handed_over") {
+    const latest = movementsStore()
+      .movements.filter(
+        (m) =>
+          m.tripId === trip.id &&
+          m.tripVersion === trip.currentVersion &&
+          m.personKind === "learner" &&
+          m.personRefId === body.personRefId &&
+          Date.parse(m.recordedAt) <= Date.parse(body.recordedAt),
+      )
+      .sort((a, b) => Date.parse(b.recordedAt) - Date.parse(a.recordedAt))[0];
+    if (latest?.kind === "handed_over" || latest?.kind === "not_travelling")
+      throw new ApiFailure("conflict");
+  }
 }
 
 function recordMovement(ctx: Context): RunResult | Response {
@@ -81,6 +124,7 @@ function recordMovement(ctx: Context): RunResult | Response {
   if (cp.tripVersion !== trip.currentVersion) throw new ApiFailure("conflict");
   const roster = new Set(journeyParticipants(trip).map((p) => `${p.kind}:${p.refId}`));
   if (!roster.has(`${body.personKind}:${body.personRefId}`)) throw new ApiFailure("conflict");
+  requireRealExit(trip, body);
 
   if (body.kind === "handed_over") {
     const learner = ofTenant(mockDb.learners, ctx.tenantId).find((l) => l.id === body.personRefId);
@@ -103,6 +147,15 @@ function recordMovement(ctx: Context): RunResult | Response {
         body.collectorKind,
         body.collectorRefId!,
         body.recordedAt,
+      );
+      // A late or back-dated entry must not get round a restriction added since.
+      verifyMockCollector(
+        ctx.tenantId,
+        body.personRefId,
+        body.collectorKind,
+        body.collectorRefId!,
+        ctx.now,
+        true,
       );
     }
   } else if (body.kind === "hospital") {

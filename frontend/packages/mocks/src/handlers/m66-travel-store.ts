@@ -172,7 +172,8 @@ function busReadiness(
       v.fitnessCertificateExpiresOn >= returnDate;
     return { ready: valid, ownValid: valid, missing: [], expired: [] };
   }
-  return { ready: true, ownValid: null, missing: [], expired: [] };
+  // Neither a school vehicle nor a hired bus is named, so nothing about it has been checked.
+  return { ready: false, ownValid: null, missing: [], expired: [] };
 }
 
 export function mockBusesReadyForDeparture(trip: Trip): boolean {
@@ -188,27 +189,30 @@ function computeBreaches(
   rule: StoredDrivingRule | undefined,
   buses: StoredBus[],
   drivers: StoredBusDriver[],
+  timeZone: string,
 ): DrivingBreach[] {
   if (!rule) return [];
   const busLabels = new Map(buses.map((b) => [b.id, b.label]));
   const grouped = new Map<string, StoredBusDriver[]>();
   for (const d of drivers) {
-    const key = `${d.busId}\u0000${d.staffProfileId ?? `hired:${d.role}`}`;
+    // Own staff are followed across every bus of the trip; a hired driver only within the bus.
+    const key = d.staffProfileId ?? `hired:${d.role}\u0000${d.busId}`;
     grouped.set(key, [...(grouped.get(key) ?? []), d]);
   }
   const breaches: DrivingBreach[] = [];
+  const dayFormat = new Intl.DateTimeFormat("en-CA", { timeZone });
   for (const [key, periods] of grouped) {
-    const [busId, driverKey] = key.split("\u0000") as [string, string];
+    const driverKey = key.split("\u0000")[0]!;
     periods.sort(
       (a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt) || a.id.localeCompare(b.id),
     );
-    const label = driverKey.startsWith("hired:")
-      ? driverKey.replace("hired:", "Hired ")
-      : staffName(rule.tenantId, driverKey);
+    const label = driverKey.startsWith("hired:") ? null : staffName(rule.tenantId, driverKey);
+    const driverRole = periods[0]!.role;
     let stretch = 0;
     let prevEnd: number | null = null;
-    const daily = new Map<string, number>();
+    const daily = new Map<string, { minutes: number; busId: string }>();
     for (const p of periods) {
+      const { busId } = p;
       const sMs = Date.parse(p.startsAt);
       const eMs = Date.parse(p.endsAt);
       const dur = Math.floor((eMs - sMs) / 60_000);
@@ -220,6 +224,7 @@ function computeBreaches(
             busLabel: busLabels.get(busId) ?? busId,
             kind: "break_too_short",
             driverLabel: label,
+            driverRole,
             actualMinutes: gap,
             limitMinutes: rule.minBreakMinutes,
             source: rule.source,
@@ -239,22 +244,26 @@ function computeBreaches(
           busLabel: busLabels.get(busId) ?? busId,
           kind: "stretch_too_long",
           driverLabel: label,
+          driverRole,
           actualMinutes: stretch,
           limitMinutes: rule.maxDriveMinutes,
           source: rule.source,
         });
       }
       prevEnd = eMs;
-      const day = p.startsAt.slice(0, 10);
-      daily.set(day, (daily.get(day) ?? 0) + dur);
+      for (let at = sMs; at < eMs; at += 60_000) {
+        const day = dayFormat.format(at);
+        daily.set(day, { minutes: (daily.get(day)?.minutes ?? 0) + 1, busId });
+      }
     }
-    for (const dayMins of daily.values()) {
+    for (const { minutes: dayMins, busId } of daily.values()) {
       if (dayMins > rule.maxDailyDriveMinutes) {
         breaches.push({
           busId,
           busLabel: busLabels.get(busId) ?? busId,
           kind: "daily_limit_exceeded",
           driverLabel: label,
+          driverRole,
           actualMinutes: dayMins,
           limitMinutes: rule.maxDailyDriveMinutes,
           source: rule.source,
@@ -283,7 +292,7 @@ export function buildTravelView(
     .filter((d) => d.tripId === trip.id && d.tripVersion === trip.currentVersion)
     .sort((a, b) => a.position - b.position);
   const rule = ts.rules.get(`${trip.tenantId}:${institutionId}`);
-  const breaches = computeBreaches(rule, buses, drivers);
+  const breaches = computeBreaches(rule, buses, drivers, timeZone);
   const canManage = canManageGroups(viewer, trip);
   const canEditRule =
     allowedAt(viewer, MANAGE, campus.institutionId, campus.id) && staffId !== undefined;

@@ -25,6 +25,7 @@ import { TripGroups } from "./TripGroups";
 import { TripMovements } from "./TripMovements";
 import { TripStays } from "./TripStays";
 import { TripTravel } from "./TripTravel";
+import type { StaffOption } from "./TripDialogs";
 import { NewVersionDialog } from "./VersionDialogs";
 import { TripStatusActions } from "./TripStatusActions";
 
@@ -43,12 +44,14 @@ export function TripDetail({
   canViewRisks,
   isTripLeader,
   isTripStaff,
+  staffOptions,
   onNotice,
 }: {
   readonly trip: Trip;
   readonly canViewRisks: boolean;
   readonly isTripLeader: boolean;
   readonly isTripStaff: boolean;
+  readonly staffOptions: readonly StaffOption[];
   readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
@@ -109,7 +112,7 @@ export function TripDetail({
 
       <TripGroups trip={trip} canViewStaff={canViewRisks} onNotice={onNotice} />
 
-      {canViewRisks && <TripTravel trip={trip} onNotice={onNotice} />}
+      {canViewRisks && <TripTravel trip={trip} staffOptions={staffOptions} onNotice={onNotice} />}
 
       {canViewRisks && current?.overnight && <TripStays trip={trip} onNotice={onNotice} />}
 

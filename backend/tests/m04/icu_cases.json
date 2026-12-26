@@ -2448,6 +2448,10 @@
     "valid": true
   },
   {
+    "text": "Add driving period",
+    "valid": true
+  },
+  {
     "text": "Add enquiry",
     "valid": true
   },
@@ -6260,6 +6264,10 @@
     "valid": true
   },
   {
+    "text": "Choose a driver",
+    "valid": true
+  },
+  {
     "text": "Choose a due date from today up to 120 days ahead.",
     "valid": true
   },
@@ -6433,6 +6441,10 @@
   },
   {
     "text": "Choose a scan of the signed form",
+    "valid": true
+  },
+  {
+    "text": "Choose a school vehicle or record a hired bus before departure.",
     "valid": true
   },
   {
@@ -8064,6 +8076,10 @@
     "valid": true
   },
   {
+    "text": "Count everyone at this stop",
+    "valid": true
+  },
+  {
     "text": "Count lines",
     "valid": true
   },
@@ -9653,6 +9669,10 @@
   },
   {
     "text": "Driver sheet",
+    "valid": true
+  },
+  {
+    "text": "Driver {number}",
     "valid": true
   },
   {
@@ -12964,6 +12984,10 @@
     "valid": true
   },
   {
+    "text": "Give each stop a place, a time and 5 to 480 minutes, and each driving period a driver, a start and a later end.",
+    "valid": true
+  },
+  {
     "text": "Give medication",
     "valid": true
   },
@@ -13665,6 +13689,14 @@
   },
   {
     "text": "Hired bus details · {bus}",
+    "valid": true
+  },
+  {
+    "text": "Hired driver",
+    "valid": true
+  },
+  {
+    "text": "Hired driver, {role}",
     "valid": true
   },
   {
@@ -14972,6 +15004,10 @@
     "valid": true
   },
   {
+    "text": "Kind of stop",
+    "valid": true
+  },
+  {
     "text": "Kiosk QR",
     "valid": true
   },
@@ -15488,6 +15524,10 @@
     "valid": true
   },
   {
+    "text": "Length in minutes",
+    "valid": true
+  },
+  {
     "text": "Lesson",
     "valid": true
   },
@@ -15941,6 +15981,10 @@
   },
   {
     "text": "Main",
+    "valid": true
+  },
+  {
+    "text": "Main driver",
     "valid": true
   },
   {
@@ -19200,6 +19244,10 @@
     "valid": true
   },
   {
+    "text": "No school vehicle",
+    "valid": true
+  },
+  {
     "text": "No seats assigned.",
     "valid": true
   },
@@ -19721,6 +19769,10 @@
   },
   {
     "text": "Not saved, retry",
+    "valid": true
+  },
+  {
+    "text": "Not saved. The driver may be busy at that time, the vehicle may not fit this bus, or the trip has changed.",
     "valid": true
   },
   {
@@ -21892,6 +21944,10 @@
     "valid": true
   },
   {
+    "text": "Plan stops and drivers",
+    "valid": true
+  },
+  {
     "text": "Plan the journey",
     "valid": true
   },
@@ -21913,6 +21969,10 @@
   },
   {
     "text": "Planned maintenance is under way.",
+    "valid": true
+  },
+  {
+    "text": "Planned time",
     "valid": true
   },
   {
@@ -23908,6 +23968,10 @@
     "valid": true
   },
   {
+    "text": "Relief driver",
+    "valid": true
+  },
+  {
     "text": "Reload",
     "valid": true
   },
@@ -23949,6 +24013,10 @@
   },
   {
     "text": "Remove criterion {index}",
+    "valid": true
+  },
+  {
+    "text": "Remove driving period",
     "valid": true
   },
   {
@@ -24013,6 +24081,10 @@
   },
   {
     "text": "Remove room",
+    "valid": true
+  },
+  {
+    "text": "Remove stop",
     "valid": true
   },
   {
@@ -25880,6 +25952,10 @@
     "valid": true
   },
   {
+    "text": "School vehicle",
+    "valid": true
+  },
+  {
     "text": "Science",
     "valid": true
   },
@@ -27656,6 +27732,10 @@
     "valid": true
   },
   {
+    "text": "Starts driving",
+    "valid": true
+  },
+  {
     "text": "Starts later",
     "valid": true
   },
@@ -27808,7 +27888,23 @@
     "valid": true
   },
   {
+    "text": "Stop {number}",
+    "valid": true
+  },
+  {
     "text": "Stops",
+    "valid": true
+  },
+  {
+    "text": "Stops and drivers saved.",
+    "valid": true
+  },
+  {
+    "text": "Stops and drivers – {bus}",
+    "valid": true
+  },
+  {
+    "text": "Stops driving",
     "valid": true
   },
   {
@@ -29445,6 +29541,10 @@
   },
   {
     "text": "The type stays once the account has entries or accounts under it.",
+    "valid": true
+  },
+  {
+    "text": "The vehicle's fitness certificate does not cover the return date.",
     "valid": true
   },
   {
@@ -37140,6 +37240,18 @@
     "valid": true
   },
   {
+    "text": "{plate} ({seats} seats)",
+    "valid": true
+  },
+  {
+    "text": "{plate} ({seats} सीटें)",
+    "valid": true
+  },
+  {
+    "text": "{plate} ({seats} இருக்கைகள்)",
+    "valid": true
+  },
+  {
     "text": "{point} पर लापता · गिनती: {staff}",
     "valid": true
   },
@@ -37269,6 +37381,10 @@
   },
   {
     "text": "{role} சேர்த்தது",
+    "valid": true
+  },
+  {
+    "text": "{role}: {name} · {from} – {to}",
     "valid": true
   },
   {
@@ -42224,6 +42340,10 @@
     "valid": true
   },
   {
+    "text": "इस जगह सबकी गिनती करें",
+    "valid": true
+  },
+  {
     "text": "इस जोखिम अंक से जोड़ें",
     "valid": true
   },
@@ -45964,6 +46084,14 @@
     "valid": true
   },
   {
+    "text": "किराए की बस का चालक",
+    "valid": true
+  },
+  {
+    "text": "किराए की बस का चालक, {role}",
+    "valid": true
+  },
+  {
     "text": "किराए की बस दर्ज करें",
     "valid": true
   },
@@ -48676,11 +48804,39 @@
     "valid": true
   },
   {
+    "text": "चलाना बंद",
+    "valid": true
+  },
+  {
+    "text": "चलाना शुरू",
+    "valid": true
+  },
+  {
+    "text": "चलाने का समय जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "चलाने का समय हटाएं",
+    "valid": true
+  },
+  {
     "text": "चले गए",
     "valid": true
   },
   {
     "text": "चार्ट",
+    "valid": true
+  },
+  {
+    "text": "चालक",
+    "valid": true
+  },
+  {
+    "text": "चालक {number}",
+    "valid": true
+  },
+  {
+    "text": "चालक चुनें",
     "valid": true
   },
   {
@@ -50693,6 +50849,10 @@
   },
   {
     "text": "तय नहीं हुआ",
+    "valid": true
+  },
+  {
+    "text": "तय समय",
     "valid": true
   },
   {
@@ -58932,6 +59092,10 @@
     "valid": true
   },
   {
+    "text": "मुख्य चालक",
+    "valid": true
+  },
+  {
     "text": "मुख्य नेविगेशन",
     "valid": true
   },
@@ -60796,6 +60960,10 @@
     "valid": true
   },
   {
+    "text": "रवाना होने से पहले स्कूल का वाहन चुनें या किराए की बस दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "रविवार",
     "valid": true
   },
@@ -61265,6 +61433,34 @@
   },
   {
     "text": "रीम",
+    "valid": true
+  },
+  {
+    "text": "रुकने का प्रकार",
+    "valid": true
+  },
+  {
+    "text": "रुकने की जगह {number}",
+    "valid": true
+  },
+  {
+    "text": "रुकने की जगह जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "रुकने की जगह हटाएं",
+    "valid": true
+  },
+  {
+    "text": "रुकने की जगहें और चालक तय करें",
+    "valid": true
+  },
+  {
+    "text": "रुकने की जगहें और चालक सहेजे गए।",
+    "valid": true
+  },
+  {
+    "text": "रुकने की जगहें और चालक – {bus}",
     "valid": true
   },
   {
@@ -62249,6 +62445,10 @@
   },
   {
     "text": "वाहन का प्रकार",
+    "valid": true
+  },
+  {
+    "text": "वाहन का फिटनेस प्रमाणपत्र वापसी की तारीख तक मान्य नहीं है।",
     "valid": true
   },
   {
@@ -66032,6 +66232,10 @@
     "valid": true
   },
   {
+    "text": "सहायक चालक",
+    "valid": true
+  },
+  {
     "text": "सहायक जोड़ें",
     "valid": true
   },
@@ -66197,6 +66401,10 @@
   },
   {
     "text": "सहेजा नहीं गया। फिर प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "सहेजा नहीं गया। हो सकता है चालक उस समय व्यस्त हो, वाहन इस बस के लिए ठीक न हो, या यात्रा बदल गई हो।",
     "valid": true
   },
   {
@@ -67105,6 +67313,14 @@
   },
   {
     "text": "सौर ऊर्जा",
+    "valid": true
+  },
+  {
+    "text": "स्कूल का कोई वाहन नहीं",
+    "valid": true
+  },
+  {
+    "text": "स्कूल का वाहन",
     "valid": true
   },
   {
@@ -68069,6 +68285,10 @@
   },
   {
     "text": "हर महीने बिल",
+    "valid": true
+  },
+  {
+    "text": "हर रुकने की जगह का नाम, समय और 5 से 480 मिनट दें, और हर चलाने के समय के लिए चालक, शुरू और बाद का अंत दें।",
     "valid": true
   },
   {
@@ -72469,6 +72689,10 @@
   },
   {
     "text": "இந்த நிறுத்த ஒதுக்கீட்டை இன்று முடிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த நிறுத்தத்தில் அனைவரையும் எண்ணவும்",
     "valid": true
   },
   {
@@ -78084,6 +78308,10 @@
     "valid": true
   },
   {
+    "text": "ஒவ்வொரு நிறுத்தத்திற்கும் இடம், நேரம், 5 முதல் 480 நிமிடங்கள் கொடுக்கவும்; ஒவ்வொரு ஓட்டும் நேரத்திற்கும் ஓட்டுநர், தொடக்கம், அதற்குப் பிந்தைய முடிவு கொடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "ஒவ்வொரு நிறுத்தத்திற்கும் பெயர் மற்றும் HH:MM நேரத்தை உள்ளிடவும்",
     "valid": true
   },
@@ -78140,7 +78368,15 @@
     "valid": true
   },
   {
+    "text": "ஓட்டத் தொடங்கும் நேரம்",
+    "valid": true
+  },
+  {
     "text": "ஓட்டம்",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டி முடிக்கும் நேரம்",
     "valid": true
   },
   {
@@ -78152,7 +78388,15 @@
     "valid": true
   },
   {
+    "text": "ஓட்டுநரைத் தேர்வு செய்யவும்",
+    "valid": true
+  },
+  {
     "text": "ஓட்டுநர்",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநர் {number}",
     "valid": true
   },
   {
@@ -78225,6 +78469,14 @@
   },
   {
     "text": "ஓட்டுமீன்கள்",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டும் நேரத்தை நீக்கு",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டும் நேரம் சேர்",
     "valid": true
   },
   {
@@ -83288,6 +83540,10 @@
     "valid": true
   },
   {
+    "text": "சேமிக்கப்படவில்லை. அந்த நேரத்தில் ஓட்டுநர் வேறு பணியில் இருக்கலாம், வாகனம் பொருந்தாமல் இருக்கலாம் அல்லது பயணம் மாறியிருக்கலாம்.",
+    "valid": true
+  },
+  {
     "text": "சேமிக்கப்படவில்லை. மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -87304,7 +87560,23 @@
     "valid": true
   },
   {
+    "text": "நிறுத்த வகை",
+    "valid": true
+  },
+  {
     "text": "நிறுத்த வரிசையை மாற்று",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தங்களும் ஓட்டுநர்களும் சேமிக்கப்பட்டன.",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தங்களும் ஓட்டுநர்களும் திட்டமிடு",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தங்களும் ஓட்டுநர்களும் – {bus}",
     "valid": true
   },
   {
@@ -87325,6 +87597,10 @@
   },
   {
     "text": "நிறுத்தத்தை உறுதிசெய்து காரணம் அளிக்கவும். நிறுத்தப்பட்ட பயிற்சியை மீண்டும் தொடங்க முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தத்தை நீக்கு",
     "valid": true
   },
   {
@@ -87357,6 +87633,10 @@
   },
   {
     "text": "நிறுத்தம்",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தம் {number}",
     "valid": true
   },
   {
@@ -88057,6 +88337,10 @@
   },
   {
     "text": "நீர்",
+    "valid": true
+  },
+  {
+    "text": "நீளம் (நிமிடங்கள்)",
     "valid": true
   },
   {
@@ -90648,6 +90932,14 @@
     "valid": true
   },
   {
+    "text": "பள்ளி வாகனம்",
+    "valid": true
+  },
+  {
+    "text": "பள்ளி வாகனம் இல்லை",
+    "valid": true
+  },
+  {
     "text": "பள்ளியின் உறுதிப்படுத்தலுக்காகக் காத்திருக்கிறது",
     "valid": true
   },
@@ -91809,6 +92101,10 @@
   },
   {
     "text": "புறப்படும் நேரம்",
+    "valid": true
+  },
+  {
+    "text": "புறப்படும் முன் பள்ளி வாகனத்தைத் தேர்வு செய்யவும் அல்லது வாடகைப் பேருந்தைப் பதிவு செய்யவும்.",
     "valid": true
   },
   {
@@ -93784,6 +94080,10 @@
     "valid": true
   },
   {
+    "text": "மாற்று ஓட்டுநர்",
+    "valid": true
+  },
+  {
     "text": "மாற்று வகுப்புப் பணிச்சுமை குறைவாக உள்ளது",
     "valid": true
   },
@@ -94549,6 +94849,10 @@
   },
   {
     "text": "முதன்மை உணவு",
+    "valid": true
+  },
+  {
+    "text": "முதன்மை ஓட்டுநர்",
     "valid": true
   },
   {
@@ -97284,6 +97588,10 @@
     "valid": true
   },
   {
+    "text": "வாகனத்தின் தகுதிச் சான்றிதழ் திரும்பும் தேதி வரை செல்லுபடியாகாது.",
+    "valid": true
+  },
+  {
     "text": "வாகனத்தைச் சேமி",
     "valid": true
   },
@@ -97373,6 +97681,14 @@
   },
   {
     "text": "வாடகை பேருந்தை மாற்று",
+    "valid": true
+  },
+  {
+    "text": "வாடகைப் பேருந்து ஓட்டுநர்",
+    "valid": true
+  },
+  {
+    "text": "வாடகைப் பேருந்து ஓட்டுநர், {role}",
     "valid": true
   },
   {

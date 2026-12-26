@@ -9,7 +9,16 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m47.service import conflict, forbidden, not_found
 from nexus.modules.m56.writes import Writer
-from nexus.modules.m66 import journey, journey_checks, journey_groups, missing, movements, stays_view, travel_view
+from nexus.modules.m66 import (
+    journey,
+    journey_checks,
+    journey_groups,
+    missing,
+    movements,
+    stays_view,
+    travel_checkpoints,
+    travel_view,
+)
 from nexus.modules.m66.group_models import TripStudentLeaderMark
 from nexus.modules.m66.journey_models import (
     STAY_KINDS,
@@ -77,6 +86,7 @@ async def save_plan(writer: Writer, trip_id: str, body: JourneyPlanIn) -> Journe
     ):
         raise conflict()
 
+    linked_stops = await travel_checkpoints.release_links(writer, trip)
     await db.execute(
         delete(TripJourneyCheckpoint).where(
             TripJourneyCheckpoint.trip_id == trip.id,
@@ -123,6 +133,7 @@ async def save_plan(writer: Writer, trip_id: str, body: JourneyPlanIn) -> Journe
         ]
     )
     await db.flush()
+    await travel_checkpoints.restore_links(writer, trip, linked_stops)
     await writer.audit("tripJourneyPlan", trip.id, "tripVersion", "checkpoints", "helpers")
     return await journey.build_view(auth, trip, resource, active_staff)
 

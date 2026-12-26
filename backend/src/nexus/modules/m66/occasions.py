@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 from sqlalchemy import delete, select
 
 from nexus.core.entitlements import module_enabled
+from nexus.core.errors import ApiError
 from nexus.core.permissions import Authorized
 from nexus.core.schemas import Contract
 from nexus.modules.m01.models import Campus, Institution
@@ -74,6 +75,8 @@ class _ResolvedSource:
     suggested_departs_at: datetime
     suggested_returns_at: datetime
     learner_ids: list[str]
+    # Learners of the source that this person may not see; they are never named or counted out loud.
+    hidden_learner_ids: frozenset[str] = frozenset()
 
 
 def _source_module(kind: LinkedOccasionKind) -> tuple[str, str]:
@@ -96,6 +99,17 @@ async def _learner_names(auth: Authorized, ids: list[str]) -> list[OccasionLearn
     ).all()
     by_id = {lid: (pref or legal) for lid, pref, legal in rows}
     return [OccasionLearnerOut(learner_id=lid, name=by_id.get(lid, lid)) for lid in ids if lid in by_id]
+
+
+async def _split_visible(auth: Authorized, right: str, ids: list[str]) -> tuple[list[str], frozenset[str]]:
+    if not ids:
+        return [], frozenset()
+    visible = set(
+        await auth.ctx.db.scalars(
+            select(Learner.id).where(Learner.id.in_(ids), Learner.id.in_(learners_at(auth, right)))
+        )
+    )
+    return [lid for lid in ids if lid in visible], frozenset(lid for lid in ids if lid not in visible)
 
 
 async def _first_campus(auth: Authorized, institution_id: str | None = None) -> str | None:
@@ -153,6 +167,7 @@ async def _resolve_event(auth: Authorized, source_id: str) -> _ResolvedSource:
             if lid and lid not in seen:
                 seen.add(lid)
                 learner_ids.append(lid)
+    learner_ids, hidden = await _split_visible(auth, m64_service.READ, learner_ids)
     campus_id = event.campus_id or await _first_campus(auth)
     return _ResolvedSource(
         occasion_kind="event",
@@ -166,6 +181,7 @@ async def _resolve_event(auth: Authorized, source_id: str) -> _ResolvedSource:
         suggested_departs_at=event.starts_at,
         suggested_returns_at=event.ends_at,
         learner_ids=learner_ids,
+        hidden_learner_ids=hidden,
     )
 
 
@@ -186,21 +202,12 @@ async def _resolve_match(auth: Authorized, source_id: str) -> _ResolvedSource:
             .order_by(SportTeamSquad.position, SportTeamSquad.learner_id)
         )
     ).all()
+    learner_ids, hidden = await _split_visible(auth, m65_service.READ, list(squad_rows))
     if squad_rows:
-        visible = set(
-            await db.scalars(
-                select(Learner.id).where(
-                    Learner.id.in_(squad_rows),
-                    Learner.id.in_(learners_at(auth, m65_service.READ)),
-                )
-            )
-        )
-        if not visible:
+        if not learner_ids:
             raise forbidden()
-        learner_ids = [lid for lid in squad_rows if lid in visible]
         first_campus = await db.scalar(select(Learner.campus_id).where(Learner.id == learner_ids[0]))
     else:
-        learner_ids = []
         first_campus = None
     campus_id = first_campus or await _first_campus(auth)
     title = f"{team.name} vs {fixture.opponent_name}"[:200]
@@ -216,6 +223,7 @@ async def _resolve_match(auth: Authorized, source_id: str) -> _ResolvedSource:
         suggested_departs_at=fixture.starts_at,
         suggested_returns_at=fixture.starts_at + timedelta(hours=3),
         learner_ids=learner_ids,
+        hidden_learner_ids=hidden,
     )
 
 
@@ -249,17 +257,11 @@ async def _resolve_exam(auth: Authorized, source_id: str) -> _ResolvedSource:
             .where(
                 HallTicket.exam_id == exam.id,
                 HallTicket.revoked.is_(False),
-                HallTicket.learner_id.in_(learners_at(auth, m21_service.READ)),
             )
             .order_by(HallTicket.list_order, HallTicket.id)
         )
     ).all()
-    seen: set[str] = set()
-    learner_ids: list[str] = []
-    for lid in ticket_learners:
-        if lid not in seen:
-            seen.add(lid)
-            learner_ids.append(lid)
+    learner_ids, hidden = await _split_visible(auth, m21_service.READ, list(dict.fromkeys(ticket_learners)))
     zone_str = await db.scalar(select(Institution.time_zone).where(Institution.id == exam.institution_id))
     tz = ZoneInfo(zone_str or "UTC")
     papers = (
@@ -294,6 +296,7 @@ async def _resolve_exam(auth: Authorized, source_id: str) -> _ResolvedSource:
         suggested_departs_at=start_local.astimezone(UTC),
         suggested_returns_at=end_local.astimezone(UTC),
         learner_ids=learner_ids,
+        hidden_learner_ids=hidden,
     )
 
 
@@ -373,7 +376,7 @@ async def get_occasion_sync(auth: Authorized, trip_id: str) -> TripOccasionSyncO
         )
     try:
         resolved = await resolve_source(auth, trip.occasion_kind, trip.source_ref_id)  # type: ignore[arg-type]
-    except Exception:
+    except ApiError:
         return TripOccasionSyncOut(
             trip_id=trip.id,
             occasion_kind=trip.occasion_kind,  # type: ignore[arg-type]
@@ -392,13 +395,14 @@ async def get_occasion_sync(auth: Authorized, trip_id: str) -> TripOccasionSyncO
         )
     )
     current_set = set(current_ids)
-    source_set = set(resolved.learner_ids)
+    source_set = set(resolved.learner_ids) | resolved.hidden_learner_ids
     added_ids = [lid for lid in resolved.learner_ids if lid not in current_set]
     removed_ids = [lid for lid in current_ids if lid not in source_set]
     can_apply = (
         can_manage
         and trip.status in ("planning", "open_for_consent")
         and len(resolved.learner_ids) >= 1
+        and not resolved.hidden_learner_ids
         and (len(added_ids) > 0 or len(removed_ids) > 0)
     )
     return TripOccasionSyncOut(
@@ -423,7 +427,8 @@ async def apply_occasion_sync(writer: Writer, trip_id: str) -> TripOccasionSyncO
     if trip.occasion_kind not in ("event", "match", "exam") or trip.source_ref_id is None:
         raise conflict()
     resolved = await resolve_source(auth, trip.occasion_kind, trip.source_ref_id)  # type: ignore[arg-type]
-    if not resolved.learner_ids:
+    # Applying a list that this person sees only in part would drop learners without saying so.
+    if not resolved.learner_ids or resolved.hidden_learner_ids:
         raise conflict()
     db = auth.ctx.db
     await db.execute(delete(TripLearner).where(TripLearner.trip_id == trip.id))

@@ -114,7 +114,8 @@ function TripForm({
   const handleApplyPrefill = useCallback((prefill: TripOccasionPrefill) => {
     if (prefill.campusId) setCampusId(prefill.campusId);
     setTitle(prefill.suggestedTitle);
-    if (prefill.learnerIds.length > 0) setSelected(prefill.learnerIds);
+    // An empty list stays empty, so the form asks for learners instead of guessing one.
+    setSelected(prefill.learnerIds);
     setVersion((prev) => ({
       ...prev,
       departsAt: isoToLocalInput(prefill.suggestedDepartsAt),
@@ -129,7 +130,11 @@ function TripForm({
   const effCampus = campusId || campuses[0]?.id || "";
   const effLeader = leaderId || staffOptions[0]?.id || "";
   const effLearners =
-    selected.length > 0 ? selected : !trip && learnerOptions[0] ? [learnerOptions[0].id] : [];
+    selected.length > 0
+      ? selected
+      : !trip && occasionKind === "trip" && learnerOptions[0]
+        ? [learnerOptions[0].id]
+        : [];
   const otherStaff = staffOptions.filter((s) => s.id !== effLeader);
   const toggle = (list: readonly string[], id: string, set: (v: readonly string[]) => void) =>
     set(list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
@@ -191,6 +196,7 @@ function TripForm({
       <OccasionPicker
         occasionKind={occasionKind}
         sourceRefId={sourceRefId}
+        savedLink={trip ? `${trip.occasionKind}:${trip.sourceRefId}` : ""}
         onOccasionChange={setOccasionKind}
         onSourceChange={setSourceRefId}
         onApplyPrefill={handleApplyPrefill}

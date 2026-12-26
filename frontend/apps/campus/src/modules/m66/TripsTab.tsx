@@ -215,6 +215,7 @@ function TripCard({
           canViewRisks={canViewRisks}
           isTripLeader={isTripLeader}
           isTripStaff={isTripStaff}
+          staffOptions={staffOptions}
           onNotice={onNotice}
         />
       )}

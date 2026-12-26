@@ -31,7 +31,9 @@ function applySync(ctx: Context): RunResult {
     throw new ApiFailure("conflict");
   }
   const resolved = resolveMockSource(ctx.viewer, kind as LinkedTripOccasionKind, sourceRefId);
-  if (resolved.learnerIds.length === 0) throw new ApiFailure("conflict");
+  // Applying a list that this person sees only in part would drop learners without saying so.
+  if (resolved.learnerIds.length === 0 || resolved.hiddenLearnerIds.length > 0)
+    throw new ApiFailure("conflict");
   const updated: Trip = { ...trip, learnerIds: resolved.learnerIds, updatedAt: ctx.now };
   const idx = mockDb.trips.indexOf(trip);
   mockDb.trips[idx] = updated;
@@ -53,7 +55,16 @@ export const m66OccasionsHandlers = [
     const resolved = resolveMockSource(ctx.viewer, parsedKind.data, sourceId);
     const learners = occasionLearnerNames(ctx.viewer.tenantId, resolved.learnerIds);
     const out: TripOccasionPrefill = {
-      ...resolved,
+      occasionKind: resolved.occasionKind,
+      sourceRefId: resolved.sourceRefId,
+      sourceTitle: resolved.sourceTitle,
+      sourceStatus: resolved.sourceStatus,
+      sourceCancelled: resolved.sourceCancelled,
+      campusId: resolved.campusId,
+      suggestedTitle: resolved.suggestedTitle,
+      suggestedDestination: resolved.suggestedDestination,
+      suggestedDepartsAt: resolved.suggestedDepartsAt,
+      suggestedReturnsAt: resolved.suggestedReturnsAt,
       learnerIds: learners.map((l) => l.learnerId),
       learners,
     };

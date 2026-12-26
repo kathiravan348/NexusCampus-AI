@@ -10,6 +10,7 @@ from sqlalchemy import Engine, text
 from tests.db.m52 import manager, post
 from tests.db.m60 import API, TENANT_A, TENANT_B, tenant_ids
 from tests.db.m64 import activities_db as activities_db
+from tests.db.m66 import minor_participant as minor_participant
 from tests.db.m66 import trip_input, version_input
 from tests.db.m66 import trips_db as trips_db
 from tests.db.m66.test_trips_groups import ensure_second_learner
@@ -124,8 +125,20 @@ def _seed_sessions(conn, ids: dict[str, str], ids_b: dict[str, str], day: date) 
     }
 
 
+def _guardian(conn, rel_id: str, guardian: str, learner_person: str) -> None:
+    conn.execute(
+        text(
+            "INSERT INTO guardian_relationships (id, tenant_id, guardian_person_id, learner_person_id, kind, "
+            "parental_responsibility, lives_with_learner, contact_priority, pickup_right, effective_from) "
+            "VALUES (:id, :t, :g, :lp, 'parent', true, false, 8, 'allowed', '2020-01-01')"
+        ),
+        {"id": rel_id, "t": TENANT_A, "g": guardian, "lp": learner_person},
+    )
+
+
 def _cleanup_sessions(conn) -> None:
     for stmt in (
+        "DELETE FROM guardian_relationships WHERE id LIKE 'm66-away-rel-%'",
         "DELETE FROM attendance_marks WHERE session_id LIKE 'm66-ses-%'",
         "DELETE FROM attendance_sessions WHERE id LIKE 'm66-ses-%'",
         "DELETE FROM timetable_slots WHERE id LIKE 'm66-slot-%'",
@@ -139,7 +152,7 @@ def _cleanup_sessions(conn) -> None:
 
 
 def test_days_away_suggestions_rules_privacy_and_isolation(
-    client: TestClient, kc: FakeKeycloak, trips_db: Engine
+    client: TestClient, kc: FakeKeycloak, trips_db: Engine, minor_participant: None
 ) -> None:
     manager(client, kc)
     day = date(2026, 12, 20)
@@ -209,23 +222,17 @@ def test_days_away_suggestions_rules_privacy_and_isolation(
         # Guardian (or adult learner) gives consent ONLY for learner 1 (learner 2 has NO consent).
         with trips_db.begin() as conn:
             learner_person = conn.execute(
-                text(
-                    "SELECT p.id, p.is_minor FROM people p JOIN learners l ON l.person_id = p.id WHERE l.id = :l"
-                ),
+                text("SELECT p.id, p.is_minor FROM people p JOIN learners l ON l.person_id = p.id WHERE l.id = :l"),
                 {"l": ids["learner"]},
             ).one()
-            signer_person_id = (
-                conn.scalar(
-                    text(
-                        "SELECT guardian_person_id FROM current_guardians "
-                        "WHERE tenant_id = :t AND learner_person_id = :lp LIMIT 1"
-                    ),
-                    {"t": TENANT_A, "lp": learner_person[0]},
-                )
-                if learner_person[1]
-                else learner_person[0]
-            )
-            assert signer_person_id is not None, f"No current guardian for {learner_person}"
+            signer_person_id, other = conn.scalars(
+                text(
+                    "SELECT DISTINCT person_id FROM role_profiles WHERE tenant_id = :t AND kind = 'guardian' "
+                    "ORDER BY person_id LIMIT 2"
+                ),
+                {"t": TENANT_A},
+            ).all()
+            _guardian(conn, "m66-away-rel-1", signer_person_id, learner_person[0])
             conn.execute(
                 text(
                     "INSERT INTO trip_consents (id, tenant_id, trip_id, trip_version, learner_id, "
@@ -251,6 +258,7 @@ def test_days_away_suggestions_rules_privacy_and_isolation(
                 "checkpoints": [
                     {"kind": "departure", "name": "School gate", "place": "Gate", "plannedAt": iso(departs)},
                     {"kind": "stop", "name": "Midway stop", "place": "Rest area", "plannedAt": iso(departs)},
+                    {"kind": "activity", "name": "Garden walk", "place": "Gardens", "plannedAt": iso(departs)},
                 ],
                 "helpers": [],
             },
@@ -258,6 +266,7 @@ def test_days_away_suggestions_rules_privacy_and_isolation(
         )
         dep_cp = plan["checkpoints"][0]["id"]
         stop_cp = plan["checkpoints"][1]["id"]
+        next_cp = plan["checkpoints"][2]["id"]
         now_iso = iso(datetime.now(UTC))
         for kind, ref in (
             ("learner", ids["learner"]),
@@ -379,7 +388,52 @@ def test_days_away_suggestions_rules_privacy_and_isolation(
             {"learnerId": ids["learner"], "suggestedStatus": "excused"}
         ]
 
-        # 5. Recording not_travelling movement removes learner 1 from suggestions.
+        # A later count that was cleared without this learner takes the suggestion away until they are seen again.
+        with trips_db.begin() as conn:
+            conn.execute(
+                text(
+                    "INSERT INTO trip_journey_clearances (id, tenant_id, trip_id, trip_version, checkpoint_id, "
+                    "cleared_by_staff_profile_id, cleared_at, excepted_people, client_id, device_id) "
+                    "VALUES ('m66-away-clear', :t, :trip, 1, :cp, :st, now(), '[]', :client, 'dev-9')"
+                ),
+                {"t": TENANT_A, "trip": trip_id, "cp": next_cp, "st": ids["staff1"], "client": str(uuid4())},
+            )
+        assert client.get(f"{API}attendance-sessions/{ses['during']}/days-away").json()["items"] == []
+        jpost(
+            client,
+            "trip-journey-marks",
+            {
+                "tripId": trip_id,
+                "tripVersion": 1,
+                "checkpointId": next_cp,
+                "personKind": "learner",
+                "personRefId": ids["learner"],
+                "status": "present",
+                "recordedAt": iso(datetime.now(UTC)),
+                "clientId": str(uuid4()),
+                "deviceId": "dev-away-1",
+            },
+            201,
+        )
+        assert len(client.get(f"{API}attendance-sessions/{ses['during']}/days-away").json()["items"]) == 1
+
+        # One guardian's refusal counts as no, even when the other guardian said yes later.
+        with trips_db.begin() as conn:
+            _guardian(conn, "m66-away-rel-2", other, learner_person[0])
+            conn.execute(
+                text(
+                    "INSERT INTO trip_consents (id, tenant_id, trip_id, trip_version, learner_id, "
+                    "guardian_person_id, decision, medical_note_shared, at, signature_method, paper_file_id) "
+                    "VALUES ('m66-away-no', :t, :trip, 1, :l, :gp, 'refused', false, now() - interval '1 day', "
+                    "'portal_click', NULL)"
+                ),
+                {"t": TENANT_A, "trip": trip_id, "l": ids["learner"], "gp": other},
+            )
+        assert client.get(f"{API}attendance-sessions/{ses['during']}/days-away").json()["items"] == []
+        with trips_db.begin() as conn:
+            conn.execute(text("DELETE FROM guardian_relationships WHERE id = 'm66-away-rel-2'"))
+
+        # 5. Going to hospital removes learner 1 from suggestions.
         jpost(
             client,
             "trip-movements",
@@ -389,7 +443,8 @@ def test_days_away_suggestions_rules_privacy_and_isolation(
                 "checkpointId": stop_cp,
                 "personKind": "learner",
                 "personRefId": ids["learner"],
-                "kind": "not_travelling",
+                "kind": "hospital",
+                "accompanyingStaffProfileId": ids["staff2"],
                 "recordedAt": iso(datetime.now(UTC)),
                 "clientId": str(uuid4()),
                 "deviceId": "dev-away-1",

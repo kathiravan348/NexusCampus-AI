@@ -15,14 +15,12 @@ from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.core.schemas import Contract
 from nexus.modules.m01.models import Campus, Institution
-from nexus.modules.m02.models import Person
-from nexus.modules.m13.models import Learner
-from nexus.modules.m14.models import current_guardians
 from nexus.modules.m15.models import ClassGroup
 from nexus.modules.m16.models import TimetableSlot
 from nexus.modules.m17.models import AttendanceSession
-from nexus.modules.m66.journey_models import TripJourneyCheckpoint, TripJourneyMark
-from nexus.modules.m66.models import Trip, TripConsent, TripLearner, TripRollCall, TripRollCallMark, TripVersion
+from nexus.modules.m66 import consents
+from nexus.modules.m66.journey_models import TripJourneyCheckpoint, TripJourneyClearance, TripJourneyMark
+from nexus.modules.m66.models import Trip, TripLearner, TripRollCall, TripRollCallMark, TripVersion
 from nexus.modules.m66.movement_models import TripMissingCase, TripMissingCaseAction, TripMovement
 
 EXCLUDED_MOVEMENTS = frozenset({"not_travelling", "handed_over", "hospital"})
@@ -73,53 +71,8 @@ async def _session_window(auth: Authorized, session: AttendanceSession) -> tuple
 
 
 async def _consented_learners(auth: Authorized, trip: Trip, candidates: set[str]) -> set[str]:
-    if not candidates:
-        return set()
-    db = auth.ctx.db
-    learner_people = (
-        await db.execute(
-            select(Learner.id, Person.id, Person.is_minor)
-            .join(Person, Person.id == Learner.person_id)
-            .where(Learner.id.in_(candidates), Person.retention_state == "active")
-        )
-    ).all()
-    if not learner_people:
-        return set()
-    person_by_learner = {lid: (pid, is_minor) for lid, pid, is_minor in learner_people}
-    minor_person_ids = [pid for _, pid, is_minor in learner_people if is_minor]
-    guardians_by_learner_person: dict[str, set[str]] = {}
-    if minor_person_ids:
-        g_rows = (
-            await db.execute(
-                select(current_guardians.c.learner_person_id, current_guardians.c.guardian_person_id).where(
-                    current_guardians.c.learner_person_id.in_(minor_person_ids)
-                )
-            )
-        ).all()
-        for lp, gp in g_rows:
-            guardians_by_learner_person.setdefault(lp, set()).add(gp)
-
-    consents = (
-        await db.scalars(
-            select(TripConsent)
-            .where(
-                TripConsent.trip_id == trip.id,
-                TripConsent.trip_version == trip.current_version,
-                TripConsent.learner_id.in_(person_by_learner),
-            )
-            .order_by(TripConsent.at, TripConsent.id)
-        )
-    ).all()
-    latest: dict[str, str] = {}
-    for row in consents:
-        pid, is_minor = person_by_learner[row.learner_id]
-        if is_minor:
-            if row.guardian_person_id not in guardians_by_learner_person.get(pid, set()):
-                continue
-        elif row.guardian_person_id != pid:
-            continue
-        latest[row.learner_id] = row.decision
-    return {lid for lid, dec in latest.items() if dec == "given"}
+    states = await consents.consent_states(auth, trip, candidates)
+    return {lid for lid, state in states.items() if state == "given"}
 
 
 async def _excluded_by_movement_or_missing(auth: Authorized, trip: Trip, candidates: set[str]) -> set[str]:
@@ -176,18 +129,15 @@ async def _confirmed_at_last_count(auth: Authorized, trip: Trip, candidates: set
     if not candidates:
         return set()
     db = auth.ctx.db
-    checkpoints = (
-        await db.scalars(
-            select(TripJourneyCheckpoint)
-            .where(
-                TripJourneyCheckpoint.trip_id == trip.id,
-                TripJourneyCheckpoint.trip_version == trip.current_version,
-            )
-            .order_by(TripJourneyCheckpoint.position, TripJourneyCheckpoint.id)
+    planned = await db.scalar(
+        select(TripJourneyCheckpoint.id)
+        .where(
+            TripJourneyCheckpoint.trip_id == trip.id,
+            TripJourneyCheckpoint.trip_version == trip.current_version,
         )
-    ).all()
-    if checkpoints:
-        cp_pos = {cp.id: i for i, cp in enumerate(checkpoints)}
+        .limit(1)
+    )
+    if planned is not None:
         marks = (
             await db.scalars(
                 select(TripJourneyMark)
@@ -195,23 +145,37 @@ async def _confirmed_at_last_count(auth: Authorized, trip: Trip, candidates: set
                     TripJourneyMark.trip_id == trip.id,
                     TripJourneyMark.trip_version == trip.current_version,
                     TripJourneyMark.person_kind == "learner",
-                    TripJourneyMark.checkpoint_id.in_(cp_pos),
+                    TripJourneyMark.person_ref_id.in_(candidates),
                 )
                 .order_by(TripJourneyMark.recorded_at, TripJourneyMark.id)
             )
         ).all()
-        if not marks:
-            return set()
-        # Latest mark per learner ordered by checkpoint position, then recorded_at, id.
-        latest_by_learner: dict[str, tuple[int, datetime, str, str]] = {}
-        for m in marks:
-            if m.person_ref_id not in candidates:
-                continue
-            key = (cp_pos[m.checkpoint_id], m.recorded_at, m.id)
-            prev = latest_by_learner.get(m.person_ref_id)
-            if prev is None or key > prev[:3]:
-                latest_by_learner[m.person_ref_id] = (*key, m.status)
-        return {lid for lid, entry in latest_by_learner.items() if entry[3] == "present"}
+        last_clearance = await db.scalar(
+            select(TripJourneyClearance)
+            .where(
+                TripJourneyClearance.trip_id == trip.id,
+                TripJourneyClearance.trip_version == trip.current_version,
+            )
+            .order_by(TripJourneyClearance.cleared_at.desc(), TripJourneyClearance.id.desc())
+            .limit(1)
+        )
+        # By time, not by place in the plan: overnight checks are stored after the return.
+        latest = {m.person_ref_id: m for m in marks}
+        at_last_count = {
+            m.person_ref_id: m.status
+            for m in marks
+            if last_clearance is not None and m.checkpoint_id == last_clearance.checkpoint_id
+        }
+        return {
+            lid
+            for lid, m in latest.items()
+            if m.status == "present"
+            and (
+                last_clearance is None
+                or at_last_count.get(lid) == "present"
+                or m.recorded_at >= last_clearance.cleared_at
+            )
+        }
 
     # Fallback for Stage 6 trips that have no NEX-831 checkpoints, using the latest M66 roll call.
     last_call = await db.scalar(
@@ -234,9 +198,7 @@ async def _confirmed_at_last_count(auth: Authorized, trip: Trip, candidates: set
     return present
 
 
-async def suggestions(
-    auth: Authorized, session: AttendanceSession, roster: set[str], page: PageQuery
-) -> Page[DayAway]:
+async def suggestions(auth: Authorized, session: AttendanceSession, roster: set[str], page: PageQuery) -> Page[DayAway]:
     db = auth.ctx.db
     ids: set[str] = set()
     if roster and await module_enabled(db, auth.ctx.tenant.tenant_id, "M66"):

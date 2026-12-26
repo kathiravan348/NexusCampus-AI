@@ -56,7 +56,7 @@ vi.mock("@nexus/services", () => ({
 vi.mock("../../app/RouteGuard", () => ({ useOnline: () => true }));
 vi.mock("./journeyPending", () => ({
   personKey: (cpId: string, kind: string, refId: string) => `${cpId}:${kind}:${refId}`,
-  usePendingJourneyWrites: () => [],
+  usePendingJourneyWrites: () => ({ marks: [], clearances: [], movements: [] }),
   withPendingJourney: (view: JourneyView) => ({
     view,
     waiting: new Set(["cp-night-1:learner:lrn-1"]),

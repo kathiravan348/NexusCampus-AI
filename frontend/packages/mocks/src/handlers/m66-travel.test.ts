@@ -172,4 +172,80 @@ describe("m66-travel MSW handlers", () => {
     expect(JSON.stringify(sheet)).toContain("+442079460000");
     expect(JSON.stringify(sheet)).not.toContain("Mia");
   });
+
+  it("needs a named vehicle, and keeps shared count points in time order", async () => {
+    const trip = mockDb.trips.find((t) => t.id === TRIP.rv.camp)!;
+    const tripVersion = trip.currentVersion;
+    const send = (path: string, key: string, body: object) =>
+      req(`/trips/${trip.id}${path}`, USER.rvHelen, { method: "POST", key, body });
+    const names = async () =>
+      (
+        (await (await req(`/trips/${trip.id}/journey`, USER.rvHelen)).json()) as {
+          checkpoints: { name: string }[];
+        }
+      ).checkpoints.map((c) => c.name);
+    const plan = {
+      tripVersion,
+      checkpoints: [
+        { kind: "departure", name: "Gate", place: "Campus", plannedAt: "2026-12-20T06:00:00Z" },
+        { kind: "return", name: "Back", place: "Campus", plannedAt: "2026-12-22T18:00:00Z" },
+      ],
+      helpers: [],
+    };
+    expect((await send("/journey/plan", "jp-1", plan)).status).toBe(200);
+    const gp = (await (
+      await send("/groups/plan", "gp-2", {
+        tripVersion,
+        buses: [
+          { label: "Coach 1", seats: 10, vehicleId: null },
+          { label: "Coach 2", seats: 10, vehicleId: null },
+        ],
+        groups: [{ busIndex: 0, label: "Group A", staffProfileId: trip.leaderStaffProfileId }],
+      })
+    ).json()) as { buses: { id: string }[] };
+    const [one, two] = gp.buses.map((b) => b.id);
+    const stop = (place: string, hour: string) => ({
+      kind: "rest",
+      place,
+      plannedAt: `2026-12-20T${hour}:00:00Z`,
+      minutes: 30,
+      createCheckpoint: true,
+    });
+
+    // A bus with neither a school vehicle nor a hire is not ready.
+    const before = (await (await req(`/trips/${trip.id}/travel`, USER.rvHelen)).json()) as {
+      allBusesReady: boolean;
+    };
+    expect(before.allBusesReady).toBe(false);
+
+    const vehicle = mockDb.vehicles.find((v) => v.tenantId === TENANT.riverside && v.active)!;
+    const small = await send(`/buses/${one}/travel`, "v-0", { tripVersion, vehicleId: "veh-none" });
+    expect(small.status).toBe(404);
+    const saved = (await (
+      await send(`/buses/${one}/travel`, "v-1", {
+        tripVersion,
+        vehicleId: vehicle.id,
+        stops: [stop("Plaza", "09"), stop("Lake", "12")],
+      })
+    ).json()) as { buses: { vehicleId: string | null }[] };
+    expect(saved.buses[0]?.vehicleId).toBe(vehicle.id);
+    await send(`/buses/${two}/travel`, "v-2", { tripVersion, stops: [stop("Plaza", "09")] });
+    expect(await names()).toEqual(["Gate", "Plaza", "Lake", "Back"]);
+
+    // Bus 1 drops both stops: the one bus 2 still uses stays, and a new plan keeps the link.
+    await send(`/buses/${one}/travel`, "v-3", { tripVersion, stops: [] });
+    expect(await names()).toEqual(["Gate", "Plaza", "Back"]);
+    const stopPoint = {
+      kind: "stop",
+      name: "Plaza",
+      place: "Plaza",
+      plannedAt: "2026-12-20T09:00:00Z",
+    };
+    const again = { ...plan, checkpoints: [plan.checkpoints[0], stopPoint, plan.checkpoints[1]] };
+    expect((await send("/journey/plan", "jp-2", again)).status).toBe(200);
+    const view = (await (await req(`/trips/${trip.id}/travel`, USER.rvHelen)).json()) as {
+      buses: { stops: { checkpointId: string | null }[] }[];
+    };
+    expect(view.buses[1]?.stops[0]?.checkpointId).not.toBeNull();
+  });
 });

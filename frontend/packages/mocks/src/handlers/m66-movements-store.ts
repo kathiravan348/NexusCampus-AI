@@ -126,6 +126,8 @@ export function verifyMockCollector(
   collectorKind: "guardian" | "authorised_person",
   collectorRefId: string,
   at: string,
+  /** A pickup right that has ended since is fine; a court or gate restriction is not. */
+  restrictionsOnly = false,
 ): void {
   const learner = ofTenant(mockDb.learners, tenantId).find((l) => l.id === learnerId);
   if (!learner)
@@ -139,7 +141,7 @@ export function verifyMockCollector(
         r.effectiveFrom <= day &&
         (r.effectiveTo === null || r.effectiveTo >= day),
     );
-    if (!rels.some((r) => r.pickupRight === "allowed")) {
+    if (!restrictionsOnly && !rels.some((r) => r.pickupRight === "allowed")) {
       throw new ApiFailure("invalid_request", [
         { path: "collectorRefId", message: "Invalid field" },
       ]);
@@ -168,8 +170,7 @@ export function verifyMockCollector(
     (p) =>
       p.id === collectorRefId &&
       p.learnerPersonId === learner.personId &&
-      p.validFrom <= day &&
-      (p.validTo === null || p.validTo >= day),
+      (restrictionsOnly || (p.validFrom <= day && (p.validTo === null || p.validTo >= day))),
   );
   if (!pickup)
     throw new ApiFailure("invalid_request", [{ path: "collectorRefId", message: "Invalid field" }]);
@@ -256,10 +257,11 @@ export function ensureMockMissingCase(
     (c) => c.tenantId === trip.tenantId && c.clientId === body.clientId,
   );
   if (byClient) return byClient;
-  const closedIds = new Set(
+  // An offline mark made before the case was closed belongs to that case, not to a new one.
+  const closedAt = new Map(
     ms.actions
       .filter((a) => a.kind === "closed_found" || a.kind === "closed_emergency")
-      .map((a) => a.caseId),
+      .map((a) => [a.caseId, Date.parse(a.at)]),
   );
   const existingOpen = ms.cases.find(
     (c) =>
@@ -267,7 +269,7 @@ export function ensureMockMissingCase(
       c.tripVersion === trip.currentVersion &&
       c.personKind === body.personKind &&
       c.personRefId === body.personRefId &&
-      !closedIds.has(c.id),
+      Date.parse(body.recordedAt) <= (closedAt.get(c.id) ?? Infinity),
   );
   if (existingOpen) return existingOpen;
 
@@ -366,8 +368,11 @@ export function buildMovementsView(
     return { learnerId: lid, isMinor: p?.isMinor ?? true };
   });
 
+  const canRecord =
+    canManage || (isStaff && allowedAt(viewer, RECORD, campus.institutionId, campus.id));
   const allowedCollectors: TripMovementsView["allowedCollectors"] = [];
-  for (const { learnerId } of learners) {
+  // Names of family collectors go only to a person who may record a handover.
+  for (const { learnerId } of canRecord ? learners : []) {
     const lr = ofTenant(mockDb.learners, trip.tenantId).find((l) => l.id === learnerId);
     if (!lr) continue;
     for (const rel of ofTenant(mockDb.guardianRelationships, trip.tenantId)) {
@@ -436,7 +441,7 @@ export function buildMovementsView(
     tripVersion: trip.currentVersion,
     tripStatus: trip.status,
     canManage,
-    canRecord: canManage || (isStaff && allowedAt(viewer, RECORD, campus.institutionId, campus.id)),
+    canRecord,
     isLeader: staffId !== undefined && staffId === trip.leaderStaffProfileId,
     missingAlertMinutes: ms.settings.get(trip.id) ?? DEFAULT_ALERT_MINUTES,
     steps: [...MISSING_STEPS],
