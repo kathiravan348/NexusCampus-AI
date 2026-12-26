@@ -134,7 +134,7 @@ export function ResultTable({
                         <button
                           type="button"
                           aria-label={t("m74.rows.open", { value: text })}
-                          className="min-h-11 min-w-11 text-end text-text-link underline"
+                          className="min-h-11 min-w-11 text-end text-brand-primary-text underline"
                           onClick={() =>
                             onOpen({
                               name: lineName(row),
