@@ -68,7 +68,7 @@ function rota(v: Viewer, d: IotDevice) {
       manage,
       people: mine ? people : [],
       scans: [],
-      recent: prev?.recent ?? [],
+      recent: (prev?.recent ?? []).map((item) => (mine ? item : { ...item, subject: null })),
     }),
   };
 }

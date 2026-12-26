@@ -69,6 +69,8 @@ async def _state(auth: Authorized, device: IotDevice) -> tuple[Rota, Duty | None
         grants = await load_grants(db, uid, datetime.now(ZoneInfo(scopes[0][1])).date())
         if all(grants.allows(readers.RIGHT, s) for s, _ in scopes):
             eligible[profile.id] = Choice(id=profile.id, name=allowed[profile.id].name)
+    if not manage and me not in eligible:
+        return None
     mine = last is not None and me == last.holder_id and me in eligible
     people = {
         entry.id: Choice(id=entry.id, name=allowed[entry.profile_id].name)
@@ -94,7 +96,7 @@ async def _state(auth: Authorized, device: IotDevice) -> tuple[Rota, Duty | None
                 action=r.action,
                 changed_at=r.changed_at,
                 day=r.day,
-                subject=people[r.link_id].name if r.link_id in people else None,
+                subject=people[r.link_id].name if mine and r.link_id in people else None,
             )
             for r in recent
         ],
