@@ -331,3 +331,18 @@ def test_map_claim_is_mounted_read_only_only_when_set() -> None:
             continue
         assert mounts[0]["mountPath"] == "/usr/share/nginx/maps" and mounts[0]["readOnly"] is True
         assert volumes[0]["persistentVolumeClaim"] == {"claimName": claim, "readOnly": True}
+
+
+def test_only_the_worker_reaches_the_camera_networks() -> None:
+    name = "campus-nexuscampus-worker-cameras"
+    for more in ((), ("--set", "db.enabled=false", "--set", "db.external.host=db.example")):
+        res = _run_helm("template", "campus", str(CHART), "--set", "cameraNetworks={192.168.10.0/24}", *more)
+        assert res.returncode == 0, res.stderr
+        docs = _load_k8s_docs(res.stdout)
+        (rule,) = [d for d in docs if d.get("kind") == "NetworkPolicy" and d["metadata"]["name"] == name]
+        assert rule["spec"]["podSelector"]["matchLabels"]["app.kubernetes.io/component"] == "worker"
+        assert rule["spec"]["egress"][0]["to"] == [{"ipBlock": {"cidr": "192.168.10.0/24"}}]
+        assert 'value: "[\\"192.168.10.0/24\\"]"' in res.stdout
+    plain = _run_helm("template", "campus", str(CHART))
+    assert plain.returncode == 0 and name not in plain.stdout
+    assert _run_helm("template", "campus", str(CHART), "--set", "cameraNetworks={everywhere}").returncode != 0

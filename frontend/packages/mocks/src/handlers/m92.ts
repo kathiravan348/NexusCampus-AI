@@ -2,12 +2,14 @@ import {
   CameraChangeInputSchema,
   CameraInputSchema,
   CameraPlacesSchema,
+  CameraProblemSchema,
   CameraRecorderChangeInputSchema,
   CameraRecorderInputSchema,
   CameraRecorderSchema,
   CameraSchema,
   pageSchema,
   type CameraInput,
+  type CameraProblem,
   type CameraRecorder,
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant, type Viewer } from "../context";
@@ -73,6 +75,20 @@ function checkPlace(viewer: Viewer, input: CameraInput, recorder: CameraRecorder
   if (!known) throw refused("placeId");
 }
 
+const UNCHECKED = {
+  health: null,
+  checkedAt: null,
+  clockOffsetSeconds: null,
+  reports: [] as CameraRecorder["reports"],
+};
+
+/** Switched off, or reached in another way: nothing found before is wrong any more. */
+function endProblems(now: string, which: (problem: CameraProblem) => boolean): void {
+  mockDb.cameraProblems = mockDb.cameraProblems.map((problem) =>
+    problem.endedAt === null && which(problem) ? { ...problem, endedAt: now } : problem,
+  );
+}
+
 export const m92Handlers = [
   get("/camera-recorders", ANY, (ctx) =>
     list(
@@ -88,6 +104,17 @@ export const m92Handlers = [
         (a, b) => a.recorderId.localeCompare(b.recorderId) || a.channel - b.channel,
       ),
       pageSchema(CameraSchema),
+    ),
+  ),
+  get("/camera-problems", ANY, (ctx) =>
+    list(
+      ctx,
+      here(ctx.viewer, mockDb.cameraProblems, READ, MANAGE).sort(
+        (a, b) =>
+          Number(a.endedAt !== null) - Number(b.endedAt !== null) ||
+          b.startedAt.localeCompare(a.startedAt),
+      ),
+      pageSchema(CameraProblemSchema),
     ),
   ),
   get("/camera-places", ANY, ({ viewer }) => {
@@ -126,6 +153,7 @@ export const m92Handlers = [
       tenantId: viewer.tenantId,
       institutionId: campus.institutionId,
       accessSaved: true,
+      ...UNCHECKED,
       active: true,
       createdAt: now,
     });
@@ -137,16 +165,23 @@ export const m92Handlers = [
       apply: () => mockDb.cameraRecorders.push(row),
     };
   }),
-  onlineWrite("patch", "/camera-recorders/:id", CHANGE, ({ viewer, id, input }) => {
+  onlineWrite("patch", "/camera-recorders/:id", CHANGE, ({ viewer, id, now, input }) => {
     const old = ownRow(here(viewer, mockDb.cameraRecorders, MANAGE), viewer, id);
     const { access, ...values } = input(CameraRecorderChangeInputSchema);
-    const row = { ...old, ...values, accessSaved: old.accessSaved || access !== null };
+    const again = access !== null || !values.active;
+    const row = {
+      ...old,
+      ...values,
+      ...(again && UNCHECKED),
+      accessSaved: old.accessSaved || access !== null,
+    };
     return {
       row,
       targetType: "cameraRecorder",
       fields: access === null ? ["name", "active"] : ["name", "active", "access"],
       apply: () => {
         mockDb.cameraRecorders = replaceRow(mockDb.cameraRecorders, row);
+        if (again) endProblems(now, (problem) => problem.recorderId === id);
       },
     };
   }),
@@ -180,7 +215,7 @@ export const m92Handlers = [
       apply: () => mockDb.cameras.push(row),
     };
   }),
-  onlineWrite("patch", "/cameras/:id", CHANGE, ({ viewer, id, input }) => {
+  onlineWrite("patch", "/cameras/:id", CHANGE, ({ viewer, id, now, input }) => {
     const old = ownRow(here(viewer, mockDb.cameras, MANAGE), viewer, id);
     const values = input(CameraChangeInputSchema);
     if (values.active && !old.active) mustBeFree(old.recorderId, old.channel);
@@ -191,6 +226,7 @@ export const m92Handlers = [
       fields: ["name", "active"],
       apply: () => {
         mockDb.cameras = replaceRow(mockDb.cameras, row);
+        if (!values.active) endProblems(now, (problem) => problem.cameraId === id);
       },
     };
   }),

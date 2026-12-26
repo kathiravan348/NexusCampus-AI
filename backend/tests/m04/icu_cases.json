@@ -2880,10 +2880,6 @@
     "valid": true
   },
   {
-    "text": "Address and sign-in are saved",
-    "valid": true
-  },
-  {
     "text": "Address line 1",
     "valid": true
   },
@@ -5481,6 +5477,14 @@
   },
   {
     "text": "Call the trip leader and campus emergency contact from the call list.",
+    "valid": true
+  },
+  {
+    "text": "Camera is covered, moved or too dark",
+    "valid": true
+  },
+  {
+    "text": "Camera is offline",
     "valid": true
   },
   {
@@ -10392,6 +10396,10 @@
     "valid": true
   },
   {
+    "text": "Earlier problems",
+    "valid": true
+  },
+  {
     "text": "Earlier versions",
     "valid": true
   },
@@ -15284,6 +15292,10 @@
     "valid": true
   },
   {
+    "text": "It answers. Last check: {time}",
+    "valid": true
+  },
+  {
     "text": "It can do only what you tick here, and you can tick only what you may do yourself.",
     "valid": true
   },
@@ -15321,6 +15333,10 @@
   },
   {
     "text": "It counts only usage whose whole period lies inside these days. Every activity needs a factor, and there can be one report for the same days.",
+    "valid": true
+  },
+  {
+    "text": "It does not answer. Last check: {time}",
     "valid": true
   },
   {
@@ -15365,6 +15381,10 @@
   },
   {
     "text": "It never started, so nothing it measured is lost.",
+    "valid": true
+  },
+  {
+    "text": "It refuses the sign-in. Last check: {time}",
     "valid": true
   },
   {
@@ -15453,6 +15473,14 @@
   },
   {
     "text": "Its certificate is withdrawn and it can no longer connect. What it recorded stays. This cannot be undone.",
+    "valid": true
+  },
+  {
+    "text": "Its clock is {minutes} min ahead",
+    "valid": true
+  },
+  {
+    "text": "Its clock is {minutes} min behind",
     "valid": true
   },
   {
@@ -19624,6 +19652,10 @@
     "valid": true
   },
   {
+    "text": "No known problems",
+    "valid": true
+  },
+  {
     "text": "No learner has a pack, exam or feedback yet.",
     "valid": true
   },
@@ -20600,6 +20632,10 @@
     "valid": true
   },
   {
+    "text": "Not checked yet. If this stays, ask the person who runs your NexusCampus server to allow the network of the recorders.",
+    "valid": true
+  },
+  {
     "text": "Not complete",
     "valid": true
   },
@@ -20901,6 +20937,10 @@
   },
   {
     "text": "Nothing open",
+    "valid": true
+  },
+  {
+    "text": "Nothing recorded for a day",
     "valid": true
   },
   {
@@ -23556,6 +23596,10 @@
     "valid": true
   },
   {
+    "text": "Problems now",
+    "valid": true
+  },
+  {
     "text": "Processing",
     "valid": true
   },
@@ -24857,6 +24901,18 @@
   },
   {
     "text": "Recorded {time}",
+    "valid": true
+  },
+  {
+    "text": "Recorder does not answer",
+    "valid": true
+  },
+  {
+    "text": "Recorder refuses the sign-in",
+    "valid": true
+  },
+  {
+    "text": "Recorder shows the wrong time",
     "valid": true
   },
   {
@@ -28552,6 +28608,10 @@
     "valid": true
   },
   {
+    "text": "Since {time}",
+    "valid": true
+  },
+  {
     "text": "Single choice",
     "valid": true
   },
@@ -31753,6 +31813,10 @@
   },
   {
     "text": "This record is unavailable.",
+    "valid": true
+  },
+  {
+    "text": "This recorder does not report: {list}",
     "valid": true
   },
   {
@@ -35260,6 +35324,10 @@
     "valid": true
   },
   {
+    "text": "cameras that are offline",
+    "valid": true
+  },
+  {
     "text": "celery",
     "valid": true
   },
@@ -35277,6 +35345,10 @@
   },
   {
     "text": "count",
+    "valid": true
+  },
+  {
+    "text": "covered cameras",
     "valid": true
   },
   {
@@ -35305,6 +35377,10 @@
   },
   {
     "text": "g",
+    "valid": true
+  },
+  {
+    "text": "gaps in recording",
     "valid": true
   },
   {
@@ -35373,6 +35449,10 @@
   },
   {
     "text": "incomplete",
+    "valid": true
+  },
+  {
+    "text": "its clock",
     "valid": true
   },
   {
@@ -39692,6 +39772,10 @@
     "valid": true
   },
   {
+    "text": "{time} से",
+    "valid": true
+  },
+  {
     "text": "{time} से उपयोग में नहीं",
     "valid": true
   },
@@ -39745,6 +39829,10 @@
   },
   {
     "text": "{time} மணிக்கு வெளியேற்றம் பதிவு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{time} முதல்",
     "valid": true
   },
   {
@@ -41712,6 +41800,10 @@
     "valid": true
   },
   {
+    "text": "अभी की समस्याएँ",
+    "valid": true
+  },
+  {
     "text": "अभी कुछ नहीं जोड़ा गया।",
     "valid": true
   },
@@ -42265,6 +42357,10 @@
   },
   {
     "text": "अभी जाँच नहीं हुई",
+    "valid": true
+  },
+  {
+    "text": "अभी जाँच नहीं हुई। ऐसा ही रहे तो अपना NexusCampus सर्वर चलाने वाले व्यक्ति से रिकॉर्डर के नेटवर्क की अनुमति देने को कहें।",
     "valid": true
   },
   {
@@ -45500,6 +45596,18 @@
     "valid": true
   },
   {
+    "text": "इसकी घड़ी",
+    "valid": true
+  },
+  {
+    "text": "इसकी घड़ी {minutes} मिनट आगे है",
+    "valid": true
+  },
+  {
+    "text": "इसकी घड़ी {minutes} मिनट पीछे है",
+    "valid": true
+  },
+  {
     "text": "इसकी जगह नया विवरण आ गया है।",
     "valid": true
   },
@@ -46425,6 +46533,10 @@
   },
   {
     "text": "एक टीम में केवल एक कप्तान हो सकता है",
+    "valid": true
+  },
+  {
+    "text": "एक दिन से कुछ रिकॉर्ड नहीं हुआ",
     "valid": true
   },
   {
@@ -49200,7 +49312,15 @@
     "valid": true
   },
   {
+    "text": "कैमरा ढका, हिला या बहुत अँधेरे में है",
+    "valid": true
+  },
+  {
     "text": "कैमरा देखे जाने का लॉग पढ़ना",
+    "valid": true
+  },
+  {
+    "text": "कैमरा बंद पड़ा है",
     "valid": true
   },
   {
@@ -49477,6 +49597,10 @@
   },
   {
     "text": "कोई जोखिम संकेत नहीं",
+    "valid": true
+  },
+  {
+    "text": "कोई ज्ञात समस्या नहीं",
     "valid": true
   },
   {
@@ -53500,6 +53624,10 @@
     "valid": true
   },
   {
+    "text": "ढके हुए कैमरे",
+    "valid": true
+  },
+  {
     "text": "ढाँचा: {name}",
     "valid": true
   },
@@ -55816,10 +55944,6 @@
     "valid": true
   },
   {
-    "text": "पता और साइन-इन सहेजे गए हैं",
-    "valid": true
-  },
-  {
     "text": "पता पंक्ति 1",
     "valid": true
   },
@@ -56645,6 +56769,10 @@
   },
   {
     "text": "पहले की प्रविष्टि का सुधार",
+    "valid": true
+  },
+  {
+    "text": "पहले की समस्याएँ",
     "valid": true
   },
   {
@@ -59912,6 +60040,10 @@
     "valid": true
   },
   {
+    "text": "बंद पड़े कैमरे",
+    "valid": true
+  },
+  {
     "text": "बंद पद बदला नहीं जा सकता। वर्तमान स्थिति देखने के लिए पृष्ठ ताज़ा करें।",
     "valid": true
   },
@@ -63116,6 +63248,14 @@
     "valid": true
   },
   {
+    "text": "यह जवाब देता है। पिछली जाँच: {time}",
+    "valid": true
+  },
+  {
+    "text": "यह जवाब नहीं देता। पिछली जाँच: {time}",
+    "valid": true
+  },
+  {
     "text": "यह जाँच स्वीकृत करें",
     "valid": true
   },
@@ -63460,6 +63600,10 @@
     "valid": true
   },
   {
+    "text": "यह रिकॉर्डर इनकी जानकारी नहीं देता: {list}",
+    "valid": true
+  },
+  {
     "text": "यह रिपोर्ट आज या उसके बाद तक की है, इसलिए इसके आख़िरी आँकड़े अभी बदल सकते हैं।",
     "valid": true
   },
@@ -63653,6 +63797,10 @@
   },
   {
     "text": "यह सहेजा नहीं जा सका। फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "यह साइन-इन स्वीकार नहीं करता। पिछली जाँच: {time}",
     "valid": true
   },
   {
@@ -64468,6 +64616,14 @@
     "valid": true
   },
   {
+    "text": "रिकॉर्डर का समय गलत है",
+    "valid": true
+  },
+  {
+    "text": "रिकॉर्डर जवाब नहीं देता",
+    "valid": true
+  },
+  {
     "text": "रिकॉर्डर जोड़ दिया गया।",
     "valid": true
   },
@@ -64484,7 +64640,15 @@
     "valid": true
   },
   {
+    "text": "रिकॉर्डर साइन-इन स्वीकार नहीं करता",
+    "valid": true
+  },
+  {
     "text": "रिकॉर्डिंग",
+    "valid": true
+  },
+  {
+    "text": "रिकॉर्डिंग में अंतराल",
     "valid": true
   },
   {
@@ -72920,6 +73084,10 @@
     "valid": true
   },
   {
+    "text": "அதன் கடிகாரம்",
+    "valid": true
+  },
+  {
     "text": "அதன் பதிப்பு எண்ணை மீண்டும் பயன்படுத்த முடியாது.",
     "valid": true
   },
@@ -75532,6 +75700,10 @@
     "valid": true
   },
   {
+    "text": "இணைப்பில்லாத கேமராக்கள்",
+    "valid": true
+  },
+  {
     "text": "இணைப்பில்லாதபோது ஏற்கெனவே ஏற்றிய தகவல்களைப் பார்க்கலாம்.",
     "valid": true
   },
@@ -75696,6 +75868,14 @@
     "valid": true
   },
   {
+    "text": "இதன் கடிகாரம் {minutes} நிமிடம் பின்னே உள்ளது",
+    "valid": true
+  },
+  {
+    "text": "இதன் கடிகாரம் {minutes} நிமிடம் முன்னே உள்ளது",
+    "valid": true
+  },
+  {
     "text": "இதன் பக்க உள்ளடக்கம் AI வரைந்தது; எழுதியபடியே வெளியிடப்படும். இப்போது வெளியிடவா?",
     "valid": true
   },
@@ -75792,6 +75972,10 @@
     "valid": true
   },
   {
+    "text": "இது உள்நுழைவை ஏற்கவில்லை. கடைசிச் சோதனை: {time}",
+    "valid": true
+  },
+  {
     "text": "இது என்ன செய்யலாம் ({count} குறிக்கப்பட்டன)",
     "valid": true
   },
@@ -75833,6 +76017,14 @@
   },
   {
     "text": "இது நீங்கள் இப்போது பயன்படுத்தும் சாதனம். நீங்கள் வெளியேற்றப்படுவீர்கள், அதன் தரவு நீக்கப்படும்.",
+    "valid": true
+  },
+  {
+    "text": "இது பதிலளிக்கவில்லை. கடைசிச் சோதனை: {time}",
+    "valid": true
+  },
+  {
+    "text": "இது பதிலளிக்கிறது. கடைசிச் சோதனை: {time}",
     "valid": true
   },
   {
@@ -77788,6 +77980,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பதிவுக் கருவி இவற்றைத் தெரிவிப்பதில்லை: {list}",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பதிவுக் கருவியில் இன்னும் கேமரா இல்லை",
     "valid": true
   },
@@ -78312,6 +78508,10 @@
     "valid": true
   },
   {
+    "text": "இன்னும் சோதிக்கப்படவில்லை. இப்படியே இருந்தால், உங்கள் NexusCampus சேவையகத்தை நடத்துபவரிடம் பதிவுக் கருவிகளின் நெட்வொர்க்கை அனுமதிக்கச் சொல்லுங்கள்.",
+    "valid": true
+  },
+  {
     "text": "இன்னும் தரமதிப்பீட்டு முறை இல்லை.",
     "valid": true
   },
@@ -78729,6 +78929,10 @@
   },
   {
     "text": "இப்போது: {result}",
+    "valid": true
+  },
+  {
+    "text": "இப்போதுள்ள சிக்கல்கள்",
     "valid": true
   },
   {
@@ -82053,6 +82257,10 @@
   },
   {
     "text": "ஒரு தொகுதியைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "ஒரு நாளாக எதுவும் பதிவாகவில்லை",
     "valid": true
   },
   {
@@ -85668,11 +85876,19 @@
     "valid": true
   },
   {
+    "text": "கேமரா இணைப்பில் இல்லை",
+    "valid": true
+  },
+  {
     "text": "கேமரா சேர்க்கப்பட்டது.",
     "valid": true
   },
   {
     "text": "கேமரா பார்வைப் பதிவைப் படித்தல்",
+    "valid": true
+  },
+  {
+    "text": "கேமரா மறைக்கப்பட்டுள்ளது, நகர்ந்துள்ளது அல்லது மிக இருட்டாக உள்ளது",
     "valid": true
   },
   {
@@ -90208,6 +90424,10 @@
     "valid": true
   },
   {
+    "text": "தெரிந்த சிக்கல்கள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "தெரு முகவரி",
     "valid": true
   },
@@ -94644,6 +94864,10 @@
     "valid": true
   },
   {
+    "text": "பதிவில் இடைவெளிகள்",
+    "valid": true
+  },
+  {
     "text": "பதிவில் உள்ள நபர்",
     "valid": true
   },
@@ -94796,7 +95020,19 @@
     "valid": true
   },
   {
+    "text": "பதிவுக் கருவி உள்நுழைவை ஏற்கவில்லை",
+    "valid": true
+  },
+  {
     "text": "பதிவுக் கருவி சேர்க்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "பதிவுக் கருவி தவறான நேரத்தைக் காட்டுகிறது",
+    "valid": true
+  },
+  {
+    "text": "பதிவுக் கருவி பதிலளிக்கவில்லை",
     "valid": true
   },
   {
@@ -98464,6 +98700,10 @@
     "valid": true
   },
   {
+    "text": "மறைக்கப்பட்ட கேமராக்கள்",
+    "valid": true
+  },
+  {
     "text": "மறைக்கப்பட்டது",
     "valid": true
   },
@@ -99400,10 +99640,6 @@
     "valid": true
   },
   {
-    "text": "முகவரியும் உள்நுழைவு விவரமும் சேமிக்கப்பட்டுள்ளன",
-    "valid": true
-  },
-  {
     "text": "முகவரியும் உள்நுழைவு விவரமும் பதிவுக் கருவியின் அமைப்புகளில் உள்ளன. பார்க்க மட்டும் முடியும் கணக்கைப் பயன்படுத்துங்கள்.",
     "valid": true
   },
@@ -100157,6 +100393,10 @@
   },
   {
     "text": "முந்தைய குறியீடு செயலிழக்கும்.",
+    "valid": true
+  },
+  {
+    "text": "முந்தைய சிக்கல்கள்",
     "valid": true
   },
   {

@@ -45675,10 +45675,6 @@
     "message": "Address and sign-in are missing",
     "description": "Shown on a recorder that nobody can reach yet."
   },
-  "m92.recorder.saved": {
-    "message": "Address and sign-in are saved",
-    "description": "Shown on a recorder whose address is saved."
-  },
   "m92.list.name": {
     "message": "Name",
     "description": "Field label: name of a recorder or camera."
@@ -45774,6 +45770,94 @@
   "m92.place.vehicle": {
     "message": "Bus or other vehicle",
     "description": "Kind of place of a camera."
+  },
+  "m92.health.ok": {
+    "message": "It answers. Last check: {time}",
+    "description": "State of a recorder that answers."
+  },
+  "m92.health.unreachable": {
+    "message": "It does not answer. Last check: {time}",
+    "description": "State of a recorder that does not answer."
+  },
+  "m92.health.signIn": {
+    "message": "It refuses the sign-in. Last check: {time}",
+    "description": "State of a recorder that refuses the saved user name or password."
+  },
+  "m92.health.notChecked": {
+    "message": "Not checked yet. If this stays, ask the person who runs your NexusCampus server to allow the network of the recorders.",
+    "description": "State of a recorder that was never checked."
+  },
+  "m92.health.ahead": {
+    "message": "Its clock is {minutes} min ahead",
+    "description": "Clock of a recorder is ahead."
+  },
+  "m92.health.behind": {
+    "message": "Its clock is {minutes} min behind",
+    "description": "Clock of a recorder is behind."
+  },
+  "m92.health.silent": {
+    "message": "This recorder does not report: {list}",
+    "description": "Lists what the recorder cannot tell."
+  },
+  "m92.health.report.clock": {
+    "message": "its clock",
+    "description": "Item in the list of what a recorder does not report."
+  },
+  "m92.health.report.signal": {
+    "message": "cameras that are offline",
+    "description": "Item in the list of what a recorder does not report."
+  },
+  "m92.health.report.picture": {
+    "message": "covered cameras",
+    "description": "Item in the list of what a recorder does not report."
+  },
+  "m92.health.report.recording": {
+    "message": "gaps in recording",
+    "description": "Item in the list of what a recorder does not report."
+  },
+  "m92.problem.now": {
+    "message": "Problems now",
+    "description": "Heading of the list of current camera problems."
+  },
+  "m92.problem.none": {
+    "message": "No known problems",
+    "description": "Shown when no camera problem is known."
+  },
+  "m92.problem.earlier": {
+    "message": "Earlier problems",
+    "description": "Heading of the list of ended camera problems."
+  },
+  "m92.problem.since": {
+    "message": "Since {time}",
+    "description": "Start of a problem that is not over."
+  },
+  "m92.problem.period": {
+    "message": "{from} to {to}",
+    "description": "Start and end of a problem that is over."
+  },
+  "m92.problem.recorderOffline": {
+    "message": "Recorder does not answer",
+    "description": "Kind of camera problem."
+  },
+  "m92.problem.signIn": {
+    "message": "Recorder refuses the sign-in",
+    "description": "Kind of camera problem."
+  },
+  "m92.problem.clock": {
+    "message": "Recorder shows the wrong time",
+    "description": "Kind of camera problem."
+  },
+  "m92.problem.offline": {
+    "message": "Camera is offline",
+    "description": "Kind of camera problem."
+  },
+  "m92.problem.covered": {
+    "message": "Camera is covered, moved or too dark",
+    "description": "Kind of camera problem."
+  },
+  "m92.problem.gap": {
+    "message": "Nothing recorded for a day",
+    "description": "Kind of camera problem."
   },
   "m82.nav.title": {
     "message": "Trust centre",

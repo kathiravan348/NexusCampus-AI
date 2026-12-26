@@ -19,6 +19,7 @@ from nexus.modules.m75.deliveries import deliver_all
 from nexus.modules.m79.jobs import watch_all
 from nexus.modules.m81.jobs import take_all
 from nexus.modules.m82.refresh import refresh
+from nexus.modules.m92.health import check_all
 from nexus.settings import Settings
 
 log = logging.getLogger("nexus.worker")
@@ -33,6 +34,7 @@ JOBS: tuple[tuple[str, float, Job], ...] = (
     ("campus servers", 60, watch_all),
     ("meter usage", 3600, take_all),
     ("weekly summaries", 1800, summarise_all),
+    ("recorder checks", 30, check_all),
     ("old visitor passes", 3600, visitors.sweep_all),
 )
 

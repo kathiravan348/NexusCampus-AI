@@ -47,6 +47,13 @@ export const CameraRecorderSchema = z.strictObject({
   protocol: z.enum(["onvif", "rtsp"]),
   /** The address and the sign-in are saved. They are never in an answer. */
   accessSaved: z.boolean(),
+  /** The last check (NEX-867, D348); null until there was one. */
+  health: z.enum(["ok", "unreachable", "sign_in_refused"]).nullable(),
+  checkedAt: UtcDateTimeSchema.nullable(),
+  /** Its clock minus ours. */
+  clockOffsetSeconds: z.int().nullable(),
+  /** What the recorder tells about. Anything else is unknown, never fine. */
+  reports: z.array(z.enum(["clock", "signal", "picture", "recording"])),
   active: z.boolean(),
   createdAt: UtcDateTimeSchema,
 });
@@ -70,6 +77,29 @@ export const CameraSchema = z
     { message: "placeId is set iff the place is a classroom or a vehicle", path: ["placeId"] },
   );
 export type Camera = z.infer<typeof CameraSchema>;
+
+/** Something that is or was wrong: with the recorder itself (`cameraId` null) or with one camera (NEX-867). */
+export const CameraProblemSchema = z
+  .strictObject({
+    id: IdSchema,
+    tenantId: IdSchema,
+    institutionId: IdSchema,
+    campusId: IdSchema,
+    recorderId: IdSchema,
+    cameraId: IdSchema.nullable(),
+    kind: z.enum(["offline", "sign_in", "clock", "covered", "gap"]),
+    startedAt: UtcDateTimeSchema,
+    endedAt: UtcDateTimeSchema.nullable(),
+  })
+  .refine(
+    (problem) =>
+      (problem.cameraId === null
+        ? ["offline", "sign_in", "clock"]
+        : ["offline", "covered", "gap"]
+      ).includes(problem.kind),
+    { message: "This kind belongs to a recorder or to a camera", path: ["kind"] },
+  );
+export type CameraProblem = z.infer<typeof CameraProblemSchema>;
 
 /** Names for the list and the choices of the forms, at the places of the person who asks. */
 export const CameraPlacesSchema = z.strictObject({

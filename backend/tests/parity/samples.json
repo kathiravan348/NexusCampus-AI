@@ -363197,6 +363197,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363212,6 +363221,10 @@
             "name": "South building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "unreachable",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": null,
+            "reports": [],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363227,6 +363240,10 @@
             "name": "School bus recorder",
             "protocol": "rtsp",
             "accessSaved": false,
+            "health": null,
+            "checkedAt": null,
+            "clockOffsetSeconds": null,
+            "reports": [],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363242,6 +363259,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z",
             "unexpectedField": 1
@@ -363257,6 +363283,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363272,6 +363307,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363287,6 +363331,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363301,6 +363354,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363316,6 +363378,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363331,6 +363402,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363345,6 +363425,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363360,6 +363449,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363375,6 +363473,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363389,6 +363496,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363404,6 +363520,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363419,6 +363544,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363433,6 +363567,15 @@
             "campusId": "cmp-rv-north",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363448,6 +363591,15 @@
             "name": null,
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363463,6 +363615,15 @@
             "name": 12345,
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363477,6 +363638,15 @@
             "campusId": "cmp-rv-north",
             "name": "North building recorder",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363492,6 +363662,15 @@
             "name": "North building recorder",
             "protocol": null,
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363507,6 +363686,15 @@
             "name": "North building recorder",
             "protocol": 12345,
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363521,6 +363709,15 @@
             "campusId": "cmp-rv-north",
             "name": "North building recorder",
             "protocol": "onvif",
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363536,6 +363733,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": null,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363551,6 +363757,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": "yes",
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363566,6 +363781,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
+            "active": true,
             "createdAt": "2026-12-01T09:00:00Z"
           },
           "valid": false,
@@ -363580,6 +363804,284 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": null,
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "health": 12345,
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "health": "ok",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "health": "ok",
+            "checkedAt": null,
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "health": "ok",
+            "checkedAt": 12345,
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": null,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": "12345",
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": "not-a-list",
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": null,
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363595,6 +364097,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": "yes",
             "createdAt": "2026-12-01T09:00:00Z"
           },
@@ -363610,6 +364121,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true
           },
           "valid": false,
@@ -363624,6 +364144,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": null
           },
@@ -363639,6 +364168,15 @@
             "name": "North building recorder",
             "protocol": "onvif",
             "accessSaved": false,
+            "health": "ok",
+            "checkedAt": "2026-12-26T06:30:00Z",
+            "clockOffsetSeconds": 240,
+            "reports": [
+              "clock",
+              "signal",
+              "picture",
+              "recording"
+            ],
             "active": true,
             "createdAt": 12345
           },
@@ -364251,6 +364789,438 @@
           },
           "valid": false,
           "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "CameraProblem",
+      "samples": [
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-clock",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "cameraId": null,
+            "kind": "clock",
+            "startedAt": "2026-12-25T18:00:00Z",
+            "endedAt": null
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-covered",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "cameraId": "cam-rv-corridor",
+            "kind": "covered",
+            "startedAt": "2026-12-24T11:20:00Z",
+            "endedAt": null
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null,
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": null,
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": 12345,
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": null,
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": 12345,
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": null,
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": 12345,
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": null,
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": 12345,
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": null,
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": 12345,
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": null,
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": 12345,
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": null,
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": 12345,
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cpr-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "recorderId": "crc-rv-south",
+            "cameraId": null,
+            "kind": "offline",
+            "startedAt": "2026-12-26T06:10:00Z",
+            "endedAt": null
+          },
+          "valid": true,
+          "shapeValid": true
         }
       ]
     },

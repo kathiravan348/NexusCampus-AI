@@ -220,3 +220,5 @@ NEX-864 — m28/numbers.py holds the figures a person chose for their own home (
 NEX-884 — m17/leave.py holds learner leave (ask, withdraw, decide, hint for the roll call; migration 0201). Mocks: m17Leave.ts, with the family rules in m17Family.ts. Campus: m17/LeaveDecisions.tsx (staff, attendance page), m17/LeaveList.tsx (shared) and m25/ChildLeave.tsx (family and learner home).
 
 NEX-866 — m92/ holds recorders and cameras (migration 0203). Contracts: cameras.ts. Mocks: m92.ts, fixtures/cameras.ts, stage10-access.ts. Campus: modules/m92 (CamerasPage.tsx, RecorderForms.tsx, CameraForms.tsx).
+
+NEX-867 — m92/probe.py asks one recorder (ONVIF, RTSP), m92/health.py is the job of the worker (migration 0204). Campus: modules/m92/Health.tsx.

@@ -61,5 +61,6 @@ export function stage7Fixtures() {
     // M92 cameras (Stage 10)
     cameraRecorders: F.CAMERA_RECORDERS,
     cameras: F.CAMERAS,
+    cameraProblems: F.CAMERA_PROBLEMS,
   };
 }

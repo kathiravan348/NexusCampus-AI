@@ -2,6 +2,7 @@
 
 import os
 from functools import lru_cache
+from ipaddress import IPv4Network
 from pathlib import Path
 from typing import Literal
 
@@ -108,6 +109,9 @@ class Settings(BaseSettings):
     #: Where the stores of this installation are, as its operator states it (M82, D289); empty = no residency report.
     #: JSON: `[{"kind": "database", "region": "in", "country": "IN", "encryptedAtRest": true}, …]`.
     residency_stores: list[ResidencyStore] = []
+    #: Where the recorders of the school are, e.g. `["192.168.10.0/24"]` (M92, D348). The worker contacts no recorder
+    #: outside these networks; empty = none at all.
+    camera_networks: list[IPv4Network] = []
     #: Nexus Control base URL for outbound PII-free health reports (NEX-114).
     control_url: str = "https://control.nexuscampus.example"
     #: Per-deployment bearer token issued by `nexus-control-agent-token`; empty = not paired.

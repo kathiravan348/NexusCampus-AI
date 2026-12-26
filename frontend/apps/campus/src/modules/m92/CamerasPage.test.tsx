@@ -16,7 +16,30 @@ describe("CamerasPage", () => {
     expect(within(list).getByRole("heading", { name: "Main gate" })).toBeVisible();
     expect(within(list).getByText("North Room 101")).toBeVisible();
     expect(within(list).getByText("Switched off")).toBeVisible();
-    expect(screen.getAllByText("Address and sign-in are missing")).toHaveLength(3);
+    expect(screen.getAllByText("Address and sign-in are missing")).toHaveLength(1);
+  });
+
+  it("shows how recorders are, what they do not tell, and problems now and earlier", async () => {
+    open();
+    const now = await screen.findByRole("list", { name: "Problems now" });
+    expect(within(now).getAllByRole("listitem")).toHaveLength(3);
+    expect(within(now).getByText("Recorder does not answer")).toBeVisible();
+    expect(within(now).getByText("Ground floor corridor · North building recorder")).toBeVisible();
+    expect(screen.getByText("Its clock is 4 min ahead")).toBeVisible();
+    expect(screen.getByText(/^It does not answer. Last check:/)).toBeVisible();
+    expect(screen.getByText("Nothing recorded for a day")).toBeInTheDocument();
+    // An unknown is never shown as fine: a silent recorder claims nothing about its cameras.
+    expect(screen.queryByText(/This recorder does not report/)).not.toBeInTheDocument();
+  });
+
+  it("names what a recorder does not report", async () => {
+    mockDb.cameraRecorders = mockDb.cameraRecorders.map((row) => ({ ...row, reports: ["clock"] }));
+    open();
+    expect(
+      await screen.findByText(
+        "This recorder does not report: cameras that are offline, covered cameras, gaps in recording",
+      ),
+    ).toBeVisible();
   });
 
   it("adds a recorder with an address on the school network only", async () => {
@@ -34,7 +57,7 @@ describe("CamerasPage", () => {
     fill(box, /^Address/, "192.168.10.20");
     fireEvent.click(save);
     expect(await screen.findByText("The recorder was added.")).toBeVisible();
-    expect(await screen.findByText("Address and sign-in are saved")).toBeVisible();
+    expect(await screen.findByText(/^Not checked yet/)).toBeVisible();
     expect(document.body.textContent).not.toContain("192.168.10.20");
   });
 

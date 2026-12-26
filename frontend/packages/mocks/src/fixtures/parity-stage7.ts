@@ -102,6 +102,7 @@ export const STAGE7_CONTRACTS: readonly (readonly [string, z.ZodType, readonly u
   // M92
   ["CameraRecorder", C.CameraRecorderSchema, F.CAMERA_RECORDERS],
   ["Camera", C.CameraSchema, F.CAMERAS],
+  ["CameraProblem", C.CameraProblemSchema, F.CAMERA_PROBLEMS],
   [
     "CameraPlaces",
     C.CameraPlacesSchema,

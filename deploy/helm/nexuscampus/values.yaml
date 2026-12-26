@@ -22,6 +22,10 @@ ai:
 # { kind: database, region: in, country: IN, encryptedAtRest: true }
 residencyStores: []
 
+# Networks with the recorders of the school, e.g. ["192.168.10.0/24"]; empty = no recorder is contacted (M92, D348).
+# Never name a network of the cluster itself.
+cameraNetworks: []
+
 # Optional pairing with Nexus Control (outbound HTTPS only; disabled when airGapped is true or url is empty).
 control:
   url: ""

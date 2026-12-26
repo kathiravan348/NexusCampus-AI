@@ -1,5 +1,6 @@
 import {
   CameraPlacesSchema,
+  CameraProblemSchema,
   CameraRecorderSchema,
   CameraSchema,
   pageSchema,
@@ -71,6 +72,21 @@ describe("M92 cameras", () => {
     for (const secret of [access.address, access.password]) expect(kept).not.toContain(secret);
     const open = { ...recorder, access: { ...access, address: "8.8.8.8" } };
     expect((await call("POST", "/camera-recorders", open)).status).toBe(422);
+  });
+
+  it("lists problems now first, and ends them when a person switches off", async () => {
+    const problems = async () =>
+      pageSchema(CameraProblemSchema).parse(await (await call("GET", "/camera-problems")).json())
+        .items;
+    const before = await problems();
+    expect(before.map((row) => row.endedAt === null)).toEqual([true, true, true, false]);
+    await call("PATCH", "/cameras/cam-rv-corridor", { name: "Corridor", active: false });
+    expect((await problems()).filter((row) => row.endedAt === null)).toHaveLength(2);
+    const south = `/camera-recorders/${CAMERA_RECORDER.rvSouth}`;
+    const changed = await call("PATCH", south, { name: "South", active: true, access });
+    expect(await changed.json()).toMatchObject({ health: null, checkedAt: null, reports: [] });
+    expect((await problems()).filter((row) => row.endedAt === null)).toHaveLength(1);
+    expect((await call("GET", "/camera-problems", undefined, "teacher")).status).toBe(403);
   });
 
   it("refuses private places, unknown rooms and a taken channel", async () => {

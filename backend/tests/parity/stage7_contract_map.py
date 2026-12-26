@@ -19,6 +19,7 @@ from nexus.modules.m92 import schemas as m92
 STAGE7_MODELS: dict[str, type[BaseModel]] = {
     "CameraRecorder": m92.RecorderOut,
     "Camera": m92.CameraOut,
+    "CameraProblem": m92.ProblemOut,
     "CameraPlaces": m92.PlacesOut,
     "GroupKpiValue": m73.KpiValueOut,
     "SharedCatalogueItem": m73.CatalogueItemOut,

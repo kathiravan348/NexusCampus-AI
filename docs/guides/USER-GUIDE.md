@@ -1238,6 +1238,8 @@ With the right to manage cameras:
 - **Add a camera:** open it on its recorder, give the name, the channel and the place. For a classroom choose the room, for a bus the vehicle. Rooms of the kind "Other" are not offered. Look at the picture on the recorder and tick that it shows no private place.
 - **Change camera:** change the name or switch the camera off. The place cannot be changed. If the camera moves, switch it off and add it again.
 
+**Problems now** lists what is wrong and since when: a recorder that does not answer, refuses the sign-in or shows the wrong time, and a camera that is offline, covered or has recorded nothing for a day. NexusCampus asks each recorder every 5 minutes. After 10 minutes the people who manage cameras get a notification. Below each recorder you see what it does not report; look at the recorder itself for that. If a recorder stays "Not checked yet", the person who runs your NexusCampus server has to allow the network of the recorders first.
+
 Cameras are never allowed in toilets, changing areas, sick rooms or counselling rooms.
 
 ## Smart campus
