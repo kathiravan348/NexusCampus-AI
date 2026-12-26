@@ -13,6 +13,9 @@
 | `Skeleton` | `@nexus/ui-core` | Reduced-motion-safe decorative loading placeholder | `Components/Skeleton` |
 | `Meter` | `@nexus/ui-core` | Labelled usage meter (`role="meter"`) with normal / warning / danger tones by threshold, unlimited and loading states, RTL fill | `Components/Meter` |
 | `SeriesChart` | `@nexus/ui-core` | One series as bars, line, pie (up to 6 parts) or one number; token colours, mirrored in RTL, `role="img"` with a text from the caller, who shows the numbers beside it | `Components/SeriesChart` |
+| `FigureCard` | `@nexus/ui-core` | One dashboard figure with its change in words, last update, incomplete-data warning, no-data and loading states (NEX-851) | `Components/FigureCard` |
+| `TrendCard` / `ComparisonCard` | `@nexus/ui-core` | `SeriesChart` line or bars in a card, with the numbers in a table below, last update and incomplete-data warning (NEX-851) | `Components/TrendCard`, `Components/ComparisonCard` |
+| `AttentionList` | `@nexus/ui-core` | What waits for the viewer: linked title, reason, count and urgency in words; says when nothing is waiting (NEX-851) | `Components/AttentionList` |
 | `Field` | `@nexus/ui-core` | Form wrapper pairing label, required indicator, description and `role="alert"` error | `Components/Field` |
 | `Input` | `@nexus/ui-core` | Single-line text/numeric input with logical leading/trailing slots and ARIA wiring | `Components/Input` |
 | `ColorField` | `@nexus/ui-core` | Colour token input combining live swatch, native colour picker and hex text field | `Components/ColorField` |

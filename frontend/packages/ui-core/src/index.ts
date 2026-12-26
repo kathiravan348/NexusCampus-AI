@@ -70,4 +70,23 @@ export {
   type SeriesChartProps,
 } from "./components/SeriesChart/SeriesChart";
 
+export {
+  FigureCard,
+  type FigureCardProps,
+  type FigureChange,
+  type FigureDirection,
+  type FigureTone,
+} from "./components/FigureCard/FigureCard";
+export { TrendCard, type TrendCardProps } from "./components/TrendCard/TrendCard";
+export {
+  ComparisonCard,
+  type ComparisonCardProps,
+} from "./components/ComparisonCard/ComparisonCard";
+export {
+  AttentionList,
+  type AttentionItem,
+  type AttentionListProps,
+  type AttentionUrgency,
+} from "./components/AttentionList/AttentionList";
+
 export { Paper, printPaper, type PaperFormat, type PaperProps } from "./Paper";
