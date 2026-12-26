@@ -28,6 +28,8 @@ class TripBus(Base):
         sa.CheckConstraint("(student_leader_learner_id IS NULL) = (student_leader_min_age IS NULL)", name="rule_4"),
         sa.CheckConstraint("student_leader_min_age IS NULL OR student_leader_min_age BETWEEN 1 AND 99", name="rule_5"),
         sa.CheckConstraint("NOT student_leader_active OR student_leader_learner_id IS NOT NULL", name="rule_6"),
+        sa.CheckConstraint(r"school_phone IS NULL OR school_phone ~ '^\+[1-9][0-9]{6,14}$'", name="rule_7"),
+        sa.CheckConstraint("NOT (is_hired AND vehicle_id IS NOT NULL)", name="rule_8"),
         sa.Index("ix_trip_buses_trip_ver", "tenant_id", "trip_id", "trip_version"),
     )
 
@@ -42,6 +44,8 @@ class TripBus(Base):
     student_leader_learner_id: Mapped[str | None] = mapped_column(sa.String(128))
     student_leader_min_age: Mapped[int | None] = mapped_column(sa.Integer())
     student_leader_active: Mapped[bool] = mapped_column(sa.Boolean(), server_default=sa.false())
+    is_hired: Mapped[bool] = mapped_column(sa.Boolean(), server_default=sa.false())
+    school_phone: Mapped[str | None] = mapped_column(sa.String(20))
 
 
 class TripGroup(Base):

@@ -26,6 +26,7 @@ from nexus.modules.m66.journey_group_schemas import (
 )
 from nexus.modules.m66.journey_leaders import bus_staff_ids, qualified_student
 from nexus.modules.m66.models import Trip, TripStaff
+from nexus.modules.m66.travel_models import TripBusDriver, TripBusPaper, TripBusStop, TripHiredBus
 
 __all__ = ["get_groups_view", "record_placement", "save_groups_plan", "set_student_leader"]
 
@@ -52,6 +53,24 @@ async def save_groups_plan(writer: Writer, trip_id: str, body: TripGroupsPlanIn)
         or trip.status in ("running", "completed", "cancelled")
         or await db.scalar(
             select(TripPlacement.id).where(TripPlacement.trip_id == tv[0], TripPlacement.trip_version == tv[1]).limit(1)
+        )
+        is not None
+        or await db.scalar(
+            select(TripBusStop.id).where(TripBusStop.trip_id == tv[0], TripBusStop.trip_version == tv[1]).limit(1)
+        )
+        is not None
+        or await db.scalar(
+            select(TripBusDriver.id)
+            .where(TripBusDriver.trip_id == tv[0], TripBusDriver.trip_version == tv[1])
+            .limit(1)
+        )
+        is not None
+        or await db.scalar(
+            select(TripHiredBus.id).where(TripHiredBus.trip_id == tv[0], TripHiredBus.trip_version == tv[1]).limit(1)
+        )
+        is not None
+        or await db.scalar(
+            select(TripBusPaper.id).where(TripBusPaper.trip_id == tv[0], TripBusPaper.trip_version == tv[1]).limit(1)
         )
         is not None
     ):

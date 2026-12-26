@@ -81,7 +81,10 @@ async def departure_cleared(auth: Authorized, trip: Trip) -> bool:
     departures = [cp for cp in all_cps if cp.kind == "departure"]
     if not departures:
         return False
-    from nexus.modules.m66 import movements
+    from nexus.modules.m66 import movements, travel_view
+
+    if not await travel_view.buses_ready_for_departure(auth, trip):
+        return False
 
     roster, cp_ids = await journey.participants(auth, trip), [cp.id for cp in departures]
     trip_movements = await movements.load_movements(auth, trip)

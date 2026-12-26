@@ -21,6 +21,7 @@ from nexus.modules.m66 import (
     movements,
     service,
     stays_view,
+    travel_view,
 )
 from nexus.modules.m66.journey_group_schemas import StudentBusListOut, TripGroupsViewOut
 from nexus.modules.m66.journey_schemas import JourneyExceptionsOut, JourneyViewOut
@@ -48,6 +49,7 @@ from nexus.modules.m66.schemas import (
     TripVersionOut,
 )
 from nexus.modules.m66.stay_schemas import TripStaysViewOut
+from nexus.modules.m66.travel_schemas import HiredDriverContactsOut, TripDriverSheetOut, TripTravelViewOut
 
 router = APIRouter(prefix="/api/v1", tags=["m66"])
 Read = Annotated[Authorized, Depends(require(service.READ, "M66"), scope="function")]
@@ -205,6 +207,25 @@ async def trip_stays(auth: Read, row_id: str) -> TripStaysViewOut:
 @router.get("/trips/{row_id}/movements")
 async def trip_movements(auth: Read, row_id: str) -> TripMovementsViewOut:
     return await movements.get_movements_view(auth, row_id)
+
+
+@router.get("/trips/{row_id}/travel")
+async def trip_travel(auth: Read, row_id: str) -> TripTravelViewOut:
+    return await travel_view.get_travel_view(auth, row_id)
+
+
+@router.get("/trips/{row_id}/travel/hired-contacts")
+async def trip_hired_contacts(
+    auth: Read, row_id: str, request: Request, response: Response
+) -> HiredDriverContactsOut:
+    result = await travel_view.get_hired_contacts(auth, row_id, request.app.state.field_cipher)
+    response.headers["Cache-Control"] = "no-store"
+    return result
+
+
+@router.get("/trips/{row_id}/buses/{bus_id}/driver-sheet")
+async def trip_driver_sheet(auth: Read, row_id: str, bus_id: str) -> TripDriverSheetOut:
+    return await travel_view.get_driver_sheet(auth, row_id, bus_id)
 
 
 @router.get("/trips/{row_id}/buses/{bus_id}/student-leader-list")

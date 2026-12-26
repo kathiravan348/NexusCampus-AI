@@ -9,7 +9,7 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m47.service import conflict, forbidden, not_found
 from nexus.modules.m56.writes import Writer
-from nexus.modules.m66 import journey, journey_checks, journey_groups, missing, movements, stays_view
+from nexus.modules.m66 import journey, journey_checks, journey_groups, missing, movements, stays_view, travel_view
 from nexus.modules.m66.group_models import TripStudentLeaderMark
 from nexus.modules.m66.journey_models import (
     STAY_KINDS,
@@ -185,6 +185,8 @@ async def record_mark(writer: Writer, body: JourneyMarkIn) -> tuple[JourneyViewO
     if cp.trip_version != trip.current_version:
         raise conflict()
     await stays_view.require_night_check_actor(auth, trip, resource, cp, writer.staff_id)
+    if cp.kind == "departure" and not await travel_view.buses_ready_for_departure(auth, trip):
+        raise conflict()
 
     full_roster = await journey.participants(auth, trip)
     all_cps = list(
@@ -278,6 +280,8 @@ async def record_clearance(
     if cp.trip_version != trip.current_version:
         raise conflict()
     await stays_view.require_night_check_actor(auth, trip, resource, cp, writer.staff_id)
+    if cp.kind == "departure" and not await travel_view.buses_ready_for_departure(auth, trip):
+        raise conflict()
 
     if body.excepted_people and writer.staff_id != trip.leader_staff_profile_id:
         raise forbidden()

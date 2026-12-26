@@ -35875,6 +35875,230 @@
     "message": "If not found within the set time, confirm and start the campus emergency.",
     "description": "Institution missing-learner step 4 (M66)"
   },
+  "m66.travel.heading": {
+    "message": "Long journeys and hired buses",
+    "description": "Section heading for planned rest stops, driving rules and hired bus papers (M66)"
+  },
+  "m66.travel.busesReady": {
+    "message": "All buses checked",
+    "description": "Badge shown when every bus has valid vehicle/hired papers for the return date (M66)"
+  },
+  "m66.travel.busesBlocked": {
+    "message": "Bus checks incomplete",
+    "description": "Badge shown when a bus cannot pass departure because papers or fitness are missing or expired (M66)"
+  },
+  "m66.travel.setRule": {
+    "message": "Set driving rule",
+    "description": "Button to enter the institution's verified driving-hours rule (M66)"
+  },
+  "m66.travel.editRule": {
+    "message": "Update driving rule",
+    "description": "Button to update the institution's verified driving-hours rule (M66)"
+  },
+  "m66.travel.ruleDialogTitle": {
+    "message": "Verified driving-hours rule",
+    "description": "Dialog title for setting institution driving limits and source (M66)"
+  },
+  "m66.travel.maxDriveLabel": {
+    "message": "Longest drive without a break (minutes)",
+    "description": "Input label for maximum continuous driving minutes (M66)"
+  },
+  "m66.travel.minBreakLabel": {
+    "message": "Shortest break (minutes)",
+    "description": "Input label for minimum break duration in minutes (M66)"
+  },
+  "m66.travel.maxDailyLabel": {
+    "message": "Longest drive in a day (minutes)",
+    "description": "Input label for maximum daily driving minutes (M66)"
+  },
+  "m66.travel.sourceLabel": {
+    "message": "Rule source",
+    "description": "Input label for the authoritative source of the local driving rule (M66)"
+  },
+  "m66.travel.ruleInvalid": {
+    "message": "Enter valid minutes and the authoritative source for the rule.",
+    "description": "Validation error for the driving rule form (M66)"
+  },
+  "m66.travel.ruleSaved": {
+    "message": "Driving rule saved.",
+    "description": "Notice shown after saving the institution's verified driving rule (M66)"
+  },
+  "m66.travel.noRuleNotice": {
+    "message": "No verified driving-hours rule is entered for this institution. Driving periods are not checked against a rule.",
+    "description": "Notice shown when no verified driving rule exists — never calls driving allowed or safe (M66)"
+  },
+  "m66.travel.ruleSummary": {
+    "message": "Rule: max {drive} min stretch · min {brk} min break · max {daily} min per day",
+    "description": "Summary of the verified institution driving rule (M66)"
+  },
+  "m66.travel.ruleSource": {
+    "message": "Source: {source} (verified by {staff})",
+    "description": "Shows the authoritative source and verifier of the driving rule (M66)"
+  },
+  "m66.travel.breachesLabel": {
+    "message": "Driving-rule breaches",
+    "description": "Accessible label for the list of driving-rule breaches (M66)"
+  },
+  "m66.travel.breach.stretchTooLong": {
+    "message": "{bus} ({driver}): {actual} min drive exceeds {limit} min limit ({source}).",
+    "description": "Driving breach message when a continuous stretch exceeds the verified rule (M66)"
+  },
+  "m66.travel.breach.breakTooShort": {
+    "message": "{bus} ({driver}): {actual} min break is below {limit} min minimum ({source}).",
+    "description": "Driving breach message when a break is shorter than the verified rule (M66)"
+  },
+  "m66.travel.breach.dailyLimitExceeded": {
+    "message": "{bus} ({driver}): {actual} min daily drive exceeds {limit} min limit ({source}).",
+    "description": "Driving breach message when total daily driving exceeds the verified rule (M66)"
+  },
+  "m66.travel.noBuses": {
+    "message": "Set up trip buses first to plan rest stops or hired bus papers.",
+    "description": "Empty state when no trip buses exist yet (M66)"
+  },
+  "m66.travel.busesLabel": {
+    "message": "Trip bus travel readiness",
+    "description": "Accessible label for the list of trip buses in the long-journey section (M66)"
+  },
+  "m66.travel.hiredBadge": {
+    "message": "Hired bus",
+    "description": "Badge marking a hired external bus (M66)"
+  },
+  "m66.travel.readyBadge": {
+    "message": "Ready for departure",
+    "description": "Badge indicating a bus's vehicle papers or fitness pass departure checks (M66)"
+  },
+  "m66.travel.blockedBadge": {
+    "message": "Departure blocked",
+    "description": "Badge indicating a bus cannot depart until papers or fitness are valid (M66)"
+  },
+  "m66.travel.recordHired": {
+    "message": "Record hired bus",
+    "description": "Button opening the hired bus vehicle, contact and papers dialog (M66)"
+  },
+  "m66.travel.editHired": {
+    "message": "Update hired bus",
+    "description": "Button to update a hired bus's details and papers (M66)"
+  },
+  "m66.travel.hiredDialogTitle": {
+    "message": "Hired bus details · {bus}",
+    "description": "Dialog title for recording hired bus details and papers (M66)"
+  },
+  "m66.travel.companyLabel": {
+    "message": "Bus company",
+    "description": "Input label for the hired bus company name (M66)"
+  },
+  "m66.travel.plateLabel": {
+    "message": "Vehicle plate",
+    "description": "Input label for the hired bus registration plate (M66)"
+  },
+  "m66.travel.seatsLabel": {
+    "message": "Seats",
+    "description": "Input label for hired bus seat count (M66)"
+  },
+  "m66.travel.schoolPhoneLabel": {
+    "message": "School contact phone (for driver sheet)",
+    "description": "Input label for the school's emergency/office phone printed on the driver sheet (M66)"
+  },
+  "m66.travel.driverNameLabel": {
+    "message": "Driver name (sealed)",
+    "description": "Input label for hired driver name stored encrypted (M66)"
+  },
+  "m66.travel.driverPhoneLabel": {
+    "message": "Driver phone (sealed)",
+    "description": "Input label for hired driver phone stored encrypted (M66)"
+  },
+  "m66.travel.papersHeading": {
+    "message": "Vehicle and driver papers (all five valid until return)",
+    "description": "Subheading for the five mandatory hired bus papers (M66)"
+  },
+  "m66.travel.paper.registration": {
+    "message": "Registration",
+    "description": "Hired bus paper kind: vehicle registration (M66)"
+  },
+  "m66.travel.paper.insurance": {
+    "message": "Insurance",
+    "description": "Hired bus paper kind: insurance certificate (M66)"
+  },
+  "m66.travel.paper.permit": {
+    "message": "Permit",
+    "description": "Hired bus paper kind: route or tourist permit (M66)"
+  },
+  "m66.travel.paper.fitness": {
+    "message": "Fitness certificate",
+    "description": "Hired bus paper kind: vehicle fitness certificate (M66)"
+  },
+  "m66.travel.paper.driverLicence": {
+    "message": "Driver licence",
+    "description": "Hired bus paper kind: driver's commercial licence (M66)"
+  },
+  "m66.travel.last4Label": {
+    "message": "Last 4 characters",
+    "description": "Input label for the last 4 characters of a paper number (M66)"
+  },
+  "m66.travel.validUntilLabel": {
+    "message": "Valid until",
+    "description": "Input label for the expiry date of a bus paper (M66)"
+  },
+  "m66.travel.hiredInvalid": {
+    "message": "Enter company, plate, seats, driver name and phone.",
+    "description": "Validation error for the hired bus dialog (M66)"
+  },
+  "m66.travel.hiredSaved": {
+    "message": "Hired bus details saved.",
+    "description": "Notice shown after saving hired bus details and papers (M66)"
+  },
+  "m66.travel.showContacts": {
+    "message": "Show driver contacts",
+    "description": "Button to trigger an audited online read of sealed hired driver contacts (M66)"
+  },
+  "m66.travel.hideContacts": {
+    "message": "Hide driver contacts",
+    "description": "Button to hide unsealed hired driver contacts from the screen (M66)"
+  },
+  "m66.travel.driverContactLine": {
+    "message": "Driver: {name} · {phone}",
+    "description": "Displays the unsealed hired driver name and phone to trip staff (M66)"
+  },
+  "m66.travel.papersIncomplete": {
+    "message": "Departure blocked: {missing} missing, {expired} expired before return.",
+    "description": "Summary of missing or expired hired bus papers blocking departure (M66)"
+  },
+  "m66.travel.stopKind.rest": {
+    "message": "Rest stop",
+    "description": "Planned travel stop kind: rest stop (M66)"
+  },
+  "m66.travel.stopKind.meal": {
+    "message": "Meal stop",
+    "description": "Planned travel stop kind: meal stop (M66)"
+  },
+  "m66.travel.stopKind.driverChange": {
+    "message": "Driver change",
+    "description": "Planned travel stop kind: relief driver change stop (M66)"
+  },
+  "m66.travel.driverSheetButton": {
+    "message": "Driver sheet",
+    "description": "Button opening the learner-free printable driver sheet (M66)"
+  },
+  "m66.travel.driverSheetTitle": {
+    "message": "Driver route sheet",
+    "description": "Modal title for the learner-free driver sheet (M66)"
+  },
+  "m66.travel.driverSheetHint": {
+    "message": "This sheet contains stops, times and the school phone number only. No learner, staff or family data is included.",
+    "description": "Privacy note on the hired driver sheet (M66)"
+  },
+  "m66.travel.driverSheetSchool": {
+    "message": "{school} · {phone}",
+    "description": "School name and phone shown on the driver sheet (M66)"
+  },
+  "m66.travel.noStops": {
+    "message": "No planned stops on this bus yet.",
+    "description": "Empty state in the driver sheet when no stops are planned (M66)"
+  },
+  "m66.travel.printDriverSheet": {
+    "message": "Print driver sheet",
+    "description": "Button to print the learner-free driver sheet (M66)"
+  },
   "m67.permission.placementRead": {
     "message": "View placements",
     "description": "Permission description: View recruiters, drives and offers."

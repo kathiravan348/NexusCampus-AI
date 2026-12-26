@@ -296397,6 +296397,3560 @@
       ]
     },
     {
+      "contract": "TripTravelView",
+      "samples": [
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false,
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": null,
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": 12345,
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": null,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": "12345",
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": null,
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": 12345,
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": null,
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": 12345,
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": null,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": "yes",
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": null,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": "yes",
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": null,
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": [],
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": null,
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": 12345,
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": null,
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": "not-a-list",
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": null,
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": "not-a-list",
+            "allBusesReady": false
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "returnDate": "2026-12-22",
+            "timeZone": "UTC",
+            "canManage": true,
+            "canEditRule": true,
+            "drivingRule": {
+              "institutionId": "inst-1",
+              "maxDriveMinutes": 240,
+              "minBreakMinutes": 45,
+              "maxDailyDriveMinutes": 540,
+              "source": "Regional Transport Act s.14",
+              "verifiedByStaffProfileId": "rp-1",
+              "verifiedByName": "Alex Morgan",
+              "verifiedAt": "2026-12-10T09:00:00Z"
+            },
+            "ruleStatus": "within_rule",
+            "breaches": [],
+            "buses": [
+              {
+                "busId": "trip-bus-1",
+                "label": "Coach 1",
+                "seats": 40,
+                "isHired": true,
+                "vehicleId": null,
+                "ownVehiclePlate": null,
+                "ownFitnessExpiresOn": null,
+                "ownFitnessValid": null,
+                "schoolPhone": "+442079460000",
+                "stops": [
+                  {
+                    "id": "trip-bus-stop-1",
+                    "position": 0,
+                    "kind": "rest",
+                    "place": "Highway Plaza",
+                    "plannedAt": "2026-12-20T09:00:00Z",
+                    "minutes": 30,
+                    "checkpointId": null
+                  }
+                ],
+                "drivers": [
+                  {
+                    "id": "trip-bus-driver-1",
+                    "position": 0,
+                    "role": "primary",
+                    "staffProfileId": null,
+                    "driverName": null,
+                    "startsAt": "2026-12-20T06:00:00Z",
+                    "endsAt": "2026-12-20T09:00:00Z"
+                  }
+                ],
+                "hired": {
+                  "company": "Premier Coaches",
+                  "plate": "KA01AB1234",
+                  "seats": 40,
+                  "hasDriverContact": true,
+                  "papers": [
+                    {
+                      "kind": "registration",
+                      "last4": "AB12",
+                      "validUntil": "2026-12-31",
+                      "validForReturn": true,
+                      "checkedByName": "Alex Morgan",
+                      "checkedAt": "2026-12-10T09:00:00Z"
+                    }
+                  ],
+                  "missingPapers": [
+                    "insurance",
+                    "permit",
+                    "fitness",
+                    "driver_licence"
+                  ],
+                  "expiredPapers": [],
+                  "readyForDeparture": false
+                },
+                "readyForDeparture": false
+              }
+            ],
+            "allBusesReady": "yes"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "HiredDriverContacts",
+      "samples": [
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "items": [
+              {
+                "busId": "trip-bus-1",
+                "busLabel": "Coach 1",
+                "company": "Premier Coaches",
+                "plate": "KA01AB1234",
+                "driverName": "Ramesh Driver",
+                "driverPhone": "+919876543210"
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "items": [
+              {
+                "busId": "trip-bus-1",
+                "busLabel": "Coach 1",
+                "company": "Premier Coaches",
+                "plate": "KA01AB1234",
+                "driverName": "Ramesh Driver",
+                "driverPhone": "+919876543210"
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripVersion": 1,
+            "items": [
+              {
+                "busId": "trip-bus-1",
+                "busLabel": "Coach 1",
+                "company": "Premier Coaches",
+                "plate": "KA01AB1234",
+                "driverName": "Ramesh Driver",
+                "driverPhone": "+919876543210"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": null,
+            "tripVersion": 1,
+            "items": [
+              {
+                "busId": "trip-bus-1",
+                "busLabel": "Coach 1",
+                "company": "Premier Coaches",
+                "plate": "KA01AB1234",
+                "driverName": "Ramesh Driver",
+                "driverPhone": "+919876543210"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": 12345,
+            "tripVersion": 1,
+            "items": [
+              {
+                "busId": "trip-bus-1",
+                "busLabel": "Coach 1",
+                "company": "Premier Coaches",
+                "plate": "KA01AB1234",
+                "driverName": "Ramesh Driver",
+                "driverPhone": "+919876543210"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "items": [
+              {
+                "busId": "trip-bus-1",
+                "busLabel": "Coach 1",
+                "company": "Premier Coaches",
+                "plate": "KA01AB1234",
+                "driverName": "Ramesh Driver",
+                "driverPhone": "+919876543210"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": null,
+            "items": [
+              {
+                "busId": "trip-bus-1",
+                "busLabel": "Coach 1",
+                "company": "Premier Coaches",
+                "plate": "KA01AB1234",
+                "driverName": "Ramesh Driver",
+                "driverPhone": "+919876543210"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": "12345",
+            "items": [
+              {
+                "busId": "trip-bus-1",
+                "busLabel": "Coach 1",
+                "company": "Premier Coaches",
+                "plate": "KA01AB1234",
+                "driverName": "Ramesh Driver",
+                "driverPhone": "+919876543210"
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "items": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripId": "trip-sample",
+            "tripVersion": 1,
+            "items": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "TripDriverSheet",
+      "samples": [
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": null,
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": 12345,
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": null,
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": 12345,
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": null,
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": 12345,
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": null,
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": 12345,
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": null,
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": 12345,
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": null,
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": 12345,
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": null,
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": 12345,
+            "schoolPhone": "+442079460000",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": null,
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": 12345,
+            "stops": [
+              {
+                "kind": "rest",
+                "place": "Highway Plaza",
+                "plannedAt": "2026-12-20T09:00:00Z",
+                "minutes": 30
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tripTitle": "Science camp",
+            "busLabel": "Coach 1",
+            "destination": "Hill Station",
+            "departsAt": "2026-12-20T06:00:00Z",
+            "returnsAt": "2026-12-22T18:00:00Z",
+            "timeZone": "UTC",
+            "schoolName": "Riverside School",
+            "schoolPhone": "+442079460000",
+            "stops": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "TripMovementsView",
       "samples": [
         {

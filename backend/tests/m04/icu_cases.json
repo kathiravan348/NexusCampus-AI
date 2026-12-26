@@ -3016,6 +3016,10 @@
     "valid": true
   },
   {
+    "text": "All buses checked",
+    "valid": true
+  },
+  {
     "text": "All campaigns",
     "valid": true
   },
@@ -5073,6 +5077,14 @@
   },
   {
     "text": "Bus boarding",
+    "valid": true
+  },
+  {
+    "text": "Bus checks incomplete",
+    "valid": true
+  },
+  {
+    "text": "Bus company",
     "valid": true
   },
   {
@@ -8972,6 +8984,14 @@
     "valid": true
   },
   {
+    "text": "Departure blocked",
+    "valid": true
+  },
+  {
+    "text": "Departure blocked: {missing} missing, {expired} expired before return.",
+    "valid": true
+  },
+  {
     "text": "Departure clearance saved offline to sync later.",
     "valid": true
   },
@@ -9580,7 +9600,35 @@
     "valid": true
   },
   {
+    "text": "Driver change",
+    "valid": true
+  },
+  {
+    "text": "Driver licence",
+    "valid": true
+  },
+  {
+    "text": "Driver name (sealed)",
+    "valid": true
+  },
+  {
+    "text": "Driver phone (sealed)",
+    "valid": true
+  },
+  {
+    "text": "Driver route sheet",
+    "valid": true
+  },
+  {
+    "text": "Driver sheet",
+    "valid": true
+  },
+  {
     "text": "Driver: {name}",
+    "valid": true
+  },
+  {
+    "text": "Driver: {name} · {phone}",
     "valid": true
   },
   {
@@ -9589,6 +9637,14 @@
   },
   {
     "text": "Driving licence",
+    "valid": true
+  },
+  {
+    "text": "Driving rule saved.",
+    "valid": true
+  },
+  {
+    "text": "Driving-rule breaches",
     "valid": true
   },
   {
@@ -11196,6 +11252,10 @@
     "valid": true
   },
   {
+    "text": "Enter company, plate, seats, driver name and phone.",
+    "valid": true
+  },
+  {
     "text": "Enter conditions of 1 to 1,000 characters.",
     "valid": true
   },
@@ -11417,6 +11477,10 @@
   },
   {
     "text": "Enter usage",
+    "valid": true
+  },
+  {
+    "text": "Enter valid minutes and the authoritative source for the rule.",
     "valid": true
   },
   {
@@ -12385,6 +12449,10 @@
   },
   {
     "text": "Fitness",
+    "valid": true
+  },
+  {
+    "text": "Fitness certificate",
     "valid": true
   },
   {
@@ -13412,6 +13480,10 @@
     "valid": true
   },
   {
+    "text": "Hide driver contacts",
+    "valid": true
+  },
+  {
     "text": "Hide ended reason",
     "valid": true
   },
@@ -13541,6 +13613,18 @@
   },
   {
     "text": "Hired",
+    "valid": true
+  },
+  {
+    "text": "Hired bus",
+    "valid": true
+  },
+  {
+    "text": "Hired bus details saved.",
+    "valid": true
+  },
+  {
+    "text": "Hired bus details · {bus}",
     "valid": true
   },
   {
@@ -14113,6 +14197,10 @@
   },
   {
     "text": "Instructor",
+    "valid": true
+  },
+  {
+    "text": "Insurance",
     "valid": true
   },
   {
@@ -15688,7 +15776,19 @@
     "valid": true
   },
   {
+    "text": "Long journeys and hired buses",
+    "valid": true
+  },
+  {
     "text": "Long text",
+    "valid": true
+  },
+  {
+    "text": "Longest drive in a day (minutes)",
+    "valid": true
+  },
+  {
+    "text": "Longest drive without a break (minutes)",
     "valid": true
   },
   {
@@ -16541,6 +16641,10 @@
   },
   {
     "text": "Meal services",
+    "valid": true
+  },
+  {
+    "text": "Meal stop",
     "valid": true
   },
   {
@@ -18816,6 +18920,10 @@
     "valid": true
   },
   {
+    "text": "No planned stops on this bus yet.",
+    "valid": true
+  },
+  {
     "text": "No plans or reports yet.",
     "valid": true
   },
@@ -19313,6 +19421,10 @@
   },
   {
     "text": "No vendors listed yet.",
+    "valid": true
+  },
+  {
+    "text": "No verified driving-hours rule is entered for this institution. Driving periods are not checked against a rule.",
     "valid": true
   },
   {
@@ -21416,6 +21528,10 @@
     "valid": true
   },
   {
+    "text": "Permit",
+    "valid": true
+  },
+  {
     "text": "Person",
     "valid": true
   },
@@ -22073,6 +22189,10 @@
   },
   {
     "text": "Print dialog closed.",
+    "valid": true
+  },
+  {
+    "text": "Print driver sheet",
     "valid": true
   },
   {
@@ -22824,6 +22944,10 @@
     "valid": true
   },
   {
+    "text": "Ready for departure",
+    "valid": true
+  },
+  {
     "text": "Ready for the next year?",
     "valid": true
   },
@@ -23173,6 +23297,10 @@
   },
   {
     "text": "Record health care",
+    "valid": true
+  },
+  {
+    "text": "Record hired bus",
     "valid": true
   },
   {
@@ -24276,6 +24404,10 @@
     "valid": true
   },
   {
+    "text": "Rest stop",
+    "valid": true
+  },
+  {
     "text": "Rested",
     "valid": true
   },
@@ -25116,6 +25248,14 @@
     "valid": true
   },
   {
+    "text": "Rule source",
+    "valid": true
+  },
+  {
+    "text": "Rule: max {drive} min stretch · min {brk} min break · max {daily} min per day",
+    "valid": true
+  },
+  {
     "text": "Run",
     "valid": true
   },
@@ -25657,6 +25797,10 @@
   },
   {
     "text": "School confirmed the change. This is not a release pass.",
+    "valid": true
+  },
+  {
+    "text": "School contact phone (for driver sheet)",
     "valid": true
   },
   {
@@ -26448,6 +26592,10 @@
     "valid": true
   },
   {
+    "text": "Set driving rule",
+    "valid": true
+  },
+  {
     "text": "Set for one institution",
     "valid": true
   },
@@ -26477,6 +26625,10 @@
   },
   {
     "text": "Set up trip buses and groups",
+    "valid": true
+  },
+  {
+    "text": "Set up trip buses first to plan rest stops or hired bus papers.",
     "valid": true
   },
   {
@@ -26584,6 +26736,10 @@
     "valid": true
   },
   {
+    "text": "Shortest break (minutes)",
+    "valid": true
+  },
+  {
     "text": "Shortlist",
     "valid": true
   },
@@ -26625,6 +26781,10 @@
   },
   {
     "text": "Show draft",
+    "valid": true
+  },
+  {
+    "text": "Show driver contacts",
     "valid": true
   },
   {
@@ -27049,6 +27209,10 @@
   },
   {
     "text": "Source: {source}",
+    "valid": true
+  },
+  {
+    "text": "Source: {source} (verified by {staff})",
     "valid": true
   },
   {
@@ -29952,6 +30116,10 @@
     "valid": true
   },
   {
+    "text": "This sheet contains stops, times and the school phone number only. No learner, staff or family data is included.",
+    "valid": true
+  },
+  {
     "text": "This slot clashes with an existing timetable slot.",
     "valid": true
   },
@@ -30416,6 +30584,10 @@
     "valid": true
   },
   {
+    "text": "Trip bus travel readiness",
+    "valid": true
+  },
+  {
     "text": "Trip buses",
     "valid": true
   },
@@ -30824,7 +30996,15 @@
     "valid": true
   },
   {
+    "text": "Update driving rule",
+    "valid": true
+  },
+  {
     "text": "Update dry run",
+    "valid": true
+  },
+  {
+    "text": "Update hired bus",
     "valid": true
   },
   {
@@ -31288,6 +31468,10 @@
     "valid": true
   },
   {
+    "text": "Vehicle and driver papers (all five valid until return)",
+    "valid": true
+  },
+  {
     "text": "Vehicle plate",
     "valid": true
   },
@@ -31357,6 +31541,10 @@
   },
   {
     "text": "Verified",
+    "valid": true
+  },
+  {
+    "text": "Verified driving-hours rule",
     "valid": true
   },
   {
@@ -33521,6 +33709,42 @@
   },
   {
     "text": "{booked, number} of {capacity, plural, one {# place} other {# places}} booked",
+    "valid": true
+  },
+  {
+    "text": "{bus} ({driver}): {actual} min break is below {limit} min minimum ({source}).",
+    "valid": true
+  },
+  {
+    "text": "{bus} ({driver}): {actual} min daily drive exceeds {limit} min limit ({source}).",
+    "valid": true
+  },
+  {
+    "text": "{bus} ({driver}): {actual} min drive exceeds {limit} min limit ({source}).",
+    "valid": true
+  },
+  {
+    "text": "{bus} ({driver}): {actual} मि. ड्राइव {limit} मि. सीमा से अधिक है ({source})।",
+    "valid": true
+  },
+  {
+    "text": "{bus} ({driver}): {actual} मि. दैनिक ड्राइव {limit} मि. सीमा से अधिक है ({source})।",
+    "valid": true
+  },
+  {
+    "text": "{bus} ({driver}): {actual} मि. ब्रेक {limit} मि. न्यूनतम से कम है ({source})।",
+    "valid": true
+  },
+  {
+    "text": "{bus} ({driver}): {actual} நிமி. இடைவேளை {limit} நிமி. குறைந்தபட்சத்தை விட குறைவு ({source}).",
+    "valid": true
+  },
+  {
+    "text": "{bus} ({driver}): {actual} நிமி. ஓட்டம் {limit} நிமி. வரம்பை மீறுகிறது ({source}).",
+    "valid": true
+  },
+  {
+    "text": "{bus} ({driver}): {actual} நிமி. தினசரி ஓட்டம் {limit} நிமி. வரம்பை மீறுகிறது ({source}).",
     "valid": true
   },
   {
@@ -36961,6 +37185,10 @@
   },
   {
     "text": "{role} சேர்த்தது",
+    "valid": true
+  },
+  {
+    "text": "{school} · {phone}",
     "valid": true
   },
   {
@@ -42176,6 +42404,10 @@
     "valid": true
   },
   {
+    "text": "इस बस के लिए अभी कोई स्टॉप तय नहीं।",
+    "valid": true
+  },
+  {
     "text": "इस बिल के लिए अभी त्रि-पक्षीय मिलान नहीं हुआ है।",
     "valid": true
   },
@@ -42476,6 +42708,10 @@
     "valid": true
   },
   {
+    "text": "इस शीट में केवल स्टॉप, समय और स्कूल का फोन नंबर है। कोई शिक्षार्थी या परिवार डेटा नहीं।",
+    "valid": true
+  },
+  {
     "text": "इस शैक्षणिक वर्ष के लिए इस कोड का कक्षा समूह पहले से मौजूद है।",
     "valid": true
   },
@@ -42533,6 +42769,10 @@
   },
   {
     "text": "इस संस्थान के लिए कोई शैक्षणिक कैलेंडर नहीं मिला।",
+    "valid": true
+  },
+  {
+    "text": "इस संस्थान के लिए कोई सत्यापित ड्राइविंग नियम दर्ज नहीं है। ड्राइविंग अवधि किसी नियम से नहीं जांची जाती।",
     "valid": true
   },
   {
@@ -44344,6 +44584,10 @@
     "valid": true
   },
   {
+    "text": "कंपनी, प्लेट, सीटें, ड्राइवर का नाम और फोन दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "कंप्यूटर विज्ञान",
     "valid": true
   },
@@ -45601,6 +45845,26 @@
   },
   {
     "text": "कियोस्क QR",
+    "valid": true
+  },
+  {
+    "text": "किराए की बस",
+    "valid": true
+  },
+  {
+    "text": "किराए की बस अद्यतन करें",
+    "valid": true
+  },
+  {
+    "text": "किराए की बस दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "किराए की बस विवरण · {bus}",
+    "valid": true
+  },
+  {
+    "text": "किराए की बस विवरण सहेजा गया।",
     "valid": true
   },
   {
@@ -50132,11 +50396,63 @@
     "valid": true
   },
   {
+    "text": "ड्राइवर का नाम (सुरक्षित)",
+    "valid": true
+  },
+  {
+    "text": "ड्राइवर का फोन (सुरक्षित)",
+    "valid": true
+  },
+  {
     "text": "ड्राइवर चुनें",
     "valid": true
   },
   {
+    "text": "ड्राइवर बदलाव",
+    "valid": true
+  },
+  {
+    "text": "ड्राइवर रूट शीट",
+    "valid": true
+  },
+  {
+    "text": "ड्राइवर शीट",
+    "valid": true
+  },
+  {
+    "text": "ड्राइवर शीट प्रिंट करें",
+    "valid": true
+  },
+  {
+    "text": "ड्राइवर संपर्क छिपाएं",
+    "valid": true
+  },
+  {
+    "text": "ड्राइवर संपर्क दिखाएं",
+    "valid": true
+  },
+  {
     "text": "ड्राइवर: {name}",
+    "valid": true
+  },
+  {
+    "text": "ड्राइवर: {name} · {phone}",
+    "valid": true
+  },
+  {
+    "text": "ड्राइविंग नियम उल्लंघन",
+    "valid": true
+  },
+  {
+    "text": "ड्राइविंग नियम तय करें",
+    "valid": true
+  },
+  {
+    "text": "ड्राइविंग नियम बदलें",
+    "valid": true
+  },
+  {
+    "text": "ड्राइविंग नियम सहेजा गया।",
     "valid": true
   },
   {
@@ -50777,6 +51093,10 @@
   },
   {
     "text": "दिन",
+    "valid": true
+  },
+  {
+    "text": "दिन में अधिकतम ड्राइव (मिनट)",
     "valid": true
   },
   {
@@ -51684,6 +52004,14 @@
     "valid": true
   },
   {
+    "text": "नियम का स्रोत",
+    "valid": true
+  },
+  {
+    "text": "नियम: अधिकतम {drive} मि. लगातार · न्यूनतम {brk} मि. ब्रेक · अधिकतम {daily} मि. प्रतिदिन",
+    "valid": true
+  },
+  {
     "text": "नियमित",
     "valid": true
   },
@@ -52136,6 +52464,10 @@
     "valid": true
   },
   {
+    "text": "न्यूनतम ब्रेक (मिनट)",
+    "valid": true
+  },
+  {
     "text": "न्यूनतम वार्षिक सीटीसी (छोटी इकाई)",
     "valid": true
   },
@@ -52353,6 +52685,10 @@
   },
   {
     "text": "पदोन्नति सूची",
+    "valid": true
+  },
+  {
+    "text": "परमिट",
     "valid": true
   },
   {
@@ -55256,6 +55592,18 @@
     "valid": true
   },
   {
+    "text": "प्रस्थान अवरुद्ध",
+    "valid": true
+  },
+  {
+    "text": "प्रस्थान अवरुद्ध: {missing} गायब, {expired} वापसी से पहले समाप्त।",
+    "valid": true
+  },
+  {
+    "text": "प्रस्थान के लिए तैयार",
+    "valid": true
+  },
+  {
     "text": "प्रस्थान के लिए बिंदु स्वीकृत करें",
     "valid": true
   },
@@ -56064,6 +56412,10 @@
     "valid": true
   },
   {
+    "text": "फिटनेस प्रमाणपत्र",
+    "valid": true
+  },
+  {
     "text": "फिर मान्य करें",
     "valid": true
   },
@@ -56468,6 +56820,10 @@
     "valid": true
   },
   {
+    "text": "बस कंपनी",
+    "valid": true
+  },
+  {
     "text": "बस कर्मचारी के जवाब का इंतज़ार है",
     "valid": true
   },
@@ -56489,6 +56845,10 @@
   },
   {
     "text": "बस खाली होने की पुष्टि हुई",
+    "valid": true
+  },
+  {
+    "text": "बस जांच अधूरी",
     "valid": true
   },
   {
@@ -56712,6 +57072,10 @@
     "valid": true
   },
   {
+    "text": "बिना ब्रेक अधिकतम ड्राइव (मिनट)",
+    "valid": true
+  },
+  {
     "text": "बिना रोल नंबर का शिक्षार्थी",
     "valid": true
   },
@@ -56805,6 +57169,10 @@
   },
   {
     "text": "बीत चुकी अवधि का एक कुल। यह उसी गतिविधि की पहले से दर्ज अवधि से नहीं टकरा सकता।",
+    "valid": true
+  },
+  {
+    "text": "बीमा",
     "valid": true
   },
   {
@@ -57564,6 +57932,10 @@
     "valid": true
   },
   {
+    "text": "भोजन स्टॉप",
+    "valid": true
+  },
+  {
     "text": "भौतिक",
     "valid": true
   },
@@ -58056,6 +58428,10 @@
     "valid": true
   },
   {
+    "text": "मान्य मिनट और नियम का आधिकारिक स्रोत दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "मान्य शामिल होने की तिथि दर्ज करें",
     "valid": true
   },
@@ -58085,6 +58461,10 @@
   },
   {
     "text": "मान्यता जल्द समाप्त होगी",
+    "valid": true
+  },
+  {
+    "text": "मान्यता तिथि",
     "valid": true
   },
   {
@@ -59920,6 +60300,10 @@
     "valid": true
   },
   {
+    "text": "यात्रा बस तैयारी",
+    "valid": true
+  },
+  {
     "text": "यात्रा बसें",
     "valid": true
   },
@@ -60904,6 +61288,10 @@
     "valid": true
   },
   {
+    "text": "लंबी यात्राएं और किराए की बसें",
+    "valid": true
+  },
+  {
     "text": "लक्षित समूह",
     "valid": true
   },
@@ -61720,6 +62108,10 @@
     "valid": true
   },
   {
+    "text": "वाहन और ड्राइवर कागजात (पांचों वापसी तक मान्य)",
+    "valid": true
+  },
+  {
     "text": "वाहन का प्रकार",
     "valid": true
   },
@@ -62065,6 +62457,14 @@
   },
   {
     "text": "विश्राम या भोजन पड़ाव",
+    "valid": true
+  },
+  {
+    "text": "विश्राम स्टॉप",
+    "valid": true
+  },
+  {
+    "text": "विश्राम स्टॉप या किराए की बस के कागज दर्ज करने से पहले यात्रा बसें तय करें।",
     "valid": true
   },
   {
@@ -64232,6 +64632,10 @@
     "valid": true
   },
   {
+    "text": "सत्यापित ड्राइविंग नियम",
+    "valid": true
+  },
+  {
     "text": "सत्यापित नहीं",
     "valid": true
   },
@@ -64613,6 +65017,10 @@
   },
   {
     "text": "सभी प्रायोजक",
+    "valid": true
+  },
+  {
+    "text": "सभी बसें जांची गईं",
     "valid": true
   },
   {
@@ -66564,6 +66972,10 @@
     "valid": true
   },
   {
+    "text": "स्कूल संपर्क फोन (ड्राइवर शीट हेतु)",
+    "valid": true
+  },
+  {
     "text": "स्कैन {index} खोलें",
     "valid": true
   },
@@ -67069,6 +67481,10 @@
   },
   {
     "text": "स्रोत: {source}",
+    "valid": true
+  },
+  {
+    "text": "स्रोत: {source} ({staff} द्वारा सत्यापित)",
     "valid": true
   },
   {
@@ -68828,6 +69244,10 @@
     "valid": true
   },
   {
+    "text": "அனைத்து பேருந்துகளும் சரிபார்க்கப்பட்டன",
+    "valid": true
+  },
+  {
     "text": "அனைத்து மாறுபாட்டு இணைகளும் WCAG 2.2 AA தேவைகளைப் பூர்த்தி செய்கின்றன.",
     "valid": true
   },
@@ -70312,6 +70732,10 @@
     "valid": true
   },
   {
+    "text": "ஆதாரம்: {source} ({staff} சரிபார்த்தது)",
+    "valid": true
+  },
+  {
     "text": "ஆதாரம்: அமர்வுப் பதிவு",
     "valid": true
   },
@@ -70881,6 +71305,10 @@
   },
   {
     "text": "இடைவேளை: {minutes} நிமிடம்",
+    "valid": true
+  },
+  {
+    "text": "இடைவேளையின்றி அதிகபட்ச ஓட்டம் (நிமிடங்கள்)",
     "valid": true
   },
   {
@@ -71896,6 +72324,10 @@
     "valid": true
   },
   {
+    "text": "இந்த நிறுவனத்திற்கு சரிபார்க்கப்பட்ட ஓட்டுநர் நேர விதி உள்ளிடப்படவில்லை. ஓட்டும் நேரங்கள் விதியுடன் சரிபார்க்கப்படவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்த நிறுவனத்திற்குக் கல்வி நாட்காட்டி எதுவும் கிடைக்கவில்லை.",
     "valid": true
   },
@@ -72824,6 +73256,10 @@
     "valid": true
   },
   {
+    "text": "இந்தத் தாளில் நிறுத்தங்கள், நேரங்கள் மற்றும் பள்ளி தொலைபேசி எண் மட்டுமே உள்ளன. மாணவர் அல்லது குடும்பத் தரவு இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தத் தாளுக்கு மறுமதிப்பீட்டு விண்ணப்பங்கள் உள்ளதால், இனி அதை மாற்றவோ நீக்கவோ முடியாது.",
     "valid": true
   },
@@ -73249,6 +73685,10 @@
   },
   {
     "text": "இந்தப் பெயர் நிறுவனத்தில் ஏற்கனவே உள்ளது.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பேருந்துக்கு நிறுத்தங்கள் இன்னும் திட்டமிடப்படவில்லை.",
     "valid": true
   },
   {
@@ -75037,6 +75477,10 @@
   },
   {
     "text": "உணவு சேவைகள்",
+    "valid": true
+  },
+  {
+    "text": "உணவு நிறுத்தம்",
     "valid": true
   },
   {
@@ -77052,6 +77496,10 @@
     "valid": true
   },
   {
+    "text": "ஒரு நாளில் அதிகபட்ச ஓட்டம் (நிமிடங்கள்)",
+    "valid": true
+  },
+  {
     "text": "ஒரு நிறுவனத்திற்கான மதிப்பு",
     "valid": true
   },
@@ -77536,7 +77984,59 @@
     "valid": true
   },
   {
+    "text": "ஓட்டுநர் தாளை அச்சிடு",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநர் தாள்",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநர் தொடர்புகளை மறை",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநர் தொடர்புகளைக் காட்டு",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநர் தொலைபேசி (பாதுகாக்கப்பட்டது)",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநர் பெயர் (பாதுகாக்கப்பட்டது)",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநர் மாற்றம்",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநர் வழித்தடத் தாள்",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநர் விதி சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநர் விதி மீறல்கள்",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநர் விதியை அமை",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநர் விதியை மாற்று",
+    "valid": true
+  },
+  {
     "text": "ஓட்டுநர்: {name}",
+    "valid": true
+  },
+  {
+    "text": "ஓட்டுநர்: {name} · {phone}",
     "valid": true
   },
   {
@@ -77553,6 +78053,14 @@
   },
   {
     "text": "ஓய்வு இடைவேளைகள்",
+    "valid": true
+  },
+  {
+    "text": "ஓய்வு நிறுத்தங்கள் அல்லது வாடகை பேருந்து ஆவணங்களைத் திட்டமிட முதலில் பேருந்துகளை அமைக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "ஓய்வு நிறுத்தம்",
     "valid": true
   },
   {
@@ -79144,6 +79652,10 @@
     "valid": true
   },
   {
+    "text": "காப்பீடு",
+    "valid": true
+  },
+  {
     "text": "காப்பு வரம்பு",
     "valid": true
   },
@@ -80001,6 +80513,10 @@
   },
   {
     "text": "குறைந்தபட்ச ஆண்டு ஊதியம் (சிறு அலகுகள்)",
+    "valid": true
+  },
+  {
+    "text": "குறைந்தபட்ச இடைவேளை (நிமிடங்கள்)",
     "valid": true
   },
   {
@@ -81168,6 +81684,10 @@
     "valid": true
   },
   {
+    "text": "சரிபார்க்கப்பட்ட ஓட்டுநர் நேர விதி",
+    "valid": true
+  },
+  {
     "text": "சரிபார்க்கப்பட்ட சட்டச் சான்று",
     "valid": true
   },
@@ -81305,6 +81825,10 @@
   },
   {
     "text": "சரியான தொடர்பு மின்னஞ்சலை உள்ளிடவும்",
+    "valid": true
+  },
+  {
+    "text": "சரியான நிமிடங்கள் மற்றும் அதிகாரப்பூர்வ ஆதாரத்தை உள்ளிடவும்.",
     "valid": true
   },
   {
@@ -82468,6 +82992,10 @@
     "valid": true
   },
   {
+    "text": "செல்லுபடியாகும் தேதி",
+    "valid": true
+  },
+  {
     "text": "செல்லுபடியாகும் தேதி: {date}",
     "valid": true
   },
@@ -83193,6 +83721,10 @@
   },
   {
     "text": "தகுதிகாண் காலம் முடிவு {date}",
+    "valid": true
+  },
+  {
+    "text": "தகுதிச் சான்றிதழ்",
     "valid": true
   },
   {
@@ -86884,6 +87416,10 @@
     "valid": true
   },
   {
+    "text": "நிறுவனம், வாகன எண், இருக்கைகள், ஓட்டுநர் பெயர் மற்றும் தொலைபேசியை உள்ளிடவும்.",
+    "valid": true
+  },
+  {
     "text": "நிறுவனம்: {employer}",
     "valid": true
   },
@@ -87293,6 +87829,10 @@
   },
   {
     "text": "நீண்ட உரை",
+    "valid": true
+  },
+  {
+    "text": "நீண்ட பயணங்கள் மற்றும் வாடகை பேருந்துகள்",
     "valid": true
   },
   {
@@ -88916,6 +89456,10 @@
     "valid": true
   },
   {
+    "text": "பதிவு சான்றிதழ்",
+    "valid": true
+  },
+  {
     "text": "பதிவு செய்",
     "valid": true
   },
@@ -89297,6 +89841,10 @@
   },
   {
     "text": "பயணப் பதிப்பைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "பயணப் பேருந்து தயார்நிலை",
     "valid": true
   },
   {
@@ -89877,6 +90425,10 @@
   },
   {
     "text": "பள்ளி",
+    "valid": true
+  },
+  {
+    "text": "பள்ளி தொடர்பு எண் (ஓட்டுநர் தாளுக்கு)",
     "valid": true
   },
   {
@@ -91040,6 +91592,10 @@
     "valid": true
   },
   {
+    "text": "புறப்படத் தயார்",
+    "valid": true
+  },
+  {
     "text": "புறப்படும் நேரம்",
     "valid": true
   },
@@ -91057,6 +91613,14 @@
   },
   {
     "text": "புறப்பாடு அனுமதி ஆஃப்லைனில் சேமிக்கப்பட்டது; பின்னர் ஒத்திசைக்கப்படும்.",
+    "valid": true
+  },
+  {
+    "text": "புறப்பாடு தடுக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "புறப்பாடு தடுக்கப்பட்டது: {missing} இல்லை, {expired} திரும்புவதற்கு முன் முடிவடையும்.",
     "valid": true
   },
   {
@@ -91456,11 +92020,19 @@
     "valid": true
   },
   {
+    "text": "பேருந்து சரிபார்ப்பு முழுமையடையவில்லை",
+    "valid": true
+  },
+  {
     "text": "பேருந்து செய்திகள்",
     "valid": true
   },
   {
     "text": "பேருந்து சேர்",
+    "valid": true
+  },
+  {
+    "text": "பேருந்து நிறுவனம்",
     "valid": true
   },
   {
@@ -96460,11 +97032,19 @@
     "valid": true
   },
   {
+    "text": "வாகன எண்",
+    "valid": true
+  },
+  {
     "text": "வாகன எண் பலகை",
     "valid": true
   },
   {
     "text": "வாகன நிலைகள்",
+    "valid": true
+  },
+  {
+    "text": "வாகன மற்றும் ஓட்டுநர் ஆவணங்கள் (ஐந்தும் திரும்பும் வரை செல்லுபடியாகும்)",
     "valid": true
   },
   {
@@ -96549,6 +97129,26 @@
   },
   {
     "text": "வாசிப்புப் பரிந்துரைகள்",
+    "valid": true
+  },
+  {
+    "text": "வாடகை பேருந்து",
+    "valid": true
+  },
+  {
+    "text": "வாடகை பேருந்து பதிவு செய்",
+    "valid": true
+  },
+  {
+    "text": "வாடகை பேருந்து விவரங்கள் · {bus}",
+    "valid": true
+  },
+  {
+    "text": "வாடகை பேருந்து விவரங்கள் சேமிக்கப்பட்டன.",
+    "valid": true
+  },
+  {
+    "text": "வாடகை பேருந்தை மாற்று",
     "valid": true
   },
   {
@@ -97233,6 +97833,14 @@
   },
   {
     "text": "விண்ணப்பித்தார்",
+    "valid": true
+  },
+  {
+    "text": "விதி ஆதாரம்",
+    "valid": true
+  },
+  {
+    "text": "விதி: அதிகபட்சம் {drive} நிமி. தொடர்ந்து · குறைந்தபட்சம் {brk} நிமி. இடைவேளை · நாளொன்றுக்கு {daily} நிமி.",
     "valid": true
   },
   {

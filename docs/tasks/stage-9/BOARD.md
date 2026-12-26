@@ -45,7 +45,7 @@
 | NEX-832 | Buses and groups on a trip (M66), student bus leader — **SP** | done | — | 824, 831 | M66-005 |
 | NEX-833 | Overnight stays (M66): room list, night and morning checks — **SP** | done | — | 831 | M66-006 |
 | NEX-834 | Joining or leaving on the way, and a missing learner (M66, M85) — **SP** | ready-for-review | — | 832 | M66-007, M66-008 |
-| NEX-835 | Long journeys and hired buses (M52, M66): rest stops, relief driver, vehicle papers — **SP** | planned | — | 832 | M52-013 |
+| NEX-835 | Long journeys and hired buses (M52, M66): rest stops, relief driver, vehicle papers — **SP** | ready-for-review | — | 832 | M52-013 |
 | NEX-836 | Outside events, matches and exams use the same attendance (M64, M65); days away are suggested to class attendance — **SP** | planned | — | 831 | M66-009, M17-007 |
 | NEX-837 | Trip readiness (M66): missing consents, payments, staffing, arrival messages — **SP** | planned | — | 834, 835, 836 | M66-001, M66-002 |
 

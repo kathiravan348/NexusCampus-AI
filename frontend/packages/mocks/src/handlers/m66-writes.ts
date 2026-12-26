@@ -27,6 +27,7 @@ export interface Context {
   staffId: string | undefined;
   guardian: boolean;
   id: string | undefined;
+  params: Record<string, string | undefined>;
   raw: unknown;
   now: string;
   today: string;
@@ -106,6 +107,7 @@ export function writeM66(
           staffId: staff?.id,
           guardian,
           id: params["id"],
+          params,
           raw,
           now,
           today,
