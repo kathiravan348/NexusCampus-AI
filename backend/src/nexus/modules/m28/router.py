@@ -3,13 +3,14 @@
 from datetime import UTC, datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Path
 
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m28.attention import attention
 from nexus.modules.m28.children import children
 from nexus.modules.m28.figures import role_figures
-from nexus.modules.m28.schemas import AttentionOut, ChildrenOut, FiguresOut, KpiOut, RoleHomeOut
+from nexus.modules.m28.module_figures import module_figures
+from nexus.modules.m28.schemas import AttentionOut, ChildrenOut, FiguresOut, KpiOut, ModuleFiguresOut, RoleHomeOut
 from nexus.modules.m28.service import DASHBOARDS_READ, dashboard_kpis, role_home
 
 router = APIRouter(prefix="/api/v1", tags=["m28 homes and dashboards"])
@@ -30,6 +31,13 @@ async def me_attention(auth: Member) -> AttentionOut:
 @router.get("/me/figures")
 async def me_figures(auth: Member) -> FiguresOut:
     return await role_figures(auth)
+
+
+@router.get("/module-figures/{module_id}")
+async def figures_of_module(
+    auth: Member, module_id: Annotated[str, Path(pattern=r"^M(0[1-9]|[1-9]\d)$")]
+) -> ModuleFiguresOut:
+    return await module_figures(auth, module_id)
 
 
 @router.get("/me/children")

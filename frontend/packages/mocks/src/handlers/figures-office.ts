@@ -21,14 +21,12 @@ function feesWeek(ctx: Ctx, right: string): Found {
   return { value };
 }
 
+export const FEES_TODAY = figure("feesToday", "M18", FEES_READ, "minor_units", "/fees", feesToday);
+export const FEES_WEEK = figure("feesWeek", "M18", FEES_READ, "minor_units", "/fees", feesWeek);
+
 export const ACCOUNTS: Home = {
   home: "accounts",
   fits: (ctx) => !ctx.leader && ctx.viewer.permissions.has("m18.fees.manage"),
-  figures: [
-    figure("feesToday", "M18", FEES_READ, "minor_units", "/fees", feesToday),
-    FEES_MONTH,
-    FEES_OVERDUE,
-    figure("feesWeek", "M18", FEES_READ, "minor_units", "/fees", feesWeek),
-  ],
+  figures: [FEES_TODAY, FEES_MONTH, FEES_OVERDUE, FEES_WEEK],
   series: [FEES_MONTHS],
 };

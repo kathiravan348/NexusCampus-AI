@@ -118,6 +118,9 @@ async def _applications(v: Viewer, right: str) -> Found:
 
 
 ATTENDANCE_READ, FEES_READ = "m17.attendance.read", "m18.fees.read"
+ATTENDANCE = Figure("attendance", "M17", ATTENDANCE_READ, "percent", "/attendance", attendance)
+ATTENDANCE_DAYS = Series("attendanceDays", "M17", ATTENDANCE_READ, "percent", attendance_days)
+APPLICATIONS = Figure("applications", "M12", "m12.admissions.read", "count", "/admissions", _applications)
 FEES_MONTH = Figure("feesMonth", "M18", FEES_READ, "minor_units", "/fees", _fees_month)
 FEES_OVERDUE = Figure("feesOverdue", "M18", FEES_READ, "minor_units", "/fees", _fees_overdue)
 FEES_MONTHS = Series("feesMonths", "M18", FEES_READ, "minor_units", _fees_months)
@@ -131,10 +134,10 @@ LEADER = Home(
     "leader",
     _fits,
     (
-        Figure("attendance", "M17", ATTENDANCE_READ, "percent", "/attendance", attendance),
+        ATTENDANCE,
         FEES_MONTH,
         FEES_OVERDUE,
-        Figure("applications", "M12", "m12.admissions.read", "count", "/admissions", _applications),
+        APPLICATIONS,
     ),
-    (Series("attendanceDays", "M17", ATTENDANCE_READ, "percent", attendance_days), FEES_MONTHS),
+    (ATTENDANCE_DAYS, FEES_MONTHS),
 )

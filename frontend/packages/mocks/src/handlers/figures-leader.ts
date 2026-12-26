@@ -136,21 +136,33 @@ export const FEES_OVERDUE = figure(
 );
 export const FEES_MONTHS = series("feesMonths", "M18", FEES_READ, "minor_units", feesMonths);
 
+export const ATTENDANCE = figure(
+  "attendance",
+  "M17",
+  ATTENDANCE_READ,
+  "percent",
+  "/attendance",
+  (ctx, right) => attendance(ctx, right),
+);
+export const ATTENDANCE_DAYS = series(
+  "attendanceDays",
+  "M17",
+  ATTENDANCE_READ,
+  "percent",
+  (ctx, right) => attendanceDays(ctx, right),
+);
+export const APPLICATIONS = figure(
+  "applications",
+  "M12",
+  "m12.admissions.read",
+  "count",
+  "/admissions",
+  applications,
+);
+
 export const LEADER: Home = {
   home: "leader",
   fits: (ctx) => ctx.leader,
-  figures: [
-    figure("attendance", "M17", ATTENDANCE_READ, "percent", "/attendance", (ctx, right) =>
-      attendance(ctx, right),
-    ),
-    FEES_MONTH,
-    FEES_OVERDUE,
-    figure("applications", "M12", "m12.admissions.read", "count", "/admissions", applications),
-  ],
-  series: [
-    series("attendanceDays", "M17", ATTENDANCE_READ, "percent", (ctx, right) =>
-      attendanceDays(ctx, right),
-    ),
-    FEES_MONTHS,
-  ],
+  figures: [ATTENDANCE, FEES_MONTH, FEES_OVERDUE, APPLICATIONS],
+  series: [ATTENDANCE_DAYS, FEES_MONTHS],
 };

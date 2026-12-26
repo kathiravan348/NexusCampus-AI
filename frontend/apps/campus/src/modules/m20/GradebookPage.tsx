@@ -14,6 +14,7 @@ import {
 import { Button, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { useSearchParams } from "react-router";
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { LastSynced } from "../../app/LastSynced";
 import { useOnline } from "../../app/RouteGuard";
 import { Forbidden } from "../../pages/Forbidden";
@@ -95,6 +96,7 @@ export function GradebookPage() {
         <p className="text-body text-text-secondary">{t("m20.page.intro")}</p>
         <LastSynced updatedAt={assessments.dataUpdatedAt} />
       </header>
+      <ModuleFigures moduleId="M20" />
       {failed ? (
         <EmptyState tone="error" title={t("common.error")} />
       ) : !groups.data || !assessments.data || !me.data || needsRubric ? (

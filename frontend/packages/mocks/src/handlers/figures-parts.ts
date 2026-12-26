@@ -22,11 +22,14 @@ export interface SeriesSource extends Pick<FigureSeries, "code" | "moduleId" | "
   readonly right: string;
   readonly find: (ctx: Ctx, right: string) => Points;
 }
-export interface Home {
-  readonly home: FiguresHome;
-  readonly fits: (ctx: Ctx) => boolean;
+/** What the page of one module shows first. */
+export interface Dashboard {
   readonly figures: readonly FigureSource[];
   readonly series: readonly SeriesSource[];
+}
+export interface Home extends Dashboard {
+  readonly home: FiguresHome;
+  readonly fits: (ctx: Ctx) => boolean;
 }
 
 export const rows = <T extends { tenantId: string }>(

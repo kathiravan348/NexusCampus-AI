@@ -5,6 +5,7 @@ import { Badge, Button, EmptyState, Input, Skeleton } from "@nexus/ui-core";
 import { GraduationCap, Plus, Search, SearchX } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { LastSynced } from "../../app/LastSynced";
 import { useOnline } from "../../app/RouteGuard";
 import { Forbidden } from "../../pages/Forbidden";
@@ -104,6 +105,7 @@ export function LearnersPage() {
           </Button>
         )}
       </header>
+      <ModuleFigures moduleId="M13" />
 
       {loading ? (
         <div className="space-y-3" role="status" aria-label={t("common.loading")}>

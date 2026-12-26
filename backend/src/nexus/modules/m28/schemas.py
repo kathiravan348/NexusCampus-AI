@@ -138,6 +138,16 @@ FigureCode = Literal[
     "childrenCollected",
     "childAttendance",
     "feesOpen",
+    "enquiriesOpen",
+    "offersOpen",
+    "learnersEnrolled",
+    "learnersNew",
+    "learnersNoClass",
+    "registersOpen",
+    "assessmentsDue",
+    "marksWaiting",
+    "papersSoon",
+    "papersNoSeats",
 ]
 FigureUnit = Literal["count", "percent", "minor_units", "days"]
 ModuleId = Annotated[str, StringConstraints(pattern=r"^[MP](0[1-9]|[1-9]\d)$")]
@@ -178,6 +188,15 @@ class FigureHomeOut(Contract):
 
 class FiguresOut(Contract):
     homes: Annotated[list[FigureHomeOut], Field(max_length=8)]
+    generated_at: datetime
+
+
+class ModuleFiguresOut(Contract):
+    """The dashboard of one module (D343); no figures when the person has none there."""
+
+    module_id: ModuleId
+    figures: Annotated[list[FigureOut], Field(max_length=8)]
+    series: Annotated[list[FigureSeriesOut], Field(max_length=4)]
     generated_at: datetime
 
 
