@@ -221,3 +221,5 @@ control schema gains a field about an institution's learners, families or staff 
 - M80 (NEX-842) · `reader-results.ts` defines reader candidates, dated assignments, named scan results and door retention settings. `iot.ts` provides IotDoorEventSchema for anonymous public responses.
 
 M80 (NEX-843) · `reader-duties.ts` validates ReaderDuty, DutyChange and DutySummarySchema. Versions apply per device.
+
+M80 (NEX-844) · reader-trial.ts validates ReaderTrialSchema, one mapped learner and local date per row with manual statuses, paired scan and receipt times, comparison and repeat indicator.

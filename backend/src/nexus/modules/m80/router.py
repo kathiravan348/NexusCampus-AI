@@ -1,5 +1,6 @@
 """M80 reads (D246): devices, certificates' dates, readings, door events, meters and energy ideas."""
 
+from datetime import date
 from typing import Annotated, get_args
 
 from fastapi import APIRouter, Depends, Query, Request
@@ -9,7 +10,7 @@ from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized
 from nexus.modules.m47.service import read_page
 from nexus.modules.m79.models import EdgeNode
-from nexus.modules.m80 import duty_schemas, reader_duties, reader_schemas, readers, retention
+from nexus.modules.m80 import duty_schemas, reader_duties, reader_schemas, reader_trial, readers, retention
 from nexus.modules.m80.models import IotAccessEvent, IotDevice, IotIdentity, IotMeter, IotReading, IotSuggestion
 from nexus.modules.m80.schemas import (
     AccessEventOut,
@@ -139,4 +140,15 @@ async def door_retention(auth: ManageReader) -> retention.Answer:
 @router.get("/reader-duties")
 async def duties(auth: Supervisor, page: Paging) -> Page[duty_schemas.Rota]:
     items = await reader_duties.listing(auth)
+    return Page.of(items[page.offset : page.offset + page.page_size], len(items), page)
+
+
+@router.get("/reader-trial")
+async def trial(
+    auth: Supervisor,
+    page: Paging,
+    device_id: Annotated[str, Query(alias="deviceId", pattern=r"^[a-zA-Z0-9_-]{1,128}$")],
+    first: date,
+) -> Page[reader_trial.Trial]:
+    items = await reader_trial.week(auth, device_id, first)
     return Page.of(items[page.offset : page.offset + page.page_size], len(items), page)

@@ -5956,6 +5956,10 @@
     "valid": true
   },
   {
+    "text": "Check scan against the roll",
+    "valid": true
+  },
+  {
     "text": "Check that the code on the server ends in {hint}. If you asked for this code, someone else must decide.",
     "valid": true
   },
@@ -7392,6 +7396,10 @@
     "valid": true
   },
   {
+    "text": "Compare seven days of scans with submitted daily rolls. This does not change attendance or pay.",
+    "valid": true
+  },
+  {
     "text": "Compare with the old system",
     "valid": true
   },
@@ -7805,6 +7813,10 @@
   },
   {
     "text": "Consents",
+    "valid": true
+  },
+  {
+    "text": "Consistent with the roll",
     "valid": true
   },
   {
@@ -12656,6 +12668,10 @@
     "valid": true
   },
   {
+    "text": "First day of trial",
+    "valid": true
+  },
+  {
     "text": "First half",
     "valid": true
   },
@@ -17360,6 +17376,10 @@
     "valid": true
   },
   {
+    "text": "Missing entry scan",
+    "valid": true
+  },
+  {
     "text": "Missing learner cases",
     "valid": true
   },
@@ -19657,6 +19677,10 @@
   },
   {
     "text": "No submissions yet",
+    "valid": true
+  },
+  {
+    "text": "No submitted manual mark",
     "valid": true
   },
   {
@@ -22448,6 +22472,10 @@
     "valid": true
   },
   {
+    "text": "Possible duplicate tap",
+    "valid": true
+  },
+  {
     "text": "Post",
     "valid": true
   },
@@ -23393,6 +23421,10 @@
   },
   {
     "text": "Reader results",
+    "valid": true
+  },
+  {
+    "text": "Reader trial week",
     "valid": true
   },
   {
@@ -44472,6 +44504,10 @@
     "valid": true
   },
   {
+    "text": "उपस्थिति से मेल खाता है",
+    "valid": true
+  },
+  {
     "text": "उपस्थिति स्थिति",
     "valid": true
   },
@@ -54276,6 +54312,10 @@
     "valid": true
   },
   {
+    "text": "परीक्षण का पहला दिन",
+    "valid": true
+  },
+  {
     "text": "परीक्षण तिथि",
     "valid": true
   },
@@ -56565,6 +56605,10 @@
   },
   {
     "text": "प्रवेश वर्जित",
+    "valid": true
+  },
+  {
+    "text": "प्रवेश स्कैन नहीं है",
     "valid": true
   },
   {
@@ -62400,6 +62444,10 @@
     "valid": true
   },
   {
+    "text": "रीडर परीक्षण सप्ताह",
+    "valid": true
+  },
+  {
     "text": "रीडर: {reader}",
     "valid": true
   },
@@ -65572,6 +65620,10 @@
     "valid": true
   },
   {
+    "text": "संभावित दोहरा टैप",
+    "valid": true
+  },
+  {
     "text": "संयुक्त राज्य (US)",
     "valid": true
   },
@@ -67596,6 +67648,10 @@
     "valid": true
   },
   {
+    "text": "सात दिनों के स्कैन की तुलना जमा की गई दैनिक उपस्थिति से करें। इससे उपस्थिति या वेतन नहीं बदलते।",
+    "valid": true
+  },
+  {
     "text": "साथ जाने वाले स्टाफ सदस्य",
     "valid": true
   },
@@ -68389,6 +68445,10 @@
   },
   {
     "text": "स्कैन अपलोड हो रहा है…",
+    "valid": true
+  },
+  {
+    "text": "स्कैन का उपस्थिति से मिलान करें",
     "valid": true
   },
   {
@@ -69625,6 +69685,10 @@
   },
   {
     "text": "हाथ से दर्ज",
+    "valid": true
+  },
+  {
+    "text": "हाथ से दर्ज उपस्थिति जमा नहीं हुई",
     "valid": true
   },
   {
@@ -78616,6 +78680,10 @@
     "valid": true
   },
   {
+    "text": "ஏழு நாள் பதிவுகளைச் சமர்ப்பித்த தினசரி வருகையுடன் ஒப்பிடவும். இதனால் வருகையோ ஊதியமோ மாறாது.",
+    "valid": true
+  },
+  {
     "text": "ஐயத்தை மூடு",
     "valid": true
   },
@@ -80597,6 +80665,10 @@
   },
   {
     "text": "கருப்பொருள்கள்",
+    "valid": true
+  },
+  {
+    "text": "கருவி சோதனை வாரம்",
     "valid": true
   },
   {
@@ -82597,6 +82669,10 @@
   },
   {
     "text": "கைமுறை",
+    "valid": true
+  },
+  {
+    "text": "கைமுறை வருகை சமர்ப்பிக்கப்படவில்லை",
     "valid": true
   },
   {
@@ -85305,6 +85381,10 @@
   },
   {
     "text": "சோதனையின் பெயர்",
+    "valid": true
+  },
+  {
+    "text": "சோதனையின் முதல் நாள்",
     "valid": true
   },
   {
@@ -89736,6 +89816,10 @@
     "valid": true
   },
   {
+    "text": "நுழைவுப் பதிவு இல்லை",
+    "valid": true
+  },
+  {
     "text": "நுழைவை மறுக்கவும்",
     "valid": true
   },
@@ -91505,6 +91589,10 @@
   },
   {
     "text": "பதிவை ரத்து செய்",
+    "valid": true
+  },
+  {
+    "text": "பதிவை வருகையுடன் சரிபார்க்கவும்",
     "valid": true
   },
   {
@@ -95688,6 +95776,10 @@
     "valid": true
   },
   {
+    "text": "மீண்டும் தட்டியிருக்கலாம்",
+    "valid": true
+  },
+  {
     "text": "மீண்டும் திட்டமிடலுக்கு",
     "valid": true
   },
@@ -98265,6 +98357,10 @@
   },
   {
     "text": "வருகையின் நோக்கம்",
+    "valid": true
+  },
+  {
+    "text": "வருகையுடன் பொருந்துகிறது",
     "valid": true
   },
   {

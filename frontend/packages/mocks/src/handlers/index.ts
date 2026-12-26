@@ -173,6 +173,7 @@ import { m78WriteHandlers } from "./m78-writes";
 import { m79Handlers } from "./m79";
 import { m79WriteHandlers } from "./m79-writes";
 import { deviceAdapterHandlers } from "./device-adapter";
+import { trialHandlers } from "./reader-trial";
 import { readerDutyHandlers } from "./reader-duties";
 import { readerHandlers } from "./reader-results";
 import { m80Handlers } from "./m80";
@@ -384,6 +385,7 @@ export const handlers: HttpHandler[] = [
   ...m79Handlers,
   ...m79WriteHandlers,
   ...deviceAdapterHandlers,
+  ...trialHandlers,
   ...readerDutyHandlers,
   ...readerHandlers,
   ...m80Handlers,

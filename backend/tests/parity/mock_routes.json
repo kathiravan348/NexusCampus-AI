@@ -3991,6 +3991,11 @@
   },
   {
     "module": "M80",
+    "method": "GET",
+    "path": "/reader-trial"
+  },
+  {
+    "module": "M80",
     "method": "PATCH",
     "path": "/iot-devices/{id}"
   },

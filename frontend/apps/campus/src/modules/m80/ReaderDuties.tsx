@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { DutyChangeSchema, type DutyChange, type ReaderDuty } from "@nexus/contracts";
 import { useText, formatDate, isPseudoLocale, SOURCE_LOCALE } from "@nexus/i18n";
+import { ReaderTrial } from "./ReaderTrial";
 import { useReaderDuties } from "@nexus/services";
 import { Select, Input, Button } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
@@ -149,6 +150,7 @@ export function ReaderDuties() {
             </div>
           )}
           {r.canTake && submit(r, { action: "takeover" })}
+          {r.mine && <ReaderTrial key={r.deviceId} deviceId={r.deviceId} />}
           {r.mine && (
             <div className={card}>
               {r.backups.length > 0 && (

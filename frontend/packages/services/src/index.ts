@@ -75,6 +75,7 @@ export {
   stripImageMetadata,
   type SignedUploadOptions,
 } from "./upload";
+export * from "./modules/reader-trial";
 export * from "./modules/reader-duties";
 export * from "./modules/reader-results";
 export * from "./modules/device-adapter";

@@ -192,3 +192,5 @@ NEX-841 — M80 adapters.py translates signed batches through messages.py. Devic
 NEX-842 — M80 readers.py, reader_models.py, reader_schemas.py and retention.py (0197_reader_results) serve AttendanceReaders, ReaderResults and door visibility controls via reader-results.ts.
 
 NEX-843 — M80 reader_duties.py, duty_models.py and duty_schemas.py use migration 0198, reader-duties.ts and ReaderDuties.tsx for reader responsibility and reviews.
+
+NEX-844 — M80 reader_trial.py and ReaderTrial.tsx compare seven days of reader scans against M17 daily manual marks through reader-trial.ts.
