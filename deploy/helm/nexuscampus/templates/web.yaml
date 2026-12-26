@@ -66,6 +66,12 @@ data:
             add_header Cache-Control "public, max-age=31536000, immutable" always;
             try_files $uri =404;
         }
+        # Map data of this installation (D315): one file an operator adds, read in parts. No file, no map.
+        location = /maps/region.pmtiles {
+            alias /usr/share/nginx/maps/region.pmtiles;
+            add_header Cache-Control "no-cache" always;
+            add_header X-Content-Type-Options nosniff always;
+        }
         location / {
             add_header Cache-Control "no-cache" always;
             try_files $uri $uri/ /index.html;
@@ -158,6 +164,11 @@ spec:
               mountPath: /var/cache/nginx
             - name: tmp
               mountPath: /tmp
+            {{- if .Values.web.mapsClaim }}
+            - name: maps
+              mountPath: /usr/share/nginx/maps
+              readOnly: true
+            {{- end }}
       volumes:
         - name: nginx-conf
           configMap:
@@ -166,6 +177,12 @@ spec:
           emptyDir: {}
         - name: tmp
           emptyDir: {}
+        {{- if .Values.web.mapsClaim }}
+        - name: maps
+          persistentVolumeClaim:
+            claimName: {{ .Values.web.mapsClaim }}
+            readOnly: true
+        {{- end }}
 ---
 apiVersion: v1
 kind: Service

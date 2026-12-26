@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  hasLocation,
   DailyTripsInputSchema,
   DailyTripsResultSchema,
   BoardingScanSchema,
@@ -320,4 +321,9 @@ it("limits daily trips to 31 days and replacements to one", () => {
     DailyTripsResultSchema.safeParse({ id: "route", scheduled: 1, skipped: 0, missing: -1 })
       .success,
   ).toBe(false);
+});
+
+it("treats a stop saved at 0, 0 as not placed", () => {
+  expect(hasLocation({ latitude: 0, longitude: 0 })).toBe(false);
+  expect(hasLocation({ latitude: 0, longitude: 77 })).toBe(true);
 });

@@ -1,33 +1,36 @@
-import type { TransportRoute } from "@nexus/contracts";
+import { hasLocation, type TransportRoute } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
 import { Button, Input } from "@nexus/ui-core";
+import { useState } from "react";
+import { StopPlace } from "./StopPlace";
 
 export interface DraftStop {
   readonly id: string;
   readonly name: string;
   readonly scheduledTime: string;
-  readonly latitude: number;
-  readonly longitude: number;
+  /** As typed; both empty while the place is not set. */
+  readonly latitude: string;
+  readonly longitude: string;
 }
 
 export const blankStop = (): DraftStop => ({
   id: globalThis.crypto.randomUUID(),
   name: "",
   scheduledTime: "",
-  latitude: 0,
-  longitude: 0,
+  latitude: "",
+  longitude: "",
 });
 
 export function initialStops(route?: TransportRoute): DraftStop[] {
   if (!route) return [blankStop(), blankStop()];
   return [...route.stops]
     .sort((a, b) => a.order - b.order)
-    .map(({ id, name, scheduledTime, latitude, longitude }) => ({
-      id,
-      name,
-      scheduledTime,
-      latitude,
-      longitude,
+    .map((stop) => ({
+      id: stop.id,
+      name: stop.name,
+      scheduledTime: stop.scheduledTime,
+      latitude: hasLocation(stop) ? String(stop.latitude) : "",
+      longitude: hasLocation(stop) ? String(stop.longitude) : "",
     }));
 }
 
@@ -42,8 +45,9 @@ export function RouteStopsEditor({
   readonly error?: MessageKey;
 }) {
   const t = useText();
+  const [mapFor, setMapFor] = useState<string>();
 
-  const updateStop = (id: string, patch: Partial<Pick<DraftStop, "name" | "scheduledTime">>) =>
+  const updateStop = (id: string, patch: Partial<Omit<DraftStop, "id">>) =>
     onChange(stops.map((s) => (s.id === id ? { ...s, ...patch } : s)));
 
   const moveStop = (index: number, delta: -1 | 1) => {
@@ -77,6 +81,13 @@ export function RouteStopsEditor({
               onChange={(e) => updateStop(stop.id, { scheduledTime: e.target.value })}
             />
           </div>
+          <StopPlace
+            stops={stops}
+            index={index}
+            mapOpen={mapFor === stop.id}
+            onToggleMap={() => setMapFor(mapFor === stop.id ? undefined : stop.id)}
+            onChange={(next) => updateStop(stop.id, next)}
+          />
           <div className="flex flex-wrap gap-2">
             <Button
               variant="secondary"

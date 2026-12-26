@@ -41,3 +41,10 @@ def test_both_install_scripts_start_the_agent() -> None:
 
 def test_the_api_knows_how_many_proxies_stand_in_front() -> None:
     assert "NEXUS_TRUSTED_PROXIES: ${NEXUS_TRUSTED_PROXIES:-2}" in FILE
+
+
+def test_the_map_folder_is_read_only_and_outside_git() -> None:
+    assert "- ${NEXUS_MAPS_DIR:-./maps}:/usr/share/nginx/maps:ro\n" in service("web")
+    assert "*.pmtiles" in (REPO / ".gitignore").read_text(encoding="utf-8").splitlines()
+    conf = (REPO / "frontend" / "apps" / "campus" / "nginx.conf").read_text(encoding="utf-8")
+    assert "alias /usr/share/nginx/maps/region.pmtiles;" in conf

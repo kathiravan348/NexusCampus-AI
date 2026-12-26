@@ -133,6 +133,12 @@ spec:
 - **Upgrading an install from before Stage 4:** add `NEXUS_S3_ACCESS_KEY` and `NEXUS_S3_SECRET_KEY` to the app Secret
   and set `storage.*` first; the `api`, `worker` and `migrate` pods do not start without the two keys.
 
+## 6. Map data (optional)
+
+Put `region.pmtiles` (see "Map data" in the [Compose README](../../compose/README.md)) at the root of a
+PersistentVolumeClaim in the release namespace and set `web.mapsClaim` to its name. The `web` pods mount it read-only,
+so with more than one replica the claim must allow reading from several nodes. Leave it empty for no map.
+
 ## Security defaults
 
 - Every pod runs non-root with `seccompProfile.type: RuntimeDefault`, `automountServiceAccountToken: false`,

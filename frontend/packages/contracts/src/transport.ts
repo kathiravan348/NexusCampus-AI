@@ -38,6 +38,10 @@ export const RouteStopSchema = z.strictObject({
 });
 export type RouteStop = z.infer<typeof RouteStopSchema>;
 
+/** Stops saved before places could be set are at 0, 0 (open sea). They count as "not set" everywhere (NEX-875). */
+export const hasLocation = (stop: Pick<RouteStop, "latitude" | "longitude">): boolean =>
+  stop.latitude !== 0 || stop.longitude !== 0;
+
 export const TransportRouteInputSchema = z
   .strictObject({
     campusId: IdSchema,

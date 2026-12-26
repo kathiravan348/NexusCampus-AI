@@ -6912,6 +6912,10 @@
     "valid": true
   },
   {
+    "text": "Choose the place of stop {number} on the map. The other stops of this route are shown too.",
+    "valid": true
+  },
+  {
     "text": "Choose the session date and time",
     "valid": true
   },
@@ -7197,6 +7201,10 @@
   },
   {
     "text": "Close the earlier year first.",
+    "valid": true
+  },
+  {
+    "text": "Close the map of stop {number}",
     "valid": true
   },
   {
@@ -11552,6 +11560,10 @@
     "valid": true
   },
   {
+    "text": "Enter both values: latitude from -90 to 90 and longitude from -180 to 180, or leave both empty.",
+    "valid": true
+  },
+  {
     "text": "Enter chronology text",
     "valid": true
   },
@@ -15528,6 +15540,10 @@
     "valid": true
   },
   {
+    "text": "Latitude of stop {number}",
+    "valid": true
+  },
+  {
     "text": "Launch checklist",
     "valid": true
   },
@@ -16232,6 +16248,10 @@
     "valid": true
   },
   {
+    "text": "Longitude of stop {number}",
+    "valid": true
+  },
+  {
     "text": "Look at this",
     "valid": true
   },
@@ -16733,6 +16753,10 @@
   },
   {
     "text": "Manual",
+    "valid": true
+  },
+  {
+    "text": "Map of the stops on this route",
     "valid": true
   },
   {
@@ -22316,6 +22340,10 @@
     "valid": true
   },
   {
+    "text": "Place not set yet. This stop is left out of maps and arrival times.",
+    "valid": true
+  },
+  {
     "text": "Place order",
     "valid": true
   },
@@ -27384,6 +27412,10 @@
     "valid": true
   },
   {
+    "text": "Set stop {number} on the map",
+    "valid": true
+  },
+  {
     "text": "Set up an internship or apprenticeship placement.",
     "valid": true
   },
@@ -29948,6 +29980,10 @@
     "valid": true
   },
   {
+    "text": "The map cannot be shown on this device. Everything also works without it.",
+    "valid": true
+  },
+  {
     "text": "The marks have changed. Check the class again.",
     "valid": true
   },
@@ -30332,6 +30368,10 @@
     "valid": true
   },
   {
+    "text": "They are left out of maps, nearest stop and arrival times until you edit the route and set them.",
+    "valid": true
+  },
+  {
     "text": "They cannot sign in yet. Ask the person who runs your installation to check the mail server.",
     "valid": true
   },
@@ -30601,6 +30641,10 @@
   },
   {
     "text": "This install is air-gapped: it never connects to NexusCampus.",
+    "valid": true
+  },
+  {
+    "text": "This installation has no map data. Everything also works without the map.",
     "valid": true
   },
   {
@@ -34264,6 +34308,14 @@
     "valid": true
   },
   {
+    "text": "Zoom in",
+    "valid": true
+  },
+  {
+    "text": "Zoom out",
+    "valid": true
+  },
+  {
     "text": "a family member",
     "valid": true
   },
@@ -35176,6 +35228,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# stop has no place yet} other {# stops have no place yet}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# student researcher} other {# student researchers}}",
     "valid": true
   },
@@ -35508,6 +35564,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# स्टॉप का स्थान अभी तय नहीं है} other {# स्टॉप के स्थान अभी तय नहीं हैं}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# स्वीकृत कार्ड प्रकाशित करें} other {# स्वीकृत कार्ड प्रकाशित करें}}",
     "valid": true
   },
@@ -35645,6 +35705,10 @@
   },
   {
     "text": "{count, plural, one {# நிராகரிக்கப்பட்டது} other {# நிராகரிக்கப்பட்டன}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# நிறுத்தத்திற்கு இடம் இல்லை} other {# நிறுத்தங்களுக்கு இடம் இல்லை}}",
     "valid": true
   },
   {
@@ -38909,6 +38973,18 @@
   },
   {
     "text": "{year} பருவங்களை நகலெடு",
+    "valid": true
+  },
+  {
+    "text": "© OpenStreetMap contributors",
+    "valid": true
+  },
+  {
+    "text": "© OpenStreetMap योगदानकर्ता",
+    "valid": true
+  },
+  {
+    "text": "© OpenStreetMap பங்களிப்பாளர்கள்",
     "valid": true
   },
   {
@@ -43140,6 +43216,10 @@
     "valid": true
   },
   {
+    "text": "इस इंस्टॉलेशन में नक्शे का डेटा नहीं है। नक्शे के बिना भी सब काम करता है।",
+    "valid": true
+  },
+  {
     "text": "इस ईमेल का पहले से एक खाता है।",
     "valid": true
   },
@@ -43333,6 +43413,10 @@
   },
   {
     "text": "इस डिवाइस पर कतार में",
+    "valid": true
+  },
+  {
+    "text": "इस डिवाइस पर नक्शा नहीं दिख सकता। इसके बिना भी सब काम करता है।",
     "valid": true
   },
   {
@@ -43689,6 +43773,10 @@
   },
   {
     "text": "इस मार्ग के शिक्षार्थियों के अभिभावकों को यह सूचना मिलती है, लेकिन उनके शांत समय में नहीं।",
+    "valid": true
+  },
+  {
+    "text": "इस मार्ग के स्टॉप का नक्शा",
     "valid": true
   },
   {
@@ -50568,6 +50656,10 @@
     "valid": true
   },
   {
+    "text": "जब तक आप मार्ग संपादित करके स्थान तय नहीं करते, ये नक्शे, निकटतम स्टॉप और पहुँचने के समय में शामिल नहीं होंगे।",
+    "valid": true
+  },
+  {
     "text": "जब तक कोई इसे फिर शुरू नहीं करता, यह रिपोर्ट किसी को नहीं मिलेगी।",
     "valid": true
   },
@@ -52904,6 +52996,10 @@
     "valid": true
   },
   {
+    "text": "दोनों मान भरें: अक्षांश -90 से 90 और देशांतर -180 से 180, या दोनों खाली छोड़ें।",
+    "valid": true
+  },
+  {
     "text": "दोपहर का भोजन",
     "valid": true
   },
@@ -53073,6 +53169,18 @@
   },
   {
     "text": "नकारात्मक",
+    "valid": true
+  },
+  {
+    "text": "नक्शा छोटा करें",
+    "valid": true
+  },
+  {
+    "text": "नक्शा बड़ा करें",
+    "valid": true
+  },
+  {
+    "text": "नक्शे पर स्टॉप {number} का स्थान चुनें। इस मार्ग के अन्य स्टॉप भी दिखते हैं।",
     "valid": true
   },
   {
@@ -69020,6 +69128,22 @@
     "valid": true
   },
   {
+    "text": "स्टॉप {number} का अक्षांश",
+    "valid": true
+  },
+  {
+    "text": "स्टॉप {number} का देशांतर",
+    "valid": true
+  },
+  {
+    "text": "स्टॉप {number} का नक्शा बंद करें",
+    "valid": true
+  },
+  {
+    "text": "स्टॉप {number} को नक्शे पर तय करें",
+    "valid": true
+  },
+  {
     "text": "स्टॉप असाइनमेंट",
     "valid": true
   },
@@ -69161,6 +69285,10 @@
   },
   {
     "text": "स्थान (वैकल्पिक)",
+    "valid": true
+  },
+  {
+    "text": "स्थान अभी तय नहीं है। यह स्टॉप नक्शे और पहुँचने के समय में शामिल नहीं है।",
     "valid": true
   },
   {
@@ -73212,6 +73340,10 @@
     "valid": true
   },
   {
+    "text": "இடம் இன்னும் அமைக்கப்படவில்லை. இந்த நிறுத்தம் வரைபடத்திலும் வருகை நேரங்களிலும் சேர்க்கப்படாது.",
+    "valid": true
+  },
+  {
     "text": "இடம் பதிவு செய்யப்படவில்லை",
     "valid": true
   },
@@ -74376,6 +74508,10 @@
     "valid": true
   },
   {
+    "text": "இந்த நிறுவலில் வரைபடத் தரவு இல்லை. வரைபடம் இல்லாமலும் அனைத்தும் செயல்படும்.",
+    "valid": true
+  },
+  {
     "text": "இந்த நிறுவலுக்குச் சேவை நிலை இன்னும் கிடைக்கவில்லை. தளத்துடன் அடுத்த தொடர்புக்குப் பிறகு அது இங்கே தோன்றும்.",
     "valid": true
   },
@@ -74713,6 +74849,10 @@
   },
   {
     "text": "இந்த வளாகத்தில் மாணவர்களைச் சேர்க்கவோ மாற்றவோ உங்களால் முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வழித்தட நிறுத்தங்களின் வரைபடம்",
     "valid": true
   },
   {
@@ -75173,6 +75313,10 @@
   },
   {
     "text": "இந்தச் சாதனத்தில் வரிசையில் உள்ளது",
+    "valid": true
+  },
+  {
+    "text": "இந்தச் சாதனத்தில் வரைபடத்தைக் காட்ட முடியாது. அது இல்லாமலும் அனைத்தும் செயல்படும்.",
     "valid": true
   },
   {
@@ -76541,6 +76685,10 @@
   },
   {
     "text": "இரண்டாவது நபர் ஒப்புதல் அளித்த பின்னரே சேவையகம் இணையலாம். குறியீடுகள் ஒரு நாளுக்குள் காலாவதியாகும்.",
+    "valid": true
+  },
+  {
+    "text": "இரண்டு மதிப்புகளையும் உள்ளிடவும்: அட்சரேகை -90 முதல் 90, தீர்க்கரேகை -180 முதல் 180; அல்லது இரண்டையும் காலியாக விடவும்.",
     "valid": true
   },
   {
@@ -84508,6 +84656,10 @@
     "valid": true
   },
   {
+    "text": "சிறிதாக்கு",
+    "valid": true
+  },
+  {
     "text": "சிறிது",
     "valid": true
   },
@@ -89560,6 +89712,22 @@
     "valid": true
   },
   {
+    "text": "நிறுத்தம் {number} அட்சரேகை",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தம் {number} தீர்க்கரேகை",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தம் {number} வரைபடத்தை மூடு",
+    "valid": true
+  },
+  {
+    "text": "நிறுத்தம் {number}-ஐ வரைபடத்தில் அமை",
+    "valid": true
+  },
+  {
     "text": "நிறுத்தம் சேர்",
     "valid": true
   },
@@ -94336,6 +94504,10 @@
     "valid": true
   },
   {
+    "text": "பெரிதாக்கு",
+    "valid": true
+  },
+  {
     "text": "பெரிய எழுத்துகள்",
     "valid": true
   },
@@ -99036,6 +99208,10 @@
     "valid": true
   },
   {
+    "text": "வரைபடத்தில் நிறுத்தம் {number} இடத்தைத் தேர்வுசெய்யவும். இந்த வழித்தடத்தின் மற்ற நிறுத்தங்களும் காட்டப்படும்.",
+    "valid": true
+  },
+  {
     "text": "வரைவாக புதிய வளாக நிகழ்வை உருவாக்கவும்.",
     "valid": true
   },
@@ -99729,6 +99905,10 @@
   },
   {
     "text": "வழித்தடத்தைச் சேமி",
+    "valid": true
+  },
+  {
+    "text": "வழித்தடத்தைத் திருத்தி இடத்தை அமைக்கும் வரை இவை வரைபடம், அருகிலுள்ள நிறுத்தம், வருகை நேரங்களில் சேர்க்கப்படாது.",
     "valid": true
   },
   {
