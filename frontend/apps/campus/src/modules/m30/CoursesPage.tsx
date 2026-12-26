@@ -4,6 +4,7 @@ import { useCourseSpaces } from "@nexus/services";
 import { Badge, Button, Card, EmptyState, Skeleton } from "@nexus/ui-core";
 import { Archive, BookOpen, CheckCircle2, FilePenLine, type LucideIcon } from "lucide-react";
 import { useState } from "react";
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { LastSynced } from "../../app/LastSynced";
 import { CourseSpaceView } from "./CourseSpaceView";
 
@@ -51,6 +52,7 @@ export function CoursesPage() {
         <p className="text-body text-text-secondary">{t("m30.page.intro")}</p>
         <LastSynced updatedAt={spaces.dataUpdatedAt} />
       </header>
+      <ModuleFigures moduleId="M30" />
 
       {selectedSpace ? (
         <CourseSpaceView space={selectedSpace} onBack={() => setSelectedSpaceId(null)} />

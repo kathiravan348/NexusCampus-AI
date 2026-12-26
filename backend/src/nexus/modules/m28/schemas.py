@@ -148,6 +148,20 @@ FigureCode = Literal[
     "marksWaiting",
     "papersSoon",
     "papersNoSeats",
+    "coursesPublished",
+    "coursesDraft",
+    "discussionsWeek",
+    "homeworkOpen",
+    "homeworkDue",
+    "homeworkToMark",
+    "testsOpen",
+    "testsSoon",
+    "testsToMark",
+    "loansOut",
+    "loansOverdue",
+    "holdsReady",
+    "diaryToday",
+    "summariesDraft",
 ]
 FigureUnit = Literal["count", "percent", "minor_units", "days"]
 ModuleId = Annotated[str, StringConstraints(pattern=r"^[MP](0[1-9]|[1-9]\d)$")]

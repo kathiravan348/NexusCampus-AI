@@ -2,6 +2,7 @@ import { getDirection, useText } from "@nexus/i18n";
 import { useCatalogueRecords, useMe } from "@nexus/services";
 import { Button, Tabs } from "@nexus/ui-core";
 import { useState } from "react";
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { LastSynced } from "../../app/LastSynced";
 import { useRuntime } from "../../app/TenantRuntime";
 import { LoadState, readFailed } from "../m35/MasteryList";
@@ -39,6 +40,7 @@ export function LibraryPage() {
         <p className="text-body text-text-secondary">{t("m39.page.intro")}</p>
         <LastSynced updatedAt={records.dataUpdatedAt} />
       </header>
+      <ModuleFigures moduleId="M39" />
       <Tabs
         ariaLabel={t("m39.nav.title")}
         dir={getDirection(locale)}

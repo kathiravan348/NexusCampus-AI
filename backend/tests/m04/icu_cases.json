@@ -2220,6 +2220,10 @@
     "valid": true
   },
   {
+    "text": "Active discussions, last 7 days",
+    "valid": true
+  },
+  {
     "text": "Active from",
     "valid": true
   },
@@ -4324,6 +4328,10 @@
     "valid": true
   },
   {
+    "text": "Attempts waiting for marks",
+    "valid": true
+  },
+  {
     "text": "Attendance",
     "valid": true
   },
@@ -6333,6 +6341,10 @@
   },
   {
     "text": "Children collected today",
+    "valid": true
+  },
+  {
+    "text": "Children with a diary entry today",
     "valid": true
   },
   {
@@ -8488,6 +8500,10 @@
     "valid": true
   },
   {
+    "text": "Courses in draft",
+    "valid": true
+  },
+  {
     "text": "Courses of this year to archive",
     "valid": true
   },
@@ -8993,6 +9009,10 @@
   },
   {
     "text": "Day span: {span}",
+    "valid": true
+  },
+  {
+    "text": "Day summaries not sent today",
     "valid": true
   },
   {
@@ -13836,6 +13856,10 @@
     "valid": true
   },
   {
+    "text": "Handed in, without feedback",
+    "valid": true
+  },
+  {
     "text": "Handed over",
     "valid": true
   },
@@ -14188,6 +14212,10 @@
     "valid": true
   },
   {
+    "text": "Holds ready to collect",
+    "valid": true
+  },
+  {
     "text": "Holiday",
     "valid": true
   },
@@ -14217,6 +14245,10 @@
   },
   {
     "text": "Homeroom teacher",
+    "valid": true
+  },
+  {
+    "text": "Homework due in the next 7 days",
     "valid": true
   },
   {
@@ -15221,6 +15253,10 @@
   },
   {
     "text": "Items",
+    "valid": true
+  },
+  {
+    "text": "Items on loan",
     "valid": true
   },
   {
@@ -21276,6 +21312,10 @@
     "valid": true
   },
   {
+    "text": "Open homework",
+    "valid": true
+  },
+  {
     "text": "Open invoices",
     "valid": true
   },
@@ -21685,6 +21725,10 @@
   },
   {
     "text": "Overdue fees",
+    "valid": true
+  },
+  {
+    "text": "Overdue loans",
     "valid": true
   },
   {
@@ -23585,6 +23629,10 @@
   },
   {
     "text": "Published by {person}",
+    "valid": true
+  },
+  {
+    "text": "Published courses",
     "valid": true
   },
   {
@@ -29929,6 +29977,14 @@
   },
   {
     "text": "Tests",
+    "valid": true
+  },
+  {
+    "text": "Tests open now",
+    "valid": true
+  },
+  {
+    "text": "Tests opening in the next 7 days",
     "valid": true
   },
   {
@@ -39684,6 +39740,10 @@
     "valid": true
   },
   {
+    "text": "अंकों की प्रतीक्षा में प्रयास",
+    "valid": true
+  },
+  {
     "text": "अंकों के लिए खोलें",
     "valid": true
   },
@@ -39957,6 +40017,14 @@
   },
   {
     "text": "अगले 7 दिनों के मूल्यांकन",
+    "valid": true
+  },
+  {
+    "text": "अगले 7 दिनों में खुलने वाले टेस्ट",
+    "valid": true
+  },
+  {
+    "text": "अगले 7 दिनों में देय गृहकार्य",
     "valid": true
   },
   {
@@ -41696,6 +41764,10 @@
     "valid": true
   },
   {
+    "text": "अभी खुले टेस्ट",
+    "valid": true
+  },
+  {
     "text": "अभी चल रही यात्राएँ",
     "valid": true
   },
@@ -42549,6 +42621,14 @@
   },
   {
     "text": "आज के पिकअप बदलाव",
+    "valid": true
+  },
+  {
+    "text": "आज डायरी में दर्ज बच्चे",
+    "valid": true
+  },
+  {
+    "text": "आज न भेजे गए दिन के सारांश",
     "valid": true
   },
   {
@@ -49984,6 +50064,10 @@
     "valid": true
   },
   {
+    "text": "खुला गृहकार्य",
+    "valid": true
+  },
+  {
     "text": "खुली",
     "valid": true
   },
@@ -51437,6 +51521,10 @@
   },
   {
     "text": "जमा नहीं हो सका। अपने उत्तर जाँचें और फिर कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "जमा, बिना फ़ीडबैक के",
     "valid": true
   },
   {
@@ -53613,6 +53701,10 @@
   },
   {
     "text": "देर से जमा करने की समय सीमा {time}",
+    "valid": true
+  },
+  {
+    "text": "देर से लौटने वाले उधार",
     "valid": true
   },
   {
@@ -57117,6 +57209,10 @@
   },
   {
     "text": "प्रकाशित किए जाने वाले रिपोर्ट कार्ड",
+    "valid": true
+  },
+  {
+    "text": "प्रकाशित पाठ्यक्रम",
     "valid": true
   },
   {
@@ -60741,6 +60837,10 @@
   },
   {
     "text": "मसौदा दिखाएँ",
+    "valid": true
+  },
+  {
+    "text": "मसौदा पाठ्यक्रम",
     "valid": true
   },
   {
@@ -64412,6 +64512,10 @@
     "valid": true
   },
   {
+    "text": "लेने के लिए तैयार आरक्षण",
+    "valid": true
+  },
+  {
     "text": "लेने के लिए प्री-ऑर्डर",
     "valid": true
   },
@@ -67397,6 +67501,10 @@
   },
   {
     "text": "सक्रिय कैंपस आपातकाल से जुड़ा है।",
+    "valid": true
+  },
+  {
+    "text": "सक्रिय चर्चाएँ, पिछले 7 दिन",
     "valid": true
   },
   {
@@ -71537,6 +71645,14 @@
   },
   {
     "text": "அடுத்த 7 நாட்களில் செலுத்த வேண்டிய கட்டணம்",
+    "valid": true
+  },
+  {
+    "text": "அடுத்த 7 நாட்களில் திறக்கும் தேர்வுகள்",
+    "valid": true
+  },
+  {
+    "text": "அடுத்த 7 நாட்களில் முடிக்க வேண்டிய வீட்டுப்பாடம்",
     "valid": true
   },
   {
@@ -77584,11 +77700,19 @@
     "valid": true
   },
   {
+    "text": "இன்று அனுப்பப்படாத நாள் சுருக்கங்கள்",
+    "valid": true
+  },
+  {
     "text": "இன்று எதிர்பார்க்கப்படும் பார்வையாளர்கள்",
     "valid": true
   },
   {
     "text": "இன்று ஒப்படைக்கப்பட்ட குழந்தைகள்",
+    "valid": true
+  },
+  {
+    "text": "இன்று நாட்குறிப்பில் பதிவான குழந்தைகள்",
     "valid": true
   },
   {
@@ -77665,6 +77789,10 @@
   },
   {
     "text": "இப்போது ஒத்திசை",
+    "valid": true
+  },
+  {
+    "text": "இப்போது திறந்துள்ள தேர்வுகள்",
     "valid": true
   },
   {
@@ -79732,6 +79860,10 @@
     "valid": true
   },
   {
+    "text": "எடுத்துச் செல்லத் தயாரான முன்பதிவுகள்",
+    "valid": true
+  },
+  {
     "text": "எடை (%)",
     "valid": true
   },
@@ -81669,6 +81801,10 @@
   },
   {
     "text": "கடந்துவிட்டது",
+    "valid": true
+  },
+  {
+    "text": "கடனில் உள்ள பொருட்கள்",
     "valid": true
   },
   {
@@ -85192,6 +85328,10 @@
     "valid": true
   },
   {
+    "text": "சமர்ப்பித்தவை, கருத்து இல்லாதவை",
+    "valid": true
+  },
+  {
     "text": "சமர்ப்பிப்பு இந்தச் சாதனத்தில் சேமிக்கப்பட்டது — இணைப்பு கிடைத்ததும் ஒத்திசைக்கப்படும்",
     "valid": true
   },
@@ -86401,6 +86541,10 @@
   },
   {
     "text": "செயலில் உள்ள வார்ப்புருவைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "செயலில் உள்ள விவாதங்கள், கடந்த 7 நாட்கள்",
     "valid": true
   },
   {
@@ -88208,6 +88352,10 @@
     "valid": true
   },
   {
+    "text": "தாமதமான கடன்கள்",
+    "valid": true
+  },
+  {
     "text": "தாமதமான நிமிடங்கள்",
     "valid": true
   },
@@ -88821,6 +88969,10 @@
   },
   {
     "text": "திறந்த விருப்பப் பாடம்",
+    "valid": true
+  },
+  {
+    "text": "திறந்த வீட்டுப்பாடம்",
     "valid": true
   },
   {
@@ -96892,6 +97044,10 @@
     "valid": true
   },
   {
+    "text": "மதிப்பெண்ணுக்குக் காத்திருக்கும் முயற்சிகள்",
+    "valid": true
+  },
+  {
     "text": "மதிப்பெண்ணை நிராகரிக்க ஒரு குறிப்பைச் சேர்க்கவும்.",
     "valid": true
   },
@@ -100712,6 +100868,10 @@
     "valid": true
   },
   {
+    "text": "வரைவில் உள்ள பாடங்கள்",
+    "valid": true
+  },
+  {
     "text": "வரைவு",
     "valid": true
   },
@@ -102941,6 +103101,10 @@
   },
   {
     "text": "வெளியிடப்பட்ட நிகழ்வைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "வெளியிடப்பட்ட பாடங்கள்",
     "valid": true
   },
   {

@@ -8,6 +8,7 @@ import {
 } from "@nexus/services";
 import { Banner, Button, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { LastSynced } from "../../app/LastSynced";
 import { LoadState, readFailed } from "../m35/MasteryList";
 import { DiaryDayList, usePendingDiaryEntries } from "./DiaryDayList";
@@ -59,6 +60,7 @@ export function DiaryPage() {
         <p className="text-body text-text-secondary">{t("m37.page.intro")}</p>
         <LastSynced updatedAt={entries.dataUpdatedAt} />
       </header>
+      <ModuleFigures moduleId="M37" />
       {notice && (
         <Banner tone="info">{t(notice === "queued" ? "m37.page.queued" : "m37.page.saved")}</Banner>
       )}
