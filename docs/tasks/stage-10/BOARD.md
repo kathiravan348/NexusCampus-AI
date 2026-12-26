@@ -4,9 +4,9 @@
 > `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5). **SP** = security pass (D168).
 > Ideas are in [`ENHANCEMENTS.md`](../../ENHANCEMENTS.md), without the `ENH-` prefix here. Rules: [`STANDARDS.md`](../../STANDARDS.md).
 
-**Step:** list and order approved by the Owner on 2026-12-24 (D310). Starts after Stage 9 is released.
+**Step:** in build since 2026-12-26 (D340). List and order approved by the Owner on 2026-12-24 (D310).
 **Goal:** each person opens the product and sees what needs doing, and the people chosen by the admin can view cameras safely.
-**Builder:** Claude, one task at a time (D237) · **Tasks:** 24 (NEX-851–873, 883), checked again when the stage opens
+**Builder:** Claude, one task at a time (D340); both full checks on `main` once per 5 to 10 tasks · **Tasks:** 24 (NEX-851–873, 883), checked again when the stage opens
 
 ## How this stage works
 - Dashboards come first; cameras do not depend on them and can move earlier if the Owner wants.
@@ -31,8 +31,8 @@
 
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
-| NEX-851 | Shared dashboard parts: figure, trend, comparison and "needs attention" card, with last update | draft | — | 850 | M28-001 |
-| NEX-852 | Needs-attention list (M27, M28): approvals, overdue work and unfinished registers in one place — **SP** | draft | — | 851 | SHARED-008 |
+| NEX-851 | Shared dashboard parts: figure, trend, comparison and "needs attention" card, with last update | planned | Claude | 850 | M28-001 |
+| NEX-852 | Needs-attention list (M27, M28): approvals, overdue work and unfinished registers in one place — **SP** | planned | Claude | 851 | SHARED-008 |
 | NEX-853 | Home for principals and administrators (M28) | draft | — | 852 | M28-001 |
 | NEX-854 | Home for teachers and class teachers (M27, M28) | draft | — | 852 | M28-001, M27-002 |
 | NEX-855 | Home for accountants (M28) | draft | — | 852 | M28-001 |
