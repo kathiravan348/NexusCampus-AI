@@ -1,4 +1,4 @@
-import { expect, type Browser } from "@playwright/test";
+import { expect, type Browser, type Page } from "@playwright/test";
 import { expectScreenReady, menuPaths, withFreshPage } from "../helpers";
 import { realSignIn } from "./helpers";
 
@@ -15,6 +15,13 @@ export async function stagePaths(moduleIds: RegExp): Promise<Set<string>> {
   return new Set(
     MODULES.filter(({ moduleId }) => moduleIds.test(moduleId)).map(({ path }) => `/${path}`),
   );
+}
+
+/** The menu screens in `paths`. The menu follows the rights of the person, so it can be drawn after the page itself. */
+async function stageMenu(page: Page, paths: ReadonlySet<string>, missing: string) {
+  const read = async () => (await menuPaths(page)).filter((path) => paths.has(path));
+  await expect.poll(async () => (await read()).length, missing).toBeGreaterThan(0);
+  return read();
 }
 
 /**
@@ -44,10 +51,9 @@ export async function checkMenuScreens(
     });
 
     await realSignIn(page, email);
-    const visible = (await menuPaths(page)).filter((path) => paths.has(path));
-    if (requireScreens) {
-      expect(visible.length, `No matching ${stage} menu screens for ${role}`).toBeGreaterThan(0);
-    }
+    const visible = requireScreens
+      ? await stageMenu(page, paths, `No matching ${stage} menu screens for ${role}`)
+      : (await menuPaths(page)).filter((path) => paths.has(path));
     for (const path of visible) {
       screen = path;
       await page.goto(path);
@@ -88,7 +94,7 @@ export async function checkTabs(
       }
     });
     await realSignIn(page, email);
-    for (const path of (await menuPaths(page)).filter((item) => paths.has(item))) {
+    for (const path of await stageMenu(page, paths, "No menu screen to open tabs on")) {
       screen = path;
       await page.goto(path);
       await expectScreenReady(page);
@@ -105,5 +111,6 @@ export async function checkTabs(
       }
     }
   });
+  expect(opened.length, "No tab was opened").toBeGreaterThan(0);
   return { opened, failed };
 }
