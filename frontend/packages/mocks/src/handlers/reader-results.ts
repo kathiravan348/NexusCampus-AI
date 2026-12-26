@@ -17,7 +17,7 @@ import { allowedAt } from "./m02Granting";
 import { newId } from "./write";
 const manage = { module: "M80", permission: "m80.devices.manage" } as const;
 const supervise = { module: "M80", permission: "m80.reader.supervise" } as const;
-const assigned = new WeakMap<IotDevice, (ReaderLinkInput & { id: string })[]>();
+export const assigned = new WeakMap<IotDevice, (ReaderLinkInput & { id: string })[]>();
 function people(v: Viewer) {
   if (!v.permissions.has(supervise.permission)) throw new ApiFailure("forbidden");
   const day = tenantDate(v.tenantId);

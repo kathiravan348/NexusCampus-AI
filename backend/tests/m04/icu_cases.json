@@ -3824,6 +3824,10 @@
     "valid": true
   },
   {
+    "text": "Approved backups",
+    "valid": true
+  },
+  {
     "text": "Approved by",
     "valid": true
   },
@@ -5749,6 +5753,10 @@
   },
   {
     "text": "Change level, status or lead. Closed cases cannot be edited.",
+    "valid": true
+  },
+  {
+    "text": "Change responsibility for {device}? The current and new staff and the administrator will be notified.",
     "valid": true
   },
   {
@@ -13536,6 +13544,10 @@
     "valid": true
   },
   {
+    "text": "Hand over",
+    "valid": true
+  },
+  {
     "text": "Hand over to emergency",
     "valid": true
   },
@@ -18224,6 +18236,10 @@
     "valid": true
   },
   {
+    "text": "No active person in charge",
+    "valid": true
+  },
+  {
     "text": "No active sessions.",
     "valid": true
   },
@@ -18345,6 +18361,10 @@
   },
   {
     "text": "No attempts yet",
+    "valid": true
+  },
+  {
+    "text": "No attendance readers are assigned here yet.",
     "valid": true
   },
   {
@@ -21952,6 +21972,10 @@
     "valid": true
   },
   {
+    "text": "Person in charge",
+    "valid": true
+  },
+  {
     "text": "Person on record",
     "valid": true
   },
@@ -23360,6 +23384,14 @@
     "valid": true
   },
   {
+    "text": "Reader duty",
+    "valid": true
+  },
+  {
+    "text": "Reader duty updated",
+    "valid": true
+  },
+  {
     "text": "Reader results",
     "valid": true
   },
@@ -23537,6 +23569,10 @@
   },
   {
     "text": "Received: {quantity}",
+    "valid": true
+  },
+  {
+    "text": "Recent actions",
     "valid": true
   },
   {
@@ -23752,6 +23788,10 @@
     "valid": true
   },
   {
+    "text": "Record incorrect scan",
+    "valid": true
+  },
+  {
     "text": "Record interview outcome",
     "valid": true
   },
@@ -23765,6 +23805,10 @@
   },
   {
     "text": "Record medication dose",
+    "valid": true
+  },
+  {
+    "text": "Record missed scan",
     "valid": true
   },
   {
@@ -25292,6 +25336,10 @@
     "valid": true
   },
   {
+    "text": "Review the scans at the gate desk. Record the finding here without changing attendance.",
+    "valid": true
+  },
+  {
     "text": "Review the tamper-evident audit log, consent records, data requests and the privacy rules that apply.",
     "valid": true
   },
@@ -26213,6 +26261,10 @@
   },
   {
     "text": "Saving…",
+    "valid": true
+  },
+  {
+    "text": "Scan date",
     "valid": true
   },
   {
@@ -28945,6 +28997,10 @@
   },
   {
     "text": "Take or choose a photo",
+    "valid": true
+  },
+  {
+    "text": "Take over",
     "valid": true
   },
   {
@@ -36168,6 +36224,10 @@
     "valid": true
   },
   {
+    "text": "{device} की ज़िम्मेदारी बदलें? वर्तमान और नए कर्मचारी और प्रशासक को सूचना दी जाएगी।",
+    "valid": true
+  },
+  {
     "text": "{device} को मिटाने का अनुरोध किया गया।",
     "valid": true
   },
@@ -36197,6 +36257,10 @@
   },
   {
     "text": "{device} ஐத் திரும்பப் பெற்று அழிக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "{device} பொறுப்பை மாற்றவா? தற்போதைய மற்றும் புதிய பணியாளருக்கும் நிர்வாகிக்கும் அறிவிக்கப்படும்.",
     "valid": true
   },
   {
@@ -40217,6 +40281,10 @@
   },
   {
     "text": "अभी कोई उपस्थिति नहीं",
+    "valid": true
+  },
+  {
+    "text": "अभी कोई उपस्थिति रीडर नहीं सौंपा गया है।",
     "valid": true
   },
   {
@@ -47952,6 +48020,10 @@
     "valid": true
   },
   {
+    "text": "कोई सक्रिय प्रभारी नहीं",
+    "valid": true
+  },
+  {
     "text": "कोई सक्रिय भंडार उपलब्ध नहीं है।",
     "valid": true
   },
@@ -49016,6 +49088,10 @@
     "valid": true
   },
   {
+    "text": "गलत स्कैन दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "गायब",
     "valid": true
   },
@@ -49133,6 +49209,10 @@
   },
   {
     "text": "गेट चुनें।",
+    "valid": true
+  },
+  {
+    "text": "गेट डेस्क पर स्कैन जाँचें। उपस्थिति बदले बिना यहाँ निष्कर्ष दर्ज करें।",
     "valid": true
   },
   {
@@ -50080,6 +50160,10 @@
     "valid": true
   },
   {
+    "text": "छूटा स्कैन दर्ज करें",
+    "valid": true
+  },
+  {
     "text": "छेड़छाड़-प्रकट ऑडिट लॉग, सहमति रिकॉर्ड, डेटा अनुरोध और लागू गोपनीयता नियम देखें।",
     "valid": true
   },
@@ -50221,6 +50305,18 @@
   },
   {
     "text": "जर्नल प्रविष्टि दर्ज हो गई।",
+    "valid": true
+  },
+  {
+    "text": "ज़िम्मेदारी लें",
+    "valid": true
+  },
+  {
+    "text": "ज़िम्मेदारी सहेजें",
+    "valid": true
+  },
+  {
+    "text": "ज़िम्मेदारी सौंपें",
     "valid": true
   },
   {
@@ -56109,6 +56205,10 @@
   },
   {
     "text": "प्रबंधक: {name}",
+    "valid": true
+  },
+  {
+    "text": "प्रभारी",
     "valid": true
   },
   {
@@ -62288,6 +62388,14 @@
     "valid": true
   },
   {
+    "text": "रीडर की ज़िम्मेदारी",
+    "valid": true
+  },
+  {
+    "text": "रीडर की ज़िम्मेदारी अपडेट हुई",
+    "valid": true
+  },
+  {
     "text": "रीडर के परिणाम",
     "valid": true
   },
@@ -68284,6 +68392,10 @@
     "valid": true
   },
   {
+    "text": "स्कैन की तारीख",
+    "valid": true
+  },
+  {
     "text": "स्कैन खुल रहा है…",
     "valid": true
   },
@@ -69016,6 +69128,10 @@
     "valid": true
   },
   {
+    "text": "स्वीकृत विकल्प",
+    "valid": true
+  },
+  {
     "text": "स्वीकृत विक्रेता, खरीद अनुरोध, कोटेशन, खरीद आदेश, माल रसीदें और बिल मिलान देखें।",
     "valid": true
   },
@@ -69520,6 +69636,10 @@
     "valid": true
   },
   {
+    "text": "हाल की कार्रवाइयाँ",
+    "valid": true
+  },
+  {
     "text": "हाल की डिलीवरी",
     "valid": true
   },
@@ -69613,6 +69733,10 @@
   },
   {
     "text": "அங்கீகரிக்கப்பட்ட மணிநேரம்: {required} இல் {approved}",
+    "valid": true
+  },
+  {
+    "text": "அங்கீகரிக்கப்பட்ட மாற்றுப் பொறுப்பாளர்கள்",
     "valid": true
   },
   {
@@ -72477,6 +72601,10 @@
   },
   {
     "text": "இங்கு பணியாளராகப் பணிபுரிந்து, இன்னும் பதிவு இல்லாதவர்கள்.",
+    "valid": true
+  },
+  {
+    "text": "இங்கு வருகைக் கருவிகள் ஏதும் இன்னும் ஒதுக்கப்படவில்லை.",
     "valid": true
   },
   {
@@ -80472,6 +80600,14 @@
     "valid": true
   },
   {
+    "text": "கருவிப் பொறுப்பு",
+    "valid": true
+  },
+  {
+    "text": "கருவிப் பொறுப்பு புதுப்பிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "கருவியைச் சேர்",
     "valid": true
   },
@@ -83124,6 +83260,10 @@
     "valid": true
   },
   {
+    "text": "சமீபத்திய செயல்கள்",
+    "valid": true
+  },
+  {
     "text": "சமீபத்திய நகர்வுகள்",
     "valid": true
   },
@@ -84221,6 +84361,10 @@
   },
   {
     "text": "செயலில் உள்ள பயிற்சிப் பணியைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
+    "text": "செயலில் உள்ள பொறுப்பாளர் இல்லை",
     "valid": true
   },
   {
@@ -85949,6 +86093,10 @@
   },
   {
     "text": "தவறான பதிலுக்குக் கழிக்கப்படும் மதிப்பெண்கள்: {points}",
+    "valid": true
+  },
+  {
+    "text": "தவறான பதிவைக் குறி",
     "valid": true
   },
   {
@@ -94016,6 +94164,10 @@
     "valid": true
   },
   {
+    "text": "பொறுப்பாளர்",
+    "valid": true
+  },
+  {
     "text": "பொறுப்பாளர்: {name}",
     "valid": true
   },
@@ -94033,6 +94185,18 @@
   },
   {
     "text": "பொறுப்புகள் (எதுவும் இல்லையெனில் தனிப்பட்டது)",
+    "valid": true
+  },
+  {
+    "text": "பொறுப்பை ஏற்கவும்",
+    "valid": true
+  },
+  {
+    "text": "பொறுப்பை ஒப்படை",
+    "valid": true
+  },
+  {
+    "text": "பொறுப்பைச் சேமி",
     "valid": true
   },
   {
@@ -99084,6 +99248,10 @@
     "valid": true
   },
   {
+    "text": "வாயில் முகப்பில் பதிவுகளைச் சரிபார்க்கவும். வருகையை மாற்றாமல் முடிவை இங்கு பதிவு செய்யவும்.",
+    "valid": true
+  },
+  {
     "text": "வாயில் வரலாறு இல்லாத செயலில் உள்ள சாதனத்தைத் தேர்ந்தெடுக்கவும். முதல் இணைப்புக்குப் பிறகு வருகைக்கு மட்டுமே பயன்படுத்த முடியும். இயந்திரக் குறியீட்டை மட்டும் உள்ளிடவும்.",
     "valid": true
   },
@@ -99457,6 +99625,10 @@
   },
   {
     "text": "விடுபட்ட கூறு",
+    "valid": true
+  },
+  {
+    "text": "விடுபட்ட பதிவைக் குறி",
     "valid": true
   },
   {

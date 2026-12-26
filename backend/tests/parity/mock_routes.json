@@ -3986,6 +3986,11 @@
   },
   {
     "module": "M80",
+    "method": "GET",
+    "path": "/reader-duties"
+  },
+  {
+    "module": "M80",
     "method": "PATCH",
     "path": "/iot-devices/{id}"
   },
@@ -4028,6 +4033,11 @@
     "module": "M80",
     "method": "POST",
     "path": "/iot-simulations"
+  },
+  {
+    "module": "M80",
+    "method": "POST",
+    "path": "/reader-duties"
   },
   {
     "module": "M81",

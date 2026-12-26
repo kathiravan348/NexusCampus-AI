@@ -7,6 +7,7 @@ import { Forbidden } from "../../pages/Forbidden";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { AccessTab } from "./AccessTab";
 import { AttendanceReaders } from "./AttendanceReaders";
+import { ReaderDuties } from "./ReaderDuties";
 import { DevicesTab } from "./DevicesTab";
 import { EnergyTab } from "./EnergyTab";
 
@@ -38,6 +39,9 @@ export function SmartCampusPage() {
     },
     ...(manage && permissions.includes("m80.reader.supervise")
       ? [{ value: "readers", label: t("m80.reader.title"), content: <AttendanceReaders /> }]
+      : []),
+    ...(permissions.includes("m80.reader.supervise")
+      ? [{ value: "duties", label: t("m80.duty.title"), content: <ReaderDuties /> }]
       : []),
     ...(access ? [{ value: "access", label: t("m80.tab.access"), content: <AccessTab /> }] : []),
     ...(energy ? [{ value: "energy", label: t("m80.tab.energy"), content: <EnergyTab /> }] : []),

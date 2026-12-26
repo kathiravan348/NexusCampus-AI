@@ -190,3 +190,5 @@ NEX-840 — m75/setup.py and 0196_connector_setup support ConnectorSetup.tsx thr
 NEX-841 — M80 adapters.py translates signed batches through messages.py. DeviceSimulator.tsx uses device-adapter.ts in contracts, services and mocks.
 
 NEX-842 — M80 readers.py, reader_models.py, reader_schemas.py and retention.py (0197_reader_results) serve AttendanceReaders, ReaderResults and door visibility controls via reader-results.ts.
+
+NEX-843 — M80 reader_duties.py, duty_models.py and duty_schemas.py use migration 0198, reader-duties.ts and ReaderDuties.tsx for reader responsibility and reviews.

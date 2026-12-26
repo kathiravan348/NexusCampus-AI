@@ -9,7 +9,7 @@ from sqlalchemy import select, update
 from nexus.core.ids import new_id
 from nexus.modules.m78.pages import now
 from nexus.modules.m79.models import EdgeNode
-from nexus.modules.m80 import adapters, reader_schemas, readers, retention
+from nexus.modules.m80 import adapters, duty_schemas, reader_duties, reader_schemas, readers, retention
 from nexus.modules.m80.certificates import new_identity
 from nexus.modules.m80.models import UNITS, IotDevice, IotIdentity, IotMeter, IotSuggestion
 from nexus.modules.m80.router import ENERGY, IN_USE, MANAGE
@@ -161,3 +161,11 @@ async def link_reader(writer: Manager, request: Request) -> reader_schemas.LinkO
 @router.post("/door-retention")
 async def save_door_retention(writer: Manager, request: Request) -> retention.Answer:
     return await retention.set_days(writer, parse(retention.Setting, await request.body()))
+
+
+DutyWriter = Annotated[Writer, Depends(online_writer("M80", readers.RIGHT), scope="function")]
+
+
+@router.post("/reader-duties")
+async def duty(writer: DutyWriter, request: Request) -> duty_schemas.Summary:
+    return await reader_duties.change(writer, parse(duty_schemas.Change, await request.body()))
