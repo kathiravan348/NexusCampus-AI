@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   IotAccessEventSchema,
+  IotDoorEventSchema,
   IotDeviceIdentitySchema,
   IotDeviceSchema,
   IotEnergyMeterSchema,
@@ -201,6 +202,12 @@ describe("IoT access events", () => {
   });
 });
 
+it("requires anonymous subjects and server references on door lists", () => {
+  const masked = { ...event, subjectId: null, clientId: event.id };
+  expect(IotDoorEventSchema.safeParse(masked).success).toBe(true);
+  expect(IotDoorEventSchema.safeParse({ ...masked, subjectId: "learner" }).success).toBe(false);
+  expect(IotDoorEventSchema.safeParse({ ...masked, clientId: "machine-code" }).success).toBe(false);
+});
 describe("IoT energy meters", () => {
   it.each([
     meter,

@@ -217,3 +217,5 @@ control schema gains a field about an institution's learners, families or staff 
 - M75 (NEX-840) · `connector-setup.ts` defines ConnectorStatus and the probe, enable, monitor and retry commands. See the [integration API](guides/api/enterprise/m75.md).
 
 - M80 (NEX-841) · `device-adapter.ts` defines DeviceSimulation and DeviceReportSchema. Three samples per run. See the [device API](guides/api/enterprise/m80.md).
+
+- M80 (NEX-842) · `reader-results.ts` defines reader candidates, dated assignments, named scan results and door retention settings. `iot.ts` provides IotDoorEventSchema for anonymous public responses.

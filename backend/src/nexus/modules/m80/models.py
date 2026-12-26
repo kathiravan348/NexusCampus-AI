@@ -79,6 +79,7 @@ class IotIdentity(Row, Base):
     private_key: Mapped[str | None] = mapped_column(sa.Text())
     issued_at: Mapped[datetime] = mapped_column(_at)
     expires_at: Mapped[datetime] = mapped_column(_at)
+    rotated: Mapped[bool] = mapped_column(sa.Boolean(), server_default=sa.false())
     revoked_at: Mapped[datetime | None] = mapped_column(_at)
 
 
@@ -130,6 +131,7 @@ class IotAccessEvent(Row, Base):
     device_id: Mapped[str] = mapped_column(sa.String(128))
     client_id: Mapped[str] = mapped_column(sa.String(128))
     direction: Mapped[str] = mapped_column(sa.String(8))
+    expires_at: Mapped[datetime | None] = mapped_column(_at)
     subject_kind: Mapped[str] = mapped_column(sa.String(16))
     subject_id: Mapped[str | None] = mapped_column(sa.String(128))
     credential: Mapped[str] = mapped_column(sa.String(16))

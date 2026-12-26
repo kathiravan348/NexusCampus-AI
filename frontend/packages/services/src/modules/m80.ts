@@ -1,5 +1,5 @@
 import {
-  IotAccessEventSchema,
+  IotDoorEventSchema,
   IotDeviceIdentitySchema,
   IotDeviceSchema,
   IotEnergyMeterSchema,
@@ -22,7 +22,7 @@ const DevicePage = pageSchema(IotDeviceSchema);
 const IdentityPage = pageSchema(IotDeviceIdentitySchema);
 const ReadingPage = pageSchema(IotReadingSchema);
 const MeterPage = pageSchema(IotEnergyMeterSchema);
-const AccessEventPage = pageSchema(IotAccessEventSchema);
+const AccessEventPage = pageSchema(IotDoorEventSchema);
 const SuggestionPage = pageSchema(IotEnergySuggestionSchema);
 
 export function useIotDevices(
@@ -67,7 +67,11 @@ export function useIotEnergyMeters() {
 }
 
 export function useIotAccessEvents(
-  filters: { readonly deviceId?: string; readonly outcome?: IotAccessEvent["outcome"] } = {},
+  filters: {
+    readonly page?: number;
+    readonly deviceId?: string;
+    readonly outcome?: IotAccessEvent["outcome"];
+  } = {},
 ) {
   return useScopedQuery(
     (s) => queryKeys.m80.accessEvents(s, filters),

@@ -6,6 +6,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { Forbidden } from "../../pages/Forbidden";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { AccessTab } from "./AccessTab";
+import { AttendanceReaders } from "./AttendanceReaders";
 import { DevicesTab } from "./DevicesTab";
 import { EnergyTab } from "./EnergyTab";
 
@@ -35,6 +36,9 @@ export function SmartCampusPage() {
       label: t("m80.tab.devices"),
       content: <DevicesTab showReadings={readings} showCertificates={manage} />,
     },
+    ...(manage && permissions.includes("m80.reader.supervise")
+      ? [{ value: "readers", label: t("m80.reader.title"), content: <AttendanceReaders /> }]
+      : []),
     ...(access ? [{ value: "access", label: t("m80.tab.access"), content: <AccessTab /> }] : []),
     ...(energy ? [{ value: "energy", label: t("m80.tab.energy"), content: <EnergyTab /> }] : []),
   ];

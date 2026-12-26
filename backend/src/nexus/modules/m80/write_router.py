@@ -9,7 +9,7 @@ from sqlalchemy import select, update
 from nexus.core.ids import new_id
 from nexus.modules.m78.pages import now
 from nexus.modules.m79.models import EdgeNode
-from nexus.modules.m80 import adapters
+from nexus.modules.m80 import adapters, reader_schemas, readers, retention
 from nexus.modules.m80.certificates import new_identity
 from nexus.modules.m80.models import UNITS, IotDevice, IotIdentity, IotMeter, IotSuggestion
 from nexus.modules.m80.router import ENERGY, IN_USE, MANAGE
@@ -24,10 +24,10 @@ Decider = Annotated[Writer, Depends(online_writer("M80", ENERGY), scope="functio
 PROVIDER = "nexus"
 
 
-async def _withdraw(writer: Writer, device: IotDevice, at: datetime) -> None:
+async def _withdraw(writer: Writer, device: IotDevice, at: datetime, *, rotated: bool = False) -> None:
     """Ends the live certificate and forgets its key."""
     live = update(IotIdentity).where(IotIdentity.device_id == device.id, IotIdentity.revoked_at.is_(None))
-    await writer.auth.ctx.db.execute(live.values(revoked_at=at, private_key=None))
+    await writer.auth.ctx.db.execute(live.values(revoked_at=at, private_key=None, rotated=rotated))
 
 
 @router.post("/iot-devices", status_code=201)
@@ -95,10 +95,9 @@ async def certify(writer: Manager, request: Request, row_id: str) -> IdentityOut
     device = await own_row(writer.auth, IotDevice, row_id)
     if device.status == "retired":
         raise conflict()
-    # A certificate counts in seconds. The old one ends in the very moment the new one starts: that is how the gateway
-    # tells a replaced certificate, whose last messages may still arrive, from a withdrawn one.
+    # Only an uninterrupted rotation permits late delivery from the old certificate.
     at = now().replace(microsecond=0)
-    await _withdraw(writer, device, at)
+    await _withdraw(writer, device, at, rotated=True)
     identity = await new_identity(cipher_of(request), device, at)
     writer.auth.ctx.db.add(identity)
     fields = ["certificate"]
@@ -114,7 +113,7 @@ async def withdraw(writer: Manager, row_id: str) -> IdentityOut:
     """Cuts the device off at once, until it gets a new certificate."""
     device = await own_row(writer.auth, IotDevice, row_id)
     live = select(IotIdentity).where(IotIdentity.device_id == device.id, IotIdentity.revoked_at.is_(None))
-    identity = await writer.auth.ctx.db.scalar(live)
+    identity = await writer.auth.ctx.db.scalar(live.with_for_update())
     if identity is None:
         raise conflict()
     identity.revoked_at, identity.private_key = now(), None
@@ -152,3 +151,13 @@ async def simulate_device(writer: Manager, request: Request) -> adapters.Report:
     result = adapters.simulate(parse(adapters.Simulation, await request.body()))
     await writer.audit("deviceSimulation", new_id("sim"), "adapter", "scenario")
     return result
+
+
+@router.post("/attendance-reader-links", status_code=201)
+async def link_reader(writer: Manager, request: Request) -> reader_schemas.LinkOut:
+    return await readers.link(writer, parse(reader_schemas.LinkIn, await request.body()))
+
+
+@router.post("/door-retention")
+async def save_door_retention(writer: Manager, request: Request) -> retention.Answer:
+    return await retention.set_days(writer, parse(retention.Setting, await request.body()))

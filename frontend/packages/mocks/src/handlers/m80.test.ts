@@ -1,5 +1,5 @@
 import {
-  IotAccessEventSchema,
+  IotDoorEventSchema,
   IotDeviceIdentitySchema,
   IotDeviceSchema,
   IotEnergyMeterSchema,
@@ -27,7 +27,7 @@ const ROUTES = {
   "/iot-device-identities": pageSchema(IotDeviceIdentitySchema),
   "/iot-readings": pageSchema(IotReadingSchema),
   "/iot-energy-meters": pageSchema(IotEnergyMeterSchema),
-  "/iot-access-events": pageSchema(IotAccessEventSchema),
+  "/iot-access-events": pageSchema(IotDoorEventSchema),
   "/iot-energy-suggestions": pageSchema(IotEnergySuggestionSchema),
 } as const;
 type Path = keyof typeof ROUTES;
@@ -116,6 +116,13 @@ describe("M80 read handlers", () => {
     }
   });
 
+  it("redacts both subject and device references", async () => {
+    const events = ROUTES["/iot-access-events"].parse(
+      await (await get("/iot-access-events")).json(),
+    );
+    expect(events.items.length).toBeGreaterThan(0);
+    expect(events.items.every((e) => e.subjectId === null && e.clientId === e.id)).toBe(true);
+  });
   it("refuses to list one person's movements", async () => {
     const event = mockDb.iotAccessEvents.find((row) => row.id === IOT_EVENT.rvLearnerOut);
     for (const value of [event?.subjectId ?? "", ""]) {

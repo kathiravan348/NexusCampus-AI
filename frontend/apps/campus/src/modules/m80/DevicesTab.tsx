@@ -1,7 +1,17 @@
 import type { IotDevice, IotReading } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { useIotDeviceIdentities, useIotDevices, useIotReadings } from "@nexus/services";
-import { Badge, EmptyState } from "@nexus/ui-core";
+import { DoorRetentionInputSchema } from "@nexus/contracts";
+import { useState } from "react";
+import { ActionResult, useOnlineAction } from "../../app/OnlineAction";
+import {
+  useMe,
+  useIotAccessEvents,
+  useDoorRetention,
+  useIotDeviceIdentities,
+  useIotDevices,
+  useIotReadings,
+} from "@nexus/services";
+import { Badge, EmptyState, Select, Input, Button } from "@nexus/ui-core";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { DeviceSimulator } from "./DeviceSimulator";
 import { AddDevice } from "./AddDevice";
@@ -33,12 +43,14 @@ interface Rights {
 export function DevicesTab(rights: Rights) {
   const t = useText();
   const query = useIotDevices();
+  const access = useMe().data?.permissions.includes("m80.access.read");
   const rows = query.data?.items;
   return (
     <section className="space-y-4">
       <h2 className="text-section-title font-semibold">{t("m80.tab.devices")}</h2>
       {rights.showCertificates && <AddDevice />}
       {rights.showCertificates && <DeviceSimulator />}
+      {rights.showCertificates && access && <DoorRetention />}
       {!rows ? (
         <TimeQueryState query={query} />
       ) : rows.length === 0 ? (
@@ -133,5 +145,98 @@ function Certificate({ deviceId }: { readonly deviceId: string }) {
           ? t("m80.certificate.revoked", { time: time(newest.revokedAt) })
           : t("m80.certificate.expires", { time: time(newest.expiresAt) })}
     </p>
+  );
+}
+
+function DoorRetention() {
+  const t = useText();
+  const { time, number } = useFormats();
+  const { query, save } = useDoorRetention();
+  const [page, setPage] = useState(1);
+  const events = useIotAccessEvents({ page });
+  const devices = useIotDevices();
+  const [eventId, setEvent] = useState("");
+  const [days, setDays] = useState("");
+  const action = useOnlineAction();
+  const data = events.data;
+  const valid = DoorRetentionInputSchema.safeParse({
+    eventId: eventId || null,
+    days: Number(days),
+  }).data;
+  if (!query.data || query.isError) return <TimeQueryState query={query} />;
+  return (
+    <section className={card}>
+      <h3 className="font-semibold">{t("m80.retention.title")}</h3>
+      <p>{t("m80.retention.note")}</p>
+      <p>
+        {query.data.days
+          ? t("m80.retention.current", { days: number(query.data.days) })
+          : t("m80.retention.unset")}
+      </p>
+      <Select
+        label={t("m80.retention.target")}
+        value={eventId}
+        onChange={(e) => {
+          setEvent(e.target.value);
+          setDays("");
+        }}
+        options={[
+          { value: "", label: t("m80.retention.future") },
+          ...(data?.items ?? []).map((r, index) => ({
+            value: r.id,
+            label: [
+              number((page - 1) * (data?.pageSize ?? 0) + index + 1),
+              devices.data?.items.find((d) => d.id === r.deviceId)?.name,
+              time(r.occurredAt),
+              t(`m60.gate.direction.${r.direction}`),
+            ].join(" · "),
+          })),
+        ]}
+      />
+      {page > 1 && (
+        <Button
+          onClick={() => {
+            setEvent("");
+            setPage(page - 1);
+          }}
+        >
+          {t("common.previousPage")}
+        </Button>
+      )}
+      {data && page * data.pageSize < data.total && (
+        <Button
+          onClick={() => {
+            setEvent("");
+            setPage(page + 1);
+          }}
+        >
+          {t("common.nextPage")}
+        </Button>
+      )}
+      <Input
+        label={t("m80.retention.days")}
+        type="number"
+        min={1}
+        max={36500}
+        value={days}
+        onChange={(e) => setDays(e.target.value)}
+      />
+      <Button
+        disabled={
+          !valid || action.disabled || (!!eventId && !data?.items.some((r) => r.id === eventId))
+        }
+        onClick={() => {
+          if (valid)
+            void action.run(async () => {
+              await save.mutateAsync(valid);
+              setEvent("");
+              setDays("");
+            }, "m80.retention.saved");
+        }}
+      >
+        {t("common.save")}
+      </Button>
+      <ActionResult action={action} />
+    </section>
   );
 }

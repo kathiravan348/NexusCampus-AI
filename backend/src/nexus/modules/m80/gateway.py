@@ -23,10 +23,11 @@ from nexus.modules.m52.models import Vehicle
 from nexus.modules.m60.write_router import WriteInput
 from nexus.modules.m75.tokens import limiter_of, refused
 from nexus.modules.m78.pages import now
-from nexus.modules.m80 import intake
+from nexus.modules.m80 import intake, readers
 from nexus.modules.m80.intake import Refused
 from nexus.modules.m80.messages import MAX_MESSAGE, PATH, Message, fingerprint_of, opened, still_good
-from nexus.modules.m80.models import IotDevice
+from nexus.modules.m80.models import IotDevice, IotIdentity
+from nexus.modules.m80.reader_schemas import AttendanceBatch
 from nexus.modules.online import conflict, parse
 
 router = APIRouter(tags=["m80"], include_in_schema=False)
@@ -90,7 +91,14 @@ async def receive(request: Request) -> Receipt:
     if content is None:
         raise _unknown()
     await _count(request, sender)
-    message = parse(Message, content)
+    message: Message | AttendanceBatch
+    try:
+        message = parse(Message, content)
+    except ApiError as invalid:
+        try:
+            message = parse(AttendanceBatch, content)
+        except ApiError:
+            raise invalid from None
     at = now()
     if not still_good(message.sent_at, sender.ends_at, sender.withdrawn, at):
         raise ApiError(403, "forbidden", "This device's certificate has ended.")
@@ -98,14 +106,35 @@ async def receive(request: Request) -> Receipt:
     async with tenant_transaction(db.sessionmaker(), tenant, app_settings(request), write=True) as session:
         module = "M80" if sender.device_id else "M52"
         await ensure_module_enabled(session, sender.tenant_id, module)
+        device = None
+        if sender.device_id:
+            device = await session.scalar(select(IotDevice).where(IotDevice.id == sender.device_id).with_for_update())
+            # Serialize with withdrawal. Timestamp equality alone cannot establish rotation.
+            identity = await session.scalar(
+                select(IotIdentity)
+                .where(IotIdentity.certificate_fingerprint == fingerprint, IotIdentity.device_id == sender.device_id)
+                .with_for_update(read=True)
+            )
+            if identity is None or (
+                identity.revoked_at is not None
+                and (not identity.rotated or not still_good(message.sent_at, identity.revoked_at, False, now()))
+            ):
+                raise ApiError(403, "forbidden", "This device's certificate has ended.")
+        if isinstance(message, AttendanceBatch):
+            if sender.device_id is None:
+                raise conflict()
+            if not device or not await readers.dedicated(session, device.id):
+                raise ApiError(422, "invalid_request", "Dedicated attendance reader required.")
+            return Receipt(received_at=at, refused=await readers.accept(session, device, message, at))
         if sender.device_id is None:
             vehicle = await session.scalar(select(Vehicle).where(Vehicle.id == sender.vehicle_id))
             if vehicle is None or not vehicle.active or message.readings or message.events:
                 raise conflict()
             return Receipt(received_at=at, refused=await intake.positions(session, vehicle, message.positions, at))
-        device = await session.scalar(select(IotDevice).where(IotDevice.id == sender.device_id))
         if device is None or device.status not in ("active", "faulty") or message.positions:
             raise conflict()  # a device on a wall has no place to tell
+        if message.events and await readers.dedicated(session, device.id):
+            raise conflict()
         bad = await intake.readings(session, device, message.readings, at)
         bad += await intake.events(session, device, message.events, at)
         if message.state and intake.in_time(message.sent_at, at) and at - message.sent_at < intake.AHEAD:
