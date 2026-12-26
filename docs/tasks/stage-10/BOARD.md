@@ -47,7 +47,7 @@
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
 | NEX-860 | Core modules: admissions, learners, attendance, fees, marks, exams | done | Claude | 851, 859 | M28-001 |
-| NEX-861 | Teaching modules: homework, tests, courses, library, early years | draft | — | 851, 859 | M28-001 |
+| NEX-861 | Teaching modules: homework, tests, courses, library, early years | in-progress | Claude | 851, 859 | M28-001 |
 | NEX-862 | Staff and office modules: HR, leave, payroll, stock, purchasing, service desk — **SP** | draft | — | 851, 859 | M28-001 |
 | NEX-863 | Campus modules: transport, hostel, canteen, store, events, trips; health and safeguarding are left out | draft | — | 851, 859 | M28-001 |
 | NEX-864 | Saved views and a weekly summary (M28) — **SP** | draft | — | 853 | M28-002 |
