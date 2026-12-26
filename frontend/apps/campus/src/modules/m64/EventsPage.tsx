@@ -2,6 +2,7 @@ import { getDirection, useText } from "@nexus/i18n";
 import { useMe, useServices } from "@nexus/services";
 import { Tabs } from "@nexus/ui-core";
 import { useState } from "react";
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { Forbidden } from "../../pages/Forbidden";
@@ -88,6 +89,7 @@ export function EventsPage() {
         <h1 className="text-page-title font-semibold text-text-primary">{t("m64.nav.title")}</h1>
         <p className="text-body text-text-secondary">{t("m64.page.intro")}</p>
       </header>
+      <ModuleFigures moduleId="M64" />
       {!online && (
         <p role="status" className="text-body-sm text-text-secondary">
           {t("m64.page.offline")}

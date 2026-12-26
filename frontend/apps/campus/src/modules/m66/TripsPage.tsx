@@ -2,6 +2,7 @@ import { getDirection, useText } from "@nexus/i18n";
 import { useMe, useServices } from "@nexus/services";
 import { Tabs } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { ModuleFigures } from "../../app/ModuleFigures";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { Forbidden } from "../../pages/Forbidden";
@@ -90,6 +91,7 @@ export function TripsPage() {
         <h1 className="text-page-title font-semibold text-text-primary">{t("m66.nav.title")}</h1>
         <p className="text-body text-text-secondary">{t("m66.page.intro")}</p>
       </header>
+      <ModuleFigures moduleId="M66" />
       {!online && (
         <p role="status" className="text-body-sm text-text-secondary">
           {t("m66.page.offline")}

@@ -46,6 +46,12 @@ describe("Module figures handler", () => {
     const user = userWith("staff", "m28.dashboards.read");
     for (const moduleId of [
       ...CORE_IDS,
+      "M52",
+      "M53",
+      "M54",
+      "M55",
+      "M64",
+      "M66",
       "M47",
       "M48",
       "M49",

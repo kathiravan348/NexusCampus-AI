@@ -672,6 +672,14 @@
     "valid": true
   },
   {
+    "text": "14 दिनों में निकलने वाली यात्राएँ",
+    "valid": true
+  },
+  {
+    "text": "14 நாட்களில் புறப்படும் பயணங்கள்",
+    "valid": true
+  },
+  {
     "text": "15 से 300 मिनट के बीच अवधि दर्ज करें",
     "valid": true
   },
@@ -4880,6 +4888,10 @@
     "valid": true
   },
   {
+    "text": "Beds in use",
+    "valid": true
+  },
+  {
     "text": "Before",
     "valid": true
   },
@@ -5657,6 +5669,10 @@
   },
   {
     "text": "Canteen & meal plans",
+    "valid": true
+  },
+  {
+    "text": "Canteen sales today",
     "valid": true
   },
   {
@@ -7997,6 +8013,10 @@
   },
   {
     "text": "Consents",
+    "valid": true
+  },
+  {
+    "text": "Consents still open",
     "valid": true
   },
   {
@@ -12208,6 +12228,14 @@
     "valid": true
   },
   {
+    "text": "Events in draft",
+    "valid": true
+  },
+  {
+    "text": "Events in the next 7 days",
+    "valid": true
+  },
+  {
     "text": "Every backup is encrypted with your keys before it is written.",
     "valid": true
   },
@@ -13249,6 +13277,10 @@
   },
   {
     "text": "Free",
+    "valid": true
+  },
+  {
+    "text": "Free beds",
     "valid": true
   },
   {
@@ -17413,6 +17445,10 @@
   },
   {
     "text": "Meal plans",
+    "valid": true
+  },
+  {
+    "text": "Meal plans in use",
     "valid": true
   },
   {
@@ -21604,6 +21640,14 @@
     "valid": true
   },
   {
+    "text": "Orders ready to collect",
+    "valid": true
+  },
+  {
+    "text": "Orders to prepare",
+    "valid": true
+  },
+  {
     "text": "Orders waiting for goods",
     "valid": true
   },
@@ -21681,6 +21725,10 @@
   },
   {
     "text": "Out-passes",
+    "valid": true
+  },
+  {
+    "text": "Out-passes to decide",
     "valid": true
   },
   {
@@ -23145,6 +23193,10 @@
   },
   {
     "text": "Pre-orders",
+    "valid": true
+  },
+  {
+    "text": "Pre-orders for today",
     "valid": true
   },
   {
@@ -24869,6 +24921,10 @@
   },
   {
     "text": "Registrations",
+    "valid": true
+  },
+  {
+    "text": "Registrations for coming events",
     "valid": true
   },
   {
@@ -29112,6 +29168,10 @@
     "valid": true
   },
   {
+    "text": "Store sales today",
+    "valid": true
+  },
+  {
     "text": "Store: {name}",
     "valid": true
   },
@@ -32108,7 +32168,15 @@
     "valid": true
   },
   {
+    "text": "Trips leaving in 14 days",
+    "valid": true
+  },
+  {
     "text": "Trips on the road",
+    "valid": true
+  },
+  {
+    "text": "Trips on the way now",
     "valid": true
   },
   {
@@ -40104,6 +40172,10 @@
     "valid": true
   },
   {
+    "text": "अगले 7 दिनों के कार्यक्रम",
+    "valid": true
+  },
+  {
     "text": "अगले 7 दिनों के मूल्यांकन",
     "valid": true
   },
@@ -42664,6 +42736,10 @@
     "valid": true
   },
   {
+    "text": "आगामी कार्यक्रमों के पंजीकरण",
+    "valid": true
+  },
+  {
     "text": "आगे",
     "valid": true
   },
@@ -42716,6 +42792,14 @@
     "valid": true
   },
   {
+    "text": "आज के पूर्व-ऑर्डर",
+    "valid": true
+  },
+  {
+    "text": "आज कैंटीन की बिक्री",
+    "valid": true
+  },
+  {
     "text": "आज छुट्टी पर कर्मचारी",
     "valid": true
   },
@@ -42749,6 +42833,10 @@
   },
   {
     "text": "आज सौंपे गए बच्चे",
+    "valid": true
+  },
+  {
+    "text": "आज स्टोर की बिक्री",
     "valid": true
   },
   {
@@ -45525,6 +45613,10 @@
   },
   {
     "text": "उपयोग में नहीं",
+    "valid": true
+  },
+  {
+    "text": "उपयोग में बिस्तर",
     "valid": true
   },
   {
@@ -50124,6 +50216,10 @@
     "valid": true
   },
   {
+    "text": "खाली बिस्तर",
+    "valid": true
+  },
+  {
     "text": "खुराक",
     "valid": true
   },
@@ -50973,6 +51069,10 @@
   },
   {
     "text": "चालू किए गए संदेश टेम्पलेट",
+    "valid": true
+  },
+  {
+    "text": "चालू भोजन योजनाएँ",
     "valid": true
   },
   {
@@ -53096,6 +53196,10 @@
     "valid": true
   },
   {
+    "text": "तैयार किए जाने वाले ऑर्डर",
+    "valid": true
+  },
+  {
     "text": "तैयार चिह्नित करें",
     "valid": true
   },
@@ -54721,6 +54825,10 @@
   },
   {
     "text": "निर्णय की प्रतीक्षा",
+    "valid": true
+  },
+  {
+    "text": "निर्णय की प्रतीक्षा में आउट-पास",
     "valid": true
   },
   {
@@ -60960,6 +61068,10 @@
     "valid": true
   },
   {
+    "text": "मसौदा कार्यक्रम",
+    "valid": true
+  },
+  {
     "text": "मसौदा छिपाएँ",
     "valid": true
   },
@@ -64652,6 +64764,10 @@
     "valid": true
   },
   {
+    "text": "लेने के लिए तैयार ऑर्डर",
+    "valid": true
+  },
+  {
     "text": "लेने के लिए प्री-ऑर्डर",
     "valid": true
   },
@@ -66804,6 +66920,10 @@
     "valid": true
   },
   {
+    "text": "शेष सहमतियाँ",
+    "valid": true
+  },
+  {
     "text": "शेष: {amount}",
     "valid": true
   },
@@ -68321,6 +68441,10 @@
   },
   {
     "text": "समय पर",
+    "valid": true
+  },
+  {
+    "text": "समय पर न लौटे छात्रावासी",
     "valid": true
   },
   {
@@ -71789,6 +71913,10 @@
   },
   {
     "text": "அடுத்த 14 நாட்களின் தேர்வுத் தாள்கள்",
+    "valid": true
+  },
+  {
+    "text": "அடுத்த 7 நாட்களின் நிகழ்வுகள்",
     "valid": true
   },
   {
@@ -77908,6 +78036,14 @@
     "valid": true
   },
   {
+    "text": "இன்றைய உணவக விற்பனைகள்",
+    "valid": true
+  },
+  {
+    "text": "இன்றைய கடை விற்பனைகள்",
+    "valid": true
+  },
+  {
     "text": "இன்றைய கண்ணோட்டம்",
     "valid": true
   },
@@ -77925,6 +78061,10 @@
   },
   {
     "text": "இன்றைய பேருந்துப் பயணங்கள்",
+    "valid": true
+  },
+  {
+    "text": "இன்றைய முன் ஆர்டர்கள்",
     "valid": true
   },
   {
@@ -80025,6 +80165,10 @@
   },
   {
     "text": "எடுத்துக்காட்டாக, இது எடுக்கப்பட்ட ஒப்பந்தம் அல்லது அட்டவணை.",
+    "valid": true
+  },
+  {
+    "text": "எடுத்துச் செல்லத் தயாரான ஆர்டர்கள்",
     "valid": true
   },
   {
@@ -83889,6 +84033,10 @@
   },
   {
     "text": "காலியாக இல்லாத கோப்பைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "காலியான படுக்கைகள்",
     "valid": true
   },
   {
@@ -88072,6 +88220,10 @@
     "valid": true
   },
   {
+    "text": "தயார் செய்ய வேண்டிய ஆர்டர்கள்",
+    "valid": true
+  },
+  {
     "text": "தரகு {amount}",
     "valid": true
   },
@@ -90484,6 +90636,10 @@
     "valid": true
   },
   {
+    "text": "நடப்பில் உள்ள உணவுத் திட்டங்கள்",
+    "valid": true
+  },
+  {
     "text": "நடப்பு இரவல்கள்",
     "valid": true
   },
@@ -92340,6 +92496,10 @@
     "valid": true
   },
   {
+    "text": "நேரத்தில் திரும்பாத விடுதி மாணவர்கள்",
+    "valid": true
+  },
+  {
     "text": "நேரத்தை மாற்றுதல்",
     "valid": true
   },
@@ -93688,6 +93848,10 @@
     "valid": true
   },
   {
+    "text": "பதில் வராத ஒப்புதல்கள்",
+    "valid": true
+  },
+  {
     "text": "பதில் வராத சேர்க்கை அழைப்புகள்",
     "valid": true
   },
@@ -94381,6 +94545,10 @@
   },
   {
     "text": "பயன்பாட்டில் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "பயன்பாட்டில் உள்ள படுக்கைகள்",
     "valid": true
   },
   {
@@ -98860,6 +99028,10 @@
     "valid": true
   },
   {
+    "text": "முடிவுக்குக் காத்திருக்கும் வெளியேறும் அனுமதிகள்",
+    "valid": true
+  },
+  {
     "text": "முடிவுடன் உங்கள் பெயர் பதிவாகும். எந்தக் கருவியும் தானாக மாறாது: ஒருவர் வேலையைச் செய்ய வேண்டும்.",
     "valid": true
   },
@@ -100592,6 +100764,10 @@
     "valid": true
   },
   {
+    "text": "வரவிருக்கும் நிகழ்வுகளுக்கான பதிவுகள்",
+    "valid": true
+  },
+  {
     "text": "வரவிருக்கும் வெளியிடப்பட்ட பட்டியல்கள் எதுவும் இல்லை.",
     "valid": true
   },
@@ -101089,6 +101265,10 @@
   },
   {
     "text": "வரைவாகச் சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "வரைவில் உள்ள நிகழ்வுகள்",
     "valid": true
   },
   {
