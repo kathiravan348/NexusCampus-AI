@@ -4,7 +4,7 @@ from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, text
+from sqlalchemy import Connection, Engine, text
 
 from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
 from tests.db.m52 import manager, post
@@ -24,7 +24,7 @@ from tests.db.m66.test_trips_journey import iso, jpost
 from tests.fake_keycloak import FakeKeycloak
 
 
-def _seed_occasion_sources(conn, ids: dict[str, str], ids_b: dict[str, str]) -> dict[str, str]:
+def _seed_occasion_sources(conn: Connection, ids: dict[str, str], ids_b: dict[str, str]) -> dict[str, str]:
     now = datetime.now(UTC)
     starts = now + timedelta(days=3)
     ends = starts + timedelta(hours=4)
@@ -125,7 +125,7 @@ def _seed_occasion_sources(conn, ids: dict[str, str], ids_b: dict[str, str]) -> 
     }
 
 
-def _cleanup_occasion_sources(conn) -> None:
+def _cleanup_occasion_sources(conn: Connection) -> None:
     for stmt in (
         "DELETE FROM hall_tickets WHERE id IN ('m66-ht-1','m66-ht-2')",
         "DELETE FROM exams WHERE id = 'm66-exam-1'",

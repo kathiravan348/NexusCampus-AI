@@ -102,7 +102,7 @@ export function TripTravel({
           {view.breaches.map((b, idx) => (
             <li
               key={`${b.busId}-${b.kind}-${idx}`}
-              className="rounded-md border border-danger-border bg-danger-bg px-2.5 py-1.5 text-body-sm text-danger-text"
+              className="rounded-md border border-danger bg-danger-subtle px-2.5 py-1.5 text-body-sm text-danger-text"
             >
               {t(`m66.travel.breach.${camel(b.kind)}` as MessageKey, {
                 bus: b.busLabel,

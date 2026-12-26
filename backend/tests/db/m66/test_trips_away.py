@@ -5,7 +5,7 @@ from uuid import uuid4
 from zoneinfo import ZoneInfo
 
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, text
+from sqlalchemy import Connection, Engine, text
 
 from tests.db.m52 import manager, post
 from tests.db.m60 import API, TENANT_A, TENANT_B, tenant_ids
@@ -18,7 +18,7 @@ from tests.db.m66.test_trips_journey import iso, jpost
 from tests.fake_keycloak import FakeKeycloak
 
 
-def _seed_sessions(conn, ids: dict[str, str], ids_b: dict[str, str], day: date) -> dict[str, str]:
+def _seed_sessions(conn: Connection, ids: dict[str, str], ids_b: dict[str, str], day: date) -> dict[str, str]:
     cal_id = str(
         conn.scalar(
             text("SELECT id FROM academic_calendars WHERE tenant_id = :t AND institution_id = :i LIMIT 1"),
@@ -125,7 +125,7 @@ def _seed_sessions(conn, ids: dict[str, str], ids_b: dict[str, str], day: date) 
     }
 
 
-def _guardian(conn, rel_id: str, guardian: str, learner_person: str) -> None:
+def _guardian(conn: Connection, rel_id: str, guardian: str, learner_person: str) -> None:
     conn.execute(
         text(
             "INSERT INTO guardian_relationships (id, tenant_id, guardian_person_id, learner_person_id, kind, "
@@ -136,7 +136,7 @@ def _guardian(conn, rel_id: str, guardian: str, learner_person: str) -> None:
     )
 
 
-def _cleanup_sessions(conn) -> None:
+def _cleanup_sessions(conn: Connection) -> None:
     for stmt in (
         "DELETE FROM guardian_relationships WHERE id LIKE 'm66-away-rel-%'",
         "DELETE FROM attendance_marks WHERE session_id LIKE 'm66-ses-%'",

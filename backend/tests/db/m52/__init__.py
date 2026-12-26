@@ -2,6 +2,7 @@
 
 from collections.abc import Iterator, Mapping
 from datetime import UTC, datetime
+from typing import Any
 from uuid import uuid4
 
 import pytest
@@ -131,7 +132,7 @@ def tap(
     return {"action": action, "at": when, "clientId": str(uuid4()), "deviceId": device, **more}
 
 
-def post(client: TestClient, path: str, body: Mapping[str, object], expected: int) -> dict[str, object]:
+def post(client: TestClient, path: str, body: Mapping[str, object], expected: int) -> dict[str, Any]:
     response = client.post(API + path, json=body, headers=key())
     assert response.status_code == expected, response.text
     result: dict[str, object] = response.json()

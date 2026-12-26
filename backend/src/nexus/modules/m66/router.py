@@ -59,6 +59,9 @@ from nexus.modules.m66.travel_schemas import HiredDriverContactsOut, TripDriverS
 router = APIRouter(prefix="/api/v1", tags=["m66"])
 Read = Annotated[Authorized, Depends(require(service.READ, "M66"), scope="function")]
 Manage = Annotated[Authorized, Depends(require(service.MANAGE, "M66"), scope="function")]
+# Who is where on a trip, driver contacts and sealed reasons stay with people: closed to API clients (M75, D291).
+PeopleRead = Annotated[Authorized, Depends(require(service.READ, "M66", people_only=True), scope="function")]
+PeopleManage = Annotated[Authorized, Depends(require(service.MANAGE, "M66", people_only=True), scope="function")]
 StudentLead = Annotated[Authorized, Depends(journey_leaders.student_leader_guard(), scope="function")]
 Paging = Annotated[PageQuery, Depends(page_query)]
 TripId = Annotated[str | None, Query(alias="tripId")]
@@ -186,13 +189,13 @@ async def rolls(auth: Read, page: Paging, trip_id: TripId = None) -> Page[TripRo
 
 
 @router.get("/trips/{row_id}/journey")
-async def trip_journey(auth: Read, row_id: str) -> JourneyViewOut:
+async def trip_journey(auth: PeopleRead, row_id: str) -> JourneyViewOut:
     return await journey.get_view(auth, row_id)
 
 
 @router.get("/trips/{row_id}/journey/exceptions")
 async def trip_journey_exceptions(
-    auth: Read, row_id: str, request: Request, response: Response
+    auth: PeopleRead, row_id: str, request: Request, response: Response
 ) -> JourneyExceptionsOut:
     result = await journey_checks.get_exceptions(auth, row_id, request.app.state.field_cipher)
     response.headers["Cache-Control"] = "no-store"
@@ -200,50 +203,52 @@ async def trip_journey_exceptions(
 
 
 @router.get("/trips/{row_id}/readiness")
-async def trip_readiness(auth: Read, row_id: str) -> readiness.TripReadinessOut:
+async def trip_readiness(auth: PeopleRead, row_id: str) -> readiness.TripReadinessOut:
     return await readiness.get_readiness(auth, row_id)
 
 
 @router.get("/trips/{row_id}/messages")
-async def trip_messages(auth: Read, row_id: str) -> messages.TripMessagesOut:
+async def trip_messages(auth: PeopleRead, row_id: str) -> messages.TripMessagesOut:
     return await messages.get_messages(auth, row_id)
 
 
 @router.get("/trips/{row_id}/groups")
-async def trip_groups(auth: Read, row_id: str) -> TripGroupsViewOut:
+async def trip_groups(auth: PeopleRead, row_id: str) -> TripGroupsViewOut:
     return await groups.get_groups_view(auth, row_id)
 
 
 @router.get("/trips/{row_id}/stays")
-async def trip_stays(auth: Read, row_id: str) -> TripStaysViewOut:
+async def trip_stays(auth: PeopleRead, row_id: str) -> TripStaysViewOut:
     return await stays_view.get_stays_view(auth, row_id)
 
 
 @router.get("/trips/{row_id}/movements")
-async def trip_movements(auth: Read, row_id: str) -> TripMovementsViewOut:
+async def trip_movements(auth: PeopleRead, row_id: str) -> TripMovementsViewOut:
     return await movements.get_movements_view(auth, row_id)
 
 
 @router.get("/trips/{row_id}/travel")
-async def trip_travel(auth: Read, row_id: str) -> TripTravelViewOut:
+async def trip_travel(auth: PeopleRead, row_id: str) -> TripTravelViewOut:
     return await travel_view.get_travel_view(auth, row_id)
 
 
 @router.get("/trips/{row_id}/travel/hired-contacts")
-async def trip_hired_contacts(auth: Read, row_id: str, request: Request, response: Response) -> HiredDriverContactsOut:
+async def trip_hired_contacts(
+    auth: PeopleRead, row_id: str, request: Request, response: Response
+) -> HiredDriverContactsOut:
     result = await travel_view.get_hired_contacts(auth, row_id, request.app.state.field_cipher)
     response.headers["Cache-Control"] = "no-store"
     return result
 
 
 @router.get("/trips/{row_id}/buses/{bus_id}/driver-sheet")
-async def trip_driver_sheet(auth: Read, row_id: str, bus_id: str) -> TripDriverSheetOut:
+async def trip_driver_sheet(auth: PeopleRead, row_id: str, bus_id: str) -> TripDriverSheetOut:
     return await travel_view.get_driver_sheet(auth, row_id, bus_id)
 
 
 @router.get("/trips/occasion-prefill")
 async def trip_occasion_prefill(
-    auth: Manage,
+    auth: PeopleManage,
     kind: Annotated[LinkedOccasionKind, Query()],
     source_id: Annotated[str, Query(alias="sourceId")],
 ) -> TripOccasionPrefillOut:
@@ -251,7 +256,7 @@ async def trip_occasion_prefill(
 
 
 @router.get("/trips/{row_id}/occasion-sync")
-async def trip_occasion_sync(auth: Read, row_id: str) -> TripOccasionSyncOut:
+async def trip_occasion_sync(auth: PeopleRead, row_id: str) -> TripOccasionSyncOut:
     return await occasions.get_occasion_sync(auth, row_id)
 
 
