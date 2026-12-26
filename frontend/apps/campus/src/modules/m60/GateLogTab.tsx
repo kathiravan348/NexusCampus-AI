@@ -12,7 +12,9 @@ import {
   type MessageKey,
 } from "@nexus/i18n";
 import { useGateLog, useRecordGateEntry, useVisitorPasses } from "@nexus/services";
-import { Badge, EmptyState, Select } from "@nexus/ui-core";
+import { GateDesk } from "./GateDesk";
+import { GatePapers } from "./GatePapers";
+import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -35,15 +37,19 @@ function uniqueGates(entries: readonly GateLogEntry[]): readonly GateOption[] {
  * Gate log (M60, `m60.gate.record` only). Learner rows are location data of minors (D192 rule 1): the screen shows
  * "Learner", never a learner name or id. Visitors show the pass's name; vehicles their plate.
  */
-export function GateLogTab() {
+export function GateLogTab({ visitorRead }: { readonly visitorRead: boolean }) {
+  const [page, setPage] = useState(1);
   const t = useText();
   const [kind, setKind] = useState<GateSubjectKind | "">("");
   const [notice, setNotice] = useState<MessageKey | null>(null);
   const allEntries = useGateLog();
-  const entries = useGateLog(kind === "" ? {} : { subjectKind: kind });
-  const passes = useVisitorPasses();
+  const entries = useGateLog({
+    ...(page > 1 ? { page } : {}),
+    ...(kind ? { subjectKind: kind } : {}),
+  });
+  const passes = useVisitorPasses({}, visitorRead);
   const record = useRecordGateEntry();
-  const passList = passes.data?.items ?? [];
+  const passList = visitorRead ? (passes.data?.items ?? []) : [];
   const names = new Map(passList.map((pass) => [pass.id, pass.visitorName]));
   const gates = uniqueGates(allEntries.data?.items ?? entries.data?.items ?? []);
   const options = [
@@ -67,14 +73,31 @@ export function GateLogTab() {
           </p>
         )}
       </div>
+      {visitorRead && <GateDesk />}
       <div className="max-w-xs">
         <Select
           label={t("m60.filter.subject")}
           options={options}
           value={kind}
-          onChange={(event) => setKind(event.target.value as GateSubjectKind | "")}
+          onChange={(event) => {
+            setPage(1);
+            setKind(event.target.value as GateSubjectKind | "");
+          }}
         />
       </div>
+      {entries.data && (
+        <>
+          <GatePapers kind={kind} />
+          <div className="flex gap-2">
+            {page > 1 && (
+              <Button onClick={() => setPage(page - 1)}>{t("common.previousPage")}</Button>
+            )}
+            {page * entries.data.pageSize < entries.data.total && (
+              <Button onClick={() => setPage(page + 1)}>{t("common.nextPage")}</Button>
+            )}
+          </div>
+        </>
+      )}
       {!entries.data ? (
         <TimeQueryState query={entries} />
       ) : entries.data.items.length === 0 ? (
@@ -136,6 +159,9 @@ function EntryRow({
       </div>
       {entry.correctsEntryId && <p className="text-body-sm">{t("m60.gate.correction")}</p>}
       {entry.deviceId === null && <p className="text-body-sm">{t("m60.gate.desk")}</p>}
+      {entry.subjectKind === "learner" && entry.direction === "in" && (
+        <GatePapers kind="learner" arrival={entry.id} />
+      )}
       <div className="pt-1">
         <GateEntryForm
           gates={gates}

@@ -1,6 +1,7 @@
 import { GATE_LOG, GATE_RESTRICTION, mockDb, TENANT, VISITOR_PASS } from "@nexus/mocks";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import * as xlsx from "../../app/xlsx";
 import { MODULES } from "../../app/modules";
 import { persona, renderApp } from "../../test/renderApp";
 
@@ -58,6 +59,64 @@ describe("VisitorsGatePage (M60)", () => {
     const person = mockDb.people.find((p) => p.id === profile.personId)!;
     for (const part of person.legalName.split(" ")) expect(list).not.toHaveTextContent(part);
     expect(list).not.toHaveTextContent(learnerEntry.subjectRefId!);
+  });
+
+  it("lists pending visitors and exports only masked rows matching the subject", async () => {
+    const save = vi.spyOn(xlsx, "downloadXlsx").mockImplementation(() => undefined);
+    try {
+      renderApp(route, { as: persona(TENANT.riverside, "admin"), modules: MODULES });
+      fireEvent.mouseDown(await screen.findByRole("tab", { name: "Gate log" }, T));
+      fireEvent.change(await screen.findByLabelText("Visitor status", {}, T), {
+        target: { value: "pre_registered" },
+      });
+      expect(await screen.findByText(nameOf(VISITOR_PASS.rvPreRegistered), {}, T)).toBeVisible();
+      fireEvent.change(screen.getByLabelText("Who"), { target: { value: "learner" } });
+      fireEvent.click(await screen.findByRole("button", { name: "Download register in Excel" }, T));
+      await waitFor(() => expect(save).toHaveBeenCalledOnce(), T);
+      const rows = save.mock.calls[0]![1].slice(1);
+      expect(rows.length).toBeGreaterThan(0);
+      expect(rows.every((row) => row[1] === "Learner")).toBe(true);
+      const entry = mockDb.gateLogEntries.find((e) => e.id === GATE_LOG.rvLearnerOut)!;
+      expect(JSON.stringify(rows)).not.toContain(entry.subjectRefId!);
+    } finally {
+      save.mockRestore();
+    }
+  });
+
+  it("prints one anonymous late slip for a learner arrival", async () => {
+    const entries = mockDb.gateLogEntries;
+    const source = entries.find((e) => e.id === GATE_LOG.rvLearnerOut)!;
+    const print = vi.spyOn(window, "print").mockImplementation(() => undefined);
+    const start = entries.length;
+    try {
+      entries.push({ ...source, id: "test-in", direction: "in" });
+      renderApp(route, { as: persona(TENANT.riverside, "admin"), modules: MODULES });
+      fireEvent.mouseDown(await screen.findByRole("tab", { name: "Gate log" }, T));
+      fireEvent.click(await screen.findByRole("button", { name: "Late slip" }, T));
+      await waitFor(() => expect(print).toHaveBeenCalledOnce(), T);
+      expect(document.body).not.toHaveTextContent(source.subjectRefId!);
+    } finally {
+      entries.splice(start);
+      print.mockRestore();
+    }
+  });
+
+  it("refuses a late slip when the arrival was corrected", async () => {
+    const entries = mockDb.gateLogEntries;
+    const source = entries.find((e) => e.id === GATE_LOG.rvLearnerOut)!;
+    const start = entries.length;
+    try {
+      entries.push(
+        { ...source, id: "test-arrival", direction: "in" },
+        { ...source, id: "test-correction", correctsEntryId: "test-arrival" },
+      );
+      renderApp(route, { as: persona(TENANT.riverside, "admin"), modules: MODULES });
+      fireEvent.mouseDown(await screen.findByRole("tab", { name: "Gate log" }, T));
+      fireEvent.click(await screen.findByRole("button", { name: "Late slip" }, T));
+      expect(await screen.findByRole("alert", {}, T)).toBeVisible();
+    } finally {
+      entries.splice(start);
+    }
   });
 
   it("marks corrections and hides ended restrictions until Active only is off", async () => {
