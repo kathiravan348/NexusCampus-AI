@@ -39,8 +39,9 @@ function state(): State {
   return data;
 }
 
-/** Past its own expiry a position is no longer shown to anyone. */
+/** Past its own expiry a position is no longer shown to anyone; the demo bus also has some still to come. */
 export function visible(row: VehiclePosition): boolean {
+  if (Date.parse(row.at) > Date.now()) return false;
   const end = state().expires.get(row);
   return end === undefined || end > Date.now();
 }
