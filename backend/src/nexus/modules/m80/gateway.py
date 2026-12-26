@@ -19,7 +19,7 @@ from nexus.core.request_context import app_settings
 from nexus.core.schemas import Contract
 from nexus.core.tenancy import TenantContext, tenant_transaction
 from nexus.modules.m12.ratelimit import Limited, Window
-from nexus.modules.m52.models import Vehicle
+from nexus.modules.m52.models import Vehicle, VehicleTracker
 from nexus.modules.m60.write_router import WriteInput
 from nexus.modules.m75.tokens import limiter_of, refused
 from nexus.modules.m78.pages import now
@@ -127,10 +127,19 @@ async def receive(request: Request) -> Receipt:
                 raise ApiError(422, "invalid_request", "Dedicated attendance reader required.")
             return Receipt(received_at=at, refused=await readers.accept(session, device, message, at))
         if sender.device_id is None:
-            vehicle = await session.scalar(select(Vehicle).where(Vehicle.id == sender.vehicle_id))
+            vehicle = await session.scalar(select(Vehicle).where(Vehicle.id == sender.vehicle_id).with_for_update())
             if vehicle is None or not vehicle.active or message.readings or message.events:
                 raise conflict()
-            return Receipt(received_at=at, refused=await intake.positions(session, vehicle, message.positions, at))
+            tracker = await session.scalar(
+                select(VehicleTracker)
+                .where(VehicleTracker.certificate_fingerprint == fingerprint, VehicleTracker.vehicle_id == vehicle.id)
+                .with_for_update(read=True)
+            )
+            if not tracker or tracker.revoked_at or message.sent_at < tracker.issued_at:
+                raise ApiError(403, "forbidden", "Tracker is not active.")
+            return Receipt(
+                received_at=at, refused=await intake.positions(session, vehicle, message.positions, at, tracker.source)
+            )
         if device is None or device.status not in ("active", "faulty") or message.positions:
             raise conflict()  # a device on a wall has no place to tell
         if message.events and await readers.dedicated(session, device.id):

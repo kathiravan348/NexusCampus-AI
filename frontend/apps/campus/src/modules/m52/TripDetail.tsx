@@ -26,6 +26,7 @@ import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { useM52Permission } from "./actionError";
+import { PositionExpiry } from "./PositionExpiry";
 import { BoardingScanForm } from "./BoardingScanForm";
 
 const SCAN_EVENT_TONE: Readonly<Record<BoardingEvent, "success" | "info" | "warning">> = {
@@ -140,6 +141,7 @@ export function TripDetail({
                       : t("m52.trip.positionRecorded")}
                   </span>
                   <span className="text-text-secondary">{formatTime(pos.at)}</span>
+                  {canManage && <PositionExpiry position={pos} time={formatTime(pos.at)} />}
                 </li>
               );
             })}

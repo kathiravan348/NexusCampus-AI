@@ -9,6 +9,7 @@ import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { dayIn } from "../m41/SessionSchedule";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { DriverAssignmentDialog } from "./DriverAssignmentDialog";
+import { PositionSources } from "./PositionSources";
 import { card } from "./RoutesTab";
 import { VehicleDialog } from "./VehicleDialog";
 
@@ -110,6 +111,7 @@ function VehicleCard({
         <div className="flex flex-wrap items-center gap-2 pt-1">
           <VehicleDialog vehicle={vehicle} onNotice={onNotice} />
           <DriverAssignmentDialog vehicle={vehicle} onNotice={onNotice} />
+          {vehicle.active && <PositionSources vehicleId={vehicle.id} plate={vehicle.plate} />}
         </div>
       )}
     </li>

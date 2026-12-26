@@ -18,7 +18,7 @@ import {
   type TransportTripStatus,
 } from "@nexus/contracts";
 import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import { useScopedQuery, NO_PERSIST } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const TransportRoutePage = pageSchema(TransportRouteSchema);
@@ -103,6 +103,7 @@ export function useVehiclePositions(tripId: string | null) {
         { signal },
       ),
     Boolean(tripId),
+    NO_PERSIST,
   );
 }
 

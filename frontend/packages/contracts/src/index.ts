@@ -1,4 +1,5 @@
 export * from "./arrival-check";
+export * from "./position-sources";
 export * from "./reader-trial";
 export * from "./reader-duties";
 export * from "./reader-results";

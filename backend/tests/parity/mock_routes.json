@@ -1252,6 +1252,16 @@
   {
     "module": "M52",
     "method": "GET",
+    "path": "/position-phones"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
+    "path": "/position-sources/{vehicleId}"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
     "path": "/route-suggestions"
   },
   {
@@ -1373,6 +1383,26 @@
     "module": "M52",
     "method": "POST",
     "path": "/driver-assignments"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/position-certificates"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/position-expiry"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/position-phones"
+  },
+  {
+    "module": "M52",
+    "method": "POST",
+    "path": "/position-sources"
   },
   {
     "module": "M52",

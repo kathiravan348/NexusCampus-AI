@@ -19,6 +19,7 @@ import {
 import { ApiFailure, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
+import { visible } from "./position-sources";
 import { found, get, list } from "./route";
 
 const READ = { module: "M52", permission: "m52.transport.read" } as const;
@@ -129,7 +130,7 @@ export const m52Handlers = [
   get("/transport-trips/:id/positions", READ, (ctx) => {
     const trip = found(scopedTrips(ctx.viewer).find((row) => row.id === ctx.params["id"]));
     const rows = mockDb.vehiclePositions
-      .filter((row) => row.tripId === trip.id)
+      .filter((row) => row.tripId === trip.id && visible(row))
       .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
     return list(ctx, rows, pageSchema(VehiclePositionSchema));
   }),

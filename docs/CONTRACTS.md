@@ -225,3 +225,5 @@ M80 (NEX-843) · `reader-duties.ts` validates ReaderDuty, DutyChange and DutySum
 M80 (NEX-844) · reader-trial.ts validates ReaderTrialSchema, one mapped learner and local date per row with manual statuses, paired scan and receipt times, comparison and repeat indicator.
 
 M17 (NEX-845) · arrival-check.ts defines ArrivalCheckSchema. Each exception contains only learnerId and reason (arrival, pending, missing or absent).
+
+M52 (NEX-846) · position-sources.ts defines SourceSettings, SourceStatus, TrackerRegistration (public certificate only), PositionExpiry, PhoneOption, PhoneSample and PositionReceipt. VehiclePosition is unchanged and never names its source.

@@ -25,6 +25,8 @@ export interface Context {
 
 export interface Result {
   row: { id: string };
+  /** The answer, when it is not the changed row itself. */
+  body?: unknown;
   status: 200 | 201;
   targetType: string;
   fields: string[];
@@ -34,7 +36,7 @@ export interface Result {
 const states = new WeakMap<
   object,
   {
-    rows: Map<string, Result["row"]>;
+    rows: Map<string, unknown>;
     pending: Map<string, Promise<unknown>>;
   }
 >();
@@ -116,8 +118,9 @@ export function writeM52(
         targetId: result.row.id,
         fields: result.fields,
       });
-      if (replay !== null) rows.set(replay, result.row);
-      return json(result.row, result.status);
+      const answer = result.body ?? result.row;
+      if (replay !== null) rows.set(replay, answer);
+      return json(answer, result.status);
     });
     const tail = write.catch(() => undefined);
     pending.set(tenantId, tail);

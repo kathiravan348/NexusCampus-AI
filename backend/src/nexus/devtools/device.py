@@ -66,7 +66,9 @@ async def add_tracker(owner_url: str, vehicle_id: str, folder: Path) -> str:
         at = datetime.now(UTC).replace(microsecond=0)
         key, certificate, fingerprint = self_signed(vehicle_id, at)
         live = update(VehicleTracker).where(
-            VehicleTracker.vehicle_id == vehicle_id, VehicleTracker.revoked_at.is_(None)
+            VehicleTracker.vehicle_id == vehicle_id,
+            VehicleTracker.source == "tracker",
+            VehicleTracker.revoked_at.is_(None),
         )
         await db.execute(live.values(revoked_at=at))
         db.add(
@@ -89,7 +91,9 @@ async def end_tracker(owner_url: str, vehicle_id: str) -> str:
     tenant = await tenant_of(owner_url, "vehicles", vehicle_id)
     async with tenant_session(owner_url, tenant) as db:
         live = select(VehicleTracker).where(
-            VehicleTracker.vehicle_id == vehicle_id, VehicleTracker.revoked_at.is_(None)
+            VehicleTracker.vehicle_id == vehicle_id,
+            VehicleTracker.source == "tracker",
+            VehicleTracker.revoked_at.is_(None),
         )
         row = await db.scalar(live)
         if row is None:
