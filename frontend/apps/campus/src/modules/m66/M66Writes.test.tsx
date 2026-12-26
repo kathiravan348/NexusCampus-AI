@@ -281,5 +281,6 @@ describe("M66 manager writes and offline roll calls (Trips & consent)", () => {
       online.mockRestore();
       act(() => window.dispatchEvent(new Event("online")));
     }
-  }, 20_000);
+    // The longest walk of the suite: 6 s alone, about 20 s when the full check runs everything at once.
+  }, 40_000);
 });
