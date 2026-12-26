@@ -17,7 +17,7 @@
 | 6 | Campus life & services | NEX-495–655 | 2026-12-21 |
 | 7 | Enterprise & ecosystem | NEX-656–785 | 2026-12-23 |
 | 8 | Real records & papers | NEX-786–820, 874, 880–881 | 2026-12-25 |
-| 9 | Connected campus | NEX-821–850, 875 | in build |
+| 9 | Connected campus | NEX-821–850, 875, 882 | in build |
 | 10 | Dashboards & cameras | NEX-851–873 | approved, not started |
 
 Finished boards and task files are in git, for example

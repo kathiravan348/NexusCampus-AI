@@ -6435,7 +6435,81 @@ app,m72.action.sectionReviewed,Section review recorded.,Live confirmation of a s
 app,m72.action.reportUpdated,Report status updated.,Live confirmation of a self-study status change,रिपोर्ट की स्थिति अपडेट की गई।,அறிக்கையின் நிலை புதுப்பிக்கப்பட்டது.,to check
 app,m52.permission.transportRead,View transport,"Permission description: View routes, stops, vehicles and trip times.",परिवहन देखें,போக்குவரத்தைப் பார்,to check
 app,m52.permission.transportManage,Manage transport,"Permission description: Create and change routes, stops, vehicles and drivers.",परिवहन प्रबंधित करें,போக்குவரத்தை நிர்வகி,to check
+app,m52.permission.attendanceTake,Take attendance on an assigned bus,Permission description: Staff duty limited to the assigned trip and day.,निर्धारित बस में उपस्थिति दर्ज करें,ஒதுக்கப்பட்ட பேருந்தில் வருகையைப் பதிவு செய்யவும்,to check
+app,m52.permission.leaderMark,Mark bus attendance for staff confirmation,Permission description: Student leader duty. Marks need staff confirmation.,कर्मचारी की पुष्टि के लिए बस में उपस्थिति दर्ज करें,பணியாளர் உறுதிப்படுத்துவதற்காகப் பேருந்து வருகையைப் பதிவு செய்யவும்,to check
 app,m52.permission.boardingRecord,Record boarding,Permission description: Record learners boarding and leaving a vehicle.,बोर्डिंग दर्ज करें,ஏறுதலைப் பதிவுசெய்,to check
+app,m52.daily.create,Schedule trips,Open or submit the trip schedule.,यात्राएँ तय करें,பயணங்களைத் திட்டமிடுக,to check
+app,m52.daily.change,Change bus or driver,Change only this scheduled trip.,बस या चालक बदलें,பேருந்து அல்லது ஓட்டுநரை மாற்றுக,to check
+app,m52.daily.help,Choose up to 31 calendar days. Holidays and dates outside the academic calendar are skipped.,Trip scheduling range and closure rules.,अधिकतम 31 दिन चुनें। छुट्टियाँ और शैक्षणिक कैलेंडर से बाहर की तारीखें छोड़ दी जाएँगी।,31 நாட்கள் வரை தேர்ந்தெடுக்கவும். விடுமுறைகளும் கல்வி நாட்காட்டிக்கு வெளியே உள்ள தேதிகளும் தவிர்க்கப்படும்.,to check
+app,m52.daily.spare,Select the bus and driver for this trip only. Check the missing rider count after saving.,One-day replacement instructions.,केवल इस यात्रा के लिए बस और चालक चुनें। सहेजने के बाद सूची से छूटे यात्रियों की संख्या जाँचें।,இந்தப் பயணத்திற்கான பேருந்தையும் ஓட்டுநரையும் தேர்ந்தெடுக்கவும். சேமித்ததும் பட்டியலில் விடுபட்டவர்களின் எண்ணிக்கையைச் சரிபார்க்கவும்.,to check
+app,m52.daily.result,"Trips saved: {scheduled, number}. Dates skipped: {skipped, number}. Riders missing from the original list: {missing, number}.",Counts after scheduling or replacing a trip.,"सहेजी गई यात्राएँ: {scheduled, number}। छोड़ी गई तारीखें: {skipped, number}। मूल सूची से छूटे यात्री: {missing, number}।","சேமித்த பயணங்கள்: {scheduled, number}. தவிர்த்த தேதிகள்: {skipped, number}. முதலில் இருந்த பட்டியலில் இருந்து விடுபட்டவர்கள்: {missing, number}.",to check
+app,m52.daily.conflict,"Check for an existing trip, insufficient seats or an unavailable driver or vehicle.",Cannot schedule this route.,"पहले से तय यात्रा, कम सीटें या अनुपलब्ध चालक या वाहन की जाँच करें।","ஏற்கெனவே உள்ள பயணம், இருக்கைகள் பற்றாக்குறை அல்லது ஓட்டுநர் அல்லது வாகனம் கிடைக்காத நிலையைச் சரிபார்க்கவும்.",to check
+app,m52.daily.bus,Bus,Select the vehicle for this trip.,बस,பேருந்து,to check
+app,m52.duty.mine,My bus duties,Attendance tab for assigned staff.,मेरी बस ड्यूटी,எனது பேருந்துப் பணிகள்,to check
+app,m52.duty.assign,Assign attendance,Assign attendance to staff on a bus trip.,उपस्थिति की ड्यूटी दें,வருகைப் பதிவுப் பணியை ஒதுக்குக,to check
+app,m52.duty.help,Choose staff travelling on this trip. Clear both selections to end the duty.,Choose eligible staff only.,इस यात्रा पर जाने वाले कर्मचारियों को चुनें। ड्यूटी समाप्त करने के लिए दोनों चयन हटाएँ।,இந்தப் பயணத்தில் வரும் பணியாளர்களைத் தேர்ந்தெடுக்கவும். பணியை முடிக்க இரு தேர்வுகளையும் நீக்கவும்.,to check
+app,m52.duty.taker,Attendance taker,Primary staff member.,उपस्थिति दर्ज करने वाला,வருகை பதிவு செய்பவர்,to check
+app,m52.duty.backup,Backup,Second staff member who can take attendance.,वैकल्पिक कर्मचारी,மாற்றுப் பணியாளர்,to check
+app,m52.duty.clear,Unassigned,Remove this staff assignment.,कोई नियुक्त नहीं,ஒதுக்கப்படவில்லை,to check
+app,m52.duty.empty,No bus duties today,No current assignments for the viewer.,आज बस की कोई ड्यूटी नहीं है,இன்று பேருந்துப் பணி இல்லை,to check
+app,m52.duty.by,{event} by {name},A boarding mark and the staff member who made it.,{name} ने दर्ज किया: {event},{name} பதிவு செய்தது: {event},to check
+app,m52.leader.title,Student bus leader,Student attendance duty.,छात्र बस प्रमुख,மாணவர் பேருந்துத் தலைவர்,to check
+app,m52.leader.age,Minimum age,Age on the trip date.,न्यूनतम आयु,குறைந்தபட்ச வயது,to check
+app,m52.leader.help,"Assign staff first. Choose a rider with the student marking permission, or clear the selection to stop access.",Requires staff supervision.,पहले कर्मचारी नियुक्त करें। अनुमति वाले विद्यार्थी को चुनें या पहुँच रोकने के लिए चयन हटाएँ।,முதலில் பணியாளரை நியமிக்கவும். வருகையைப் பதிவு செய்ய அனுமதியுள்ள மாணவரைத் தேர்ந்தெடுக்கவும் அல்லது அணுகலை நிறுத்தத் தேர்வை நீக்கவும்.,to check
+app,m52.leader.wait,Staff must confirm these marks before they count.,Provisional student marks.,"इन प्रविष्टियों की पुष्टि कर्मचारी करेंगे, तभी ये मान्य होंगी।",பணியாளர் உறுதிப்படுத்திய பிறகே இப்பதிவுகள் கணக்கில் சேரும்.,to check
+app,m52.leader.confirm,Confirm {event} for {name},Staff confirm one student mark.,{name} के लिए {event} की पुष्टि करें,{name} — {event} என்பதை உறுதிப்படுத்துக,to check
+app,m52.leader.empty,No active student list,No running trip assigned to this student.,कोई सक्रिय छात्र सूची नहीं है,செயலில் உள்ள மாணவர் பட்டியல் இல்லை,to check
+app,m52.leader.sent,Sent for staff confirmation,Student mark submitted.,कर्मचारी की पुष्टि के लिए भेजा गया,பணியாளரின் உறுதிப்படுத்தலுக்கு அனுப்பப்பட்டது,to check
+app,m52.crew.phone,Dispatch phone (+ country code),Bus crew checklist and dispatch: Dispatch phone (+ country code),नियंत्रण कक्ष का फ़ोन (+ देश कोड),கட்டுப்பாட்டு அறை எண் (+ நாட்டுக் குறியீடு),to check
+app,m52.crew.call,Call dispatch,Bus crew checklist and dispatch: Call dispatch,नियंत्रण कक्ष को कॉल करें,கட்டுப்பாட்டு அறையை அழைக்கவும்,to check
+app,m52.crew.inbox,Bus dispatch,Bus crew checklist and dispatch: Bus dispatch,बस नियंत्रण कक्ष,பேருந்துக் கட்டுப்பாட்டு அறை,to check
+app,m52.crew.brakes,Brakes checked,Bus crew checklist and dispatch: Brakes checked,ब्रेक जाँचे गए,பிரேக்குகள் சரிபார்க்கப்பட்டன,to check
+app,m52.crew.doors,Doors checked,Bus crew checklist and dispatch: Doors checked,दरवाज़े जाँचे गए,கதவுகள் சரிபார்க்கப்பட்டன,to check
+app,m52.crew.kit,First aid kit checked,Bus crew checklist and dispatch: First aid kit checked,प्राथमिक उपचार किट जाँची गई,முதலுதவிப் பெட்டி சரிபார்க்கப்பட்டது,to check
+app,m52.crew.check,Submit checks,Bus crew checklist and dispatch: Submit checks,जाँच भेजें,சோதனைகளைச் சமர்ப்பிக்கவும்,to check
+app,m52.crew.defect,Not ready. Maintenance report submitted.,Bus crew checklist and dispatch: Not ready. Maintenance report submitted.,तैयार नहीं। रखरखाव रिपोर्ट भेजी गई।,தயாராக இல்லை. பராமரிப்பு அறிக்கை அனுப்பப்பட்டது.,to check
+app,m52.crew.ready,Checks passed,Bus crew checklist and dispatch: Checks passed,जाँच सफल,சோதனைகள் முடிந்தன,to check
+app,m52.crew.sos,Send SOS,Bus crew checklist and dispatch: Send SOS,आपात संदेश भेजें,அவசரச் செய்தி அனுப்புக,to check
+app,m52.crew.warning,SOS received by dispatch. Awaiting acknowledgement.,Bus crew checklist and dispatch: SOS received by dispatch. Awaiting acknowledgement.,संदेश नियंत्रण कक्ष में पहुँचा। पुष्टि बाकी है।,செய்தி கட்டுப்பாட்டு அறையை அடைந்தது. ஏற்புக்காகக் காத்திருக்கிறது.,to check
+app,m52.crew.failed,Delivery unconfirmed. Call for help.,Bus crew checklist and dispatch: Delivery unconfirmed. Call for help.,पुष्टि नहीं हुई। सहायता के लिए कॉल करें।,விநியோகம் உறுதியாகவில்லை. உதவிக்கு அழைக்கவும்.,to check
+app,m52.crew.ack,Acknowledged,Bus crew checklist and dispatch: Acknowledged,पुष्टि हुई,ஏற்கப்பட்டது,to check
+app,m52.crew.take,Acknowledge,Bus crew checklist and dispatch: Acknowledge,पुष्टि करें,ஏற்கவும்,to check
+app,m52.crew.emergency,SOS,Bus crew checklist and dispatch: SOS,आपात संदेश,அவசரம்,to check
+app,m52.crew.refresh,Refresh,Bus crew checklist and dispatch: Refresh,ताज़ा करें,புதுப்பிக்கவும்,to check
+app,m52.crew.hint,Unchecked items report a defect. Do not depart with a defect.,Bus crew checklist and dispatch: Unchecked items report a defect. Do not depart with a defect.,बिना जाँच के मद खराब माने जाएँगे। खराबी होने पर न चलें।,தேர்வு செய்யாதவை குறையாகப் பதிவாகும். குறை இருந்தால் புறப்பட வேண்டாம்.,to check
+app,m52.clear.remaining,Still on board,Transport: Still on board,अभी भी बस में,இன்னும் பேருந்தில் உள்ளவர்கள்,to check
+app,m52.clear.confirm,I inspected the bus and it is empty,Transport: I inspected the bus and it is empty,मैंने बस की जाँच की है और वह खाली है,பேருந்தைச் சோதித்தேன். யாரும் இல்லை,to check
+app,m52.clear.done,Empty bus confirmed,Transport: Empty bus confirmed,बस खाली होने की पुष्टि हुई,பேருந்து காலியாக இருப்பது உறுதியானது,to check
+app,m52.clear.waiting,Inspection saved on this device. Clearance awaits sync.,Transport: Inspection saved on this device. Clearance awaits sync.,जाँच इस डिवाइस पर सहेजी गई। पुष्टि के लिए सिंक ज़रूरी है।,சோதனை இச்சாதனத்தில் சேமிக்கப்பட்டது. உறுதிப்படுத்த ஒத்திசைவு தேவை.,to check
+app,m52.clear.review,Check bus arrivals,Transport: Check bus arrivals,बस से आने वालों की जाँच करें,பேருந்தில் வந்தவர்களைச் சரிபார்க்கவும்,to check
+app,m52.clear.hint,Arrived by bus. Check before marking present.,Transport: Arrived by bus. Check before marking present.,बस से पहुँचे। उपस्थित दर्ज करने से पहले जाँचें।,பேருந்தில் வந்துள்ளார். வருகை பதிவு செய்யும் முன் சரிபார்க்கவும்.,to check
+app,m52.clear.none,No confirmed bus arrivals,Transport: No confirmed bus arrivals,बस से आने की कोई पुष्टि नहीं,பேருந்து வருகைகள் உறுதியாகவில்லை,to check
+app,m52.clear.offline,Offline copy. Reconnect to check for later scans.,Transport: Offline copy. Reconnect to check for later scans.,ऑफ़लाइन प्रति। नए स्कैन देखने के लिए फिर जुड़ें।,இணையமில்லாப் பிரதி. புதிய பதிவுகளைச் சரிபார்க்க மீண்டும் இணையவும்.,to check
+app,m52.family.title,Bus messages,Transport: Bus messages,बस संदेश,பேருந்து செய்திகள்,to check
+app,m52.family.arrived,Reached school,Transport: Reached school,स्कूल पहुँच गए,பள்ளியை அடைந்தார்,to check
+app,m52.family.alighted,Got off,Transport: Got off,बस से उतर गए,பேருந்திலிருந்து இறங்கினார்,to check
+app,m52.family.boarded,Boarded,Transport: Boarded,बस में चढ़ गए,பேருந்தில் ஏறினார்,to check
+app,m52.pickup.title,Pickup changes today,Transport: Pickup changes today,आज के पिकअप बदलाव,இன்றைய அழைத்துச் செல்லும் மாற்றங்கள்,to check
+app,m52.pickup.family,Pickup today instead of the bus,Transport: Pickup today instead of the bus,आज बस की जगह खुद लेने आएँगे,இன்று பேருந்துக்குப் பதிலாக நேரில் அழைத்துச் செல்கிறேன்,to check
+app,m52.pickup.school,Confirm pickup change,Transport: Confirm pickup change,पिकअप बदलाव की पुष्टि करें,மாற்றத்தை உறுதிசெய்,to check
+app,m52.pickup.bus,Acknowledge for bus,Transport: Acknowledge for bus,बस की ओर से सूचना स्वीकार करें,பேருந்துக்கான அறிவிப்பை ஏற்கவும்,to check
+app,m52.pickup.gate,Acknowledge for gate,Transport: Acknowledge for gate,गेट की ओर से सूचना स्वीकार करें,வாயிலுக்கான அறிவிப்பை ஏற்கவும்,to check
+app,m52.pickup.pending,Waiting for school confirmation,Transport: Waiting for school confirmation,स्कूल की पुष्टि का इंतज़ार है,பள்ளியின் உறுதிப்படுத்தலுக்காகக் காத்திருக்கிறது,to check
+app,m52.pickup.approved,School confirmed the change. This is not a release pass.,Transport: School confirmed the change. This is not a release pass.,स्कूल ने बदलाव की पुष्टि की। यह गेट पास नहीं है।,பள்ளி மாற்றத்தை உறுதிசெய்தது. இது வெளியேறுவதற்கான அனுமதிச் சீட்டு அல்ல.,to check
+app,m52.pickup.busSeen,Bus staff acknowledged,Transport: Bus staff acknowledged,बस कर्मचारी ने सूचना स्वीकार की,பேருந்து ஊழியர் அறிவிப்பை ஏற்றார்,to check
+app,m52.pickup.busWaiting,Waiting for bus staff,Transport: Waiting for bus staff,बस कर्मचारी के जवाब का इंतज़ार है,பேருந்து ஊழியரின் பதிலுக்காகக் காத்திருக்கிறது,to check
+app,m52.pickup.gateSeen,Gate staff acknowledged,Transport: Gate staff acknowledged,गेट कर्मचारी ने सूचना स्वीकार की,வாயில் ஊழியர் அறிவிப்பை ஏற்றார்,to check
+app,m52.pickup.gateWaiting,Waiting for gate staff,Transport: Waiting for gate staff,गेट कर्मचारी के जवाब का इंतज़ार है,வாயில் ஊழியரின் பதிலுக்காகக் காத்திருக்கிறது,to check
+app,m52.pickup.call,Call the bus and gate teams before handover. Check current pickup rights in person.,Transport: Call the bus and gate teams before handover. Check current pickup rights in person.,बच्चे को सौंपने से पहले बस और गेट की टीमों को फ़ोन करें। लेने का अधिकार सामने जाँचें।,ஒப்படைக்கும் முன் பேருந்து மற்றும் வாயில் ஊழியர்களை அழைக்கவும். அழைத்துச் செல்லும் உரிமையை நேரில் சரிபார்க்கவும்.,to check
+app,m52.transfer.title,Breakdown transfer,Transport: Breakdown transfer,बस खराब होने पर बदलाव,பழுதடைந்த பேருந்திலிருந்து மாற்றம்,to check
+app,m52.transfer.replace,Assign replacement,Transport: Assign replacement,दूसरी बस चुनें,மாற்றுப் பேருந்தை நியமி,to check
+app,m52.transfer.none,No eligible spare bus and driver available,Transport: No eligible spare bus and driver available,उपयुक्त बस और चालक उपलब्ध नहीं हैं,தகுதியான மாற்றுப் பேருந்தும் ஓட்டுநரும் இல்லை,to check
+app,m52.transfer.new,Replacement bus,Transport: Replacement bus,दूसरी बस,மாற்றுப் பேருந்து,to check
+app,m52.transfer.missing,"Awaiting transfer confirmation: {count, number}","Transport: Awaiting transfer confirmation: {count, number}","बदलाव की पुष्टि बाकी: {count, number}","மாற்ற உறுதிக்காகக் காத்திருப்போர்: {count, number}",to check
+app,m52.transfer.done,Transfer confirmed,Transport: Transfer confirmed,बदलाव की पुष्टि हुई,மாற்றம் உறுதியானது,to check
+app,m52.transfer.waiting,Check this rider,Transport: Check this rider,इस यात्री की जाँच करें,இந்தப் பயணியைச் சரிபார்க்கவும்,to check
+app,m52.transfer.saved,"Saved on device, awaiting sync","Transport: Saved on device, awaiting sync","डिवाइस पर सहेजा गया, सिंक बाकी है","சாதனத்தில் சேமிக்கப்பட்டது, ஒத்திசைவுக்காகக் காத்திருக்கிறது",to check
+app,m52.transfer.confirm,I checked this rider on the replacement bus,Transport: I checked this rider on the replacement bus,मैंने दूसरी बस में इस यात्री को जाँचा,மாற்றுப் பேருந்தில் இந்தப் பயணியைச் சரிபார்த்தேன்,to check
 app,m52.nav.title,Transport,Navigation and page title for the M52 Transport module.,परिवहन,போக்குவரத்து,to check
 app,m52.nav.summary,"Routes, vehicles, trips, boarding scans and stop assignments.",One-line home tile summary for the M52 Transport module.,"मार्ग, वाहन, यात्राएँ, बोर्डिंग स्कैन और स्टॉप असाइनमेंट।","வழித்தடங்கள், வாகனங்கள், பயணங்கள், ஏறுதல் ஸ்கேன்கள் மற்றும் நிறுத்த ஒதுக்கீடுகள்.",to check
 app,m52.page.intro,"Review active transport routes, vehicles, daily trips, stop assignments and route suggestions.",Introductory line below the Transport page heading.,"सक्रिय परिवहन मार्ग, वाहन, दैनिक यात्राएँ, स्टॉप असाइनमेंट और मार्ग सुझाव देखें।","செயலில் உள்ள போக்குவரத்து வழித்தடங்கள், வாகனங்கள், தினசரி பயணங்கள், நிறுத்த ஒதுக்கீடுகள் மற்றும் வழித்தட பரிந்துரைகளைப் பார்க்கவும்.",to check
@@ -7494,6 +7568,38 @@ app,m60.gate.method.card,Campus card,How the entry was recorded,कैंपस 
 app,m60.gate.method.qr,QR code,How the entry was recorded,QR कोड,QR குறியீடு,to check
 app,m60.gate.method.manual,Manual,How the entry was recorded: typed by staff,हाथ से दर्ज,கைமுறை,to check
 app,m60.gate.correction,Corrects an earlier entry,This entry corrects a previous one,पहले की प्रविष्टि का सुधार,முந்தைய பதிவைத் திருத்துகிறது,to check
+app,m60.desk.title,Visitor status,Gate desk visitor list or printed register — title,आगंतुक स्थिति,பார்வையாளர் நிலை,to check
+app,m60.desk.inside,Inside,Gate desk visitor list or printed register — inside,अंदर,உள்ளே,to check
+app,m60.desk.waiting,Awaiting check-in (arrival unconfirmed),Gate desk visitor list or printed register — waiting,चेक-इन बाकी (आगमन की पुष्टि नहीं हुई),பதிவு நிலுவையில் (வருகை உறுதியாகவில்லை),to check
+app,m60.desk.updated,Last checked {time},Gate desk visitor list or printed register — updated,अंतिम जाँच {time},கடைசியாகச் சரிபார்த்த நேரம் {time},to check
+app,m60.desk.refresh,Refresh visitors,Gate desk visitor list or printed register — refresh,आगंतुक सूची ताज़ा करें,பார்வையாளர் பட்டியலைப் புதுப்பி,to check
+app,m60.desk.slip,Late slip,Gate desk visitor list or printed register — slip,देरी की पर्ची,தாமதச் சீட்டு,to check
+app,m60.desk.time,Time,Gate desk visitor list or printed register — time,समय,நேரம்,to check
+app,m60.desk.direction,Direction,Gate desk visitor list or printed register — direction,दिशा,திசை,to check
+app,m60.desk.method,Method,Gate desk visitor list or printed register — method,तरीका,முறை,to check
+app,m60.desk.note,Correction,Gate desk visitor list or printed register — note,सुधार,திருத்தம்,to check
+app,m60.desk.print,Print register or save PDF,Gate desk visitor list or printed register — print,रजिस्टर प्रिंट करें या PDF सहेजें,பதிவேட்டை அச்சிடு அல்லது PDF ஆகச் சேமி,to check
+app,m60.desk.excel,Download register in Excel,Gate desk visitor list or printed register — excel,रजिस्टर Excel में डाउनलोड करें,பதிவேட்டை Excel இல் பதிவிறக்கு,to check
+app,m60.desk.prepared,Document prepared,Gate desk visitor list or printed register — prepared,दस्तावेज़ तैयार है,ஆவணம் தயார்,to check
+app,m60.desk.sign,Learner and staff signature,Gate desk visitor list or printed register — sign,विद्यार्थी और कर्मचारी के हस्ताक्षर,மாணவர் மற்றும் அலுவலர் கையொப்பம்,to check
+app,m60.pickup.saved,Handover recorded here for {name}.,Successful gate pickup at this desk only,यहाँ {name} की सुपुर्दगी दर्ज हुई।,இங்கு {name} ஒப்படைக்கப்பட்டது பதிவு செய்யப்பட்டது.,to check
+app,m60.pickup.title,Gate pickup,Gate collection check for staff — title,गेट पर सुपुर्दगी,வாயிலில் ஒப்படைப்பு,to check
+app,m60.pickup.hold,Live check unavailable. Wait for verification before releasing anyone.,Gate collection check for staff — hold,लाइव जाँच उपलब्ध नहीं है। पुष्टि होने तक किसी को न सौंपें।,நேரடிச் சரிபார்ப்பு கிடைக்கவில்லை. உறுதிப்படுத்தும் வரை யாரையும் ஒப்படைக்க வேண்டாம்.,to check
+app,m60.pickup.device,Register this device to record checks.,Gate collection check for staff — device,जाँच दर्ज करने के लिए उपकरण पंजीकृत करें।,சரிபார்ப்பைப் பதிவு செய்ய இந்தச் சாதனத்தைப் பதிவு செய்யவும்.,to check
+app,m60.pickup.refresh,Check gates again,Gate collection check for staff — refresh,गेट फिर जाँचें,வாயில்களை மீண்டும் சரிபார்,to check
+app,m60.pickup.failed,Hold pickup. Check all gates again before proceeding.,Gate collection check for staff — failed,सुपुर्दगी रोकें। सभी गेट फिर जाँचें।,ஒப்படைப்பை நிறுத்தவும். அனைத்து வாயில்களையும் மீண்டும் சரிபார்க்கவும்.,to check
+app,m60.pickup.queued,Attempt saved. This does not release the learner.,Gate collection check for staff — queued,प्रयास सहेजा गया। यह सुपुर्दगी नहीं है।,முயற்சி சேமிக்கப்பட்டது. மாணவர் ஒப்படைக்கப்படவில்லை.,to check
+app,m60.pickup.absent,Arrived without a class attendance mark,Gate collection check for staff — absent,"आगमन दर्ज है, कक्षा में उपस्थिति नहीं","வந்துள்ளார், வகுப்பு வருகைப் பதிவு இல்லை",to check
+app,m60.pickup.pass,Departure without an out-pass,Gate collection check for staff — pass,बिना अनुमति पत्र के प्रस्थान,வெளியேறும் அனுமதிச் சீட்டு இல்லாமல் புறப்பட்டார்,to check
+app,m60.pickup.overdue,Still waiting after dismissal,Gate collection check for staff — overdue,छुट्टी के बाद भी प्रतीक्षा में,வகுப்பு முடிந்த பின்னும் காத்திருக்கிறார்,to check
+app,m60.pickup.collected,Already collected. Do not release again.,Gate collection check for staff — collected,पहले ही सुपुर्द किया गया। दोबारा न सौंपें।,ஏற்கெனவே ஒப்படைக்கப்பட்டது. மீண்டும் ஒப்படைக்க வேண்டாம்.,to check
+app,m60.pickup.attempt,Record attempted check only,Gate collection check for staff — attempt,केवल जाँच का प्रयास दर्ज करें,சரிபார்ப்பு முயற்சியை மட்டும் பதிவு செய்,to check
+app,m60.pickup.blocked,No verified collector. Hold pickup.,Gate collection check for staff — blocked,सत्यापित अभिभावक नहीं है। सुपुर्दगी रोकें।,உறுதிப்படுத்தப்பட்ட பாதுகாவலர் இல்லை. ஒப்படைப்பை நிறுத்தவும்.,to check
+app,m60.pickup.check,Verify collector,Gate collection check for staff — check,लेने वाले की जाँच करें,அழைத்துச் செல்பவரைச் சரிபார்,to check
+app,m60.pickup.verify,Check the collector’s identity for {name}. Wait for confirmation before handover.,Gate collection check for staff — verify,{name} को लेने वाले की पहचान जाँचें। पुष्टि के बाद ही सौंपें।,{name} என்பவரை அழைத்துச் செல்பவரின் அடையாளத்தைச் சரிபார்க்கவும். உறுதியான பின் ஒப்படைக்கவும்.,to check
+app,m60.pickup.confirm,"Identity checked, confirm handover",Gate collection check for staff — confirm,"पहचान जाँच ली, सुपुर्दगी की पुष्टि करें","அடையாளம் சரிபார்க்கப்பட்டது, ஒப்படைப்பை உறுதிசெய்",to check
+app,m60.pickup.guardian,Guardian collecting,Gate collection check for staff — guardian,लेने वाले अभिभावक,அழைத்துச் செல்லும் பாதுகாவலர்,to check
+app,m60.pickup.choose,Select a guardian,Gate collection check for staff — choose,अभिभावक चुनें,பாதுகாவலரைத் தேர்ந்தெடு,to check
 app,m60.gate.desk,Recorded at the desk,"Entry typed at the gate desk, not by a device",डेस्क पर दर्ज,மேசையில் பதிவு செய்யப்பட்டது,to check
 app,m60.restriction.activeOnly,Active only,Switch: hide ended restrictions,केवल सक्रिय,செயலில் உள்ளவை மட்டும்,to check
 app,m60.restriction.ended,Ended,Restriction is no longer in force,समाप्त,முடிந்தது,to check
@@ -8586,6 +8692,7 @@ app,m66.status.cancelBody,Are you sure you want to cancel this trip? This cannot
 app,m66.status.cancelConfirm,Confirm cancellation,Confirm button label inside the cancel trip modal.,रद्द करने की पुष्टि करें,ரத்துசெய்வதை உறுதிசெய்,to check
 app,m66.status.updated,Trip status updated,Live status notice after changing a trip's lifecycle status.,यात्रा की स्थिति अपडेट हो गई,பயண நிலை புதுப்பிக்கப்பட்டது,to check
 app,m66.status.openConsentConflict,Approve a risk assessment for this version first,409 conflict message when opening consent without an approved risk assessment for the current version.,पहले इस संस्करण के लिए जोखिम मूल्यांकन स्वीकृत करें,முதலில் இந்தப் பதிப்பிற்கான ஆபத்து மதிப்பீட்டை அங்கீகரிக்கவும்,to check
+app,m66.status.startConflict,Plan a departure checkpoint for this trip version and clear it before starting the trip,"409 conflict message when starting a trip whose current version has no departure checkpoint, or one that is not cleared yet.",यात्रा शुरू करने से पहले इस यात्रा संस्करण के लिए प्रस्थान बिंदु की योजना बनाएं और उसे स्वीकृत करें,பயணத்தைத் தொடங்கும் முன் இந்தப் பயணப் பதிப்பிற்குப் புறப்பாட்டுச் சோதனைப் புள்ளியைத் திட்டமிட்டு அதற்கு அனுமதி அளிக்கவும்,to check
 app,m66.risk.add,Add risk assessment,Button label to open the add risk assessment modal.,जोखिम मूल्यांकन जोड़ें,ஆபத்து மதிப்பீட்டைச் சேர்,to check
 app,m66.risk.addTitle,Add risk assessment,Modal title for adding a risk assessment to the current trip version.,जोखिम मूल्यांकन जोड़ें,ஆபத்து மதிப்பீட்டைச் சேர்,to check
 app,m66.risk.added,Risk assessment added,Live status notice after adding a risk assessment.,जोखिम मूल्यांकन जोड़ा गया,ஆபத்து மதிப்பீடு சேர்க்கப்பட்டது,to check
@@ -8677,6 +8784,310 @@ app,m66.medical.noAllergies,No allergies recorded,Text shown when a learner list
 app,m66.medical.noMedication,No active medication,Text shown when a learner listed in the trip medical summary has no active medication orders (M66),कोई चालू दवा नहीं है,தற்போதைய மருந்து எதுவும் இல்லை,to check
 app,m66.medical.empty,No medical summary has been shared for this trip,Empty state when no learner has a shared medical summary for the trip (M66),इस यात्रा के लिए कोई चिकित्सा सारांश साझा नहीं किया गया है,இந்தப் பயணத்திற்கு மருத்துவச் சுருக்கம் எதுவும் பகிரப்படவில்லை,to check
 app,m66.medical.outsideDates,Available only on the trip's dates,Message shown when the trip leader opens the medical summary outside the trip's dates (M66),केवल यात्रा की तारीखों पर उपलब्ध,பயணத் தேதிகளில் மட்டுமே கிடைக்கும்,to check
+app,m66.journey.heading,Journey attendance checkpoints,Section heading for planned journey attendance counts on a trip (M66),यात्रा उपस्थिति बिंदु,பயண வருகை சோதனைப் புள்ளிகள்,to check
+app,m66.journey.empty,No journey checkpoints planned for this trip version yet.,Empty state when a trip version has no planned journey attendance checkpoints (M66),इस यात्रा संस्करण के लिए अभी कोई उपस्थिति बिंदु योजनाबद्ध नहीं है।,இந்தப் பயணப் பதிப்பிற்கு வருகை சோதனைப் புள்ளிகள் இன்னும் திட்டமிடப்படவில்லை.,to check
+app,m66.journey.planButton,Plan checkpoints,Button that opens the dialog to plan ordered journey checkpoints and helpers (M66),बिंदु योजना बनाएं,புள்ளிகளைத் திட்டமிடு,to check
+app,m66.journey.planTitle,Plan journey checkpoints,Modal title for planning ordered journey attendance checkpoints and helpers (M66),यात्रा उपस्थिति बिंदु योजना बनाएं,பயண வருகை புள்ளிகளைத் திட்டமிடு,to check
+app,m66.journey.planSaved,Journey checkpoints saved.,Status notice after saving planned journey attendance checkpoints (M66),यात्रा उपस्थिति बिंदु सहेजे गए।,பயண வருகை புள்ளிகள் சேமிக்கப்பட்டன.,to check
+app,m66.journey.checkpointsLabel,Checkpoints,Heading and list label for ordered journey checkpoints (M66),उपस्थिति बिंदु,சோதனைப் புள்ளிகள்,to check
+app,m66.journey.helpersLabel,Helpers,Heading for planned trip helpers included in journey counts (M66),सहायक,உதவியாளர்கள்,to check
+app,m66.journey.addCheckpoint,Add checkpoint,Button to append a new checkpoint row in the journey planner (M66),बिंदु जोड़ें,புள்ளி சேர்,to check
+app,m66.journey.removeCheckpoint,Remove checkpoint,Button to remove a checkpoint row in the journey planner (M66),बिंदु हटाएं,புள்ளி நீக்கு,to check
+app,m66.journey.moveUp,Move up,Button to move a journey checkpoint earlier in order (M66),ऊपर ले जाएं,மேலே நகர்த்து,to check
+app,m66.journey.moveDown,Move down,Button to move a journey checkpoint later in order (M66),नीचे ले जाएं,கீழே நகர்த்து,to check
+app,m66.journey.addHelper,Add helper,Button to add a helper to the trip version roster (M66),सहायक जोड़ें,உதவியாளர் சேர்,to check
+app,m66.journey.removeHelper,Remove helper,Button to remove a helper from the trip version roster (M66),सहायक हटाएं,உதவியாளர் நீக்கு,to check
+app,m66.journey.field.kind,Stage,Form label for the checkpoint stage kind (M66),चरण,நிலை,to check
+app,m66.journey.field.name,Checkpoint name,Form label for the name of a journey checkpoint (M66),बिंदु का नाम,புள்ளியின் பெயர்,to check
+app,m66.journey.field.place,Place name,"Form label for the place name of a journey checkpoint, never coordinates (M66)",स्थान का नाम,இடத்தின் பெயர்,to check
+app,m66.journey.field.plannedAt,Planned time (optional),Form label for the optional planned timestamp of a journey checkpoint (M66),नियोजित समय (वैकल्पिक),திட்டமிட்ட நேரம் (விருப்பம்),to check
+app,m66.journey.field.helperName,Helper name,Form label for a trip helper's name (M66),सहायक का नाम,உதவியாளர் பெயர்,to check
+app,m66.journey.field.helperRole,Helper role,Form label for a trip helper's role label (M66),सहायक की भूमिका,உதவியாளர் பொறுப்பு,to check
+app,m66.journey.kind.departure,Departure,Journey checkpoint stage kind: leaving school (M66),प्रस्थान,புறப்பாடு,to check
+app,m66.journey.kind.bus,Bus boarding,Journey checkpoint stage kind: boarding a bus (M66),बस में चढ़ना,பேருந்து ஏறுதல்,to check
+app,m66.journey.kind.stop,Rest or meal stop,Journey checkpoint stage kind: rest or meal stop (M66),विश्राम या भोजन पड़ाव,ஓய்வு அல்லது உணவு நிறுத்தம்,to check
+app,m66.journey.kind.activity,Activity,Journey checkpoint stage kind: venue or activity count (M66),गतिविधि,செயல்பாடு,to check
+app,m66.journey.kind.return,Return,Journey checkpoint stage kind: starting back or returning to school (M66),वापसी,திரும்புதல்,to check
+app,m66.journey.personKind.learner,Learner,Participant category badge for a learner in a journey checkpoint (M66),शिक्षार्थी,கற்பவர்,to check
+app,m66.journey.personKind.staff,Staff,Participant category badge for a staff member in a journey checkpoint (M66),स्टाफ,பணியாளர்,to check
+app,m66.journey.personKind.helper,Helper,Participant category badge for a helper in a journey checkpoint (M66),सहायक,உதவியாளர்,to check
+app,m66.journey.status.unmarked,Not checked,Participant attendance status before any mark is recorded at a checkpoint (M66),जांचा नहीं गया,சரிபார்க்கப்படவில்லை,to check
+app,m66.journey.status.present,Present,Participant attendance status when confirmed present at a checkpoint (M66),उपस्थित,வருகை,to check
+app,m66.journey.status.missing,Missing,Participant attendance status when marked missing at a checkpoint (M66),अनुपस्थित,காணவில்லை,to check
+app,m66.journey.counts,Expected: {expected} · Confirmed: {confirmed} · Missing: {missing},"Summary counts for a journey checkpoint showing expected, confirmed and missing people (M66)",अपेक्षित: {expected} · पुष्ट: {confirmed} · अनुपस्थित: {missing},எதிர்பார்க்கப்பட்டவை: {expected} · உறுதிப்படுத்தப்பட்டவை: {confirmed} · காணவில்லை: {missing},to check
+app,m66.journey.markPresent,Mark present,Button to append a present attendance mark for a participant at a checkpoint (M66),उपस्थित चिह्नित करें,வருகை எனக் குறி,to check
+app,m66.journey.markMissing,Mark missing,Button to append a missing attendance mark for a participant at a checkpoint (M66),अनुपस्थित चिह्नित करें,காணவில்லை எனக் குறி,to check
+app,m66.journey.markSaved,Attendance mark recorded.,Status notice after recording a journey checkpoint mark online (M66),उपस्थिति चिह्न दर्ज किया गया।,வருகைப் பதிவு சேமிக்கப்பட்டது.,to check
+app,m66.journey.markQueued,Attendance mark saved offline to sync later.,Status notice after queueing a journey checkpoint mark offline (M66),उपस्थिति चिह्न ऑफ़लाइन सहेजा गया और बाद में सिंक होगा।,வருகைப் பதிவு ஆஃப்லைனில் சேமிக்கப்பட்டது; பின்னர் ஒத்திசைக்கப்படும்.,to check
+app,m66.journey.cleared,Cleared to depart,Badge showing a journey checkpoint has been cleared for departure (M66),प्रस्थान के लिए स्वीकृत,புறப்பட அனுமதிக்கப்பட்டது,to check
+app,m66.journey.notCleared,Awaiting count clearance,Badge showing a journey checkpoint still awaits departure clearance (M66),गिनती स्वीकृति की प्रतीक्षा,எண்ணிக்கை அனுமதி காத்திருக்கிறது,to check
+app,m66.journey.clearButton,Clear departure,Button to open the departure clearance dialog for a journey checkpoint (M66),प्रस्थान स्वीकृत करें,புறப்பாடு அனுமதி,to check
+app,m66.journey.clearTitle,Clear checkpoint for departure,Modal title for confirming departure clearance on a journey checkpoint (M66),प्रस्थान के लिए बिंदु स्वीकृत करें,புறப்பாட்டிற்கான புள்ளியை அனுமதி,to check
+app,m66.journey.clearFullNotice,"All expected learners, staff and helpers are confirmed present.",Message shown when full count is confirmed before departure (M66),"सभी अपेक्षित शिक्षार्थी, स्टाफ और सहायक उपस्थित हैं।","எதிர்பார்க்கப்பட்ட அனைத்து கற்பவர்கள், பணியாளர்கள் மற்றும் உதவியாளர்களும் உள்ளனர்.",to check
+app,m66.journey.clearFullSubmit,Confirm full count and clear,Submit button for clearing departure when everyone is confirmed present (M66),पूरी गिनती की पुष्टि करें और स्वीकृत करें,முழு எண்ணிக்கையை உறுதிப்படுத்தி அனுமதி,to check
+app,m66.journey.clearMissingNotice,"{count, plural, one {# person is} other {# people are}} not yet confirmed present.",Warning showing how many expected people are unconfirmed before departure (M66),"{count, plural, one {# व्यक्ति} other {# लोग}} अभी तक उपस्थित पुष्ट नहीं हुए हैं।","{count, plural, one {# நபர்} other {# நபர்கள்}} இன்னும் வருகை உறுதிப்படுத்தப்படவில்லை.",to check
+app,m66.journey.clearLeaderOnly,Only the trip leader may clear departure with missing people by recording a named exception and reason.,Notice shown to non-leader staff when people are missing at a checkpoint (M66),अनुपस्थित लोगों के साथ प्रस्थान केवल यात्रा प्रमुख नामित अपवाद और कारण दर्ज करके स्वीकृत कर सकते हैं।,காணாமல் போனவர்கள் இருக்கும்போது பெயரிடப்பட்ட விதிவிலக்கு மற்றும் காரணத்தைப் பதிவுசெய்து பயணத் தலைவர் மட்டுமே புறப்பாட்டை அனுமதிக்கலாம்.,to check
+app,m66.journey.clearReasonLabel,Leader exception reason,Form label for the leader's required reason when departing with named exceptions (M66),प्रमुख का अपवाद कारण,தலைவரின் விதிவிலக்கு காரணம்,to check
+app,m66.journey.clearReasonRequired,Enter a reason before clearing departure with missing people.,Validation error when the trip leader submits a departure exception without a reason (M66),अनुपस्थित लोगों के साथ प्रस्थान स्वीकृत करने से पहले कारण दर्ज करें।,காணாமல் போனவர்களுடன் புறப்பாட்டை அனுமதிப்பதற்கு முன் காரணத்தை உள்ளிடவும்.,to check
+app,m66.journey.clearExceptionSubmit,Record exception and clear,Submit button for the trip leader to record named exceptions and clear departure (M66),अपवाद दर्ज करें और स्वीकृत करें,விதிவிலக்கு பதிவுசெய்து அனுமதி,to check
+app,m66.journey.clearSaved,Checkpoint cleared for departure.,Status notice after recording departure clearance online (M66),प्रस्थान के लिए बिंदु स्वीकृत किया गया।,புறப்பாட்டிற்கான புள்ளி அனுமதிக்கப்பட்டது.,to check
+app,m66.journey.clearQueued,Departure clearance saved offline to sync later.,Status notice after queueing departure clearance offline (M66),प्रस्थान स्वीकृति ऑफ़लाइन सहेजी गई और बाद में सिंक होगी।,புறப்பாடு அனுமதி ஆஃப்லைனில் சேமிக்கப்பட்டது; பின்னர் ஒத்திசைக்கப்படும்.,to check
+app,m66.journey.showReasons,Show exception reason,Button to load and display recorded departure exception reasons online (M66),अपवाद कारण दिखाएं,விதிவிலக்கு காரணம் காட்டு,to check
+app,m66.journey.hideReasons,Hide exception reason,Button to hide recorded departure exception reasons (M66),अपवाद कारण छिपाएं,விதிவிலக்கு காரணம் மறை,to check
+app,m66.journey.reasonLabel,Recorded reason: {reason},Displays the recorded leader exception reason for a departure clearance (M66),दर्ज कारण: {reason},பதிவுசெய்யப்பட்ட காரணம்: {reason},to check
+app,m66.journey.reasonUnavailable,Recorded reason is unavailable.,Fallback text when a sealed departure exception reason cannot be read (M66),दर्ज कारण उपलब्ध नहीं है।,பதிவுசெய்யப்பட்ட காரணம் கிடைக்கவில்லை.,to check
+app,m66.journey.printButton,Printable list,Button that opens the printable backup list for journey checkpoints (M66),प्रिंट करने योग्य सूची,அச்சிடக்கூடிய பட்டியல்,to check
+app,m66.journey.printTitle,Printable journey attendance list,Modal title and print sheet heading for the journey attendance backup list (M66),प्रिंट करने योग्य यात्रा उपस्थिति सूची,அச்சிடக்கூடிய பயண வருகை பட்டியல்,to check
+app,m66.journey.printAction,Print list,Button that prints the journey attendance backup list (M66),सूची प्रिंट करें,பட்டியலை அச்சிடு,to check
+app,m66.journey.printVersion,Trip version {version},Trip version label shown on the printable journey attendance sheet (M66),यात्रा संस्करण {version},பயணப் பதிப்பு {version},to check
+app,m66.journey.printRoster,Expected participants ({count}),Total expected participants count shown on the printable journey sheet (M66),अपेक्षित प्रतिभागी ({count}),எதிர்பார்க்கப்பட்ட பங்கேற்பாளர்கள் ({count}),to check
+app,m66.groups.heading,Buses and groups,"Section heading for trip buses, small groups and placements (M66)",बसें और समूह,பேருந்துகள் மற்றும் குழுக்கள்,to check
+app,m66.groups.empty,No trip buses or groups planned for this version yet.,Empty state when a trip version has no buses or groups planned (M66),इस संस्करण के लिए अभी कोई यात्रा बस या समूह योजनाबद्ध नहीं है।,இந்தப் பதிப்பிற்கு பயணப் பேருந்துகள் அல்லது குழுக்கள் இன்னும் திட்டமிடப்படவில்லை.,to check
+app,m66.groups.planButton,Set up buses & groups,Button to open the modal for setting up trip buses and small groups (M66),बसें और समूह सेट करें,பேருந்துகள் & குழுக்களை அமை,to check
+app,m66.groups.planTitle,Set up trip buses and groups,Modal title for configuring buses and small groups on a trip (M66),यात्रा बसें और समूह सेट करें,பயணப் பேருந்துகள் மற்றும் குழுக்களை அமை,to check
+app,m66.groups.planSaved,Trip buses and groups saved.,Status notice after saving trip buses and small groups (M66),यात्रा बसें और समूह सहेजे गए।,பயணப் பேருந்துகள் மற்றும் குழுக்கள் சேமிக்கப்பட்டன.,to check
+app,m66.groups.busesHeading,Trip buses,Heading for the list of trip buses (M66),यात्रा बसें,பயணப் பேருந்துகள்,to check
+app,m66.groups.groupsHeading,Small groups,Heading for the list of small groups on a trip (M66),छोटे समूह,சிறு குழுக்கள்,to check
+app,m66.groups.addBus,Add bus,Button to add a bus row in the trip bus setup modal (M66),बस जोड़ें,பேருந்து சேர்,to check
+app,m66.groups.removeBus,Remove bus,Button to remove a bus row in the trip bus setup modal (M66),बस हटाएं,பேருந்து நீக்கு,to check
+app,m66.groups.addGroup,Add group,Button to add a small group row in the trip bus setup modal (M66),समूह जोड़ें,குழு சேர்,to check
+app,m66.groups.removeGroup,Remove group,Button to remove a small group row in the trip bus setup modal (M66),समूह हटाएं,குழு நீக்கு,to check
+app,m66.groups.busFallback,Bus,Fallback prefix when a bus label has not been typed yet (M66),बस,பேருந்து,to check
+app,m66.groups.busLabel,Bus label,Form input label for a trip bus name or label (M66),बस का नाम,பேருந்து பெயர்,to check
+app,m66.groups.seatsLabel,Seats,Form input label for seat capacity of a trip bus (M66),सीटें,இருக்கைகள்,to check
+app,m66.groups.seatsUsed,{used}/{seats} seats,Badge showing occupied seats out of bus seat capacity (M66),{used}/{seats} सीटें,{used}/{seats} இருக்கைகள்,to check
+app,m66.groups.groupLabel,Group label,Form input label for a small group label on a trip (M66),समूह का नाम,குழு பெயர்,to check
+app,m66.groups.busSelect,Bus,Select label for choosing a trip bus (M66),बस,பேருந்து,to check
+app,m66.groups.groupSelect,Group,Select label for choosing a small group on a bus (M66),समूह,குழு,to check
+app,m66.groups.noGroup,No group (staff / helper),Option when assigning a staff member or helper to a bus without a group (M66),कोई समूह नहीं (स्टाफ / सहायक),குழு இல்லை (பணியாளர் / உதவியாளர்),to check
+app,m66.groups.staffSelect,Responsible staff,Select label for choosing the trip staff member leading a group (M66),जिम्मेदार स्टाफ,பொறுப்பு பணியாளர்,to check
+app,m66.groups.personSelect,Participant,"Select label for choosing a learner, staff member or helper to place on a bus (M66)",प्रतिभागी,பங்கேற்பாளர்,to check
+app,m66.groups.assignButton,Place,Button to record a participant's bus and group placement (M66),नियुक्त करें,ஒதுக்கு,to check
+app,m66.groups.placementSaved,Placement recorded.,Status notice after recording a bus or group placement (M66),नियुक्ति दर्ज की गई।,ஒதுக்கீடு பதிவுசெய்யப்பட்டது.,to check
+app,m66.groups.unplacedCount,Unplaced: {confirmed}/{expected},Badge showing attendance counts for trip participants with no bus placement (M66),अनिर्धारित: {confirmed}/{expected},ஒதுக்கப்படாதவை: {confirmed}/{expected},to check
+app,m66.groups.studentLeaderBadge,Student leader: {name},Badge showing the assigned student bus leader on a trip bus (M66),छात्र प्रमुख: {name},மாணவத் தலைவர்: {name},to check
+app,m66.groups.studentLeaderHeading,Student bus leader list,Section heading for a student bus leader's provisional attendance list (M66),छात्र बस प्रमुख सूची,மாணவப் பேருந்து தலைவர் பட்டியல்,to check
+app,m66.groups.studentLeaderRiders,Bus riders,Accessible label for the student bus leader's list of riders (M66),बस यात्री,பேருந்து பயணிகள்,to check
+app,m66.groups.provisionalNotice,Staff must confirm,Badge reminding that student bus leader marks are provisional until bus staff confirm (M66),स्टाफ द्वारा पुष्टि आवश्यक,பணியாளர் உறுதிப்படுத்தல் தேவை,to check
+app,m66.groups.event.boarded,Boarded,Student bus leader provisional event: rider boarded the bus (M66),चढ़े,ஏறினார்,to check
+app,m66.groups.event.gotOff,Got off,Student bus leader provisional event: rider got off the bus (M66),उतरे,இறங்கினார்,to check
+app,m66.groups.leaderRecorded,Provisional mark sent for staff confirmation.,Status notice after a student bus leader records a provisional mark online (M66),अस्थायी चिह्न स्टाफ पुष्टि के लिए भेजा गया।,தற்காலிகப் பதிவு பணியாளர் உறுதிப்படுத்தலுக்கு அனுப்பப்பட்டது.,to check
+app,m66.groups.leaderQueued,Provisional mark saved offline to sync later.,Status notice after a student bus leader queues a provisional mark offline (M66),अस्थायी चिह्न ऑफ़लाइन सहेजा गया।,தற்காலிகப் பதிவு ஆஃப்லைனில் சேமிக்கப்பட்டது.,to check
+app,m66.groups.pendingHeading,Student leader marks awaiting confirmation,Heading for provisional student bus leader marks awaiting bus staff confirmation (M66),पुष्टि की प्रतीक्षा में छात्र प्रमुख चिह्न,உறுதிப்படுத்தலுக்காக காத்திருக்கும் மாணவத் தலைவர் பதிவுகள்,to check
+app,m66.groups.confirmButton,Confirm mark,Button for bus staff to confirm a student bus leader's provisional mark (M66),चिह्न पुष्ट करें,பதிவை உறுதிப்படுத்து,to check
+app,m66.groups.leaderButton,Student leader,Button to choose or end the student leader of a trip bus (M66),छात्र प्रमुख,மாணவத் தலைவர்,to check
+app,m66.groups.leaderTitle,Student leader of {bus},Modal title for choosing the student leader of one trip bus; bus is its label (M66),{bus} का छात्र प्रमुख,{bus} மாணவத் தலைவர்,to check
+app,m66.groups.leaderLearner,Learner,Select label for the learner who leads the bus list (M66),शिक्षार्थी,கற்பவர்,to check
+app,m66.groups.leaderMinAge,Minimum age,Input label for the minimum age of a student bus leader in years (M66),न्यूनतम आयु,குறைந்தபட்ச வயது,to check
+app,m66.groups.leaderEnd,End duty,Button to end the student bus leader's duty (M66),ड्यूटी समाप्त करें,பணியை முடிக்கவும்,to check
+app,m66.groups.leaderSaved,Student leader saved.,Status notice after choosing a student bus leader (M66),छात्र प्रमुख सहेजा गया।,மாணவத் தலைவர் சேமிக்கப்பட்டார்.,to check
+app,m66.groups.leaderEnded,Student leader duty ended.,Status notice after ending a student bus leader's duty (M66),छात्र प्रमुख की ड्यूटी समाप्त हुई।,மாணவத் தலைவர் பணி முடிந்தது.,to check
+app,m66.groups.showPart,Show bus or group,Select label that limits the attendance lists to one bus or small group (M66),बस या समूह दिखाएँ,பேருந்து அல்லது குழுவைக் காட்டு,to check
+app,m66.groups.everyone,Everyone,Option that shows every person on the trip in the attendance lists (M66),सभी,அனைவரும்,to check
+app,m66.groups.leaderConfirmed,Student leader mark confirmed.,Status notice after bus staff confirm a student bus leader's provisional mark (M66),छात्र प्रमुख चिह्न पुष्ट किया गया।,மாணவத் தலைவர் பதிவு உறுதிப்படுத்தப்பட்டது.,to check
+app,m66.journey.kind.nightCheck,Night check,Checkpoint kind label for an overnight night room check (M66),रात्रि जांच,இரவு சரிபார்ப்பு,to check
+app,m66.journey.kind.morningCheck,Morning check,Checkpoint kind label for an overnight morning room check (M66),प्रातः जांच,காலை சரிபார்ப்பு,to check
+app,m66.stays.heading,Overnight stays,"Heading for the overnight room list, night duty and checks section on a trip (M66)",रात्रि प्रवास,இரவு தங்குமிடம்,to check
+app,m66.stays.planButton,Set up rooms and duty,Button to open the rooms and night duty planning dialog (M66),कमरे और ड्यूटी तय करें,அறைகள் மற்றும் பணி அமை,to check
+app,m66.stays.planTitle,Rooms and night duty,Title of the rooms and night duty planning dialog (M66),कमरे और रात्रि ड्यूटी,அறைகள் மற்றும் இரவு பணி,to check
+app,m66.stays.planSaved,Rooms and night duty saved.,Status notice after saving overnight rooms and night duty staff (M66),कमरे और रात्रि ड्यूटी सहेजे गए।,அறைகள் மற்றும் இரவு பணி சேமிக்கப்பட்டது.,to check
+app,m66.stays.placementSaved,Room assignment saved.,Status notice after assigning or moving a person to a room (M66),कमरा आवंटन सहेजा गया।,அறை ஒதுக்கீடு சேமிக்கப்பட்டது.,to check
+app,m66.stays.stayPlace,Stay place,Input label for the accommodation or lodge name (M66),ठहरने का स्थान,தங்குமிடம்,to check
+app,m66.stays.roomLabel,Room,Input and column label for a room name or number (M66),कमरा,அறை,to check
+app,m66.stays.beds,Beds,Input label for room bed capacity (M66),बिस्तर,படுக்கைகள்,to check
+app,m66.stays.occupantKind,Room for,Select label choosing whether a room is for learners or staff (M66),कमरा किसके लिए,யாருக்கான அறை,to check
+app,m66.stays.kind.learner,Learners,Room occupant kind label for learner rooms (M66),शिक्षार्थी,மாணவர்கள்,to check
+app,m66.stays.kind.staff,Staff,Room occupant kind label for staff rooms (M66),स्टाफ,பணியாளர்கள்,to check
+app,m66.stays.addRoom,Add room,Button adding another room row in the stays plan dialog (M66),कमरा जोड़ें,அறை சேர்,to check
+app,m66.stays.nightDuty,Night duty staff,Label for staff assigned to night duty on a night (M66),रात्रि ड्यूटी स्टाफ,இரவு பணி பணியாளர்கள்,to check
+app,m66.stays.noRoom,No room yet,Heading for people on the trip who have no room on this night (M66),अभी कमरा नहीं मिला,இன்னும் அறை இல்லை,to check
+app,m66.stays.removeRoom,Remove room,Button to remove a room row in the stays plan dialog (M66),कमरा हटाएं,அறையை அகற்று,to check
+app,m66.stays.clearButton,Clear this check,Button to open the clearance dialog for a night or morning check (M66),यह जाँच स्वीकृत करें,இந்த சரிபார்ப்பை அனுமதி,to check
+app,m66.stays.clearTitle,Clear night or morning check,Title of the clearance dialog for a night or morning check (M66),रात या सुबह की जाँच स्वीकृत करें,இரவு அல்லது காலை சரிபார்ப்பை அனுமதி,to check
+app,m66.stays.cleared,Check cleared,Badge on a night or morning check that has been cleared (M66),जाँच स्वीकृत,சரிபார்ப்பு அனுமதிக்கப்பட்டது,to check
+app,m66.stays.clearLeaderOnly,Only the trip leader may clear this check with missing people by recording a named exception and reason.,Notice in the night or morning check clearance dialog for staff who are not the trip leader (M66),अनुपस्थित लोगों के साथ यह जाँच केवल यात्रा प्रमुख नामित अपवाद और कारण दर्ज करके स्वीकृत कर सकते हैं।,காணாமல் போனவர்கள் இருக்கும்போது பெயரிடப்பட்ட விதிவிலக்கு மற்றும் காரணத்தைப் பதிவுசெய்து பயணத் தலைவர் மட்டுமே இந்த சரிபார்ப்பை அனுமதிக்கலாம்.,to check
+app,m66.stays.clearReasonRequired,Enter a reason before clearing this check with missing people.,Error when the leader clears a night or morning check without a reason (M66),अनुपस्थित लोगों के साथ यह जाँच स्वीकृत करने से पहले कारण दर्ज करें।,காணாமல் போனவர்களுடன் இந்த சரிபார்ப்பை அனுமதிப்பதற்கு முன் காரணத்தை உள்ளிடவும்.,to check
+app,m66.stays.clearSaved,Check cleared.,Notice after a night or morning check is cleared (M66),जाँच स्वीकृत की गई।,சரிபார்ப்பு அனுமதிக்கப்பட்டது.,to check
+app,m66.stays.clearQueued,Check clearance saved offline to sync later.,Notice after a night or morning check is cleared without a connection (M66),जाँच की स्वीकृति ऑफ़लाइन सहेजी गई और बाद में सिंक होगी।,சரிபார்ப்பு அனுமதி ஆஃப்லைனில் சேமிக்கப்பட்டது; பின்னர் ஒத்திசைக்கப்படும்.,to check
+app,m66.stays.noDuty,No duty staff,Badge text when a night has no duty staff assigned (M66),ड्यूटी स्टाफ नहीं,பணி பணியாளர் இல்லை,to check
+app,m66.stays.gaps.noDuty,"{count, plural, one {# night has no duty staff} other {# nights have no duty staff}}",Warning badge showing how many nights lack assigned duty staff (M66),"{count, plural, one {# रात में कोई ड्यूटी स्टाफ नहीं} other {# रातों में कोई ड्यूटी स्टाफ नहीं}}","{count, plural, one {# இரவில் பணி பணியாளர் இல்லை} other {# இரவுகளில் பணி பணியாளர் இல்லை}}",to check
+app,m66.stays.gaps.unassigned,"{count, plural, one {# learner has no room} other {# learners have no room}}",Warning badge showing learners without a room on the selected night (M66),"{count, plural, one {# शिक्षार्थी को कमरा नहीं मिला} other {# शिक्षार्थियों को कमरा नहीं मिला}}","{count, plural, one {# மாணவருக்கு அறை இல்லை} other {# மாணவர்களுக்கு அறை இல்லை}}",to check
+app,m66.stays.gaps.unchecked,"{count, plural, one {# check not done} other {# checks not done}}",Warning badge showing incomplete night or morning checks across the trip (M66),"{count, plural, one {# जांच बाकी} other {# जांचें बाकी}}","{count, plural, one {# சரிபார்ப்பு முடிவடையவில்லை} other {# சரிபார்ப்புகள் முடிவடையவில்லை}}",to check
+app,m66.stays.nightSelect,Night,Select label choosing which local night of the overnight trip to view (M66),रात,இரவு,to check
+app,m66.stays.roomOccupancy,{used} / {beds} beds,Badge showing occupied beds out of total beds in a room (M66),{used} / {beds} बिस्तर,{used} / {beds} படுக்கைகள்,to check
+app,m66.stays.assignHeading,Assign or move room,Subheading for the form that places or moves a person into a room (M66),कमरा आवंटित करें या बदलें,அறை ஒதுக்கு அல்லது மாற்று,to check
+app,m66.stays.person,Person,Select label choosing a trip participant to place in a room (M66),व्यक्ति,நபர்,to check
+app,m66.stays.fromNight,From night,Select label choosing the first night the room placement applies (M66),किस रात से,தொடங்கும் இரவு,to check
+app,m66.stays.changeReason,Reason for room change,Select label choosing a fixed operational reason when moving a person's room (M66),कमरा बदलने का कारण,அறை மாற்றக் காரணம்,to check
+app,m66.stays.reason.rebalance,Room balance,Fixed room change reason: rebalancing rooms (M66),कमरा संतुलन,அறை சமநிலை,to check
+app,m66.stays.reason.supervision,Supervision cover,Fixed room change reason: supervision cover (M66),निगरानी व्यवस्था,கண்காணிப்பு ஏற்பாடு,to check
+app,m66.stays.reason.maintenance,Room maintenance,Fixed room change reason: room maintenance (M66),कमरा रखरखाव,அறை பராமரிப்பு,to check
+app,m66.stays.reason.familyRequest,Family request,Fixed room change reason: family request (M66),परिवार का अनुरोध,குடும்பக் கோரிக்கை,to check
+app,m66.stays.reason.other,Other operational reason,Fixed room change reason: other operational reason (M66),अन्य परिचालन कारण,பிற நிர்வாகக் காரணம்,to check
+app,m66.stays.assignButton,Save room,Submit button for saving a room placement (M66),कमरा सहेजें,அறை சேமி,to check
+app,m66.stays.checkHeading,Night and morning checks,Heading for the room-by-room night and morning attendance checks (M66),रात्रि और प्रातः जांच,இரவு மற்றும் காலை சரிபார்ப்புகள்,to check
+app,m66.stays.checkSummary,{confirmed} / {expected} present · {missing} missing,Count summary for a night or morning check (M66),{confirmed} / {expected} उपस्थित · {missing} अनुपस्थित,{confirmed} / {expected} உள்ளனர் · {missing} இல்லை,to check
+app,m66.stays.printButton,Print room list,Button to print the backup room list for the selected night (M66),कमरा सूची प्रिंट करें,அறை பட்டியலை அச்சிடு,to check
+app,m66.stays.printTitle,Room list · {night},Heading on the printed room list backup sheet for a single night (M66),कमरा सूची · {night},அறை பட்டியல் · {night},to check
+app,m66.stays.printPerson,Name,Column heading for participant name on the printed room list (M66),नाम,பெயர்,to check
+app,m66.stays.emptyRooms,No rooms planned yet.,Empty state text when no overnight rooms have been set up (M66),अभी कोई कमरा तय नहीं किया गया।,இன்னும் அறைகள் திட்டமிடப்படவில்லை.,to check
+app,m66.stays.noCheckRights,"Only night duty staff, the trip leader or managers can record this check.",Helper notice shown to non-duty trip staff viewing a night or morning check (M66),"केवल रात्रि ड्यूटी स्टाफ, यात्रा प्रमुख या प्रबंधक ही यह जांच दर्ज कर सकते हैं।","இரவு பணி பணியாளர்கள், பயணத் தலைவர் அல்லது மேலாளர்கள் மட்டுமே இந்தச் சரிபார்ப்பை பதிவு செய்ய முடியும்.",to check
+app,m66.movements.heading,"Joining, leaving and missing",Section heading for trip movements and missing-learner response (M66),"यात्रा में शामिल होना, छोड़ना और लापता","வழியில் சேர்தல், வெளியேறுதல் மற்றும் காணாமல் போனவர்",to check
+app,m66.movements.record,Record movement,Button opening the dialog to record a learner or staff movement during a trip (M66),गतिविधि दर्ज करें,நகர்வைப் பதிவு செய்,to check
+app,m66.movements.dialogTitle,Record trip movement,Dialog title for recording a trip movement (M66),यात्रा गतिविधि दर्ज करें,பயண நகர்வைப் பதிவு செய்,to check
+app,m66.movements.kindLabel,Movement type,Select label for choosing the movement kind (M66),गतिविधि का प्रकार,நகர்வு வகை,to check
+app,m66.movements.kind.notTravelling,Not travelling,Movement kind when a participant is not travelling on the trip (M66),यात्रा नहीं कर रहे,பயணிக்கவில்லை,to check
+app,m66.movements.kind.joined,Joined on the way,Movement kind when a participant joins at a checkpoint (M66),रास्ते में शामिल हुए,வழியில் சேர்ந்தார்,to check
+app,m66.movements.kind.handedOver,Handed over,Movement kind when a learner is handed over to an authorised collector or leaves as an adult (M66),सौंपा गया,ஒப்படைக்கப்பட்டார்,to check
+app,m66.movements.kind.hospital,Taken to hospital,Movement kind when a learner leaves for hospital with a named staff member (M66),अस्पताल ले जाया गया,மருத்துவமனைக்கு அழைத்துச் செல்லப்பட்டார்,to check
+app,m66.movements.kind.returned,Returned to trip,Movement kind when a participant returns to the trip (M66),यात्रा में लौटे,பயணத்திற்குத் திரும்பினார்,to check
+app,m66.movements.pointLabel,Attendance point,Select label for the checkpoint where a movement or recovery happened (M66),हाजिरी बिंदु,வருகைப் புள்ளி,to check
+app,m66.movements.personLabel,Person,Select label for choosing the trip participant (M66),व्यक्ति,நபர்,to check
+app,m66.movements.collectorLabel,Collector,Select label for choosing the verified collector for a handover (M66),लेने वाला व्यक्ति,பெற்றுக்கொள்பவர்,to check
+app,m66.movements.adultSelf,Adult learner leaving on their own word,Option allowing an adult learner to leave on their own word recorded by staff (M66),वयस्क शिक्षार्थी स्वयं जा रहे हैं,வயது வந்த மாணவர் தாமாக வெளியேறுகிறார்,to check
+app,m66.movements.noCollector,No authorised collector is available for this learner.,Error shown when trying to record a handover without an eligible collector (M66),इस शिक्षार्थी के लिए कोई अधिकृत व्यक्ति उपलब्ध नहीं है।,இந்த மாணவருக்கு அங்கீகரிக்கப்பட்ட நபர் இல்லை.,to check
+app,m66.movements.handoverOnlineOnly,Handovers need a live connection to check pickup rights.,Error shown when a handover is attempted offline (M66),अधिकार जांचने के लिए सौंपने हेतु इंटरनेट कनेक्शन आवश्यक है।,ஒப்படைப்பு உரிமையைச் சரிபார்க்க இணைய இணைப்பு தேவை.,to check
+app,m66.movements.verificationLabel,Identity checked by,Select label for how the collector's identity was checked (M66),पहचान की जांच,அடையாள சரிபார்ப்பு முறை,to check
+app,m66.movements.verification.photoId,Photo ID,Identity verification method: photo ID (M66),फोटो पहचान पत्र,புகைப்பட அடையாள அட்டை,to check
+app,m66.movements.verification.password,Pickup password,Identity verification method: pickup password (M66),पिकअप पासवर्ड,அழைத்துச் செல்லும் கடவுச்சொல்,to check
+app,m66.movements.verification.knownToStaff,Known to staff,Identity verification method: known to staff (M66),स्टाफ द्वारा परिचित,பணியாளர்களுக்கு அறிமுகமானவர்,to check
+app,m66.movements.verification.pin,Verification PIN,Identity verification method: PIN (M66),सत्यापन पिन,சரிபார்ப்பு பின்,to check
+app,m66.movements.accompanyingStaffLabel,Accompanying staff member,Select label for the trip staff member accompanying a learner to hospital (M66),साथ जाने वाले स्टाफ सदस्य,உடன் செல்லும் பணியாளர்,to check
+app,m66.movements.hospitalHint,Record only the learner and accompanying staff member. Do not enter medical details here.,Privacy note in the hospital movement dialog (M66),केवल शिक्षार्थी और साथ जाने वाले स्टाफ का नाम दर्ज करें। कोई चिकित्सा विवरण न लिखें।,மாணவர் மற்றும் உடன் செல்லும் பணியாளரை மட்டும் பதிவு செய்க. மருத்துவ விவரங்களை உள்ளிட வேண்டாம்.,to check
+app,m66.movements.saved,Movement recorded.,Notice shown when a trip movement is saved (M66),गतिविधि दर्ज हो गई।,நகர்வு பதிவு செய்யப்பட்டது.,to check
+app,m66.movements.queued,Movement saved on this device and queued to sync.,Notice shown when an offline trip movement is queued (M66),गतिविधि डिवाइस पर सहेजी गई और सिंक के लिए कतार में है।,நகர்வு சாதனத்தில் சேமிக்கப்பட்டு ஒத்திசைவுக்கு காத்திருக்கிறது.,to check
+app,m66.movements.empty,No movements recorded for this trip version.,Empty state when no movements have been recorded (M66),इस यात्रा संस्करण के लिए कोई गतिविधि दर्ज नहीं है।,இந்தப் பயணப் பதிப்புக்கு நகர்வுகள் எதுவும் இல்லை.,to check
+app,m66.movements.listLabel,Recorded trip movements,Accessible label for the recorded movements list (M66),दर्ज यात्रा गतिविधियां,பதிவு செய்யப்பட்ட பயண நகர்வுகள்,to check
+app,m66.movements.withStaff,With {staff},Shows the staff member accompanying a learner to hospital (M66),{staff} के साथ,{staff} உடன்,to check
+app,m66.missing.heading,Missing learner response,Heading for the active missing-learner response panel (M66),लापता शिक्षार्थी कार्रवाई,காணாமல் போன மாணவர் நடவடிக்கை,to check
+app,m66.missing.timerLabel,Escalation timer (minutes),Input label for per-trip missing learner escalation timer (5-120 minutes) (M66),आपातकाल टाइमर (मिनट),அவசர காலக்கெடு (நிமிடங்கள்),to check
+app,m66.missing.timerSetting,{minutes} min timer,Badge showing the configured missing-learner escalation window in minutes (M66),{minutes} मिनट टाइमर,{minutes} நிமிட காலக்கெடு,to check
+app,m66.missing.timerInvalid,Enter a whole number between 5 and 120 minutes.,Validation error for the missing-learner timer setting (M66),5 से 120 मिनट के बीच की पूर्ण संख्या दर्ज करें।,5 முதல் 120 நிமிடங்களுக்குள் முழு எண்ணை உள்ளிடவும்.,to check
+app,m66.missing.timerSaved,Missing-learner timer saved.,Notice shown after saving the per-trip missing-learner timer (M66),लापता शिक्षार्थी टाइमर सहेजा गया।,காலக்கெடு சேமிக்கப்பட்டது.,to check
+app,m66.missing.timerRemaining,{minutes} min left,Countdown badge showing minutes remaining before escalation prompt (M66),{minutes} मिनट शेष,{minutes} நிமிடம் மீதம்,to check
+app,m66.missing.timerElapsed,Time limit reached,Badge shown when the missing-learner timer has elapsed (M66),समय सीमा पूरी हुई,காலக்கெடு முடிந்தது,to check
+app,m66.missing.casesLabel,Missing learner cases,Accessible label for the missing-learner cases list (M66),लापता शिक्षार्थी मामले,காணாமல் போன மாணவர் வழக்குகள்,to check
+app,m66.missing.status.open,Open,Missing case status: open (M66),खुला,திறந்துள்ளது,to check
+app,m66.missing.status.found,Found,Missing case status: found (M66),मिल गया,கண்டுபிடிக்கப்பட்டார்,to check
+app,m66.missing.status.handedToEmergency,Handed to emergency,Missing case status: handed to campus emergency (M66),आपातकाल को सौंपा गया,அவசர நிலைக்கு ஒப்படைக்கப்பட்டது,to check
+app,m66.missing.shortAt,Missing at {point} · counted by {staff},Shows where and by whom the short count was recorded (M66),{point} पर लापता · गिनती: {staff},{point} இல் இல்லை · கணக்கெடுத்தவர்: {staff},to check
+app,m66.missing.lastSeen,Last confirmed at {point} ({time}),Shows the last confirmed attendance point and time (M66),अंतिम बार {point} पर उपस्थित ({time}),கடைசியாக {point} இல் உறுதி செய்யப்பட்டது ({time}),to check
+app,m66.missing.noLastSeen,No earlier confirmed point on this version,Shown when there is no earlier confirmed present mark (M66),इस संस्करण में पहले कोई उपस्थिति दर्ज नहीं,இந்தப் பதிப்பில் முந்தைய உறுதிப்படுத்தல் இல்லை,to check
+app,m66.missing.familyCallClaimed,Family call assigned to {staff},Shows which staff member took ownership of calling the family (M66),परिवार को कॉल की जिम्मेदारी: {staff},குடும்ப அழைப்பு பொறுப்பு: {staff},to check
+app,m66.missing.familyCalled,Family called by {staff} at {time},Shows when the assigned staff member completed the family call (M66),{staff} ने {time} पर परिवार को कॉल किया,{staff} குடும்பத்தை {time} இல் அழைத்தார்,to check
+app,m66.missing.takeFamilyCall,Take family call,Button for one staff member to claim calling the family (M66),परिवार कॉल जिम्मेदारी लें,குடும்ப அழைப்பு பொறுப்பை எடு,to check
+app,m66.missing.markFamilyCalled,Mark family called,Button for the assigned staff member to record that the family call was made (M66),परिवार को कॉल किया गया,குடும்பத்திற்கு அழைத்ததாகப் பதிவு செய்,to check
+app,m66.missing.closeFound,Mark found,Button opening the close-as-found confirmation dialog (M66),मिल गया दर्ज करें,கண்டுபிடிக்கப்பட்டதாக மூடு,to check
+app,m66.missing.closeFoundTitle,Close case as found,Dialog title for closing a missing case as found (M66),मिल गया के रूप में मामला बंद करें,கண்டுபிடிக்கப்பட்டதாக வழக்கை மூடு,to check
+app,m66.missing.closeFoundHint,Closing the case does not change earlier attendance marks. Record a new present mark separately.,Reminder that closing as found never alters an existing missing mark (M66),मामला बंद करने से पुरानी हाजिरी नहीं बदलती। नई उपस्थिति अलग से दर्ज करें।,வழக்கை மூடுவது முந்தைய வருகைப் பதிவை மாற்றாது. புதிய வருகையைத் தனியாகப் பதிவு செய்க.,to check
+app,m66.missing.closeEmergency,Hand over to emergency,Button to close the trip missing case once linked to an M85 emergency (M66),आपातकाल को सौंपें,அவசர நிலைக்கு ஒப்படை,to check
+app,m66.missing.emergencyLinked,Linked to an active campus emergency.,Status line when a missing case is linked to an M85 emergency event (M66),सक्रिय कैंपस आपातकाल से जुड़ा है।,செயலில் உள்ள வளாக அவசர நிலையுடன் இணைக்கப்பட்டது.,to check
+app,m66.missing.askStartEmergency,The time limit has passed. Review and confirm to start or link a real emergency.,Prompt shown after timer expiry for staff with M85 emergency rights (M66),समय सीमा समाप्त हो गई है। वास्तविक आपातकाल शुरू या लिंक करने की पुष्टि करें।,காலக்கெடு முடிந்துவிட்டது. உண்மையான அவசர நிலையைத் தொடங்க அல்லது இணைக்க உறுதி செய்க.,to check
+app,m66.missing.callEmergencyLead,The time limit has passed. Call the trip leader or emergency contact below immediately.,Prompt shown after timer expiry for staff without M85 emergency rights (M66),समय सीमा समाप्त हो गई है। नीचे दी गई सूची से यात्रा प्रमुख को तुरंत कॉल करें।,காலக்கெடு முடிந்துவிட்டது. கீழே உள்ள பயணத் தலைவரை உடனே அழைக்கவும்.,to check
+app,m66.missing.startEmergency,Start emergency,First step button to start a real M85 emergency event (M66),आपातकाल शुरू करें,அவசர நிலையைத் தொடங்கு,to check
+app,m66.missing.linkEmergency,Link active emergency,First step button to link an already-active campus M85 emergency (M66),सक्रिय आपातकाल से जोड़ें,செயலில் உள்ள அவசர நிலையுடன் இணை,to check
+app,m66.missing.confirmEmergencyTitle,Confirm emergency escalation,Second confirmation dialog title before starting or linking an M85 emergency (M66),आपातकाल की पुष्टि करें,அவசர நிலை உயர்வை உறுதி செய்க,to check
+app,m66.missing.confirmEmergencyBody,This escalates the missing-learner case to a real campus emergency. No learner name will be placed in the emergency title.,Explanation shown in the second confirmation dialog (M66),यह मामला वास्तविक कैंपस आपातकाल में बदलेगा। आपातकाल शीर्षक में किसी छात्र का नाम नहीं होगा।,இது உண்மையான வளாக அவசர நிலையைத் தொடங்கும். தலைப்பில் மாணவரின் பெயர் இடம்பெறாது.,to check
+app,m66.missing.confirmEmergencyCheck,I confirm this is a real emergency requiring campus escalation.,Checkbox label for second human confirmation before starting M85 emergency (M66),मैं पुष्टि करता हूं कि यह वास्तविक आपातकाल है।,இது உண்மையான அவசர நிலை என்பதை உறுதி செய்கிறேன்.,to check
+app,m66.missing.confirmEmergencyAction,Confirm escalation,Final submit button in the two-step emergency escalation dialog (M66),आपातकाल की पुष्टि करें,அவசர நிலையை உறுதி செய்,to check
+app,m66.missing.emergencyStarted,Campus emergency started and linked.,Notice shown after escalating a missing case to M85 (M66),कैंपस आपातकाल शुरू और लिंक हो गया।,வளாக அவசர நிலை தொடங்கப்பட்டு இணைக்கப்பட்டது.,to check
+app,m66.missing.actionSaved,Missing-learner case updated.,Notice shown when a missing-case action is saved (M66),लापता शिक्षार्थी मामला अद्यतन हुआ।,வழக்கு புதுப்பிக்கப்பட்டது.,to check
+app,m66.missing.actionQueued,Missing-learner update queued to sync.,Notice shown when a missing-case action is queued offline (M66),अद्यतन सिंक के लिए कतार में जोड़ा गया।,புதுப்பிப்பு ஒத்திசைவுக்கு காத்திருக்கிறது.,to check
+app,m66.missing.stepsHeading,Agreed steps,Heading for the institution's missing-learner checklist (M66),तय कदम,ஒப்புக்கொள்ளப்பட்ட படிகள்,to check
+app,m66.missing.callListHeading,Staff call list,Heading for the trip staff call list during a missing-learner response (M66),स्टाफ कॉल सूची,பணியாளர் அழைப்புப் பட்டியல்,to check
+app,m66.missing.noPhone,No phone on file,Fallback when a staff contact has no phone number recorded (M66),फोन दर्ज नहीं,தொலைபேசி எண் இல்லை,to check
+app,m66.missing.step.recountImmediateArea,Keep the rest of the group safe and recheck the immediate area.,Institution missing-learner step 1 (M66),बाकी समूह को सुरक्षित रखें और आसपास के क्षेत्र की दोबारा जांच करें।,மற்ற குழுவைப் பாதுகாப்பாக வைத்து அருகிலுள்ள பகுதியை மீண்டும் சரிபார்க்கவும்.,to check
+app,m66.missing.step.assignFamilyCaller,Assign one named staff member to call the family.,Institution missing-learner step 2 (M66),परिवार को कॉल करने के लिए एक स्टाफ सदस्य तय करें।,குடும்பத்தை அழைக்க ஒரு பணியாளரை நியமிக்கவும்.,to check
+app,m66.missing.step.notifyCampusLead,Call the trip leader and campus emergency contact from the call list.,Institution missing-learner step 3 (M66),कॉल सूची से यात्रा प्रमुख और कैंपस संपर्क को कॉल करें।,அழைப்புப் பட்டியலிலிருந்து பயணத் தலைவர் மற்றும் வளாகத் தொடர்பை அழைக்கவும்.,to check
+app,m66.missing.step.escalateAfterTimer,"If not found within the set time, confirm and start the campus emergency.",Institution missing-learner step 4 (M66),तय समय में न मिलने पर पुष्टि करके कैंपस आपातकाल शुरू करें।,நிர்ணயிக்கப்பட்ட நேரத்திற்குள் கிடைக்காவிட்டால் உறுதி செய்து அவசர நிலையைத் தொடங்கவும்.,to check
+app,m66.travel.heading,Long journeys and hired buses,"Section heading for planned rest stops, driving rules and hired bus papers (M66)",लंबी यात्राएं और किराए की बसें,நீண்ட பயணங்கள் மற்றும் வாடகை பேருந்துகள்,to check
+app,m66.travel.busesReady,All buses checked,Badge shown when every bus has valid vehicle/hired papers for the return date (M66),सभी बसें जांची गईं,அனைத்து பேருந்துகளும் சரிபார்க்கப்பட்டன,to check
+app,m66.travel.busesBlocked,Bus checks incomplete,Badge shown when a bus cannot pass departure because papers or fitness are missing or expired (M66),बस जांच अधूरी,பேருந்து சரிபார்ப்பு முழுமையடையவில்லை,to check
+app,m66.travel.setRule,Set driving rule,Button to enter the institution's verified driving-hours rule (M66),ड्राइविंग नियम तय करें,ஓட்டுநர் விதியை அமை,to check
+app,m66.travel.editRule,Update driving rule,Button to update the institution's verified driving-hours rule (M66),ड्राइविंग नियम बदलें,ஓட்டுநர் விதியை மாற்று,to check
+app,m66.travel.ruleDialogTitle,Verified driving-hours rule,Dialog title for setting institution driving limits and source (M66),सत्यापित ड्राइविंग नियम,சரிபார்க்கப்பட்ட ஓட்டுநர் நேர விதி,to check
+app,m66.travel.maxDriveLabel,Longest drive without a break (minutes),Input label for maximum continuous driving minutes (M66),बिना ब्रेक अधिकतम ड्राइव (मिनट),இடைவேளையின்றி அதிகபட்ச ஓட்டம் (நிமிடங்கள்),to check
+app,m66.travel.minBreakLabel,Shortest break (minutes),Input label for minimum break duration in minutes (M66),न्यूनतम ब्रेक (मिनट),குறைந்தபட்ச இடைவேளை (நிமிடங்கள்),to check
+app,m66.travel.maxDailyLabel,Longest drive in a day (minutes),Input label for maximum daily driving minutes (M66),दिन में अधिकतम ड्राइव (मिनट),ஒரு நாளில் அதிகபட்ச ஓட்டம் (நிமிடங்கள்),to check
+app,m66.travel.sourceLabel,Rule source,Input label for the authoritative source of the local driving rule (M66),नियम का स्रोत,விதி ஆதாரம்,to check
+app,m66.travel.ruleInvalid,Enter valid minutes and the authoritative source for the rule.,Validation error for the driving rule form (M66),मान्य मिनट और नियम का आधिकारिक स्रोत दर्ज करें।,சரியான நிமிடங்கள் மற்றும் அதிகாரப்பூர்வ ஆதாரத்தை உள்ளிடவும்.,to check
+app,m66.travel.ruleSaved,Driving rule saved.,Notice shown after saving the institution's verified driving rule (M66),ड्राइविंग नियम सहेजा गया।,ஓட்டுநர் விதி சேமிக்கப்பட்டது.,to check
+app,m66.travel.noRuleNotice,No verified driving-hours rule is entered for this institution. Driving periods are not checked against a rule.,Notice shown when no verified driving rule exists — never calls driving allowed or safe (M66),इस संस्थान के लिए कोई सत्यापित ड्राइविंग नियम दर्ज नहीं है। ड्राइविंग अवधि किसी नियम से नहीं जांची जाती।,இந்த நிறுவனத்திற்கு சரிபார்க்கப்பட்ட ஓட்டுநர் நேர விதி உள்ளிடப்படவில்லை. ஓட்டும் நேரங்கள் விதியுடன் சரிபார்க்கப்படவில்லை.,to check
+app,m66.travel.ruleSummary,Rule: max {drive} min stretch · min {brk} min break · max {daily} min per day,Summary of the verified institution driving rule (M66),नियम: अधिकतम {drive} मि. लगातार · न्यूनतम {brk} मि. ब्रेक · अधिकतम {daily} मि. प्रतिदिन,விதி: அதிகபட்சம் {drive} நிமி. தொடர்ந்து · குறைந்தபட்சம் {brk} நிமி. இடைவேளை · நாளொன்றுக்கு {daily} நிமி.,to check
+app,m66.travel.ruleSource,Source: {source} (verified by {staff}),Shows the authoritative source and verifier of the driving rule (M66),स्रोत: {source} ({staff} द्वारा सत्यापित),ஆதாரம்: {source} ({staff} சரிபார்த்தது),to check
+app,m66.travel.breachesLabel,Driving-rule breaches,Accessible label for the list of driving-rule breaches (M66),ड्राइविंग नियम उल्लंघन,ஓட்டுநர் விதி மீறல்கள்,to check
+app,m66.travel.breach.stretchTooLong,{bus} ({driver}): {actual} min drive exceeds {limit} min limit ({source}).,Driving breach message when a continuous stretch exceeds the verified rule (M66),{bus} ({driver}): {actual} मि. ड्राइव {limit} मि. सीमा से अधिक है ({source})।,{bus} ({driver}): {actual} நிமி. ஓட்டம் {limit} நிமி. வரம்பை மீறுகிறது ({source}).,to check
+app,m66.travel.breach.breakTooShort,{bus} ({driver}): {actual} min break is below {limit} min minimum ({source}).,Driving breach message when a break is shorter than the verified rule (M66),{bus} ({driver}): {actual} मि. ब्रेक {limit} मि. न्यूनतम से कम है ({source})।,{bus} ({driver}): {actual} நிமி. இடைவேளை {limit} நிமி. குறைந்தபட்சத்தை விட குறைவு ({source}).,to check
+app,m66.travel.breach.dailyLimitExceeded,{bus} ({driver}): {actual} min daily drive exceeds {limit} min limit ({source}).,Driving breach message when total daily driving exceeds the verified rule (M66),{bus} ({driver}): {actual} मि. दैनिक ड्राइव {limit} मि. सीमा से अधिक है ({source})।,{bus} ({driver}): {actual} நிமி. தினசரி ஓட்டம் {limit} நிமி. வரம்பை மீறுகிறது ({source}).,to check
+app,m66.travel.noBuses,Set up trip buses first to plan rest stops or hired bus papers.,Empty state when no trip buses exist yet (M66),विश्राम स्टॉप या किराए की बस के कागज दर्ज करने से पहले यात्रा बसें तय करें।,ஓய்வு நிறுத்தங்கள் அல்லது வாடகை பேருந்து ஆவணங்களைத் திட்டமிட முதலில் பேருந்துகளை அமைக்கவும்.,to check
+app,m66.travel.busesLabel,Trip bus travel readiness,Accessible label for the list of trip buses in the long-journey section (M66),यात्रा बस तैयारी,பயணப் பேருந்து தயார்நிலை,to check
+app,m66.travel.hiredBadge,Hired bus,Badge marking a hired external bus (M66),किराए की बस,வாடகை பேருந்து,to check
+app,m66.travel.readyBadge,Ready for departure,Badge indicating a bus's vehicle papers or fitness pass departure checks (M66),प्रस्थान के लिए तैयार,புறப்படத் தயார்,to check
+app,m66.travel.blockedBadge,Departure blocked,Badge indicating a bus cannot depart until papers or fitness are valid (M66),प्रस्थान अवरुद्ध,புறப்பாடு தடுக்கப்பட்டது,to check
+app,m66.travel.recordHired,Record hired bus,"Button opening the hired bus vehicle, contact and papers dialog (M66)",किराए की बस दर्ज करें,வாடகை பேருந்து பதிவு செய்,to check
+app,m66.travel.editHired,Update hired bus,Button to update a hired bus's details and papers (M66),किराए की बस अद्यतन करें,வாடகை பேருந்தை மாற்று,to check
+app,m66.travel.hiredDialogTitle,Hired bus details · {bus},Dialog title for recording hired bus details and papers (M66),किराए की बस विवरण · {bus},வாடகை பேருந்து விவரங்கள் · {bus},to check
+app,m66.travel.companyLabel,Bus company,Input label for the hired bus company name (M66),बस कंपनी,பேருந்து நிறுவனம்,to check
+app,m66.travel.plateLabel,Vehicle plate,Input label for the hired bus registration plate (M66),वाहन नंबर प्लेट,வாகன எண்,to check
+app,m66.travel.seatsLabel,Seats,Input label for hired bus seat count (M66),सीटें,இருக்கைகள்,to check
+app,m66.travel.schoolPhoneLabel,School contact phone (for driver sheet),Input label for the school's emergency/office phone printed on the driver sheet (M66),स्कूल संपर्क फोन (ड्राइवर शीट हेतु),பள்ளி தொடர்பு எண் (ஓட்டுநர் தாளுக்கு),to check
+app,m66.travel.driverNameLabel,Driver name (sealed),Input label for hired driver name stored encrypted (M66),ड्राइवर का नाम (सुरक्षित),ஓட்டுநர் பெயர் (பாதுகாக்கப்பட்டது),to check
+app,m66.travel.driverPhoneLabel,Driver phone (sealed),Input label for hired driver phone stored encrypted (M66),ड्राइवर का फोन (सुरक्षित),ஓட்டுநர் தொலைபேசி (பாதுகாக்கப்பட்டது),to check
+app,m66.travel.papersHeading,Vehicle and driver papers (all five valid until return),Subheading for the five mandatory hired bus papers (M66),वाहन और ड्राइवर कागजात (पांचों वापसी तक मान्य),வாகன மற்றும் ஓட்டுநர் ஆவணங்கள் (ஐந்தும் திரும்பும் வரை செல்லுபடியாகும்),to check
+app,m66.travel.paper.registration,Registration,Hired bus paper kind: vehicle registration (M66),पंजीकरण,பதிவு சான்றிதழ்,to check
+app,m66.travel.paper.insurance,Insurance,Hired bus paper kind: insurance certificate (M66),बीमा,காப்பீடு,to check
+app,m66.travel.paper.permit,Permit,Hired bus paper kind: route or tourist permit (M66),परमिट,அனுமதி,to check
+app,m66.travel.paper.fitness,Fitness certificate,Hired bus paper kind: vehicle fitness certificate (M66),फिटनेस प्रमाणपत्र,தகுதிச் சான்றிதழ்,to check
+app,m66.travel.paper.driverLicence,Driver licence,Hired bus paper kind: driver's commercial licence (M66),ड्राइविंग लाइसेंस,ஓட்டுநர் உரிமம்,to check
+app,m66.travel.last4Label,Last 4 characters,Input label for the last 4 characters of a paper number (M66),अंतिम 4 अक्षर,கடைசி 4 எழுத்துகள்,to check
+app,m66.travel.validUntilLabel,Valid until,Input label for the expiry date of a bus paper (M66),मान्यता तिथि,செல்லுபடியாகும் தேதி,to check
+app,m66.travel.hiredInvalid,"Enter company, plate, seats, driver name and phone.",Validation error for the hired bus dialog (M66),"कंपनी, प्लेट, सीटें, ड्राइवर का नाम और फोन दर्ज करें।","நிறுவனம், வாகன எண், இருக்கைகள், ஓட்டுநர் பெயர் மற்றும் தொலைபேசியை உள்ளிடவும்.",to check
+app,m66.travel.hiredSaved,Hired bus details saved.,Notice shown after saving hired bus details and papers (M66),किराए की बस विवरण सहेजा गया।,வாடகை பேருந்து விவரங்கள் சேமிக்கப்பட்டன.,to check
+app,m66.travel.showContacts,Show driver contacts,Button to trigger an audited online read of sealed hired driver contacts (M66),ड्राइवर संपर्क दिखाएं,ஓட்டுநர் தொடர்புகளைக் காட்டு,to check
+app,m66.travel.hideContacts,Hide driver contacts,Button to hide unsealed hired driver contacts from the screen (M66),ड्राइवर संपर्क छिपाएं,ஓட்டுநர் தொடர்புகளை மறை,to check
+app,m66.travel.driverContactLine,Driver: {name} · {phone},Displays the unsealed hired driver name and phone to trip staff (M66),ड्राइवर: {name} · {phone},ஓட்டுநர்: {name} · {phone},to check
+app,m66.travel.papersIncomplete,"Departure blocked: {missing} missing, {expired} expired before return.",Summary of missing or expired hired bus papers blocking departure (M66),"प्रस्थान अवरुद्ध: {missing} गायब, {expired} वापसी से पहले समाप्त।","புறப்பாடு தடுக்கப்பட்டது: {missing} இல்லை, {expired} திரும்புவதற்கு முன் முடிவடையும்.",to check
+app,m66.travel.stopKind.rest,Rest stop,Planned travel stop kind: rest stop (M66),विश्राम स्टॉप,ஓய்வு நிறுத்தம்,to check
+app,m66.travel.stopKind.meal,Meal stop,Planned travel stop kind: meal stop (M66),भोजन स्टॉप,உணவு நிறுத்தம்,to check
+app,m66.travel.stopKind.driverChange,Driver change,Planned travel stop kind: relief driver change stop (M66),ड्राइवर बदलाव,ஓட்டுநர் மாற்றம்,to check
+app,m66.travel.driverSheetButton,Driver sheet,Button opening the learner-free printable driver sheet (M66),ड्राइवर शीट,ஓட்டுநர் தாள்,to check
+app,m66.travel.driverSheetTitle,Driver route sheet,Modal title for the learner-free driver sheet (M66),ड्राइवर रूट शीट,ஓட்டுநர் வழித்தடத் தாள்,to check
+app,m66.travel.driverSheetHint,"This sheet contains stops, times and the school phone number only. No learner, staff or family data is included.",Privacy note on the hired driver sheet (M66),"इस शीट में केवल स्टॉप, समय और स्कूल का फोन नंबर है। कोई शिक्षार्थी या परिवार डेटा नहीं।","இந்தத் தாளில் நிறுத்தங்கள், நேரங்கள் மற்றும் பள்ளி தொலைபேசி எண் மட்டுமே உள்ளன. மாணவர் அல்லது குடும்பத் தரவு இல்லை.",to check
+app,m66.travel.driverSheetSchool,{school} · {phone},School name and phone shown on the driver sheet (M66),{school} · {phone},{school} · {phone},to check
+app,m66.travel.noStops,No planned stops on this bus yet.,Empty state in the driver sheet when no stops are planned (M66),इस बस के लिए अभी कोई स्टॉप तय नहीं।,இந்தப் பேருந்துக்கு நிறுத்தங்கள் இன்னும் திட்டமிடப்படவில்லை.,to check
+app,m66.travel.printDriverSheet,Print driver sheet,Button to print the learner-free driver sheet (M66),ड्राइवर शीट प्रिंट करें,ஓட்டுநர் தாளை அச்சிடு,to check
+app,m66.travel.planButton,Plan stops and drivers,"Button that opens one trip bus's stops, drivers and vehicle (M66)",रुकने की जगहें और चालक तय करें,நிறுத்தங்களும் ஓட்டுநர்களும் திட்டமிடு,to check
+app,m66.travel.planDialogTitle,Stops and drivers – {bus},Dialog title; {bus} is the bus label (M66),रुकने की जगहें और चालक – {bus},நிறுத்தங்களும் ஓட்டுநர்களும் – {bus},to check
+app,m66.travel.vehicleLabel,School vehicle,Field to choose one of the school's own vehicles for a trip bus (M66),स्कूल का वाहन,பள்ளி வாகனம்,to check
+app,m66.travel.noVehicle,No school vehicle,Option when the trip bus uses no vehicle of the school (M66),स्कूल का कोई वाहन नहीं,பள்ளி வாகனம் இல்லை,to check
+app,m66.travel.vehicleOption,{plate} ({seats} seats),Vehicle choice; {plate} is the number plate and {seats} the seat count (M66),{plate} ({seats} सीटें),{plate} ({seats} இருக்கைகள்),to check
+app,m66.travel.vehicleMissing,Choose a school vehicle or record a hired bus before departure.,Shown on a trip bus that has neither a school vehicle nor a hired bus (M66),रवाना होने से पहले स्कूल का वाहन चुनें या किराए की बस दर्ज करें।,புறப்படும் முன் பள்ளி வாகனத்தைத் தேர்வு செய்யவும் அல்லது வாடகைப் பேருந்தைப் பதிவு செய்யவும்.,to check
+app,m66.travel.fitnessMissing,The vehicle's fitness certificate does not cover the return date.,Shown when a school vehicle's fitness certificate is missing or ends before the trip returns (M66),वाहन का फिटनेस प्रमाणपत्र वापसी की तारीख तक मान्य नहीं है।,வாகனத்தின் தகுதிச் சான்றிதழ் திரும்பும் தேதி வரை செல்லுபடியாகாது.,to check
+app,m66.travel.stopNumber,Stop {number},Heading of one stop in the bus plan; {number} counts from 1 (M66),रुकने की जगह {number},நிறுத்தம் {number},to check
+app,m66.travel.stopKindLabel,Kind of stop,"Field for rest, meal or driver change (M66)",रुकने का प्रकार,நிறுத்த வகை,to check
+app,m66.travel.stopPlaceLabel,Place,Field for the place name of a bus stop on the way (M66),जगह,இடம்,to check
+app,m66.travel.stopTimeLabel,Planned time,Field for the planned time of a bus stop on the way (M66),तय समय,திட்டமிட்ட நேரம்,to check
+app,m66.travel.stopMinutesLabel,Length in minutes,Field for how long a bus stop lasts (M66),अवधि (मिनट),நீளம் (நிமிடங்கள்),to check
+app,m66.travel.stopMinutes,{minutes} min,Length of a stop; {minutes} is a number (M66),{minutes} मिनट,{minutes} நிமிடம்,to check
+app,m66.travel.countHere,Count everyone at this stop,Checkbox that adds an attendance point at the stop (M66),इस जगह सबकी गिनती करें,இந்த நிறுத்தத்தில் அனைவரையும் எண்ணவும்,to check
+app,m66.travel.addStop,Add stop,Button to add a stop to the bus plan (M66),रुकने की जगह जोड़ें,நிறுத்தம் சேர்,to check
+app,m66.travel.removeStop,Remove stop,Button to remove a stop from the bus plan (M66),रुकने की जगह हटाएं,நிறுத்தத்தை நீக்கு,to check
+app,m66.travel.driverNumber,Driver {number},Heading of one driving period in the bus plan; {number} counts from 1 (M66),चालक {number},ஓட்டுநர் {number},to check
+app,m66.travel.driverRoleLabel,Role,Field for main or relief driver (M66),भूमिका,பங்கு,to check
+app,m66.travel.role.primary,Main driver,Driver role (M66),मुख्य चालक,முதன்மை ஓட்டுநர்,to check
+app,m66.travel.role.relief,Relief driver,Driver role: takes over from the main driver (M66),सहायक चालक,மாற்று ஓட்டுநர்,to check
+app,m66.travel.driverLabel,Driver,Field to choose the member of staff who drives (M66),चालक,ஓட்டுநர்,to check
+app,m66.travel.pickDriver,Choose a driver,Empty choice in the driver field (M66),चालक चुनें,ஓட்டுநரைத் தேர்வு செய்யவும்,to check
+app,m66.travel.hiredDriver,Hired driver,"Name shown for the driver of a hired bus, whose real name is sealed (M66)",किराए की बस का चालक,வாடகைப் பேருந்து ஓட்டுநர்,to check
+app,m66.travel.hiredDriverRole,"Hired driver, {role}",Hired driver in a driving-rule warning; {role} is main or relief driver (M66),"किराए की बस का चालक, {role}","வாடகைப் பேருந்து ஓட்டுநர், {role}",to check
+app,m66.travel.driverFromLabel,Starts driving,Field for the start of a driving period (M66),चलाना शुरू,ஓட்டத் தொடங்கும் நேரம்,to check
+app,m66.travel.driverToLabel,Stops driving,Field for the end of a driving period (M66),चलाना बंद,ஓட்டி முடிக்கும் நேரம்,to check
+app,m66.travel.addDriver,Add driving period,Button to add a driver and a time to the bus plan (M66),चलाने का समय जोड़ें,ஓட்டும் நேரம் சேர்,to check
+app,m66.travel.removeDriver,Remove driving period,Button to remove a driver and a time from the bus plan (M66),चलाने का समय हटाएं,ஓட்டும் நேரத்தை நீக்கு,to check
+app,m66.travel.driverLine,{role}: {name} · {from} – {to},One driving period; {from} and {to} are dates with times (M66),{role}: {name} · {from} – {to},{role}: {name} · {from} – {to},to check
+app,m66.travel.planInvalid,"Give each stop a place, a time and 5 to 480 minutes, and each driving period a driver, a start and a later end.",Error in the bus plan dialog (M66),"हर रुकने की जगह का नाम, समय और 5 से 480 मिनट दें, और हर चलाने के समय के लिए चालक, शुरू और बाद का अंत दें।","ஒவ்வொரு நிறுத்தத்திற்கும் இடம், நேரம், 5 முதல் 480 நிமிடங்கள் கொடுக்கவும்; ஒவ்வொரு ஓட்டும் நேரத்திற்கும் ஓட்டுநர், தொடக்கம், அதற்குப் பிந்தைய முடிவு கொடுக்கவும்.",to check
+app,m66.travel.planSaved,Stops and drivers saved.,Notice after saving the bus plan (M66),रुकने की जगहें और चालक सहेजे गए।,நிறுத்தங்களும் ஓட்டுநர்களும் சேமிக்கப்பட்டன.,to check
+app,m66.travel.planConflict,"Not saved. The driver may be busy at that time, the vehicle may not fit this bus, or the trip has changed.",Error when the server refuses the bus plan (M66),"सहेजा नहीं गया। हो सकता है चालक उस समय व्यस्त हो, वाहन इस बस के लिए ठीक न हो, या यात्रा बदल गई हो।","சேமிக்கப்படவில்லை. அந்த நேரத்தில் ஓட்டுநர் வேறு பணியில் இருக்கலாம், வாகனம் பொருந்தாமல் இருக்கலாம் அல்லது பயணம் மாறியிருக்கலாம்.",to check
 app,m67.permission.placementRead,View placements,"Permission description: View recruiters, drives and offers.",प्लेसमेंट देखें,வேலைவாய்ப்புகளைப் பார்,to check
 app,m67.permission.placementManage,Manage placements,"Permission description: Manage recruiters, drives, rounds and offers.",प्लेसमेंट प्रबंधित करें,வேலைவாய்ப்புகளை நிர்வகி,to check
 app,m67.permission.applicationSubmit,Apply to drives,Permission description: Apply to a placement drive with your résumé.,ड्राइव के लिए आवेदन करें,வேலைவாய்ப்புக்கு விண்ணப்பி,to check
@@ -10019,6 +10430,24 @@ app,m75.kind.paymentGateway,Payments,Kind of connected service.,भुगता�
 app,m75.kind.messagingGateway,Messages,Kind of connected service.,संदेश,செய்திகள்,to check
 app,m75.kind.governmentPortal,Government portal,Kind of connected service.,सरकारी पोर्टल,அரசு இணையதளம்,to check
 app,m75.kind.other,Other,Kind of connected service.,अन्य,மற்றவை,to check
+app,m75.setup.school,School software,Integration setup and recovery — school,स्कूल सॉफ़्टवेयर,பள்ளி மென்பொருள்,to check
+app,m75.setup.payments,Payments,Integration setup and recovery — payments,भुगतान,கட்டணங்கள்,to check
+app,m75.setup.sms,SMS,Integration setup and recovery — sms,एसएमएस,குறுஞ்செய்தி,to check
+app,m75.setup.whatsapp,WhatsApp,Integration setup and recovery — whatsapp,WhatsApp,WhatsApp,to check
+app,m75.setup.email,Email,Integration setup and recovery — email,ईमेल,மின்னஞ்சல்,to check
+app,m75.setup.devices,Campus devices,Integration setup and recovery — devices,परिसर के उपकरण,வளாகச் சாதனங்கள்,to check
+app,m75.setup.unavailable,{category} — no adapter installed for this service,Integration setup and recovery — unavailable,{category} — इस सेवा के लिए अडैप्टर स्थापित नहीं है,{category} — இந்தச் சேவைக்கான இணைப்பி நிறுவப்படவில்லை,to check
+app,m75.setup.last,Last successful sync {time},Integration setup and recovery — last,अंतिम सफल सिंक {time},கடைசி வெற்றிகரமான ஒத்திசைவு {time},to check
+app,m75.setup.none,No successful sync recorded,Integration setup and recovery — none,कोई सफल सिंक दर्ज नहीं है,வெற்றிகரமான ஒத்திசைவு பதிவாகவில்லை,to check
+app,m75.setup.silent,No successful sync in the last {minutes} minutes. Check the connection.,Integration setup and recovery — silent,पिछले {minutes} मिनट में सिंक सफल नहीं हुआ। कनेक्शन जाँचें।,கடந்த {minutes} நிமிடங்களில் ஒத்திசைவு வெற்றிபெறவில்லை. இணைப்பைச் சரிபார்க்கவும்.,to check
+app,m75.setup.adapter,Installed adapter,Integration setup and recovery — adapter,स्थापित अडैप्टर,நிறுவப்பட்ட இணைப்பி,to check
+app,m75.setup.interval,Warn after this many minutes without a successful sync,Integration setup and recovery — interval,सफल सिंक के बिना इतने मिनट बाद चेतावनी दें,வெற்றிகரமான ஒத்திசைவு இல்லாமல் இத்தனை நிமிடங்களுக்குப் பின் எச்சரிக்கவும்,to check
+app,m75.setup.passed,Sample test passed. Enable within ten minutes.,Integration setup and recovery — passed,नमूना परीक्षण सफल। दस मिनट के भीतर चालू करें।,மாதிரிச் சோதனை வெற்றி. பத்து நிமிடங்களில் இயக்கவும்.,to check
+app,m75.setup.test,Test with sample data,Integration setup and recovery — test,नमूना डेटा से जाँचें,மாதிரித் தரவுடன் சோதிக்கவும்,to check
+app,m75.setup.enable,Enable service,Integration setup and recovery — enable,सेवा चालू करें,சேவையை இயக்கு,to check
+app,m75.setup.preview,Preview retry,Integration setup and recovery — preview,फिर से प्रयास का पूर्वावलोकन,மீண்டும் முயல்வதன் முன்னோட்டம்,to check
+app,m75.setup.retry,Retry import,Integration setup and recovery — retry,फिर से आयात करें,மீண்டும் இறக்குமதி செய்,to check
+app,m75.setup.details,Import {entity} using these fields only — {fields}. No messages or payments will be sent.,Integration setup and recovery — details,इन फ़ील्ड से {entity} आयात करें — {fields}। कोई संदेश या भुगतान नहीं भेजा जाएगा।,இந்தப் புலங்களுடன் மட்டும் {entity} இறக்குமதி செய்யப்படும் — {fields}. செய்திகளோ கட்டணங்களோ அனுப்பப்படாது.,to check
 app,m75.connection.empty,No services are connected.,Empty state of the connections list.,कोई सेवा जुड़ी नहीं है।,எந்தச் சேவையும் இணைக்கப்படவில்லை.,to check
 app,m75.connection.since,Connected since {time},When a service was connected.,{time} से जुड़ा,{time} முதல் இணைந்துள்ளது,to check
 app,m75.connection.new,Add a service,Button and heading for adding an outside service.,सेवा जोड़ें,சேவையைச் சேர்,to check
@@ -10516,11 +10945,48 @@ app,m79.settle.nodeTitle,Use the campus server's change?,Question before keeping
 app,m79.settle.nodeBody,It replaces the central record. This cannot be undone.,Explains keeping the campus server's change.,यह केंद्रीय रिकॉर्ड की जगह ले लेगा। इसे वापस नहीं लाया जा सकता।,இது மையப் பதிவை மாற்றிவிடும். இதை மீட்க முடியாது.,to check
 app,m80.permission.devicesRead,View devices,Permission description: View devices.,उपकरण देखें,சாதனங்களைப் பார்க்க,to check
 app,m80.permission.devicesManage,Manage devices,Permission description: Manage devices.,उपकरण प्रबंधित करें,சாதனங்களை நிர்வகிக்க,to check
+app,m80.permission.readerSupervise,Supervise an assigned attendance reader,Permission description: Duty to review scans on the assigned attendance reader.,निर्धारित उपस्थिति रीडर की निगरानी करें,ஒதுக்கப்பட்ட வருகைப் பதிவு சாதனத்தைக் கண்காணிக்கவும்,to check
 app,m80.permission.accessRead,View physical access records,Permission description: View physical access records.,भौतिक प्रवेश रिकॉर्ड देखें,நேரடி அணுகல் பதிவுகளைப் பார்க்க,to check
 app,m80.permission.energyDecide,Decide on energy recommendations,Permission description: Decide on energy recommendations.,ऊर्जा सुझावों पर निर्णय लें,ஆற்றல் பரிந்துரைகளில் முடிவெடுக்க,to check
 app,m80.nav.title,Smart campus,Menu entry and page title of the smart campus.,स्मार्ट कैंपस,திறன்மிகு வளாகம்,to check
 app,m80.nav.summary,"Door readers, sensors and meters",Home tile text of the smart campus.,"दरवाज़ा रीडर, सेंसर और मीटर","கதவு ரீடர்கள், உணரிகள், மீட்டர்கள்",to check
 app,m80.page.intro,"See the devices on your campus, what they measure and what the doors recorded.",Introduction of the smart campus.,"अपने कैंपस के उपकरण, उनके माप और दरवाज़ों के रिकॉर्ड देखें।","உங்கள் வளாகத்தின் சாதனங்கள், அவற்றின் அளவீடுகள், கதவுப் பதிவுகளைப் பாருங்கள்.",to check
+app,m80.sim.title,Device simulator,Smart campus device simulator — title,उपकरण सिम्युलेटर,சாதன உருவகப்படுத்தி,to check
+app,m80.sim.note,"Check three examples. No attendance, gate events or bus positions are saved.",Smart campus device simulator — note,"तीन उदाहरण जाँचें। उपस्थिति, गेट की घटनाएँ या बस की स्थिति सहेजी नहीं जाती।","மூன்று மாதிரிகளைச் சரிபார்க்கவும். வருகை, வாயில் நிகழ்வுகள் அல்லது பேருந்தின் இருப்பிடம் சேமிக்கப்படாது.",to check
+app,m80.sim.adapter,Device adapter,Smart campus device simulator — adapter,उपकरण अडैप्टर,சாதன இணைப்பி,to check
+app,m80.sim.scenario,Sample set,Smart campus device simulator — scenario,नमूना समूह,மாதிரித் தொகுப்பு,to check
+app,m80.sim.gate,Anonymous gate,Smart campus device simulator — gate,अनाम गेट,அடையாளமற்ற வாயில்,to check
+app,m80.sim.tracker,Bus tracker,Smart campus device simulator — tracker,बस ट्रैकर,பேருந்து கண்காணிப்பான்,to check
+app,m80.sim.attendance,Attendance reader,Smart campus device simulator — attendance,उपस्थिति रीडर,வருகைப் பதிவு சாதனம்,to check
+app,m80.sim.normal,Three valid records,Smart campus device simulator — normal,तीन मान्य रिकॉर्ड,மூன்று செல்லுபடியான பதிவுகள்,to check
+app,m80.sim.duplicate,One repeated record,Smart campus device simulator — duplicate,एक दोहराया गया रिकॉर्ड,ஒரு பதிவு மீண்டும் வருகிறது,to check
+app,m80.sim.invalid,One invalid record,Smart campus device simulator — invalid,एक अमान्य रिकॉर्ड,ஒரு தவறான பதிவு,to check
+app,m80.sim.run,Run simulation,Smart campus device simulator — run,सिम्युलेशन चलाएँ,உருவகப்படுத்தலை இயக்கு,to check
+app,m80.sim.report,"{accepted} accepted, {duplicates} duplicate, {rejected} rejected",Smart campus device simulator — report,"{accepted} स्वीकृत, {duplicates} दोहराए गए, {rejected} अस्वीकृत","ஏற்றவை {accepted}, மறுபதிவுகள் {duplicates}, நிராகரித்தவை {rejected}",to check
+app,m80.reader.title,Attendance readers,Dedicated attendance reader setup and checks — title,उपस्थिति रीडर,வருகைப் பதிவு சாதனங்கள்,to check
+app,m80.reader.results,Reader results,Dedicated attendance reader setup and checks — results,रीडर के परिणाम,சாதன முடிவுகள்,to check
+app,m80.reader.notice,"Choose an active reader with no door history. The first link reserves it for attendance only. Use the machine code, never a biometric template.",Dedicated attendance reader setup and checks — notice,"बिना गेट इतिहास वाला सक्रिय रीडर चुनें। पहला लिंक इसे केवल उपस्थिति के लिए आरक्षित करता है। मशीन कोड दें, बायोमेट्रिक टेम्पलेट नहीं।",வாயில் வரலாறு இல்லாத செயலில் உள்ள சாதனத்தைத் தேர்ந்தெடுக்கவும். முதல் இணைப்புக்குப் பிறகு வருகைக்கு மட்டுமே பயன்படுத்த முடியும். இயந்திரக் குறியீட்டை மட்டும் உள்ளிடவும்.,to check
+app,m80.reader.none,Activate a new reader first.,Dedicated attendance reader setup and checks — none,पहले नया रीडर सक्रिय करें।,முதலில் புதிய சாதனத்தைச் செயல்படுத்தவும்.,to check
+app,m80.reader.device,Dedicated reader,Dedicated attendance reader setup and checks — device,समर्पित रीडर,தனி வருகைச் சாதனம்,to check
+app,m80.reader.person,Person to link,Dedicated attendance reader setup and checks — person,लिंक करने वाला व्यक्ति,இணைக்க வேண்டிய நபர்,to check
+app,m80.reader.choose,Choose,Dedicated attendance reader setup and checks — choose,चुनें,தேர்ந்தெடு,to check
+app,m80.reader.code,Machine code,Dedicated attendance reader setup and checks — code,मशीन कोड,இயந்திரக் குறியீடு,to check
+app,m80.reader.from,Valid from,Dedicated attendance reader setup and checks — from,आरंभ तिथि,தொடக்கத் தேதி,to check
+app,m80.reader.until,Valid through,Dedicated attendance reader setup and checks — until,अंतिम तिथि,இறுதித் தேதி,to check
+app,m80.reader.link,Link for attendance,Dedicated attendance reader setup and checks — link,उपस्थिति के लिए लिंक करें,வருகைக்காக இணை,to check
+app,m80.reader.confirm,Link {name} to {device} for the selected dates? Check the code before confirming.,Dedicated attendance reader setup and checks — confirm,चुनी हुई तारीखों के लिए {name} को {device} से जोड़ें? पुष्टि से पहले कोड जाँचें।,தேர்ந்தெடுத்த தேதிகளுக்கு {name} என்பவரை {device} உடன் இணைக்கவா? உறுதிப்படுத்தும் முன் குறியீட்டைச் சரிபார்க்கவும்.,to check
+app,m80.reader.saved,Attendance link saved,Dedicated attendance reader setup and checks — saved,उपस्थिति लिंक सहेजा गया,வருகை இணைப்பு சேமிக்கப்பட்டது,to check
+app,m80.reader.warning,A scan never authorises pickup or changes the class register.,Dedicated attendance reader setup and checks — warning,स्कैन से सुपुर्दगी की अनुमति या कक्षा रजिस्टर में बदलाव नहीं होता।,ஸ்கேன் மூலம் ஒப்படைக்க அனுமதி கிடைக்காது. வகுப்பு வருகைப் பதிவும் மாறாது.,to check
+app,m80.reader.refresh,Refresh results,Dedicated attendance reader setup and checks — refresh,परिणाम ताज़ा करें,முடிவுகளைப் புதுப்பி,to check
+app,m80.reader.times,Scanned {scan} · Received {received},Dedicated attendance reader setup and checks — times,स्कैन {scan} · प्राप्त {received},ஸ்கேன் {scan} · பெறப்பட்டது {received},to check
+app,m80.retention.title,Door event retention,Door event retention control — title,दरवाज़े की घटनाओं का संग्रह,வாயில் நிகழ்வுகளைத் தக்கவைத்தல்,to check
+app,m80.retention.note,Days count from the event. Expired entries leave the list. The original records stay in the database.,Door event retention control — note,दिन घटना से गिने जाते हैं। अवधि समाप्त होने पर प्रविष्टियाँ सूची से हटती हैं। मूल रिकॉर्ड डेटाबेस में रहते हैं।,நிகழ்விலிருந்து நாட்கள் கணக்கிடப்படும். காலாவதியான பதிவுகள் பட்டியலில் மறையும். மூலப் பதிவுகள் தரவுத்தளத்தில் இருக்கும்.,to check
+app,m80.retention.current,New events remain visible for {days} days.,Door event retention control — current,नई घटनाएँ {days} दिन दिखती हैं।,புதிய நிகழ்வுகள் {days} நாட்களுக்குத் தெரியும்.,to check
+app,m80.retention.unset,No expiry set for new events,Door event retention control — unset,नई घटनाओं के लिए अवधि तय नहीं है,புதிய நிகழ்வுகளுக்கு காலவரம்பு இல்லை,to check
+app,m80.retention.target,Apply to,Door event retention control — target,लागू करें,பொருந்தும் நிகழ்வுகள்,to check
+app,m80.retention.future,New door events,Door event retention control — future,नई दरवाज़ा घटनाएँ,புதிய வாயில் நிகழ்வுகள்,to check
+app,m80.retention.days,Days to keep visible,Door event retention control — days,दिखाने के दिन,காண்பிக்க வேண்டிய நாட்கள்,to check
+app,m80.retention.saved,Retention setting saved,Door event retention control — saved,अवधि सहेजी गई,காலவரம்பு சேமிக்கப்பட்டது,to check
 app,m80.tab.devices,Devices,Tab and heading for the devices.,उपकरण,சாதனங்கள்,to check
 app,m80.tab.access,Door events,Tab and heading for what door readers recorded.,दरवाज़ों के रिकॉर्ड,கதவுப் பதிவுகள்,to check
 app,m80.tab.energy,Energy ideas,Tab and heading for ideas to save energy.,ऊर्जा सुझाव,ஆற்றல் யோசனைகள்,to check
@@ -10813,6 +11279,186 @@ app,m82.store.backup,Backups,Kind of data store.,बैकअप,காப்ப
 app,m82.store.search,Search,Kind of data store.,खोज,தேடல்,to check
 app,m82.store.cache,Temporary copies,Kind of data store.,अस्थायी प्रतियाँ,தற்காலிக நகல்கள்,to check
 app,m82.store.logs,Technical logs,Kind of data store.,तकनीकी लॉग,தொழில்நுட்பப் பதிவுகள்,to check
+app,m66.occasion.planJourney,Plan the journey,"Button on an event, away/neutral match or exam to open the prefilled trip form.",यात्रा की योजना बनाएँ,பயணத்தைத் திட்டமிடு,to check
+app,m66.occasion.heading,Linked occasion,"Section heading in trip details showing the linked event, match or exam.",जुड़ा हुआ अवसर,இணைக்கப்பட்ட நிகழ்வு,to check
+app,m66.occasion.field.kind,Occasion,Select label for the kind of trip occasion.,अवसर,நிகழ்வு வகை,to check
+app,m66.occasion.field.source,Linked record,"Select label for picking the event, match or exam linked to this trip.",जुड़ा हुआ रिकॉर्ड,இணைக்கப்பட்ட பதிவு,to check
+app,m66.occasion.pickSource,"Choose an event, match or exam",Placeholder option when picking a source record for a trip.,"कोई कार्यक्रम, मैच या परीक्षा चुनें","நிகழ்வு, போட்டி அல்லது தேர்வைத் தேர்ந்தெடுக்கவும்",to check
+app,m66.occasion.sourceRequired,"Choose the event, match or exam this journey is for.",Validation error when a linked occasion has no source record selected.,"वह कार्यक्रम, मैच या परीक्षा चुनें जिसके लिए यह यात्रा है।","இந்தப் பயணத்திற்கான நிகழ்வு, போட்டி அல்லது தேர்வைத் தேர்ந்தெடுக்கவும்.",to check
+app,m66.occasion.prefillFailed,Could not load details from that record.,"Error shown when prefilling a trip from an event, match or exam fails.",उस रिकॉर्ड से विवरण लोड नहीं हो सका।,அந்தப் பதிவிலிருந்து விவரங்களை ஏற்ற முடியவில்லை.,to check
+app,m66.occasion.sourceCancelledWarning,The source record was cancelled. This journey was not cancelled automatically — review and cancel it if needed.,Warning shown when the linked event or match was cancelled.,स्रोत रिकॉर्ड रद्द कर दिया गया था। यह यात्रा स्वतः रद्द नहीं हुई — समीक्षा करें और आवश्यकता हो तो रद्द करें।,மூலப் பதிவு ரத்து செய்யப்பட்டது. இந்தப் பயணம் தானாக ரத்து செய்யப்படவில்லை — சரிபார்த்து தேவைப்பட்டால் ரத்து செய்யவும்.,to check
+app,m66.occasion.consentNote,"Event registration, a squad place or a hall ticket is not trip consent. Risk assessment, consent and counts still apply.",Note reminding staff that trip rules still apply to linked occasions.,"कार्यक्रम पंजीकरण, टीम स्थान या प्रवेश पत्र यात्रा की सहमति नहीं है। जोखिम मूल्यांकन, सहमति और गणनाएँ अभी भी लागू हैं।","நிகழ்வு பதிவு, அணி இடம் அல்லது தேர்வு நுழைவுச்சீட்டு பயண ஒப்புதல் அல்ல. ஆபத்து மதிப்பீடு, ஒப்புதல் மற்றும் எண்ணிக்கைகள் தொடரும்.",to check
+app,m66.occasion.addedLearners,Added in source since saved: {names},"Lists learners added to the linked event, match or exam since the trip was saved.",सहेजने के बाद स्रोत में जोड़े गए: {names},சேமித்த பிறகு மூலத்தில் சேர்க்கப்பட்டவர்கள்: {names},to check
+app,m66.occasion.removedLearners,Removed in source since saved: {names},"Lists learners removed from the linked event, match or exam since the trip was saved.",सहेजने के बाद स्रोत से हटाए गए: {names},சேமித்த பிறகு மூலத்திலிருந்து நீக்கப்பட்டவர்கள்: {names},to check
+app,m66.occasion.applySync,Update learners from source,Button to copy the current source learner list onto a planning or open-for-consent trip.,स्रोत से शिक्षार्थियों को अपडेट करें,மூலத்திலிருந்து கற்போரைப் புதுப்பி,to check
+app,m66.occasion.syncApplied,Trip learners updated from source.,Confirmation toast after updating trip learners from the linked source.,स्रोत से यात्रा के शिक्षार्थी अपडेट किए गए।,மூலத்திலிருந்து பயணக் கற்போர் புதுப்பிக்கப்பட்டனர்.,to check
+app,m66.occasion.kind.trip,Trip,Trip occasion kind: general trip.,यात्रा,பயணம்,to check
+app,m66.occasion.kind.event,Outside event,Trip occasion kind: linked M64 campus event.,बाहरी कार्यक्रम,வெளி நிகழ்வு,to check
+app,m66.occasion.kind.match,Away match,Trip occasion kind: linked M65 away or neutral match.,बाहरी मैच,வெளிப் போட்டி,to check
+app,m66.occasion.kind.exam,Exam away,Trip occasion kind: linked M21 exam at another centre.,अन्य केंद्र पर परीक्षा,வெளி மையத் தேர்வு,to check
+app,m66.occasion.kind.camp,Camp,Trip occasion kind: camp.,शिविर,முகாம்,to check
+app,m66.occasion.kind.industrialVisit,Industrial visit,Trip occasion kind: industrial visit.,औद्योगिक भ्रमण,தொழில்துறைப் பார்வை,to check
+app,m66.readiness.heading,Ready to leave,Trip readiness list (NEX-837): heading of the list of open items before a trip leaves.,रवाना होने की तैयारी,புறப்படத் தயார்நிலை,to check
+app,m66.readiness.ready,Nothing open,Trip readiness list (NEX-837): badge when no safety item is open.,कुछ बाकी नहीं,எதுவும் மீதமில்லை,to check
+app,m66.readiness.notReady,Not ready,Trip readiness list (NEX-837): badge when a safety item is open.,तैयार नहीं,தயாராக இல்லை,to check
+app,m66.readiness.safety,Safety: the trip waits for these,Trip readiness list (NEX-837): group label of items that stop confirm and start.,सुरक्षा: यात्रा इनके पूरे होने तक रुकेगी,பாதுகாப்பு: இவை முடியும் வரை பயணம் காத்திருக்கும்,to check
+app,m66.readiness.other,Other items: these do not stop the trip,Trip readiness list (NEX-837): group label of items that never stop the trip.,अन्य बातें: इनसे यात्रा नहीं रुकती,மற்றவை: இவை பயணத்தை நிறுத்தாது,to check
+app,m66.readiness.state.done,Done,Trip readiness list (NEX-837): state of an item with nothing open.,पूरा,முடிந்தது,to check
+app,m66.readiness.state.open,Open,Trip readiness list (NEX-837): state of an item that still needs work.,बाकी,மீதமுள்ளது,to check
+app,m66.readiness.state.unchecked,Not checked,Trip readiness list (NEX-837): state when nobody could check the item.,जांचा नहीं गया,சரிபார்க்கப்படவில்லை,to check
+app,m66.readiness.people,"{count, plural, one {# person: {names}} other {# people: {names}}}",Trip readiness list (NEX-837): who the open item is about; {names} is a comma-separated list.,"{count, plural, one {# व्यक्ति: {names}} other {# लोग: {names}}}","{count, plural, one {# நபர்: {names}} other {# பேர்: {names}}}",to check
+app,m66.readiness.openCount,"{count, plural, one {# still open} other {# still open}}",Trip readiness list (NEX-837): number of buses or nights still open.,"{count, plural, one {# बाकी} other {# बाकी}}","{count, plural, one {# மீதமுள்ளது} other {# மீதமுள்ளன}}",to check
+app,m66.readiness.noDrivingRule,"No driving rule is saved, so the hours were not checked.",Trip readiness list (NEX-837): why the driving hours are not checked.,"ड्राइविंग नियम सहेजा नहीं गया है, इसलिए घंटे जांचे नहीं गए।","ஓட்டுநர் விதி சேமிக்கப்படவில்லை, எனவே நேரங்கள் சரிபார்க்கப்படவில்லை.",to check
+app,m66.readiness.waived,"{count, plural, one {# cost waived} other {# costs waived}}","Trip readiness list (NEX-837): number of waived costs, managers only.","{count, plural, one {# शुल्क माफ} other {# शुल्क माफ}}","{count, plural, one {# கட்டணம் தள்ளுபடி} other {# கட்டணங்கள் தள்ளுபடி}}",to check
+app,m66.readiness.blocked,The trip cannot go on while these safety items are open.,Trip readiness list (NEX-837): error above the item names when confirm or start is refused.,ये सुरक्षा बातें बाकी रहने तक यात्रा आगे नहीं बढ़ सकती।,இந்தப் பாதுகாப்பு விஷயங்கள் முடியும் வரை பயணம் தொடர முடியாது.,to check
+app,m66.readiness.item.riskApproval,Risk check approved for this plan,Trip readiness list (NEX-837): item name.,इस योजना की जोखिम जांच स्वीकृत,இந்தத் திட்டத்தின் இடர் மதிப்பீடு அங்கீகரிக்கப்பட்டது,to check
+app,m66.readiness.item.consent,Consent of every traveller,Trip readiness list (NEX-837): item name.,हर यात्री की सहमति,ஒவ்வொரு பயணியின் ஒப்புதல்,to check
+app,m66.readiness.item.staffActive,Leader and staff active on the dates,Trip readiness list (NEX-837): item name.,इन तारीखों पर प्रभारी और कर्मचारी सक्रिय,அந்தத் தேதிகளில் தலைவரும் பணியாளர்களும் செயலில்,to check
+app,m66.readiness.item.busPlaces,A bus place for everyone,Trip readiness list (NEX-837): item name.,सबके लिए बस में जगह,அனைவருக்கும் பேருந்தில் இடம்,to check
+app,m66.readiness.item.busChecks,Buses and papers checked,Trip readiness list (NEX-837): item name.,बसें और कागज़ात जांचे गए,பேருந்துகளும் ஆவணங்களும் சரிபார்க்கப்பட்டன,to check
+app,m66.readiness.item.drivingHours,Driving hours within your rule,Trip readiness list (NEX-837): item name.,ड्राइविंग के घंटे आपके नियम के भीतर,ஓட்டும் நேரம் உங்கள் விதிக்குள்,to check
+app,m66.readiness.item.nightDuty,Staff on duty every night,Trip readiness list (NEX-837): item name.,हर रात ड्यूटी पर कर्मचारी,ஒவ்வொரு இரவும் பணியில் பணியாளர்,to check
+app,m66.readiness.item.nightRooms,A room for every learner every night,Trip readiness list (NEX-837): item name.,हर रात हर विद्यार्थी के लिए कमरा,ஒவ்வொரு இரவும் ஒவ்வொரு மாணவருக்கும் அறை,to check
+app,m66.readiness.item.cost,Trip cost paid or waived,Trip readiness list (NEX-837): item name.,यात्रा शुल्क चुकाया या माफ,பயணக் கட்டணம் செலுத்தப்பட்டது அல்லது தள்ளுபடி,to check
+app,m66.readiness.item.schoolContact,School phone number for every bus,Trip readiness list (NEX-837): item name.,हर बस के लिए स्कूल का फ़ोन नंबर,ஒவ்வொரு பேருந்துக்கும் பள்ளித் தொலைபேசி எண்,to check
+app,m66.readiness.item.groups,A group for every learner,Trip readiness list (NEX-837): item name.,हर विद्यार्थी के लिए समूह,ஒவ்வொரு மாணவருக்கும் குழு,to check
+app,m66.missingConsents.heading,Consent by plan version,Consents tab (NEX-837): heading of the list of missing consents by trip version.,योजना के हर संस्करण की सहमति,திட்டப் பதிப்பு வாரியான ஒப்புதல்,to check
+app,m66.missingConsents.given,"{count, plural, one {# learner agreed} other {# learners agreed}}",Consents tab (NEX-837): learners whose consent is complete for this version.,"{count, plural, one {# विद्यार्थी की सहमति मिली} other {# विद्यार्थियों की सहमति मिली}}","{count, plural, one {# மாணவருக்கு ஒப்புதல்} other {# மாணவர்களுக்கு ஒப்புதல்}}",to check
+app,m66.missingConsents.state.missing,No answer yet,Consents tab (NEX-837): nobody has decided for this learner.,अभी जवाब नहीं,இன்னும் பதில் இல்லை,to check
+app,m66.missingConsents.state.refused,Said no,Consents tab (NEX-837): a guardian refused or took consent back.,मना किया,மறுக்கப்பட்டது,to check
+app,m66.consentChanges.heading,What changed in this trip,Consent form (NEX-837): accessible table caption.,इस यात्रा में क्या बदला,இந்தப் பயணத்தில் என்ன மாறியது,to check
+app,m66.consentChanges.intro,The plan has changed. Compare it before you decide.,Consent form (NEX-837): line above the old and new plan.,योजना बदल गई है। निर्णय से पहले तुलना करें।,திட்டம் மாறியுள்ளது. முடிவெடுக்கும் முன் ஒப்பிடுங்கள்.,to check
+app,m66.consentChanges.detail,Detail,Consent form (NEX-837): first column heading of the comparison.,विवरण,விவரம்,to check
+app,m66.consentChanges.before,Before,Consent form (NEX-837): column with the plan the family last answered.,पहले,முன்பு,to check
+app,m66.consentChanges.now,Now,Consent form (NEX-837): column with the current plan.,अब,இப்போது,to check
+app,m66.consentChanges.changed,Changed,Consent form (NEX-837): badge on a row that differs.,बदला,மாறியது,to check
+app,m66.consentChanges.leaves,Leaves,"Consent form (NEX-837): row label, departure time.",प्रस्थान,புறப்பாடு,to check
+app,m66.consentChanges.returns,Returns,"Consent form (NEX-837): row label, return time.",वापसी,திரும்புதல்,to check
+app,m66.consentChanges.place,Destination,"Consent form (NEX-837): row label, destination.",गंतव्य,சேருமிடம்,to check
+app,m66.consentChanges.stops,Stops,"Consent form (NEX-837): row label, planned stops.",पड़ाव,நிறுத்தங்கள்,to check
+app,m66.consentChanges.cost,Cost,"Consent form (NEX-837): row label, cost per learner.",शुल्क,கட்டணம்,to check
+app,m66.messages.heading,Counts of your child,Family view of a trip (NEX-837): heading of the completed counts.,आपके बच्चे की गिनती,உங்கள் குழந்தையின் எண்ணிக்கை பதிவு,to check
+app,m66.messages.empty,No count has been completed yet.,Family view of a trip (NEX-837): empty state.,अभी कोई गिनती पूरी नहीं हुई है।,இன்னும் எந்த எண்ணிக்கையும் முடிக்கப்படவில்லை.,to check
+app,m66.messages.kind.left,{name} left school,Family view of a trip (NEX-837): learner counted when leaving school.,{name} स्कूल से रवाना,{name} பள்ளியிலிருந்து புறப்பட்டார்,to check
+app,m66.messages.kind.arrived,{name} reached the place,Family view of a trip (NEX-837): learner counted at the destination.,{name} गंतव्य पर पहुंचे,{name} சேருமிடத்தை அடைந்தார்,to check
+app,m66.messages.kind.returned,{name} is back at school,Family view of a trip (NEX-837): learner counted back at school.,{name} वापस स्कूल में,{name} பள்ளிக்குத் திரும்பினார்,to check
+app,m66.messages.countedAt,Counted at {time},Family view of a trip (NEX-837): time of the count.,गिनती का समय {time},எண்ணிய நேரம் {time},to check
+app,m17.daysAway.review,Check days away,Button on class attendance roll call to check learners away on a school trip.,बाहर रहने के दिन जाँचें,வெளியே உள்ள நாட்களைச் சரிபார்,to check
+app,m17.daysAway.none,No days-away suggestions for this session.,Status message when no learners in the class roster are away on a covering trip.,इस सत्र के लिए बाहर रहने के कोई सुझाव नहीं हैं।,இந்த அமர்வுக்கு வெளியே உள்ள நாட்கள் பரிந்துரைகள் இல்லை.,to check
+app,m17.daysAway.hint,Away with the school — suggested: Excused,Read-only hint shown to a teacher for a learner confirmed away on a school trip.,स्कूल के साथ बाहर — सुझाव: क्षमाप्राप्त,பள்ளியுடன் வெளியே — பரிந்துரை: அனுமதிக்கப்பட்டது,to check
+app,m80.duty.title,Reader duty,Attendance reader responsibility and review — title,रीडर की ज़िम्मेदारी,கருவிப் பொறுப்பு,to check
+app,m80.duty.empty,No attendance readers are assigned here yet.,Attendance reader responsibility and review — empty,अभी कोई उपस्थिति रीडर नहीं सौंपा गया है।,இங்கு வருகைக் கருவிகள் ஏதும் இன்னும் ஒதுக்கப்படவில்லை.,to check
+app,m80.duty.holder,Person in charge,Attendance reader responsibility and review — holder,प्रभारी,பொறுப்பாளர்,to check
+app,m80.duty.vacant,No active person in charge,Attendance reader responsibility and review — vacant,कोई सक्रिय प्रभारी नहीं,செயலில் உள்ள பொறுப்பாளர் இல்லை,to check
+app,m80.duty.backups,Approved backups,Attendance reader responsibility and review — backups,स्वीकृत विकल्प,அங்கீகரிக்கப்பட்ட மாற்றுப் பொறுப்பாளர்கள்,to check
+app,m80.duty.assign,Save assignment,Attendance reader responsibility and review — assign,ज़िम्मेदारी सहेजें,பொறுப்பைச் சேமி,to check
+app,m80.duty.handover,Hand over,Attendance reader responsibility and review — handover,ज़िम्मेदारी सौंपें,பொறுப்பை ஒப்படை,to check
+app,m80.duty.takeover,Take over,Attendance reader responsibility and review — takeover,ज़िम्मेदारी लें,பொறுப்பை ஏற்கவும்,to check
+app,m80.duty.confirm,Change responsibility for {device}? The current and new staff and the administrator will be notified.,Attendance reader responsibility and review — confirm,{device} की ज़िम्मेदारी बदलें? वर्तमान और नए कर्मचारी और प्रशासक को सूचना दी जाएगी।,{device} பொறுப்பை மாற்றவா? தற்போதைய மற்றும் புதிய பணியாளருக்கும் நிர்வாகிக்கும் அறிவிக்கப்படும்.,to check
+app,m80.duty.review,Review the scans at the gate desk. Record the finding here without changing attendance.,Attendance reader responsibility and review — review,गेट डेस्क पर स्कैन जाँचें। उपस्थिति बदले बिना यहाँ निष्कर्ष दर्ज करें।,வாயில் முகப்பில் பதிவுகளைச் சரிபார்க்கவும். வருகையை மாற்றாமல் முடிவை இங்கு பதிவு செய்யவும்.,to check
+app,m80.duty.day,Scan date,Attendance reader responsibility and review — day,स्कैन की तारीख,பதிவு தேதி,to check
+app,m80.duty.missed,Record missed scan,Attendance reader responsibility and review — missed,छूटा स्कैन दर्ज करें,விடுபட்ட பதிவைக் குறி,to check
+app,m80.duty.wrong,Record incorrect scan,Attendance reader responsibility and review — wrong,गलत स्कैन दर्ज करें,தவறான பதிவைக் குறி,to check
+app,m80.duty.saved,Reader duty updated,Attendance reader responsibility and review — saved,रीडर की ज़िम्मेदारी अपडेट हुई,கருவிப் பொறுப்பு புதுப்பிக்கப்பட்டது,to check
+app,m80.duty.history,Recent actions,Attendance reader responsibility and review — history,हाल की कार्रवाइयाँ,சமீபத்திய செயல்கள்,to check
+app,m80.trial.title,Reader trial week,Seven-day reader comparison — title,रीडर परीक्षण सप्ताह,கருவி சோதனை வாரம்,to check
+app,m80.trial.note,Compare seven days of scans with submitted daily rolls. This does not change attendance or pay.,Seven-day reader comparison — note,सात दिनों के स्कैन की तुलना जमा की गई दैनिक उपस्थिति से करें। इससे उपस्थिति या वेतन नहीं बदलते।,ஏழு நாள் பதிவுகளைச் சமர்ப்பித்த தினசரி வருகையுடன் ஒப்பிடவும். இதனால் வருகையோ ஊதியமோ மாறாது.,to check
+app,m80.trial.first,First day of trial,Seven-day reader comparison — first,परीक्षण का पहला दिन,சோதனையின் முதல் நாள்,to check
+app,m80.trial.agree,Consistent with the roll,Seven-day reader comparison — agree,उपस्थिति से मेल खाता है,வருகையுடன் பொருந்துகிறது,to check
+app,m80.trial.missed,Missing entry scan,Seven-day reader comparison — missed,प्रवेश स्कैन नहीं है,நுழைவுப் பதிவு இல்லை,to check
+app,m80.trial.unmarked,No submitted manual mark,Seven-day reader comparison — unmarked,हाथ से दर्ज उपस्थिति जमा नहीं हुई,கைமுறை வருகை சமர்ப்பிக்கப்படவில்லை,to check
+app,m80.trial.mismatch,Check scan against the roll,Seven-day reader comparison — mismatch,स्कैन का उपस्थिति से मिलान करें,பதிவை வருகையுடன் சரிபார்க்கவும்,to check
+app,m80.trial.repeated,Possible duplicate tap,Seven-day reader comparison — repeated,संभावित दोहरा टैप,மீண்டும் தட்டியிருக்கலாம்,to check
+app,m17.arrival.check,Check arrivals,Arrival discrepancy check on the class roll — check,आगमन जाँचें,வருகைகளைச் சரிபார்,to check
+app,m17.arrival.note,Based on synced records only. Check missing evidence with staff before changing a mark.,Arrival discrepancy check on the class roll — note,केवल सिंक किए गए रिकॉर्ड पर आधारित। हाज़िरी बदलने से पहले कर्मचारियों से अधूरी जानकारी की पुष्टि करें।,ஒத்திசைத்த பதிவுகள் மட்டும். வருகையை மாற்றும் முன் விடுபட்ட தகவலைப் பணியாளர்களிடம் சரிபார்க்கவும்.,to check
+app,m17.arrival.empty,No gaps found in available records,Arrival discrepancy check on the class roll — empty,उपलब्ध रिकॉर्ड में कोई अंतर नहीं मिला,கிடைக்கும் பதிவுகளில் வேறுபாடு இல்லை,to check
+app,m17.arrival.arrival,Boarded the bus. Check arrival at school.,Arrival discrepancy check on the class roll — arrival,बस में चढ़े। स्कूल पहुँचने की पुष्टि करें।,பேருந்தில் ஏறியுள்ளார். பள்ளிக்கு வந்ததைச் சரிபார்க்கவும்.,to check
+app,m17.arrival.pending,Arrival recorded. Class mark pending.,Arrival discrepancy check on the class roll — pending,आगमन दर्ज है। कक्षा की हाज़िरी बाकी है।,வந்ததாகப் பதிவு உள்ளது. வகுப்பு வருகை நிலுவையில் உள்ளது.,to check
+app,m17.arrival.missing,Arrival recorded. No manual class mark found.,Arrival discrepancy check on the class roll — missing,आगमन दर्ज है। कक्षा की हाज़िरी हाथ से दर्ज नहीं हुई।,வந்ததாகப் பதிவு உள்ளது. வகுப்பில் கைமுறை வருகைப் பதிவு இல்லை.,to check
+app,m17.arrival.absent,Arrival recorded. Marked absent in class.,Arrival discrepancy check on the class roll — absent,आगमन दर्ज है। कक्षा में अनुपस्थित दर्ज हैं।,வந்ததாகப் பதிவு உள்ளது. வகுப்பில் வரவில்லை எனப் பதிவாகியுள்ளது.,to check
+app,m52.source.open,Bus position,Button on a vehicle card: where this bus gets its position from,बस की स्थिति,பேருந்து இருப்பிடம்,to check
+app,m52.source.title,Bus position: {plate},Dialog title; {plate} is the vehicle number plate,बस की स्थिति: {plate},பேருந்து இருப்பிடம்: {plate},to check
+app,m52.source.help,Choose where the position comes from while a trip is running. Nothing is recorded outside a trip.,Dialog help for bus position sources,चुनें कि यात्रा के दौरान स्थिति कहाँ से आएगी। यात्रा के बाहर कुछ भी दर्ज नहीं होता।,பயணத்தின் போது இருப்பிடம் எங்கிருந்து வர வேண்டும் என்பதைத் தேர்வுசெய்யவும். பயணம் இல்லாத நேரத்தில் எதுவும் பதிவாகாது.,to check
+app,m52.source.main,Main source,Field: the first choice for bus positions,मुख्य स्रोत,முதன்மை மூலம்,to check
+app,m52.source.backup,Backup source,Field: used when the main source is silent,बैकअप स्रोत,மாற்று மூலம்,to check
+app,m52.source.none,No backup,Option: no backup source,कोई बैकअप नहीं,மாற்று இல்லை,to check
+app,m52.source.name.tracker,Fitted tracker,Bus position source: a tracker fitted to the bus,बस में लगा ट्रैकर,பேருந்தில் பொருத்திய டிராக்கர்,to check
+app,m52.source.name.gps,GPS company feed,Bus position source: a feed from a GPS company,GPS कंपनी की फ़ीड,GPS நிறுவனத் தரவு,to check
+app,m52.source.name.driver,Driver's phone,Bus position source: the phone of the driver,ड्राइवर का फ़ोन,ஓட்டுநரின் தொலைபேசி,to check
+app,m52.source.name.staff,Phone of staff on the bus,Bus position source: the phone of the attendance taker on the bus,बस में मौजूद कर्मचारी का फ़ोन,பேருந்தில் உள்ள பணியாளரின் தொலைபேசி,to check
+app,m52.source.now,In use now:,Label before the source that is sending positions now,अभी उपयोग में:,இப்போது பயன்பாட்டில்:,to check
+app,m52.source.silent,No recent position,Shown when no source has sent a bus position recently,हाल की कोई स्थिति नहीं,சமீபத்திய இருப்பிடம் இல்லை,to check
+app,m52.source.silence,Use the backup after this many seconds of silence,"Field: seconds without a position before the backup is used, 30 to 3600",इतने सेकंड तक स्थिति न मिलने पर बैकअप का उपयोग करें,இத்தனை வினாடிகள் தரவு வராவிட்டால் மாற்று மூலத்தைப் பயன்படுத்து,to check
+app,m52.source.days,Show positions for this many days (optional),Field: days before new bus positions are hidden,स्थितियाँ इतने दिनों तक दिखाएँ (वैकल्पिक),இருப்பிடங்களை இத்தனை நாட்கள் காட்டு (விருப்பம்),to check
+app,m52.source.daysHelp,Applies to new positions. Leave empty to set no end date.,Help for the days field,नई स्थितियों पर लागू। अंतिम तिथि न रखने के लिए खाली छोड़ें।,புதிய இருப்பிடங்களுக்குப் பொருந்தும். முடிவுத் தேதி வேண்டாமெனில் காலியாக விடவும்.,to check
+app,m52.source.same,Choose two different sources.,Error when main and backup source are the same,दो अलग स्रोत चुनें।,இரண்டு வெவ்வேறு மூலங்களைத் தேர்வுசெய்யவும்.,to check
+app,m52.source.saved,Position sources saved,Status after saving bus position sources,स्थिति के स्रोत सहेजे गए,இருப்பிட மூலங்கள் சேமிக்கப்பட்டன,to check
+app,m52.source.notReady,"{source} is not registered yet, so it cannot send positions.",Warning; {source} is the tracker or the GPS feed,"{source} अभी पंजीकृत नहीं है, इसलिए स्थिति नहीं भेज सकता।","{source} இன்னும் பதிவு செய்யப்படவில்லை, எனவே இருப்பிடத்தை அனுப்ப முடியாது.",to check
+app,m52.source.registered,Registered. It can send positions during a trip.,Status of a registered tracker or GPS feed,पंजीकृत है। यात्रा के दौरान स्थिति भेज सकता है।,பதிவு செய்யப்பட்டது. பயணத்தின் போது இருப்பிடத்தை அனுப்பலாம்.,to check
+app,m52.source.setup.tracker,Not registered. The installer gives you the tracker's certificate.,How to register a fitted tracker,पंजीकृत नहीं है। ट्रैकर का प्रमाणपत्र उसे लगाने वाला देता है।,பதிவு செய்யப்படவில்லை. டிராக்கரைப் பொருத்துபவர் அதன் சான்றிதழைத் தருவார்.,to check
+app,m52.source.setup.gps,"Not registered. A GPS company feed needs a connector installed by your technical team, which gives you a certificate.",How to register a GPS company feed; the connector is separate software,"पंजीकृत नहीं है। GPS कंपनी की फ़ीड के लिए आपकी तकनीकी टीम को कनेक्टर लगाना होगा, जिससे प्रमाणपत्र मिलता है।",பதிவு செய்யப்படவில்லை. GPS நிறுவனத் தரவுக்கு உங்கள் தொழில்நுட்பக் குழு ஒரு இணைப்பியை நிறுவ வேண்டும்; அது சான்றிதழைத் தரும்.,to check
+app,m52.source.certificate,Certificate of: {source},Field label; {source} is the tracker or the GPS feed,प्रमाणपत्र: {source},சான்றிதழ்: {source},to check
+app,m52.source.certificateHelp,Paste the public certificate only. Never paste a private key.,Help for the certificate field,केवल सार्वजनिक प्रमाणपत्र चिपकाएँ। निजी कुंजी कभी न चिपकाएँ।,பொதுச் சான்றிதழை மட்டும் ஒட்டவும். தனிப்பட்ட விசையை ஒருபோதும் ஒட்ட வேண்டாம்.,to check
+app,m52.source.certificateInvalid,This is not one public certificate.,Error when the pasted text is not a certificate,यह एक सार्वजनिक प्रमाणपत्र नहीं है।,இது ஒரு பொதுச் சான்றிதழ் அல்ல.,to check
+app,m52.source.register,Register: {source},Button; {source} is the tracker or the GPS feed,पंजीकृत करें: {source},பதிவு செய்: {source},to check
+app,m52.source.end,Cut off: {source},Button that ends the certificate of a tracker or GPS feed,बंद करें: {source},துண்டி: {source},to check
+app,m52.expiry.open,Set how long to show,Button next to one recorded bus position,दिखाने की अवधि तय करें,காட்டும் காலத்தை அமை,to check
+app,m52.expiry.title,Position at {time},Dialog title; {time} is when the bus position was recorded,{time} की स्थिति,{time} மணி இருப்பிடம்,to check
+app,m52.expiry.help,Days are counted from the time of this position. After that nobody sees it. A hidden position cannot be shown again.,Dialog help for one bus position,दिन इस स्थिति के समय से गिने जाते हैं। उसके बाद यह किसी को नहीं दिखती। छिपी स्थिति फिर नहीं दिखाई जा सकती।,இந்த இருப்பிடம் பதிவான நேரத்திலிருந்து நாட்கள் கணக்கிடப்படும். அதன் பிறகு யாருக்கும் தெரியாது. மறைந்ததை மீண்டும் காட்ட முடியாது.,to check
+app,m52.expiry.days,Days,Field: number of days one bus position stays visible,दिन,நாட்கள்,to check
+app,m52.phone.title,Share the bus position,Heading on the driver and staff page,बस की स्थिति साझा करें,பேருந்து இருப்பிடத்தைப் பகிர்,to check
+app,m52.phone.help,"This phone sends its position only while you share, during your trip, with this screen open.",Explains when the phone sends its position,"यह फ़ोन अपनी स्थिति तभी भेजता है जब आप साझा कर रहे हों, आपकी यात्रा चल रही हो और यह स्क्रीन खुली हो।","நீங்கள் பகிரும்போது, உங்கள் பயணத்தின் போது, இந்தத் திரை திறந்திருக்கும்போது மட்டுமே இந்தத் தொலைபேசி இருப்பிடத்தை அனுப்பும்.",to check
+app,m52.phone.start.driver,Start sharing as driver: {route},Button; {route} is the route name,ड्राइवर के रूप में साझा करें: {route},ஓட்டுநராகப் பகிரத் தொடங்கு: {route},to check
+app,m52.phone.start.staff,Start sharing as staff: {route},Button; {route} is the route name,कर्मचारी के रूप में साझा करें: {route},பணியாளராகப் பகிரத் தொடங்கு: {route},to check
+app,m52.phone.stop,Stop sharing,Button that stops sending the phone position,साझा करना बंद करें,பகிர்வதை நிறுத்து,to check
+app,m52.phone.on,Sharing this phone's position,Always visible while the phone sends its position,इस फ़ोन की स्थिति साझा हो रही है,இந்தத் தொலைபேசியின் இருப்பிடம் பகிரப்படுகிறது,to check
+app,m52.phone.standby,Waiting. The main source is working.,The phone is a backup and sends nothing now,प्रतीक्षा में। मुख्य स्रोत काम कर रहा है।,காத்திருக்கிறது. முதன்மை மூலம் வேலை செய்கிறது.,to check
+app,m52.phone.sent,Position sent,Status after a position was sent,स्थिति भेजी गई,இருப்பிடம் அனுப்பப்பட்டது,to check
+app,m52.phone.stopped,Sharing stopped,Status after the person stopped sharing,साझा करना बंद हुआ,பகிர்வு நிறுத்தப்பட்டது,to check
+app,m52.phone.ended,Sharing stopped. The trip ended or you are no longer assigned to it.,Status when sharing stops by itself,साझा करना बंद हुआ। यात्रा समाप्त हो गई या आप अब उसमें नियुक्त नहीं हैं।,பகிர்வு நிறுத்தப்பட்டது. பயணம் முடிந்தது அல்லது நீங்கள் அதற்கு நியமிக்கப்படவில்லை.,to check
+app,m52.phone.denied,"Sharing stopped. Allow location for this site in the browser, then start again.",The browser refused access to the location,"साझा करना बंद हुआ। ब्राउज़र में इस साइट के लिए स्थान की अनुमति दें, फिर दोबारा शुरू करें।",பகிர்வு நிறுத்தப்பட்டது. உலாவியில் இந்தத் தளத்திற்கு இருப்பிட அனுமதி அளித்து மீண்டும் தொடங்கவும்.,to check
+app,m52.phone.unsupported,This device cannot give its position.,The browser has no location service,यह डिवाइस अपनी स्थिति नहीं दे सकता।,இந்தச் சாதனத்தால் இருப்பிடத்தைத் தர முடியாது.,to check
+app,m52.phone.noFix,No position from this phone yet. Trying again.,The phone could not find its position,इस फ़ोन से अभी स्थिति नहीं मिली। फिर कोशिश हो रही है।,இந்தத் தொலைபேசியிலிருந்து இன்னும் இருப்பிடம் இல்லை. மீண்டும் முயல்கிறது.,to check
+app,m52.phone.clock,Not sent. Check that the date and time on this phone are set automatically.,The phone clock is wrong,नहीं भेजा गया। जाँचें कि फ़ोन की तारीख और समय अपने आप सेट होते हैं।,அனுப்பப்படவில்லை. தொலைபேசியின் தேதியும் நேரமும் தானாக அமைவதைச் சரிபார்க்கவும்.,to check
+app,m52.phone.failed,Not sent. Check the connection. Trying again.,The position could not be sent,नहीं भेजा गया। कनेक्शन जाँचें। फिर कोशिश हो रही है।,அனுப்பப்படவில்லை. இணைப்பைச் சரிபார்க்கவும். மீண்டும் முயல்கிறது.,to check
+app,m52.place.latitude,Latitude of stop {number},Field; {number} is the position of the stop on the route,स्टॉप {number} का अक्षांश,நிறுத்தம் {number} அட்சரேகை,to check
+app,m52.place.longitude,Longitude of stop {number},Field; {number} is the position of the stop on the route,स्टॉप {number} का देशांतर,நிறுத்தம் {number} தீர்க்கரேகை,to check
+app,m52.place.unset,Place not set yet. This stop is left out of maps and arrival times.,Shown under a stop without coordinates,स्थान अभी तय नहीं है। यह स्टॉप नक्शे और पहुँचने के समय में शामिल नहीं है।,இடம் இன்னும் அமைக்கப்படவில்லை. இந்த நிறுத்தம் வரைபடத்திலும் வருகை நேரங்களிலும் சேர்க்கப்படாது.,to check
+app,m52.place.invalid,"Enter both values: latitude from -90 to 90 and longitude from -180 to 180, or leave both empty.",Error for stop coordinates,"दोनों मान भरें: अक्षांश -90 से 90 और देशांतर -180 से 180, या दोनों खाली छोड़ें।","இரண்டு மதிப்புகளையும் உள்ளிடவும்: அட்சரேகை -90 முதல் 90, தீர்க்கரேகை -180 முதல் 180; அல்லது இரண்டையும் காலியாக விடவும்.",to check
+app,m52.place.showMap,Set stop {number} on the map,Button that opens the map for one stop,स्टॉप {number} को नक्शे पर तय करें,நிறுத்தம் {number}-ஐ வரைபடத்தில் அமை,to check
+app,m52.place.hideMap,Close the map of stop {number},Button that closes the map for one stop,स्टॉप {number} का नक्शा बंद करें,நிறுத்தம் {number} வரைபடத்தை மூடு,to check
+app,m52.place.pick,Choose the place of stop {number} on the map. The other stops of this route are shown too.,Instruction above the map,नक्शे पर स्टॉप {number} का स्थान चुनें। इस मार्ग के अन्य स्टॉप भी दिखते हैं।,வரைபடத்தில் நிறுத்தம் {number} இடத்தைத் தேர்வுசெய்யவும். இந்த வழித்தடத்தின் மற்ற நிறுத்தங்களும் காட்டப்படும்.,to check
+app,m52.place.mapLabel,Map of the stops on this route,Name of the map for screen readers,इस मार्ग के स्टॉप का नक्शा,இந்த வழித்தட நிறுத்தங்களின் வரைபடம்,to check
+app,m52.place.missing,"{count, plural, one {# stop has no place yet} other {# stops have no place yet}}",Heading of the list of stops without coordinates,"{count, plural, one {# स्टॉप का स्थान अभी तय नहीं है} other {# स्टॉप के स्थान अभी तय नहीं हैं}}","{count, plural, one {# நிறுத்தத்திற்கு இடம் இல்லை} other {# நிறுத்தங்களுக்கு இடம் இல்லை}}",to check
+app,m52.place.missingHelp,"They are left out of maps, nearest stop and arrival times until you edit the route and set them.",Help for the list of stops without coordinates,"जब तक आप मार्ग संपादित करके स्थान तय नहीं करते, ये नक्शे, निकटतम स्टॉप और पहुँचने के समय में शामिल नहीं होंगे।","வழித்தடத்தைத் திருத்தி இடத்தை அமைக்கும் வரை இவை வரைபடம், அருகிலுள்ள நிறுத்தம், வருகை நேரங்களில் சேர்க்கப்படாது.",to check
+app,m52.map.none,This installation has no map data. Everything also works without the map.,Shown instead of a map,इस इंस्टॉलेशन में नक्शे का डेटा नहीं है। नक्शे के बिना भी सब काम करता है।,இந்த நிறுவலில் வரைபடத் தரவு இல்லை. வரைபடம் இல்லாமலும் அனைத்தும் செயல்படும்.,to check
+app,m52.map.failed,The map cannot be shown on this device. Everything also works without it.,Shown when the map could not start,इस डिवाइस पर नक्शा नहीं दिख सकता। इसके बिना भी सब काम करता है।,இந்தச் சாதனத்தில் வரைபடத்தைக் காட்ட முடியாது. அது இல்லாமலும் அனைத்தும் செயல்படும்.,to check
+app,m52.map.credit,© OpenStreetMap contributors,Required credit under the map; keep the name OpenStreetMap,© OpenStreetMap योगदानकर्ता,© OpenStreetMap பங்களிப்பாளர்கள்,to check
+app,m52.map.zoomIn,Zoom in,Button on the bus and stop map,नक्शा बड़ा करें,பெரிதாக்கு,to check
+app,m52.map.zoomOut,Zoom out,Button on the bus and stop map,नक्शा छोटा करें,சிறிதாக்கு,to check
+app,m52.live.title,Live map,Tab and heading: where the buses are now,लाइव मानचित्र,நேரடி வரைபடம்,to check
+app,m52.live.help,Buses on a trip now. Expected times are estimates from the timetable and the bus's position. This page updates by itself.,Explanation above the live bus list,अभी यात्रा पर चल रही बसें। अनुमानित समय समय-सारणी और बस की स्थिति से निकाले जाते हैं। यह पृष्ठ अपने आप अपडेट होता है।,இப்போது பயணத்தில் உள்ள பேருந்துகள். எதிர்பார்க்கும் நேரங்கள் கால அட்டவணை மற்றும் பேருந்தின் இடத்தை வைத்துக் கணிக்கப்படுகின்றன. இந்தப் பக்கம் தானாகப் புதுப்பிக்கப்படும்.,to check
+app,m52.live.offline,Connect to the internet to see where the bus is.,Shown on the live map without a connection,बस कहाँ है यह देखने के लिए इंटरनेट से जुड़ें।,பேருந்து எங்கே உள்ளது என்பதைப் பார்க்க இணையத்துடன் இணையவும்.,to check
+app,m52.live.stale,The latest positions could not be loaded. You see the last known ones.,Shown when refreshing the live map failed,नई स्थितियाँ लोड नहीं हो सकीं। आप पिछली ज्ञात स्थितियाँ देख रहे हैं।,புதிய இடங்களை ஏற்ற முடியவில்லை. கடைசியாகத் தெரிந்த இடங்கள் காட்டப்படுகின்றன.,to check
+app,m52.live.empty,No bus is on a trip now,Empty state heading of the live map,अभी कोई बस यात्रा पर नहीं है,இப்போது எந்தப் பேருந்தும் பயணத்தில் இல்லை,to check
+app,m52.live.emptyHelp,A bus appears here when its trip starts and leaves when the trip ends.,Empty state help of the live map,यात्रा शुरू होने पर बस यहाँ दिखती है और यात्रा समाप्त होने पर हट जाती है।,பயணம் தொடங்கும்போது பேருந்து இங்கே தோன்றும்; பயணம் முடிந்ததும் நீங்கும்.,to check
+app,m52.live.attention,"{count, plural, one {# bus needs attention} other {# buses need attention}}",Heading of the list of late or silent buses for transport managers,"{count, plural, one {# बस पर ध्यान देना है} other {# बसों पर ध्यान देना है}}","{count, plural, one {# பேருந்தைக் கவனிக்க வேண்டும்} other {# பேருந்துகளைக் கவனிக்க வேண்டும்}}",to check
+app,m52.live.silentHelp,No position is arriving. Call the driver and check the tracker or phone.,What to do when a bus sends no position,कोई स्थिति नहीं आ रही है। चालक को फ़ोन करें और ट्रैकर या फ़ोन जाँचें।,"இடத் தகவல் வரவில்லை. ஓட்டுநரை அழைத்து, டிராக்கர் அல்லது தொலைபேசியைச் சரிபார்க்கவும்.",to check
+app,m52.live.lateHelp,About {minutes} minutes late. You can tell families from the trip in Trips.,What to do when a bus is late; Trips is the name of a tab,लगभग {minutes} मिनट देर से। आप यात्राएँ टैब में इस यात्रा से परिवारों को बता सकते हैं।,சுமார் {minutes} நிமிடங்கள் தாமதம். பயணங்கள் தாவலில் உள்ள இந்தப் பயணத்திலிருந்து குடும்பங்களுக்குத் தெரிவிக்கலாம்.,to check
+app,m52.live.silent,No signal,Badge on a bus that sends no position,सिग्नल नहीं,சிக்னல் இல்லை,to check
+app,m52.live.onTime,On time,Badge on a bus that is not late,समय पर,சரியான நேரத்தில்,to check
+app,m52.live.lastSeen,Last position: {time},When the bus last sent its position,पिछली स्थिति: {time},கடைசி இடத் தகவல்: {time},to check
+app,m52.live.neverSeen,No position received on this trip yet.,Shown before the first position of a trip,इस यात्रा में अभी तक कोई स्थिति नहीं मिली।,இந்தப் பயணத்தில் இதுவரை இடத் தகவல் வரவில்லை.,to check
+app,m52.live.choose,Show the stops of {plate},Button that shows one bus's stops on the map; {plate} is the number plate,{plate} के स्टॉप दिखाएँ,{plate} பேருந்தின் நிறுத்தங்களைக் காட்டு,to check
+app,m52.live.passed,Passed,A stop the bus has already gone past,निकल चुकी,கடந்துவிட்டது,to check
+app,m52.live.expected,Expected {time},Estimated arrival time at a stop,अनुमानित {time},எதிர்பார்க்கும் நேரம் {time},to check
+app,m52.live.planned,Planned {time},"Timetable time of a stop, when there is no estimate",निर्धारित {time},திட்டமிட்ட நேரம் {time},to check
+app,m52.replay.show,Replay this trip,Button that opens the replay of a trip,यह यात्रा दोबारा देखें,இந்தப் பயணத்தை மீண்டும் பார்,to check
+app,m52.replay.hide,Close the replay,Button that closes the replay of a trip,रीप्ले बंद करें,மறுபார்வையை மூடு,to check
+app,m52.replay.map,Map of the recorded trip,Name of the replay map for screen readers,दर्ज की गई यात्रा का मानचित्र,பதிவான பயணத்தின் வரைபடம்,to check
+app,m52.replay.position,Move through the trip,Label of the replay slider,यात्रा में आगे-पीछे जाएँ,பயணத்தில் முன்னும் பின்னும் நகர்த்து,to check
+app,m52.replay.play,Play,Button that starts the replay,चलाएँ,இயக்கு,to check
+app,m52.replay.pause,Pause,Button that pauses the replay,रोकें,இடைநிறுத்து,to check
 control,ctl.signIn.title,Sign in to {product},Heading of the Nexus Control sign-in page; {product} is the product name.,{product} में साइन इन करें,{product} இல் உள்நுழைக,to check
 control,ctl.signIn.intro,Demo: pick a staff member to see Nexus Control with their roles. Real sign-in uses staff single sign-on with multi-factor login.,"Text under the sign-in heading in the demo, explaining the staff picker.",डेमो: किसी स्टाफ़ सदस्य को चुनें और उनकी भूमिकाओं के साथ Nexus Control देखें। असली साइन-इन स्टाफ़ सिंगल साइन-ऑन और मल्टी-फ़ैक्टर लॉगिन से होता है।,டெமோ: ஒரு பணியாளரைத் தேர்ந்தெடுத்து அவரது பொறுப்புகளுடன் Nexus Control ஐப் பாருங்கள். உண்மையான உள்நுழைவு பணியாளர் ஒற்றை உள்நுழைவும் பல-காரணி உள்நுழைவும் பயன்படுத்தும்.,to check
 control,ctl.signIn.as,Sign in as {name},Accessible label of a button that signs in as a demo staff member; {name} is their name.,{name} के रूप में साइन इन करें,{name} ஆக உள்நுழைக,to check
