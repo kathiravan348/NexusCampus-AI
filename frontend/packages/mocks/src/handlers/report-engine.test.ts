@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { BI_DATASETS } from "../fixtures";
 import type { BiRow } from "../fixtures/bi-rows";
-import { runReport } from "./report-engine";
+import { rowsBehind, runReport } from "./report-engine";
 
 const fees = BI_DATASETS.find((row) => row.code === "fee_collections")!;
 const rows: readonly BiRow[] = [
@@ -57,5 +57,36 @@ describe("runReport", () => {
     const open = { ...fees, fields: fees.fields.filter((f) => f.sensitivity !== "restricted") };
     const report = { ...shape, columns: ["feesOutstandingMinor"] };
     expect(() => runReport(report, open, rows)).toThrow(/not open/);
+  });
+});
+
+describe("Looking at a report", () => {
+  const byDate = {
+    ...shape,
+    groupBy: ["date"],
+    aggregates: [{ field: "collectedMinor", fn: "sum" as const }],
+    sort: [{ field: "date", direction: "asc" as const }],
+  };
+
+  it("puts dates together, and earlier days in the place of the ones they are compared with", () => {
+    const month = runReport(byDate, fees, rows, { by: "month" });
+    expect(month.rows).toEqual([
+      ["2026-12-01", "GBP", 201],
+      ["2026-12-01", "INR", 5],
+    ]);
+    const filters = [{ field: "date", op: "eq" as const, value: "2026-12-02" }];
+    const before = runReport({ ...byDate, filters }, fees, rows, { shift: 1 });
+    expect(before.rows).toEqual([["2026-12-02", "GBP", 100]]);
+  });
+
+  it("opens the rows of one line only, without the closed open amount", () => {
+    const line = new Map([
+      ["date", "2026-11-30"],
+      ["currency", "GBP"],
+    ]);
+    const opened = rowsBehind(byDate, fees, rows, line, "week");
+    expect(opened?.rows).toHaveLength(3);
+    expect(opened?.columns.map(({ field }) => field)).not.toContain("feesOutstandingMinor");
+    expect(rowsBehind(byDate, fees, rows, new Map([["date", "2026-11-30"]]), "week")).toBeNull();
   });
 });

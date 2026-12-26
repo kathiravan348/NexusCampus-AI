@@ -1,10 +1,14 @@
-import type {
-  Dataset,
-  ReportAggregate,
-  ReportCell,
-  ReportDefinition,
-  ReportFilter,
-  ReportResult,
+import {
+  lineKeys,
+  moveDay,
+  periodStart,
+  type Dataset,
+  type ReportAggregate,
+  type ReportCell,
+  type ReportDefinition,
+  type ReportFilter,
+  type ReportPeriod,
+  type ReportResult,
 } from "@nexus/contracts";
 import type { BiRow } from "../fixtures/bi-rows";
 
@@ -52,6 +56,15 @@ function total(rows: readonly BiRow[], { field, fn }: ReportAggregate, whole: bo
   return whole ? Math.round(mean) : mean;
 }
 
+/** Dates put together, and rows of `shift` days earlier in their place (NEX-859). */
+interface ReportView {
+  readonly by?: ReportPeriod;
+  readonly shift?: number;
+}
+
+const withDay = (row: BiRow, change: (day: string) => string): BiRow =>
+  typeof row["date"] === "string" ? { ...row, date: change(row["date"]) } : row;
+
 /**
  * Runs a report over rows the viewer may see (D263). `dataset` holds only the fields open to the viewer. A total of money
  * is always split by currency, so two currencies are never added up.
@@ -60,24 +73,17 @@ export function runReport(
   report: Shape,
   dataset: Dataset,
   source: readonly BiRow[],
+  { by = "day", shift = 0 }: ReportView = {},
 ): Pick<ReportResult, "columns" | "rows"> {
   const typeOf = (key: string) => {
     const field = dataset.fields.find((item) => item.key === key);
     if (!field) throw new Error("A report uses a field that is not open to the viewer");
     return field.type;
   };
-  const known = source.filter((row) => report.filters.every((filter) => matches(row, filter)));
+  const moved = shift ? source.map((row) => withDay(row, (day) => moveDay(day, shift))) : source;
+  const known = moved.filter((row) => report.filters.every((filter) => matches(row, filter)));
   const grouped = report.groupBy.length > 0 || report.aggregates.length > 0;
-  const money = report.aggregates.some(
-    ({ field, fn }) => fn !== "count" && typeOf(field) === "minor_units",
-  );
-  const splitByCurrency =
-    money &&
-    !report.groupBy.includes("currency") &&
-    dataset.fields.some(({ key }) => key === "currency");
-  const keys = grouped
-    ? [...report.groupBy, ...(splitByCurrency ? ["currency"] : [])]
-    : report.columns;
+  const keys = grouped ? lineKeys(report, dataset) : report.columns;
   const columns: ReportResult["columns"] = [
     ...keys.map((field) => ({ field, type: typeOf(field), fn: null })),
     ...report.aggregates.map(({ field, fn }) => ({
@@ -86,7 +92,10 @@ export function runReport(
       fn,
     })),
   ];
-  const cellsOf = (row: BiRow) => keys.map((key) => row[key] ?? null);
+  const cellsOf = (row: BiRow) => {
+    const named = grouped ? withDay(row, (day) => periodStart(day, by)) : row;
+    return keys.map((key) => named[key] ?? null);
+  };
   let rows: ReportCell[][];
   if (grouped) {
     const groups = new Map<string, BiRow[]>();
@@ -115,4 +124,29 @@ export function runReport(
     return 0;
   });
   return { columns, rows };
+}
+
+/** The rows that one line of a grouped report was made of; null when `line` does not name a line of it. */
+export function rowsBehind(
+  report: Shape,
+  dataset: Dataset,
+  source: readonly BiRow[],
+  line: ReadonlyMap<string, ReportCell>,
+  by: ReportPeriod,
+): Pick<ReportResult, "columns" | "rows"> | null {
+  const keys = lineKeys(report, dataset);
+  if (report.aggregates.length === 0) return null;
+  if (line.size !== keys.length || !keys.every((key) => line.has(key))) return null;
+  const used = [...report.columns, ...report.filters.map(({ field }) => field)];
+  const withOpen = [...used, ...report.aggregates.map(({ field }) => field)];
+  const columns = dataset.fields
+    .map(({ key }) => key)
+    .filter((key) => key !== "feesOutstandingMinor" || withOpen.includes(key));
+  const here = source.filter((row) => {
+    const named = withDay(row, (day) => periodStart(day, by));
+    return keys.every((key) => (named[key] ?? null) === line.get(key));
+  });
+  const sort = columns.map((field) => ({ field, direction: "asc" as const }));
+  const plain = { columns, filters: report.filters, groupBy: [], aggregates: [], sort };
+  return runReport(plain, dataset, here);
 }

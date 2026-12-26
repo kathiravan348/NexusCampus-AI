@@ -100,20 +100,34 @@ def fill(conn: Connection, s: School, ids: dict[str, str]) -> None:
         insert(conn, "loans", id=f"rp-loan{n}", returned_at=back, client_id=uuid4(), **loan, **ten)
 
 
+def ask(s: School, path: str, body: object) -> Any:
+    headers = {**csrf(s.client), "Idempotency-Key": str(uuid4())}
+    sent = s.client.post(f"/api/v1/report-definitions{path}", json=body, headers=headers)
+    assert sent.status_code == 201, sent.text
+    return sent.json()
+
+
 def totals(s: School, code: str) -> dict[str, int]:
+    """The totals of a source; the rows behind each line must add up to them (NEX-859)."""
     fields = [{"field": key, "fn": "sum"} for key in TOTALS[code]]
     report = {"name": code, "datasetCode": code, **EMPTY, "columns": list(TOTALS[code]), "aggregates": fields}
-    result: Any = None
-    for path, body in (("report-definitions", report), ("report-definitions/{}/runs", None)):
-        headers = {**csrf(s.client), "Idempotency-Key": str(uuid4())}
-        sent = s.client.post("/api/v1/" + path.format(result and result["id"]), json=body, headers=headers)
-        assert sent.status_code == 201, sent.text
-        result = sent.json()
+    row = ask(s, "", report)["id"]
+    result = ask(s, f"/{row}/runs", None)
     found: dict[str, int] = {}
+    behind: dict[str, int] = {}
     for cells in result["rows"]:
-        for column, value in zip(result["columns"], cells, strict=True):
-            if column["fn"]:
-                found[column["field"]] = found.get(column["field"], 0) + (value or 0)
+        line = [column["field"] for column in result["columns"] if not column["fn"]]
+        keys = [{"field": field, "value": value} for field, value in zip(line, cells, strict=False)]
+        opened = ask(s, f"/{row}/rows", {"keys": keys})
+        for into, rows, columns in (
+            (found, [cells], [column["fn"] and column["field"] for column in result["columns"]]),
+            (behind, opened["rows"], [column["field"] for column in opened["columns"]]),
+        ):
+            for one in rows:
+                for field, value in zip(columns, one, strict=True):
+                    if field in TOTALS[code]:
+                        into[field] = into.get(field, 0) + (value or 0)
+    assert {k: v for k, v in behind.items() if v} == {k: v for k, v in found.items() if v}, code
     return found
 
 

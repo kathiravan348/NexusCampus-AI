@@ -11,6 +11,7 @@ from nexus.core.entitlements import module_enabled
 from nexus.core.permissions import Authorized
 
 FieldType = Literal["string", "integer", "minor_units", "date", "datetime", "boolean", "enum"]
+Period = Literal["day", "week", "month"]
 Sensitivity = Literal["public", "personal", "restricted"]
 
 

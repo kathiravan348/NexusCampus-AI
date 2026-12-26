@@ -161,6 +161,7 @@ import { m73Handlers } from "./m73";
 import { m73WriteHandlers } from "./m73-writes";
 import { m74DashboardHandlers } from "./m74-dashboards";
 import { m74SharingHandlers } from "./m74-sharing";
+import { m74AnalysisHandlers } from "./m74-analysis";
 import { m74WriteHandlers } from "./m74-writes";
 import { m74Handlers } from "./m74";
 import { connectorSetupHandlers } from "./connector-setup";
@@ -378,6 +379,7 @@ export const handlers: HttpHandler[] = [
   ...m73WriteHandlers,
   ...m74DashboardHandlers,
   ...m74SharingHandlers,
+  ...m74AnalysisHandlers,
   ...m74WriteHandlers,
   ...m74Handlers,
   ...connectorSetupHandlers,

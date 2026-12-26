@@ -11,6 +11,8 @@ export interface ResultChart {
   /** Columns that name a row. */
   readonly labelAt: readonly number[];
   readonly valueAt: number;
+  /** Drawn in the order of the dates, however the table is sorted. */
+  readonly byDate?: boolean;
 }
 
 const isNumber = (type: string) => type === "integer" || type === "minor_units";
@@ -39,4 +41,17 @@ export function resultChart(
     fn === null && at !== valueAt && at !== currencyAt ? [at] : [],
   );
   return { kind: chart, labelAt, valueAt };
+}
+
+/** A line over time for a table that has one line for each date and nothing else to tell its lines apart. */
+export function trendChart(
+  result: ReportResult,
+  chart: DashboardTile["chart"],
+): ResultChart | null {
+  if (chart !== "table" || result.rows.length < 2) return null;
+  const names = result.columns.filter(({ fn, field }) => fn === null && field !== "currency");
+  if (names.length !== 1 || names[0]?.field !== "date") return null;
+  if (result.rows.some((row) => row[result.columns.indexOf(names[0]!)] === null)) return null;
+  const drawn = resultChart(result, "line");
+  return drawn && { ...drawn, byDate: true };
 }

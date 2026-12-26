@@ -210,3 +210,5 @@ NEX-853 — M28 figures.py holds the first figures of each role as a list of hom
 NEX-857 — M28 children.py answers `/me/children`: what waits and the first figures per child, by the family rule. m25/ChildHome.tsx shows them in the family and learner portals. app/FigureList.tsx and AttentionBlock are the shared lists; app/PageLink.tsx links only to pages the viewer may open.
 
 NEX-858 — M74 sources.py keeps every report source to the places of its right through `row_place`; a new source needs a line in `QUERIES`, `ROWS_AT` and first_year/test_report_places.py. m17/latest.py (latest-marks.ts in mocks) holds the rule that only the last attendance mark counts.
+
+NEX-859 — contracts/bi-view.ts holds the rules for looking at a report (periods, days before, the fields that name a line); m74/engine.py (`View`, `rows_behind`) and mocks report-engine.ts, m74-analysis.ts follow them. Campus m74: RunReport (choices), ResultTable (table, chart, comparison), ReportRows (rows behind a number).
