@@ -45587,6 +45587,194 @@
     "message": "Read the camera viewing log",
     "description": "Permission description: Read who watched which camera, and when."
   },
+  "m92.nav.title": {
+    "message": "Cameras",
+    "description": "Menu entry and page title of the cameras screen."
+  },
+  "m92.nav.summary": {
+    "message": "Recorders and cameras by place",
+    "description": "Home tile text of the cameras screen."
+  },
+  "m92.page.intro": {
+    "message": "Video stays on your school's own recorder. This page never shows a picture.",
+    "description": "Text under the title of the cameras screen."
+  },
+  "m92.page.private": {
+    "message": "Cameras are never allowed in toilets, changing areas, sick rooms or counselling rooms.",
+    "description": "Rule shown on the cameras screen and in the form for a new camera."
+  },
+  "m92.recorder.list": {
+    "message": "Recorders",
+    "description": "Heading of the list of recorders."
+  },
+  "m92.recorder.empty": {
+    "message": "No recorders yet",
+    "description": "Shown when there is no recorder."
+  },
+  "m92.recorder.add": {
+    "message": "Add a recorder",
+    "description": "Button and dialog title: add a recorder."
+  },
+  "m92.recorder.addBody": {
+    "message": "You find the address and the sign-in in the settings of the recorder. Use an account that can only view.",
+    "description": "Help in the dialog that adds a recorder."
+  },
+  "m92.recorder.added": {
+    "message": "The recorder was added.",
+    "description": "Message after a recorder was added."
+  },
+  "m92.recorder.change": {
+    "message": "Change recorder",
+    "description": "Button: change a recorder."
+  },
+  "m92.recorder.changeTitle": {
+    "message": "Change {name}",
+    "description": "Dialog title: change the named recorder or camera."
+  },
+  "m92.recorder.changeBody": {
+    "message": "The saved address and sign-in are never shown. Enter new ones only to replace them.",
+    "description": "Help in the dialog that changes a recorder."
+  },
+  "m92.recorder.replace": {
+    "message": "Replace the address and sign-in",
+    "description": "Switch in the dialog that changes a recorder."
+  },
+  "m92.recorder.campus": {
+    "message": "Campus",
+    "description": "Field label: campus of a recorder."
+  },
+  "m92.recorder.chooseCampus": {
+    "message": "Choose a campus",
+    "description": "First choice of the campus field."
+  },
+  "m92.recorder.protocol": {
+    "message": "Connection",
+    "description": "Field label: how the recorder is connected."
+  },
+  "m92.recorder.address": {
+    "message": "Address on the school network",
+    "description": "Field label: private network address of a recorder."
+  },
+  "m92.recorder.addressHelp": {
+    "message": "For example 192.168.10.20. Internet addresses are not accepted.",
+    "description": "Help of the address field."
+  },
+  "m92.recorder.port": {
+    "message": "Port",
+    "description": "Field label: network port of a recorder."
+  },
+  "m92.recorder.username": {
+    "message": "User name of the recorder",
+    "description": "Field label: user name for the recorder."
+  },
+  "m92.recorder.password": {
+    "message": "Password of the recorder",
+    "description": "Field label: password for the recorder."
+  },
+  "m92.recorder.missing": {
+    "message": "Address and sign-in are missing",
+    "description": "Shown on a recorder that nobody can reach yet."
+  },
+  "m92.recorder.saved": {
+    "message": "Address and sign-in are saved",
+    "description": "Shown on a recorder whose address is saved."
+  },
+  "m92.list.name": {
+    "message": "Name",
+    "description": "Field label: name of a recorder or camera."
+  },
+  "m92.list.inUse": {
+    "message": "In use",
+    "description": "Switch and state: the recorder or camera is in use."
+  },
+  "m92.list.off": {
+    "message": "Switched off",
+    "description": "State: the recorder or camera is switched off."
+  },
+  "m92.list.changed": {
+    "message": "The change was saved.",
+    "description": "Message after a recorder or camera was changed."
+  },
+  "m92.camera.empty": {
+    "message": "No cameras on this recorder yet",
+    "description": "Shown when a recorder has no camera."
+  },
+  "m92.camera.listOf": {
+    "message": "Cameras of {name}",
+    "description": "Accessible name of the camera list of a recorder."
+  },
+  "m92.camera.add": {
+    "message": "Add a camera",
+    "description": "Button: add a camera."
+  },
+  "m92.camera.addTitle": {
+    "message": "Add a camera to {name}",
+    "description": "Dialog title: add a camera to the named recorder."
+  },
+  "m92.camera.added": {
+    "message": "The camera was added.",
+    "description": "Message after a camera was added."
+  },
+  "m92.camera.change": {
+    "message": "Change camera",
+    "description": "Button: change a camera."
+  },
+  "m92.camera.changeBody": {
+    "message": "The place cannot be changed. If the camera moves, switch it off here and add it again.",
+    "description": "Help in the dialog that changes a camera."
+  },
+  "m92.camera.channel": {
+    "message": "Channel on the recorder",
+    "description": "Field label: number of the camera on its recorder."
+  },
+  "m92.camera.channelNumber": {
+    "message": "Channel {number}",
+    "description": "Channel of a camera in the list."
+  },
+  "m92.camera.place": {
+    "message": "Place",
+    "description": "Field label: kind of place of a camera."
+  },
+  "m92.camera.room": {
+    "message": "Room",
+    "description": "Field label: room of a classroom camera."
+  },
+  "m92.camera.vehicle": {
+    "message": "Vehicle",
+    "description": "Field label: vehicle of a bus camera."
+  },
+  "m92.camera.choose": {
+    "message": "Choose one",
+    "description": "First choice of the room and vehicle fields."
+  },
+  "m92.camera.noPrivate": {
+    "message": "I checked the picture: it shows no toilet, changing area, sick room or counselling room",
+    "description": "Box that must be ticked before a camera is added."
+  },
+  "m92.place.entrance": {
+    "message": "Gate or entrance",
+    "description": "Kind of place of a camera."
+  },
+  "m92.place.corridor": {
+    "message": "Corridor or stairs",
+    "description": "Kind of place of a camera."
+  },
+  "m92.place.outdoor": {
+    "message": "Yard, field or parking",
+    "description": "Kind of place of a camera."
+  },
+  "m92.place.hall": {
+    "message": "Hall, library or canteen",
+    "description": "Kind of place of a camera."
+  },
+  "m92.place.classroom": {
+    "message": "Classroom or lab",
+    "description": "Kind of place of a camera."
+  },
+  "m92.place.vehicle": {
+    "message": "Bus or other vehicle",
+    "description": "Kind of place of a camera."
+  },
   "m82.nav.title": {
     "message": "Trust centre",
     "description": "Menu entry and page title of the trust centre."

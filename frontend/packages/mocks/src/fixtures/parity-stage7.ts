@@ -99,6 +99,22 @@ export const STAGE7_CONTRACTS: readonly (readonly [string, z.ZodType, readonly u
   ],
   ["EdgeHealth", C.EdgeHealthSchema, F.EDGE_HEALTH],
   ["EdgeSyncConflict", C.EdgeSyncConflictSchema, F.EDGE_CONFLICTS],
+  // M92
+  ["CameraRecorder", C.CameraRecorderSchema, F.CAMERA_RECORDERS],
+  ["Camera", C.CameraSchema, F.CAMERAS],
+  [
+    "CameraPlaces",
+    C.CameraPlacesSchema,
+    [
+      {
+        campuses: [{ id: "cmp-1", name: "North" }],
+        rooms: [
+          { id: "rom-1", name: "Room 1", institutionId: "ins-1", campusId: null, usable: true },
+        ],
+        vehicles: [{ id: "veh-1", plate: "AB 12", usable: false }],
+      },
+    ],
+  ],
   // M80
   ["IotDevice", C.IotDeviceSchema, F.IOT_DEVICES],
   ["IotDeviceIdentity", C.IotDeviceIdentitySchema, F.IOT_IDENTITIES],

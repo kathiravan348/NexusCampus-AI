@@ -86,6 +86,7 @@ import { m81Handlers } from "../handlers/m81";
 import { m81ReportHandlers } from "../handlers/m81-reports";
 import { m81WriteHandlers } from "../handlers/m81-writes";
 import { m82Handlers } from "../handlers/m82";
+import { m92Handlers } from "../handlers/m92";
 import { m87Handlers } from "../handlers/m87";
 import { m87WriteHandlers } from "../handlers/m87-writes";
 import { m88Handlers } from "../handlers/m88";
@@ -304,6 +305,7 @@ const MODULE_HANDLERS = {
   ],
   M81: [...m81ReportHandlers, ...m81WriteHandlers, ...m81Handlers],
   M82: [...m82Handlers],
+  M92: [...m92Handlers],
 } satisfies Record<string, readonly HttpHandler[]>;
 
 type RouteModule = keyof typeof MODULE_HANDLERS;

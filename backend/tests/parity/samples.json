@@ -363186,6 +363186,1329 @@
       ]
     },
     {
+      "contract": "CameraRecorder",
+      "samples": [
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "crc-rv-south",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "name": "South building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "crc-rv-bus",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "School bus recorder",
+            "protocol": "rtsp",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z",
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": null,
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": 12345,
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": null,
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": 12345,
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": null,
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": 12345,
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": null,
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": 12345,
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": null,
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": 12345,
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": null,
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": 12345,
+            "accessSaved": false,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": "yes",
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": null,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": "yes",
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "crc-rv-north",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "name": "North building recorder",
+            "protocol": "onvif",
+            "accessSaved": false,
+            "active": true,
+            "createdAt": 12345
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "Camera",
+      "samples": [
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "cam-rv-corridor",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 2,
+            "name": "Ground floor corridor",
+            "placeKind": "corridor",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "cam-rv-n101",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 3,
+            "name": "Room 101",
+            "placeKind": "classroom",
+            "placeId": "rom-rv-n1",
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z",
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": null,
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": 12345,
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": null,
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": 12345,
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": null,
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": 12345,
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": null,
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": 12345,
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": null,
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": 12345,
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": null,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": "12345",
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": null,
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": 12345,
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": null,
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": 12345,
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": null,
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": "yes",
+            "createdAt": "2026-12-01T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cam-rv-gate",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "recorderId": "crc-rv-north",
+            "channel": 1,
+            "name": "Main gate",
+            "placeKind": "entrance",
+            "placeId": null,
+            "active": true,
+            "createdAt": 12345
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "CameraPlaces",
+      "samples": [
+        {
+          "sample": {
+            "campuses": [
+              {
+                "id": "cmp-1",
+                "name": "North"
+              }
+            ],
+            "rooms": [
+              {
+                "id": "rom-1",
+                "name": "Room 1",
+                "institutionId": "ins-1",
+                "campusId": null,
+                "usable": true
+              }
+            ],
+            "vehicles": [
+              {
+                "id": "veh-1",
+                "plate": "AB 12",
+                "usable": false
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "campuses": [
+              {
+                "id": "cmp-1",
+                "name": "North"
+              }
+            ],
+            "rooms": [
+              {
+                "id": "rom-1",
+                "name": "Room 1",
+                "institutionId": "ins-1",
+                "campusId": null,
+                "usable": true
+              }
+            ],
+            "vehicles": [
+              {
+                "id": "veh-1",
+                "plate": "AB 12",
+                "usable": false
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "rooms": [
+              {
+                "id": "rom-1",
+                "name": "Room 1",
+                "institutionId": "ins-1",
+                "campusId": null,
+                "usable": true
+              }
+            ],
+            "vehicles": [
+              {
+                "id": "veh-1",
+                "plate": "AB 12",
+                "usable": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "campuses": null,
+            "rooms": [
+              {
+                "id": "rom-1",
+                "name": "Room 1",
+                "institutionId": "ins-1",
+                "campusId": null,
+                "usable": true
+              }
+            ],
+            "vehicles": [
+              {
+                "id": "veh-1",
+                "plate": "AB 12",
+                "usable": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "campuses": "not-a-list",
+            "rooms": [
+              {
+                "id": "rom-1",
+                "name": "Room 1",
+                "institutionId": "ins-1",
+                "campusId": null,
+                "usable": true
+              }
+            ],
+            "vehicles": [
+              {
+                "id": "veh-1",
+                "plate": "AB 12",
+                "usable": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "campuses": [
+              {
+                "id": "cmp-1",
+                "name": "North"
+              }
+            ],
+            "vehicles": [
+              {
+                "id": "veh-1",
+                "plate": "AB 12",
+                "usable": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "campuses": [
+              {
+                "id": "cmp-1",
+                "name": "North"
+              }
+            ],
+            "rooms": null,
+            "vehicles": [
+              {
+                "id": "veh-1",
+                "plate": "AB 12",
+                "usable": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "campuses": [
+              {
+                "id": "cmp-1",
+                "name": "North"
+              }
+            ],
+            "rooms": "not-a-list",
+            "vehicles": [
+              {
+                "id": "veh-1",
+                "plate": "AB 12",
+                "usable": false
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "campuses": [
+              {
+                "id": "cmp-1",
+                "name": "North"
+              }
+            ],
+            "rooms": [
+              {
+                "id": "rom-1",
+                "name": "Room 1",
+                "institutionId": "ins-1",
+                "campusId": null,
+                "usable": true
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "campuses": [
+              {
+                "id": "cmp-1",
+                "name": "North"
+              }
+            ],
+            "rooms": [
+              {
+                "id": "rom-1",
+                "name": "Room 1",
+                "institutionId": "ins-1",
+                "campusId": null,
+                "usable": true
+              }
+            ],
+            "vehicles": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "campuses": [
+              {
+                "id": "cmp-1",
+                "name": "North"
+              }
+            ],
+            "rooms": [
+              {
+                "id": "rom-1",
+                "name": "Room 1",
+                "institutionId": "ins-1",
+                "campusId": null,
+                "usable": true
+              }
+            ],
+            "vehicles": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "IotDevice",
       "samples": [
         {

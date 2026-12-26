@@ -58,5 +58,8 @@ export function stage7Fixtures() {
     esgFactors: F.ESG_FX_FACTORS,
     esgReports: F.ESG_FX_REPORTS,
     esgReportDrafts: F.ESG_FX_DRAFTS,
+    // M92 cameras (Stage 10)
+    cameraRecorders: F.CAMERA_RECORDERS,
+    cameras: F.CAMERAS,
   };
 }

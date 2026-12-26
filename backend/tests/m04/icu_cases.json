@@ -2308,6 +2308,14 @@
     "valid": true
   },
   {
+    "text": "Add a camera",
+    "valid": true
+  },
+  {
+    "text": "Add a camera to {name}",
+    "valid": true
+  },
+  {
     "text": "Add a campus server",
     "valid": true
   },
@@ -2357,6 +2365,10 @@
   },
   {
     "text": "Add a provider",
+    "valid": true
+  },
+  {
+    "text": "Add a recorder",
     "valid": true
   },
   {
@@ -2864,6 +2876,14 @@
     "valid": true
   },
   {
+    "text": "Address and sign-in are missing",
+    "valid": true
+  },
+  {
+    "text": "Address and sign-in are saved",
+    "valid": true
+  },
+  {
     "text": "Address line 1",
     "valid": true
   },
@@ -2877,6 +2897,10 @@
   },
   {
     "text": "Address of the privacy policy",
+    "valid": true
+  },
+  {
+    "text": "Address on the school network",
     "valid": true
   },
   {
@@ -5312,6 +5336,10 @@
     "valid": true
   },
   {
+    "text": "Bus or other vehicle",
+    "valid": true
+  },
+  {
     "text": "Bus position",
     "valid": true
   },
@@ -5453,6 +5481,18 @@
   },
   {
     "text": "Call the trip leader and campus emergency contact from the call list.",
+    "valid": true
+  },
+  {
+    "text": "Cameras",
+    "valid": true
+  },
+  {
+    "text": "Cameras are never allowed in toilets, changing areas, sick rooms or counselling rooms.",
+    "valid": true
+  },
+  {
+    "text": "Cameras of {name}",
     "valid": true
   },
   {
@@ -5896,6 +5936,10 @@
     "valid": true
   },
   {
+    "text": "Change camera",
+    "valid": true
+  },
+  {
     "text": "Change class",
     "valid": true
   },
@@ -5913,6 +5957,10 @@
   },
   {
     "text": "Change level, status or lead. Closed cases cannot be edited.",
+    "valid": true
+  },
+  {
+    "text": "Change recorder",
     "valid": true
   },
   {
@@ -5953,6 +6001,10 @@
   },
   {
     "text": "Change {count, number} decisions",
+    "valid": true
+  },
+  {
+    "text": "Change {name}",
     "valid": true
   },
   {
@@ -6009,6 +6061,14 @@
   },
   {
     "text": "Channel",
+    "valid": true
+  },
+  {
+    "text": "Channel on the recorder",
+    "valid": true
+  },
+  {
+    "text": "Channel {number}",
     "valid": true
   },
   {
@@ -6984,6 +7044,10 @@
     "valid": true
   },
   {
+    "text": "Choose one",
+    "valid": true
+  },
+  {
     "text": "Choose settings to set up this tutor.",
     "valid": true
   },
@@ -7201,6 +7265,10 @@
   },
   {
     "text": "Classroom",
+    "valid": true
+  },
+  {
+    "text": "Classroom or lab",
     "valid": true
   },
   {
@@ -7996,6 +8064,10 @@
     "valid": true
   },
   {
+    "text": "Connection",
+    "valid": true
+  },
+  {
     "text": "Connections",
     "valid": true
   },
@@ -8229,6 +8301,10 @@
   },
   {
     "text": "Corrects an earlier entry",
+    "valid": true
+  },
+  {
+    "text": "Corridor or stairs",
     "valid": true
   },
   {
@@ -13196,6 +13272,10 @@
     "valid": true
   },
   {
+    "text": "For example 192.168.10.20. Internet addresses are not accepted.",
+    "valid": true
+  },
+  {
     "text": "For example 2026-27 or 2026",
     "valid": true
   },
@@ -13481,6 +13561,10 @@
   },
   {
     "text": "Gate log",
+    "valid": true
+  },
+  {
+    "text": "Gate or entrance",
     "valid": true
   },
   {
@@ -13925,6 +14009,10 @@
   },
   {
     "text": "Hall tickets & re-evaluation",
+    "valid": true
+  },
+  {
+    "text": "Hall, library or canteen",
     "valid": true
   },
   {
@@ -14425,6 +14513,10 @@
   },
   {
     "text": "I checked the learner and the change.",
+    "valid": true
+  },
+  {
+    "text": "I checked the picture: it shows no toilet, changing area, sick room or counselling room",
     "valid": true
   },
   {
@@ -18964,6 +19056,10 @@
     "valid": true
   },
   {
+    "text": "No cameras on this recorder yet",
+    "valid": true
+  },
+  {
     "text": "No campaigns match the selected status.",
     "valid": true
   },
@@ -19953,6 +20049,10 @@
   },
   {
     "text": "No recorded sales available to return.",
+    "valid": true
+  },
+  {
+    "text": "No recorders yet",
     "valid": true
   },
   {
@@ -22316,6 +22416,10 @@
     "valid": true
   },
   {
+    "text": "Password of the recorder",
+    "valid": true
+  },
+  {
     "text": "Past",
     "valid": true
   },
@@ -23057,6 +23161,10 @@
   },
   {
     "text": "Policy version approved.",
+    "valid": true
+  },
+  {
+    "text": "Port",
     "valid": true
   },
   {
@@ -24752,6 +24860,14 @@
     "valid": true
   },
   {
+    "text": "Recorders",
+    "valid": true
+  },
+  {
+    "text": "Recorders and cameras by place",
+    "valid": true
+  },
+  {
     "text": "Recording needs a connection.",
     "valid": true
   },
@@ -25309,6 +25425,10 @@
   },
   {
     "text": "Replace card",
+    "valid": true
+  },
+  {
+    "text": "Replace the address and sign-in",
     "valid": true
   },
   {
@@ -29724,6 +29844,10 @@
     "valid": true
   },
   {
+    "text": "Switched off",
+    "valid": true
+  },
+  {
     "text": "Switched off by the system.",
     "valid": true
   },
@@ -30324,6 +30448,10 @@
     "valid": true
   },
   {
+    "text": "The camera was added.",
+    "valid": true
+  },
+  {
     "text": "The campus server's change was kept.",
     "valid": true
   },
@@ -30361,6 +30489,10 @@
   },
   {
     "text": "The change from the campus server is not used. This cannot be undone.",
+    "valid": true
+  },
+  {
+    "text": "The change was saved.",
     "valid": true
   },
   {
@@ -30692,6 +30824,10 @@
     "valid": true
   },
   {
+    "text": "The place cannot be changed. If the camera moves, switch it off here and add it again.",
+    "valid": true
+  },
+  {
     "text": "The plan has changed. Compare it before you decide.",
     "valid": true
   },
@@ -30721,6 +30857,10 @@
   },
   {
     "text": "The record is no longer available.",
+    "valid": true
+  },
+  {
+    "text": "The recorder was added.",
     "valid": true
   },
   {
@@ -30797,6 +30937,10 @@
   },
   {
     "text": "The same record was changed on a campus server and centrally.",
+    "valid": true
+  },
+  {
+    "text": "The saved address and sign-in are never shown. Enter new ones only to replace them.",
     "valid": true
   },
   {
@@ -32956,6 +33100,10 @@
     "valid": true
   },
   {
+    "text": "User name of the recorder",
+    "valid": true
+  },
+  {
     "text": "User reactivated.",
     "valid": true
   },
@@ -33257,6 +33405,10 @@
   },
   {
     "text": "Video call",
+    "valid": true
+  },
+  {
+    "text": "Video stays on your school's own recorder. This page never shows a picture.",
     "valid": true
   },
   {
@@ -34604,6 +34756,10 @@
     "valid": true
   },
   {
+    "text": "Yard, field or parking",
+    "valid": true
+  },
+  {
     "text": "Year",
     "valid": true
   },
@@ -34845,6 +35001,10 @@
   },
   {
     "text": "You don’t have permission to make this change.",
+    "valid": true
+  },
+  {
+    "text": "You find the address and the sign-in in the settings of the recorder. Use an account that can only view.",
     "valid": true
   },
   {
@@ -38432,6 +38592,10 @@
     "valid": true
   },
   {
+    "text": "{name} के कैमरे",
+    "valid": true
+  },
+  {
     "text": "{name} के पृष्ठ",
     "valid": true
   },
@@ -38600,6 +38764,10 @@
     "valid": true
   },
   {
+    "text": "{name} में कैमरा जोड़ें",
+    "valid": true
+  },
+  {
     "text": "{name} में पढ़ाई का कोई दिन नहीं है।",
     "valid": true
   },
@@ -38636,6 +38804,14 @@
     "valid": true
   },
   {
+    "text": "{name} இன் கேமராக்கள்",
+    "valid": true
+  },
+  {
+    "text": "{name} இல் கேமராவைச் சேர்",
+    "valid": true
+  },
+  {
     "text": "{name} உருவாக்கங்கள்",
     "valid": true
   },
@@ -38669,6 +38845,10 @@
   },
   {
     "text": "{name} ஐ நேரலைக்கு மாற்றவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} ஐ மாற்று",
     "valid": true
   },
   {
@@ -41896,6 +42076,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई रिकॉर्डर नहीं",
+    "valid": true
+  },
+  {
     "text": "अभी कोई रिपोर्ट नहीं",
     "valid": true
   },
@@ -42581,6 +42765,10 @@
   },
   {
     "text": "आँकड़े",
+    "valid": true
+  },
+  {
+    "text": "आँगन, मैदान या पार्किंग",
     "valid": true
   },
   {
@@ -44944,6 +45132,10 @@
     "valid": true
   },
   {
+    "text": "इस रिकॉर्डर पर अभी कोई कैमरा नहीं",
+    "valid": true
+  },
+  {
     "text": "इस रिज़्यूमे का उपयोग नहीं किया जा सका — इसे फिर से चुनें",
     "valid": true
   },
@@ -45644,6 +45836,10 @@
     "valid": true
   },
   {
+    "text": "उदाहरण: 192.168.10.20। इंटरनेट के पते स्वीकार नहीं किए जाते।",
+    "valid": true
+  },
+  {
     "text": "उद्देश्य",
     "valid": true
   },
@@ -46217,6 +46413,10 @@
   },
   {
     "text": "एक ग्रेड 0 से शुरू होना चाहिए, और हर ग्रेड अलग प्रतिशत से।",
+    "valid": true
+  },
+  {
+    "text": "एक चुनें",
     "valid": true
   },
   {
@@ -47181,6 +47381,10 @@
   },
   {
     "text": "कक्षा में विषय जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "कक्षा या प्रयोगशाला",
     "valid": true
   },
   {
@@ -48988,7 +49192,23 @@
     "valid": true
   },
   {
+    "text": "कैमरा जोड़ दिया गया।",
+    "valid": true
+  },
+  {
+    "text": "कैमरा जोड़ें",
+    "valid": true
+  },
+  {
     "text": "कैमरा देखे जाने का लॉग पढ़ना",
+    "valid": true
+  },
+  {
+    "text": "कैमरा बदलें",
+    "valid": true
+  },
+  {
+    "text": "कैमरे",
     "valid": true
   },
   {
@@ -50684,6 +50904,10 @@
     "valid": true
   },
   {
+    "text": "गलियारा या सीढ़ियाँ",
+    "valid": true
+  },
+  {
     "text": "गायब",
     "valid": true
   },
@@ -50837,6 +51061,10 @@
   },
   {
     "text": "गेट फिर जाँचें",
+    "valid": true
+  },
+  {
+    "text": "गेट या प्रवेश द्वार",
     "valid": true
   },
   {
@@ -51536,6 +51764,10 @@
     "valid": true
   },
   {
+    "text": "चैनल {number}",
+    "valid": true
+  },
+  {
     "text": "चैनल: {channels}",
     "valid": true
   },
@@ -51845,6 +52077,14 @@
   },
   {
     "text": "जगह का नाम लिखें, कभी किसी व्यक्ति का नहीं।",
+    "valid": true
+  },
+  {
+    "text": "जगह के अनुसार रिकॉर्डर और कैमरे",
+    "valid": true
+  },
+  {
+    "text": "जगह बदली नहीं जा सकती। कैमरा हटाया जाए तो उसे यहाँ बंद करें और फिर से जोड़ें।",
     "valid": true
   },
   {
@@ -55564,6 +55804,22 @@
     "valid": true
   },
   {
+    "text": "पता और साइन-इन नहीं हैं",
+    "valid": true
+  },
+  {
+    "text": "पता और साइन-इन बदलें",
+    "valid": true
+  },
+  {
+    "text": "पता और साइन-इन रिकॉर्डर की सेटिंग में मिलते हैं। ऐसा खाता चुनें जो केवल देख सकता है।",
+    "valid": true
+  },
+  {
+    "text": "पता और साइन-इन सहेजे गए हैं",
+    "valid": true
+  },
+  {
     "text": "पता पंक्ति 1",
     "valid": true
   },
@@ -57549,6 +57805,10 @@
   },
   {
     "text": "पैनल",
+    "valid": true
+  },
+  {
+    "text": "पोर्ट",
     "valid": true
   },
   {
@@ -59852,6 +60112,10 @@
     "valid": true
   },
   {
+    "text": "बदलाव सहेजा गया।",
+    "valid": true
+  },
+  {
     "text": "बदलाव सहेजा नहीं जा सका। फिर से कोशिश करें।",
     "valid": true
   },
@@ -60013,6 +60277,10 @@
   },
   {
     "text": "बस में लगा ट्रैकर",
+    "valid": true
+  },
+  {
+    "text": "बस या अन्य वाहन",
     "valid": true
   },
   {
@@ -62376,6 +62644,10 @@
     "valid": true
   },
   {
+    "text": "मैंने तस्वीर जाँची: इसमें कोई शौचालय, कपड़े बदलने की जगह, बीमार कक्ष या परामर्श कक्ष नहीं दिखता",
+    "valid": true
+  },
+  {
     "text": "मैंने दूसरी बस में इस यात्री को जाँचा",
     "valid": true
   },
@@ -64181,6 +64453,34 @@
   },
   {
     "text": "रिकॉर्ड सहेजे बिना जाँचने के लिए पंजीकृत फ़ाइल अपलोड करें। एक शीट, शीर्षक पंक्ति और पाठ में ISO तिथियाँ रखें। सीमा 1.5 MB और 1,000 पंक्तियाँ।",
+    "valid": true
+  },
+  {
+    "text": "रिकॉर्डर",
+    "valid": true
+  },
+  {
+    "text": "रिकॉर्डर का उपयोगकर्ता नाम",
+    "valid": true
+  },
+  {
+    "text": "रिकॉर्डर का पासवर्ड",
+    "valid": true
+  },
+  {
+    "text": "रिकॉर्डर जोड़ दिया गया।",
+    "valid": true
+  },
+  {
+    "text": "रिकॉर्डर जोड़ें",
+    "valid": true
+  },
+  {
+    "text": "रिकॉर्डर पर चैनल",
+    "valid": true
+  },
+  {
+    "text": "रिकॉर्डर बदलें",
     "valid": true
   },
   {
@@ -66028,6 +66328,10 @@
     "valid": true
   },
   {
+    "text": "वीडियो आपके स्कूल के अपने रिकॉर्डर पर ही रहता है। यह पृष्ठ कभी कोई तस्वीर नहीं दिखाता।",
+    "valid": true
+  },
+  {
     "text": "वीडियो कैप्शन अनुपस्थित",
     "valid": true
   },
@@ -67285,6 +67589,10 @@
   },
   {
     "text": "शौचालय",
+    "valid": true
+  },
+  {
+    "text": "शौचालय, कपड़े बदलने की जगह, बीमार कक्ष या परामर्श कक्ष में कैमरे कभी अनुमत नहीं हैं।",
     "valid": true
   },
   {
@@ -69560,6 +69868,10 @@
     "valid": true
   },
   {
+    "text": "सहेजा गया पता और साइन-इन कभी नहीं दिखाए जाते। केवल बदलने के लिए नए दर्ज करें।",
+    "valid": true
+  },
+  {
     "text": "सहेजा गया संदर्भ: •••• {last4}",
     "valid": true
   },
@@ -70577,6 +70889,10 @@
   },
   {
     "text": "स्कूल ने बदलाव की पुष्टि की। यह गेट पास नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "स्कूल नेटवर्क पर पता",
     "valid": true
   },
   {
@@ -71944,6 +72260,10 @@
     "valid": true
   },
   {
+    "text": "हॉल, पुस्तकालय या कैंटीन",
+    "valid": true
+  },
+  {
     "text": "हो गया",
     "valid": true
   },
@@ -73305,6 +73625,10 @@
   },
   {
     "text": "அமைப்புகளைச் சேமிக்க இணைய இணைப்பு தேவை",
+    "valid": true
+  },
+  {
+    "text": "அரங்கம், நூலகம் அல்லது உணவகம்",
     "valid": true
   },
   {
@@ -75012,6 +75336,10 @@
     "valid": true
   },
   {
+    "text": "இடத்தை மாற்ற முடியாது. கேமரா இடம் மாறினால் இங்கே அணைத்து, மீண்டும் சேருங்கள்.",
+    "valid": true
+  },
+  {
     "text": "இடத்தை ரத்து செய்க",
     "valid": true
   },
@@ -75049,6 +75377,10 @@
   },
   {
     "text": "இடம் வழங்கு",
+    "valid": true
+  },
+  {
+    "text": "இடம் வாரியாகப் பதிவுக் கருவிகளும் கேமராக்களும்",
     "valid": true
   },
   {
@@ -77456,6 +77788,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பதிவுக் கருவியில் இன்னும் கேமரா இல்லை",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பதிவுக்கு AI பரிந்துரைகள் இல்லை.",
     "valid": true
   },
@@ -78089,6 +78425,10 @@
   },
   {
     "text": "இன்னும் பதிவுகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இன்னும் பதிவுக் கருவி இல்லை",
     "valid": true
   },
   {
@@ -80448,6 +80788,10 @@
     "valid": true
   },
   {
+    "text": "எடுத்துக்காட்டு: 192.168.10.20. இணைய முகவரிகள் ஏற்கப்படாது.",
+    "valid": true
+  },
+  {
     "text": "எடுத்துச் செல்லத் தயாரான ஆர்டர்கள்",
     "valid": true
   },
@@ -81365,6 +81709,10 @@
   },
   {
     "text": "ஒன்று அல்லது அதற்கு மேற்பட்ட பதில்களை அனுப்ப முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "ஒன்றைத் தேர்ந்தெடுக்கவும்",
     "valid": true
   },
   {
@@ -83688,6 +84036,10 @@
     "valid": true
   },
   {
+    "text": "கழிப்பறை, உடை மாற்றும் இடம், நோயாளர் அறை, ஆலோசனை அறை ஆகியவற்றில் கேமராக்களுக்கு ஒருபோதும் அனுமதி இல்லை.",
+    "valid": true
+  },
+  {
     "text": "கழிவு",
     "valid": true
   },
@@ -83937,6 +84289,10 @@
   },
   {
     "text": "காணொளி அழைப்பு",
+    "valid": true
+  },
+  {
+    "text": "காணொளி உங்கள் பள்ளியின் சொந்தப் பதிவுக் கருவியிலேயே இருக்கும். இந்தப் பக்கம் எந்தப் படத்தையும் காட்டாது.",
     "valid": true
   },
   {
@@ -85312,6 +85668,10 @@
     "valid": true
   },
   {
+    "text": "கேமரா சேர்க்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "கேமரா பார்வைப் பதிவைப் படித்தல்",
     "valid": true
   },
@@ -85325,6 +85685,18 @@
   },
   {
     "text": "கேமராக்களையும் பதிவுக் கருவிகளையும் நிர்வகித்தல்",
+    "valid": true
+  },
+  {
+    "text": "கேமராக்கள்",
+    "valid": true
+  },
+  {
+    "text": "கேமராவை மாற்று",
+    "valid": true
+  },
+  {
+    "text": "கேமராவைச் சேர்",
     "valid": true
   },
   {
@@ -87560,6 +87932,10 @@
     "valid": true
   },
   {
+    "text": "சேனல் {number}",
+    "valid": true
+  },
+  {
     "text": "சேமி",
     "valid": true
   },
@@ -87689,6 +88065,10 @@
   },
   {
     "text": "சேமித்த பிறகு மூலத்தில் சேர்க்கப்பட்டவர்கள்: {names}",
+    "valid": true
+  },
+  {
+    "text": "சேமித்த முகவரியும் உள்நுழைவு விவரமும் ஒருபோதும் காட்டப்படாது. மாற்ற மட்டும் புதியவற்றை உள்ளிடுங்கள்.",
     "valid": true
   },
   {
@@ -91008,6 +91388,10 @@
     "valid": true
   },
   {
+    "text": "நடைபாதை அல்லது படிக்கட்டு",
+    "valid": true
+  },
+  {
     "text": "நடைபெறுகிறது",
     "valid": true
   },
@@ -91253,6 +91637,10 @@
   },
   {
     "text": "நான் சேமித்துவிட்டேன்",
+    "valid": true
+  },
+  {
+    "text": "நான் படத்தைச் சரிபார்த்தேன்: அதில் கழிப்பறை, உடை மாற்றும் இடம், நோயாளர் அறை, ஆலோசனை அறை எதுவும் தெரியவில்லை",
     "valid": true
   },
   {
@@ -94408,6 +94796,34 @@
     "valid": true
   },
   {
+    "text": "பதிவுக் கருவி சேர்க்கப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "பதிவுக் கருவிகள்",
+    "valid": true
+  },
+  {
+    "text": "பதிவுக் கருவியின் கடவுச்சொல்",
+    "valid": true
+  },
+  {
+    "text": "பதிவுக் கருவியின் பயனர் பெயர்",
+    "valid": true
+  },
+  {
+    "text": "பதிவுக் கருவியில் சேனல்",
+    "valid": true
+  },
+  {
+    "text": "பதிவுக் கருவியை மாற்று",
+    "valid": true
+  },
+  {
+    "text": "பதிவுக் கருவியைச் சேர்",
+    "valid": true
+  },
+  {
     "text": "பதிவுக்கு ஒப்புதல் அளிக்கப்பட்டது.",
     "valid": true
   },
@@ -95309,6 +95725,10 @@
   },
   {
     "text": "பள்ளி நிலை",
+    "valid": true
+  },
+  {
+    "text": "பள்ளி நெட்வொர்க்கில் முகவரி",
     "valid": true
   },
   {
@@ -96968,6 +97388,10 @@
     "valid": true
   },
   {
+    "text": "பேருந்து அல்லது வேறு வாகனம்",
+    "valid": true
+  },
+  {
     "text": "பேருந்து இருப்பிடத்தைப் பகிர்",
     "valid": true
   },
@@ -97357,6 +97781,10 @@
   },
   {
     "text": "போர்டல் இணைப்பு",
+    "valid": true
+  },
+  {
+    "text": "போர்ட்",
     "valid": true
   },
   {
@@ -98588,6 +99016,10 @@
     "valid": true
   },
   {
+    "text": "மாற்றம் சேமிக்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "மாற்றித் தேர்ந்தெடுக்கப்பட்டது",
     "valid": true
   },
@@ -98964,7 +99396,23 @@
     "valid": true
   },
   {
+    "text": "முகவரியும் உள்நுழைவு விவரமும் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "முகவரியும் உள்நுழைவு விவரமும் சேமிக்கப்பட்டுள்ளன",
+    "valid": true
+  },
+  {
+    "text": "முகவரியும் உள்நுழைவு விவரமும் பதிவுக் கருவியின் அமைப்புகளில் உள்ளன. பார்க்க மட்டும் முடியும் கணக்கைப் பயன்படுத்துங்கள்.",
+    "valid": true
+  },
+  {
     "text": "முகவரியை மாற்று",
+    "valid": true
+  },
+  {
+    "text": "முகவரியையும் உள்நுழைவு விவரத்தையும் மாற்று",
     "valid": true
   },
   {
@@ -100020,6 +100468,10 @@
     "valid": true
   },
   {
+    "text": "முற்றம், மைதானம் அல்லது வாகன நிறுத்துமிடம்",
+    "valid": true
+  },
+  {
     "text": "முழு அகலம்",
     "valid": true
   },
@@ -100693,6 +101145,10 @@
   },
   {
     "text": "வகுப்பறை",
+    "valid": true
+  },
+  {
+    "text": "வகுப்பறை அல்லது ஆய்வகம்",
     "valid": true
   },
   {
@@ -102505,6 +102961,10 @@
   },
   {
     "text": "வாயில் அனுமதிச் சீட்டு மாற்றப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "வாயில் அல்லது நுழைவாயில்",
     "valid": true
   },
   {

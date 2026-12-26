@@ -46,5 +46,7 @@ def test_a_waiting_device_key_stays_and_a_refused_change_moves() -> None:
         assert export.apply("edge_sync_conflicts", held)["held_write"] == "content"
         key = {"id": "ioc-1", "private_key": asyncio.run(seal("m80.device.key"))}
         assert export.apply("iot_device_identities", key) == {"id": "ioc-1", "private_key": None}
+        recorder = {"id": "crc-1", "access": asyncio.run(seal("m92.recorder.access"))}
+        assert export.apply("camera_recorders", recorder) == {"id": "crc-1", "access": None}
     finally:
         export.close()

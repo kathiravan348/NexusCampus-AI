@@ -37,8 +37,9 @@ TENANTS_TABLE = "tenants"
 #: and cached API responses.
 #: Credentials and caches do not move between installs; people sign in again and SCIM tokens are issued anew there.
 NOT_EXPORTED = ("edge_passes", "idempotency_keys", "scim_tokens", "sessions")
-#: Left empty in an export: a device key nobody has fetched yet. The new install makes a new one.
-NOT_EXPORTED_COLUMNS = (("iot_device_identities", "private_key"),)
+#: Left empty in an export: a device key nobody has fetched yet, and how to reach a recorder. The new install makes a
+#: new key; the school enters the address and sign-in of its recorder again.
+NOT_EXPORTED_COLUMNS = (("iot_device_identities", "private_key"), ("camera_recorders", "access"))
 _OAEP = padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None)
 
 

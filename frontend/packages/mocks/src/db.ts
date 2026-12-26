@@ -558,6 +558,8 @@ function createDb() {
     edgeEnrolments: clone(F.EDGE_ENROLMENTS),
     edgeConflicts: clone(F.EDGE_CONFLICTS),
     iotDevices: clone(F.IOT_DEVICES),
+    cameraRecorders: clone(F.CAMERA_RECORDERS),
+    cameras: clone(F.CAMERAS),
     iotIdentities: clone(F.IOT_IDENTITIES),
     iotReadings: clone(F.IOT_READINGS),
     iotAccessEvents: clone(F.IOT_EVENTS),

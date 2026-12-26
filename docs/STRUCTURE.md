@@ -218,3 +218,5 @@ NEX-860 — m28/module_figures.py holds the dashboards of the modules (D343); mo
 NEX-864 — m28/numbers.py holds the figures a person chose for their own home (choices = open figures of the homes and dashboards), models.py its table (0200) and weekly.py the Monday summary, run by workers/periodic.py; m07/notices.py `tell` is the way for background work to send a fixed text. Mocks: my-numbers.ts. Campus app/MyNumbers.tsx (home) and ChooseNumbers.tsx (dialog).
 
 NEX-884 — m17/leave.py holds learner leave (ask, withdraw, decide, hint for the roll call; migration 0201). Mocks: m17Leave.ts, with the family rules in m17Family.ts. Campus: m17/LeaveDecisions.tsx (staff, attendance page), m17/LeaveList.tsx (shared) and m25/ChildLeave.tsx (family and learner home).
+
+NEX-866 — m92/ holds recorders and cameras (migration 0203). Contracts: cameras.ts. Mocks: m92.ts, fixtures/cameras.ts, stage10-access.ts. Campus: modules/m92 (CamerasPage.tsx, RecorderForms.tsx, CameraForms.tsx).

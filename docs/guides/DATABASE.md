@@ -134,3 +134,4 @@ Migrations: product `0155_first_calendar`, Nexus Control `c0022_public_trust`.
 | M79 | Edge node (campus servers) | [m79.md](database/enterprise/m79.md) |
 | M80 | Smart campus and devices | [m80.md](database/enterprise/m80.md) |
 | M81 | Sustainability | [m81.md](database/enterprise/m81.md) |
+| M92 | Cameras | [m92.md](database/enterprise/m92.md) |

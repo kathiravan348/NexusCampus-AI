@@ -80,6 +80,7 @@ import {
   Server,
   Radio,
   Leaf,
+  Cctv,
   type LucideIcon,
 } from "lucide-react";
 import type { ComponentType } from "react";
@@ -994,6 +995,17 @@ export const MODULES: readonly ModuleEntry[] = [
     alsoPermissions: ["m80.devices.manage", "m80.access.read", "m80.energy.decide"],
     offlineLevel: "L0",
     load: () => import("../modules/m80/SmartCampusPage"),
+  },
+  {
+    moduleId: "M92",
+    path: "cameras",
+    navKey: "m92.nav.title",
+    summaryKey: "m92.nav.summary",
+    icon: Cctv,
+    permission: "m92.cameras.read",
+    alsoPermissions: ["m92.cameras.manage"],
+    offlineLevel: "L0",
+    load: () => import("../modules/m92/CamerasPage"),
   },
   {
     moduleId: "M81",

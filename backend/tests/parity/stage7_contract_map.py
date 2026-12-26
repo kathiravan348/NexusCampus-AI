@@ -14,8 +14,12 @@ from nexus.modules.m79 import schemas as m79
 from nexus.modules.m80 import schemas as m80
 from nexus.modules.m81 import schemas as m81
 from nexus.modules.m82 import schemas as m82
+from nexus.modules.m92 import schemas as m92
 
 STAGE7_MODELS: dict[str, type[BaseModel]] = {
+    "CameraRecorder": m92.RecorderOut,
+    "Camera": m92.CameraOut,
+    "CameraPlaces": m92.PlacesOut,
     "GroupKpiValue": m73.KpiValueOut,
     "SharedCatalogueItem": m73.CatalogueItemOut,
     "CatalogueAdoption": m73.AdoptionOut,
