@@ -49,6 +49,17 @@ export function formatDateTime(
   }).format(toDate(value));
 }
 
+/** Formats the clock time of a UTC timestamp in the institution's time zone, for lists of one day. */
+export function formatTime(
+  value: string | Date,
+  options: { locale: string; timeZone: string },
+): string {
+  return new Intl.DateTimeFormat(options.locale, {
+    timeStyle: "short",
+    timeZone: options.timeZone,
+  }).format(toDate(value));
+}
+
 export function formatNumber(
   value: number,
   locale: string,

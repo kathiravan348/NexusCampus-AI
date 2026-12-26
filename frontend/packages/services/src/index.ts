@@ -76,6 +76,7 @@ export {
   type SignedUploadOptions,
 } from "./upload";
 export * from "./modules/arrival-check";
+export * from "./modules/bus-map";
 export * from "./modules/position-sources";
 export * from "./modules/reader-trial";
 export * from "./modules/reader-duties";

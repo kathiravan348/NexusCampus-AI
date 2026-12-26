@@ -16,8 +16,8 @@ const issue = (ctx: z.RefinementCtx, path: string, message: string) =>
   ctx.addIssue({ code: "custom", path: [path], message });
 const isUnique = (values: readonly unknown[]) => new Set(values).size === values.length;
 
-const LatitudeSchema = z.number().min(-90).max(90);
-const LongitudeSchema = z.number().min(-180).max(180);
+export const LatitudeSchema = z.number().min(-90).max(90);
+export const LongitudeSchema = z.number().min(-180).max(180);
 const ClockTimeSchema = z
   .string()
   .regex(/^([01]\d|2[0-3]):[0-5]\d$/, { message: "Must be HH:MM (24-hour)" });

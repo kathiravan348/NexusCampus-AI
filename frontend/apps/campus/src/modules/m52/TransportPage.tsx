@@ -11,6 +11,7 @@ import { LearnerNamesProvider } from "../m61/usePatientName";
 import { AssignmentsTab, StopAssignmentsList } from "./AssignmentsTab";
 import { FamilyMessages } from "./FamilyMessages";
 import { LeaderRoster } from "./LeaderRoster";
+import { LiveMap } from "./LiveMap";
 import { DispatchInbox } from "./CrewChecklist";
 import { BusRoster } from "./BusRoster";
 import { PhoneSharing } from "./PhoneSharing";
@@ -61,6 +62,7 @@ export function TransportPage() {
       label: t("m52.tab.trips"),
       content: <TripsTab />,
     },
+    { value: "live", label: t("m52.live.title"), content: <LiveMap /> },
   ];
   if (leader)
     items.push({ value: "leader", label: t("m52.leader.title"), content: <LeaderRoster /> });

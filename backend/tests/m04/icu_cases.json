@@ -844,6 +844,10 @@
     "valid": true
   },
   {
+    "text": "A bus appears here when its trip starts and leaves when the trip ends.",
+    "valid": true
+  },
+  {
     "text": "A bus place for everyone",
     "valid": true
   },
@@ -1909,6 +1913,10 @@
   },
   {
     "text": "Ability enhancement",
+    "valid": true
+  },
+  {
+    "text": "About {minutes} minutes late. You can tell families from the trip in Trips.",
     "valid": true
   },
   {
@@ -5236,6 +5244,10 @@
     "valid": true
   },
   {
+    "text": "Buses on a trip now. Expected times are estimates from the timetable and the bus's position. This page updates by itself.",
+    "valid": true
+  },
+  {
     "text": "Buyer",
     "valid": true
   },
@@ -7208,6 +7220,10 @@
     "valid": true
   },
   {
+    "text": "Close the replay",
+    "valid": true
+  },
+  {
     "text": "Close this doubt? No more answers can be added.",
     "valid": true
   },
@@ -7825,6 +7841,10 @@
   },
   {
     "text": "Connect to the internet to compare totals.",
+    "valid": true
+  },
+  {
+    "text": "Connect to the internet to see where the bus is.",
     "valid": true
   },
   {
@@ -12248,6 +12268,10 @@
     "valid": true
   },
   {
+    "text": "Expected {time}",
+    "valid": true
+  },
+  {
     "text": "Expected: {expected} · Confirmed: {confirmed} · Missing: {missing}",
     "valid": true
   },
@@ -15480,6 +15504,10 @@
     "valid": true
   },
   {
+    "text": "Last position: {time}",
+    "valid": true
+  },
+  {
     "text": "Last seen",
     "valid": true
   },
@@ -16120,6 +16148,10 @@
     "valid": true
   },
   {
+    "text": "Live map",
+    "valid": true
+  },
+  {
     "text": "Live now",
     "valid": true
   },
@@ -16753,6 +16785,10 @@
   },
   {
     "text": "Manual",
+    "valid": true
+  },
+  {
+    "text": "Map of the recorded trip",
     "valid": true
   },
   {
@@ -17668,6 +17704,10 @@
     "valid": true
   },
   {
+    "text": "Move through the trip",
+    "valid": true
+  },
+  {
     "text": "Move to {stage}",
     "valid": true
   },
@@ -18572,6 +18612,10 @@
     "valid": true
   },
   {
+    "text": "No bus is on a trip now",
+    "valid": true
+  },
+  {
     "text": "No campaigns match the selected status.",
     "valid": true
   },
@@ -19468,6 +19512,14 @@
     "valid": true
   },
   {
+    "text": "No position is arriving. Call the driver and check the tracker or phone.",
+    "valid": true
+  },
+  {
+    "text": "No position received on this trip yet.",
+    "valid": true
+  },
+  {
     "text": "No positions recorded",
     "valid": true
   },
@@ -19717,6 +19769,10 @@
   },
   {
     "text": "No show",
+    "valid": true
+  },
+  {
+    "text": "No signal",
     "valid": true
   },
   {
@@ -20705,6 +20761,10 @@
   },
   {
     "text": "On the waitlist",
+    "valid": true
+  },
+  {
+    "text": "On time",
     "valid": true
   },
   {
@@ -22488,6 +22548,10 @@
     "valid": true
   },
   {
+    "text": "Planned {time}",
+    "valid": true
+  },
+  {
     "text": "Planning",
     "valid": true
   },
@@ -22513,6 +22577,10 @@
   },
   {
     "text": "Platform default",
+    "valid": true
+  },
+  {
+    "text": "Play",
     "valid": true
   },
   {
@@ -24793,6 +24861,10 @@
   },
   {
     "text": "Replaces the published card",
+    "valid": true
+  },
+  {
+    "text": "Replay this trip",
     "valid": true
   },
   {
@@ -27692,6 +27764,10 @@
     "valid": true
   },
   {
+    "text": "Show the stops of {plate}",
+    "valid": true
+  },
+  {
     "text": "Show to family",
     "valid": true
   },
@@ -29941,6 +30017,10 @@
   },
   {
     "text": "The last day is before the first day.",
+    "valid": true
+  },
+  {
+    "text": "The latest positions could not be loaded. You see the last known ones.",
     "valid": true
   },
   {
@@ -35036,6 +35116,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# bus needs attention} other {# buses need attention}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# change is} other {# changes are}} still waiting to sync. Connect and sync before signing out.",
     "valid": true
   },
@@ -35468,6 +35552,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# बस पर ध्यान देना है} other {# बसों पर ध्यान देना है}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# बाकी} other {# बाकी}}",
     "valid": true
   },
@@ -35777,6 +35865,10 @@
   },
   {
     "text": "{count, plural, one {# புள்ளி} other {# புள்ளிகள்}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# பேருந்தைக் கவனிக்க வேண்டும்} other {# பேருந்துகளைக் கவனிக்க வேண்டும்}}",
     "valid": true
   },
   {
@@ -38168,6 +38260,14 @@
     "valid": true
   },
   {
+    "text": "{plate} के स्टॉप दिखाएँ",
+    "valid": true
+  },
+  {
+    "text": "{plate} பேருந்தின் நிறுத்தங்களைக் காட்டு",
+    "valid": true
+  },
+  {
     "text": "{point} पर लापता · गिनती: {staff}",
     "valid": true
   },
@@ -39908,6 +40008,10 @@
     "valid": true
   },
   {
+    "text": "अनुमानित {time}",
+    "valid": true
+  },
+  {
     "text": "अनुमानित अपव्यय: {count, plural, one {# हिस्सा} other {# हिस्से}}",
     "valid": true
   },
@@ -40872,6 +40976,10 @@
     "valid": true
   },
   {
+    "text": "अभी कोई बस यात्रा पर नहीं है",
+    "valid": true
+  },
+  {
     "text": "अभी कोई बही खाता नहीं है।",
     "valid": true
   },
@@ -41161,6 +41269,10 @@
   },
   {
     "text": "अभी यहाँ कुछ नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी यात्रा पर चल रही बसें। अनुमानित समय समय-सारणी और बस की स्थिति से निकाले जाते हैं। यह पृष्ठ अपने आप अपडेट होता है।",
     "valid": true
   },
   {
@@ -43801,6 +43913,10 @@
   },
   {
     "text": "इस यात्रा पर जाने वाले कर्मचारियों को चुनें। ड्यूटी समाप्त करने के लिए दोनों चयन हटाएँ।",
+    "valid": true
+  },
+  {
+    "text": "इस यात्रा में अभी तक कोई स्थिति नहीं मिली।",
     "valid": true
   },
   {
@@ -48520,6 +48636,10 @@
     "valid": true
   },
   {
+    "text": "कोई स्थिति नहीं आ रही है। चालक को फ़ोन करें और ट्रैकर या फ़ोन जाँचें।",
+    "valid": true
+  },
+  {
     "text": "कोई हस्ताक्षर कुंजी नहीं।",
     "valid": true
   },
@@ -49961,6 +50081,10 @@
   },
   {
     "text": "चलते कोर्स, सत्र पैक, बुकिंग और विद्यार्थी प्रगति।",
+    "valid": true
+  },
+  {
+    "text": "चलाएँ",
     "valid": true
   },
   {
@@ -52352,6 +52476,10 @@
     "valid": true
   },
   {
+    "text": "दर्ज की गई यात्रा का मानचित्र",
+    "valid": true
+  },
+  {
     "text": "दर्ज की गई रसीदें यहाँ दिखाई देंगी।",
     "valid": true
   },
@@ -53132,6 +53260,10 @@
     "valid": true
   },
   {
+    "text": "नई स्थितियाँ लोड नहीं हो सकीं। आप पिछली ज्ञात स्थितियाँ देख रहे हैं।",
+    "valid": true
+  },
+  {
     "text": "नई स्थितियों पर लागू। अंतिम तिथि न रखने के लिए खाली छोड़ें।",
     "valid": true
   },
@@ -53496,6 +53628,10 @@
     "valid": true
   },
   {
+    "text": "निकल चुकी",
+    "valid": true
+  },
+  {
     "text": "निकाय, बैठक का शीर्षक और कार्यसूची दर्ज करें। समाप्ति का समय शुरुआत के बाद और 12 घंटे के भीतर होना चाहिए।",
     "valid": true
   },
@@ -53809,6 +53945,10 @@
   },
   {
     "text": "निर्धारित",
+    "valid": true
+  },
+  {
+    "text": "निर्धारित {time}",
     "valid": true
   },
   {
@@ -55513,6 +55653,10 @@
   },
   {
     "text": "पिछली रिपोर्ट",
+    "valid": true
+  },
+  {
+    "text": "पिछली स्थिति: {time}",
     "valid": true
   },
   {
@@ -58509,6 +58653,10 @@
   },
   {
     "text": "बस कर्मचारी ने सूचना स्वीकार की",
+    "valid": true
+  },
+  {
+    "text": "बस कहाँ है यह देखने के लिए इंटरनेट से जुड़ें।",
     "valid": true
   },
   {
@@ -61648,6 +61796,10 @@
     "valid": true
   },
   {
+    "text": "यह यात्रा दोबारा देखें",
+    "valid": true
+  },
+  {
     "text": "यह योजना AI ने बनाई है। क्या इसे शिक्षार्थी के साथ साझा करें?",
     "valid": true
   },
@@ -62092,6 +62244,10 @@
     "valid": true
   },
   {
+    "text": "यात्रा में आगे-पीछे जाएँ",
+    "valid": true
+  },
+  {
     "text": "यात्रा में लौटे",
     "valid": true
   },
@@ -62125,6 +62281,10 @@
   },
   {
     "text": "यात्रा शुरू हुई",
+    "valid": true
+  },
+  {
+    "text": "यात्रा शुरू होने पर बस यहाँ दिखती है और यात्रा समाप्त होने पर हट जाती है।",
     "valid": true
   },
   {
@@ -62952,6 +63112,10 @@
     "valid": true
   },
   {
+    "text": "रीप्ले बंद करें",
+    "valid": true
+  },
+  {
     "text": "रीम",
     "valid": true
   },
@@ -63200,6 +63364,10 @@
     "valid": true
   },
   {
+    "text": "लगभग {minutes} मिनट देर से। आप यात्राएँ टैब में इस यात्रा से परिवारों को बता सकते हैं।",
+    "valid": true
+  },
+  {
     "text": "लगभग {value} kWh की बचत हो सकती है",
     "valid": true
   },
@@ -63249,6 +63417,10 @@
   },
   {
     "text": "लाइव पूर्वावलोकन",
+    "valid": true
+  },
+  {
+    "text": "लाइव मानचित्र",
     "valid": true
   },
   {
@@ -67076,6 +67248,10 @@
     "valid": true
   },
   {
+    "text": "समय पर",
+    "valid": true
+  },
+  {
     "text": "समय बदलें",
     "valid": true
   },
@@ -68369,6 +68545,10 @@
   },
   {
     "text": "सिंगल साइन-ऑन सेटिंग सहेजी गईं।",
+    "valid": true
+  },
+  {
+    "text": "सिग्नल नहीं",
     "valid": true
   },
   {
@@ -73304,6 +73484,10 @@
     "valid": true
   },
   {
+    "text": "இடத் தகவல் வரவில்லை. ஓட்டுநரை அழைத்து, டிராக்கர் அல்லது தொலைபேசியைச் சரிபார்க்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இடத்தின் பெயரை எழுதவும்; நபரின் பெயர் வேண்டாம்.",
     "valid": true
   },
@@ -75752,11 +75936,19 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பயணத்தில் இதுவரை இடத் தகவல் வரவில்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பயணத்தில் என்ன மாறியது",
     "valid": true
   },
   {
     "text": "இந்தப் பயணத்தில் வரும் பணியாளர்களைத் தேர்ந்தெடுக்கவும். பணியை முடிக்க இரு தேர்வுகளையும் நீக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பயணத்தை மீண்டும் பார்",
     "valid": true
   },
   {
@@ -76548,11 +76740,19 @@
     "valid": true
   },
   {
+    "text": "இப்போது எந்தப் பேருந்தும் பயணத்தில் இல்லை",
+    "valid": true
+  },
+  {
     "text": "இப்போது ஒத்திசை",
     "valid": true
   },
   {
     "text": "இப்போது நேரலையில்",
+    "valid": true
+  },
+  {
+    "text": "இப்போது பயணத்தில் உள்ள பேருந்துகள். எதிர்பார்க்கும் நேரங்கள் கால அட்டவணை மற்றும் பேருந்தின் இடத்தை வைத்துக் கணிக்கப்படுகின்றன. இந்தப் பக்கம் தானாகப் புதுப்பிக்கப்படும்.",
     "valid": true
   },
   {
@@ -78780,6 +78980,10 @@
     "valid": true
   },
   {
+    "text": "எதிர்பார்க்கும் நேரம் {time}",
+    "valid": true
+  },
+  {
     "text": "எதிர்பார்க்கும் பார்வையாளர்கள், வாயில் பதிவு மற்றும் வாயில் கட்டுப்பாடுகளைப் பார்க்கவும்.",
     "valid": true
   },
@@ -80460,6 +80664,10 @@
     "valid": true
   },
   {
+    "text": "கடந்துவிட்டது",
+    "valid": true
+  },
+  {
     "text": "கடன் பெறுபவரைத் தேர்வுசெய்க",
     "valid": true
   },
@@ -80549,6 +80757,10 @@
   },
   {
     "text": "கடைசி 4 எழுத்துகள்",
+    "valid": true
+  },
+  {
+    "text": "கடைசி இடத் தகவல்: {time}",
     "valid": true
   },
   {
@@ -84260,6 +84472,10 @@
     "valid": true
   },
   {
+    "text": "சரியான நேரத்தில்",
+    "valid": true
+  },
+  {
     "text": "சரியான நேரத்தை உள்ளிடவும்",
     "valid": true
   },
@@ -84632,6 +84848,10 @@
     "valid": true
   },
   {
+    "text": "சிக்னல் இல்லை",
+    "valid": true
+  },
+  {
     "text": "சிதைவைக் காட்டும் தணிக்கைப் பதிவு, ஒப்புதல் பதிவுகள், தரவுக் கோரிக்கைகள் மற்றும் பொருந்தும் தனியுரிமை விதிகளைப் பார்க்கவும்.",
     "valid": true
   },
@@ -84773,6 +84993,10 @@
   },
   {
     "text": "சுகாதாரப் புலங்கள்",
+    "valid": true
+  },
+  {
+    "text": "சுமார் {minutes} நிமிடங்கள் தாமதம். பயணங்கள் தாவலில் உள்ள இந்தப் பயணத்திலிருந்து குடும்பங்களுக்குத் தெரிவிக்கலாம்.",
     "valid": true
   },
   {
@@ -87109,6 +87333,10 @@
   },
   {
     "text": "திட்டமிட்ட நேரம் (விருப்பம்)",
+    "valid": true
+  },
+  {
+    "text": "திட்டமிட்ட நேரம் {time}",
     "valid": true
   },
   {
@@ -90640,6 +90868,10 @@
     "valid": true
   },
   {
+    "text": "நேரடி வரைபடம்",
+    "valid": true
+  },
+  {
     "text": "நேரடிச் சரிபார்ப்பு கிடைக்கவில்லை. உறுதிப்படுத்தும் வரை யாரையும் ஒப்படைக்க வேண்டாம்.",
     "valid": true
   },
@@ -92020,6 +92252,10 @@
     "valid": true
   },
   {
+    "text": "பதிவான பயணத்தின் வரைபடம்",
+    "valid": true
+  },
+  {
     "text": "பதிவானது",
     "valid": true
   },
@@ -92456,6 +92692,10 @@
     "valid": true
   },
   {
+    "text": "பயணத்தில் முன்னும் பின்னும் நகர்த்து",
+    "valid": true
+  },
+  {
     "text": "பயணத்தை உறுதிசெய்",
     "valid": true
   },
@@ -92525,6 +92765,10 @@
   },
   {
     "text": "பயணம் தொடங்கியது",
+    "valid": true
+  },
+  {
+    "text": "பயணம் தொடங்கும்போது பேருந்து இங்கே தோன்றும்; பயணம் முடிந்ததும் நீங்கும்.",
     "valid": true
   },
   {
@@ -94060,6 +94304,10 @@
     "valid": true
   },
   {
+    "text": "புதிய இடங்களை ஏற்ற முடியவில்லை. கடைசியாகத் தெரிந்த இடங்கள் காட்டப்படுகின்றன.",
+    "valid": true
+  },
+  {
     "text": "புதிய இரகசியக் குறியீடு",
     "valid": true
   },
@@ -94749,6 +94997,10 @@
   },
   {
     "text": "பேருந்து ஊழியர் அறிவிப்பை ஏற்றார்",
+    "valid": true
+  },
+  {
+    "text": "பேருந்து எங்கே உள்ளது என்பதைப் பார்க்க இணையத்துடன் இணையவும்.",
     "valid": true
   },
   {
@@ -95729,6 +95981,10 @@
   },
   {
     "text": "மறுத்துவிடு",
+    "valid": true
+  },
+  {
+    "text": "மறுபார்வையை மூடு",
     "valid": true
   },
   {

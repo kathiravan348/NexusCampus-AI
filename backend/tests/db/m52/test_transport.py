@@ -106,7 +106,8 @@ def test_guardian_scope(client: TestClient, kc: FakeKeycloak, transport_db: Engi
         )
     try:
         assert client.get(API + "stop-assignments").json()["total"] == 1
-        assert client.get(API + "transport-trips/trip-ten-nb/positions").json()["total"] == 1
+        # Assigned, but the trip has not started: the running trip is covered in test_bus_map.py.
+        assert client.get(API + "transport-trips/trip-ten-nb/positions").status_code == 404
         assert client.get(API + "transport-trips/trip-other/positions").status_code == 404
         assert client.get(API + "transport-trips/trip-ten-rv/positions").status_code == 404
         with transport_db.begin() as conn:

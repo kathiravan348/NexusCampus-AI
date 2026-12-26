@@ -57,7 +57,7 @@ function sourceMeta(kind: LinkedTripOccasionKind): { module: "M64" | "M65" | "M2
   return { module: "M21", perm: M21_READ };
 }
 
-function localToUtcIso(dateStr: string, hhmm: string, timeZone: string): string {
+export function localToUtcIso(dateStr: string, hhmm: string, timeZone: string): string {
   const [y, m, d] = dateStr.split("-").map(Number);
   const [hh, mm] = hhmm.split(":").map(Number);
   const guess = Date.UTC(y!, m! - 1, d!, hh!, mm!, 0);

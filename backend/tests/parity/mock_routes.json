@@ -1232,6 +1232,11 @@
   {
     "module": "M52",
     "method": "GET",
+    "path": "/bus-map"
+  },
+  {
+    "module": "M52",
+    "method": "GET",
     "path": "/bus-messages"
   },
   {

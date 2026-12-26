@@ -16,6 +16,7 @@ from nexus.modules.m52 import (
     duties,
     family,
     leaders,
+    live_map,
     pickup,
     position_retention,
     position_sources,
@@ -114,7 +115,11 @@ async def trips(
 
 @router.get("/transport-trips/{trip_id}/positions")
 async def positions(auth: Read, page: Paging, trip_id: str) -> Page[VehiclePositionOut]:
-    await service.require_trip(auth, trip_id)
+    if service.crew(auth):
+        await service.require_trip(auth, trip_id)
+    elif trip_id not in await live_map.own_stops(auth):
+        # Families see their own child's bus, and only while its trip runs (M52-003).
+        raise not_found()
     stmt = (
         select(VehiclePosition)
         .where(VehiclePosition.trip_id == trip_id, position_retention.visible())
@@ -246,6 +251,13 @@ async def clearance_status(
     if not trip:
         raise not_found()
     return await clearance.check(auth, trip, datetime.now(UTC))
+
+
+@router.get("/bus-map")
+async def bus_map(
+    auth: Annotated[Authorized, Depends(require(service.READ, "M52", people_only=True), scope="function")], page: Paging
+) -> Page[live_map.LiveBus]:
+    return await live_map.buses(auth, page)
 
 
 @router.get("/bus-messages")

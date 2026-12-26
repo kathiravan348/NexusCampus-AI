@@ -231,18 +231,19 @@ describe("M52 read handlers", () => {
     ]);
     expect(await readIds(guardian("/boarding-scans"), ScanPage)).toEqual([BOARDING_SCAN.rvBoarded]);
     expect(await readIds(guardian("/delay-alerts"), AlertPage)).toEqual([DELAY_ALERT.rvTraffic]);
-    expect(await read(guardian(positions(TRIP.rv)), PositionPage)).toHaveLength(3);
     await expectError(guardian(positions(otherTrip.id)), 404, "not_found");
     const assigned = mockDb.stopAssignments.find((row) => row.id === STOP_ASSIGNMENT.first.rv)!;
     assigned.routeId = otherTrip.routeId;
     assigned.stopId = ROUTE_STOP.outboundFirst.rv;
     assigned.validFrom = assigned.validTo = "2027-06-03";
     vi.useFakeTimers({ toFake: ["Date"] });
-    const path = positions(otherTrip.id);
+    const alerts = () => readIds(guardian(`/delay-alerts?tripId=${otherTrip.id}`), AlertPage);
+    vi.setSystemTime(new Date("2027-06-01T12:00:00Z"));
+    expect(await alerts()).toEqual([]);
     vi.setSystemTime(new Date("2027-06-02T23:00:00Z"));
-    expect(await read(guardian(path), PositionPage)).toEqual([]);
+    expect(await alerts()).toEqual(["m52dl-rv-other"]);
     vi.setSystemTime(new Date("2027-06-03T23:00:00Z"));
-    await expectError(guardian(path), 404, "not_found");
+    expect(await alerts()).toEqual([]);
   });
 
   it("allows a custom boarding role to see all tenant scans", async () => {
