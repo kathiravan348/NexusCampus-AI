@@ -39,11 +39,11 @@ export function formatDate(value: string | Date, options: DateOptions): string {
 /** Formats a UTC timestamp (ISO-8601 with `Z`) as date and time in the institution's time zone. */
 export function formatDateTime(
   value: string | Date,
-  options: Omit<DateOptions, "dateStyle"> & { timeZone: string },
+  options: Omit<DateOptions, "dateStyle"> & { timeZone: string; seconds?: boolean },
 ): string {
   return new Intl.DateTimeFormat(options.locale, {
     dateStyle: "medium",
-    timeStyle: "short",
+    timeStyle: options.seconds ? "medium" : "short",
     timeZone: options.timeZone,
     calendar: options.calendar ?? "gregory",
   }).format(toDate(value));

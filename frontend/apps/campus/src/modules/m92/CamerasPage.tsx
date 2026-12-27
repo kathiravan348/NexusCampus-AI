@@ -10,12 +10,14 @@ import {
 } from "@nexus/services";
 import { Badge, EmptyState, Tabs } from "@nexus/ui-core";
 import { useState } from "react";
+import { useSearchParams } from "react-router";
 import { useRuntime } from "../../app/TenantRuntime";
 import { Forbidden } from "../../pages/Forbidden";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { card, MoreRows, useFormats } from "../m80/shared";
 import { AddCamera, ChangeCamera, PLACE_KEY } from "./CameraForms";
 import { PROBLEM_KEY, Problems, RecorderHealth } from "./Health";
+import { Incidents } from "./Incidents";
 import { AddRecorder, ChangeRecorder } from "./RecorderForms";
 import { Viewers } from "./Viewers";
 import { Viewings } from "./Viewings";
@@ -29,7 +31,8 @@ export function CamerasPage() {
   const me = useMe();
   const { locale } = useRuntime();
   const { scope } = useServices();
-  const [tab, setTab] = useState("cameras");
+  const [params] = useSearchParams();
+  const [tab, setTab] = useState(params.get("part") ?? "cameras");
   if (!me.data) return <TimeQueryState query={me} />;
   const { permissions } = me.data;
   const manage = permissions.includes("m92.cameras.manage");
@@ -42,6 +45,10 @@ export function CamerasPage() {
             content: <Recorders manage={manage} />,
           },
         ]
+      : []),
+    ...(permissions.includes("m92.cameras.read") &&
+    (permissions.includes("m60.visitor.read") || permissions.includes("m85.emergency.manage"))
+      ? [{ value: "incidents", label: t("m92.incident.title"), content: <Incidents /> }]
       : []),
     ...(permissions.includes("m92.viewers.manage")
       ? [{ value: "viewers", label: t("m92.viewer.title"), content: <Viewers /> }]

@@ -75,6 +75,7 @@ class VisitorPass(Base):
         ),
         _CK("(status = 'denied') = (denied_reason IS NOT NULL)", name="denied_reason_iff"),
         _CK("denied_reason IS NULL OR m87_valid_ciphertext(denied_reason)", name="denied_reason_sealed"),
+        _CK("denied_at IS NULL OR status = 'denied'", name="denied_at"),
         _CK("updated_at >= created_at", name="updated_at_valid"),
     )
 
@@ -97,6 +98,8 @@ class VisitorPass(Base):
     checked_in_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
     checked_out_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
     denied_reason: Mapped[str | None] = mapped_column(sa.Text())
+    #: Empty for a refusal before revision 0207 whose photo was removed later: `updated_at` moved then (D351).
+    denied_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
     created_by_staff_profile_id: Mapped[str] = mapped_column(sa.String(ID_LENGTH))
     created_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True), server_default=sa.text("now()"))
     updated_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True), server_default=sa.text("now()"))

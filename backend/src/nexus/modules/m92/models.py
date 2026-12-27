@@ -222,3 +222,28 @@ class CameraViewing(Row, Base):
     seen_at: Mapped[datetime | None] = mapped_column(_at)
     ended_at: Mapped[datetime | None] = mapped_column(_at)
     end_reason: Mapped[str | None] = mapped_column(sa.String(16))
+
+
+class CameraIncidentCheck(Row, Base):
+    """Somebody looked for an incident on the recorder (revision 0207, D351). Append-only. The incident is named, not
+    linked: a refused pass is deleted when its time is over, and this stays."""
+
+    __tablename__ = "camera_incident_checks"
+    __table_args__ = (
+        _ref("institution_id", "institutions"),
+        _ref("campus_id", "campuses"),
+        _ref("camera_id", "cameras"),
+        _ref("staff_profile_id", "role_profiles"),
+        sa.CheckConstraint("incident_kind IN ('bus_sos', 'gate_refusal')", name="incident_kind"),
+        sa.CheckConstraint("result IN ('found', 'not_found')", name="result"),
+        sa.Index("ix_camera_incident_checks_tenant", "tenant_id", "incident_id", "checked_at"),
+    )
+
+    institution_id: Mapped[str] = mapped_column(sa.String(128))
+    campus_id: Mapped[str] = mapped_column(sa.String(128))
+    incident_kind: Mapped[str] = mapped_column(sa.String(16))
+    incident_id: Mapped[str] = mapped_column(sa.String(128))
+    camera_id: Mapped[str] = mapped_column(sa.String(128))
+    result: Mapped[str] = mapped_column(sa.String(16))
+    staff_profile_id: Mapped[str] = mapped_column(sa.String(128))
+    checked_at: Mapped[datetime] = mapped_column(_at)

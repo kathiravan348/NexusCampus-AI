@@ -13,6 +13,7 @@ import {
 import { ApiRequestError, useMe, useVisitorPasses } from "@nexus/services";
 import { Badge, Button, EmptyState, Modal, Select } from "@nexus/ui-core";
 import { useState, type ReactNode } from "react";
+import { RecorderLink } from "../../app/RecorderLink";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -241,6 +242,7 @@ function PassCard({
       {pass.deniedReason && (
         <p className="text-body-sm">{t("m60.pass.deniedReason", { reason: pass.deniedReason })}</p>
       )}
+      {pass.deniedAt && <RecorderLink />}
       <PassActions pass={pass} onNotice={onNotice} />
       <div className="flex flex-wrap items-center gap-2">
         <PassPhoto pass={pass} onNotice={onNotice} />

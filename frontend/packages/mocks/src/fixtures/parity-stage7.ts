@@ -107,6 +107,54 @@ export const STAGE7_CONTRACTS: readonly (readonly [string, z.ZodType, readonly u
   ["CameraViewer", C.CameraViewerSchema, F.CAMERA_VIEWERS],
   ["CameraViewing", C.CameraViewingSchema, F.CAMERA_VIEWINGS],
   [
+    "CameraIncident",
+    C.CameraIncidentSchema,
+    [
+      {
+        id: "rep-1",
+        kind: "bus_sos",
+        at: "2026-12-16T07:00:00Z",
+        placeName: "River road",
+        vehiclePlate: "AB 12",
+        cameras: [
+          {
+            id: "cam-1",
+            name: "Bus door",
+            channel: 1,
+            active: true,
+            recorderName: "Bus recorder",
+            clock: "changed",
+            clockOffsetSeconds: -95,
+            problems: ["offline"],
+            check: {
+              result: "not_found",
+              checkedByName: "Helen Carter",
+              checkedAt: "2026-12-17T07:00:00Z",
+            },
+          },
+        ],
+      },
+    ],
+  ],
+  [
+    "CameraIncidentCheck",
+    C.CameraIncidentCheckSchema,
+    [
+      {
+        id: "cic-1",
+        tenantId: "ten-1",
+        institutionId: "ins-1",
+        campusId: "cmp-1",
+        incidentKind: "gate_refusal",
+        incidentId: "vp-1",
+        cameraId: "cam-1",
+        result: "found",
+        staffProfileId: "rp-1",
+        checkedAt: "2026-12-17T07:00:00Z",
+      },
+    ],
+  ],
+  [
     "CameraPlaces",
     C.CameraPlacesSchema,
     [

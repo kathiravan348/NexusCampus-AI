@@ -169,6 +169,7 @@ from nexus.modules.m89 import write_router as m89_writes
 from nexus.modules.m90 import router as m90
 from nexus.modules.m90 import write_router as m90_writes
 from nexus.modules.m91 import router as m91
+from nexus.modules.m92 import incidents as m92_incidents
 from nexus.modules.m92 import router as m92
 from nexus.modules.m92 import viewers as m92_viewers
 from nexus.modules.m92 import viewings as m92_viewings
@@ -350,6 +351,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(m92.router)
     app.include_router(m92_viewers.router)
     app.include_router(m92_viewings.router)
+    app.include_router(m92_incidents.router)
     app.include_router(m81.router)
     app.include_router(m81_writes.router)
     app.include_router(m56.router)

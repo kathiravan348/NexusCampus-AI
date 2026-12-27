@@ -34,6 +34,7 @@ const contractor: VisitorPass = {
   checkedInAt: null,
   checkedOutAt: null,
   deniedReason: null,
+  deniedAt: null,
   createdByStaffProfileId: "sp-2",
   createdAt: "2026-12-17T09:00:00Z",
   updatedAt: "2026-12-17T09:00:00Z",
@@ -63,6 +64,7 @@ const deniedDelivery: VisitorPass = {
   purpose: "Parcel",
   status: "denied",
   deniedReason: "No booking and no host on campus",
+  deniedAt: "2026-12-17T09:00:00Z",
 };
 
 const learnerIn: GateLogEntry = {
@@ -122,6 +124,7 @@ describe("VisitorPassSchema", () => {
     ["checked in with a check-out time", { ...guardianVisit, status: "checked_in" }],
     ["denied without reason", { ...deniedDelivery, deniedReason: null }],
     ["a reason when not denied", { ...contractor, deniedReason: "No" }],
+    ["a time of refusal when not denied", { ...contractor, deniedAt: contractor.createdAt }],
     ["a file URL as photo id", { ...guardianVisit, photoFileId: "https://x.test/a.jpg" }],
     ["updatedAt before createdAt", { ...contractor, updatedAt: "2026-12-17T08:59:00Z" }],
   ])("rejects %s", (_label, pass) => {

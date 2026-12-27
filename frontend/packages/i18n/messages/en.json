@@ -46247,6 +46247,102 @@
     "message": "Connection lost",
     "description": "Why a view ended: the connection was lost."
   },
+  "m92.incident.title": {
+    "message": "Incidents",
+    "description": "Title of the part of the camera page that leads from an incident to the recorder."
+  },
+  "m92.incident.intro": {
+    "message": "An SOS from a bus and a visitor refused at the gate, with the camera and the time to look for. NexusCampus shows no recorded video: look on the recorder itself, and check in the picture that it is the right moment.",
+    "description": "Explains the list of incidents and that the person must check the moment themselves."
+  },
+  "m92.incident.soon": {
+    "message": "Recorders overwrite old recordings. Look as soon as you can.",
+    "description": "Reminder that recordings do not last."
+  },
+  "m92.incident.empty": {
+    "message": "No incidents",
+    "description": "Shown when there is no SOS and no refused visitor."
+  },
+  "m92.incident.kind.busSos": {
+    "message": "SOS from a bus",
+    "description": "Kind of incident: the crew of a bus sent an SOS."
+  },
+  "m92.incident.kind.gateRefusal": {
+    "message": "Visitor refused at the gate",
+    "description": "Kind of incident: a visitor was not let in."
+  },
+  "m92.incident.at": {
+    "message": "Happened at {time}",
+    "description": "When the incident happened, by the clock of NexusCampus; {time} is date and time with seconds."
+  },
+  "m92.incident.phoneTime": {
+    "message": "This time comes from the phone of the crew.",
+    "description": "Says where the time of an SOS comes from; the phone may be wrong."
+  },
+  "m92.incident.noCamera": {
+    "message": "No camera is listed for this place.",
+    "description": "Shown when no camera of the list shows the place of the incident."
+  },
+  "m92.incident.lookAt": {
+    "message": "On the recorder, look at {time}.",
+    "description": "The moment on the clock of the recorder; {time} is date and time with seconds."
+  },
+  "m92.incident.around": {
+    "message": "On the recorder, look well before and after {time}.",
+    "description": "Used when the clock of the recorder at that moment is not certain; {time} is the time of NexusCampus."
+  },
+  "m92.incident.clock.ahead": {
+    "message": "Its clock is {minutes} min {seconds} s ahead; that is counted in.",
+    "description": "The difference of the recorder's clock is already part of the time shown above."
+  },
+  "m92.incident.clock.behind": {
+    "message": "Its clock is {minutes} min {seconds} s behind; that is counted in.",
+    "description": "The difference of the recorder's clock is already part of the time shown above."
+  },
+  "m92.incident.clock.changed": {
+    "message": "Its clock was wrong or was corrected since then. Nobody knows how it stood at that moment.",
+    "description": "Warning that the recorder's clock moved after the incident."
+  },
+  "m92.incident.clock.unknown": {
+    "message": "This recorder does not tell its clock. Compare its clock with the right time first.",
+    "description": "Warning that the recorder's clock is not known."
+  },
+  "m92.incident.wrong": {
+    "message": "At that moment: {list}",
+    "description": "What was wrong with the camera when it happened; {list} holds texts such as Camera is offline."
+  },
+  "m92.incident.found": {
+    "message": "Found",
+    "description": "Button: the person found the incident on the recorder."
+  },
+  "m92.incident.notFound": {
+    "message": "Not found",
+    "description": "Button: the person did not find the incident on the recorder."
+  },
+  "m92.incident.foundOn": {
+    "message": "Found on {camera}",
+    "description": "Name of the button for screen readers; {camera} is the name of the camera."
+  },
+  "m92.incident.notFoundOn": {
+    "message": "Not found on {camera}",
+    "description": "Name of the button for screen readers; {camera} is the name of the camera."
+  },
+  "m92.incident.wasFound": {
+    "message": "Found by {name}, {time}",
+    "description": "Who found the incident on the recorder, and when they said so."
+  },
+  "m92.incident.wasNotFound": {
+    "message": "Not found by {name}, {time}",
+    "description": "Who looked on the recorder without finding the incident, and when they said so."
+  },
+  "m92.incident.saved": {
+    "message": "Your check was saved.",
+    "description": "Shown after somebody said whether the incident was found."
+  },
+  "m92.incident.open": {
+    "message": "Find on the recorder",
+    "description": "Link from an SOS or a refused visitor to the list of incidents."
+  },
   "m82.nav.title": {
     "message": "Trust centre",
     "description": "Menu entry and page title of the trust centre."

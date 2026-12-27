@@ -90,6 +90,15 @@ describe("formatDateTime", () => {
         formatDateTime("2026-11-19T04:30:00Z", { locale: "en-US", timeZone: "America/New_York" }),
       ),
     ).toBe("Nov 18, 2026, 11:30 PM");
+    expect(
+      plain(
+        formatDateTime("2026-11-19T04:30:07Z", {
+          locale: "en-IN",
+          timeZone: "Asia/Kolkata",
+          seconds: true,
+        }),
+      ),
+    ).toBe("19 Nov 2026, 10:00:07 am");
   });
 });
 

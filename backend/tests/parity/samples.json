@@ -242370,6 +242370,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242398,6 +242399,7 @@
             "checkedInAt": null,
             "checkedOutAt": null,
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-21T02:00:00Z",
             "updatedAt": "2026-12-21T02:00:00Z",
@@ -242426,6 +242428,7 @@
             "checkedInAt": "2026-12-15T04:05:00Z",
             "checkedOutAt": "2026-12-15T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-rv-tom-staff",
             "createdAt": "2026-12-15T02:00:00Z",
             "updatedAt": "2026-12-15T07:00:00Z",
@@ -242454,6 +242457,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242482,6 +242486,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242510,6 +242515,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242538,6 +242544,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242565,6 +242572,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242593,6 +242601,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242620,6 +242629,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242648,6 +242658,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242676,6 +242687,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242703,6 +242715,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242731,6 +242744,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242759,6 +242773,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242786,6 +242801,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242814,6 +242830,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242842,6 +242859,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242869,6 +242887,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242897,6 +242916,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242924,6 +242944,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242952,6 +242973,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -242979,6 +243001,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243007,6 +243030,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243034,6 +243058,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243062,6 +243087,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243090,6 +243116,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243117,6 +243144,7 @@
             "badgeNumber": "V-014",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243145,6 +243173,7 @@
             "checkedInAt": null,
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243173,6 +243202,7 @@
             "checkedInAt": 12345,
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243200,6 +243230,7 @@
             "badgeNumber": "V-014",
             "checkedInAt": "2026-12-14T04:05:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243228,6 +243259,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": null,
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243256,6 +243288,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": 12345,
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243283,6 +243316,7 @@
             "badgeNumber": "V-014",
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243311,6 +243345,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243339,6 +243374,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
             "id": "vp-ls-guardian-visit",
@@ -243366,6 +243402,64 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
+            "createdByStaffProfileId": "rp-ls-arjun-staff",
+            "createdAt": "2026-12-14T02:00:00Z",
+            "updatedAt": "2026-12-14T07:00:00Z",
+            "id": "vp-ls-guardian-visit",
+            "tenantId": "ten-ls",
+            "campusId": "cmp-ls-main",
+            "visitorName": "Meera Pillai",
+            "kind": "guardian_visit",
+            "purpose": "Settling-in meeting with the key worker",
+            "status": "checked_out"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "visitorPhone": "+919800000101",
+            "organisation": null,
+            "hostStaffProfileId": "rp-ls-arjun-staff",
+            "expectedFrom": "2026-12-14T03:30:00Z",
+            "expectedTo": "2026-12-14T11:30:00Z",
+            "idDocumentKind": null,
+            "idDocumentLast4": null,
+            "photoFileId": null,
+            "badgeNumber": "V-014",
+            "checkedInAt": "2026-12-14T04:05:00Z",
+            "checkedOutAt": "2026-12-14T06:40:00Z",
+            "deniedReason": null,
+            "deniedAt": null,
+            "createdAt": "2026-12-14T02:00:00Z",
+            "updatedAt": "2026-12-14T07:00:00Z",
+            "id": "vp-ls-guardian-visit",
+            "tenantId": "ten-ls",
+            "campusId": "cmp-ls-main",
+            "visitorName": "Meera Pillai",
+            "kind": "guardian_visit",
+            "purpose": "Settling-in meeting with the key worker",
+            "status": "checked_out"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "visitorPhone": "+919800000101",
+            "organisation": null,
+            "hostStaffProfileId": "rp-ls-arjun-staff",
+            "expectedFrom": "2026-12-14T03:30:00Z",
+            "expectedTo": "2026-12-14T11:30:00Z",
+            "idDocumentKind": null,
+            "idDocumentLast4": null,
+            "photoFileId": null,
+            "badgeNumber": "V-014",
+            "checkedInAt": "2026-12-14T04:05:00Z",
+            "checkedOutAt": "2026-12-14T06:40:00Z",
+            "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": null,
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243394,6 +243488,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": 12345,
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243422,6 +243517,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "updatedAt": "2026-12-14T07:00:00Z",
             "id": "vp-ls-guardian-visit",
@@ -243449,6 +243545,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": null,
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243477,6 +243574,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": 12345,
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243505,6 +243603,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "id": "vp-ls-guardian-visit",
@@ -243532,6 +243631,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": null,
@@ -243560,6 +243660,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": 12345,
@@ -243588,6 +243689,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243615,6 +243717,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243643,6 +243746,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243671,6 +243775,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243698,6 +243803,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243726,6 +243832,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243754,6 +243861,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243781,6 +243889,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243809,6 +243918,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243837,6 +243947,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243864,6 +243975,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243892,6 +244004,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243920,6 +244033,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243947,6 +244061,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -243975,6 +244090,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -244003,6 +244119,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -244030,6 +244147,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -244058,6 +244176,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -244086,6 +244205,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -244113,6 +244233,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -244141,6 +244262,7 @@
             "checkedInAt": "2026-12-14T04:05:00Z",
             "checkedOutAt": "2026-12-14T06:40:00Z",
             "deniedReason": null,
+            "deniedAt": null,
             "createdByStaffProfileId": "rp-ls-arjun-staff",
             "createdAt": "2026-12-14T02:00:00Z",
             "updatedAt": "2026-12-14T07:00:00Z",
@@ -367367,6 +367489,1060 @@
             "connectedAt": "2026-12-16T09:10:02Z",
             "endedAt": "2026-12-16T09:21:40Z",
             "endReason": 12345
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "CameraIncident",
+      "samples": [
+        {
+          "sample": {
+            "id": "rep-1",
+            "kind": "bus_sos",
+            "at": "2026-12-16T07:00:00Z",
+            "placeName": "River road",
+            "vehiclePlate": "AB 12",
+            "cameras": [
+              {
+                "id": "cam-1",
+                "name": "Bus door",
+                "channel": 1,
+                "active": true,
+                "recorderName": "Bus recorder",
+                "clock": "changed",
+                "clockOffsetSeconds": -95,
+                "problems": [
+                  "offline"
+                ],
+                "check": {
+                  "result": "not_found",
+                  "checkedByName": "Helen Carter",
+                  "checkedAt": "2026-12-17T07:00:00Z"
+                }
+              }
+            ]
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "rep-1",
+            "kind": "bus_sos",
+            "at": "2026-12-16T07:00:00Z",
+            "placeName": "River road",
+            "vehiclePlate": "AB 12",
+            "cameras": [
+              {
+                "id": "cam-1",
+                "name": "Bus door",
+                "channel": 1,
+                "active": true,
+                "recorderName": "Bus recorder",
+                "clock": "changed",
+                "clockOffsetSeconds": -95,
+                "problems": [
+                  "offline"
+                ],
+                "check": {
+                  "result": "not_found",
+                  "checkedByName": "Helen Carter",
+                  "checkedAt": "2026-12-17T07:00:00Z"
+                }
+              }
+            ],
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "kind": "bus_sos",
+            "at": "2026-12-16T07:00:00Z",
+            "placeName": "River road",
+            "vehiclePlate": "AB 12",
+            "cameras": [
+              {
+                "id": "cam-1",
+                "name": "Bus door",
+                "channel": 1,
+                "active": true,
+                "recorderName": "Bus recorder",
+                "clock": "changed",
+                "clockOffsetSeconds": -95,
+                "problems": [
+                  "offline"
+                ],
+                "check": {
+                  "result": "not_found",
+                  "checkedByName": "Helen Carter",
+                  "checkedAt": "2026-12-17T07:00:00Z"
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": null,
+            "kind": "bus_sos",
+            "at": "2026-12-16T07:00:00Z",
+            "placeName": "River road",
+            "vehiclePlate": "AB 12",
+            "cameras": [
+              {
+                "id": "cam-1",
+                "name": "Bus door",
+                "channel": 1,
+                "active": true,
+                "recorderName": "Bus recorder",
+                "clock": "changed",
+                "clockOffsetSeconds": -95,
+                "problems": [
+                  "offline"
+                ],
+                "check": {
+                  "result": "not_found",
+                  "checkedByName": "Helen Carter",
+                  "checkedAt": "2026-12-17T07:00:00Z"
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": 12345,
+            "kind": "bus_sos",
+            "at": "2026-12-16T07:00:00Z",
+            "placeName": "River road",
+            "vehiclePlate": "AB 12",
+            "cameras": [
+              {
+                "id": "cam-1",
+                "name": "Bus door",
+                "channel": 1,
+                "active": true,
+                "recorderName": "Bus recorder",
+                "clock": "changed",
+                "clockOffsetSeconds": -95,
+                "problems": [
+                  "offline"
+                ],
+                "check": {
+                  "result": "not_found",
+                  "checkedByName": "Helen Carter",
+                  "checkedAt": "2026-12-17T07:00:00Z"
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "rep-1",
+            "at": "2026-12-16T07:00:00Z",
+            "placeName": "River road",
+            "vehiclePlate": "AB 12",
+            "cameras": [
+              {
+                "id": "cam-1",
+                "name": "Bus door",
+                "channel": 1,
+                "active": true,
+                "recorderName": "Bus recorder",
+                "clock": "changed",
+                "clockOffsetSeconds": -95,
+                "problems": [
+                  "offline"
+                ],
+                "check": {
+                  "result": "not_found",
+                  "checkedByName": "Helen Carter",
+                  "checkedAt": "2026-12-17T07:00:00Z"
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "rep-1",
+            "kind": null,
+            "at": "2026-12-16T07:00:00Z",
+            "placeName": "River road",
+            "vehiclePlate": "AB 12",
+            "cameras": [
+              {
+                "id": "cam-1",
+                "name": "Bus door",
+                "channel": 1,
+                "active": true,
+                "recorderName": "Bus recorder",
+                "clock": "changed",
+                "clockOffsetSeconds": -95,
+                "problems": [
+                  "offline"
+                ],
+                "check": {
+                  "result": "not_found",
+                  "checkedByName": "Helen Carter",
+                  "checkedAt": "2026-12-17T07:00:00Z"
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "rep-1",
+            "kind": 12345,
+            "at": "2026-12-16T07:00:00Z",
+            "placeName": "River road",
+            "vehiclePlate": "AB 12",
+            "cameras": [
+              {
+                "id": "cam-1",
+                "name": "Bus door",
+                "channel": 1,
+                "active": true,
+                "recorderName": "Bus recorder",
+                "clock": "changed",
+                "clockOffsetSeconds": -95,
+                "problems": [
+                  "offline"
+                ],
+                "check": {
+                  "result": "not_found",
+                  "checkedByName": "Helen Carter",
+                  "checkedAt": "2026-12-17T07:00:00Z"
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "rep-1",
+            "kind": "bus_sos",
+            "placeName": "River road",
+            "vehiclePlate": "AB 12",
+            "cameras": [
+              {
+                "id": "cam-1",
+                "name": "Bus door",
+                "channel": 1,
+                "active": true,
+                "recorderName": "Bus recorder",
+                "clock": "changed",
+                "clockOffsetSeconds": -95,
+                "problems": [
+                  "offline"
+                ],
+                "check": {
+                  "result": "not_found",
+                  "checkedByName": "Helen Carter",
+                  "checkedAt": "2026-12-17T07:00:00Z"
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "rep-1",
+            "kind": "bus_sos",
+            "at": null,
+            "placeName": "River road",
+            "vehiclePlate": "AB 12",
+            "cameras": [
+              {
+                "id": "cam-1",
+                "name": "Bus door",
+                "channel": 1,
+                "active": true,
+                "recorderName": "Bus recorder",
+                "clock": "changed",
+                "clockOffsetSeconds": -95,
+                "problems": [
+                  "offline"
+                ],
+                "check": {
+                  "result": "not_found",
+                  "checkedByName": "Helen Carter",
+                  "checkedAt": "2026-12-17T07:00:00Z"
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "rep-1",
+            "kind": "bus_sos",
+            "at": 12345,
+            "placeName": "River road",
+            "vehiclePlate": "AB 12",
+            "cameras": [
+              {
+                "id": "cam-1",
+                "name": "Bus door",
+                "channel": 1,
+                "active": true,
+                "recorderName": "Bus recorder",
+                "clock": "changed",
+                "clockOffsetSeconds": -95,
+                "problems": [
+                  "offline"
+                ],
+                "check": {
+                  "result": "not_found",
+                  "checkedByName": "Helen Carter",
+                  "checkedAt": "2026-12-17T07:00:00Z"
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "rep-1",
+            "kind": "bus_sos",
+            "at": "2026-12-16T07:00:00Z",
+            "vehiclePlate": "AB 12",
+            "cameras": [
+              {
+                "id": "cam-1",
+                "name": "Bus door",
+                "channel": 1,
+                "active": true,
+                "recorderName": "Bus recorder",
+                "clock": "changed",
+                "clockOffsetSeconds": -95,
+                "problems": [
+                  "offline"
+                ],
+                "check": {
+                  "result": "not_found",
+                  "checkedByName": "Helen Carter",
+                  "checkedAt": "2026-12-17T07:00:00Z"
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "rep-1",
+            "kind": "bus_sos",
+            "at": "2026-12-16T07:00:00Z",
+            "placeName": null,
+            "vehiclePlate": "AB 12",
+            "cameras": [
+              {
+                "id": "cam-1",
+                "name": "Bus door",
+                "channel": 1,
+                "active": true,
+                "recorderName": "Bus recorder",
+                "clock": "changed",
+                "clockOffsetSeconds": -95,
+                "problems": [
+                  "offline"
+                ],
+                "check": {
+                  "result": "not_found",
+                  "checkedByName": "Helen Carter",
+                  "checkedAt": "2026-12-17T07:00:00Z"
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "rep-1",
+            "kind": "bus_sos",
+            "at": "2026-12-16T07:00:00Z",
+            "placeName": 12345,
+            "vehiclePlate": "AB 12",
+            "cameras": [
+              {
+                "id": "cam-1",
+                "name": "Bus door",
+                "channel": 1,
+                "active": true,
+                "recorderName": "Bus recorder",
+                "clock": "changed",
+                "clockOffsetSeconds": -95,
+                "problems": [
+                  "offline"
+                ],
+                "check": {
+                  "result": "not_found",
+                  "checkedByName": "Helen Carter",
+                  "checkedAt": "2026-12-17T07:00:00Z"
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "rep-1",
+            "kind": "bus_sos",
+            "at": "2026-12-16T07:00:00Z",
+            "placeName": "River road",
+            "cameras": [
+              {
+                "id": "cam-1",
+                "name": "Bus door",
+                "channel": 1,
+                "active": true,
+                "recorderName": "Bus recorder",
+                "clock": "changed",
+                "clockOffsetSeconds": -95,
+                "problems": [
+                  "offline"
+                ],
+                "check": {
+                  "result": "not_found",
+                  "checkedByName": "Helen Carter",
+                  "checkedAt": "2026-12-17T07:00:00Z"
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "rep-1",
+            "kind": "bus_sos",
+            "at": "2026-12-16T07:00:00Z",
+            "placeName": "River road",
+            "vehiclePlate": null,
+            "cameras": [
+              {
+                "id": "cam-1",
+                "name": "Bus door",
+                "channel": 1,
+                "active": true,
+                "recorderName": "Bus recorder",
+                "clock": "changed",
+                "clockOffsetSeconds": -95,
+                "problems": [
+                  "offline"
+                ],
+                "check": {
+                  "result": "not_found",
+                  "checkedByName": "Helen Carter",
+                  "checkedAt": "2026-12-17T07:00:00Z"
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "rep-1",
+            "kind": "bus_sos",
+            "at": "2026-12-16T07:00:00Z",
+            "placeName": "River road",
+            "vehiclePlate": 12345,
+            "cameras": [
+              {
+                "id": "cam-1",
+                "name": "Bus door",
+                "channel": 1,
+                "active": true,
+                "recorderName": "Bus recorder",
+                "clock": "changed",
+                "clockOffsetSeconds": -95,
+                "problems": [
+                  "offline"
+                ],
+                "check": {
+                  "result": "not_found",
+                  "checkedByName": "Helen Carter",
+                  "checkedAt": "2026-12-17T07:00:00Z"
+                }
+              }
+            ]
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "rep-1",
+            "kind": "bus_sos",
+            "at": "2026-12-16T07:00:00Z",
+            "placeName": "River road",
+            "vehiclePlate": "AB 12"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "rep-1",
+            "kind": "bus_sos",
+            "at": "2026-12-16T07:00:00Z",
+            "placeName": "River road",
+            "vehiclePlate": "AB 12",
+            "cameras": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "rep-1",
+            "kind": "bus_sos",
+            "at": "2026-12-16T07:00:00Z",
+            "placeName": "River road",
+            "vehiclePlate": "AB 12",
+            "cameras": "not-a-list"
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
+      "contract": "CameraIncidentCheck",
+      "samples": [
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z",
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": null,
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": 12345,
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": null,
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": 12345,
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": null,
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": 12345,
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": null,
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": 12345,
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": null,
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": 12345,
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": null,
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": 12345,
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": null,
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": 12345,
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": null,
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": 12345,
+            "staffProfileId": "rp-1",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": null,
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": 12345,
+            "checkedAt": "2026-12-17T07:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cic-1",
+            "tenantId": "ten-1",
+            "institutionId": "ins-1",
+            "campusId": "cmp-1",
+            "incidentKind": "gate_refusal",
+            "incidentId": "vp-1",
+            "cameraId": "cam-1",
+            "result": "found",
+            "staffProfileId": "rp-1",
+            "checkedAt": 12345
           },
           "valid": false,
           "shapeValid": false

@@ -51,6 +51,7 @@ function pass({ day, by, ...input }: PassInput): VisitorPass {
     checkedInAt: inside ? `${day}T04:05:00Z` : null,
     checkedOutAt: input.status === "checked_out" ? `${day}T06:40:00Z` : null,
     deniedReason: null,
+    deniedAt: input.status === "denied" ? `${day}T07:00:00Z` : null,
     createdByStaffProfileId: by,
     createdAt: `${day}T02:00:00Z`,
     updatedAt: inside || input.status === "denied" ? `${day}T07:00:00Z` : `${day}T02:00:00Z`,

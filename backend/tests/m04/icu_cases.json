@@ -3488,6 +3488,10 @@
     "valid": true
   },
   {
+    "text": "An SOS from a bus and a visitor refused at the gate, with the camera and the time to look for. NexusCampus shows no recorded video: look on the recorder itself, and check in the picture that it is the right moment.",
+    "valid": true
+  },
+  {
     "text": "An academic year that has not ended",
     "valid": true
   },
@@ -4365,6 +4369,10 @@
   },
   {
     "text": "At most {max} hours, as requested.",
+    "valid": true
+  },
+  {
+    "text": "At that moment: {list}",
     "valid": true
   },
   {
@@ -13140,6 +13148,10 @@
     "valid": true
   },
   {
+    "text": "Find on the recorder",
+    "valid": true
+  },
+  {
     "text": "Fines",
     "valid": true
   },
@@ -13449,6 +13461,14 @@
   },
   {
     "text": "Found at: {location}",
+    "valid": true
+  },
+  {
+    "text": "Found by {name}, {time}",
+    "valid": true
+  },
+  {
+    "text": "Found on {camera}",
     "valid": true
   },
   {
@@ -14153,6 +14173,10 @@
   },
   {
     "text": "Happened",
+    "valid": true
+  },
+  {
+    "text": "Happened at {time}",
     "valid": true
   },
   {
@@ -15577,6 +15601,18 @@
   },
   {
     "text": "Its clock is {minutes} min behind",
+    "valid": true
+  },
+  {
+    "text": "Its clock is {minutes} min {seconds} s ahead; that is counted in.",
+    "valid": true
+  },
+  {
+    "text": "Its clock is {minutes} min {seconds} s behind; that is counted in.",
+    "valid": true
+  },
+  {
+    "text": "Its clock was wrong or was corrected since then. Nobody knows how it stood at that moment.",
     "valid": true
   },
   {
@@ -19212,6 +19248,10 @@
     "valid": true
   },
   {
+    "text": "No camera is listed for this place.",
+    "valid": true
+  },
+  {
     "text": "No cameras on this recorder yet",
     "valid": true
   },
@@ -19693,6 +19733,10 @@
   },
   {
     "text": "No import jobs yet",
+    "valid": true
+  },
+  {
+    "text": "No incidents",
     "valid": true
   },
   {
@@ -20824,7 +20868,15 @@
     "valid": true
   },
   {
+    "text": "Not found by {name}, {time}",
+    "valid": true
+  },
+  {
     "text": "Not found in this year, or found twice: {codes}",
+    "valid": true
+  },
+  {
+    "text": "Not found on {camera}",
     "valid": true
   },
   {
@@ -21437,6 +21489,14 @@
   },
   {
     "text": "On site",
+    "valid": true
+  },
+  {
+    "text": "On the recorder, look at {time}.",
+    "valid": true
+  },
+  {
+    "text": "On the recorder, look well before and after {time}.",
     "valid": true
   },
   {
@@ -25100,6 +25160,10 @@
     "valid": true
   },
   {
+    "text": "Recorders overwrite old recordings. Look as soon as you can.",
+    "valid": true
+  },
+  {
     "text": "Recording needs a connection.",
     "valid": true
   },
@@ -27021,6 +27085,10 @@
   },
   {
     "text": "SOS",
+    "valid": true
+  },
+  {
+    "text": "SOS from a bus",
     "valid": true
   },
   {
@@ -32068,6 +32136,10 @@
     "valid": true
   },
   {
+    "text": "This recorder does not tell its clock. Compare its clock with the right time first.",
+    "valid": true
+  },
+  {
     "text": "This replaces the existing seat assignments for this paper.",
     "valid": true
   },
@@ -32217,6 +32289,10 @@
   },
   {
     "text": "This thread is locked. New replies are closed.",
+    "valid": true
+  },
+  {
+    "text": "This time comes from the phone of the crew.",
     "valid": true
   },
   {
@@ -34240,6 +34316,10 @@
     "valid": true
   },
   {
+    "text": "Visitor refused at the gate",
+    "valid": true
+  },
+  {
     "text": "Visitor status",
     "valid": true
   },
@@ -35452,6 +35532,10 @@
     "valid": true
   },
   {
+    "text": "Your check was saved.",
+    "valid": true
+  },
+  {
     "text": "Your children's credentials",
     "valid": true
   },
@@ -36085,6 +36169,22 @@
   },
   {
     "text": "{camera} देखें",
+    "valid": true
+  },
+  {
+    "text": "{camera} पर नहीं मिला",
+    "valid": true
+  },
+  {
+    "text": "{camera} पर मिला",
+    "valid": true
+  },
+  {
+    "text": "{camera} இல் கிடைக்கவில்லை",
+    "valid": true
+  },
+  {
+    "text": "{camera} இல் கிடைத்தது",
     "valid": true
   },
   {
@@ -39076,11 +39176,19 @@
     "valid": true
   },
   {
+    "text": "{name} को नहीं मिला, {time}",
+    "valid": true
+  },
+  {
     "text": "{name} को बंद करें?",
     "valid": true
   },
   {
     "text": "{name} को मंज़ूरी दें?",
+    "valid": true
+  },
+  {
+    "text": "{name} को मिला, {time}",
     "valid": true
   },
   {
@@ -39324,6 +39432,10 @@
     "valid": true
   },
   {
+    "text": "{name} கண்டறிந்தார், {time}",
+    "valid": true
+  },
+  {
     "text": "{name} கருவிக்குப் புதிய சான்றிதழ் வழங்கவா?",
     "valid": true
   },
@@ -39473,6 +39585,10 @@
   },
   {
     "text": "{name} பள்ளியில் வகுப்பறையைப் பார்க்க அனுமதிக்கவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} பார்த்தபோது கிடைக்கவில்லை, {time}",
     "valid": true
   },
   {
@@ -44016,6 +44132,10 @@
     "valid": true
   },
   {
+    "text": "आपकी जाँच सहेजी गई।",
+    "valid": true
+  },
+  {
     "text": "आपकी ड्राफ़्ट थीम में मुख्य टेक्स्ट और एक नमूना लिंक का पूर्वावलोकन।",
     "valid": true
   },
@@ -46056,6 +46176,10 @@
     "valid": true
   },
   {
+    "text": "इस स्थान के लिए कोई कैमरा सूची में नहीं है।",
+    "valid": true
+  },
+  {
     "text": "इस स्थिति से कोई ऑनलाइन परीक्षा मेल नहीं खाती",
     "valid": true
   },
@@ -46085,6 +46209,14 @@
   },
   {
     "text": "इसकी घड़ी",
+    "valid": true
+  },
+  {
+    "text": "इसकी घड़ी {minutes} मिनट {seconds} सेकंड आगे है; यह जोड़ दिया गया है।",
+    "valid": true
+  },
+  {
+    "text": "इसकी घड़ी {minutes} मिनट {seconds} सेकंड पीछे है; यह घटा दिया गया है।",
     "valid": true
   },
   {
@@ -46817,6 +46949,10 @@
   },
   {
     "text": "उस वर्ष में पहले से है",
+    "valid": true
+  },
+  {
+    "text": "उस समय: {list}",
     "valid": true
   },
   {
@@ -50124,6 +50260,10 @@
     "valid": true
   },
   {
+    "text": "कोई घटना नहीं",
+    "valid": true
+  },
+  {
     "text": "कोई घटना नहीं।",
     "valid": true
   },
@@ -51736,6 +51876,10 @@
     "valid": true
   },
   {
+    "text": "गेट पर आगंतुक को रोका गया",
+    "valid": true
+  },
+  {
     "text": "गेट पर दर्ज करें",
     "valid": true
   },
@@ -51909,6 +52053,10 @@
   },
   {
     "text": "घटना का समय दर्ज करें",
+    "valid": true
+  },
+  {
+    "text": "घटना का समय: {time}",
     "valid": true
   },
   {
@@ -54245,6 +54393,10 @@
   },
   {
     "text": "तटस्थ",
+    "valid": true
+  },
+  {
+    "text": "तब से इसकी घड़ी ग़लत रही है या ठीक की गई है। उस क्षण घड़ी में क्या समय था, यह ज्ञात नहीं है।",
     "valid": true
   },
   {
@@ -61068,11 +61220,19 @@
     "valid": true
   },
   {
+    "text": "बस से SOS",
+    "valid": true
+  },
+  {
     "text": "बस से आने की कोई पुष्टि नहीं",
     "valid": true
   },
   {
     "text": "बस से आने वालों की जाँच करें",
+    "valid": true
+  },
+  {
+    "text": "बस से आया SOS और गेट पर रोका गया आगंतुक, साथ में कैमरा और देखने का समय। NexusCampus रिकॉर्ड किया हुआ वीडियो नहीं दिखाता: रिकॉर्डर पर ही देखें, और तस्वीर में जाँचें कि यही सही क्षण है।",
     "valid": true
   },
   {
@@ -64256,6 +64416,10 @@
     "valid": true
   },
   {
+    "text": "यह रिकॉर्डर अपनी घड़ी का समय नहीं बताता। पहले इसकी घड़ी को सही समय से मिलाएँ।",
+    "valid": true
+  },
+  {
     "text": "यह रिकॉर्डर इनकी जानकारी नहीं देता: {list}",
     "valid": true
   },
@@ -64421,6 +64585,10 @@
   },
   {
     "text": "यह सत्र भरा है, शुरू हो चुका है या इस पैक के लिए खुला नहीं है। रीफ़्रेश करके फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "यह समय बस कर्मचारी के फ़ोन से आया है।",
     "valid": true
   },
   {
@@ -65296,7 +65464,23 @@
     "valid": true
   },
   {
+    "text": "रिकॉर्डर पर {time} देखें।",
+    "valid": true
+  },
+  {
+    "text": "रिकॉर्डर पर {time} से काफ़ी पहले और बाद तक देखें।",
+    "valid": true
+  },
+  {
+    "text": "रिकॉर्डर पर खोजें",
+    "valid": true
+  },
+  {
     "text": "रिकॉर्डर पर चैनल",
+    "valid": true
+  },
+  {
+    "text": "रिकॉर्डर पुरानी रिकॉर्डिंग पर नई रिकॉर्डिंग कर देते हैं। जितनी जल्दी हो सके देखें।",
     "valid": true
   },
   {
@@ -73824,6 +74008,10 @@
     "valid": true
   },
   {
+    "text": "அதன் பிறகு இதன் கடிகாரம் தவறாக இருந்தது அல்லது சரிசெய்யப்பட்டது. அந்தத் தருணத்தில் அது காட்டிய நேரம் தெரியவில்லை.",
+    "valid": true
+  },
+  {
     "text": "அதிக வருமானம்",
     "valid": true
   },
@@ -74005,6 +74193,10 @@
   },
   {
     "text": "அந்தச் செயலை நிறைவு செய்ய முடியவில்லை. மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
+    "text": "அந்தத் தருணத்தில்: {list}",
     "valid": true
   },
   {
@@ -76612,6 +76804,14 @@
     "valid": true
   },
   {
+    "text": "இதன் கடிகாரம் {minutes} நி {seconds} வி பின்னால் உள்ளது; அது கணக்கில் சேர்க்கப்பட்டுள்ளது.",
+    "valid": true
+  },
+  {
+    "text": "இதன் கடிகாரம் {minutes} நி {seconds} வி முன்னால் உள்ளது; அது கணக்கில் சேர்க்கப்பட்டுள்ளது.",
+    "valid": true
+  },
+  {
     "text": "இதன் கடிகாரம் {minutes} நிமிடம் பின்னே உள்ளது",
     "valid": true
   },
@@ -77180,6 +77380,10 @@
     "valid": true
   },
   {
+    "text": "இந்த இடத்திற்கு எந்தக் கேமராவும் பட்டியலில் இல்லை.",
+    "valid": true
+  },
+  {
     "text": "இந்த இடத்தில் உங்களால் பணியாளரைச் சேர்க்க முடியாது. நீங்கள் நிர்வகிக்கும் வளாகத்தைத் தேர்ந்தெடுக்கவும்.",
     "valid": true
   },
@@ -77552,6 +77756,10 @@
     "valid": true
   },
   {
+    "text": "இந்த நேரம் பேருந்து பணியாளரின் தொலைபேசியிலிருந்து வந்தது.",
+    "valid": true
+  },
+  {
     "text": "இந்த நேரம் வரை",
     "valid": true
   },
@@ -77733,6 +77941,10 @@
   },
   {
     "text": "இந்த யோசனையைத் தவிர்க்கவா?",
+    "valid": true
+  },
+  {
+    "text": "இந்த ரெக்கார்டர் தன் கடிகார நேரத்தைத் தெரிவிப்பதில்லை. முதலில் அதை சரியான நேரத்துடன் ஒப்பிடுங்கள்.",
     "valid": true
   },
   {
@@ -80449,6 +80661,10 @@
   },
   {
     "text": "உங்கள் சமர்ப்பிப்பு",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் சரிபார்ப்பு சேமிக்கப்பட்டது.",
     "valid": true
   },
   {
@@ -85841,6 +86057,10 @@
   },
   {
     "text": "கிடைக்கும் பதிவுகளில் வேறுபாடு இல்லை",
+    "valid": true
+  },
+  {
+    "text": "கிடைத்தது",
     "valid": true
   },
   {
@@ -92904,6 +93124,10 @@
     "valid": true
   },
   {
+    "text": "நிகழ்வுகள் இல்லை",
+    "valid": true
+  },
+  {
     "text": "நிகழ்வுகள் இல்லை.",
     "valid": true
   },
@@ -98552,7 +98776,15 @@
     "valid": true
   },
   {
+    "text": "பேருந்திலிருந்து SOS",
+    "valid": true
+  },
+  {
     "text": "பேருந்திலிருந்து இறங்கினார்",
+    "valid": true
+  },
+  {
+    "text": "பேருந்திலிருந்து வந்த SOS மற்றும் வாயிலில் மறுக்கப்பட்ட பார்வையாளர், பார்க்க வேண்டிய கேமரா மற்றும் நேரத்துடன். NexusCampus பதிவு செய்த வீடியோவைக் காட்டாது: ரெக்கார்டரிலேயே பாருங்கள், அது சரியான தருணமா என்பதைப் படத்தில் சரிபாருங்கள்.",
     "valid": true
   },
   {
@@ -102356,6 +102588,22 @@
     "valid": true
   },
   {
+    "text": "ரெக்கார்டரில் {time} க்கு நன்கு முன்பும் பின்பும் பாருங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "ரெக்கார்டரில் {time} பாருங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "ரெக்கார்டரில் தேடுங்கள்",
+    "valid": true
+  },
+  {
+    "text": "ரெக்கார்டர்கள் பழைய பதிவுகளின் மேல் புதியதைப் பதிவு செய்யும். முடிந்தவரை விரைவில் பாருங்கள்.",
+    "valid": true
+  },
+  {
     "text": "ரொக்கத்தை வாங்குபவரிடம் நீங்களே திருப்பிக் கொடுங்கள்",
     "valid": true
   },
@@ -104213,6 +104461,10 @@
   },
   {
     "text": "வாயிலில் பதிவுசெய்",
+    "valid": true
+  },
+  {
+    "text": "வாயிலில் பார்வையாளர் மறுக்கப்பட்டார்",
     "valid": true
   },
   {

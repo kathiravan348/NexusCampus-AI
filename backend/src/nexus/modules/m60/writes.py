@@ -130,6 +130,7 @@ async def create_pass(writer: Writer, data: VisitorPassCreateIn) -> VisitorPass:
         checked_in_at=None,
         checked_out_at=None,
         denied_reason=None,
+        denied_at=None,
         created_by_staff_profile_id=writer.staff_id,
         created_at=now,
         updated_at=now,
@@ -193,12 +194,13 @@ async def deny_pass(writer: Writer, row: VisitorPass, data: VisitorDenyIn, ciphe
     sealed = await _seal(cipher, writer.auth.ctx.tenant.tenant_id, "visitor_passes.denied_reason", data.reason)
     row.status = "denied"
     row.denied_reason = sealed
-    row.updated_at = now
+    row.denied_at = row.updated_at = now
     await writer.audit(
         "visitorPass",
         "denied",
         row.id,
         "status",
+        "deniedAt",
         "updatedAt",
         sensitive=("deniedReason",),
     )

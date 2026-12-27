@@ -118,6 +118,7 @@ def test_visitor_pass_create_replay_and_transitions(
     denied_res = _post(client, f"visitor-passes/{denied_pass}/deny", {"reason": denied_text}, 200).json()
     assert denied_res["status"] == "denied"
     assert denied_res["deniedReason"] == denied_text
+    assert denied_res["deniedAt"] == denied_res["updatedAt"]
 
     with engine.connect() as conn:
         raw = conn.scalar(text("SELECT denied_reason FROM visitor_passes WHERE id = :id"), {"id": denied_pass})

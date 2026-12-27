@@ -234,4 +234,4 @@ M52 (NEX-875) · hasLocation(stop) in transport.ts is the one rule for a stop th
 
 M52 (NEX-847) · bus-map.ts defines LiveBus and LiveStop. A family's LiveBus holds only its own child's stops and never names a rider.
 
-M92 (NEX-865) · cameras.ts defines CameraRecorder, Camera, CameraViewer, CameraViewing and PRIVATE_PLACE_KINDS; NEX-868 adds CameraClassroomRule, CameraViewerEntry, CameraViewerChoices and CameraNotice; NEX-869 adds CameraAccess, CameraViewingEntry, CameraViewingInput, CameraConnectInput and CameraConnect; the shapes about watching are in camera-viewers.ts. No shape holds an address, a sign-in or a picture.
+M92 (NEX-865) · cameras.ts defines CameraRecorder, Camera, CameraViewer, CameraViewing and PRIVATE_PLACE_KINDS; NEX-868 adds CameraClassroomRule, CameraViewerEntry, CameraViewerChoices and CameraNotice; NEX-869 adds CameraAccess, CameraViewingEntry, CameraViewingInput, CameraConnectInput and CameraConnect; the shapes about watching are in camera-viewers.ts. NEX-870 adds camera-incidents.ts: CameraIncident, CameraIncidentCamera, CameraIncidentCheck and its input; VisitorPass gets deniedAt. No shape holds an address, a sign-in or a picture.
