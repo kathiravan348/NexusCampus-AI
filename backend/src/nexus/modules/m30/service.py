@@ -2,14 +2,12 @@
 transaction; same-key replays inside 24 h are answered by the guard (`core/idempotency.py`), later ones by the post's
 stored `client_id`."""
 
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
 
 from pydantic import ValidationError
 from pydantic.alias_generators import to_camel
-from sqlalchemy import ColumnElement, Select, and_, exists, false, func, or_, select, true
-from sqlalchemy.dialects.postgresql import array
+from sqlalchemy import ColumnElement, Select, func, select, true
 
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
@@ -20,7 +18,7 @@ from nexus.core.permissions import Authorized
 from nexus.core.schemas import Contract
 from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m02.models import RoleProfile
-from nexus.modules.m13.models import Enrolment, Learner
+from nexus.modules.m30.access import Access, access
 from nexus.modules.m30.models import CourseItem, CourseModule, CourseProgress, CourseSpace, DiscussionPost
 from nexus.modules.m30.models import DiscussionThread as Thread
 from nexus.modules.m30.schemas import (
@@ -43,49 +41,6 @@ def not_found() -> ApiError:
     return ApiError(404, "not_found", "Not found.")
 
 
-@dataclass(frozen=True)
-class Access:
-    """The mock's `courseAccess`: managers see every space; others published spaces they teach or are enrolled in."""
-
-    manage: bool
-    staff_ids: list[str]
-    learner_ids: list[str]
-
-    def teaches(self, space: CourseSpace) -> bool:
-        return any(profile in self.staff_ids for profile in space.staff_profile_ids)
-
-    def reads_class(self, space: CourseSpace | None) -> bool:
-        return (self.manage and not self.learner_ids) or (space is not None and self.teaches(space))
-
-    def visible(self) -> ColumnElement[bool]:
-        if self.manage:
-            return true()
-        teaching = (
-            CourseSpace.staff_profile_ids.overlap(
-                array(self.staff_ids, type_=CourseSpace.staff_profile_ids.type.item_type)
-            )
-            if self.staff_ids
-            else false()
-        )
-        enrolled = (
-            exists().where(
-                Enrolment.learner_id.in_(self.learner_ids),
-                Enrolment.class_group_id == func.any(CourseSpace.class_group_ids),
-                or_(CourseSpace.academic_year_id.is_(None), Enrolment.academic_year_id == CourseSpace.academic_year_id),
-            )
-            if self.learner_ids
-            else false()
-        )
-        return and_(CourseSpace.status == "published", or_(teaching, enrolled))
-
-
-async def access(auth: Authorized, manage: str = MANAGE) -> Access:
-    db, person = auth.ctx.db, auth.ctx.person_id
-    staff = await db.scalars(select(RoleProfile.id).where(RoleProfile.person_id == person, RoleProfile.kind == "staff"))
-    learners = await db.scalars(select(Learner.id).where(Learner.person_id == person))
-    return Access(auth.grants.has(manage), list(staff), list(learners))
-
-
 async def space_by_id(auth: Authorized, view: Access, space_id: str) -> CourseSpace:
     """`404` for an unknown, foreign (RLS) or inaccessible space."""
     space = await auth.ctx.db.scalar(select(CourseSpace).where(CourseSpace.id == space_id, view.visible()))
@@ -104,18 +59,18 @@ async def page_of[Row, Out: Contract](
 
 
 async def spaces(auth: Authorized, page: PageQuery) -> Page[CourseSpaceOut]:
-    view = await access(auth)
+    view = await access(auth, MANAGE)
     statement = select(CourseSpace).where(view.visible()).order_by(CourseSpace.id)
     return await page_of(auth, statement, CourseSpaceOut, page)
 
 
 async def space(auth: Authorized, space_id: str) -> CourseSpaceOut:
-    found = await space_by_id(auth, await access(auth), space_id)
+    found = await space_by_id(auth, await access(auth, MANAGE), space_id)
     return CourseSpaceOut.model_validate(found, from_attributes=True)
 
 
 async def modules(auth: Authorized, space_id: str, page: PageQuery) -> Page[CourseModuleOut]:
-    found = await space_by_id(auth, await access(auth), space_id)
+    found = await space_by_id(auth, await access(auth, MANAGE), space_id)
     statement = (
         select(CourseModule)
         .where(CourseModule.course_space_id == found.id)
@@ -134,22 +89,25 @@ def _items(space_id: str, manage: bool) -> Select[CourseItem]:
 
 
 async def items(auth: Authorized, space_id: str, page: PageQuery) -> Page[CourseItemOut]:
-    view = await access(auth)
+    view = await access(auth, MANAGE)
     found = await space_by_id(auth, view, space_id)
-    statement = _items(found.id, view.manage).order_by(CourseModule.order, CourseItem.order, CourseItem.id)
+    statement = _items(found.id, await view.manages(auth, found)).order_by(
+        CourseModule.order, CourseItem.order, CourseItem.id
+    )
     return await page_of(auth, statement, CourseItemOut, page)
 
 
 async def progress(auth: Authorized, space_id: str, page: PageQuery) -> Page[CourseProgressOut]:
     """Managers and the space's teachers see every learner; others their own rows. Non-managers never see the ids of
     unpublished items."""
-    view = await access(auth)
+    view = await access(auth, MANAGE)
     found = await space_by_id(auth, view, space_id)
     statement = select(CourseProgress).where(CourseProgress.course_space_id == found.id)
-    if not (view.manage or view.teaches(found)):
+    manage = await view.manages(auth, found)
+    if not (manage or view.teaches(found)):
         statement = statement.where(CourseProgress.learner_id.in_(view.learner_ids))
     result = await page_of(auth, statement.order_by(CourseProgress.learner_id), CourseProgressOut, page)
-    if view.manage:
+    if manage:
         return result
     visible = set(await auth.ctx.db.scalars(_items(found.id, False).with_only_columns(CourseItem.id)))
     rows = [
@@ -160,7 +118,7 @@ async def progress(auth: Authorized, space_id: str, page: PageQuery) -> Page[Cou
 
 
 async def threads(auth: Authorized, space_id: str, page: PageQuery) -> Page[DiscussionThreadOut]:
-    found = await space_by_id(auth, await access(auth), space_id)
+    found = await space_by_id(auth, await access(auth, MANAGE), space_id)
     statement = select(Thread).where(Thread.course_space_id == found.id).order_by(Thread.id)
     return await page_of(auth, statement, DiscussionThreadOut, page)
 
@@ -194,7 +152,7 @@ async def _seal_body(auth: Authorized, cipher: FieldCipher, body: str) -> str:
 
 
 async def posts(auth: Authorized, thread_id: str, page: PageQuery, cipher: FieldCipher) -> Page[DiscussionPostOut]:
-    thread, _ = await _thread(auth, await access(auth), thread_id)
+    thread, _ = await _thread(auth, await access(auth, MANAGE), thread_id)
     statement = (
         select(DiscussionPost)
         .where(DiscussionPost.thread_id == thread.id, _shown(auth))
@@ -244,7 +202,7 @@ async def create_post(
     auth: Authorized, thread_id: str, key: str | None, body: bytes, cipher: FieldCipher
 ) -> DiscussionPostOut:
     db = auth.ctx.db
-    thread, found = await _thread(auth, await access(auth), thread_id, lock=True)
+    thread, found = await _thread(auth, await access(auth, MANAGE), thread_id, lock=True)
     author = await author_profile(auth, found)
     if key is not None:
         saved = await db.scalar(

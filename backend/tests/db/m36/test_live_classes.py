@@ -432,15 +432,16 @@ def test_reads_per_role_and_masking(client: TestClient, kc: FakeKeycloak) -> Non
     assert client.get(API + f"live-sessions/{S_A1}/summary").status_code == 404  # no summary
 
     as_user(client, kc, TEACHER)  # a host who teaches SP_A only; not a course manager
-    assert ids(client.get(API + "live-sessions")) == [S_A1, S_A2, S_A3, S_B]
-    assert client.get(API + f"live-sessions/{S_WIDE}").status_code == 404
+    assert ids(client.get(API + "live-sessions")) == [S_A1, S_A2, S_A3]
+    for path in (f"live-sessions/{S_WIDE}", f"live-sessions/{S_B}", f"live-sessions/{S_B}/joins"):
+        assert client.get(API + path).status_code == 404, path  # SP_B is not at the place of their right
     assert ids(client.get(API + f"live-sessions/{S_A2}/joins")) == [J_HOST, J_ROHAN]  # teaches the space
-    assert ids(client.get(API + f"live-sessions/{S_B}/joins")) == []  # not staff of S_B: own rows only
 
     as_user(client, kc, HOSTER)  # listed host of S_A2, teaches nothing
     assert len(ids(client.get(API + f"live-sessions/{S_A2}/recordings"))) == 3
     assert client.get(API + f"live-sessions/{S_A2}/summary").json()["status"] == "draft"
-    assert ids(client.get(API + f"live-sessions/{S_A3}/recordings")) == [R_A3]  # learner view of S_A3
+    assert ids(client.get(API + "live-sessions")) == [S_A2]
+    assert client.get(API + f"live-sessions/{S_A3}/recordings").status_code == 404
 
     as_user(client, kc, ROHAN)  # learner enrolled in SP_A: learner view
     assert ids(client.get(API + "live-sessions")) == [S_A1, S_A2, S_A3]
@@ -488,7 +489,9 @@ def test_schedule_order_of_checks_replay_and_institution_date(
         assert "PRIVATE_LIVE" not in res.text
     for missing in ("missing", SP_RV):
         assert schedule(client, {**VALID, "courseSpaceId": missing}, f"k-404-{missing}").status_code == 404
-    assert schedule(client, {**VALID, "courseSpaceId": SP_B}, "k-b").status_code == 403  # does not teach SP_B
+    assert (
+        schedule(client, {**VALID, "courseSpaceId": SP_B}, "k-b").status_code == 404
+    )  # not at the place of their right
     assert schedule(client, {**VALID, "courseSpaceId": None}, "k-null").status_code == 403  # not a course manager
     past = schedule(client, {**VALID, "scheduledStart": "2026-12-02T19:59:59Z"}, "k-past")
     assert past.status_code == 422 and past.json()["error"]["details"][0]["path"] == "scheduledStart"
@@ -539,9 +542,8 @@ def test_publish_order_of_checks_ai_switch_and_replay(client: TestClient, kc: Fa
     assert publish(client, S_A2, "k-x").status_code == 403  # no host permission
     as_user(client, kc, TEACHER)
     assert publish(client, S_A2, None).status_code == 400
-    for missing in ("missing", S_RV, S_WIDE):
+    for missing in ("missing", S_RV, S_WIDE, S_B):
         assert publish(client, missing, f"k-404-{missing}").status_code == 404
-    assert publish(client, S_B, "k-b").status_code == 403  # sees S_B but is not its staff
     assert publish(client, S_A1, "k-none").status_code == 404  # no summary yet
     res = publish(client, S_A2, "k-body", body="{}")
     assert res.status_code == 422 and res.json()["error"]["details"][0]["path"] == "body"

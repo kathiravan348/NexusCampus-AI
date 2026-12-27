@@ -1229,9 +1229,11 @@ def test_reads_paging_visibility_masking_and_answer_key_secrecy(client: TestClie
     assert client.get(API + f"attempts/{ATT_MAN_MARKED}/responses").json()["items"][0]["manualScore"] == 3.5
     assert client.get(API + f"attempts/{ATT_MAN_RELEASED}/responses").json()["items"][0]["manualScore"] == 3.75
 
-    # Seeded teacher (Arjun) has m33.test.manage + m33.bank.manage -> reads banks, all ten-ls tests, and stats.
+    # Seeded teacher (Arjun) has m33.test.manage + m33.bank.manage for the campus -> reads banks, stats and the
+    # tests of the spaces they teach, drafts too; not those of the whole institution.
     sign_in(client, kc, **TEACHER)
-    assert len(ids(client.get(API + "online-tests"))) == 9
+    taught = ids(client.get(API + "online-tests"))
+    assert len(taught) == 7 and T_DRAFT in taught and T_NOSPACE not in taught and T_OTHER not in taught
     assert len(client.get(API + f"online-tests/{T_IMM}/item-statistics").json()["items"]) == 2
 
     # 4. Enrolled learner (Rohan): 403 on banks/items/stats; own attempts; masking for immediately/after_close/manual;

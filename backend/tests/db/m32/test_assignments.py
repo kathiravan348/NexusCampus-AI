@@ -745,6 +745,55 @@ def m32_data(test_db: DbUrls, client: TestClient) -> Iterator[Engine]:
         engine.dispose()
 
 
+def test_managing_homework_counts_only_at_the_place_of_the_right(
+    client: TestClient, kc: FakeKeycloak, m32_data: Engine
+) -> None:
+    """A teacher with a right for one class works with the courses of that class, not of the whole school (NEX-918)."""
+    with m32_data.begin() as conn:
+        conn.execute(text("UPDATE course_spaces SET class_group_ids = '{m32-cg-2}' WHERE id = :s"), {"s": SP_OTHER})
+        # Nobody's own course: what the reader sees comes from the place of the right alone.
+        conn.execute(
+            text("UPDATE course_spaces SET staff_profile_ids = '{rp-ls-priya-staff}' WHERE id IN (:a, :b)"),
+            {"a": SP_CLASS, "b": SP_DRAFT},
+        )
+        conn.execute(
+            text(
+                "INSERT INTO role_permissions (role_id, permission_code, tenant_id) SELECT 'role-m32-marker', p, "
+                "'ten-ls' FROM unnest(ARRAY['m32.assignment.manage', 'm30.course.read', 'm30.course.manage']) AS p"
+            )
+        )
+
+    def reads_for(group: str) -> list[str]:
+        with m32_data.begin() as conn:
+            conn.execute(
+                text(
+                    "UPDATE role_assignments SET scope_kind = 'class', scope_target_id = :g "
+                    " WHERE id = 'ra-usr-m32-marker'"
+                ),
+                {"g": group},
+            )
+        sign_in(client, kc, **MARKER)
+        return ids(client.get(API + "assignments"))
+
+    near = reads_for("m32-cg")
+    assert A_PUB in near and A_DRAFT in near and A_IN_DRAFT_SP in near and A_OTHER not in near
+    assert client.get(API + "submissions/m32-sub-rohan/feedback").status_code == 200
+    for path in (
+        f"assignments/{A_OTHER}",
+        f"assignments/{A_OTHER}/submissions",
+        "submissions/m32-sub-other/feedback",
+        "submissions/m32-sub-other/ai-suggestions",
+        f"course-spaces/{SP_OTHER}",
+        f"course-spaces/{SP_OTHER}/progress",
+    ):
+        assert client.get(API + path).status_code == 404, path
+    spaces = ids(client.get(API + "course-spaces"))
+    assert SP_CLASS in spaces and SP_OTHER not in spaces
+
+    assert reads_for("m32-cg-2") == [A_OTHER]
+    assert client.get(API + "submissions/m32-sub-rohan/feedback").status_code == 404
+
+
 @pytest.mark.usefixtures("m32_data")
 def test_reads_paging_visibility_and_redaction(client: TestClient, kc: FakeKeycloak) -> None:
     # 1. Manager (Priya): sees every ten-ls assignment (incl. draft/archived/other spaces), never ten-rv.
@@ -807,9 +856,11 @@ def test_reads_paging_visibility_and_redaction(client: TestClient, kc: FakeKeycl
     ):
         assert client.get(API + other_path).status_code == 404
 
-    # Seeded teacher role (Arjun) holds m32.assignment.manage + m32.submission.mark -> sees all ten-ls assignments.
+    # Seeded teacher role (Arjun) holds m32.assignment.manage + m32.submission.mark for the campus -> sees every
+    # assignment of the spaces they teach, drafts too; a space of the whole institution is not theirs.
     sign_in(client, kc, **TEACHER)
-    assert len(ids(client.get(API + "assignments"))) == 11
+    taught = ids(client.get(API + "assignments"))
+    assert len(taught) == 10 and A_DRAFT in taught and A_OTHER not in taught
     assert ids(client.get(API + "submissions/m32-sub-rohan/originality")) == ["m32-orig-1", "m32-orig-2"]
 
     # 3. Enrolled learner (Rohan, author): own submission, released feedback, redacted anon review, 403 mark.

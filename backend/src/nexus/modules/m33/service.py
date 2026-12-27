@@ -1,7 +1,7 @@
 """M33 question bank and online test reads (visibility, masking and errors as `m33.ts`, NEX-284, NEX-304)."""
 
 from pydantic import ValidationError
-from sqlalchemy import ColumnElement, and_, false, func, select, true
+from sqlalchemy import ColumnElement, and_, false, func, or_, select, true
 
 from nexus.core.errors import ApiError
 from nexus.core.fieldcrypto import FieldCipher, FieldUnreadable
@@ -9,9 +9,10 @@ from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m13.models import Learner
+from nexus.modules.m30.access import Access
+from nexus.modules.m30.access import access as space_access
 from nexus.modules.m30.models import CourseSpace
-from nexus.modules.m30.service import Access, not_found, page_of, space_by_id
-from nexus.modules.m30.service import access as space_access
+from nexus.modules.m30.service import not_found, page_of, space_by_id
 from nexus.modules.m33.models import (
     ItemStatistic,
     OnlineTest,
@@ -68,9 +69,9 @@ async def _require_bank_access(auth: Authorized) -> None:
 
 
 def _visible_test(view: Access) -> ColumnElement[bool]:
-    if view.manage:
-        return true()
-    return and_(OnlineTest.course_space_id.is_not(None), OnlineTest.status != "draft", view.visible())
+    without_space = and_(OnlineTest.course_space_id.is_(None), true() if view.wide else false())
+    # A test without a space joins to nothing, and a condition on nothing is not true.
+    return or_(without_space, view.managed, and_(OnlineTest.status != "draft", view.visible()))
 
 
 async def _test(auth: Authorized, view: Access, test_id: str) -> tuple[OnlineTest, CourseSpace | None]:
@@ -126,7 +127,7 @@ async def online_test(auth: Authorized, test_id: str) -> OnlineTestOut:
 async def attempts(auth: Authorized, test_id: str, page: PageQuery) -> Page[TestAttemptOut]:
     view = await space_access(auth, MANAGE)
     found, space = await _test(auth, view, test_id)
-    staff = view.reads_class(space)
+    staff = await view.reads_class(auth, space)
     stmt = select(TestAttempt).where(TestAttempt.test_id == found.id).order_by(TestAttempt.id)
     if not staff:
         stmt = stmt.where(TestAttempt.learner_id.in_(view.learner_ids) if view.learner_ids else false())
@@ -176,7 +177,7 @@ async def responses(auth: Authorized, attempt_id: str, page: PageQuery, cipher: 
     if row is None:
         raise not_found()
     attempt, test, space = row[0], row[1], row[2]
-    staff = view.reads_class(space)
+    staff = await view.reads_class(auth, space)
     if not staff and attempt.learner_id not in view.learner_ids:
         raise not_found()
     db = auth.ctx.db

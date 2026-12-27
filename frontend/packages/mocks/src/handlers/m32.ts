@@ -7,7 +7,6 @@ import {
   SubmissionFeedbackSchema,
   pageSchema,
   type AssignmentSubmission,
-  type CourseSpace,
 } from "@nexus/contracts";
 import { http } from "msw";
 import { z } from "zod";
@@ -22,56 +21,22 @@ import {
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
 import { API_BASE, found, get, list, ok, param } from "./route";
+import { learningSpaceAccess } from "./learningSpaces";
 
 const M = { module: "M32", permission: "m32.assignment.read" } as const;
 const MARK = "m32.submission.mark";
 
-/** Match the M30 course membership rules for teaching and learning records. */
-export function learningSpaceAccess(viewer: Viewer, managePermission: string) {
-  const { tenantId, personId, permissions } = viewer;
-  const manage = permissions.has(managePermission);
-  const staffIds = new Set(
-    ofTenant(mockDb.roleProfiles, tenantId)
-      .filter((row) => row.kind === "staff" && row.personId === personId)
-      .map((row) => row.id),
-  );
-  const learnerIds = new Set(
-    ofTenant(mockDb.learners, tenantId)
-      .filter((row) => row.personId === personId)
-      .map((row) => row.id),
-  );
-  const enrolments = ofTenant(mockDb.enrolments, tenantId).filter((row) =>
-    learnerIds.has(row.learnerId),
-  );
-  const teaches = (space: CourseSpace) => space.staffProfileIds.some((id) => staffIds.has(id));
-  const spaces = ofTenant(mockDb.courseSpaces, tenantId).filter(
-    (space) =>
-      manage ||
-      (space.status === "published" &&
-        (teaches(space) ||
-          enrolments.some(
-            (row) =>
-              row.classGroupId !== null &&
-              space.classGroupIds.includes(row.classGroupId) &&
-              (space.academicYearId === null || row.academicYearId === space.academicYearId),
-          ))),
-  );
-  const spaceById = (id: string | null) => found(spaces.find((space) => space.id === id));
-  const readClassRows = (space: CourseSpace | null) =>
-    (manage && learnerIds.size === 0) || (space !== null && teaches(space));
-  return { spaces, spaceById, readClassRows, learnerIds, manage };
-}
-
 function assignmentAccess(viewer: Viewer) {
   const { tenantId } = viewer;
-  const { manage, spaces, spaceById, readClassRows, learnerIds } = learningSpaceAccess(
+  const { managedIds, spaces, spaceById, readClassRows, learnerIds } = learningSpaceAccess(
     viewer,
     "m32.assignment.manage",
   );
   const spaceIds = new Set(spaces.map((space) => space.id));
   const assignments = ofTenant(mockDb.assignments, tenantId).filter(
     (row) =>
-      spaceIds.has(row.courseSpaceId) && (manage || ["published", "closed"].includes(row.status)),
+      spaceIds.has(row.courseSpaceId) &&
+      (managedIds.has(row.courseSpaceId) || ["published", "closed"].includes(row.status)),
   );
   const assignmentById = (id: string | undefined) =>
     found(assignments.find((row) => row.id === id));
