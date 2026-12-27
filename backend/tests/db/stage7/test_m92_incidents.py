@@ -244,5 +244,10 @@ def test_a_module_that_is_off_shows_nothing(client: TestClient, stage7_db: Engin
         switch("M52", on=False)
         assert shown(client) == {}
         send(client, "POST", "camera-incident-checks", looked(ids), 404)
+        # A school with a gate and no buses (NEX-886).
+        switch("M60", on=True)
+        assert set(shown(client)) == {"gate_refusal"}
+        assert shown(client)["gate_refusal"]["vehiclePlate"] is None
+        send(client, "POST", "camera-incident-checks", looked(ids), 201)
     finally:
         switch("M60", "M52", on=True)

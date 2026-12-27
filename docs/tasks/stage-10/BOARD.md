@@ -6,7 +6,7 @@
 
 **Step:** in build since 2026-12-26 (D340). List and order approved by the Owner on 2026-12-24 (D310).
 **Goal:** each person opens the product and sees what needs doing, and the people chosen by the admin can view cameras safely.
-**Builder:** Claude, one task at a time (D340); both full checks on `main` once per 5 to 10 tasks (last: 2026-12-27 after NEX-870: both green) · **Tasks:** 26 (NEX-851–873, 883–885), checked again when the stage opens
+**Builder:** Claude, one task at a time (D340); both full checks on `main` once per 5 to 10 tasks (last: 2026-12-27 after NEX-870: both green) · **Tasks:** 27 (NEX-851–873, 883–886), checked again when the stage opens
 
 ## How this stage works
 - Dashboards come first; cameras do not depend on them and can move earlier if the Owner wants.
@@ -22,7 +22,8 @@
 |---|---|
 | The three or four figures each role should see first; until then the planner's choice (D342) | any time |
 | A legal check of classroom viewing and of how long recordings are kept, for each country (until then classrooms stay locked at each school, D349) | NEX-873 |
-| A real camera and recorder to test with | NEX-871 |
+| A real camera and recorder to test with | NEX-886 | Camera incidents for a school without transport (found in NEX-873) — **SP** | done | Claude | 870 | CAM-004 |
+| NEX-871 |
 | A real attendance reader, a bus tracker or GPS company, and a map file | NEX-883 |
 
 ## Dashboards
