@@ -8,6 +8,7 @@ import {
   useRubrics,
   useSaveMarkEntry,
   useSubjectOfferings,
+  useSubjectOfferingsByIds,
   useSubjects,
 } from "@nexus/services";
 import { Button, EmptyState } from "@nexus/ui-core";
@@ -41,13 +42,14 @@ export function GradebookPage() {
     groupParam,
     groupParam !== null || params.get("assessment") !== null,
   );
-  // A link may name only the assessment; then its class is looked up in all subjects.
-  const offerings = useSubjectOfferings(null, groupParam);
   const selected = assessments.data?.items.find((row) => row.id === params.get("assessment"));
-  const selectedGroupId = selected
-    ? offerings.data?.items.find((row) => row.id === selected.subjectOfferingId)?.classGroupId
-    : undefined;
-  const groupId = groupParam ?? selectedGroupId ?? "";
+  // A link may name only the assessment; then its class is looked up through its subject.
+  const linked = useSubjectOfferingsByIds(
+    [selected?.subjectOfferingId],
+    groupParam === null && selected !== undefined,
+  ).data?.[0];
+  const groupId = groupParam ?? linked?.classGroupId ?? "";
+  const offerings = useSubjectOfferings(null, groupId, groupId !== "");
   const choices = useClassChoices(groupId);
   const writer = useSaveMarkEntry(selected?.id ?? null);
 

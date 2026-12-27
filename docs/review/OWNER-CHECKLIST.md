@@ -40,6 +40,8 @@
 - [ ] **Database grants:** review the whole-table INSERT and UPDATE grants listed in the
       [Stage 3](STAGE-3-SECURITY.md), [Stage 4](STAGE-4-SECURITY.md), [Stage 5](STAGE-5-SECURITY.md) and
       [Stage 6](STAGE-6-SECURITY.md) security reports.
+- [ ] **Stage 11 before its release** ([list](STAGE-11-RELEASE.md)): one full run of the checks, and an upgrade, backup and
+      restore of a Stage 10 install.
 - [ ] **Upgrade from a Stage 5 install or older.** The upgrades from 6 to 7, 7 to 8, 8 to 9 and 9 to 10 were tested.
 - [ ] **OpenBao auto-unseal** with a cloud key service for production (`deploy/compose/README.md`, `deploy/control/README.md`).
 - [ ] **Outside penetration test.**
