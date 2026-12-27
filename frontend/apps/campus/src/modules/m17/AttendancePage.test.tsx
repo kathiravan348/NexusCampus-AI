@@ -1,8 +1,16 @@
 import { TENANT, mockDb } from "@nexus/mocks";
-import { fireEvent, screen, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { MODULES } from "../../app/modules";
 import { persona, renderApp } from "../../test/renderApp";
+
+/** The class that the teacher leads. */
+function ledClass(): string {
+  const { userId } = persona(TENANT.riverside, "teacher");
+  const personId = mockDb.users.find((row) => row.id === userId)!.personId;
+  const own = mockDb.roleProfiles.filter((row) => row.personId === personId).map((row) => row.id);
+  return mockDb.classGroups.find((row) => own.includes(row.homeroomStaffProfileId ?? ""))!.id;
+}
 
 describe("AttendancePage", () => {
   it("opens the selected class session from the attendance menu route", async () => {
@@ -19,6 +27,11 @@ describe("AttendancePage", () => {
     fireEvent.click((await list.findAllByRole("button", { name: /Open/ }))[0]!);
     expect(await screen.findByRole("heading", { name: "Roll call" })).toBeVisible();
     expect(screen.getByTestId("last-synced")).toBeVisible();
+  });
+
+  it("starts a class teacher with their own class", async () => {
+    renderApp("/attendance", { as: persona(TENANT.riverside, "teacher"), modules: MODULES });
+    await waitFor(() => expect(screen.getByLabelText("Class group")).toHaveValue(ledClass()));
   });
 
   it("creates a dated roll and rejects submission before marking", async () => {

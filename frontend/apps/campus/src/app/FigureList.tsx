@@ -65,7 +65,7 @@ export function FigureList({
 
   return (
     <ul
-      className={`grid gap-4 sm:grid-cols-2 xl:grid-cols-4 ${
+      className={`grid gap-3 sm:gap-4 sm:grid-cols-2 xl:grid-cols-4 ${
         // Amounts of money need the whole width of a phone; the work of the page starts sooner without them.
         linked || figures.some(({ currency }) => currency !== null) ? "grid-cols-1" : "grid-cols-2"
       }`}

@@ -29,7 +29,7 @@
 
 ## 3. For the Owner
 
-1. Review of the Matric screens (NEX-898), and of the other families.
+1. An own look at the screens. On the word of the Owner the planner did the review of the Matric school (NEX-898).
 2. Whether the full checks run once before the release. The planner advises it.
 3. The local rules: fees, exam names, boards and calendars (board, "Needed from the Owner").
 4. The release of Stage 11.

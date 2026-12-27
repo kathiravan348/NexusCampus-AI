@@ -32,7 +32,7 @@ export function TransportPage() {
   const { scope } = useServices();
   const online = useOnline();
   const me = useMe();
-  const [tab, setTab] = useState("routes");
+  const [tab, setTab] = useState("");
   if (!me.data) return <TimeQueryState query={me} />;
 
   const { permissions } = me.data;
@@ -71,7 +71,9 @@ export function TransportPage() {
   if (me.data.roleProfiles.some((p) => p.kind === "guardian" && p.status === "active"))
     items.push({ value: "messages", label: t("m52.family.title"), content: <FamilyMessages /> });
   if (!isCrew) {
-    items.push({
+    const family = !me.data.roleProfiles.some((p) => p.kind === "staff" && p.status === "active");
+    // Families look for their own stop first, not through every route of the school.
+    items.splice(family ? 0 : items.length, 0, {
       value: "my-stops",
       label: t("m52.tab.myChildrenStops"),
       content: <StopAssignmentsList headingKey="m52.tab.myChildrenStops" />,

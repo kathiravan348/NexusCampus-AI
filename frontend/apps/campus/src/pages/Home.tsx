@@ -11,12 +11,19 @@ import { RoleFigures } from "../app/RoleFigures";
 import { useShellContext } from "../app/Shell";
 import { useRuntime } from "../app/TenantRuntime";
 
+/** The page of a family or a learner with their own news; it stands before all others. */
+const OWN_PAGES: readonly string[] = ["family", "learner"];
+
 /** Welcome page: the persona's name, an intro line and a tile (name + one-line description) per module this user may open. */
 export function Home() {
   const t = useText();
   const me = useMe();
   const { visibleModules } = useShellContext();
   const { tenantName } = useRuntime();
+  const tiles = [
+    ...visibleModules.filter((m) => OWN_PAGES.includes(m.path)),
+    ...visibleModules.filter((m) => !OWN_PAGES.includes(m.path)),
+  ];
   const person = me.data?.person;
   const name = person ? (person.preferredName ?? person.legalName) : "";
 
@@ -44,7 +51,7 @@ export function Home() {
       ) : (
         <section aria-label={t("common.shell.modulesHeading")}>
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {visibleModules.map((m) => {
+            {tiles.map((m) => {
               const Icon = m.icon;
               return (
                 <li key={m.moduleId + m.path}>

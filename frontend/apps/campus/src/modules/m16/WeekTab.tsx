@@ -14,6 +14,7 @@ import { useMemo, useState } from "react";
 import { ClassField, useClassChoices } from "../../app/ClassField";
 import { LastSynced } from "../../app/LastSynced";
 import { useRuntime } from "../../app/TenantRuntime";
+import { useMyClass } from "../../app/useMyClass";
 import { Publication } from "./Publication";
 import { AddSlotDialog } from "./AddSlotDialog";
 const TH_BASE = "border-e border-border-default px-3 py-2 text-start text-label font-semibold";
@@ -54,9 +55,10 @@ export function WeekTab({ canManage, online, isStaff }: WeekTabProps) {
   }, [isStaff, ownOfferings.data]);
   const choices = useClassChoices(chosenGroupId, ownGroups);
   const visibleGroups = choices.rows;
+  const myClass = useMyClass(visibleGroups);
   const effectiveGroupId = visibleGroups.some((group) => group.id === chosenGroupId)
     ? chosenGroupId
-    : (visibleGroups[0]?.id ?? null);
+    : myClass || (visibleGroups[0]?.id ?? null);
   const slots = useTimetableSlots(effectiveGroupId, null, effectiveGroupId !== null);
   // Only the subjects of the class on the screen: a university has thousands in one year.
   const offerings = useSubjectOfferings(null, effectiveGroupId, effectiveGroupId !== null);

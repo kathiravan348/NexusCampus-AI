@@ -14,6 +14,14 @@ function openWeek(role: "admin" | "teacher" = "teacher") {
   });
 }
 
+/** The class that the teacher leads. */
+function ledClass(): string {
+  const { userId } = persona(TENANT.riverside, "teacher");
+  const personId = mockDb.users.find((row) => row.id === userId)!.personId;
+  const own = mockDb.roleProfiles.filter((row) => row.personId === personId).map((row) => row.id);
+  return mockDb.classGroups.find((row) => own.includes(row.homeroomStaffProfileId ?? ""))!.id;
+}
+
 describe("WeekTab (M16)", () => {
   it("renders desktop grid and mobile weekday lists with subject, time and room", async () => {
     const tuesdaySlot = mockDb.timetableSlots.find(
@@ -21,7 +29,7 @@ describe("WeekTab (M16)", () => {
     )!;
     tuesdaySlot.roomId = null;
 
-    openWeek("teacher");
+    openWeek("admin");
 
     const table = await screen.findByRole("table");
     expect(within(table).getByRole("columnheader", { name: "Monday" })).toBeInTheDocument();
@@ -39,6 +47,14 @@ describe("WeekTab (M16)", () => {
     expect(within(mobile).getByRole("heading", { name: "Tuesday" })).toBeInTheDocument();
     expect(within(mobile).getByText("Mathematics")).toBeInTheDocument();
     expect(within(mobile).getByText("No room")).toBeInTheDocument();
+  });
+
+  it("opens a class teacher's own class, though it is not the first one", async () => {
+    openWeek("teacher");
+    expect(await screen.findByRole("table")).toBeInTheDocument();
+    const field = screen.getByLabelText<HTMLSelectElement>("Class group");
+    expect(field).toHaveValue(ledClass());
+    expect(field.options[0]!.value).not.toBe(ledClass());
   });
 
   it("asks for the subjects of a learner's own lessons only", async () => {
@@ -73,7 +89,7 @@ describe("WeekTab (M16)", () => {
     mockDb.timetableSlots = mockDb.timetableSlots.filter(
       (slot) => !yearFiveOfferings.has(slot.subjectOfferingId),
     );
-    openWeek("teacher");
+    openWeek("admin");
 
     expect(
       await screen.findByRole("heading", { name: "No timetable slots yet" }),
