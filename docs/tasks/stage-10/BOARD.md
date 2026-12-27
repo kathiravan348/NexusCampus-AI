@@ -21,7 +21,7 @@
 | What | Before |
 |---|---|
 | The three or four figures each role should see first; until then the planner's choice (D342) | any time |
-| A legal check of classroom viewing and of how long recordings are kept, for each country | NEX-868 |
+| A legal check of classroom viewing and of how long recordings are kept, for each country (until then classrooms stay locked at each school, D349) | NEX-873 |
 | Which open-source video server is shipped to show camera video in the browser | NEX-869 |
 | A real camera and recorder to test with | NEX-871 |
 | A real attendance reader, a bus tracker or GPS company, and a map file | NEX-883 |
@@ -58,7 +58,7 @@
 | NEX-865 | Camera module (M92): shapes, rights and catalogue entry — **SP** | done | Claude | 850 | CAM-001, CAM-003 |
 | NEX-866 | Camera and recorder list: building, gate, classroom, bus; private places refused — **SP** | done | Claude | 865 | CAM-001 |
 | NEX-867 | Recorder health: offline, covered, wrong clock, gaps in recording — **SP** | done | Claude | 866 | CAM-002 |
-| NEX-868 | Who may watch: the admin chooses people, rooms and hours; people are told about cameras — **SP** | draft | — | 866 | CAM-003 |
+| NEX-868 | Who may watch: the admin chooses people, rooms and hours; people are told about cameras — **SP** | in-progress | Claude | 866 | CAM-003 |
 | NEX-869 | Live view on the school network: every view is logged and access can end at once — **SP** | draft | — | 868 | CAM-003 |
 | NEX-870 | From a bus or gate incident to the right moment on the recorder — **SP** | draft | — | 869 | CAM-004 |
 
