@@ -1,6 +1,5 @@
 """The accounts (M19, NEX-919): each entry comes from fees, pay, purchases or bills of the demo, so all figures agree.
-The financial year runs from April to March, as in India. The first one starts when the school began with NexusCampus.
-"""
+The financial year runs from April to March, as in India. The first one starts when the school began with NexusCampus."""
 
 import random
 from collections import defaultdict

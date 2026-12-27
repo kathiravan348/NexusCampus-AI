@@ -67,6 +67,16 @@ class Exams:
     #: Requests to look at a paper once more.
     rechecks: list[Row] = field(default_factory=list)
 
+    def averages(self) -> dict[str, float]:
+        """Learner → percent over all large exams that are marked."""
+        found = defaultdict[str, list[float]](list)
+        for paper in self.papers:
+            if paper.held.exam.official:
+                for learner, value in self.marks.get(paper.id, {}).items():
+                    if value is not None:
+                        found[learner].append(100 * value / paper.held.exam.marks)
+        return {learner: sum(values) / len(values) for learner, values in found.items()}
+
 
 def examined(school: Institution, community: Community) -> dict[tuple[int, str, str], list[Taught]]:
     """(year, class, section) → what is examined there, in the order of the papers."""

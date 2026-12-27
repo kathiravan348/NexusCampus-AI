@@ -1,6 +1,7 @@
 """Former students, their meetings and what they give (M70), NEX-912."""
 
 from collections import defaultdict
+from collections.abc import Mapping
 from datetime import date, timedelta
 
 from nexus.demo.attendance import at
@@ -44,7 +45,9 @@ EARLIER_YEARS, EACH_YEAR, WRITES_BACK = 12, 45, 0.62
 
 
 class Alumni:
-    def __init__(self, kit: Kit) -> None:
+    def __init__(self, kit: Kit, hired: Mapping[str, tuple[str, str]] | None = None) -> None:
+        #: Former student → firm and role that the placement office knows of.
+        self.hired = hired or {}
         self.kit, self.random = kit, kit.random("alumni")
         self.reachable: list[str] = []
         self.taken: dict[date, dict[str, int]] = defaultdict(lambda: defaultdict(int))
@@ -84,7 +87,11 @@ class Alumni:
             consent_at=joined if agreed else None,
             city=city,
             country=country,
-            employer=rng.choice(EMPLOYERS) if working and rng.random() < 0.7 else None,
+            employer=self.hired[learner][0]
+            if learner and learner in self.hired
+            else rng.choice(EMPLOYERS)
+            if working and rng.random() < 0.7
+            else None,
             status="active" if agreed or rng.random() < 0.9 else "unsubscribed",
             created_at=joined,
             updated_at=joined,

@@ -141,17 +141,46 @@ OWN_ROLES: dict[str, tuple[str, tuple[str, ...]]] = {
         "Bus staff",
         _staff("m52.attendance.take", "m52.boarding.record", "m52.leader.mark", "m52.transport.read"),
     ),
+    "warden": (
+        "Hostel warden",
+        _staff(
+            "m13.learner.read",
+            "m14.family.read",
+            "m15.structure.read",
+            "m53.hostel.manage",
+            "m53.hostel.read",
+            "m53.outpass.approve",
+            "m53.rollcall.record",
+        ),
+    ),
+    "placement": (
+        "Placement officer",
+        _staff(
+            "m13.learner.read",
+            "m15.structure.read",
+            "m67.match.decide",
+            "m67.placement.manage",
+            "m67.placement.read",
+            "m68.internship.manage",
+            "m68.internship.read",
+        ),
+    ),
     "gate": ("Campus care", _staff("m60.gate.record", "m60.pickup.verify", "m60.visitor.read")),
 }
+
+#: Role → the module without which nobody needs it.
+_ONLY_WITH = {"warden": "M53", "placement": "M67"}
 
 
 def tables(school: Institution) -> Tables:
     prefix = f"rol-{school.tenant_id}-"
+    off = {role for role, module in _ONLY_WITH.items() if module in school.without}
+    own = {key: one for key, one in OWN_ROLES.items() if key not in off}
     base: dict[str, Any] = {"tenant_id": school.tenant_id, "system": False, "allowed_scope_kinds": ["institution"]}
-    roles = [{"id": f"{prefix}{key}", "name": name, **base} for key, (name, _) in OWN_ROLES.items()]
+    roles = [{"id": f"{prefix}{key}", "name": name, **base} for key, (name, _) in own.items()]
     rights = [
         {"role_id": f"{prefix}{key}", "permission_code": code, "tenant_id": school.tenant_id}
-        for key, (_, codes) in OWN_ROLES.items()
+        for key, (_, codes) in own.items()
         for code in codes
     ]
     return [("roles", roles), ("role_permissions", rights)]

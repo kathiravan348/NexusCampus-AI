@@ -10,6 +10,7 @@ from datetime import date, datetime, time, timedelta
 
 from nexus.demo import roles
 from nexus.demo.calendar import INDIA, AcademicYear
+from nexus.demo.college_life import lives_in
 from nexus.demo.institutions import Institution
 from nexus.demo.people import Adult, Community, Learner
 from nexus.demo.rows import learner_person
@@ -62,9 +63,13 @@ def choose(school: Institution, years: tuple[AcademicYear, ...], community: Comm
     label = f"Class teacher of {place.level.name} {place.section}"
     add(label, teacher.adult.id, teacher.adult, f"teacher@{school.domain}")
     add("Parent of two learners", parent.id, parent, f"parent.{school.key}@family.test")
-    last = school.levels[-1]
+    shown = school.college.shown if school.college else ""
+    last = next((one for one in school.levels if one.code == shown), school.levels[-1])
     if last.age >= LEARNERS_WITH_ACCOUNT_FROM:
-        learner = next(x for x in community.learners if x.status == "enrolled" and x.places[-1].level is last)
+        here = [x for x in community.learners if x.status == "enrolled" and x.places[-1].level is last]
+        hostel = school.college.hostel if school.college else None
+        # In a college somebody who lives there, so that the pages of the hostel show something.
+        learner = next((x for x in here if hostel and lives_in(hostel, x)), here[0])
         add(f"Learner in {last.name}", learner_person(learner), learner, f"learner@student.{school.domain}")
     return accounts
 

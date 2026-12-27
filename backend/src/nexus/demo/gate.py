@@ -108,8 +108,9 @@ class Gate:
             )
             for one in rng.sample(small, min(2, len(small)))
         ]
-        one = rng.choice(small)
-        rows.append(("pickup_blocked", "Former van driver", one.id, "The family no longer uses this van."))
+        if small:
+            one = rng.choice(small)
+            rows.append(("pickup_blocked", "Former van driver", one.id, "The family no longer uses this van."))
         rows.append(("deny_entry", "Street seller of tickets", None, "Sold tickets to learners in the yard."))
         for number, (kind, name, learner, note) in enumerate(rows, 1):
             kit.add(

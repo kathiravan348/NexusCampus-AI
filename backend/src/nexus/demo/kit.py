@@ -3,7 +3,7 @@
 import hashlib
 import random
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
@@ -30,11 +30,13 @@ class Kit:
         community: Community,
         today: date,
         focus: tuple[Learner, ...],
+        averages: Mapping[str, float] | None = None,
     ) -> None:
         self.school, self.years, self.community, self.today = school, years, community, today
         self.plan, self.duty, self.start = school.campus, Duty(years, community, today), since(years, today)
         #: Learners of the demo accounts: they take part in everything, so these accounts have something to see.
         self.focus = focus
+        self._averages = averages or {}
         self.rows: dict[str, list[Row]] = defaultdict(list)
         self.here: dict[int, list[tuple[Learner, Place]]] = {year.index: [] for year in years}
         for learner in community.learners:
@@ -50,6 +52,10 @@ class Kit:
 
     def has(self, module: str) -> bool:
         return module not in self.school.without
+
+    def average(self, learner: Learner) -> float:
+        """Marks in percent over all exams shown; a usual value for who has none."""
+        return self._averages.get(learner.id, 66.0)
 
     def random(self, name: str) -> random.Random:
         return random.Random(f"{self.school.key}:{name}")  # noqa: S311

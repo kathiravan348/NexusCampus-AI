@@ -1,7 +1,7 @@
 """The year on campus (NEX-911), worked out in the order in which each part needs the others."""
 
 from collections import defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from datetime import date
 from typing import Protocol
 
@@ -36,8 +36,9 @@ class Campus:
         community: Community,
         today: date,
         focus: tuple[Learner, ...],
+        averages: Mapping[str, float] | None = None,
     ) -> None:
-        self.kit = kit = Kit(school, years, community, today, focus)
+        self.kit = kit = Kit(school, years, community, today, focus, averages)
         clinic = Clinic(kit)
         self.parts: list[Part] = [clinic]
         if kit.has("M56"):
