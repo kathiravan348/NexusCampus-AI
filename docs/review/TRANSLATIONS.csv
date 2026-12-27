@@ -4,6 +4,12 @@ app,common.cancel,Cancel,Button: close a form or dialog without saving.,रद�
 app,common.edit,Edit,Button: open an item for editing.,संपादित करें,திருத்து,to check
 app,common.delete,Delete,Button: delete an item (asks to confirm first).,हटाएँ,நீக்கு,to check
 app,common.search,Search,Placeholder and label for a search box.,खोजें,தேடு,to check
+app,common.find.placeholder,Type a name or number…,Placeholder of a field that finds one person among many.,नाम या नंबर लिखें…,பெயர் அல்லது எண்ணைத் தட்டச்சு செய்க…,to check
+app,common.find.none,Nobody found,Shown under a find field when no person fits the typed words.,कोई नहीं मिला,யாரும் கிடைக்கவில்லை,to check
+app,common.find.count,"{count, plural, one {# person found} other {# people found}}",Read aloud: how many people fit the typed words.,"{count, plural, one {# व्यक्ति मिला} other {# व्यक्ति मिले}}","{count, plural, one {# நபர் கிடைத்தார்} other {# பேர் கிடைத்தனர்}}",to check
+app,common.find.more,Showing {shown} of {total}. Type more to narrow the list.,Shown under a find field when more people fit than the list holds.,{total} में से {shown} दिख रहे हैं। सूची छोटी करने के लिए और लिखें।,{total} பேரில் {shown} பேர் காட்டப்படுகின்றனர். பட்டியலைச் சுருக்க மேலும் தட்டச்சு செய்க.,to check
+app,common.find.failed,The search did not work. Check your connection and try again.,Shown in a find field when the search failed.,खोज नहीं हो सकी। अपना कनेक्शन जाँचें और फिर कोशिश करें।,தேடல் வேலை செய்யவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.,to check
+app,common.find.remove,Remove {name},Takes a chosen person off the list; {name} is that person.,{name} को हटाएँ,{name} ஐ நீக்கவும்,to check
 app,common.loading,Loading…,Shown while data is loading.,लोड हो रहा है…,ஏற்றுகிறது…,to check
 app,common.empty,Nothing here yet,Shown when a list or table has no items.,अभी यहाँ कुछ नहीं है,இங்கே இன்னும் எதுவும் இல்லை,to check
 app,common.error,Something went wrong,Generic error message when a request fails.,कुछ गलत हो गया,ஏதோ தவறு நடந்தது,to check
@@ -35,6 +41,9 @@ app,common.closeMenu,Close menu,Button label: close the mobile navigation drawer
 app,common.notifications,Notifications,Accessible region label for toast notifications.,सूचनाएँ,அறிவிப்புகள்,to check
 app,common.closeNotification,Close notification,Button label: dismiss a toast notification.,सूचना बंद करें,அறிவிப்பை மூடு,to check
 app,common.demoNotice,Demo data. Nothing on this screen is real.,Banner notice shown on screens displaying mock prototype data.,डेमो डेटा। इस स्क्रीन पर कुछ भी वास्तविक नहीं है।,டெமோ தரவு. இந்தத் திரையில் உள்ள எதுவும் உண்மையானது அல்ல.,to check
+app,common.classField.thisYear,This year,Choice in the list of academic years beside a class field: the classes of the running year.,इस वर्ष,இந்த ஆண்டு,to check
+app,common.cutList.title,This list is very long,Title of the notice shown when a list is too long to be loaded whole.,यह सूची बहुत लंबी है,இந்தப் பட்டியல் மிக நீளமானது,to check
+app,common.cutList.body,"You see {shown, number} of {total, number} entries. Use a filter or a search to find the others.",Says how many entries of a very long list are shown. {shown} and {total} are numbers.,"आप {total, number} में से {shown, number} प्रविष्टियाँ देख रहे हैं। बाकी खोजने के लिए फ़िल्टर या खोज का उपयोग करें।","{total, number} பதிவுகளில் {shown, number} மட்டும் காட்டப்படுகின்றன. மற்றவற்றைக் காண வடிகட்டி அல்லது தேடலைப் பயன்படுத்துங்கள்.",to check
 app,common.tenantFrozen.title,This institution is frozen,Warning banner title shown across the app when the institution is frozen for offboarding or a move.,यह संस्थान फ़्रीज़ किया गया है,இந்த நிறுவனம் முடக்கப்பட்டுள்ளது,to check
 app,common.tenantFrozen.body,"It is being moved or is leaving NexusCampus. You can still sign in and read everything, but changes are not saved.",Warning banner body explaining that a frozen institution allows reading data but refuses saving changes.,"इसे स्थानांतरित किया जा रहा है या यह NexusCampus छोड़ रहा है। आप अभी भी साइन इन कर सकते हैं और सब कुछ पढ़ सकते हैं, लेकिन बदलाव सहेजे नहीं जाते।","இது இடமாற்றம் செய்யப்படுகிறது அல்லது NexusCampus-ஐ விட்டு வெளியேறுகிறது. நீங்கள் தொடர்ந்து உள்நுழைந்து அனைத்தையும் படிக்கலாம், ஆனால் மாற்றங்கள் சேமிக்கப்படாது.",to check
 app,common.syncSynced,Synced,Sync status: all local changes are synced with the server.,सिंक हो गया,ஒத்திசைக்கப்பட்டது,to check
@@ -115,6 +124,10 @@ app,m02.users.colStatus,Status,Users table column: account status.,स्थि�
 app,m02.users.colLastSignIn,Last sign-in,Users table column: when the user last signed in.,अंतिम साइन-इन,கடைசி உள்நுழைவு,to check
 app,m02.users.never,Never,Shown when a user has never signed in.,कभी नहीं,ஒருபோதும் இல்லை,to check
 app,m02.users.statusFilter,Status,Label of the status filter above the users table.,स्थिति,நிலை,to check
+app,m02.users.sortLabel,Order,Label of the choice of order above the users table.,क्रम,வரிசை,to check
+app,m02.users.sort.name,Name,Order of the users table: by name.,नाम,பெயர்,to check
+app,m02.users.sort.newest,Latest sign-in first,Order of the users table: those who signed in most recently come first.,सबसे हालिया साइन-इन पहले,அண்மையில் உள்நுழைந்தவர் முதலில்,to check
+app,m02.users.sort.oldest,Longest without sign-in first,Order of the users table: those whose last sign-in is longest ago come first.,सबसे पुराना साइन-इन पहले,நீண்ட காலம் உள்நுழையாதவர் முதலில்,to check
 app,m02.users.statusAll,All statuses,Status filter option: show every status.,सभी स्थितियाँ,அனைத்து நிலைகளும்,to check
 app,m02.users.status.invited,Invited,"User status: invited, has not signed in yet.",आमंत्रित,அழைக்கப்பட்டார்,to check
 app,m02.users.status.active,Active,User status: active account.,सक्रिय,செயலில்,to check
@@ -1092,6 +1105,15 @@ app,m13.nav.summary,"Search learners and view profiles, enrolments, documents an
 app,m13.learners.intro,"Browse learner records and open a profile for enrolments, documents and family links.",Intro text under the learners page title.,"शिक्षार्थियों के रिकॉर्ड देखें और नामांकन, दस्तावेज़ व पारिवारिक संबंधों के लिए प्रोफ़ाइल खोलें।","கற்பவர் பதிவுகளைப் பார்த்து, சேர்க்கைகள், ஆவணங்கள் மற்றும் குடும்ப இணைப்புகளுக்குச் சுயவிவரத்தைத் திறக்கவும்.",to check
 app,m13.learners.searchLabel,Search learners,Label of the search input on the learners list.,शिक्षार्थी खोजें,கற்பவர்களைத் தேடு,to check
 app,m13.learners.searchPlaceholder,Search by name or learner number…,Placeholder inside the learner search input.,नाम या शिक्षार्थी संख्या से खोजें…,பெயர் அல்லது கற்பவர் எண்ணால் தேடு…,to check
+app,m13.learners.needsInternet,This list is not saved on this device. Connect to the internet to see it.,"Shown offline for a search, filter or page of learners that was not opened before.",यह सूची इस डिवाइस पर सहेजी नहीं गई है। इसे देखने के लिए इंटरनेट से जुड़ें।,இந்தப் பட்டியல் இந்தச் சாதனத்தில் சேமிக்கப்படவில்லை. இதைப் பார்க்க இணையத்துடன் இணையவும்.,to check
+app,m13.learners.classFilter,Class,Label of the class filter on the learners list.,कक्षा,வகுப்பு,to check
+app,m13.learners.allClasses,All classes,Choice of the class filter: no filter.,सभी कक्षाएँ,அனைத்து வகுப்புகள்,to check
+app,m13.learners.statusFilter,Status,Label of the status filter on the learners list.,स्थिति,நிலை,to check
+app,m13.learners.allStatuses,All statuses,Choice of the status filter: no filter.,सभी स्थितियाँ,அனைத்து நிலைகள்,to check
+app,m13.learners.sortLabel,Order,Label of the choice of order on the learners list.,क्रम,வரிசை,to check
+app,m13.learners.sort.name,Name,Order of the learners list: by name.,नाम,பெயர்,to check
+app,m13.learners.sort.number,Learner number,Order of the learners list: by learner number.,शिक्षार्थी संख्या,கற்பவர் எண்,to check
+app,m13.learners.sort.newest,Newest first,Order of the learners list: last admitted first.,नवीनतम पहले,புதியவர்கள் முதலில்,to check
 app,m13.learners.listLabel,Learners,Accessible label for the list of learner records.,शिक्षार्थी,கற்பவர்கள்,to check
 app,m13.learners.empty,No learners yet,Empty state title when no learners are visible.,अभी कोई शिक्षार्थी नहीं,இன்னும் கற்பவர்கள் இல்லை,to check
 app,m13.learners.emptyBody,Learner records you can view will appear here.,Empty state description when no learners are visible.,आपके लिए उपलब्ध शिक्षार्थियों के रिकॉर्ड यहाँ दिखाई देंगे।,நீங்கள் பார்க்கக்கூடிய கற்பவர் பதிவுகள் இங்கே தோன்றும்.,to check
@@ -1227,6 +1249,11 @@ app,m14.write.conflict,"Check existing dates, contacts and court restrictions be
 app,m14.write.ended,Ended,Family records form. Ended,समाप्त,முடிந்தது,to check
 app,m14.write.future,Starts later,Family records form. Starts later,बाद में शुरू होगा,பின்னர் தொடங்கும்,to check
 app,m14.families.intro,"View households, family members, guardian pickup rights and authorised pickups.",Intro text under the families page title.,"परिवार, सदस्य, अभिभावकों के ले जाने के अधिकार और अधिकृत व्यक्ति देखें।","குடும்பங்கள், உறுப்பினர்கள், பாதுகாவலர் அழைத்துச் செல்லும் உரிமைகள் மற்றும் அங்கீகரிக்கப்பட்டவர்களைப் பார்க்கவும்.",to check
+app,m14.families.searchLabel,Search families,Label of the search box above the families.,परिवार खोजें,குடும்பங்களைத் தேடுங்கள்,to check
+app,m14.families.searchPlaceholder,Name of the family or a member,Hint inside the search box above the families.,परिवार या किसी सदस्य का नाम,குடும்பம் அல்லது உறுப்பினரின் பெயர்,to check
+app,m14.families.noMatches,No families match,Empty state title when a search finds no family.,कोई परिवार नहीं मिला,பொருந்தும் குடும்பம் இல்லை,to check
+app,m14.families.noMatchesBody,Try another part of the name.,Empty state description when a search finds no family.,नाम का कोई दूसरा भाग लिखकर देखें।,பெயரின் வேறு பகுதியை முயலுங்கள்.,to check
+app,m14.families.needsInternet,This page or search needs the internet,"Shown offline for a page of families that was not opened before, or for a search.",इस पेज या खोज के लिए इंटरनेट चाहिए,இந்தப் பக்கம் அல்லது தேடலுக்கு இணையம் தேவை,to check
 app,m14.families.listLabel,Households,Accessible label for the list of households.,परिवार,குடும்பங்கள்,to check
 app,m14.families.empty,No households yet,Empty state title when no households are visible.,अभी कोई परिवार नहीं,இன்னும் குடும்பங்கள் இல்லை,to check
 app,m14.families.emptyBody,Households you can view will appear here.,Empty state description when no households are visible.,आपके लिए उपलब्ध परिवार यहाँ दिखाई देंगे।,நீங்கள் பார்க்கக்கூடிய குடும்பங்கள் இங்கே தோன்றும்.,to check
@@ -1797,6 +1824,7 @@ app,m17.page.intro,Choose a class group and a session to take roll call.,Instruc
 app,m17.page.classGroup,Class group,Label for the class group selector.,कक्षा समूह,வகுப்புக் குழு,to check
 app,m17.sessions.title,Attendance sessions,Heading for the list of dated sessions.,उपस्थिति सत्र,வருகைப் பதிவு அமர்வுகள்,to check
 app,m17.sessions.empty,No attendance sessions for this class group,Shown when the selected group has no sessions.,इस कक्षा समूह के लिए कोई उपस्थिति सत्र नहीं है,இந்த வகுப்புக் குழுவுக்கு வருகைப் பதிவு அமர்வுகள் இல்லை,to check
+app,m17.sessions.older,Show older sessions,Button below the roll calls of a class that shows more of its past sessions.,पुराने सत्र दिखाएँ,பழைய அமர்வுகளைக் காட்டு,to check
 app,m17.mode.daily,Daily,A roll call for the day.,दैनिक,தினசரி,to check
 app,m17.mode.period,Period,A roll call for a timetable period.,कालांश,பாடவேளை,to check
 app,m17.mode.session,Session,A roll call for a batch session.,सत्र,அமர்வு,to check
@@ -1873,6 +1901,8 @@ app,m18.page.tabPlans,Plans & refunds,"Staff-only tab label showing fee heads, p
 app,m18.page.error,Could not load fee records.,Error heading when the Fees page fails to load.,शुल्क अभिलेख लोड नहीं हो सके।,கட்டணப் பதிவுகளை ஏற்ற முடியவில்லை.,to check
 app,m18.invoices.filterStatus,Filter by status,Select label to filter fee invoices by status.,स्थिति के अनुसार छाँटें,நிலையின் அடிப்படையில் வடிகட்டவும்,to check
 app,m18.invoices.allStatuses,All statuses,Select option showing invoices of every status.,सभी स्थितियाँ,அனைத்து நிலைகளும்,to check
+app,m18.invoices.open,Still to pay,Choice in the invoice filter: every invoice that waits for money.,अभी देय,செலுத்த வேண்டியவை,to check
+app,m18.invoices.overdue,Overdue,Choice in the invoice filter: invoices whose last day to pay is over.,देय तिथि बीत चुकी,கெடு கடந்தவை,to check
 app,m18.invoices.listLabel,Fee invoices,Accessible label for the list of fee invoices.,शुल्क चालान,கட்டணப் பட்டியல்கள்,to check
 app,m18.invoices.dueOn,Due {date},Invoice due date label. {date} is a formatted calendar date.,देय तिथि {date},செலுத்த வேண்டிய நாள் {date},to check
 app,m18.invoices.total,Total,Label for the invoice total amount.,कुल,மொத்தம்,to check
@@ -2657,7 +2687,7 @@ app,m28.card.notices,Notices,Home card counting notices visible to the viewer.,�
 app,m28.card.leave,Pending leave requests,Staff home card counting pending learner leave requests.,लंबित अवकाश अनुरोध,நிலுவையிலுள்ள விடுப்புக் கோரிக்கைகள்,to check
 app,m28.card.kpi,Key metrics,Leadership home card for dashboard metrics.,प्रमुख मापदंड,முக்கிய அளவீடுகள்,to check
 app,m28.card.alerts,Alerts,Leadership home card counting items that need attention.,चेतावनियाँ,விழிப்பூட்டல்கள்,to check
-app,m28.kpi.attendance,Attendance rate,"Dashboard percentage of attendance marks recorded as present, late or remote.",उपस्थिति दर,வருகை விகிதம்,to check
+app,m28.kpi.attendance,"Attendance, last 10 class days","Dashboard percentage of attendance marks recorded as present, late or remote on the last 10 class days.","उपस्थिति, कक्षाओं के पिछले 10 दिन","வருகை, கடந்த 10 வகுப்பு நாட்கள்",to check
 app,m28.kpi.collected,Fees collected,Dashboard total paid against fee invoices in the institution currency.,वसूला गया शुल्क,வசூலிக்கப்பட்ட கட்டணம்,to check
 app,m28.kpi.outstanding,Fees outstanding,Dashboard total balance due on fee invoices in the institution currency.,बकाया शुल्क,நிலுவைக் கட்டணம்,to check
 app,m28.kpi.admissions,Open admissions,Dashboard count of admission applications awaiting a final outcome.,प्रक्रिया में प्रवेश आवेदन,செயலிலுள்ள சேர்க்கை விண்ணப்பங்கள்,to check
@@ -3126,6 +3156,7 @@ app,m30.page.intro,"Browse your course spaces, follow modules and items, and joi
 app,m30.spaces.listLabel,Course spaces,Accessible label for the list of course spaces on the Courses screen.,पाठ्यक्रम कक्ष सूची,பாடநெறி இடங்கள்,to check
 app,m30.spaces.open,Open,Button label to open a course space card.,खोलें,திற,to check
 app,m30.spaces.openLabel,Open {title},Accessible label for the Open button on a course space card. {title} is the course space title.,{title} खोलें,{title}-ஐத் திற,to check
+app,m30.spaces.noMatch,No course matches your search,Shown when the words typed in the search field match no course.,आपकी खोज से कोई पाठ्यक्रम मेल नहीं खाता,உங்கள் தேடலுக்குப் பொருந்தும் பாடநெறி இல்லை,to check
 app,m30.spaces.empty,No course spaces yet,Empty state heading when the viewer has no course spaces.,अभी कोई पाठ्यक्रम कक्ष नहीं है,இன்னும் பாடநெறி இடங்கள் இல்லை,to check
 app,m30.spaces.emptyBody,Course spaces you teach or are enrolled in will appear here.,Empty state description when no course spaces are available for the viewer.,वे पाठ्यक्रम कक्ष यहाँ दिखाई देंगे जिन्हें आप पढ़ाते हैं या जिनमें आप नामांकित हैं।,நீங்கள் கற்பிக்கும் அல்லது சேர்ந்துள்ள பாடநெறி இடங்கள் இங்கே தோன்றும்.,to check
 app,m30.spaces.error,Course spaces could not be loaded.,Error heading when loading the viewer's course spaces fails.,पाठ्यक्रम कक्ष लोड नहीं हो सके।,பாடநெறி இடங்களை ஏற்ற முடியவில்லை.,to check
@@ -3337,6 +3368,9 @@ app,m32.nav.summary,"View coursework, send answers and track submissions.",Assig
 app,m32.page.intro,Choose an assignment from your course space to see its instructions and deadlines.,Instructions above the course assignment list.,निर्देश और अंतिम तिथियाँ देखने के लिए अपने पाठ्यक्रम का असाइनमेंट चुनें।,வழிமுறைகளையும் காலக்கெடுவையும் காண உங்கள் பாடப்பகுதியிலிருந்து ஓர் ஒப்படைப்பைத் தேர்ந்தெடுக்கவும்.,to check
 app,m32.list.filter,Filter by status,Assignment status filter label.,स्थिति के अनुसार छाँटें,நிலைப்படி வடிகட்டவும்,to check
 app,m32.list.all,All statuses,Option to show every assignment status.,सभी स्थितियाँ,எல்லா நிலைகளும்,to check
+app,m32.list.course,Course,Label of the field that shows the assignments of one course only.,पाठ्यक्रम,பாடநெறி,to check
+app,m32.list.myCourses,My courses,Choice in the course field: assignments of the courses the viewer teaches.,मेरे पाठ्यक्रम,என் பாடநெறிகள்,to check
+app,m32.list.allCourses,All courses,Choice in the course field: assignments of every course the viewer sees.,सभी पाठ्यक्रम,எல்லா பாடநெறிகளும்,to check
 app,m32.list.empty,No assignments to show,Empty assignment list or filter result.,दिखाने के लिए कोई असाइनमेंट नहीं है,காட்ட ஒப்படைப்புகள் எதுவும் இல்லை,to check
 app,m32.item.group,Group work,Assignment badge for collaborative work.,समूह कार्य,குழுப்பணி,to check
 app,m32.item.peer,Peer review,Assignment badge for peer reviews.,सहपाठी समीक्षा,சக மாணவர் மதிப்பாய்வு,to check
@@ -4555,6 +4589,10 @@ app,m47.tab.recruitment,Recruitment,Tab label for job posts and applicants.,भ�
 app,m47.offline.loadMore,Connect to load more,Shown when a section was not loaded before going offline.,अधिक लोड करने के लिए कनेक्ट करें,மேலும் ஏற்ற இணைக்கவும்,to check
 app,m47.staff.title,Staff records,Heading of the staff employment records list.,कर्मचारी अभिलेख,பணியாளர் பதிவுகள்,to check
 app,m47.staff.label,Staff employment records,Accessible label of the staff records list.,कर्मचारी रोजगार अभिलेख,பணியாளர் பணிப் பதிவுகள்,to check
+app,m47.staff.search,Search by name or employee number,Label of the search field above the staff records.,नाम या कर्मचारी संख्या से खोजें,பெயர் அல்லது பணியாளர் எண்ணால் தேடு,to check
+app,m47.staff.statusFilter,Status,Label of the status filter above the staff records.,स्थिति,நிலை,to check
+app,m47.staff.allStatuses,All statuses,Option of the staff status filter that shows everyone.,सभी स्थितियाँ,அனைத்து நிலைகள்,to check
+app,m47.staff.noMatches,No staff match,Empty state title when a search or filter matches no staff records.,कोई कर्मचारी मेल नहीं खाता,பொருந்தும் பணியாளர்கள் இல்லை,to check
 app,m47.staff.empty,No staff records yet,Empty state when there are no staff employment records.,अभी कोई कर्मचारी अभिलेख नहीं,இன்னும் பணியாளர் பதிவுகள் இல்லை,to check
 app,m47.staff.unknown,Staff member,Fallback label when a staff member's name is not available.,कर्मचारी,பணியாளர்,to check
 app,m47.staff.numbered,Staff member {number},Numbered fallback label for a staff row when the person's name is not available.,कर्मचारी {number},பணியாளர் {number},to check
@@ -4852,6 +4890,12 @@ app,m48.payslip.bankAccount,Bank account,Summary label for the masked bank accou
 app,m48.payslip.bankMasked,•••• {last4},Masked bank account number showing only the last four digits. {last4} is four digits.,•••• {last4},•••• {last4},to check
 app,m48.component.basic,Basic pay,Pay component name for component code BASIC.,मूल वेतन,அடிப்படை ஊதியம்,to check
 app,m48.component.demoWithholding,Demo withholding,Pay component name for component code DEMO_WITHHOLDING.,डेमो कटौती,மாதிரிப் பிடித்தம்,to check
+app,m48.component.da,Dearness allowance,Name of a pay component on a payslip in India.,महँगाई भत्ता,அகவிலைப்படி,to check
+app,m48.component.hra,House rent allowance,Name of a pay component on a payslip in India.,मकान किराया भत्ता,வீட்டு வாடகைப்படி,to check
+app,m48.component.travel,Travel allowance,Name of a pay component on a payslip in India.,यात्रा भत्ता,பயணப்படி,to check
+app,m48.component.pf,Provident fund,Name of a pay component on a payslip in India.,भविष्य निधि,வருங்கால வைப்பு நிதி,to check
+app,m48.component.esi,State insurance (ESI),Name of a pay component on a payslip in India.,राज्य बीमा (ESI),மாநிலக் காப்பீடு (ESI),to check
+app,m48.component.ptax,Professional tax,Name of a pay component on a payslip in India.,व्यवसाय कर,தொழில் வரி,to check
 app,m48.runs.title,Pay runs,Section heading for the list of institution pay runs.,वेतन-चक्र,ஊதிய ஓட்டங்கள்,to check
 app,m48.runs.label,Pay runs,Accessible label for the list of pay runs.,वेतन-चक्र,ஊதிய ஓட்டங்கள்,to check
 app,m48.runs.empty,No pay runs yet,Empty state heading when no pay runs exist.,अभी कोई वेतन-चक्र नहीं,இன்னும் ஊதிய ஓட்டங்கள் இல்லை,to check
@@ -4900,6 +4944,8 @@ app,m48.filings.submittedAt,Submitted: {date},Submission timestamp of a statutor
 app,m48.filings.reference,Reference: {reference},External statutory portal reference for a submitted filing.,संदर्भ: {reference},குறிப்பு எண்: {reference},to check
 app,m48.filings.rejectionNote,Rejection note: {note},Reason recorded when a statutory filing was rejected.,अस्वीकृति टिप्पणी: {note},நிராகரிப்புக் குறிப்பு: {note},to check
 app,m48.filingKind.monthlyWithholding,Monthly withholding,Statutory filing kind: monthly payroll withholding return.,मासिक कटौती विवरणी,மாதாந்திர பிடித்தத் தாக்கல்,to check
+app,m48.filingKind.providentFund,Provident fund,Kind of statutory payroll filing in India.,भविष्य निधि,வருங்கால வைப்பு நிதி,to check
+app,m48.filingKind.stateInsurance,State insurance (ESI),Kind of statutory payroll filing in India.,राज्य बीमा (ESI),மாநிலக் காப்பீடு (ESI),to check
 app,m48.filingStatus.draft,Draft,Statutory filing status: draft.,प्रारूप,வரைவு,to check
 app,m48.filingStatus.generated,Generated,Statutory filing status: file generated for portal submission.,निर्मित,உருவாக்கப்பட்டது,to check
 app,m48.filingStatus.submitted,Submitted,Statutory filing status: submitted to the statutory portal.,जमा किया गया,சமர்ப்பிக்கப்பட்டது,to check
@@ -5022,6 +5068,8 @@ app,m49.balances.taken,Taken,Label for leave days already taken.,ली गई,�
 app,m49.balances.pending,Pending,Label for leave days awaiting approval.,लंबित,நிலுவையில்,to check
 app,m49.balances.left,Left,Label for remaining available leave days.,शेष,மீதம்,to check
 app,m49.leave.unknownType,Leave,Fallback leave type name when the leave type record cannot be found.,छुट्टी,விடுப்பு,to check
+app,m49.toDecide.title,Leave waiting for a decision,Heading and list label of the leave requests of all staff that an approver still has to decide.,निर्णय की प्रतीक्षा में छुट्टी अनुरोध,முடிவுக்காகக் காத்திருக்கும் விடுப்புகள்,to check
+app,m49.toDecide.empty,No leave is waiting for a decision,Empty state when no leave request of any staff member is pending.,कोई छुट्टी अनुरोध निर्णय की प्रतीक्षा में नहीं है,எந்த விடுப்பும் முடிவுக்காகக் காத்திருக்கவில்லை,to check
 app,m49.requests.title,Leave requests,Section heading for staff leave requests.,छुट्टी अनुरोध,விடுப்புக் கோரிக்கைகள்,to check
 app,m49.requests.label,Leave requests,Accessible label for the list of staff leave requests.,छुट्टी अनुरोध,விடுப்புக் கோரிக்கைகள்,to check
 app,m49.requests.empty,No leave requests yet,Empty state heading when no leave requests exist for the selected staff member.,अभी कोई छुट्टी अनुरोध नहीं,இன்னும் விடுப்புக் கோரிக்கைகள் இல்லை,to check
@@ -5389,6 +5437,10 @@ app,m57.assets.usefulLifeMonths,{months} months,Useful life duration in months.,
 app,m57.assets.residualValue,Residual value,Label for an asset's residual value in the detail panel.,अवशिष्ट मूल्य,எஞ்சிய மதிப்பு,to check
 app,m57.assets.disposedOn,Disposed on,Label for the disposal date of a disposed asset.,निपटान तिथि,அகற்றிய தேதி,to check
 app,m57.assets.unknownAsset,Asset,Fallback label when a referenced asset is not in the loaded list.,परिसंपत्ति,சொத்து,to check
+app,m57.assets.categoryFilter,Category,Label of the filter by kind above the asset register.,श्रेणी,வகை,to check
+app,m57.assets.allCategories,All categories,Option of the asset filter that shows every kind.,सभी श्रेणियाँ,அனைத்து வகைகள்,to check
+app,m57.assets.statusFilter,Status,Label of the filter by state above the asset register.,स्थिति,நிலை,to check
+app,m57.assets.allStatuses,All statuses,Option of the asset filter that shows every state.,सभी स्थितियाँ,அனைத்து நிலைகள்,to check
 app,m57.assetCategory.furniture,Furniture,Asset category badge: furniture.,फ़र्नीचर,மரச்சாமான்கள்,to check
 app,m57.assetCategory.it,IT equipment,Asset category badge: IT equipment.,आईटी उपकरण,தகவல் தொழில்நுட்ப உபகரணம்,to check
 app,m57.assetCategory.lab,Laboratory,Asset category badge: laboratory equipment.,प्रयोगशाला,ஆய்வகம்,to check
@@ -6667,6 +6719,7 @@ app,m52.filter.includeInactive,Include inactive,Switch label for transport manag
 app,m52.filter.date,Date,Date input label to filter transport trips by date.,तारीख,தேதி,to check
 app,m52.filter.status,Status,Select label to filter transport trips by status.,स्थिति,நிலை,to check
 app,m52.filter.allStatuses,All statuses,Default option in the trip status filter.,सभी स्थितियाँ,அனைத்து நிலைகளும்,to check
+app,m52.filter.allRoutes,All routes,Choice that shows the stops of learners on every bus route.,सभी मार्ग,அனைத்து வழித்தடங்களும்,to check
 app,m52.filter.kind,Type,Select label to filter AI route suggestions by kind.,प्रकार,வகை,to check
 app,m52.filter.allKinds,All types,Default option in the suggestion kind filter.,सभी प्रकार,அனைத்து வகைகளும்,to check
 app,m52.filter.decision,Decision,Select label to filter AI route suggestions by decision.,निर्णय,முடிவு,to check
