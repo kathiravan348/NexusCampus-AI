@@ -58,7 +58,7 @@
 | NEX-865 | Camera module (M92): shapes, rights and catalogue entry — **SP** | done | Claude | 850 | CAM-001, CAM-003 |
 | NEX-866 | Camera and recorder list: building, gate, classroom, bus; private places refused — **SP** | done | Claude | 865 | CAM-001 |
 | NEX-867 | Recorder health: offline, covered, wrong clock, gaps in recording — **SP** | done | Claude | 866 | CAM-002 |
-| NEX-868 | Who may watch: the admin chooses people, rooms and hours; people are told about cameras — **SP** | in-progress | Claude | 866 | CAM-003 |
+| NEX-868 | Who may watch: the admin chooses people, rooms and hours; people are told about cameras — **SP** | done | Claude | 866 | CAM-003 |
 | NEX-869 | Live view on the school network: every view is logged and access can end at once — **SP** | draft | — | 868 | CAM-003 |
 | NEX-870 | From a bus or gate incident to the right moment on the recorder — **SP** | draft | — | 869 | CAM-004 |
 

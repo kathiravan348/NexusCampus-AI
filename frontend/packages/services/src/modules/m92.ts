@@ -1,14 +1,20 @@
 import {
+  CameraClassroomRuleSchema,
+  CameraNoticeSchema,
   CameraPlacesSchema,
   CameraProblemSchema,
   CameraRecorderSchema,
   CameraSchema,
+  CameraViewerChoicesSchema,
+  CameraViewerEntrySchema,
   PAGE_SIZE_MAX,
   pageSchema,
   type CameraChangeInput,
+  type CameraClassroomRuleInput,
   type CameraInput,
   type CameraRecorderChangeInput,
   type CameraRecorderInput,
+  type CameraViewerInput,
 } from "@nexus/contracts";
 import { queryKeys, type KeyScope } from "../keys";
 import { NO_PERSIST, useScopedQuery } from "../query";
@@ -26,6 +32,9 @@ interface Change<T> {
 const recorders = (s: KeyScope) => queryKeys.m92.recorders(s);
 const cameras = (s: KeyScope) => queryKeys.m92.cameras(s);
 const problems = (s: KeyScope) => queryKeys.m92.problems(s);
+const viewers = (s: KeyScope) => queryKeys.m92.viewers(s);
+const choices = (s: KeyScope) => queryKeys.m92.viewerChoices(s);
+const notice = (s: KeyScope) => queryKeys.m92.notice(s);
 
 export const useCameraRecorders = () =>
   useScopedQuery(
@@ -77,12 +86,14 @@ export const useChangeCameraRecorder = () =>
       body: input,
     }),
     CameraRecorderSchema,
-    [recorders, problems],
+    [recorders, problems, notice],
   );
 
 export const useAddCamera = () =>
   useOnlineWrite("POST", (body: CameraInput) => ({ path: "/cameras", body }), CameraSchema, [
     cameras,
+    choices,
+    notice,
   ]);
 
 export const useChangeCamera = () =>
@@ -93,5 +104,66 @@ export const useChangeCamera = () =>
       body: input,
     }),
     CameraSchema,
-    [cameras, problems],
+    [cameras, problems, choices, notice],
+  );
+
+/** Who may watch (NEX-868, D349): choices in force first, then the ended ones. */
+export const useCameraViewers = () =>
+  useScopedQuery(
+    viewers,
+    (c, signal) => c.get("/camera-viewers", pageSchema(CameraViewerEntrySchema), all, { signal }),
+    true,
+    NO_PERSIST,
+  );
+
+/** People, cameras and the state of the classroom lock. */
+export const useCameraViewerChoices = () =>
+  useScopedQuery(
+    choices,
+    (c, signal) =>
+      c.get("/camera-viewer-choices", CameraViewerChoicesSchema, undefined, { signal }),
+    true,
+    NO_PERSIST,
+  );
+
+export const useChooseCameraViewer = () =>
+  useOnlineWrite(
+    "POST",
+    (body: CameraViewerInput) => ({ path: "/camera-viewers", body }),
+    CameraViewerEntrySchema,
+    [viewers],
+  );
+
+export const useEndCameraViewer = () =>
+  useOnlineWrite(
+    "POST",
+    (id: string) => ({ path: `/camera-viewers/${encodeURIComponent(id)}/end`, body: {} }),
+    CameraViewerEntrySchema,
+    [viewers],
+  );
+
+export const useOpenClassrooms = () =>
+  useOnlineWrite(
+    "POST",
+    (body: CameraClassroomRuleInput) => ({ path: "/camera-classroom-rules", body }),
+    CameraClassroomRuleSchema,
+    [choices],
+  );
+
+/** Locks classrooms again and ends every choice with a classroom camera. */
+export const useLockClassrooms = () =>
+  useOnlineWrite(
+    "POST",
+    (id: string) => ({ path: `/camera-classroom-rules/${encodeURIComponent(id)}/end`, body: {} }),
+    CameraClassroomRuleSchema,
+    [choices, viewers],
+  );
+
+/** For everybody at the school: in which kinds of places cameras are in use. */
+export const useCameraNotice = (enabled: boolean) =>
+  useScopedQuery(
+    notice,
+    (c, signal) => c.get("/camera-notice", CameraNoticeSchema, undefined, { signal }),
+    enabled,
+    NO_PERSIST,
   );

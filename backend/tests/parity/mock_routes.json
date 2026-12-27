@@ -4642,6 +4642,11 @@
   {
     "module": "M92",
     "method": "GET",
+    "path": "/camera-notice"
+  },
+  {
+    "module": "M92",
+    "method": "GET",
     "path": "/camera-places"
   },
   {
@@ -4653,6 +4658,16 @@
     "module": "M92",
     "method": "GET",
     "path": "/camera-recorders"
+  },
+  {
+    "module": "M92",
+    "method": "GET",
+    "path": "/camera-viewer-choices"
+  },
+  {
+    "module": "M92",
+    "method": "GET",
+    "path": "/camera-viewers"
   },
   {
     "module": "M92",
@@ -4672,7 +4687,27 @@
   {
     "module": "M92",
     "method": "POST",
+    "path": "/camera-classroom-rules"
+  },
+  {
+    "module": "M92",
+    "method": "POST",
+    "path": "/camera-classroom-rules/{id}/end"
+  },
+  {
+    "module": "M92",
+    "method": "POST",
     "path": "/camera-recorders"
+  },
+  {
+    "module": "M92",
+    "method": "POST",
+    "path": "/camera-viewers"
+  },
+  {
+    "module": "M92",
+    "method": "POST",
+    "path": "/camera-viewers/{id}/end"
   },
   {
     "module": "M92",

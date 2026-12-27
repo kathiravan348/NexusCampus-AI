@@ -1,13 +1,14 @@
 """M92 answers and inputs (`frontend/packages/contracts/src/cameras.ts`). No answer says how to reach a recorder."""
 
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from ipaddress import AddressValueError, IPv4Address, IPv4Network
 from typing import Annotated, Literal, Self
 
 from pydantic import AfterValidator, BeforeValidator, Field, model_validator
 
 from nexus.core.schemas import Contract
-from nexus.modules.m60.write_router import RecordId, WriteInput, _trimmed
+from nexus.modules.m51.schemas import ClockTime
+from nexus.modules.m60.write_router import Day, RecordId, WriteInput, _trimmed
 from nexus.modules.m60.writes import invalid_field
 
 Protocol = Literal["onvif", "rtsp"]
@@ -135,3 +136,113 @@ class CameraIn(WriteInput):
 class CameraChangeIn(WriteInput):
     name: Name
     active: bool
+
+
+class ClassroomRuleOut(Contract):
+    id: str
+    tenant_id: str
+    institution_id: str
+    basis: str
+    confirmed_by_staff_profile_id: str
+    confirmed_at: datetime
+    ended_at: datetime | None
+
+
+class ViewerRow(Contract):
+    id: str
+    tenant_id: str
+    institution_id: str
+    campus_id: str
+    staff_profile_id: str
+    camera_ids: list[str]
+    weekdays: list[int]
+    start_time: ClockTime
+    end_time: ClockTime
+    from_: date = Field(alias="from")
+    to: date
+    chosen_by_staff_profile_id: str
+    created_at: datetime
+    ended_at: datetime | None
+
+
+class ViewerOut(ViewerRow):
+    staff_name: str
+    chosen_by_name: str
+    #: The roles of the person still allow every camera of the choice.
+    qualifies: bool
+
+
+class InstitutionOption(Contract):
+    id: str
+    name: str
+    #: The confirmation in force; `null`: classrooms are locked.
+    rule: ClassroomRuleOut | None
+    confirmed_by_name: str | None
+    may_change: bool
+
+
+class CampusChoice(Contract):
+    id: str
+    name: str
+    institution_id: str
+
+
+class CameraChoice(Contract):
+    id: str
+    name: str
+    campus_id: str
+    place_kind: PlaceKind
+    active: bool
+
+
+class PersonChoice(Contract):
+    staff_profile_id: str
+    name: str
+    #: Where the person may be chosen for cameras outside classrooms, and for classroom cameras.
+    campus_ids: list[str]
+    classroom_campus_ids: list[str]
+
+
+class ViewerChoicesOut(Contract):
+    institutions: list[InstitutionOption]
+    campuses: list[CampusChoice]
+    cameras: list[CameraChoice]
+    people: list[PersonChoice]
+
+
+class NoticeCampus(Contract):
+    name: str
+    places: list[PlaceKind]
+
+
+class NoticeOut(Contract):
+    campuses: list[NoticeCampus]
+
+
+class ClassroomRuleIn(WriteInput):
+    institution_id: RecordId
+    basis: Annotated[str, BeforeValidator(_trimmed(500))]
+    rules_checked: Literal[True]
+    people_told: Literal[True]
+
+
+class ViewerIn(WriteInput):
+    staff_profile_id: RecordId
+    camera_ids: Annotated[list[RecordId], Field(min_length=1, max_length=100)]
+    weekdays: Annotated[list[Annotated[int, Field(ge=1, le=7)]], Field(min_length=1, max_length=7)]
+    start_time: ClockTime
+    end_time: ClockTime
+    from_: Day = Field(alias="from")
+    to: Day
+
+    @model_validator(mode="after")
+    def _fits(self) -> Self:
+        for path, wrong in (
+            ("cameraIds", len(set(self.camera_ids)) != len(self.camera_ids)),
+            ("weekdays", len(set(self.weekdays)) != len(self.weekdays)),
+            ("endTime", self.end_time <= self.start_time),
+            ("to", not self.from_ <= self.to <= self.from_ + timedelta(days=366)),
+        ):
+            if wrong:
+                raise invalid_field(path)
+        return self

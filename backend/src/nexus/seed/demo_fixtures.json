@@ -61041,6 +61041,19 @@
         "createdAt": "2026-12-01T09:00:00Z"
       },
       {
+        "id": "cam-rv-s1",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-south",
+        "recorderId": "crc-rv-south",
+        "channel": 2,
+        "name": "Year 5 room",
+        "placeKind": "classroom",
+        "placeId": "rom-rv-s1",
+        "active": true,
+        "createdAt": "2026-12-01T09:00:00Z"
+      },
+      {
         "id": "cam-rv-bus",
         "tenantId": "ten-rv",
         "institutionId": "ins-rv",
@@ -61111,6 +61124,68 @@
         "kind": "gap",
         "startedAt": "2026-12-10T04:00:00Z",
         "endedAt": "2026-12-11T05:30:00Z"
+      }
+    ],
+    "cameraClassroomRules": [
+      {
+        "id": "ccr-ax",
+        "tenantId": "ten-ax",
+        "institutionId": "ins-ax",
+        "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+        "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+        "confirmedAt": "2026-12-05T06:00:00Z",
+        "endedAt": null
+      }
+    ],
+    "cameraViewers": [
+      {
+        "id": "cvw-rv-tom",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "staffProfileId": "rp-rv-tom-staff",
+        "cameraIds": [
+          "cam-rv-corridor",
+          "cam-rv-gate"
+        ],
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "startTime": "07:30",
+        "endTime": "16:00",
+        "from": "2026-12-14",
+        "to": "2027-05-31",
+        "chosenByStaffProfileId": "rp-rv-helen-staff",
+        "createdAt": "2026-12-14T09:00:00Z",
+        "endedAt": null
+      },
+      {
+        "id": "cvw-rv-amira",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-south",
+        "staffProfileId": "rp-rv-amira-staff",
+        "cameraIds": [
+          "cam-rv-south-gate"
+        ],
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "startTime": "07:30",
+        "endTime": "16:00",
+        "from": "2026-12-07",
+        "to": "2027-05-31",
+        "chosenByStaffProfileId": "rp-rv-helen-staff",
+        "createdAt": "2026-12-07T09:00:00Z",
+        "endedAt": "2026-12-18T10:15:00Z"
       }
     ]
   }

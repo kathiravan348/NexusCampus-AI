@@ -365225,6 +365225,1531 @@
       ]
     },
     {
+      "contract": "CameraClassroomRule",
+      "samples": [
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "tenantId": "ten-ax",
+            "institutionId": "ins-ax",
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "confirmedAt": "2026-12-05T06:00:00Z",
+            "endedAt": null
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "tenantId": "ten-ax",
+            "institutionId": "ins-ax",
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "confirmedAt": "2026-12-05T06:00:00Z",
+            "endedAt": null,
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tenantId": "ten-ax",
+            "institutionId": "ins-ax",
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "confirmedAt": "2026-12-05T06:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": null,
+            "tenantId": "ten-ax",
+            "institutionId": "ins-ax",
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "confirmedAt": "2026-12-05T06:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": 12345,
+            "tenantId": "ten-ax",
+            "institutionId": "ins-ax",
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "confirmedAt": "2026-12-05T06:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "institutionId": "ins-ax",
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "confirmedAt": "2026-12-05T06:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "tenantId": null,
+            "institutionId": "ins-ax",
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "confirmedAt": "2026-12-05T06:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "tenantId": 12345,
+            "institutionId": "ins-ax",
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "confirmedAt": "2026-12-05T06:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "tenantId": "ten-ax",
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "confirmedAt": "2026-12-05T06:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "tenantId": "ten-ax",
+            "institutionId": null,
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "confirmedAt": "2026-12-05T06:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "tenantId": "ten-ax",
+            "institutionId": 12345,
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "confirmedAt": "2026-12-05T06:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "tenantId": "ten-ax",
+            "institutionId": "ins-ax",
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "confirmedAt": "2026-12-05T06:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "tenantId": "ten-ax",
+            "institutionId": "ins-ax",
+            "basis": null,
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "confirmedAt": "2026-12-05T06:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "tenantId": "ten-ax",
+            "institutionId": "ins-ax",
+            "basis": 12345,
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "confirmedAt": "2026-12-05T06:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "tenantId": "ten-ax",
+            "institutionId": "ins-ax",
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedAt": "2026-12-05T06:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "tenantId": "ten-ax",
+            "institutionId": "ins-ax",
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedByStaffProfileId": null,
+            "confirmedAt": "2026-12-05T06:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "tenantId": "ten-ax",
+            "institutionId": "ins-ax",
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedByStaffProfileId": 12345,
+            "confirmedAt": "2026-12-05T06:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "tenantId": "ten-ax",
+            "institutionId": "ins-ax",
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "tenantId": "ten-ax",
+            "institutionId": "ins-ax",
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "confirmedAt": null,
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "tenantId": "ten-ax",
+            "institutionId": "ins-ax",
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "confirmedAt": 12345,
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "tenantId": "ten-ax",
+            "institutionId": "ins-ax",
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "confirmedAt": "2026-12-05T06:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "ccr-ax",
+            "tenantId": "ten-ax",
+            "institutionId": "ins-ax",
+            "basis": "Demo entry: the school writes here what it checked, with whom and when.",
+            "confirmedByStaffProfileId": "rp-ax-karthik-staff",
+            "confirmedAt": "2026-12-05T06:00:00Z",
+            "endedAt": null
+          },
+          "valid": true,
+          "shapeValid": true
+        }
+      ]
+    },
+    {
+      "contract": "CameraViewer",
+      "samples": [
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-amira",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-south",
+            "staffProfileId": "rp-rv-amira-staff",
+            "cameraIds": [
+              "cam-rv-south-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-07",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-07T09:00:00Z",
+            "endedAt": "2026-12-18T10:15:00Z"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null,
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": null,
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": 12345,
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": null,
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": 12345,
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": null,
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": 12345,
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": null,
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": 12345,
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": null,
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": 12345,
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": null,
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": "not-a-list",
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": null,
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": "not-a-list",
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": null,
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": 12345,
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": null,
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": 12345,
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": null,
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": 12345,
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": null,
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": 12345,
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": null,
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": 12345,
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": null,
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": 12345,
+            "endedAt": null
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvw-rv-tom",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "staffProfileId": "rp-rv-tom-staff",
+            "cameraIds": [
+              "cam-rv-corridor",
+              "cam-rv-gate"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "07:30",
+            "endTime": "16:00",
+            "from": "2026-12-14",
+            "to": "2027-05-31",
+            "chosenByStaffProfileId": "rp-rv-helen-staff",
+            "createdAt": "2026-12-14T09:00:00Z",
+            "endedAt": null
+          },
+          "valid": true,
+          "shapeValid": true
+        }
+      ]
+    },
+    {
       "contract": "CameraPlaces",
       "samples": [
         {

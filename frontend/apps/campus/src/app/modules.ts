@@ -1003,7 +1003,7 @@ export const MODULES: readonly ModuleEntry[] = [
     summaryKey: "m92.nav.summary",
     icon: Cctv,
     permission: "m92.cameras.read",
-    alsoPermissions: ["m92.cameras.manage"],
+    alsoPermissions: ["m92.cameras.manage", "m92.viewers.manage"],
     offlineLevel: "L0",
     load: () => import("../modules/m92/CamerasPage"),
   },

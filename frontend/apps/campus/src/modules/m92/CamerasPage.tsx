@@ -1,19 +1,23 @@
 import type { Camera, CameraPlaces, CameraProblem, CameraRecorder } from "@nexus/contracts";
-import { useText } from "@nexus/i18n";
+import { getDirection, useText } from "@nexus/i18n";
 import {
   useCameraPlaces,
   useCameraProblems,
   useCameraRecorders,
   useCameras,
   useMe,
+  useServices,
 } from "@nexus/services";
-import { Badge, EmptyState } from "@nexus/ui-core";
+import { Badge, EmptyState, Tabs } from "@nexus/ui-core";
+import { useState } from "react";
+import { useRuntime } from "../../app/TenantRuntime";
 import { Forbidden } from "../../pages/Forbidden";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { card, MoreRows, useFormats } from "../m80/shared";
 import { AddCamera, ChangeCamera, PLACE_KEY } from "./CameraForms";
 import { PROBLEM_KEY, Problems, RecorderHealth } from "./Health";
 import { AddRecorder, ChangeRecorder } from "./RecorderForms";
+import { Viewers } from "./Viewers";
 
 /**
  * M92 recorders and cameras by place (NEX-866, D346, D347). No picture and no address is shown here. L0: where the
@@ -22,9 +26,27 @@ import { AddRecorder, ChangeRecorder } from "./RecorderForms";
 export function CamerasPage() {
   const t = useText();
   const me = useMe();
+  const { locale } = useRuntime();
+  const { scope } = useServices();
+  const [tab, setTab] = useState("cameras");
   if (!me.data) return <TimeQueryState query={me} />;
-  const manage = me.data.permissions.includes("m92.cameras.manage");
-  if (!manage && !me.data.permissions.includes("m92.cameras.read")) return <Forbidden />;
+  const { permissions } = me.data;
+  const manage = permissions.includes("m92.cameras.manage");
+  const items = [
+    ...(manage || permissions.includes("m92.cameras.read")
+      ? [
+          {
+            value: "cameras",
+            label: t("m92.tab.cameras"),
+            content: <Recorders manage={manage} />,
+          },
+        ]
+      : []),
+    ...(permissions.includes("m92.viewers.manage")
+      ? [{ value: "viewers", label: t("m92.viewer.title"), content: <Viewers /> }]
+      : []),
+  ];
+  if (!items[0]) return <Forbidden />;
   return (
     <div className="min-w-0 space-y-4">
       <header className="space-y-1">
@@ -32,7 +54,15 @@ export function CamerasPage() {
         <p className="text-body text-text-secondary">{t("m92.page.intro")}</p>
         <p className="text-body text-text-secondary">{t("m92.page.private")}</p>
       </header>
-      <Recorders manage={manage} />
+      <Tabs
+        key={scope ? `${scope.tenantId}:${scope.userId}` : undefined}
+        ariaLabel={t("m92.nav.title")}
+        className="[&_[role=tab]]:min-h-11 [&_[role=tab]]:min-w-11 [&_[role=tablist]]:h-auto [&_[role=tablist]]:flex-wrap"
+        dir={getDirection(locale)}
+        value={items.some((item) => item.value === tab) ? tab : items[0].value}
+        onValueChange={setTab}
+        items={items}
+      />
     </div>
   );
 }
