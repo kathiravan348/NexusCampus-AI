@@ -5,6 +5,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
+from nexus.demo.house_plan import HousePlan
 from nexus.demo.staff_plan import StaffPlan
 
 
@@ -209,6 +210,7 @@ class Institution:
     comments: tuple[tuple[int, tuple[str, ...]], ...]
     jobs: tuple[Job, ...]
     staff_plan: StaffPlan
+    house: HousePlan
     #: Modules of the plan that do not fit this institution (`docs/MODULES.md`); all others are switched on.
     without: frozenset[str]
 

@@ -6,7 +6,7 @@
 **Next builder:** Claude (D340)
 **Current stage:** 11, in build, approved by the Owner on 2026-12-27 (D355): [`stage-11/BOARD.md`](stage-11/BOARD.md). Stage 10 was released 2026-12-27 (D353).
 **Waiting for devices of the Owner:** NEX-871 (part 2) and NEX-883: [`DEVICE-TESTS.md`](../review/DEVICE-TESTS.md)
-**Next free task ID:** NEX-921 · **Next decision:** D360
+**Next free task ID:** NEX-922 · **Next decision:** D360
 
 | Stage | Name | Tasks | Released |
 |---|---|---|---|

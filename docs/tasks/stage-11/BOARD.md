@@ -6,7 +6,7 @@
 
 **Step:** in build; approved by the Owner on 2026-12-27 (D355).
 **Goal:** ten fictional Tamil Nadu institutions of realistic size run on the Owner's PC, and every main screen is clear and quick with that data.
-**Builder:** Claude, one task at a time (as D340) · **Tasks:** 34 (NEX-887–920)
+**Builder:** Claude, one task at a time (as D340) · **Tasks:** 35 (NEX-887–921)
 
 ## How this stage works
 - The demo has its own database, `nexus_demo` (D356). Development, tests and the five small demo institutions do not change.
@@ -57,10 +57,11 @@
 | NEX-917 | Exams, report cards, homework, notices and meetings show what matters first, a page at a time — **SP** | done | Claude | 897, 918 |
 | NEX-910 | Matric 5a: staff year: HR and hiring, payroll, staff attendance, appraisal | done | Claude | 896 |
 | NEX-920 | HR, payroll, staff time and appraisal show the newest first and only what is asked for — **SP** | done | Claude | 910 |
-| NEX-919 | Matric 5b: money and things: accounts, stock, assets, purchasing, bookings and repairs | draft | — | 910 |
+| NEX-919 | Matric 5b: money and things: accounts, stock, assets, purchasing, bookings and repairs | done | Claude | 910 |
+| NEX-921 | Accounts, stock, purchasing and repairs show the newest first and what waits for a decision, a page at a time | in-progress | Claude | 919 |
 | NEX-911 | Matric 6: campus year: library, canteen, store, gate, health, wellbeing, events, sports, trips, drills — **SP** | draft | — | 895 |
 | NEX-912 | Matric 7: all other modules that fit, two year-ends with results and promotion, leavers and alumni, and a check that no module is empty | draft | — | 897, 911, 919 |
-| NEX-898 | **Owner review of the Matric screens**; findings become UI tasks | draft | — | 891–897, 910–912, 919, 920 |
+| NEX-898 | **Owner review of the Matric screens**; findings become UI tasks | draft | — | 891–897, 910–912, 919–921 |
 | NEX-899 | CBSE school | draft | — | 898 |
 | NEX-900 | Multi-wing school | draft | — | 899 |
 | NEX-901 | Nursery | draft | — | 898 |

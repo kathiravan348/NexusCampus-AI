@@ -31,6 +31,7 @@ from nexus.demo import (
     transport,
 )
 from nexus.demo.calendar import academic_years
+from nexus.demo.house import House
 from nexus.demo.institutions import Institution
 from nexus.demo.payroll import RULE_PACK, Payroll
 from nexus.demo.people import build
@@ -188,6 +189,9 @@ def create(
     clock = StaffClock(school, years, community, office, today, frozenset(one.person_id for one in chosen))
     riders = transport.rides(school, community)
     tests = exams.plan(school, years, community, rolls, today, teacher, place)
+    money = fees.plan(school, years, community, riders, today, child.home)
+    payroll = Payroll(school, years, community, clock, today)
+    house = House(school, years, community, money, payroll, today)
     rows = [
         *tables(school, years, community, today),
         *accounts.tables(school, years, community, chosen, today),
@@ -195,7 +199,7 @@ def create(
         *attendance.tables(rolls),
         *office.tables(),
         *cover.tables(school, years, community, plan, office, today),
-        *fees.plan(school, years, community, riders, today, child.home).tables(),
+        *money.tables(),
         *transport.tables(school, years, community, riders, rolls, office, today),
         *exam_rows.tables(school, community, tests, today),
         *report_cards.tables(school, years, community, tests, today),
@@ -203,8 +207,9 @@ def create(
         *news.tables(school, years, community, tests.held, today),
         *hiring.tables(school, community, today),
         *clock.tables(),
-        *Payroll(school, years, community, clock, today).tables(),
+        *payroll.tables(),
         *appraisal.tables(school, years, community, today),
+        *house.tables(),
     ]
     engine = create_engine(owner_url)
     counts: dict[str, int] = {}
@@ -220,6 +225,7 @@ def create(
                 _shared(conn)
                 for table, content in rows:
                     counts[table] = counts.get(table, 0) + write(conn, sealer, table, content)
+                house.close_years(conn)
                 counts["attendance_marks"] = attendance.fill(conn, school.tenant_id, rolls)
         finally:
             sealer.close()

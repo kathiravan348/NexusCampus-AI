@@ -6,6 +6,7 @@ goes home after the fifth period.
 
 from nexus.demo.institutions import Bell, Buses, BusLine, Institution, Lesson, Level, Room, Subject, Week
 from nexus.demo.matric_homework import ANSWERS, COMMENTS, HOMEWORK
+from nexus.demo.matric_house import HOUSE
 from nexus.demo.matric_staff import JOBS, STAFF_PLAN
 from nexus.demo.matric_year import BANDS, EXAMS, NOTICES, TALKS
 
@@ -266,5 +267,6 @@ MATRIC = Institution(
     comments=COMMENTS,
     jobs=JOBS,
     staff_plan=STAFF_PLAN,
+    house=HOUSE,
     without=frozenset({"M34", "M40", "M41", "M42", "M43", "M68", "M71", "M73"}),
 )
