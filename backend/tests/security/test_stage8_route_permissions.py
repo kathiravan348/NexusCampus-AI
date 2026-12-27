@@ -21,6 +21,8 @@ EXPECTED = {
     ("GET", "/api/v1/tenant", 200),
     ("GET", "/api/v1/locale-settings", 200),
     ("GET", "/api/v1/people", 200),
+    # Finds only themself, as the list does (proved below); an empty body has no words to look for.
+    ("POST", "/api/v1/people/search", 400),
     ("GET", "/api/v1/sessions", 200),
     ("DELETE", "/api/v1/sessions/{session_id}", 404),
     ("POST", LOGOUT, 200),
@@ -42,6 +44,12 @@ EXPECTED = {
 def test_a_person_without_rights_gets_nothing(without_rights: TestClient) -> None:
     me = without_rights.get("/api/v1/me").json()["person"]["id"]
     assert [row["id"] for row in without_rights.get("/api/v1/people").json()["items"]] == [me]
+    found: set[str] = set()
+    for words in "aeiou":  # every name in the database has one of these
+        answer = without_rights.post("/api/v1/people/search", json={"search": words})
+        assert answer.status_code == 200, answer.text
+        found |= {row["id"] for row in answer.json()["items"]}
+    assert found == {me}
     asked = 0
     answered: list[tuple[str, str, int]] = []
     # Signing out ends the session, so it is asked last: every other answer comes from a signed-in person.
