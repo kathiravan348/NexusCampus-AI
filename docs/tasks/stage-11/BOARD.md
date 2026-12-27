@@ -4,9 +4,9 @@
 > `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5). **SP** = security pass (D168).
 > What the demo holds: [`DEMO-DATA.md`](DEMO-DATA.md). Rules: [`STANDARDS.md`](../../STANDARDS.md).
 
-**Step:** planned; **nothing is built until the Owner approves this board.**
+**Step:** in build; approved by the Owner on 2026-12-27 (D355).
 **Goal:** ten fictional Tamil Nadu institutions of realistic size run on the Owner's PC, and every main screen is clear and quick with that data.
-**Builder:** Claude, one task at a time (as D340) once approved · **Tasks:** 26 (NEX-887–912)
+**Builder:** Claude, one task at a time (as D340) · **Tasks:** 26 (NEX-887–912)
 
 ## How this stage works
 - The demo has its own database, `nexus_demo` (D356). Development, tests and the five small demo institutions do not change.
@@ -20,7 +20,6 @@
 
 | What | Before |
 |---|---|
-| Approval of this board and of D356 | NEX-887 |
 | Check of the Matric draft: fees, exam names, medium, school day, Class 11–12 groups | NEX-894 |
 | Check of the calendars and exam rules of CBSE, colleges, nursing and the academy | each task |
 | OK of three planner choices: multi-wing school = one campus with four wings; polytechnic = diploma only; English first, Tamil one tap away | NEX-900, 904, 894 |
@@ -30,7 +29,7 @@
 
 | ID | Title | Status | Owner | Depends on |
 |---|---|---|---|---|
-| NEX-887 | Demo stack: database `nexus_demo`, keys that survive a restart, own start command — **SP** | planned | — | — |
+| NEX-887 | Demo stack: database `nexus_demo`, keys that survive a restart, own start command — **SP** | in-progress | Claude | — |
 | NEX-888 | Generator: people, homes, dates that move with today; create, reset, save and restore — **SP** | planned | — | 887 |
 | NEX-889 | Demo accounts and sign-in: about six per institution — **SP** | draft | — | 888 |
 

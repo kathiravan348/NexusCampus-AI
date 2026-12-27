@@ -14,7 +14,7 @@
 | 6 | Campus life & services | M52–M56, M60–M62, M64–M70, M85 | Transport, hostel, canteen, store, wallet, gate, emergency & crisis (L3), health, wellbeing, events, sports, trips, placement, internships, international, alumni |
 | 7 | Enterprise & ecosystem | M73–M82 | Groups/franchises, BI, integrations and public API, marketplace, white-label apps, website builder, Edge node, IoT, ESG, trust centre; certifications |
 
-**Current: no stage in build. Stage 11 is planned and waits for the Owner's approval (D355).** The ten stages are released: 1 on 2026-11-21, 2 on 2026-11-23, 3 on 2026-11-26,
+**Current: Stage 11 is in build (D355).** The ten stages are released: 1 on 2026-11-21, 2 on 2026-11-23, 3 on 2026-11-26,
 4 on 2026-12-06, 5 on 2026-12-17, 6 on 2026-12-21, 7 on 2026-12-23, 8 on 2026-12-25, 9 on 2026-12-26 and 10 on 2026-12-27 (D353). Open items
 are in `docs/review/OWNER-CHECKLIST.md`.
 Why Control is Stage 2: the first paying customer (SaaS or self-hosted) needs provisioning, billing or licensing,
@@ -40,7 +40,7 @@ How to add a module or a stage: `docs/STANDARDS.md` §14. **Approved by the Owne
 | 8 | Real records & papers | M01, M02, M09, M12–M23, M47, M54, M74, M86, P15 | A new institution starts empty, imports or enters its people, runs attendance, fees, marks and results, prints its papers and closes the year. Released |
 | 9 | Connected campus | M17, M25, M52, M60, M64–M66, M75, M80 | Bus attendance by crew, teacher or student leader, long trips, gate attendance, plug-in connectors and a live bus map work with real learners. Released |
 | 10 | Dashboards & cameras | M25–M28, M74, cameras (new, planned as M92) | Each role has a useful home page and trends; people chosen by the admin can view cameras. Released |
-| 11 | Tamil Nadu demo & UI at real size | M02, M13 and the lists of the other modules; demo data | Ten fictional Tamil Nadu institutions of real size run on the Owner's PC and the main screens are clear and quick with them. Planned, not approved |
+| 11 | Tamil Nadu demo & UI at real size | M02, M13 and the lists of the other modules; demo data | Ten fictional Tamil Nadu institutions of real size run on the Owner's PC and the main screens are clear and quick with them. In build |
 
 The Stage 9 and 10 lists are checked again when each stage opens, because Stage 8 may change what they need. Task files are written two ahead.
 
