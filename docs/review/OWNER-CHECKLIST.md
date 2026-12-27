@@ -30,6 +30,8 @@
 - [ ] **Hindi and Tamil texts** by native speakers, all stages. Steps: [`TRANSLATIONS.md`](TRANSLATIONS.md).
 - [ ] **Real hardware:** attendance reader and bus tracker ([steps](STAGE-9-DEVICE-TEST.md), NEX-883), campus server, meter, and
       a store account for the apps. A map file for the region.
+- [ ] **Real camera and recorder** ([steps](STAGE-10-DEVICE-TEST.md), NEX-871): the live picture, the clock and the channel order.
+- [ ] **Law on cameras,** for each country: classrooms, and how long recordings and the viewing log are kept (NEX-873).
 - [ ] **Helm chart on a live cluster.** Lint, schema and rendering pass.
 - [ ] **Single sign-on demo tenant `ten-nb`** in a browser, with M51, M68, M71, M72 and M89, which only it enables.
 - [ ] **Database grants:** review the whole-table INSERT and UPDATE grants listed in the
