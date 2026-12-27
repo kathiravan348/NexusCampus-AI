@@ -52,6 +52,22 @@ def _with_name(secret: SecretStr, name: str) -> str:
     return make_url(secret.get_secret_value()).set(database=name).render_as_string(hide_password=False)
 
 
+def keycloak_url(base: Settings) -> str:
+    """Where Keycloak really is: Windows reserves other ports after each restart, so a dev stack may have moved."""
+    if os.environ.get("NEXUS_KEYCLOAK_URL"):
+        return base.keycloak_url
+    file = str(BACKEND_ROOT / "compose.yaml")
+    found = subprocess.run(
+        ["docker", "compose", "-f", file, "port", "keycloak", "8080"],
+        cwd=BACKEND_ROOT,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    address = found.stdout.strip()
+    return f"http://{address}" if found.returncode == 0 and address.startswith("127.0.0.1:") else base.keycloak_url
+
+
 def demo_environment(base: Settings, keys_url: str, token: str) -> dict[str, str]:
     """The settings that differ from the development stack; the rest comes from `backend/.env`."""
     api = f"http://127.0.0.1:{API_PORT}"
@@ -86,7 +102,7 @@ def use_demo() -> Settings:
     keys_url = f"http://127.0.0.1:{os.environ.get('NEXUS_DEMO_KEYS_PORT', KEYS_PORT)}"
     with httpx2.Client(timeout=10.0, trust_env=False) as http:
         token = DemoKeys(keys_url, http, SECRETS).open()
-    os.environ.update(demo_environment(base, keys_url, token))
+    os.environ.update({"NEXUS_KEYCLOAK_URL": keycloak_url(base), **demo_environment(base, keys_url, token)})
     get_settings.cache_clear()
     settings = get_settings()
     guard(settings)

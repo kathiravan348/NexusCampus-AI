@@ -18,7 +18,7 @@ import httpx2
 from nexus.control.seed import load_fixtures
 from nexus.control.settings import get_control_settings
 from nexus.core.timing import utf8_console
-from nexus.devtools.keycloak import _admin_token
+from nexus.devtools.keycloak import admin_token
 from nexus.settings import BACKEND_ROOT, get_settings
 
 REALM_FILE = Path(BACKEND_ROOT) / "keycloak" / "realm-staff.json"
@@ -40,7 +40,7 @@ async def run(recreate: bool) -> None:
     base = control.keycloak_url.rstrip("/")
     realm = control.keycloak_realm
     async with httpx2.AsyncClient(timeout=20) as http:
-        token = await _admin_token(http, product)
+        token = await admin_token(http, product)
         http.headers["Authorization"] = f"Bearer {token}"
         admin = f"{base}/admin/realms"
         exists = (await http.get(f"{admin}/{realm}")).status_code == 200

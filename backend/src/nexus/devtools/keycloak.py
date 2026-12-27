@@ -21,7 +21,7 @@ from nexus.seed.demo import load_fixtures
 from nexus.settings import Settings, get_settings
 
 
-async def _admin_token(http: httpx2.AsyncClient, s: Settings) -> str:
+async def admin_token(http: httpx2.AsyncClient, s: Settings) -> str:
     res = await http.post(
         f"{s.keycloak_url}/realms/master/protocol/openid-connect/token",
         data={
@@ -99,23 +99,26 @@ async def setup() -> dict[str, int]:
     s = get_settings()
     if s.environment != "dev" or not s.demo_user_password.get_secret_value():
         sys.exit("Dev only: set NEXUS_ENVIRONMENT=dev and NEXUS_DEMO_USER_PASSWORD in backend/.env")
-    data = load_fixtures()
-    people = {p["id"]: p for p in data["people"]}
     async with httpx2.AsyncClient(timeout=20.0) as http:
-        http.headers["Authorization"] = f"Bearer {await _admin_token(http, s)}"
-        admin = f"{s.keycloak_url}/admin/realms/{s.keycloak_realm}"
-        orgs = await _organizations(http, admin, data)
-        members = 0
-        links: dict[str, str] = {}
-        for user in data["users"]:
-            kc_id = await _user_id(http, admin, user, people[user["personId"]])
-            links[user["id"]] = kc_id
-            res = await http.post(f"{admin}/organizations/{orgs[user['tenantId']]}/members", json=kc_id)
-            if res.status_code not in (201, 204, 409):
-                res.raise_for_status()
-            members += 1
+        http.headers["Authorization"] = f"Bearer {await admin_token(http, s)}"
+        organizations, links = await put_accounts(http, s, load_fixtures())
     link_subjects(s, links)
-    return {"organizations": len(orgs), "users": members}
+    return {"organizations": organizations, "users": len(links)}
+
+
+async def put_accounts(http: httpx2.AsyncClient, s: Settings, data: dict[str, Any]) -> tuple[int, dict[str, str]]:
+    """Organizations and users of `data` (shape of the demo fixtures). Returns user id → Keycloak id."""
+    people = {p["id"]: p for p in data["people"]}
+    admin = f"{s.keycloak_url}/admin/realms/{s.keycloak_realm}"
+    orgs = await _organizations(http, admin, data)
+    links: dict[str, str] = {}
+    for user in data["users"]:
+        kc_id = await _user_id(http, admin, user, people[user["personId"]])
+        links[user["id"]] = kc_id
+        res = await http.post(f"{admin}/organizations/{orgs[user['tenantId']]}/members", json=kc_id)
+        if res.status_code not in (201, 204, 409):
+            res.raise_for_status()
+    return len(orgs), links
 
 
 def link_subjects(s: Settings, links: dict[str, str]) -> None:

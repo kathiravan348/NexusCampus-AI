@@ -1,4 +1,4 @@
-"""`uv run --project backend nexus-demo create|reset <institution>|save|restore` (NEX-888, D356).
+"""`uv run --project backend nexus-demo create|reset <institution>|accounts|save|restore` (NEX-888, D356).
 
 `create` stops when the institution is there already; `reset` replaces it, with all changes a visitor made. Both need
 the demo stack: `nexus-demo-up --prepare`.
@@ -12,9 +12,11 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.exc import OperationalError
 
 from nexus.core.timing import utf8_console
-from nexus.demo.calendar import SUNDAY, india_today
+from nexus.demo import accounts, sign_in
+from nexus.demo.calendar import SUNDAY, academic_years, india_today
 from nexus.demo.institutions import INSTITUTIONS, Institution
 from nexus.demo.load import DemoFailed, create
+from nexus.demo.people import build
 from nexus.demo.snapshot import fits, restore, save, saved
 from nexus.devtools.demo_keys import DemoKeysError
 from nexus.devtools.demo_stack import DemoRefused, use_demo
@@ -34,6 +36,15 @@ def _agreed(question: str, yes: bool) -> bool:
     return yes or input(f"{question} Type yes to go on: ").strip().lower() == "yes"
 
 
+def _accounts(settings: Settings, school: Institution) -> None:
+    years = academic_years(india_today())
+    chosen = accounts.choose(school, years, build(school, years))
+    sign_in.put(settings, school, chosen)
+    print(f"{school.key}: sign in with NEXUS_DEMO_USER_PASSWORD of backend/.env")
+    for one in chosen:
+        print(f"  {one.email}  ({one.label})")
+
+
 def _run(args: argparse.Namespace) -> None:
     settings = use_demo()
     start = time.perf_counter()
@@ -49,6 +60,11 @@ def _run(args: argparse.Namespace) -> None:
         restore(settings)
         print(f"restored in {time.perf_counter() - start:.0f} s")
         return
+    if args.command == "accounts":
+        for school in INSTITUTIONS.values():
+            if _exists(settings, school):
+                _accounts(settings, school)
+        return
     today = india_today()
     if today.weekday() == SUNDAY:
         print("Today is a Sunday: the demo shows a closed day until tomorrow.")
@@ -62,6 +78,7 @@ def _run(args: argparse.Namespace) -> None:
         counts = create(settings, school, today)
         print(f"{school.key}: {sum(counts.values())} rows in {time.perf_counter() - start:.0f} s")
         print("  " + ", ".join(f"{count} {table}" for table, count in counts.items()))
+        _accounts(settings, school)
 
 
 def main() -> None:
@@ -72,6 +89,7 @@ def main() -> None:
     reset = commands.add_parser("reset", help="replaces the data, with all changes made in the demo")
     reset.add_argument("institution", nargs="?", choices=sorted(INSTITUTIONS))
     reset.add_argument("--all", action="store_true")
+    commands.add_parser("accounts", help="puts the demo accounts into Keycloak again and lists them")
     for name in ("save", "restore"):
         commands.add_parser(name).add_argument("--yes", action="store_true", help="do not ask")
     try:
