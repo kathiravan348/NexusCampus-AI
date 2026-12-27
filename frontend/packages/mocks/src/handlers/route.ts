@@ -117,6 +117,34 @@ export const newest =
   (a: T, b: T): number =>
     by(b).localeCompare(by(a));
 
+type Compare<T> = (a: T, b: T) => number;
+
+/** Rows of the first group of states come first, then those of the second; any other state comes last. */
+export function ranked<T>(state: (row: T) => string, ...groups: readonly string[][]): Compare<T> {
+  const place = (row: T) => {
+    const at = groups.findIndex((group) => group.includes(state(row)));
+    return at < 0 ? groups.length : at;
+  };
+  return (a, b) => place(a) - place(b);
+}
+
+/** Sorts by a text, such as a name. */
+export const byText =
+  <T>(by: (row: T) => string): Compare<T> =>
+  (a, b) =>
+    by(a).localeCompare(by(b));
+
+/** A sorted copy: the first rule that tells two rows apart decides. */
+export function sorted<T>(rows: readonly T[], ...rules: readonly Compare<T>[]): T[] {
+  return [...rows].sort((a, b) => {
+    for (const rule of rules) {
+      const order = rule(a, b);
+      if (order !== 0) return order;
+    }
+    return 0;
+  });
+}
+
 /** One page of a search whose `page` and `pageSize` came in the body; only the shown rows are shaped. */
 export function searched<T>(
   ctx: RouteContext,

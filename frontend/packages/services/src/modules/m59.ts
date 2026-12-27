@@ -16,6 +16,7 @@ import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-quer
 import type { z } from "zod";
 import { queryKeys, type KeyScope } from "../keys";
 import { idempotencyHeaders, useOutboxMutation } from "../mutation";
+import type { PageAsked } from "../pages";
 import { useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
@@ -24,17 +25,25 @@ const MaintenanceTicketPage = pageSchema(MaintenanceTicketSchema);
 const MaintenancePlanPage = pageSchema(MaintenancePlanSchema);
 const MaintenanceAiTriagePage = pageSchema(MaintenanceAiTriageSchema);
 
-export function useFacilityBookings() {
+export function useFacilityBookings(page?: PageAsked) {
   return useScopedQuery(
-    (s) => queryKeys.m59.facilityBookings(s),
-    (c, signal) => c.get("/facility-bookings", FacilityBookingPage, all, { signal }),
+    (s) => queryKeys.m59.facilityBookings(s, page),
+    (c, signal) =>
+      c.get("/facility-bookings", FacilityBookingPage, { ...(page ?? all) }, { signal }),
+    true,
+    undefined,
+    { keepPrevious: page !== undefined },
   );
 }
 
-export function useMaintenanceTickets() {
+export function useMaintenanceTickets(page?: PageAsked) {
   return useScopedQuery(
-    (s) => queryKeys.m59.maintenanceTickets(s),
-    (c, signal) => c.get("/maintenance-tickets", MaintenanceTicketPage, all, { signal }),
+    (s) => queryKeys.m59.maintenanceTickets(s, page),
+    (c, signal) =>
+      c.get("/maintenance-tickets", MaintenanceTicketPage, { ...(page ?? all) }, { signal }),
+    true,
+    undefined,
+    { keepPrevious: page !== undefined },
   );
 }
 

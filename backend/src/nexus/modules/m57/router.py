@@ -1,6 +1,6 @@
 """Read-only M57 inventory routes."""
 
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy import select
@@ -44,23 +44,28 @@ ItemFilter = Annotated[str | None, Query(alias="stockItemId")]
 AssetFilter = Annotated[str | None, Query(alias="assetId")]
 CountFilter = Annotated[str | None, Query(alias="stockCountId")]
 AuditFilter = Annotated[str | None, Query(alias="assetAuditId")]
+CategoryFilter = Literal["furniture", "it", "lab", "vehicle", "sports", "building", "other"] | None
+StatusFilter = Literal["in_use", "in_store", "under_repair", "disposed", "lost"] | None
 
 
 @router.get("/inventory-stores")
 async def stores(auth: Read, page: Paging) -> Page[InventoryStoreOut]:
-    return await read_page(auth, select(InventoryStore).order_by(InventoryStore.id), InventoryStoreOut, page)
+    return await read_page(
+        auth, select(InventoryStore).order_by(InventoryStore.name, InventoryStore.id), InventoryStoreOut, page
+    )
 
 
 @router.get("/stock-items")
 async def stock_items(auth: Read, page: Paging) -> Page[StockItemOut]:
-    return await read_page(auth, select(StockItem).order_by(StockItem.id), StockItemOut, page)
+    return await read_page(auth, select(StockItem).order_by(StockItem.name, StockItem.id), StockItemOut, page)
 
 
 @router.get("/stock-movements")
 async def movements(
     auth: Read, page: Paging, store_id: StoreFilter = None, stock_item_id: ItemFilter = None
 ) -> Page[StockMovementOut]:
-    statement = select(StockMovement).order_by(StockMovement.id)
+    """The latest movement first."""
+    statement = select(StockMovement).order_by(StockMovement.occurred_at.desc(), StockMovement.id)
     if matched_store := await service.require_filter(auth, InventoryStore, store_id):
         statement = statement.where(StockMovement.store_id == matched_store)
     if matched_item := await service.require_filter(auth, StockItem, stock_item_id):
@@ -74,8 +79,15 @@ async def levels(auth: Read, page: Paging, store_id: StoreFilter = None) -> Page
 
 
 @router.get("/assets")
-async def assets(auth: Read, page: Paging) -> Page[AssetOut]:
-    return await read_page(auth, select(Asset).order_by(Asset.id), AssetOut, page)
+async def assets(
+    auth: Read, page: Paging, category: CategoryFilter = None, status: StatusFilter = None
+) -> Page[AssetOut]:
+    statement = select(Asset).order_by(Asset.tag, Asset.id)
+    if category is not None:
+        statement = statement.where(Asset.category == category)
+    if status is not None:
+        statement = statement.where(Asset.status == status)
+    return await read_page(auth, statement, AssetOut, page)
 
 
 @router.get("/assets/{asset_id}")

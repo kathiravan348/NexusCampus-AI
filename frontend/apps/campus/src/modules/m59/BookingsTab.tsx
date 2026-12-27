@@ -3,6 +3,7 @@ import type { Room } from "@nexus/contracts";
 import { useFacilityBookings } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useId } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel } from "../m38/SupportPlanList";
@@ -36,7 +37,8 @@ export function BookingsTab({
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const headingId = useId();
-  const bookings = useFacilityBookings();
+  const paging = usePageState();
+  const bookings = useFacilityBookings(pageOf(paging));
 
   return (
     <section aria-labelledby={headingId} className="space-y-3">
@@ -95,6 +97,7 @@ export function BookingsTab({
           ))}
         </ul>
       )}
+      <Pager state={paging} data={bookings.data} loading={bookings.isFetching} />
     </section>
   );
 }

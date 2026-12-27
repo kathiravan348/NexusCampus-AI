@@ -14,6 +14,7 @@ import { Button, EmptyState, Skeleton, Tabs } from "@nexus/ui-core";
 import { Sparkles } from "lucide-react";
 import { useState } from "react";
 import { LastSynced } from "../../app/LastSynced";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { AssistPanel } from "../m11/AssistPanel";
@@ -29,7 +30,8 @@ export function AccountingPage() {
   const me = useMe();
   const entitlements = useEntitlements();
   const accounts = useLedgerAccounts();
-  const journal = useJournalEntries();
+  const paging = usePageState();
+  const journal = useJournalEntries(pageOf(paging));
   const budgets = useBudgets();
   const years = useFinancialYears();
   const tenant = useTenant();
@@ -126,6 +128,7 @@ export function AccountingPage() {
                 entries={journal.data.items}
                 canManage={me.data.permissions.includes("m19.accounts.manage")}
                 online={online}
+                pager={<Pager state={paging} data={journal.data} loading={journal.isFetching} />}
               />
             ),
           },

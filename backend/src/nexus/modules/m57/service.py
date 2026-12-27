@@ -44,9 +44,14 @@ async def levels(auth: Authorized, page: PageQuery, store_id: str | None) -> Pag
     if store_id is not None:
         statement = statement.where(StockLevel.store_id == store_id)
     total = (await db.execute(select(func.count()).select_from(statement.subquery()))).scalar_one()
-    rows = await db.execute(
-        statement.order_by(StockLevel.store_id, StockLevel.stock_item_id).limit(page.page_size).offset(page.offset)
+    # What runs out comes first.
+    order = (
+        (StockLevel.on_hand < StockItem.reorder_level).desc(),
+        StockItem.name,
+        StockLevel.store_id,
+        StockLevel.stock_item_id,
     )
+    rows = await db.execute(statement.order_by(*order).limit(page.page_size).offset(page.offset))
     return Page.of([StockLevelOut.model_validate(row, from_attributes=True) for row in rows], total, page)
 
 

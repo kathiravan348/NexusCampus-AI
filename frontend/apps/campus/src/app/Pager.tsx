@@ -11,9 +11,14 @@ export interface PageState {
   readonly setPageSize: (size: number) => void;
 }
 
-/** Which page of a long list is shown. Go back to page 1 when a filter changes. */
-export function usePageState(): PageState {
-  const [page, setPage] = useState(1);
+/**
+ * Which page of a long list is shown. Go back to page 1 when a filter changes, or name what is filtered in `of`:
+ * another text starts at page 1 again.
+ */
+export function usePageState(of = ""): PageState {
+  const [at, setAt] = useState({ of, page: 1 });
+  const page = at.of === of ? at.page : 1;
+  const setPage = (next: number) => setAt({ of, page: next });
   const [pageSize, setSize] = useState(SIZES[0]!);
   return {
     page,
@@ -25,6 +30,9 @@ export function usePageState(): PageState {
     },
   };
 }
+
+/** What a list is asked for: the page without the ways to change it. */
+export const pageOf = ({ page, pageSize }: PageState) => ({ page, pageSize });
 
 /** The page buttons below a list of cards; nothing while everything fits on one page. */
 export function Pager({

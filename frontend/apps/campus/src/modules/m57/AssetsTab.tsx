@@ -2,10 +2,12 @@ import { formatMoney, formatNumber, isPseudoLocale, SOURCE_LOCALE, useText } fro
 import { useAsset, useAssetDepreciations, useAssets } from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
 import { useId, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState, useM49StaffName } from "../m49/StaffPicker";
+import { AssetFilters, type AssetFilter } from "./AssetFilters";
 import { AssetStatusAction } from "./AssetStatusAction";
 
 const ASSET_STATUS_TONE = {
@@ -157,7 +159,9 @@ function AssetsRegister({
   const headingId = useId();
   const detailId = useId();
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const assets = useAssets();
+  const [filter, setFilter] = useState<AssetFilter>({});
+  const paging = usePageState(`${filter.category ?? ""}/${filter.status ?? ""}`);
+  const assets = useAssets({ ...pageOf(paging), ...filter });
 
   if (!assets.data || readFailed(assets)) return <TimeQueryState query={assets} />;
 
@@ -179,6 +183,7 @@ function AssetsRegister({
       <h2 id={headingId} className="text-section-title font-semibold text-text-primary">
         {t("m57.assets.title")}
       </h2>
+      <AssetFilters filter={filter} onChange={setFilter} />
       {items.length === 0 ? (
         <EmptyState title={t("m57.assets.empty")} />
       ) : (
@@ -239,6 +244,7 @@ function AssetsRegister({
           })}
         </ul>
       )}
+      <Pager state={paging} data={assets.data} loading={assets.isFetching} />
     </section>
   );
 }

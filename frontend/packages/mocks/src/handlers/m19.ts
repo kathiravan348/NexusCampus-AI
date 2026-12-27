@@ -13,7 +13,7 @@ import { clash } from "./m18Setup";
 import { keepsBooks, mayBook } from "./m19Books";
 import { m19ClosingHandlers } from "./m19Closing";
 import { m19YearHandlers } from "./m19Years";
-import { API_BASE, get, list } from "./route";
+import { API_BASE, get, list, newest, sorted } from "./route";
 
 const M = { module: "M19", permission: "m19.accounts.read" } as const;
 
@@ -28,7 +28,14 @@ export const m19Handlers = [
     ),
   ),
   get("/journal-entries", M, (ctx) =>
-    list(ctx, ofTenant(mockDb.journalEntries, ctx.viewer.tenantId), pageSchema(JournalEntrySchema)),
+    list(
+      ctx,
+      sorted(
+        ofTenant(mockDb.journalEntries, ctx.viewer.tenantId),
+        newest((entry) => entry.postedOn),
+      ),
+      pageSchema(JournalEntrySchema),
+    ),
   ),
   http.post(`*${API_BASE}/journal-entries`, async ({ request }) => {
     const early = await applyScenario(readScenario(request));
@@ -81,6 +88,6 @@ export const m19Handlers = [
     }
   }),
   get("/budgets", M, (ctx) =>
-    list(ctx, ofTenant(mockDb.budgets, ctx.viewer.tenantId), pageSchema(BudgetSchema)),
+    list(ctx, ofTenant(mockDb.budgets, ctx.viewer.tenantId).reverse(), pageSchema(BudgetSchema)),
   ),
 ];

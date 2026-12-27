@@ -2,6 +2,7 @@
 
 from sqlalchemy import select
 
+from nexus.core.ordering import ranked
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.modules.m47.service import not_found, read_page
@@ -33,7 +34,7 @@ async def _require_parent(
 
 
 async def counts(auth: Authorized, page: PageQuery, store_id: str | None) -> Page[StockCountOut]:
-    statement = select(StockCount).order_by(StockCount.id)
+    statement = select(StockCount).order_by(StockCount.scheduled_on.desc(), StockCount.id)
     if store := await require_filter(auth, InventoryStore, store_id):
         statement = statement.where(StockCount.store_id == store)
     return await read_page(auth, statement, StockCountOut, page)
@@ -47,7 +48,9 @@ async def count_lines(auth: Authorized, page: PageQuery, count_id: str | None) -
 
 
 async def audits(auth: Authorized, page: PageQuery) -> Page[AssetAuditOut]:
-    return await read_page(auth, select(AssetAudit).order_by(AssetAudit.id), AssetAuditOut, page)
+    return await read_page(
+        auth, select(AssetAudit).order_by(AssetAudit.started_on.desc(), AssetAudit.id), AssetAuditOut, page
+    )
 
 
 async def audit_lines(auth: Authorized, page: PageQuery, audit_id: str | None) -> Page[AssetAuditLineOut]:
@@ -60,7 +63,9 @@ async def audit_lines(auth: Authorized, page: PageQuery, audit_id: str | None) -
 async def reorder_suggestions(
     auth: Authorized, page: PageQuery, store_id: str | None
 ) -> Page[StockReorderSuggestionOut]:
-    statement = select(StockReorderSuggestion).order_by(StockReorderSuggestion.id)
+    """Those that wait for a decision first, then the newest."""
+    model = StockReorderSuggestion
+    statement = select(model).order_by(ranked(model.decision, ("pending",)), model.created_at.desc(), model.id)
     if store := await require_filter(auth, InventoryStore, store_id):
         statement = statement.where(StockReorderSuggestion.store_id == store)
     return await read_page(auth, statement, StockReorderSuggestionOut, page)

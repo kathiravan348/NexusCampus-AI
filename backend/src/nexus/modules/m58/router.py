@@ -5,6 +5,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy import select
 
+from nexus.core.ordering import ranked
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m47.service import forbidden, read_page
@@ -56,12 +57,15 @@ OrderFilter = Annotated[str | None, Query(alias="purchaseOrderId")]
 
 @router.get("/vendors")
 async def vendors(auth: Read, page: Paging) -> Page[VendorOut]:
-    return await read_page(auth, select(Vendor).order_by(Vendor.id), VendorOut, page)
+    return await read_page(auth, select(Vendor).order_by(Vendor.name, Vendor.id), VendorOut, page)
 
 
 @router.get("/purchase-requisitions")
 async def requisitions(auth: Read, page: Paging) -> Page[PurchaseRequisitionOut]:
-    statement = service.requisitions(auth).order_by(PurchaseRequisition.id)
+    """Those that wait for a decision first, then drafts, then the newest."""
+    model = PurchaseRequisition
+    order = ranked(model.status, ("submitted",), ("draft",))
+    statement = service.requisitions(auth).order_by(order, model.submitted_at.desc().nulls_last(), model.id)
     return await read_page(auth, statement, PurchaseRequisitionOut, page)
 
 
@@ -90,7 +94,11 @@ async def comparisons(
 
 @router.get("/purchase-orders")
 async def orders(auth: Manage, page: Paging) -> Page[PurchaseOrderOut]:
-    return await read_page(auth, select(PurchaseOrder).order_by(PurchaseOrder.id), PurchaseOrderOut, page)
+    """Those with goods still to come first, then the newest."""
+    model = PurchaseOrder
+    order = ranked(model.status, ("draft", "issued", "partially_received"))
+    statement = select(model).order_by(order, model.issued_at.desc().nulls_last(), model.id)
+    return await read_page(auth, statement, PurchaseOrderOut, page)
 
 
 @router.get("/purchase-orders/{order_id}")
@@ -100,7 +108,7 @@ async def order(auth: Manage, order_id: str) -> PurchaseOrderOut:
 
 @router.get("/goods-receipts")
 async def receipts(auth: Manage, page: Paging, order_id: OrderFilter = None) -> Page[GoodsReceiptOut]:
-    statement = select(GoodsReceipt).order_by(GoodsReceipt.id)
+    statement = select(GoodsReceipt).order_by(GoodsReceipt.received_at.desc(), GoodsReceipt.id)
     if matched := await service.order_filter(auth, order_id):
         statement = statement.where(GoodsReceipt.purchase_order_id == matched)
     return await read_page(auth, statement, GoodsReceiptOut, page)
@@ -108,7 +116,10 @@ async def receipts(auth: Manage, page: Paging, order_id: OrderFilter = None) -> 
 
 @router.get("/vendor-invoices")
 async def invoices(auth: InvoiceRead, page: Paging, order_id: OrderFilter = None) -> Page[VendorInvoiceOut]:
-    statement = select(VendorInvoice).order_by(VendorInvoice.id)
+    """Those that need a check first, then those to pay, then the newest."""
+    model = VendorInvoice
+    order = ranked(model.status, ("received", "matched", "mismatch"), ("approved",))
+    statement = select(model).order_by(order, model.due_date.desc(), model.id)
     if matched := await service.order_filter(auth, order_id):
         statement = statement.where(VendorInvoice.purchase_order_id == matched)
     return await read_page(auth, statement, VendorInvoiceOut, page)
@@ -116,7 +127,9 @@ async def invoices(auth: InvoiceRead, page: Paging, order_id: OrderFilter = None
 
 @router.get("/purchase-three-way-matches")
 async def matches(auth: InvoiceRead, page: Paging, order_id: OrderFilter = None) -> Page[PurchaseThreeWayMatchOut]:
-    statement = select(PurchaseThreeWayMatch).order_by(PurchaseThreeWayMatch.vendor_invoice_id)
+    statement = select(PurchaseThreeWayMatch).order_by(
+        PurchaseThreeWayMatch.computed_at.desc(), PurchaseThreeWayMatch.vendor_invoice_id
+    )
     if matched := await service.order_filter(auth, order_id):
         statement = statement.where(PurchaseThreeWayMatch.purchase_order_id == matched)
     return await read_page(auth, statement, PurchaseThreeWayMatchOut, page)

@@ -58,7 +58,7 @@
 | NEX-910 | Matric 5a: staff year: HR and hiring, payroll, staff attendance, appraisal | done | Claude | 896 |
 | NEX-920 | HR, payroll, staff time and appraisal show the newest first and only what is asked for — **SP** | done | Claude | 910 |
 | NEX-919 | Matric 5b: money and things: accounts, stock, assets, purchasing, bookings and repairs | done | Claude | 910 |
-| NEX-921 | Accounts, stock, purchasing and repairs show the newest first and what waits for a decision, a page at a time | in-progress | Claude | 919 |
+| NEX-921 | Accounts, stock, purchasing and repairs show the newest first and what waits for a decision, a page at a time | done | Claude | 919 |
 | NEX-911 | Matric 6: campus year: library, canteen, store, gate, health, wellbeing, events, sports, trips, drills — **SP** | draft | — | 895 |
 | NEX-912 | Matric 7: all other modules that fit, two year-ends with results and promotion, leavers and alumni, and a check that no module is empty | draft | — | 897, 911, 919 |
 | NEX-898 | **Owner review of the Matric screens**; findings become UI tasks | draft | — | 891–897, 910–912, 919–921 |

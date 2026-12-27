@@ -9,6 +9,7 @@ import {
 } from "@nexus/contracts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "../keys";
+import type { PageAsked } from "../pages";
 import { useScopedQuery, useServices } from "../query";
 import { useSession } from "../session";
 
@@ -23,9 +24,15 @@ export function useLedgerAccounts() {
   );
 }
 
-export function useJournalEntries() {
-  return useScopedQuery(queryKeys.m19.journalEntries, (c, signal) =>
-    c.get("/journal-entries", JournalEntryPage, all, { signal }),
+/** Journal entries, the newest first, a page at a time. */
+export function useJournalEntries({ page, pageSize }: PageAsked) {
+  const asked = { page, pageSize };
+  return useScopedQuery(
+    (s) => queryKeys.m19.journalEntries(s, asked),
+    (c, signal) => c.get("/journal-entries", JournalEntryPage, asked, { signal }),
+    true,
+    undefined,
+    { keepPrevious: true },
   );
 }
 

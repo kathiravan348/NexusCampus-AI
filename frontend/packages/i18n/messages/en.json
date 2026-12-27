@@ -21751,6 +21751,22 @@
     "message": "Asset",
     "description": "Fallback label when a referenced asset is not in the loaded list."
   },
+  "m57.assets.categoryFilter": {
+    "message": "Category",
+    "description": "Label of the filter by kind above the asset register."
+  },
+  "m57.assets.allCategories": {
+    "message": "All categories",
+    "description": "Option of the asset filter that shows every kind."
+  },
+  "m57.assets.statusFilter": {
+    "message": "Status",
+    "description": "Label of the filter by state above the asset register."
+  },
+  "m57.assets.allStatuses": {
+    "message": "All statuses",
+    "description": "Option of the asset filter that shows every state."
+  },
   "m57.assetCategory.furniture": {
     "message": "Furniture",
     "description": "Asset category badge: furniture."

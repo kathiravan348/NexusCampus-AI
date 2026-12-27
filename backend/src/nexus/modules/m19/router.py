@@ -56,14 +56,18 @@ async def ledger_accounts(auth: Reader, page: Paging) -> Page[LedgerAccountOut]:
 
 @router.get("/journal-entries")
 async def journal_entries(auth: Reader, page: Paging) -> Page[JournalEntryOut]:
-    # The mock prepends new entries: newest first.
-    query = select(JournalEntry).order_by(JournalEntry.list_order.desc(), JournalEntry.id)
+    """The latest booking day first, and within a day the entry that was written last."""
+    query = select(JournalEntry).order_by(
+        JournalEntry.posted_on.desc(), JournalEntry.list_order.desc(), JournalEntry.id
+    )
     return await read_page(auth.ctx.db, query, JournalEntryOut, page)
 
 
 @router.get("/budgets")
 async def budgets(auth: Reader, page: Paging) -> Page[BudgetOut]:
-    return await read_page(auth.ctx.db, select(Budget).order_by(Budget.list_order, Budget.id), BudgetOut, page)
+    """The latest budget first."""
+    query = select(Budget).order_by(Budget.list_order.desc(), Budget.id)
+    return await read_page(auth.ctx.db, query, BudgetOut, page)
 
 
 def parse_entry(body: bytes) -> JournalEntryIn:

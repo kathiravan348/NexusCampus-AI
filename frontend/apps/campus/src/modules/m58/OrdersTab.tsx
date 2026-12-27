@@ -10,6 +10,7 @@ import {
 import { useGoodsReceipts, usePurchaseOrder, usePurchaseOrders } from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
 import { useEffect, useId, useRef, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel } from "../m38/SupportPlanList";
@@ -188,7 +189,8 @@ export function OrdersTab({ vendorsById, canManage, canReadStock, openedOrderId 
   const headingId = useId();
   const detailId = useId();
   const [selectedId, setSelectedId] = useState(openedOrderId);
-  const orders = usePurchaseOrders();
+  const paging = usePageState();
+  const orders = usePurchaseOrders(pageOf(paging));
   const listed = readFailed(orders) ? [] : (orders.data?.items ?? []);
   const needsDetail = openedOrderId !== null && !listed.some(({ id }) => id === openedOrderId);
   const opened = usePurchaseOrder(needsDetail ? openedOrderId : null);
@@ -277,6 +279,7 @@ export function OrdersTab({ vendorsById, canManage, canReadStock, openedOrderId 
           })}
         </ul>
       )}
+      <Pager state={paging} data={orders.data} loading={orders.isFetching} />
     </section>
   );
 }
