@@ -76,6 +76,20 @@
       "type": "array",
       "items": { "type": "string", "pattern": "^[0-9]{1,3}(\\.[0-9]{1,3}){3}/[0-9]{1,2}$" }
     },
+    "video": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "host", "port", "resources"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "host": {
+          "type": "string",
+          "pattern": "^(|(10\\.[0-9]{1,3}|172\\.(1[6-9]|2[0-9]|3[01])|192\\.168)\\.[0-9]{1,3}\\.[0-9]{1,3})$"
+        },
+        "port": { "type": "integer", "minimum": 30000, "maximum": 32767 },
+        "resources": { "$ref": "#/$defs/resources" }
+      }
+    },
     "residencyStores": {
       "type": "array",
       "items": {
@@ -134,7 +148,7 @@
     "images": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["api", "web", "db", "valkey", "openbao", "keycloak"],
+      "required": ["api", "web", "db", "valkey", "openbao", "video", "keycloak"],
       "properties": {
         "pullPolicy": { "type": "string", "enum": ["Always", "IfNotPresent", "Never"] },
         "pullSecrets": {
@@ -151,6 +165,7 @@
         "db": { "$ref": "#/$defs/imageSpec" },
         "valkey": { "$ref": "#/$defs/imageSpec" },
         "openbao": { "$ref": "#/$defs/imageSpec" },
+        "video": { "$ref": "#/$defs/imageSpec" },
         "keycloak": { "$ref": "#/$defs/imageSpec" }
       }
     },

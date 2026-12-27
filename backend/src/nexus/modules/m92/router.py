@@ -18,7 +18,7 @@ from nexus.modules.m52.models import Vehicle
 from nexus.modules.m78.pages import now
 from nexus.modules.m83.keys import cipher_of
 from nexus.modules.m92.health import end_problems
-from nexus.modules.m92.models import FIELD, Camera, CameraProblem, CameraRecorder
+from nexus.modules.m92.models import FIELD, Camera, CameraProblem, CameraRecorder, CameraViewing
 from nexus.modules.m92.schemas import (
     AccessIn,
     CameraChangeIn,
@@ -33,6 +33,7 @@ from nexus.modules.m92.schemas import (
     RoomOption,
     VehicleOption,
 )
+from nexus.modules.m92.watching import end_views
 from nexus.modules.online import Writer, conflict, invalid_field, not_found, online_writer, out, parse, read_any
 
 READ, MANAGE = "m92.cameras.read", "m92.cameras.manage"
@@ -61,7 +62,7 @@ async def _own[Row](writer: Writer, model: type[Row], row_id: str) -> Row:
 
 
 async def _seal(request: Request, tenant_id: str, access: AccessIn) -> str:
-    content = json.dumps(access.model_dump())
+    content = json.dumps(access.model_dump(exclude_none=True))
     return await cipher_of(request).encrypt(key_name(tenant_id, "tenant_data"), FIELD, content)
 
 
@@ -166,7 +167,11 @@ async def change_recorder(writer: Manager, request: Request, row_id: str) -> Rec
     if body.access is not None or not body.active:
         # What was found is about the old address, or about a recorder that is no longer used.
         recorder.health, recorder.checked_at, recorder.clock_offset_seconds, recorder.reports = None, None, None, []
-        await end_problems(writer.auth.ctx.db, now(), recorder_id=recorder.id)
+        db, at = writer.auth.ctx.db, now()
+        await end_problems(db, at, recorder_id=recorder.id)
+        await db.flush()
+        shown = CameraViewing.camera_id.in_(select(Camera.id).where(Camera.recorder_id == recorder.id))
+        await end_views(db, request.app.state.video, shown, "access_ended", at)
     if fields:
         await writer.audit("cameraRecorder", recorder.id, *fields)
     return out(RecorderOut, recorder)
@@ -229,7 +234,10 @@ async def change_camera(writer: Manager, request: Request, row_id: str) -> Camer
     fields = [name for name in ("name", "active") if getattr(camera, name) != getattr(body, name)]
     camera.name, camera.active = body.name, body.active
     if not body.active:
-        await end_problems(writer.auth.ctx.db, now(), recorder_id=camera.recorder_id, camera_id=camera.id)
+        db, at = writer.auth.ctx.db, now()
+        await end_problems(db, at, recorder_id=camera.recorder_id, camera_id=camera.id)
+        await db.flush()
+        await end_views(db, request.app.state.video, CameraViewing.camera_id == camera.id, "access_ended", at)
     if fields:
         await writer.audit("camera", camera.id, *fields)
     return out(CameraOut, camera)

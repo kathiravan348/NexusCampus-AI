@@ -112,6 +112,8 @@ export interface ModuleEntry {
     readonly notGuardian?: boolean;
     readonly notLeader?: boolean;
   };
+  /** False: in no menu and without a tile; another part of the home page leads there. */
+  readonly inMenu?: false;
   readonly offlineLevel: OfflineLevel;
   /** Assist (M11) never reads this module's data (e.g. M61, M83). */
   readonly aiBlocked?: boolean;
@@ -1003,9 +1005,22 @@ export const MODULES: readonly ModuleEntry[] = [
     summaryKey: "m92.nav.summary",
     icon: Cctv,
     permission: "m92.cameras.read",
-    alsoPermissions: ["m92.cameras.manage", "m92.viewers.manage"],
+    alsoPermissions: ["m92.cameras.manage", "m92.viewers.manage", "m92.viewings.read"],
     offlineLevel: "L0",
     load: () => import("../modules/m92/CamerasPage"),
+  },
+  {
+    // No right opens a picture (D349): `MyCameras` leads here once the person was chosen.
+    moduleId: "M92",
+    path: "watch-cameras",
+    navKey: "m92.watch.title",
+    summaryKey: "m92.watch.summary",
+    icon: Cctv,
+    permission: null,
+    audience: { kinds: ["staff"] },
+    inMenu: false,
+    offlineLevel: "L0",
+    load: () => import("../modules/m92/WatchPage"),
   },
   {
     moduleId: "M81",

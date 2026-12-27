@@ -94,7 +94,7 @@ ROUTES = {
     "edge-nodes": "edgeNodes", "iot-devices": "iotDevices", "iot-energy-suggestions": "iotSuggestions",
     "esg-resource-records": "esgRecords", "esg-carbon-reports": "esgReports", "esg-report-drafts": "esgReportDrafts",
     "camera-recorders": "cameraRecorders", "cameras": "cameras",
-    "camera-problems": "cameraProblems", "camera-viewers": "cameraViewers",
+    "camera-problems": "cameraProblems", "camera-viewers": "cameraViewers", "camera-viewings": "cameraViewings",
 }  # fmt: skip
 
 

@@ -191,6 +191,7 @@ import { m81WriteHandlers } from "./m81-writes";
 import { m82Handlers } from "./m82";
 import { m92Handlers } from "./m92";
 import { m92ViewerHandlers } from "./m92-viewers";
+import { m92ViewingHandlers } from "./m92-viewings";
 import { m69WriteHandlers } from "./m69-writes";
 import { m69MobilityWriteHandlers } from "./m69-mobility-writes";
 import { m69Handlers } from "./m69";
@@ -412,4 +413,5 @@ export const handlers: HttpHandler[] = [
   ...m82Handlers,
   ...m92Handlers,
   ...m92ViewerHandlers,
+  ...m92ViewingHandlers,
 ];

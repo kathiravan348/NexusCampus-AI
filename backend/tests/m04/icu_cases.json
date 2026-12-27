@@ -2080,6 +2080,10 @@
     "valid": true
   },
   {
+    "text": "Access ended or camera switched off",
+    "valid": true
+  },
+  {
     "text": "Access grant {grant}",
     "valid": true
   },
@@ -4085,6 +4089,10 @@
   },
   {
     "text": "Ask for leave",
+    "valid": true
+  },
+  {
+    "text": "Ask the administrator of your school if you need it for your work.",
     "valid": true
   },
   {
@@ -7500,6 +7508,10 @@
     "valid": true
   },
   {
+    "text": "Closed by the person",
+    "valid": true
+  },
+  {
     "text": "Closed on: {date}",
     "valid": true
   },
@@ -8113,6 +8125,10 @@
   },
   {
     "text": "Connection",
+    "valid": true
+  },
+  {
+    "text": "Connection lost",
     "valid": true
   },
   {
@@ -12428,6 +12444,10 @@
     "valid": true
   },
   {
+    "text": "Every view of a camera is written down here. Nobody can change or delete an entry.",
+    "valid": true
+  },
+  {
     "text": "Every week",
     "valid": true
   },
@@ -13521,6 +13541,10 @@
   },
   {
     "text": "From now on families get messages, notices and invoices. Earlier notices and invoices become visible to them too. You cannot go back to setup.",
+    "valid": true
+  },
+  {
+    "text": "From the manual of the recorder, for example {example}. {mark} stands for the number of the camera. Without it nobody can watch.",
     "valid": true
   },
   {
@@ -16665,6 +16689,14 @@
   },
   {
     "text": "Live now",
+    "valid": true
+  },
+  {
+    "text": "Live picture of {camera}",
+    "valid": true
+  },
+  {
+    "text": "Live pictures are not set up at this school yet.",
     "valid": true
   },
   {
@@ -20060,6 +20092,10 @@
     "valid": true
   },
   {
+    "text": "No picture was shown",
+    "valid": true
+  },
+  {
     "text": "No placement drives yet",
     "valid": true
   },
@@ -20664,6 +20700,10 @@
     "valid": true
   },
   {
+    "text": "Nobody has watched a camera yet",
+    "valid": true
+  },
+  {
     "text": "Nobody may watch",
     "valid": true
   },
@@ -20693,6 +20733,10 @@
   },
   {
     "text": "None",
+    "valid": true
+  },
+  {
+    "text": "None of these cameras is in use.",
     "valid": true
   },
   {
@@ -20729,6 +20773,10 @@
   },
   {
     "text": "Not approved",
+    "valid": true
+  },
+  {
+    "text": "Not at this time",
     "valid": true
   },
   {
@@ -20825,6 +20873,10 @@
   },
   {
     "text": "Not possible for this fixture or learner",
+    "valid": true
+  },
+  {
+    "text": "Not possible now",
     "valid": true
   },
   {
@@ -22597,6 +22649,10 @@
   },
   {
     "text": "Path advice",
+    "valid": true
+  },
+  {
+    "text": "Path of the live picture",
     "valid": true
   },
   {
@@ -29500,6 +29556,10 @@
     "valid": true
   },
   {
+    "text": "Stop watching",
+    "valid": true
+  },
+  {
     "text": "Stop {number}",
     "valid": true
   },
@@ -30640,7 +30700,15 @@
     "valid": true
   },
   {
+    "text": "The camera gave no picture. Tell the administrator of your school if this stays so.",
+    "valid": true
+  },
+  {
     "text": "The camera was added.",
+    "valid": true
+  },
+  {
+    "text": "The cameras you were chosen for",
     "valid": true
   },
   {
@@ -30688,6 +30756,10 @@
     "valid": true
   },
   {
+    "text": "The chosen hours were over",
+    "valid": true
+  },
+  {
     "text": "The class could not be checked. Try again.",
     "valid": true
   },
@@ -30717,6 +30789,10 @@
   },
   {
     "text": "The code stops working. If you asked for this code, someone else must decide.",
+    "valid": true
+  },
+  {
+    "text": "The connection to the picture was lost. Check that you are on the school network.",
     "valid": true
   },
   {
@@ -30857,6 +30933,10 @@
   },
   {
     "text": "The highest set layer wins. Lower layers remain as fallbacks.",
+    "valid": true
+  },
+  {
+    "text": "The hours in which you may watch are over.",
     "valid": true
   },
   {
@@ -31024,6 +31104,14 @@
     "valid": true
   },
   {
+    "text": "The picture is on its way.",
+    "valid": true
+  },
+  {
+    "text": "The picture works on the school network only.",
+    "valid": true
+  },
+  {
     "text": "The place cannot be changed. If the camera moves, switch it off here and add it again.",
     "valid": true
   },
@@ -31157,6 +31245,10 @@
   },
   {
     "text": "The school decides about your request. A leave can last {max, number} days at most.",
+    "valid": true
+  },
+  {
+    "text": "The school has ended this access, or the camera was switched off.",
     "valid": true
   },
   {
@@ -31441,6 +31533,14 @@
   },
   {
     "text": "This booking changed or the session has started. Refresh and try again.",
+    "valid": true
+  },
+  {
+    "text": "This browser cannot show live pictures. Use a current version of Chrome, Edge, Firefox or Safari.",
+    "valid": true
+  },
+  {
+    "text": "This camera is not set up for live pictures yet. Tell the administrator of your school.",
     "valid": true
   },
   {
@@ -32125,6 +32225,10 @@
   },
   {
     "text": "This user has no roles yet.",
+    "valid": true
+  },
+  {
+    "text": "This view was closed, because you opened another one.",
     "valid": true
   },
   {
@@ -34364,7 +34468,23 @@
     "valid": true
   },
   {
+    "text": "Watch cameras",
+    "valid": true
+  },
+  {
+    "text": "Watch only for your work. The school sees which camera you watched, and when. Do not take photos or recordings of the picture.",
+    "valid": true
+  },
+  {
+    "text": "Watch {camera}",
+    "valid": true
+  },
+  {
     "text": "Watching closely",
+    "valid": true
+  },
+  {
+    "text": "Watching now",
     "valid": true
   },
   {
@@ -34637,6 +34757,10 @@
   },
   {
     "text": "Who should use {name}?",
+    "valid": true
+  },
+  {
+    "text": "Who watched",
     "valid": true
   },
   {
@@ -35268,7 +35392,19 @@
     "valid": true
   },
   {
+    "text": "You may not watch this camera now.",
+    "valid": true
+  },
+  {
+    "text": "You may watch now",
+    "valid": true
+  },
+  {
     "text": "You see only reports on data that you may read.",
+    "valid": true
+  },
+  {
+    "text": "You were not chosen to watch a camera",
     "valid": true
   },
   {
@@ -35421,6 +35557,10 @@
   },
   {
     "text": "Your request was withdrawn.",
+    "valid": true
+  },
+  {
+    "text": "Your role does not allow it any more, or classrooms are locked. Ask the administrator of your school.",
     "valid": true
   },
   {
@@ -35937,6 +36077,22 @@
   },
   {
     "text": "{bus} மாணவத் தலைவர்",
+    "valid": true
+  },
+  {
+    "text": "{camera} की लाइव तस्वीर",
+    "valid": true
+  },
+  {
+    "text": "{camera} देखें",
+    "valid": true
+  },
+  {
+    "text": "{camera} கேமராவின் நேரடிப் படம்",
+    "valid": true
+  },
+  {
+    "text": "{camera} கேமராவைப் பார்",
     "valid": true
   },
   {
@@ -39936,11 +40092,19 @@
     "valid": true
   },
   {
+    "text": "{time} को खोला",
+    "valid": true
+  },
+  {
     "text": "{time} को जमा किया",
     "valid": true
   },
   {
     "text": "{time} को जाँचा गया",
+    "valid": true
+  },
+  {
+    "text": "{time} को बंद हुआ",
     "valid": true
   },
   {
@@ -40044,11 +40208,19 @@
     "valid": true
   },
   {
+    "text": "{time} அன்று திறக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "{time} அன்று மறுஆய்வு செய்யப்பட்டது",
     "valid": true
   },
   {
     "text": "{time} அன்று முடிக்கப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{time} அன்று முடிந்தது",
     "valid": true
   },
   {
@@ -41364,6 +41536,10 @@
     "valid": true
   },
   {
+    "text": "अनुमति खत्म हुई या कैमरा बंद हुआ",
+    "valid": true
+  },
+  {
     "text": "अनुमति नहीं है",
     "valid": true
   },
@@ -42616,6 +42792,10 @@
     "valid": true
   },
   {
+    "text": "अभी तक किसी ने कोई कैमरा नहीं देखा",
+    "valid": true
+  },
+  {
     "text": "अभी तक कुछ भी उधार, आरक्षित या सुझाया नहीं गया।",
     "valid": true
   },
@@ -42653,6 +42833,10 @@
   },
   {
     "text": "अभी दक्षता का कोई रिकॉर्ड नहीं है",
+    "valid": true
+  },
+  {
+    "text": "अभी देख रहे हैं",
     "valid": true
   },
   {
@@ -42717,6 +42901,10 @@
   },
   {
     "text": "अभी शुरू नहीं हुई",
+    "valid": true
+  },
+  {
+    "text": "अभी संभव नहीं",
     "valid": true
   },
   {
@@ -43592,6 +43780,10 @@
     "valid": true
   },
   {
+    "text": "आप अभी देख सकते हैं",
+    "valid": true
+  },
+  {
     "text": "आप इस कक्षा समूह में शिक्षार्थियों को नामांकित नहीं कर सकते।",
     "valid": true
   },
@@ -43709,6 +43901,10 @@
   },
   {
     "text": "आप तय करते हैं कि Nexus सहायता कर्मचारी आपका डेटा कब और कितनी देर देख सकते हैं, और उन्होंने क्या किया। कुंजी सामग्री कभी नहीं दिखाई जाती।",
+    "valid": true
+  },
+  {
+    "text": "आप यह कैमरा अभी नहीं देख सकते।",
     "valid": true
   },
   {
@@ -43845,6 +44041,10 @@
   },
   {
     "text": "आपकी भागीदारी दर्ज नहीं है",
+    "valid": true
+  },
+  {
+    "text": "आपकी भूमिका अब इसकी अनुमति नहीं देती, या कक्षाएँ बंद हैं। अपने स्कूल के प्रशासक से पूछें।",
     "valid": true
   },
   {
@@ -44065,6 +44265,10 @@
   },
   {
     "text": "आपको केवल उस डेटा की रिपोर्ट दिखती हैं जिसे आप पढ़ सकते हैं।",
+    "valid": true
+  },
+  {
+    "text": "आपको कोई कैमरा देखने के लिए नहीं चुना गया है",
     "valid": true
   },
   {
@@ -44761,6 +44965,10 @@
   },
   {
     "text": "इनमें से एक अभी किसी ने जोड़ दिया। सूची देखें और फिर से कोशिश करें।",
+    "valid": true
+  },
+  {
+    "text": "इनमें से कोई कैमरा चालू नहीं है।",
     "valid": true
   },
   {
@@ -45776,6 +45984,10 @@
     "valid": true
   },
   {
+    "text": "इस समय नहीं",
+    "valid": true
+  },
+  {
     "text": "इस समय से",
     "valid": true
   },
@@ -45829,6 +46041,10 @@
   },
   {
     "text": "इस सेवा में कुछ गड़बड़ हुई।",
+    "valid": true
+  },
+  {
+    "text": "इस स्कूल में लाइव तस्वीर अभी सेट नहीं है।",
     "valid": true
   },
   {
@@ -48500,6 +48716,10 @@
     "valid": true
   },
   {
+    "text": "काम के लिए ज़रूरी हो तो अपने स्कूल के प्रशासक से पूछें।",
+    "valid": true
+  },
+  {
     "text": "काम जमा करने का समय समाप्त हो गया है।",
     "valid": true
   },
@@ -49044,6 +49264,10 @@
     "valid": true
   },
   {
+    "text": "किसने देखा",
+    "valid": true
+  },
+  {
     "text": "किसने सहमति दी, और क्यों",
     "valid": true
   },
@@ -49321,6 +49545,10 @@
   },
   {
     "text": "केवल अक्षर, अंक और हाइफ़न का उपयोग करें, और अक्षर या अंक से शुरू करें।",
+    "valid": true
+  },
+  {
+    "text": "केवल अपने काम के लिए देखें। स्कूल को दिखता है कि आपने कौन सा कैमरा कब देखा। तस्वीर की फ़ोटो या रिकॉर्डिंग न लें।",
     "valid": true
   },
   {
@@ -49624,6 +49852,10 @@
     "valid": true
   },
   {
+    "text": "कैमरा देखने का हर मौका यहाँ लिखा जाता है। कोई भी इसे बदल या मिटा नहीं सकता।",
+    "valid": true
+  },
+  {
     "text": "कैमरा देखे जाने का लॉग पढ़ना",
     "valid": true
   },
@@ -49649,6 +49881,14 @@
   },
   {
     "text": "कैमरे कौन देख सकता है, यह चुनना",
+    "valid": true
+  },
+  {
+    "text": "कैमरे देखें",
+    "valid": true
+  },
+  {
+    "text": "कैमरे से तस्वीर नहीं मिली। ऐसा ही रहे तो अपने स्कूल के प्रशासक को बताएँ।",
     "valid": true
   },
   {
@@ -49941,6 +50181,10 @@
   },
   {
     "text": "कोई डेमो संस्थान उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "कोई तस्वीर नहीं दिखी",
     "valid": true
   },
   {
@@ -52068,6 +52312,10 @@
     "valid": true
   },
   {
+    "text": "चुना हुआ समय खत्म हुआ",
+    "valid": true
+  },
+  {
     "text": "चुनी गई कोई बात होने पर Nexus हर बार इस पते पर हस्ताक्षरित संदेश भेजता है।",
     "valid": true
   },
@@ -52905,6 +53153,10 @@
   },
   {
     "text": "जिस शुल्क पर आधारित: {amount}",
+    "valid": true
+  },
+  {
+    "text": "जिस समय में आप देख सकते हैं, वह खत्म हो गया।",
     "valid": true
   },
   {
@@ -54024,6 +54276,18 @@
     "valid": true
   },
   {
+    "text": "तस्वीर आ रही है।",
+    "valid": true
+  },
+  {
+    "text": "तस्वीर केवल स्कूल के नेटवर्क पर दिखती है।",
+    "valid": true
+  },
+  {
+    "text": "तस्वीर से संपर्क टूट गया। देखें कि आप स्कूल के नेटवर्क पर हैं।",
+    "valid": true
+  },
+  {
     "text": "ताज़ा करें",
     "valid": true
   },
@@ -54729,6 +54993,10 @@
   },
   {
     "text": "देख सकते हैं",
+    "valid": true
+  },
+  {
+    "text": "देखना बंद करें",
     "valid": true
   },
   {
@@ -60264,6 +60532,10 @@
     "valid": true
   },
   {
+    "text": "फिर कोशिश करें",
+    "valid": true
+  },
+  {
     "text": "फिर मान्य करें",
     "valid": true
   },
@@ -63524,6 +63796,10 @@
     "valid": true
   },
   {
+    "text": "यह कैमरा अभी लाइव तस्वीर के लिए सेट नहीं है। अपने स्कूल के प्रशासक को बताएँ।",
+    "valid": true
+  },
+  {
     "text": "यह कोई दूसरा व्यक्ति है",
     "valid": true
   },
@@ -63669,6 +63945,10 @@
   },
   {
     "text": "यह तभी करें जब राशि वापस कर दी गई हो। इसे वापस नहीं लिया जा सकता।",
+    "valid": true
+  },
+  {
+    "text": "यह तस्वीर बंद हुई, क्योंकि आपने दूसरी खोली।",
     "valid": true
   },
   {
@@ -63869,6 +64149,10 @@
   },
   {
     "text": "यह बुकिंग बदल गई है या सत्र शुरू हो चुका है। रीफ़्रेश करके फिर से प्रयास करें।",
+    "valid": true
+  },
+  {
+    "text": "यह ब्राउज़र लाइव तस्वीर नहीं दिखा सकता। Chrome, Edge, Firefox या Safari का नया संस्करण इस्तेमाल करें।",
     "valid": true
   },
   {
@@ -64996,6 +65280,10 @@
     "valid": true
   },
   {
+    "text": "रिकॉर्डर की पुस्तिका से, जैसे {example}। {mark} की जगह कैमरे का नंबर आता है। इसके बिना कोई नहीं देख सकता।",
+    "valid": true
+  },
+  {
     "text": "रिकॉर्डर जवाब नहीं देता",
     "valid": true
   },
@@ -65600,6 +65888,10 @@
     "valid": true
   },
   {
+    "text": "लाइव",
+    "valid": true
+  },
+  {
     "text": "लाइव कंट्रास्ट जाँच के साथ अपनी संस्था के लाइट और डार्क रंग, फ़ॉन्ट, स्पेसिंग और ब्रांड एसेट अनुकूलित करें।",
     "valid": true
   },
@@ -65617,6 +65909,10 @@
   },
   {
     "text": "लाइव जाँच उपलब्ध नहीं है। पुष्टि होने तक किसी को न सौंपें।",
+    "valid": true
+  },
+  {
+    "text": "लाइव तस्वीर का पाथ",
     "valid": true
   },
   {
@@ -66884,6 +67180,10 @@
     "valid": true
   },
   {
+    "text": "वे कैमरे जिनके लिए आपको चुना गया है",
+    "valid": true
+  },
+  {
     "text": "वे कौन से क्षेत्र देख सकते हैं",
     "valid": true
   },
@@ -67293,6 +67593,10 @@
   },
   {
     "text": "व्यक्ति जोड़ा गया, लेकिन ईमेल नहीं भेजा गया",
+    "valid": true
+  },
+  {
+    "text": "व्यक्ति ने बंद किया",
     "valid": true
   },
   {
@@ -68417,6 +68721,10 @@
   },
   {
     "text": "संपर्क क्रम (1–10)",
+    "valid": true
+  },
+  {
+    "text": "संपर्क टूटा",
     "valid": true
   },
   {
@@ -71444,6 +71752,10 @@
     "valid": true
   },
   {
+    "text": "स्कूल ने यह अनुमति खत्म कर दी, या कैमरा बंद किया गया।",
+    "valid": true
+  },
+  {
     "text": "स्कूल नेटवर्क पर पता",
     "valid": true
   },
@@ -73800,6 +74112,10 @@
     "valid": true
   },
   {
+    "text": "அனுமதி முடிந்தது அல்லது கேமரா அணைக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "அனுமதி ரத்து செய்யப்பட்டது",
     "valid": true
   },
@@ -75028,6 +75344,10 @@
     "valid": true
   },
   {
+    "text": "அவரே மூடினார்",
+    "valid": true
+  },
+  {
     "text": "அவர் இன்னும் உள்நுழைய முடியாது. உங்கள் நிறுவலை நிர்வகிப்பவரிடம் மின்னஞ்சல் சேவையகத்தைச் சரிபார்க்கச் சொல்லுங்கள்.",
     "valid": true
   },
@@ -76144,6 +76464,10 @@
     "valid": true
   },
   {
+    "text": "இணைப்பு துண்டிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "இணைப்பு தேவை",
     "valid": true
   },
@@ -76509,6 +76833,10 @@
   },
   {
     "text": "இதுவரை மொத்தம்",
+    "valid": true
+  },
+  {
+    "text": "இதுவரை யாரும் கேமராவைப் பார்க்கவில்லை",
     "valid": true
   },
   {
@@ -76936,6 +77264,10 @@
     "valid": true
   },
   {
+    "text": "இந்த உலாவியால் நேரடிப் படத்தைக் காட்ட முடியாது. Chrome, Edge, Firefox அல்லது Safari இன் புதிய பதிப்பைப் பயன்படுத்துங்கள்.",
+    "valid": true
+  },
+  {
     "text": "இந்த ஊதிய ஓட்டத்திற்கு முரண்பாட்டுக் கொடிகள் இல்லை",
     "valid": true
   },
@@ -77205,6 +77537,10 @@
   },
   {
     "text": "இந்த நேரத்தில் அவருக்குப் பாடவேளை இல்லை",
+    "valid": true
+  },
+  {
+    "text": "இந்த நேரத்தில் இல்லை",
     "valid": true
   },
   {
@@ -77837,6 +78173,18 @@
   },
   {
     "text": "இந்தக் கூப்பனை இயக்க முடியாது: காலாவதியானது அல்லது பயன்பாடுகள் மீதமில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கேமரா நேரடிப் படத்துக்கு இன்னும் அமைக்கப்படவில்லை. உங்கள் பள்ளியின் நிர்வாகியிடம் சொல்லுங்கள்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கேமராக்களில் எதுவும் பயன்பாட்டில் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தக் கேமராவை நீங்கள் இப்போது பார்க்க முடியாது.",
     "valid": true
   },
   {
@@ -78497,6 +78845,10 @@
   },
   {
     "text": "இந்தப் பலகையில் நீங்கள் திறக்கக்கூடிய அறிக்கைகள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பள்ளியில் நேரடிப் படம் இன்னும் அமைக்கப்படவில்லை.",
     "valid": true
   },
   {
@@ -79324,6 +79676,10 @@
     "valid": true
   },
   {
+    "text": "இப்போது இயலாது",
+    "valid": true
+  },
+  {
     "text": "இப்போது எந்தப் பேருந்தும் பயணத்தில் இல்லை",
     "valid": true
   },
@@ -79357,6 +79713,14 @@
   },
   {
     "text": "இப்போது பார்க்க முடியாது",
+    "valid": true
+  },
+  {
+    "text": "இப்போது பார்க்கலாம்",
+    "valid": true
+  },
+  {
+    "text": "இப்போது பார்க்கிறார்",
     "valid": true
   },
   {
@@ -80380,6 +80744,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் பொறுப்பு இனி இதை அனுமதிக்கவில்லை, அல்லது வகுப்பறைகள் பூட்டப்பட்டுள்ளன. உங்கள் பள்ளியின் நிர்வாகியிடம் கேளுங்கள்.",
+    "valid": true
+  },
+  {
     "text": "உங்கள் பொறுப்புடன் பகிரப்பட்டது",
     "valid": true
   },
@@ -80465,6 +80833,14 @@
   },
   {
     "text": "உங்கள் வெளியிடப்பட்ட ஊதியச் சீட்டுகளைப் பார்க்கவும், அல்லது ஊதிய ஓட்டங்கள், முரண்பாட்டுக் கொடிகள், சட்டப்பூர்வத் தாக்கல்கள் மற்றும் வங்கிக் கோப்புகளை மதிப்பாய்வு செய்யவும்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் வேலைக்காக மட்டும் பாருங்கள். நீங்கள் எந்தக் கேமராவை எப்போது பார்த்தீர்கள் என்பது பள்ளிக்குத் தெரியும். படத்தைப் புகைப்படமோ பதிவோ எடுக்க வேண்டாம்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் வேலைக்குத் தேவைப்பட்டால் உங்கள் பள்ளியின் நிர்வாகியிடம் கேளுங்கள்.",
     "valid": true
   },
   {
@@ -81793,6 +82169,10 @@
   },
   {
     "text": "எந்தக் கற்பவரும் மாறமாட்டார். இந்தச் சோதனை ஓட்டத்தின் முடிவுகளை இனி பயன்படுத்த முடியாது; புதிதாக ஒன்றைத் தொடங்கலாம்.",
+    "valid": true
+  },
+  {
+    "text": "எந்தக் கேமராவையும் பார்க்க நீங்கள் தேர்ந்தெடுக்கப்படவில்லை",
     "valid": true
   },
   {
@@ -86388,6 +86768,10 @@
     "valid": true
   },
   {
+    "text": "கேமராக்களைப் பார்",
+    "valid": true
+  },
+  {
     "text": "கேமராக்களையும் பதிவுக் கருவிகளையும் நிர்வகித்தல்",
     "valid": true
   },
@@ -86400,11 +86784,19 @@
     "valid": true
   },
   {
+    "text": "கேமராவிலிருந்து படம் வரவில்லை. இது தொடர்ந்தால் உங்கள் பள்ளியின் நிர்வாகியிடம் சொல்லுங்கள்.",
+    "valid": true
+  },
+  {
     "text": "கேமராவை மாற்று",
     "valid": true
   },
   {
     "text": "கேமராவைச் சேர்",
+    "valid": true
+  },
+  {
+    "text": "கேமராவைப் பார்த்த ஒவ்வொரு முறையும் இங்கே பதிவாகும். எவராலும் ஒரு பதிவை மாற்றவோ நீக்கவோ முடியாது.",
     "valid": true
   },
   {
@@ -91120,6 +91512,10 @@
     "valid": true
   },
   {
+    "text": "தேர்ந்தெடுத்த நேரம் முடிந்தது",
+    "valid": true
+  },
+  {
     "text": "தேர்ந்தெடுத்த பட்டியல்களில் ஒன்று அல்லது அதற்கு மேற்பட்டவை கட்டணத்திற்குத் திறக்கப்படவில்லை.",
     "valid": true
   },
@@ -93624,6 +94020,10 @@
     "valid": true
   },
   {
+    "text": "நீங்கள் தேர்ந்தெடுக்கப்பட்ட கேமராக்கள்",
+    "valid": true
+  },
+  {
     "text": "நீங்கள் தேர்ந்தெடுக்கும் வரிசையில் அறை வாரியாக இருக்கைகள் ஒதுக்கப்படும். அறைகளைப் பிறகும் தேர்ந்தெடுக்கலாம்.",
     "valid": true
   },
@@ -93656,6 +94056,10 @@
     "valid": true
   },
   {
+    "text": "நீங்கள் பார்க்கக்கூடிய நேரம் முடிந்துவிட்டது.",
+    "valid": true
+  },
+  {
     "text": "நீங்கள் பார்க்கக்கூடிய பாதை ஆலோசனை இல்லை.",
     "valid": true
   },
@@ -93665,6 +94069,10 @@
   },
   {
     "text": "நீங்கள் வழங்கிய புள்ளிகள்",
+    "valid": true
+  },
+  {
+    "text": "நீங்கள் வேறொன்றைத் திறந்ததால் இந்தப் படம் மூடப்பட்டது.",
     "valid": true
   },
   {
@@ -93932,6 +94340,10 @@
     "valid": true
   },
   {
+    "text": "நேரடிப் படத்தின் பாதை",
+    "valid": true
+  },
+  {
     "text": "நேரத்திற்கு அப்பாற்பட்டது",
     "valid": true
   },
@@ -93965,6 +94377,10 @@
   },
   {
     "text": "நேரம் முடிந்தது. பதில்களை இனி மாற்ற முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "நேரலை",
     "valid": true
   },
   {
@@ -94320,6 +94736,10 @@
     "valid": true
   },
   {
+    "text": "படத்துக்கான இணைப்பு துண்டிக்கப்பட்டது. நீங்கள் பள்ளியின் நெட்வொர்க்கில் இருக்கிறீர்களா என்று பாருங்கள்.",
+    "valid": true
+  },
+  {
     "text": "படத்தை 500 எழுத்துகளுக்குள் விவரிக்கவும்.",
     "valid": true
   },
@@ -94332,7 +94752,15 @@
     "valid": true
   },
   {
+    "text": "படம் காட்டப்படவில்லை",
+    "valid": true
+  },
+  {
     "text": "படம் காட்டுவது",
+    "valid": true
+  },
+  {
+    "text": "படம் வந்துகொண்டிருக்கிறது.",
     "valid": true
   },
   {
@@ -96468,6 +96896,10 @@
     "valid": true
   },
   {
+    "text": "பள்ளி இந்த அனுமதியை முடித்துவிட்டது, அல்லது கேமரா அணைக்கப்பட்டது.",
+    "valid": true
+  },
+  {
     "text": "பள்ளி தொடர்பு எண் (ஓட்டுநர் தாளுக்கு)",
     "valid": true
   },
@@ -96509,6 +96941,10 @@
   },
   {
     "text": "பள்ளியின் உறுதிப்படுத்தலுக்காகக் காத்திருக்கிறது",
+    "valid": true
+  },
+  {
+    "text": "பள்ளியின் நெட்வொர்க்கில் மட்டுமே படம் தெரியும்.",
     "valid": true
   },
   {
@@ -97041,6 +97477,10 @@
   },
   {
     "text": "பார்க்கலாம்",
+    "valid": true
+  },
+  {
+    "text": "பார்ப்பதை நிறுத்து",
     "valid": true
   },
   {
@@ -100084,6 +100524,10 @@
     "valid": true
   },
   {
+    "text": "மீண்டும் முயற்சி செய்",
+    "valid": true
+  },
+  {
     "text": "மீண்டும் முயலவும்",
     "valid": true
   },
@@ -101776,6 +102220,10 @@
     "valid": true
   },
   {
+    "text": "யார் பார்த்தார்கள்",
+    "valid": true
+  },
+  {
     "text": "யார் ரத்துசெய்கிறார்?",
     "valid": true
   },
@@ -101901,6 +102349,10 @@
   },
   {
     "text": "ரீம்",
+    "valid": true
+  },
+  {
+    "text": "ரெக்கார்டரின் கையேட்டிலிருந்து, எடுத்துக்காட்டாக {example}. {mark} என்பது கேமராவின் எண்ணைக் குறிக்கும். இது இல்லாமல் யாராலும் பார்க்க முடியாது.",
     "valid": true
   },
   {

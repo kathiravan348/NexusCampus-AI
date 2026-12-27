@@ -82,7 +82,7 @@ def test_only_allowed_networks(watch: Watch) -> None:
     (row,) = read(watch.client, "camera-recorders")
     assert row["health"] == "unreachable"
     assert watch.run() == 1
-    assert [vars(access) for access in watch.asked] == [ACCESS]
+    assert [vars(access) for access in watch.asked] == [{**ACCESS, "video_path": None}]
     # Not twice within five minutes.
     assert watch.run(minutes=2) == 0
     empty = get_settings().model_copy(update={"camera_networks": []})

@@ -23,13 +23,13 @@ import { newId } from "./write";
 const CHOOSE = "m92.viewers.manage";
 const CHANGE = { module: "M92", permission: CHOOSE } as const;
 
-const isClassroom = (id: string) =>
+export const isClassroom = (id: string) =>
   mockDb.cameras.some((row) => row.id === id && row.placeKind === "classroom");
-const may = (who: Watcher | undefined, campusId: string, cameraIds: readonly string[]) =>
+export const may = (who: Watcher | undefined, campusId: string, cameraIds: readonly string[]) =>
   who !== undefined &&
   cameraIds.every((id) => (isClassroom(id) ? who.classrooms : who.campuses).includes(campusId));
 
-function nameOf(profileId: string): string {
+export function nameOf(profileId: string): string {
   const profile = mockDb.roleProfiles.find((row) => row.id === profileId);
   return mockDb.people.find((row) => row.id === profile?.personId)?.legalName ?? profileId;
 }
@@ -45,7 +45,7 @@ const here = (viewer: Viewer) =>
   ofTenant(mockDb.cameraViewers, viewer.tenantId).filter((row) =>
     allowedAt(viewer, CHOOSE, row.institutionId, row.campusId),
   );
-const openRule = (institutionId: string) =>
+export const openRule = (institutionId: string) =>
   mockDb.cameraClassroomRules.find(
     (row) => row.institutionId === institutionId && row.endedAt === null,
   );

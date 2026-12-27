@@ -151,5 +151,9 @@ so with more than one replica the claim must allow reading from several nodes. L
   the `agent` job.
 - `cameraNetworks: ["192.168.10.0/24"]` lets the `worker`, and nothing else, reach the recorders of the school (M92,
   D348). Empty by default: no recorder is contacted. Never name a network of the cluster.
+- `video.enabled: true` adds MediaMTX for the live view of cameras (M92, D350): off by default, keeps nothing, no access to
+  the database or OpenBao. Set `video.host` to the private address of a node on the school network, open `video.port`
+  (UDP, 30189) there for the school network only, and add a long random `NEXUS_VIDEO_PASSWORD` to
+  `nexuscampus-app-secrets`: an empty one would let any password in. The API may then reach `cameraNetworks` too.
 - With `control.url` set and not air-gapped, a `CronJob` (`agent.schedule`, every six hours) sends the launch progress of
   the institutions on this cell to Nexus Control: counts and days only, never names (D326).

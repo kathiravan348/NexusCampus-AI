@@ -41,6 +41,10 @@ x-app-env: &app-env
   NEXUS_RESIDENCY_STORES: ${NEXUS_RESIDENCY_STORES:-[]}
   # Networks with the recorders of the school, e.g. ["192.168.10.0/24"]; none = no recorder is contacted (M92).
   NEXUS_CAMERA_NETWORKS: ${NEXUS_CAMERA_NETWORKS:-[]}
+  # The video server below; without its address on the school network nobody can watch (M92, D350).
+  NEXUS_VIDEO_API_URL: ${NEXUS_VIDEO_HOST:+http://video:9997}
+  NEXUS_VIDEO_WEBRTC_URL: ${NEXUS_VIDEO_HOST:+http://video:8889}
+  NEXUS_VIDEO_PASSWORD: ${NEXUS_VIDEO_PASSWORD:-}
   NEXUS_DEPLOYMENT_ID: ${NEXUS_DEPLOYMENT_ID:-}
   NEXUS_AGENT_COMMANDS: ${NEXUS_AGENT_COMMANDS:-off}
   NEXUS_AGENT_PROBE_URL: http://api:8000/healthz
@@ -183,6 +187,7 @@ services:
         condition: service_healthy
     volumes:
       - install-data:/install
+    networks: [default, video]
     mem_limit: 512m
     restart: unless-stopped
 
@@ -200,6 +205,7 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
+    networks: [default, video]
     mem_limit: 256m
     restart: unless-stopped
 
@@ -223,6 +229,27 @@ services:
     mem_limit: 256m
     restart: unless-stopped
 
+  # Live view of cameras (M92, D350): MediaMTX (MIT). Off unless NEXUS_VIDEO_HOST is set. It keeps nothing and sees
+  # neither the database nor the key vault. Only the encrypted pictures leave it, at one private address.
+  video:
+    image: bluenviron/mediamtx:1.23.0@sha256:f4834aaaae8fc4ddd120c19e2355d970a3d261202a9050c4fa69e56c55ef8b4a
+    profiles: ["cameras"]
+    environment:
+      # An empty password would let anybody in, so without one it is a hash that nothing matches.
+      MTX_AUTHINTERNALUSERS_0_PASS: ${NEXUS_VIDEO_PASSWORD:-sha256:kwATfykEHttAD/yBlK2dcEhS6+GnePBOWrmSe3j1Bhc=}
+      MTX_WEBRTCADDITIONALHOSTS: ${NEXUS_VIDEO_HOST:-}
+    ports:
+      - "${NEXUS_VIDEO_HOST:-127.0.0.1}:8189:8189/udp"
+    volumes:
+      - ./video/mediamtx.yml:/mediamtx.yml:ro
+    networks: [video]
+    user: "65532:65532"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    restart: unless-stopped
+
   web:
     image: ${NEXUS_IMAGE_WEB:-nexuscampus-web:dev}
     build:
@@ -240,6 +267,10 @@ services:
       - ${NEXUS_MAPS_DIR:-./maps}:/usr/share/nginx/maps:ro
     mem_limit: 128m
     restart: unless-stopped
+
+networks:
+  # Only the API and the worker reach the video server.
+  video:
 
 volumes:
   db-data:

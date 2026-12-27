@@ -88,6 +88,17 @@ app.kubernetes.io/component: {{ .component }}
   value: {{ .Values.residencyStores | default list | toJson | quote }}
 - name: NEXUS_CAMERA_NETWORKS
   value: {{ .Values.cameraNetworks | default list | toJson | quote }}
+{{- if .Values.video.enabled }}
+- name: NEXUS_VIDEO_API_URL
+  value: {{ printf "http://%s-video:9997" (include "nexuscampus.fullname" .) | quote }}
+- name: NEXUS_VIDEO_WEBRTC_URL
+  value: {{ printf "http://%s-video:8889" (include "nexuscampus.fullname" .) | quote }}
+- name: NEXUS_VIDEO_PASSWORD
+  valueFrom:
+    secretKeyRef:
+      name: {{ .Values.secrets.appExistingSecret | quote }}
+      key: NEXUS_VIDEO_PASSWORD
+{{- end }}
 - name: NEXUS_DB_PASSWORD
   valueFrom:
     secretKeyRef:

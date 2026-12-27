@@ -14,23 +14,27 @@ const PROTOCOLS = [
   { value: "onvif", label: "ONVIF" },
   { value: "rtsp", label: "RTSP" },
 ] as const;
-const NO_ACCESS = { address: "", port: "80", username: "", password: "" };
+const NO_ACCESS = { address: "", port: "80", username: "", password: "", videoPath: "" };
+const VIDEO_PATH = { example: "/stream/{channel}", mark: "{channel}" };
 /** The usual port of each connection; the school can type another one. */
 const USUAL_PORT: Readonly<Record<string, string>> = { onvif: "80", rtsp: "554" };
 type AccessForm = typeof NO_ACCESS;
-const accessOf = (form: AccessForm) => ({
+const accessOf = ({ videoPath, ...form }: AccessForm, protocol: string) => ({
   ...form,
   address: form.address.trim(),
   port: Number(form.port),
+  ...(protocol === "rtsp" && videoPath.trim() !== "" ? { videoPath: videoPath.trim() } : {}),
 });
 
 export const formBox = "max-h-[45vh] space-y-3 overflow-y-auto p-1 sm:max-h-[60vh]";
 
 function AccessFields({
   value,
+  protocol,
   onChange,
 }: {
   readonly value: AccessForm;
+  readonly protocol: string;
   readonly onChange: (next: AccessForm) => void;
 }) {
   const t = useText();
@@ -59,6 +63,14 @@ function AccessFields({
         {...field("password")}
         autoComplete="new-password"
       />
+      {protocol === "rtsp" && (
+        <Input
+          label={t("m92.recorder.videoPath")}
+          description={t("m92.recorder.videoPathHelp", VIDEO_PATH)}
+          maxLength={200}
+          {...field("videoPath")}
+        />
+      )}
     </>
   );
 }
@@ -74,7 +86,10 @@ export function AddRecorder({ campuses }: { readonly campuses: CameraPlaces["cam
   };
   const [form, setForm] = useState(empty);
   const [access, setAccess] = useState(NO_ACCESS);
-  const input = CameraRecorderInputSchema.safeParse({ ...form, access: accessOf(access) }).data;
+  const input = CameraRecorderInputSchema.safeParse({
+    ...form,
+    access: accessOf(access, form.protocol),
+  }).data;
   return (
     <div className="space-y-2">
       <ConfirmButton
@@ -123,7 +138,7 @@ export function AddRecorder({ campuses }: { readonly campuses: CameraPlaces["cam
               setForm({ ...form, protocol });
             }}
           />
-          <AccessFields value={access} onChange={setAccess} />
+          <AccessFields value={access} protocol={form.protocol} onChange={setAccess} />
           {action.result?.ok === false && <ActionResult action={action} />}
         </div>
       </ConfirmButton>
@@ -142,7 +157,7 @@ export function ChangeRecorder({ recorder }: { readonly recorder: CameraRecorder
   const [access, setAccess] = useState(NO_ACCESS);
   const input = CameraRecorderChangeInputSchema.safeParse({
     ...form,
-    access: replace ? accessOf(access) : null,
+    access: replace ? accessOf(access, recorder.protocol) : null,
   }).data;
   return (
     <div className="space-y-2">
@@ -187,7 +202,9 @@ export function ChangeRecorder({ recorder }: { readonly recorder: CameraRecorder
             checked={replace}
             onCheckedChange={setReplace}
           />
-          {replace && <AccessFields value={access} onChange={setAccess} />}
+          {replace && (
+            <AccessFields value={access} protocol={recorder.protocol} onChange={setAccess} />
+          )}
           {action.result?.ok === false && <ActionResult action={action} />}
         </div>
       </ConfirmButton>

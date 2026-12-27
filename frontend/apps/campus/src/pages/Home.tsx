@@ -4,6 +4,7 @@ import { Card, EmptyState } from "@nexus/ui-core";
 import { LayoutGrid } from "lucide-react";
 import { Link } from "react-router";
 import { CameraNotice } from "../app/CameraNotice";
+import { MyCameras } from "../app/MyCameras";
 import { MyNumbers } from "../app/MyNumbers";
 import { NeedsAttention } from "../app/NeedsAttention";
 import { RoleFigures } from "../app/RoleFigures";
@@ -32,6 +33,7 @@ export function Home() {
       <NeedsAttention />
       <MyNumbers />
       <RoleFigures />
+      <MyCameras />
       <CameraNotice />
       {visibleModules.length === 0 ? (
         <EmptyState

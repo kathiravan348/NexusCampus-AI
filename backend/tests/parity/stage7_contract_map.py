@@ -15,6 +15,7 @@ from nexus.modules.m80 import schemas as m80
 from nexus.modules.m81 import schemas as m81
 from nexus.modules.m82 import schemas as m82
 from nexus.modules.m92 import schemas as m92
+from nexus.modules.m92 import viewing_schemas as m92_viewing
 
 STAGE7_MODELS: dict[str, type[BaseModel]] = {
     "CameraRecorder": m92.RecorderOut,
@@ -22,6 +23,7 @@ STAGE7_MODELS: dict[str, type[BaseModel]] = {
     "CameraProblem": m92.ProblemOut,
     "CameraClassroomRule": m92.ClassroomRuleOut,
     "CameraViewer": m92.ViewerRow,
+    "CameraViewing": m92_viewing.ViewingRow,
     "CameraPlaces": m92.PlacesOut,
     "GroupKpiValue": m73.KpiValueOut,
     "SharedCatalogueItem": m73.CatalogueItemOut,

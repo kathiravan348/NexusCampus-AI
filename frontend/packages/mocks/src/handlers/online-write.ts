@@ -67,7 +67,12 @@ export function ownRow<T extends { readonly id: string; readonly tenantId: strin
 export function onlineWrite(
   method: "post" | "patch" | "delete",
   path: string,
-  options: { readonly module: ModuleId; readonly permission: string },
+  options: {
+    readonly module: ModuleId;
+    /** Null: about the person themselves; then `action` names it in the audit log. */
+    readonly permission: string | null;
+    readonly action?: string;
+  },
   action: (ctx: OnlineWrite) => OnlineWriteResult,
 ) {
   const run = async ({ viewer, request, params, url }: RouteContext): Promise<Response> => {
@@ -98,7 +103,7 @@ export function onlineWrite(
     result.apply();
     await appendAudit(viewer, {
       module: options.module,
-      action: options.permission,
+      action: options.action ?? options.permission ?? options.module,
       targetType: result.targetType,
       targetId: result.row.id,
       fields: result.fields,

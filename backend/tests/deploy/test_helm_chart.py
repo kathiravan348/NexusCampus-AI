@@ -26,6 +26,7 @@ SECRET_ENV_VARS = {
     "POSTGRES_PASSWORD",
     "KEYCLOAK_DB_PASSWORD",
     "KC_BOOTSTRAP_ADMIN_PASSWORD",
+    "MTX_AUTHINTERNALUSERS_0_PASS",
 }
 
 
@@ -346,3 +347,43 @@ def test_only_the_worker_reaches_the_camera_networks() -> None:
     plain = _run_helm("template", "campus", str(CHART))
     assert plain.returncode == 0 and name not in plain.stdout
     assert _run_helm("template", "campus", str(CHART), "--set", "cameraNetworks={everywhere}").returncode != 0
+
+
+def test_the_video_server_is_off_and_then_stays_in_its_place() -> None:
+    plain = _run_helm("template", "campus", str(CHART))
+    assert plain.returncode == 0 and "mediamtx" not in plain.stdout and "NEXUS_VIDEO" not in plain.stdout
+    on = ("--set", "video.enabled=true", "--set", "cameraNetworks={192.168.10.0/24}")
+    for wrong in (on, (*on, "--set", "video.host=8.8.8.8"), (*on[:2], "--set", "video.host=192.168.10.5")):
+        assert _run_helm("template", "campus", str(CHART), *wrong).returncode != 0, wrong
+    res = _run_helm("template", "campus", str(CHART), *on, "--set", "video.host=192.168.10.5")
+    assert res.returncode == 0, res.stderr
+    docs = _load_k8s_docs(res.stdout)
+    named = {(doc["kind"], doc["metadata"]["name"].removeprefix("campus-nexuscampus-")): doc for doc in docs}
+    pod = _pod_spec(named["Deployment", "video"])
+    assert pod is not None and pod["automountServiceAccountToken"] is False
+    assert pod["securityContext"]["runAsNonRoot"] is True
+    box = pod["containers"][0]
+    assert box["image"] == _compose_images()["video"]
+    assert box["securityContext"]["readOnlyRootFilesystem"] is True
+    assert box["securityContext"]["capabilities"]["drop"] == ["ALL"]
+    envs = {row["name"]: row for row in box["env"]}
+    assert "value" not in envs["MTX_AUTHINTERNALUSERS_0_PASS"]
+    # It hears the API and the worker, and reaches the recorders: nothing else of the installation.
+    own = named["NetworkPolicy", "video"]["spec"]
+    assert own["egress"] == [{"to": [{"ipBlock": {"cidr": "192.168.10.0/24"}}], "ports": [{"protocol": "TCP"}]}]
+    assert own["ingress"][0]["from"][0]["podSelector"]["matchExpressions"][0]["values"] == ["api", "worker"]
+    assert own["ingress"][1] == {"ports": [{"protocol": "UDP", "port": 30189}]}
+    assert named["Service", "video"]["spec"]["type"] == "ClusterIP"
+    (port,) = named["Service", "video-pictures"]["spec"]["ports"]
+    assert (port["protocol"], port["nodePort"]) == ("UDP", 30189)
+
+
+def test_the_video_server_never_takes_an_empty_password_and_keeps_nothing() -> None:
+    settings = (COMPOSE.parent / "video" / "mediamtx.yml").read_text(encoding="utf-8")
+    assert settings == (CHART / "files" / "mediamtx.yml").read_text(encoding="utf-8")
+    assert "user: any" not in settings and "record: false" in settings and "publish" not in settings
+    for closed in ("rtsp", "rtmp", "hls", "srt", "moq", "playback", "metrics", "pprof", "ui"):
+        assert f"\n{closed}: false\n" in settings, closed
+    compose = COMPOSE.read_text(encoding="utf-8")
+    assert re.search(r"MTX_AUTHINTERNALUSERS_0_PASS: \$\{NEXUS_VIDEO_PASSWORD:-sha256:[A-Za-z0-9+/]{43}=\}", compose)
+    assert 'profiles: ["cameras"]' in compose and ":8189:8189/udp" in compose

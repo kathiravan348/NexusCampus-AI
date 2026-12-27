@@ -1,0 +1,237 @@
+{{- if .Values.video.enabled }}
+{{- if not .Values.cameraNetworks }}{{ fail "video.enabled needs cameraNetworks" }}{{ end }}
+# Live view of cameras (M92, D350): MediaMTX. It keeps nothing, and only the API and the worker give it orders.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "nexuscampus.fullname" . }}-video
+  labels:
+    {{- include "nexuscampus.labels" . | nindent 4 }}
+    app.kubernetes.io/component: video
+data:
+  mediamtx.yml: |
+    {{- .Files.Get "files/mediamtx.yml" | nindent 4 }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "nexuscampus.fullname" . }}-video
+  labels:
+    {{- include "nexuscampus.labels" . | nindent 4 }}
+    app.kubernetes.io/component: video
+spec:
+  # One: a view lives in the memory of one server.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "nexuscampus.selectorLabels" (merge (dict "component" "video") .) | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "nexuscampus.labels" . | nindent 8 }}
+        {{- include "nexuscampus.selectorLabels" (merge (dict "component" "video") .) | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      {{- with .Values.images.pullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: video
+          image: {{ include "nexuscampus.image" .Values.images.video | quote }}
+          imagePullPolicy: {{ .Values.images.pullPolicy }}
+          env:
+            - name: MTX_AUTHINTERNALUSERS_0_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secrets.appExistingSecret | quote }}
+                  key: NEXUS_VIDEO_PASSWORD
+            - name: MTX_WEBRTCADDITIONALHOSTS
+              value: {{ required "video.host is required when video.enabled=true" .Values.video.host | quote }}
+            # The browser is told this port, so it is the same inside and on the node.
+            - name: MTX_WEBRTCLOCALUDPADDRESS
+              value: {{ printf ":%d" (int .Values.video.port) | quote }}
+          ports:
+            - name: control
+              containerPort: 9997
+              protocol: TCP
+            - name: sign-on
+              containerPort: 8889
+              protocol: TCP
+            - name: pictures
+              containerPort: {{ .Values.video.port }}
+              protocol: UDP
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop:
+                - ALL
+          livenessProbe:
+            tcpSocket:
+              port: control
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            tcpSocket:
+              port: control
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          resources:
+            {{- toYaml .Values.video.resources | nindent 12 }}
+          volumeMounts:
+            - name: settings
+              mountPath: /mediamtx.yml
+              subPath: mediamtx.yml
+              readOnly: true
+      volumes:
+        - name: settings
+          configMap:
+            name: {{ include "nexuscampus.fullname" . }}-video
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "nexuscampus.fullname" . }}-video
+  labels:
+    {{- include "nexuscampus.labels" . | nindent 4 }}
+    app.kubernetes.io/component: video
+spec:
+  type: ClusterIP
+  selector:
+    {{- include "nexuscampus.selectorLabels" (merge (dict "component" "video") .) | nindent 4 }}
+  ports:
+    - name: control
+      port: 9997
+      targetPort: control
+      protocol: TCP
+    - name: sign-on
+      port: 8889
+      targetPort: sign-on
+      protocol: TCP
+---
+# Only the encrypted pictures are reachable from the school network.
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "nexuscampus.fullname" . }}-video-pictures
+  labels:
+    {{- include "nexuscampus.labels" . | nindent 4 }}
+    app.kubernetes.io/component: video
+spec:
+  type: NodePort
+  selector:
+    {{- include "nexuscampus.selectorLabels" (merge (dict "component" "video") .) | nindent 4 }}
+  ports:
+    - name: pictures
+      port: {{ .Values.video.port }}
+      targetPort: pictures
+      nodePort: {{ .Values.video.port }}
+      protocol: UDP
+{{- if .Values.networkPolicy.enabled }}
+---
+# In: orders from the API and the worker, pictures for browsers. Out: the recorders of the school.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "nexuscampus.fullname" . }}-video
+  labels:
+    {{- include "nexuscampus.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "nexuscampus.selectorLabels" (merge (dict "component" "video") .) | nindent 6 }}
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ include "nexuscampus.name" . }}
+              app.kubernetes.io/instance: {{ .Release.Name }}
+            matchExpressions:
+              - key: app.kubernetes.io/component
+                operator: In
+                values:
+                  - api
+                  - worker
+      ports:
+        - protocol: TCP
+          port: 9997
+        - protocol: TCP
+          port: 8889
+    - ports:
+        - protocol: UDP
+          port: {{ .Values.video.port }}
+  egress:
+    - to:
+        {{- range .Values.cameraNetworks }}
+        - ipBlock:
+            cidr: {{ . | quote }}
+        {{- end }}
+      ports:
+        - protocol: TCP
+---
+# The API asks a recorder where its live stream is; the API and the worker give orders to the video server.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "nexuscampus.fullname" . }}-api-cameras
+  labels:
+    {{- include "nexuscampus.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "nexuscampus.selectorLabels" (merge (dict "component" "api") .) | nindent 6 }}
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        {{- range .Values.cameraNetworks }}
+        - ipBlock:
+            cidr: {{ . | quote }}
+        {{- end }}
+      ports:
+        - protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "nexuscampus.fullname" . }}-to-video
+  labels:
+    {{- include "nexuscampus.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "nexuscampus.name" . }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+    matchExpressions:
+      - key: app.kubernetes.io/component
+        operator: In
+        values:
+          - api
+          - worker
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              {{- include "nexuscampus.selectorLabels" (merge (dict "component" "video") .) | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: 9997
+        - protocol: TCP
+          port: 8889
+{{- end }}
+{{- end }}

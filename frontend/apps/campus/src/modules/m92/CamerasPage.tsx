@@ -18,6 +18,7 @@ import { AddCamera, ChangeCamera, PLACE_KEY } from "./CameraForms";
 import { PROBLEM_KEY, Problems, RecorderHealth } from "./Health";
 import { AddRecorder, ChangeRecorder } from "./RecorderForms";
 import { Viewers } from "./Viewers";
+import { Viewings } from "./Viewings";
 
 /**
  * M92 recorders and cameras by place (NEX-866, D346, D347). No picture and no address is shown here. L0: where the
@@ -44,6 +45,9 @@ export function CamerasPage() {
       : []),
     ...(permissions.includes("m92.viewers.manage")
       ? [{ value: "viewers", label: t("m92.viewer.title"), content: <Viewers /> }]
+      : []),
+    ...(permissions.includes("m92.viewings.read")
+      ? [{ value: "viewings", label: t("m92.viewing.title"), content: <Viewings /> }]
       : []),
   ];
   if (!items[0]) return <Forbidden />;

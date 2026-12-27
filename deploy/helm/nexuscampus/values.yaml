@@ -26,6 +26,22 @@ residencyStores: []
 # Never name a network of the cluster itself.
 cameraNetworks: []
 
+# Live view of cameras (M92, D350): MediaMTX passes pictures on and keeps nothing. Needs cameraNetworks, and the key
+# NEXUS_VIDEO_PASSWORD (never empty) in secrets.appExistingSecret.
+video:
+  enabled: false
+  # Private address of the node on the school network where browsers fetch the pictures (UDP).
+  host: ""
+  # Node port for the pictures. Open it for the school network only.
+  port: 30189
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "1000m"
+      memory: "256Mi"
+
 # Optional pairing with Nexus Control (outbound HTTPS only; disabled when airGapped is true or url is empty).
 control:
   url: ""
@@ -72,6 +88,10 @@ images:
     repository: "openbao/openbao"
     tag: "2.7.2"
     digest: "sha256:5046911075e137e154ce49ab051502f4ec7cf367d484ae4a4dce665d9b90561f"
+  video:
+    repository: "bluenviron/mediamtx"
+    tag: "1.23.0"
+    digest: "sha256:f4834aaaae8fc4ddd120c19e2355d970a3d261202a9050c4fa69e56c55ef8b4a"
   keycloak:
     repository: "quay.io/keycloak/keycloak"
     tag: "26.4.7"

@@ -45671,6 +45671,14 @@
     "message": "Password of the recorder",
     "description": "Field label: password for the recorder."
   },
+  "m92.recorder.videoPath": {
+    "message": "Path of the live picture",
+    "description": "Field label: path of the live stream on a recorder that is connected by RTSP."
+  },
+  "m92.recorder.videoPathHelp": {
+    "message": "From the manual of the recorder, for example {example}. {mark} stands for the number of the camera. Without it nobody can watch.",
+    "description": "Hint under the field for the path of the live stream. {example} is a path. {mark} is the word that the person types for the number of the camera."
+  },
   "m92.recorder.missing": {
     "message": "Address and sign-in are missing",
     "description": "Shown on a recorder that nobody can reach yet."
@@ -46090,6 +46098,154 @@
   "m92.notice.vehicle": {
     "message": "school buses",
     "description": "Kind of place in the notice about cameras."
+  },
+  "m92.watch.title": {
+    "message": "Watch cameras",
+    "description": "Menu name and title of the page where a chosen person watches cameras."
+  },
+  "m92.watch.summary": {
+    "message": "The cameras you were chosen for",
+    "description": "Text under the name of the page where a chosen person watches cameras."
+  },
+  "m92.watch.intro": {
+    "message": "Watch only for your work. The school sees which camera you watched, and when. Do not take photos or recordings of the picture.",
+    "description": "Text at the top of the page for watching cameras."
+  },
+  "m92.watch.network": {
+    "message": "The picture works on the school network only.",
+    "description": "Tells that live pictures can be seen only on the network of the school."
+  },
+  "m92.watch.none": {
+    "message": "You were not chosen to watch a camera",
+    "description": "Shown when the person may not watch any camera."
+  },
+  "m92.watch.noneBody": {
+    "message": "Ask the administrator of your school if you need it for your work.",
+    "description": "Shown under the text that the person may not watch any camera."
+  },
+  "m92.watch.notReady": {
+    "message": "Live pictures are not set up at this school yet.",
+    "description": "Shown when the school has no video server."
+  },
+  "m92.watch.unsupported": {
+    "message": "This browser cannot show live pictures. Use a current version of Chrome, Edge, Firefox or Safari.",
+    "description": "Shown when the browser cannot show live pictures. The names of the browsers stay as they are."
+  },
+  "m92.watch.state.now": {
+    "message": "You may watch now",
+    "description": "State of the cameras that a person may watch at this moment."
+  },
+  "m92.watch.state.later": {
+    "message": "Not at this time",
+    "description": "State of the cameras outside the chosen days and hours."
+  },
+  "m92.watch.state.stopped": {
+    "message": "Not possible now",
+    "description": "State of the cameras when the role of the person or the lock on classrooms does not allow watching."
+  },
+  "m92.watch.stoppedBody": {
+    "message": "Your role does not allow it any more, or classrooms are locked. Ask the administrator of your school.",
+    "description": "Explains why the person cannot watch the cameras."
+  },
+  "m92.watch.noCameras": {
+    "message": "None of these cameras is in use.",
+    "description": "Shown when all cameras of a choice are switched off."
+  },
+  "m92.watch.open": {
+    "message": "Watch {camera}",
+    "description": "Button that shows the live picture of a camera. {camera} is its name."
+  },
+  "m92.watch.stop": {
+    "message": "Stop watching",
+    "description": "Button that ends the live picture."
+  },
+  "m92.watch.again": {
+    "message": "Try again",
+    "description": "Button that opens the live picture of the same camera again."
+  },
+  "m92.watch.picture": {
+    "message": "Live picture of {camera}",
+    "description": "Name of the live picture for screen readers. {camera} is the name of the camera."
+  },
+  "m92.watch.connecting": {
+    "message": "The picture is on its way.",
+    "description": "Shown while the live picture is being opened."
+  },
+  "m92.watch.live": {
+    "message": "Live",
+    "description": "Badge on a live picture."
+  },
+  "m92.watch.end.closed": {
+    "message": "This view was closed, because you opened another one.",
+    "description": "Shown when the live picture ended because the person watches somewhere else."
+  },
+  "m92.watch.end.accessEnded": {
+    "message": "The school has ended this access, or the camera was switched off.",
+    "description": "Shown when the live picture ended because the person may no longer watch."
+  },
+  "m92.watch.end.hoursOver": {
+    "message": "The hours in which you may watch are over.",
+    "description": "Shown when the live picture ended because the chosen hours are over."
+  },
+  "m92.watch.end.lost": {
+    "message": "The connection to the picture was lost. Check that you are on the school network.",
+    "description": "Shown when the live picture ended because the connection broke."
+  },
+  "m92.watch.end.noPicture": {
+    "message": "The camera gave no picture. Tell the administrator of your school if this stays so.",
+    "description": "Shown when no live picture could be opened."
+  },
+  "m92.watch.end.notSetUp": {
+    "message": "This camera is not set up for live pictures yet. Tell the administrator of your school.",
+    "description": "Shown when the recorder of the camera is not set up for live pictures."
+  },
+  "m92.watch.end.refused": {
+    "message": "You may not watch this camera now.",
+    "description": "Shown when the server refuses to open the live picture."
+  },
+  "m92.viewing.title": {
+    "message": "Who watched",
+    "description": "Tab and heading: the log of who watched which camera."
+  },
+  "m92.viewing.intro": {
+    "message": "Every view of a camera is written down here. Nobody can change or delete an entry.",
+    "description": "Text above the log of who watched which camera."
+  },
+  "m92.viewing.empty": {
+    "message": "Nobody has watched a camera yet",
+    "description": "Shown when the log of views is empty."
+  },
+  "m92.viewing.now": {
+    "message": "Watching now",
+    "description": "Badge for a view that is still going on."
+  },
+  "m92.viewing.startedAt": {
+    "message": "Opened {time}",
+    "description": "When a view was opened. {time} is a date and time."
+  },
+  "m92.viewing.endedAt": {
+    "message": "Ended {time}",
+    "description": "When a view ended. {time} is a date and time."
+  },
+  "m92.viewing.noPicture": {
+    "message": "No picture was shown",
+    "description": "Shown in the log when a view was opened but no picture came."
+  },
+  "m92.viewing.end.closed": {
+    "message": "Closed by the person",
+    "description": "Why a view ended: the person closed it."
+  },
+  "m92.viewing.end.accessEnded": {
+    "message": "Access ended or camera switched off",
+    "description": "Why a view ended: the access was ended or the camera switched off."
+  },
+  "m92.viewing.end.hoursOver": {
+    "message": "The chosen hours were over",
+    "description": "Why a view ended: the chosen hours were over."
+  },
+  "m92.viewing.end.lost": {
+    "message": "Connection lost",
+    "description": "Why a view ended: the connection was lost."
   },
   "m82.nav.title": {
     "message": "Trust centre",

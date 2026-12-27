@@ -64,5 +64,6 @@ export function stage7Fixtures() {
     cameraProblems: F.CAMERA_PROBLEMS,
     cameraClassroomRules: F.CAMERA_CLASSROOM_RULES,
     cameraViewers: F.CAMERA_VIEWERS,
+    cameraViewings: F.CAMERA_VIEWINGS,
   };
 }

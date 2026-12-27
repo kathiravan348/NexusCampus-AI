@@ -70,11 +70,21 @@ async def _claim(auth: Authorized, request: Request, module: str, *, once: bool)
 
 
 def online_writer(
-    module: str, permission: str, *, once: bool = False, staff: bool = True, in_turn: bool = True
+    module: str,
+    permission: str | None,
+    *,
+    action: str = "",
+    once: bool = False,
+    staff: bool = True,
+    in_turn: bool = True,
 ) -> Callable[..., AsyncIterator[Writer]]:
     """Guard of one online write. `once`: the answer holds a secret, so the same key again is refused with 409.
-    `in_turn=False`: it changes nothing that another write checks, so it does not wait for them."""
-    guard = require(permission, module)
+    `in_turn=False`: it changes nothing that another write checks, so it does not wait for them.
+    Without a `permission` any signed-in person comes in, never an API client: the endpoint itself decides who may, and
+    `action` stands in the audit."""
+    if permission is None and not action:
+        raise ValueError("a write without a permission names its audit action")
+    guard = require(permission, module, people_only=permission is None)
     transaction = asynccontextmanager(guard)
 
     async def writer(request: Request) -> AsyncIterator[Writer]:
@@ -89,7 +99,7 @@ def online_writer(
                 if in_turn:
                     await auth.ctx.db.execute(select(func.pg_advisory_xact_lock(func.hashtextextended(scope, 0))))
                 await _claim(auth, request, module, once=once)
-                yield Writer(auth, permission, actor)
+                yield Writer(auth, permission or action, actor)
         except SQLAlchemyError:
             # The driver's message can hold row values.
             raise ApiError(500, "internal", "Could not save the change.") from None

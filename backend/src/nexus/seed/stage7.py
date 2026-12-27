@@ -82,6 +82,7 @@ STAGE7_TABLES: tuple[tuple[str, str], ...] = (
     ("cameraProblems", "camera_problems"),
     ("cameraClassroomRules", "camera_classroom_rules"),
     ("cameraViewers", "camera_viewers"),
+    ("cameraViewings", "camera_viewings"),
 )
 STAGE7_TABLES_CHILD_FIRST: tuple[str, ...] = (
     # Never seeded, but they refer to seeded rows.

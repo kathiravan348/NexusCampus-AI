@@ -122,6 +122,11 @@ export const RecorderAccessInputSchema = z.strictObject({
   port: z.int().min(1).max(65_535),
   username: z.string().trim().min(1).max(100),
   password: z.string().min(1).max(200),
+  /** Only for `rtsp`, which has no standard name for a stream: its path, with `{channel}` for the camera's number. */
+  videoPath: z
+    .string()
+    .regex(/^\/[!-"$-~]{0,199}$/)
+    .optional(),
 });
 export type RecorderAccessInput = z.infer<typeof RecorderAccessInputSchema>;
 

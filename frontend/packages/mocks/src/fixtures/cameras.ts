@@ -4,6 +4,7 @@ import type {
   CameraProblem,
   CameraRecorder,
   CameraViewer,
+  CameraViewing,
 } from "@nexus/contracts";
 import { CAMPUS, INSTITUTION, TENANT } from "./ids";
 import { ROOM } from "./ids-stage3";
@@ -178,4 +179,43 @@ export const CAMERA_VIEWERS: readonly CameraViewer[] = [
     "2026-12-07T09:00:00Z",
     "2026-12-18T10:15:00Z",
   ),
+];
+
+const viewed = (
+  id: string,
+  cameraId: string,
+  startedAt: string,
+  connectedAt: string | null,
+  endedAt: string,
+  endReason: CameraViewing["endReason"],
+): CameraViewing => ({
+  id,
+  ...north,
+  cameraId,
+  viewerId: "cvw-rv-tom",
+  staffProfileId: "rp-rv-tom-staff",
+  startedAt,
+  connectedAt,
+  endedAt,
+  endReason,
+});
+
+export const CAMERA_VIEWINGS: readonly CameraViewing[] = [
+  viewed(
+    "cvg-rv-1",
+    "cam-rv-gate",
+    "2026-12-16T09:10:00Z",
+    "2026-12-16T09:10:02Z",
+    "2026-12-16T09:21:40Z",
+    "closed",
+  ),
+  viewed(
+    "cvg-rv-2",
+    "cam-rv-corridor",
+    "2026-12-17T15:50:00Z",
+    "2026-12-17T15:50:03Z",
+    "2026-12-17T16:00:04Z",
+    "hours_over",
+  ),
+  viewed("cvg-rv-3", "cam-rv-gate", "2026-12-18T05:00:00Z", null, "2026-12-18T05:00:05Z", "lost"),
 ];

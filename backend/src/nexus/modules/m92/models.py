@@ -18,6 +18,7 @@ _at = sa.DateTime(timezone=True)
 FIELD = "m92.recorder.access"
 _TIME = "~ '^([01][0-9]|2[0-3]):[0-5][0-9]$'"
 HEALTH = ("ok", "unreachable", "sign_in_refused")
+ENDS = ("closed", "access_ended", "hours_over", "lost")
 
 
 class Placed(Row):
@@ -187,3 +188,37 @@ class CameraViewer(Row, Base):
     chosen_by_staff_profile_id: Mapped[str] = mapped_column(sa.String(128))
     created_at: Mapped[datetime] = mapped_column(_at)
     ended_at: Mapped[datetime | None] = mapped_column(_at)
+
+
+class CameraViewing(Row, Base):
+    """One view of one camera (revision 0206, D350). The database refuses any change after it ended."""
+
+    __tablename__ = "camera_viewings"
+    __table_args__ = (
+        _ref("institution_id", "institutions"),
+        _ref("campus_id", "campuses"),
+        _ref("camera_id", "cameras"),
+        _ref("viewer_id", "camera_viewers"),
+        _ref("staff_profile_id", "role_profiles"),
+        sa.CheckConstraint(_one_of("end_reason", ENDS), name="end_reason"),
+        sa.CheckConstraint("(ended_at IS NULL) = (end_reason IS NULL)", name="ended"),
+        sa.CheckConstraint("ended_at >= started_at AND connected_at >= started_at", name="period"),
+        sa.Index("ix_camera_viewings_tenant", "tenant_id", "started_at"),
+        sa.Index(
+            "uq_camera_viewings_open", "staff_profile_id", unique=True, postgresql_where=sa.text("ended_at IS NULL")
+        ),
+    )
+
+    institution_id: Mapped[str] = mapped_column(sa.String(128))
+    campus_id: Mapped[str] = mapped_column(sa.String(128))
+    camera_id: Mapped[str] = mapped_column(sa.String(128))
+    #: The choice that let the person watch.
+    viewer_id: Mapped[str] = mapped_column(sa.String(128))
+    staff_profile_id: Mapped[str] = mapped_column(sa.String(128))
+    started_at: Mapped[datetime] = mapped_column(_at)
+    #: Empty: no picture was shown.
+    connected_at: Mapped[datetime | None] = mapped_column(_at)
+    #: The last sign of life of the page.
+    seen_at: Mapped[datetime | None] = mapped_column(_at)
+    ended_at: Mapped[datetime | None] = mapped_column(_at)
+    end_reason: Mapped[str | None] = mapped_column(sa.String(16))

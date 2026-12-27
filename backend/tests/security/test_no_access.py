@@ -296,14 +296,21 @@ def _published_ports(compose: str) -> dict[str, list[str]]:
     return ports
 
 
+#: The one exception (D350): encrypted live pictures for browsers on the school network. Off, and on loopback, until the
+#: school enters the private address of its server. The control ports of the video server are not published.
+VIDEO_PORT = "${NEXUS_VIDEO_HOST:-127.0.0.1}:8189:8189/udp"
+
+
 def test_V6_install_publishes_only_loopback_ports_and_never_vault() -> None:
     for compose in (REPO / "deploy/compose/compose.yaml", REPO / "backend/compose.yaml"):
         ports = _published_ports(compose.read_text(encoding="utf-8"))
         assert ports, compose
+        if compose.parent.name == "compose":
+            assert ports.pop("video") == [VIDEO_PORT]
         for service, mapped in ports.items():
             assert all(p.startswith("127.0.0.1:") for p in mapped), (compose.name, service, mapped)
     install = _published_ports((REPO / "deploy/compose/compose.yaml").read_text(encoding="utf-8"))
-    assert set(install) == {"keycloak", "web"}  # no database, cache, key service or API port leaves the host
+    assert set(install) == {"keycloak", "web", "video"}  # no database, cache, key service or API port leaves the host
 
 
 def test_V6_dev_broker_is_not_mounted_in_production(test_db: DbUrls) -> None:

@@ -101,6 +101,8 @@ class AccessIn(WriteInput):
     port: Annotated[int, Field(ge=1, le=65535)]
     username: Annotated[str, BeforeValidator(_trimmed(100))]
     password: Annotated[str, Field(min_length=1, max_length=200)]
+    #: Only for `rtsp`, which has no standard name for a stream: its path, with `{channel}` for the camera's number.
+    video_path: Annotated[str, Field(pattern=r"^/[!-\"$-~]{0,199}$")] | None = None
 
 
 class RecorderIn(WriteInput):
