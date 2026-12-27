@@ -20,6 +20,7 @@ OWN_ROLES: dict[str, tuple[str, tuple[str, ...]]] = {
         "Accountant",
         (
             "m01.institution.read",
+            "m02.user.read",
             "m07.preference.manage",
             "m13.learner.read",
             "m14.family.read",

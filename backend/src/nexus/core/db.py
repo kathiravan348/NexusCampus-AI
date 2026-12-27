@@ -22,7 +22,8 @@ def init_engine(settings: Settings) -> AsyncEngine:
             pool_pre_ping=True,
             pool_size=5,
             max_overflow=5,
-            connect_args={"connect_timeout": 3},
+            # PostgreSQL would compile each list query for 200 ms and run it in 10 (D357).
+            connect_args={"connect_timeout": 3, "options": "-c jit=off"},
         )
         _sessions = async_sessionmaker(_engine, expire_on_commit=False)
     return _engine

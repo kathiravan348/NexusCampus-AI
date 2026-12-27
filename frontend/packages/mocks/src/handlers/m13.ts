@@ -2,14 +2,17 @@ import {
   EnrolmentSchema,
   LearnerDocumentSchema,
   LearnerSchema,
+  LearnerSearchSchema,
   pageSchema,
   type Learner,
 } from "@nexus/contracts";
 import { ApiFailure, familyOf, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
+import { learnerFilter, narrowLearners } from "./lists";
 import { m13WriteHandlers } from "./m13Writes";
 import { learnersAt } from "./places";
-import { found, get, list, ok, type RouteContext } from "./route";
+import { found, get, list, ok, searched, type RouteContext } from "./route";
+import { readBody, writeRoute } from "./write";
 
 const M = { module: "M13" } as const;
 const READ = "m13.learner.read";
@@ -65,7 +68,19 @@ export const m13Handlers = [
     const { learners, family } = learnerAccess(ctx.viewer);
     return list(
       ctx,
-      learners.map((learner) => maskLearner(learner, ctx.viewer, family)),
+      narrowLearners(ctx.viewer, learners, learnerFilter(ctx.url)),
+      pageSchema(LearnerSchema),
+      (learner) => maskLearner(learner, ctx.viewer, family),
+    );
+  }),
+  writeRoute("post", "/learners/search", { ...M, permission: null }, async (ctx) => {
+    const { learners, family } = learnerAccess(ctx.viewer);
+    const wanted = await readBody(ctx.request, LearnerSearchSchema);
+    return searched(
+      ctx,
+      narrowLearners(ctx.viewer, learners, wanted),
+      wanted,
+      (learner) => maskLearner(learner, ctx.viewer, family),
       pageSchema(LearnerSchema),
     );
   }),

@@ -50,6 +50,7 @@ export * from "./exams";
 export * from "./records";
 export * from "./person";
 export * from "./learners";
+export * from "./lists";
 export * from "./families";
 export * from "./user";
 export * from "./rbac";

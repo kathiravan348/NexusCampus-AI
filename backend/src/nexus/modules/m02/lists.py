@@ -1,0 +1,52 @@
+"""Filters, words and order of the list of people (NEX-890). They narrow what a reader may see and never widen it."""
+
+from typing import Annotated, Literal
+
+from fastapi import Query
+from sqlalchemy import Select, func, select
+
+from nexus.core.bodies import parse_body
+from nexus.core.permissions import Authorized
+from nexus.core.schemas import Contract
+from nexus.core.search import Ids, SearchPage, every_word, given
+from nexus.modules.m02.models import Person, RoleProfile
+from nexus.modules.m02.reach import people_at
+
+READ = "m02.user.read"
+Text = Annotated[str | None, Query()]
+#: What the screens show first.
+shown_name = func.lower(func.coalesce(Person.preferred_name, Person.legal_name))
+
+
+class PersonFilter(Contract):
+    kind: Literal["staff", "guardian", "learner", "alumni", "external"] | None = None
+    ids: Ids | None = None
+    sort: Literal["name", "-name"] | None = None
+
+
+class PersonSearchIn(PersonFilter, SearchPage):
+    pass
+
+
+def person_filter(kind: Text = None, ids: Text = None, sort: Text = None) -> PersonFilter:
+    return parse_body(PersonFilter, given({"kind": kind, "ids": ids, "sort": sort}, lists=("ids",)))
+
+
+def readable_people(auth: Authorized, family: set[str]) -> Select[str]:
+    """People whose name this reader may read; without `m02.user.read` only the own family."""
+    if auth.grants.has(READ):
+        return people_at(auth, READ, family)
+    return select(Person.id).where(Person.id.in_(family))
+
+
+def narrowed[T: tuple[object, ...]](query: Select[T], wanted: PersonFilter) -> Select[T]:
+    if wanted.kind is not None:
+        holds = select(RoleProfile.person_id).where(RoleProfile.kind == wanted.kind, RoleProfile.status == "active")
+        query = query.where(Person.id.in_(holds))
+    if wanted.ids is not None:
+        query = query.where(Person.id.in_(wanted.ids))
+    if isinstance(wanted, PersonSearchIn):
+        query = query.where(every_word(wanted.search, Person.legal_name, Person.preferred_name))
+    if wanted.sort is None:
+        return query.order_by(Person.created_at, Person.id)
+    return query.order_by(shown_name.desc() if wanted.sort.startswith("-") else shown_name, Person.id)

@@ -101,8 +101,33 @@ export function ok<T>(schema: Parser<T>, body: unknown): Response {
 }
 
 /** 200 with one page of `items`; the `empty` scenario returns an empty page. */
-export function list<T>(ctx: RouteContext, items: readonly T[], schema: Parser<Page<T>>): Response {
-  return ok(schema, paginate(ctx.scenario === "empty" ? [] : items, ctx.url));
+export function list<T>(
+  ctx: RouteContext,
+  items: readonly T[],
+  schema: Parser<Page<T>>,
+  shape: (item: T) => T = (item) => item,
+): Response {
+  const page = paginate(ctx.scenario === "empty" ? [] : items, ctx.url);
+  return ok(schema, { ...page, items: page.items.map(shape) });
+}
+
+/** One page of a search whose `page` and `pageSize` came in the body; only the shown rows are shaped. */
+export function searched<T>(
+  ctx: RouteContext,
+  items: readonly T[],
+  asked: { page: number; pageSize: number },
+  shape: (item: T) => T,
+  schema: Parser<Page<T>>,
+): Response {
+  const all = ctx.scenario === "empty" ? [] : items;
+  const start = (asked.page - 1) * asked.pageSize;
+  const shown = all.slice(start, start + asked.pageSize).map(shape);
+  return ok(schema, {
+    items: shown,
+    total: all.length,
+    page: asked.page,
+    pageSize: asked.pageSize,
+  });
 }
 
 /** A query value, or `null` when missing or blank (a blank filter means "no filter"). */

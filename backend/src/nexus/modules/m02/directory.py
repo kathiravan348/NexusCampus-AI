@@ -2,12 +2,14 @@
 
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Body, Depends
 from sqlalchemy import Select, func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from nexus.core.bodies import parse_body
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import CATALOGUE, Authorized, require
+from nexus.modules.m02.lists import READ, PersonFilter, PersonSearchIn, narrowed, person_filter, readable_people
 from nexus.modules.m02.models import Person, User
 from nexus.modules.m02.reach import family_people_at, people_at
 from nexus.modules.m02.schemas import (
@@ -30,7 +32,6 @@ from nexus.modules.m02.service import (
     role_out,
 )
 
-READ = "m02.user.read"
 router = APIRouter(prefix="/api/v1", tags=["m02 users & access"])
 Paging = Annotated[PageQuery, Depends(page_query)]
 Anyone = Annotated[Authorized, Depends(require(None, "M02", any_of=("m02.user.read",)), scope="function")]
@@ -56,25 +57,33 @@ async def _page(
     return [dict(r) for r in rows], int(total)
 
 
-async def _rows(
-    db: AsyncSession, query: Select[Any], model: type[Person] | type[User], page: PageQuery
-) -> tuple[list[dict[str, Any]], int]:
-    total = await db.scalar(select(func.count()).select_from(query.subquery()))
-    rows = await db.execute(query.order_by(model.created_at, model.id).limit(page.page_size).offset(page.offset))
+async def _rows(db: AsyncSession, query: Select[Any], page: PageQuery) -> tuple[list[dict[str, Any]], int]:
+    total = await db.scalar(select(func.count()).select_from(query.order_by(None).subquery()))
+    rows = await db.execute(query.limit(page.page_size).offset(page.offset))
     return [dict(row) for row in rows.mappings()], total or 0
 
 
 @router.get("/people", response_model=Page[PersonOut])
-async def people(auth: Anyone, page: Paging) -> Page[PersonOut]:
+async def people(
+    auth: Anyone, page: Paging, wanted: Annotated[PersonFilter, Depends(person_filter)]
+) -> Page[PersonOut]:
     """Everyone may list people; without `m02.user.read` only themselves and their linked learners."""
+    return await _people(auth, wanted, page)
+
+
+@router.post("/people/search", response_model=Page[PersonOut])
+async def search_people(auth: Anyone, body: Annotated[Any, Body()]) -> Page[PersonOut]:
+    """People by typed words; a `POST`, so that no name stands in an address or a log."""
+    wanted = parse_body(PersonSearchIn, body)
+    return await _people(auth, wanted, wanted.paging)
+
+
+async def _people(auth: Authorized, wanted: PersonFilter, page: PageQuery) -> Page[PersonOut]:
     db = auth.ctx.db
     family = await family_of(db, auth.ctx.person_id)
     query = select(*(getattr(Person, key) for key in PersonOut.model_fields))
-    if auth.grants.has(READ):
-        query = query.where(Person.id.in_(people_at(auth, READ, family)))
-    else:
-        query = query.where(Person.id.in_(family))
-    rows, total = await _rows(db, query, Person, page)
+    query = narrowed(query.where(Person.id.in_(readable_people(auth, family))), wanted)
+    rows, total = await _rows(db, query, page)
     children = [row["id"] for row in rows if row["is_minor"]]
     open_to = set(family)
     for people in family_people_at(auth, READ_RESTRICTED) if children else ():
@@ -87,7 +96,7 @@ async def users(auth: UserReader, page: Paging) -> Page[UserOut]:
     family = await family_of(auth.ctx.db, auth.ctx.person_id)
     query = select(*(getattr(User, key) for key in UserOut.model_fields))
     query = query.where(User.person_id.in_(people_at(auth, READ, family)))
-    rows, total = await _rows(auth.ctx.db, query, User, page)
+    rows, total = await _rows(auth.ctx.db, query.order_by(User.created_at, User.id), page)
     return Page.of([UserOut.model_validate(r) for r in rows], total, page)
 
 
