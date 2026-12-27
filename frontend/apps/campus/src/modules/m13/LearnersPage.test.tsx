@@ -1,6 +1,6 @@
 import { TENANT, USER, mockDb } from "@nexus/mocks";
 import { server } from "@nexus/mocks/node";
-import { act, fireEvent, screen, within } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { MODULES } from "../../app/modules";
@@ -36,26 +36,69 @@ describe("LearnersPage (M13)", () => {
     expect(within(list).getByText("Ella Price")).toBeInTheDocument();
 
     const search = screen.getByRole("searchbox", { name: "Search learners" });
+    const only = async (name: string) => {
+      await waitFor(() =>
+        expect(
+          within(screen.getByRole("list", { name: "Learners" })).getAllByRole("listitem"),
+        ).toHaveLength(1),
+      );
+      expect(await screen.findByText(name)).toBeInTheDocument();
+    };
     fireEvent.change(search, { target: { value: "0002" } });
-    expect(within(list).getAllByRole("listitem")).toHaveLength(1);
-    expect(within(list).getByText("Mia Bennett")).toBeInTheDocument();
-
-    fireEvent.change(search, { target: { value: "Ella" } });
-    expect(within(list).getAllByRole("listitem")).toHaveLength(1);
-    expect(within(list).getByText("Ella Price")).toBeInTheDocument();
-
+    await only("Mia Bennett");
+    fireEvent.change(search, { target: { value: "price ella" } });
+    await only("Ella Price");
     fireEvent.change(search, { target: { value: "no-match-xyz" } });
-    expect(screen.getByText("No learners match")).toBeInTheDocument();
+    expect(await screen.findByText("No learners match")).toBeInTheDocument();
 
     fireEvent.change(search, { target: { value: "" } });
-    const fullList = screen.getByRole("list", { name: "Learners" });
-    fireEvent.click(within(fullList).getByText("Ella Price"));
+    fireEvent.click(await screen.findByText("Ella Price"));
     expect(
       await screen.findByRole("heading", { level: 1, name: "Ella Price" }),
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Back to learners" }));
     expect(await screen.findByRole("heading", { level: 1, name: "Learners" })).toBeInTheDocument();
+  });
+
+  it("loads one page of a large institution and turns, filters and orders it on the server", async () => {
+    const base = mockDb.learners.find((row) => row.tenantId === TENANT.riverside)!;
+    const person = mockDb.people.find((row) => row.id === base.personId)!;
+    for (let n = 100; n < 220; n++) {
+      mockDb.people.push({
+        ...person,
+        id: `per-x${n}`,
+        legalName: `Zed ${n}`,
+        preferredName: null,
+      });
+      mockDb.learners.push({
+        ...base,
+        id: `lrn-x${n}`,
+        personId: `per-x${n}`,
+        learnerNumber: `X-${n}`,
+        status: n < 103 ? "on_leave" : "enrolled",
+      });
+    }
+    const asked: string[] = [];
+    server.events.on("request:start", ({ request }) => asked.push(request.url));
+    openLearners("admin");
+
+    const items = () =>
+      within(screen.getByRole("list", { name: "Learners" })).getAllByRole("listitem");
+    expect(await screen.findByText("Showing 1–25 of 124")).toBeInTheDocument();
+    expect(items()).toHaveLength(25);
+    fireEvent.click(screen.getByRole("button", { name: "Last page" }));
+    expect(await screen.findByText("Zed 219")).toBeInTheDocument();
+    expect(items()).toHaveLength(24);
+
+    fireEvent.change(screen.getByRole("combobox", { name: "Status" }), {
+      target: { value: "on_leave" },
+    });
+    await waitFor(() => expect(items()).toHaveLength(3));
+    expect(asked.filter((url) => /pageSize=200/.test(url) && /people|learners/.test(url))).toEqual(
+      [],
+    );
+    server.events.removeAllListeners();
   });
 
   it("shows learner numbers only when people are absent from the directory", async () => {

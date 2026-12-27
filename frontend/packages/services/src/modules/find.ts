@@ -1,0 +1,175 @@
+import {
+  LIST_IDS_MAX,
+  LearnerSchema,
+  PersonSchema,
+  pageSchema,
+  type Learner,
+  type LearnerFilter,
+  type Page,
+  type Person,
+  type PersonFilter,
+} from "@nexus/contracts";
+import { useMemo } from "react";
+import type { ApiClient, Parser } from "../client";
+import { queryKeys } from "../keys";
+import { NO_PERSIST, useScopedQuery } from "../query";
+
+/* Learners and people one page at a time, by typed words or by id (NEX-891). A screen loads only what it shows. */
+
+const LearnerPage = pageSchema(LearnerSchema);
+const PeoplePage = pageSchema(PersonSchema);
+/** Typed words are not kept for long and never written to the device. */
+const SEARCH = { keepPrevious: true, gcTime: 5 * 60 * 1000 } as const;
+
+interface Paged {
+  readonly search?: string;
+  readonly page?: number;
+  readonly pageSize?: number;
+}
+export type LearnerListQuery = LearnerFilter & Paged;
+export type PersonListQuery = PersonFilter & Paged;
+
+type ListQuery = LearnerListQuery | PersonListQuery;
+
+/** Typed words go in a body, so that no name stands in an address; everything else is a plain `GET`. */
+function read<T>(
+  c: ApiClient,
+  path: string,
+  schema: Parser<T>,
+  wanted: ListQuery,
+  signal: AbortSignal,
+) {
+  const { search, ...rest } = wanted;
+  const words = search?.trim();
+  if (words)
+    return c.send("POST", `${path}/search`, { ...rest, search: words }, schema, { signal });
+  const params = Object.entries(rest).map(([key, value]) => [
+    key,
+    Array.isArray(value) ? value.join(",") : value,
+  ]);
+  return c.get(path, schema, Object.fromEntries(params), { signal });
+}
+
+export function useLearnerPage(wanted: LearnerListQuery, enabled = true) {
+  const typed = Boolean(wanted.search?.trim());
+  return useScopedQuery<Page<Learner>>(
+    (s) => queryKeys.m13.learnerPage(s, wanted),
+    (c, signal) => read(c, "/learners", LearnerPage, wanted, signal),
+    enabled,
+    typed ? NO_PERSIST : undefined,
+    typed ? SEARCH : { keepPrevious: true },
+  );
+}
+
+export function usePeoplePage(wanted: PersonListQuery, enabled = true) {
+  const typed = Boolean(wanted.search?.trim());
+  return useScopedQuery<Page<Person>>(
+    (s) => queryKeys.m02.peoplePage(s, wanted),
+    (c, signal) => read(c, "/people", PeoplePage, wanted, signal),
+    enabled,
+    typed ? NO_PERSIST : undefined,
+    typed ? SEARCH : { keepPrevious: true },
+  );
+}
+
+type Ids = readonly (string | null | undefined)[];
+
+/** Each id once, in a steady order, so that the same rows share one answer. */
+function useIds(ids: Ids): string[] {
+  const joined = [...new Set(ids.filter((id): id is string => Boolean(id)))].sort().join(",");
+  return useMemo(() => (joined === "" ? [] : joined.split(",")), [joined]);
+}
+
+async function inParts<T>(ids: readonly string[], ask: (part: string[]) => Promise<Page<T>>) {
+  const parts: string[][] = [];
+  for (let i = 0; i < ids.length; i += LIST_IDS_MAX) parts.push(ids.slice(i, i + LIST_IDS_MAX));
+  return (await Promise.all(parts.map(ask))).flatMap((page) => page.items);
+}
+
+export interface Found<T> {
+  readonly byId: ReadonlyMap<string, T>;
+  /** Nothing to show yet; false when there was nothing to ask for. */
+  readonly isLoading: boolean;
+  /** Some of the wanted rows may still be on their way. */
+  readonly isUpdating: boolean;
+  readonly isError: boolean;
+  readonly error: Error | null;
+  readonly refetch: () => Promise<unknown>;
+}
+
+const wholePart = { pageSize: LIST_IDS_MAX } as const;
+
+/** The people with these ids whom the viewer may see; blank and repeated ids are ignored. */
+export function usePeopleByIds(ids: Ids, enabled = true): Found<Person> {
+  const wanted = useIds(ids);
+  const { data, isLoading, isPlaceholderData, isError, error, refetch } = useScopedQuery<Person[]>(
+    (s) => queryKeys.m02.peopleByIds(s, wanted),
+    (c, signal) =>
+      inParts(wanted, (part) =>
+        read(c, "/people", PeoplePage, { ids: part, ...wholePart }, signal),
+      ),
+    enabled && wanted.length > 0,
+    undefined,
+    { keepPrevious: true },
+  );
+  const byId = useMemo(() => new Map((data ?? []).map((row) => [row.id, row])), [data]);
+  const isUpdating = isLoading || isPlaceholderData;
+  return { byId, isLoading, isUpdating, isError, error, refetch };
+}
+
+/** The learners with these ids whom the viewer may see. */
+export function useLearnersByIds(ids: Ids, enabled = true): Found<Learner> {
+  const wanted = useIds(ids);
+  const { data, isLoading, isPlaceholderData, isError, error, refetch } = useScopedQuery<Learner[]>(
+    (s) => queryKeys.m13.learnersByIds(s, wanted),
+    (c, signal) =>
+      inParts(wanted, (part) =>
+        read(c, "/learners", LearnerPage, { ids: part, ...wholePart }, signal),
+      ),
+    enabled && wanted.length > 0,
+    undefined,
+    { keepPrevious: true },
+  );
+  const byId = useMemo(() => new Map((data ?? []).map((row) => [row.id, row])), [data]);
+  const isUpdating = isLoading || isPlaceholderData;
+  return { byId, isLoading, isUpdating, isError, error, refetch };
+}
+
+export const personName = (person: Person): string => person.preferredName ?? person.legalName;
+
+export interface LearnerNames {
+  /** Learner id → name, or the learner number where the viewer may not read the name. */
+  readonly names: ReadonlyMap<string, string>;
+  readonly learners: ReadonlyMap<string, Learner>;
+  readonly people: ReadonlyMap<string, Person>;
+  readonly isLoading: boolean;
+  readonly isUpdating: boolean;
+  readonly isError: boolean;
+  readonly error: Error | null;
+}
+
+/** Names for the learners on the screen. */
+export function useNamesOfLearners(learnerIds: Ids, enabled = true): LearnerNames {
+  const learners = useLearnersByIds(learnerIds, enabled);
+  const people = usePeopleByIds(
+    [...learners.byId.values()].map((row) => row.personId),
+    enabled,
+  );
+  const names = useMemo(() => {
+    const found = new Map<string, string>();
+    for (const row of learners.byId.values()) {
+      const person = people.byId.get(row.personId);
+      found.set(row.id, person ? personName(person) : row.learnerNumber);
+    }
+    return found;
+  }, [learners.byId, people.byId]);
+  return {
+    names,
+    learners: learners.byId,
+    people: people.byId,
+    isLoading: learners.isLoading || people.isLoading,
+    isUpdating: learners.isUpdating || people.isUpdating,
+    isError: learners.isError || people.isError,
+    error: learners.error ?? people.error,
+  };
+}
