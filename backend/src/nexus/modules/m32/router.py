@@ -47,7 +47,7 @@ async def assignments(
 
 
 @router.get("/assignment-courses")
-async def assignment_courses(auth: Reader, page: Paging) -> Page[AssignmentCourseOut]:
+async def assignment_courses(auth: StaffReader, page: Paging) -> Page[AssignmentCourseOut]:
     return await lists.course_page(auth, page)
 
 
