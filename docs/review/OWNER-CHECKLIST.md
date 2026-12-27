@@ -6,6 +6,7 @@
 
 ## 1. Decide
 
+- [ ] What should change in Stage 10, after trying the [walkthrough](STAGE-10-WALKTHROUGH.md); each change becomes a new task.
 - [ ] What should change in Stage 9, after trying the [walkthrough](STAGE-9-WALKTHROUGH.md); each change becomes a new task (D339).
 - [ ] Whether bus positions and door events past their time are also deleted, not only hidden; how long gate restrictions are
       kept (M52, M80, M60).

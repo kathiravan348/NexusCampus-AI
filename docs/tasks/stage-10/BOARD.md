@@ -67,7 +67,7 @@
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
 | NEX-871 | Camera privacy and security check, with a real camera and recorder — **SP** (part 1 without equipment is done; part 2 waits for the devices, [steps](../../review/STAGE-10-DEVICE-TEST.md)) | in-progress | Claude | 867, 870 | CAM-001, CAM-002, CAM-003 |
-| NEX-872 | Owner review build: walkthrough and feedback | draft | — | 851–871 | — |
+| NEX-872 | Owner review build: [walkthrough](../../review/STAGE-10-WALKTHROUGH.md) (feedback of the Owner stays on the checklist) | done | Claude | 851–871 | — |
 | NEX-873 | Harden and release: offline, languages, accessibility, security, install, upgrade, guides — **SP** | draft | — | 872 | — |
 
 ## Moved from Stage 9
