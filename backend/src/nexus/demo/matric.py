@@ -4,8 +4,9 @@ A week has 44 periods: eight from Monday to Friday, four on Saturday. The kinder
 goes home after the fifth period.
 """
 
-from nexus.demo.institutions import Bell, Buses, BusLine, Institution, Job, Lesson, Level, Room, Subject, Week
+from nexus.demo.institutions import Bell, Buses, BusLine, Institution, Lesson, Level, Room, Subject, Week
 from nexus.demo.matric_homework import ANSWERS, COMMENTS, HOMEWORK
+from nexus.demo.matric_staff import JOBS, STAFF_PLAN
 from nexus.demo.matric_year import BANDS, EXAMS, NOTICES, TALKS
 
 SUBJECTS = {
@@ -263,35 +264,7 @@ MATRIC = Institution(
     homework=HOMEWORK,
     answers=ANSWERS,
     comments=COMMENTS,
-    jobs=(
-        Job("HEAD", "Principal", "Leadership", 1, teaching=True, role="owner"),
-        Job("VHEAD", "Vice principal", "Leadership", 1, teaching=True, role="admin"),
-        Job("KGT", "Kindergarten teacher", "Kindergarten", 5, teaching=True),
-        Job("PRT", "Primary teacher", "Primary", 20, teaching=True),
-        Job(
-            "BTT",
-            "Graduate teacher",
-            "Middle and high school",
-            28,
-            teaching=True,
-            experts={"TAM": 5, "ENG": 5, "MAT": 5, "SCI": 5, "SOC": 5, "ICT": 3},
-        ),
-        Job(
-            "PGT",
-            "Postgraduate teacher",
-            "Higher secondary",
-            17,
-            teaching=True,
-            experts={"TAM": 2, "ENG": 2, "MAT": 3, "PHY": 2, "CHE": 2, "BIO": 2, "CSC": 2, "COM": 2},
-        ),
-        Job("PET", "Physical education teacher", "Sports", 3, teaching=True),
-        Job("OFFICE", "Office assistant", "Office", 6, role="office"),
-        Job("ACCT", "Accountant", "Accounts", 3, role="accounts"),
-        Job("LAB", "Laboratory assistant", "Laboratories", 3, role="lab"),
-        Job("LIB", "Librarian", "Library", 1, role="library"),
-        Job("DRIVER", "Bus driver", "Transport", 6, role="transport"),
-        Job("ATT", "Bus attendant", "Transport", 6, role="transport"),
-        Job("CARE", "Housekeeping and security", "Campus care", 5, role="gate"),
-    ),
+    jobs=JOBS,
+    staff_plan=STAFF_PLAN,
     without=frozenset({"M34", "M40", "M41", "M42", "M43", "M68", "M71", "M73"}),
 )

@@ -17,11 +17,13 @@ from nexus.core.tenancy import TENANT_SETTING
 from nexus.core.vault import HttpVault, Vault
 from nexus.demo import (
     accounts,
+    appraisal,
     attendance,
     cover,
     exam_rows,
     exams,
     fees,
+    hiring,
     homework,
     news,
     report_cards,
@@ -30,8 +32,10 @@ from nexus.demo import (
 )
 from nexus.demo.calendar import academic_years
 from nexus.demo.institutions import Institution
+from nexus.demo.payroll import RULE_PACK, Payroll
 from nexus.demo.people import build
 from nexus.demo.rows import tables
+from nexus.demo.staff_clock import StaffClock
 from nexus.demo.staff_leave import StaffLeave
 from nexus.demo.structure import Row
 from nexus.modules.m02.keycloak_admin import HttpKeycloakAdmin
@@ -154,6 +158,19 @@ def _finish_institution(conn: Connection, school: Institution, opened: date) -> 
     )
 
 
+def _shared(conn: Connection) -> None:
+    """Rules of the country, which belong to no institution: written once and kept."""
+    if not conn.scalar(text("SELECT 1 FROM payroll_rule_packs WHERE id = :id"), {"id": RULE_PACK["id"]}):
+        columns = ", ".join(RULE_PACK)
+        conn.execute(
+            text(
+                f"INSERT INTO payroll_rule_packs ({columns}) SELECT {columns} "  # noqa: S608  (own names)
+                "FROM jsonb_populate_record(NULL::payroll_rule_packs, CAST(:row AS jsonb))"
+            ),
+            {"row": json.dumps(RULE_PACK)},
+        )
+
+
 def create(
     settings: Settings, school: Institution, today: date, *, url: str | None = None, vault: Vault | None = None
 ) -> dict[str, int]:
@@ -167,7 +184,8 @@ def create(
     place = child.places[-1]
     rolls = attendance.plan(school, years, community, today, place)
     teacher = community.teaching.leaders[years[-1].index, place.level.code, place.section]
-    office = StaffLeave(school, years, community.staff, plan, today, teacher)
+    office = StaffLeave(school, years, community.staff, plan, today, teacher, community.former)
+    clock = StaffClock(school, years, community, office, today, frozenset(one.person_id for one in chosen))
     riders = transport.rides(school, community)
     tests = exams.plan(school, years, community, rolls, today, teacher, place)
     rows = [
@@ -183,6 +201,10 @@ def create(
         *report_cards.tables(school, years, community, tests, today),
         *homework.tables(school, years[-1], community, today),
         *news.tables(school, years, community, tests.held, today),
+        *hiring.tables(school, community, today),
+        *clock.tables(),
+        *Payroll(school, years, community, clock, today).tables(),
+        *appraisal.tables(school, years, community, today),
     ]
     engine = create_engine(owner_url)
     counts: dict[str, int] = {}
@@ -195,6 +217,7 @@ def create(
             with engine.begin() as conn:
                 _scope(conn, school.tenant_id)
                 _finish_institution(conn, school, years[0].starts_on)
+                _shared(conn)
                 for table, content in rows:
                     counts[table] = counts.get(table, 0) + write(conn, sealer, table, content)
                 counts["attendance_marks"] = attendance.fill(conn, school.tenant_id, rolls)

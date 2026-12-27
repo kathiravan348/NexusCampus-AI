@@ -34,13 +34,17 @@ def test_nobody_teaches_more_than_a_week_can_hold(community: Community) -> None:
         for one in community.teaching.lessons:
             if one.year == year.index:
                 load[one.teacher] += one.lesson.periods
-        teachers = {s.id for s in community.staff if s.job.teaching and s.job.department != "Leadership"}
+        first = year.starts_on
+        teachers = {
+            s.id for s in community.everyone if s.job.teaching and s.job.department != "Leadership" and s.is_here(first)
+        }
+        assert len(teachers) == 73
         assert set(load) == teachers
         assert min(load.values()) >= 12 and max(load.values()) <= 34
 
 
 def test_a_class_teacher_teaches_the_class_and_leads_no_other(community: Community) -> None:
-    job = {member.id: member.job.code for member in community.staff}
+    job = {member.id: member.job.code for member in community.everyone}
     for year in YEARS:
         leaders = {key[1:]: who for key, who in community.teaching.leaders.items() if key[0] == year.index}
         assert len(leaders) == len(set(leaders.values())) == 44
@@ -57,7 +61,7 @@ def test_a_class_teacher_teaches_the_class_and_leads_no_other(community: Communi
 
 
 def test_a_teacher_gives_their_own_subject_and_new_classes_each_year(community: Community) -> None:
-    expert = {member.id: member.expert for member in community.staff}
+    expert = {member.id: member.expert for member in community.everyone}
     assert all(x.lesson.expert == expert[x.teacher] for x in community.teaching.lessons if x.lesson.by == "expert")
     leaders = community.teaching.leaders
     same = sum(
