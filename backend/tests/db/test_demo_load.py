@@ -7,6 +7,7 @@ import pytest
 from sqlalchemy import Connection, create_engine, text
 
 from nexus.core.vault import FakeVault
+from nexus.demo import attendance
 from nexus.demo.load import create, remove
 from nexus.demo.matric import MATRIC
 from nexus.settings import Settings
@@ -14,6 +15,12 @@ from tests.db.conftest import DbUrls
 
 TODAY = date(2026, 12, 28)
 T = {"t": MATRIC.tenant_id}
+
+
+@pytest.fixture(autouse=True)
+def short_history(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Two months of roll calls instead of 24: the rows are of the same kind, and there are a tenth of them."""
+    monkeypatch.setattr(attendance, "MONTHS", 2)
 
 
 def _others(conn: Connection) -> list[tuple[str, int]]:
@@ -37,6 +44,22 @@ def test_matric_is_written_replaced_and_removed(test_db: DbUrls) -> None:
             assert all(flag is None or flag.startswith("v1:") for flag in flags)
             assert conn.scalar(text("SELECT live_at IS NOT NULL FROM institutions WHERE tenant_id = :t"), T)
             on = conn.scalars(text("SELECT module_id FROM entitlements WHERE tenant_id = :t AND enabled"), T)
+            unmarked = conn.scalar(
+                text(
+                    "SELECT count(*) FROM attendance_sessions s "
+                    "JOIN enrolments e ON e.class_group_id = s.class_group_id "
+                    "LEFT JOIN attendance_marks m ON m.session_id = s.id AND m.learner_id = e.learner_id "
+                    "WHERE s.tenant_id = :t AND m.id IS NULL"
+                ),
+                T,
+            )
+            assert unmarked == 0 and counts["attendance_marks"] > 50_000
+            away = conn.scalar(
+                text("SELECT count(*) FROM attendance_marks WHERE tenant_id = :t AND status <> 'present'"), T
+            )
+            assert 0.03 < (away or 0) / counts["attendance_marks"] < 0.12
+            reasons = conn.scalars(text("SELECT reason FROM leave_requests WHERE tenant_id = :t"), T).all()
+            assert reasons and all(reason.startswith("v1:") for reason in reasons)
             assert {"M13", "M17", "M18"} <= (modules := set(on.all())) and not modules & MATRIC.without
             conn.execute(text("UPDATE people SET legal_name = 'Changed' WHERE id = 'per-mat-00001'"))
         create(settings, MATRIC, TODAY, url=test_db.owner_url, vault=vault)

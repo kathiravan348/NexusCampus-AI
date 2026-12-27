@@ -28,7 +28,7 @@ class Account:
     email: str
 
 
-def _parent(community: Community) -> tuple[Adult, Learner]:
+def parent_of_two(community: Community) -> tuple[Adult, Learner]:
     """A guardian of exactly two learners who are here, both past kindergarten, and the elder of the two."""
     for home in community.homes:
         here = [child for child in home.children if child.status == "enrolled"]
@@ -52,7 +52,7 @@ def choose(school: Institution, years: tuple[AcademicYear, ...], community: Comm
     of_staff("Principal", "HEAD", "principal")
     of_staff("Office", "OFFICE", "office")
     of_staff("Accountant", "ACCT", "accounts")
-    parent, elder = _parent(community)
+    parent, elder = parent_of_two(community)
     place = elder.places[-1]
     teacher_id = community.teaching.leaders[years[-1].index, place.level.code, place.section]
     teacher = next(s for s in community.staff if s.id == teacher_id)

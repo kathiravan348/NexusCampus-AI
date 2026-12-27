@@ -69,12 +69,12 @@ Every institution: learners, guardians, staff, timetable, attendance, leave, fee
 | Medium | English; in Classes 6–10 one section of three is Tamil medium |
 | Subjects to Class 10 | Tamil, English, Mathematics, Science, Social Science |
 | Classes 11–12, each year | Biology-Mathematics 2, Computer Science 2, Commerce 1 |
-| School day | 9:00 to 16:00, 8 periods, Monday to Friday; Saturday until 12:30 |
+| School day | 9:00 to 16:00, 8 periods, Monday to Friday; Saturday until 12:15; kindergarten Monday to Friday until 13:45 |
 | Exams | Unit tests, quarterly, half-yearly, annual; pass mark 35% |
 | Fees | Three terms, INR 20,000 to 45,000 a year by class, bus fee apart — **placeholder amounts** |
 | Buses | 6 buses, about 270 learners |
 | Support staff (30) | Office 6, accounts 3, labs and library 4, transport 12, housekeeping and security 5 |
-| Rough size, 24 months | 700,000 attendance marks, 9,600 invoices, about 400 leavers |
+| Rough size, 24 months | 875,000 attendance marks, 9,600 invoices, about 400 leavers |
 
 **Accounts:** principal, office, accountant, class teacher, a parent of two learners, a Class 12 learner.
 
