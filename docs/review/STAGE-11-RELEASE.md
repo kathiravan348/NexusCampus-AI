@@ -25,12 +25,11 @@
 | Speed | The attendance report of a month takes about 6 seconds at the university |
 | Long lists | Lesson plans and syllabus with "all classes" show the notice "This list is very long" at the university; a class shortens it |
 | Shop till | Offers the first 2,000 wallets only (NEX-924); door tap and canteen find every card since NEX-923 |
-| Installer | NEX-913 waits for the OK of the Owner |
+| Installer | An install made before NEX-913 needs one run of the script with a temporary root token for anonymous surveys and credentials |
 
 ## 3. For the Owner
 
 1. Review of the Matric screens (NEX-898), and of the other families.
-2. The OK for NEX-913, before a self-hosted school uses anonymous surveys or credentials.
-3. Whether the full checks run once before the release. The planner advises it.
-4. The local rules: fees, exam names, boards and calendars (board, "Needed from the Owner").
-5. The release of Stage 11.
+2. Whether the full checks run once before the release. The planner advises it.
+3. The local rules: fees, exam names, boards and calendars (board, "Needed from the Owner").
+4. The release of Stage 11.

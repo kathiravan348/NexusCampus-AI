@@ -66,7 +66,7 @@ if (-not $renewed -or $rootTok) {
   if (-not $rootTok) { throw "OpenBao app token expired and root token was revoked: regenerate one with 'bao operator generate-root' and set NEXUS_VAULT_ROOT_TOKEN." }
   function Invoke-RootVault { & docker compose -f compose.yaml exec -T -e "BAO_TOKEN=$rootTok" vault bao @args }
   if (-not ((Invoke-RootVault secrets list) -match '^transit/')) { Invoke-RootVault secrets enable transit | Out-Null }
-  # Key custody (NEX-110, V-2): deny transit/export/* explicitly; allow only what encryption, signing, backup,
+  # Key custody (NEX-110, V-2): deny transit/export/* explicitly; allow only what encryption, keyed hashes, signing, backup,
   # import/export wrapping, and crypto-shred need.
   $policy = @(
     'path "transit/export/*" { capabilities = ["deny"] }',
@@ -74,6 +74,7 @@ if (-not $renewed -or $rootTok) {
     'path "transit/datakey/plaintext/*" { capabilities = ["update"] }',
     'path "transit/encrypt/*" { capabilities = ["update"] }',
     'path "transit/decrypt/*" { capabilities = ["update"] }',
+    'path "transit/hmac/*" { capabilities = ["update"] }',
     'path "transit/sign/*" { capabilities = ["update"] }',
     'path "transit/verify/*" { capabilities = ["update"] }',
     'path "auth/token/renew-self" { capabilities = ["update"] }',
@@ -92,6 +93,11 @@ if (-not $renewed -or $rootTok) {
   & docker compose -f compose.yaml exec -T -e "BAO_TOKEN=$rootTok" vault bao token revoke -self 2>$null | Out-Null
   $slim = @{ unseal_keys_b64 = @($keys.unseal_keys_b64[0]) } | ConvertTo-Json -Compress
   [System.IO.File]::WriteAllText((Join-Path (Get-Location) ".secrets/vault-init.json"), $slim + "`n")
+}
+# An install made before NEX-913 keeps its old policy: only a root token may change it. The probe key does not exist.
+$probe = & docker compose -f compose.yaml exec -T -e "BAO_TOKEN=$env:NEXUS_VAULT_TOKEN" vault sh -c "bao write transit/hmac/nexus-probe input=eA== 2>&1 || true"
+if (($probe -join " ") -match 'permission denied') {
+  Write-Warning "The app's key rights are from an older release: anonymous surveys and credentials will not work. Run this script once with NEXUS_VAULT_ROOT_TOKEN (README, 'Installs made before NEX-913')."
 }
 
 # 5. Forward-only migrations, then nexus-sync-roles and nexus-storage-init in migrate; demo data when asked.
