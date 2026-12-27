@@ -561,6 +561,8 @@ function createDb() {
     cameraRecorders: clone(F.CAMERA_RECORDERS),
     cameras: clone(F.CAMERAS),
     cameraProblems: clone(F.CAMERA_PROBLEMS),
+    cameraClassroomRules: clone(F.CAMERA_CLASSROOM_RULES),
+    cameraViewers: clone(F.CAMERA_VIEWERS),
     iotIdentities: clone(F.IOT_IDENTITIES),
     iotReadings: clone(F.IOT_READINGS),
     iotAccessEvents: clone(F.IOT_EVENTS),

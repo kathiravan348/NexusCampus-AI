@@ -1,7 +1,7 @@
 """M92 mappings (revision 0203, D347). `access` is the sealed address and sign-in of a recorder; no other column
 says how to reach one, and none holds a picture."""
 
-from datetime import datetime
+from datetime import date, datetime
 
 import sqlalchemy as sa
 from sqlalchemy.dialects.postgresql import ARRAY
@@ -16,6 +16,7 @@ PLACES = ("entrance", "corridor", "outdoor", "hall", "classroom", "vehicle")
 _at = sa.DateTime(timezone=True)
 #: What the sealed `access` is bound to.
 FIELD = "m92.recorder.access"
+_TIME = "~ '^([01][0-9]|2[0-3]):[0-5][0-9]$'"
 HEALTH = ("ok", "unreachable", "sign_in_refused")
 
 
@@ -111,3 +112,78 @@ class CameraProblem(Row, Base):
     started_at: Mapped[datetime] = mapped_column(_at)
     ended_at: Mapped[datetime | None] = mapped_column(_at)
     told_at: Mapped[datetime | None] = mapped_column(_at)
+
+
+class ClassroomRule(Row, Base):
+    """The school says that its local rules allow watching classrooms (revision 0205, D349). No open row: locked."""
+
+    __tablename__ = "camera_classroom_rules"
+    __table_args__ = (
+        _ref("institution_id", "institutions"),
+        sa.ForeignKeyConstraint(
+            ["confirmed_by_staff_profile_id", "tenant_id"],
+            ["role_profiles.id", "role_profiles.tenant_id"],
+            name="fk_camera_classroom_rules_confirmed_by_staff_profile_id",
+        ),
+        sa.CheckConstraint("length(btrim(basis)) BETWEEN 1 AND 500", name="basis"),
+        sa.CheckConstraint("ended_at >= confirmed_at", name="period"),
+        sa.Index("ix_camera_classroom_rules_tenant", "tenant_id", "institution_id"),
+        sa.Index(
+            "uq_camera_classroom_rules_open",
+            "institution_id",
+            unique=True,
+            postgresql_where=sa.text("ended_at IS NULL"),
+        ),
+    )
+
+    institution_id: Mapped[str] = mapped_column(sa.String(128))
+    #: What was checked and by whom, in the school's own words.
+    basis: Mapped[str] = mapped_column(sa.Text())
+    confirmed_by_staff_profile_id: Mapped[str] = mapped_column(sa.String(128))
+    confirmed_at: Mapped[datetime] = mapped_column(_at)
+    ended_at: Mapped[datetime | None] = mapped_column(_at)
+
+
+class CameraViewer(Row, Base):
+    """One person chosen for cameras of one campus. Never changed, only ended (D349)."""
+
+    __tablename__ = "camera_viewers"
+    __table_args__ = (
+        _ref("institution_id", "institutions"),
+        _ref("campus_id", "campuses"),
+        _ref("staff_profile_id", "role_profiles"),
+        sa.ForeignKeyConstraint(
+            ["chosen_by_staff_profile_id", "tenant_id"],
+            ["role_profiles.id", "role_profiles.tenant_id"],
+            name="fk_camera_viewers_chosen_by_staff_profile_id",
+        ),
+        sa.UniqueConstraint("id", "tenant_id", name="uq_camera_viewers_ref_tenant"),
+        sa.CheckConstraint(
+            "cardinality(camera_ids) BETWEEN 1 AND 100 AND array_position(camera_ids, NULL) IS NULL", name="cameras"
+        ),
+        sa.CheckConstraint(
+            "cardinality(weekdays) BETWEEN 1 AND 7 AND weekdays <@ ARRAY[1, 2, 3, 4, 5, 6, 7]", name="weekdays"
+        ),
+        sa.CheckConstraint(
+            f'start_time {_TIME} AND end_time {_TIME} AND start_time COLLATE "C" < end_time COLLATE "C"',
+            name="hours",
+        ),
+        sa.CheckConstraint('"to" BETWEEN "from" AND "from" + 366', name="days"),
+        sa.CheckConstraint("staff_profile_id <> chosen_by_staff_profile_id", name="not_self"),
+        sa.CheckConstraint("ended_at >= created_at", name="ended"),
+        sa.Index("ix_camera_viewers_tenant", "tenant_id", "staff_profile_id"),
+    )
+
+    institution_id: Mapped[str] = mapped_column(sa.String(128))
+    campus_id: Mapped[str] = mapped_column(sa.String(128))
+    staff_profile_id: Mapped[str] = mapped_column(sa.String(128))
+    camera_ids: Mapped[list[str]] = mapped_column(ARRAY(sa.String(128)))
+    #: ISO weekdays, Monday = 1.
+    weekdays: Mapped[list[int]] = mapped_column(ARRAY(sa.Integer()))
+    start_time: Mapped[str] = mapped_column(sa.String(5))
+    end_time: Mapped[str] = mapped_column(sa.String(5))
+    from_: Mapped[date] = mapped_column("from", sa.Date())
+    to: Mapped[date] = mapped_column(sa.Date())
+    chosen_by_staff_profile_id: Mapped[str] = mapped_column(sa.String(128))
+    created_at: Mapped[datetime] = mapped_column(_at)
+    ended_at: Mapped[datetime | None] = mapped_column(_at)

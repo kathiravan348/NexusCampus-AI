@@ -45859,6 +45859,238 @@
     "message": "Nothing recorded for a day",
     "description": "Kind of camera problem."
   },
+  "m92.tab.cameras": {
+    "message": "Cameras",
+    "description": "Tab with the recorders and cameras."
+  },
+  "m92.viewer.title": {
+    "message": "Who may watch",
+    "description": "Tab and heading: the people chosen to watch cameras."
+  },
+  "m92.viewer.intro": {
+    "message": "Nobody can watch a camera until you choose them here by name. Parents and learners can never be chosen.",
+    "description": "Text above the list of people who may watch cameras."
+  },
+  "m92.viewer.empty": {
+    "message": "Nobody may watch",
+    "description": "Shown when nobody is chosen to watch cameras."
+  },
+  "m92.viewer.earlier": {
+    "message": "Ended choices",
+    "description": "Opens the list of people whose access to cameras was ended."
+  },
+  "m92.viewer.state.active": {
+    "message": "May watch",
+    "description": "State of a person who may watch cameras in the chosen hours."
+  },
+  "m92.viewer.state.later": {
+    "message": "Starts later",
+    "description": "State of a person whose first day to watch cameras is still to come."
+  },
+  "m92.viewer.state.over": {
+    "message": "Last day has passed",
+    "description": "State of a person whose last day to watch cameras has passed."
+  },
+  "m92.viewer.state.ended": {
+    "message": "Ended",
+    "description": "State of a person whose access to cameras was ended."
+  },
+  "m92.viewer.state.stopped": {
+    "message": "Cannot watch now",
+    "description": "State of a chosen person whose role no longer allows watching."
+  },
+  "m92.viewer.stoppedBody": {
+    "message": "The role of this person no longer allows it, or they now drive a school bus. End this choice if it stays so.",
+    "description": "Explains why a chosen person cannot watch cameras at the moment."
+  },
+  "m92.viewer.days": {
+    "message": "From {from} to {to}",
+    "description": "First and last day on which a person may watch cameras. {from} and {to} are dates."
+  },
+  "m92.viewer.chosenBy": {
+    "message": "Chosen by {name}, {time}",
+    "description": "Who chose the person, and when. {name} is a person, {time} a date and time."
+  },
+  "m92.viewer.endedAt": {
+    "message": "Ended {time}",
+    "description": "When the access was ended. {time} is a date and time."
+  },
+  "m92.viewer.end": {
+    "message": "End access",
+    "description": "Button that ends the access of a person to cameras."
+  },
+  "m92.viewer.endTitle": {
+    "message": "End access of {name}?",
+    "description": "Title of the dialog that ends the access of a person. {name} is a person."
+  },
+  "m92.viewer.endBody": {
+    "message": "The person can no longer watch these cameras, from this moment on. You can choose them again later.",
+    "description": "Explains what ending the access of a person does."
+  },
+  "m92.viewer.endDone": {
+    "message": "The access was ended.",
+    "description": "Shown after the access of a person to cameras was ended."
+  },
+  "m92.viewer.choose": {
+    "message": "Choose a person",
+    "description": "Button and dialog title: choose a person who may watch cameras."
+  },
+  "m92.viewer.chooseBody": {
+    "message": "Choose only the cameras, days and hours that this person needs for their work.",
+    "description": "Text of the dialog that chooses a person to watch cameras."
+  },
+  "m92.viewer.chooseDone": {
+    "message": "The person was chosen.",
+    "description": "Shown after a person was chosen to watch cameras."
+  },
+  "m92.viewer.person": {
+    "message": "Person",
+    "description": "Field: the person who may watch cameras."
+  },
+  "m92.viewer.personHint": {
+    "message": "Teachers, administrators and gate staff of this campus. You cannot choose yourself.",
+    "description": "Hint under the field for the person who may watch cameras."
+  },
+  "m92.viewer.cameras": {
+    "message": "Cameras",
+    "description": "Heading of the cameras that a person may watch, in the form."
+  },
+  "m92.viewer.noCameras": {
+    "message": "There is no camera here that this person may watch.",
+    "description": "Shown in the form when no camera can be chosen for the person."
+  },
+  "m92.viewer.notForRooms": {
+    "message": "Classroom cameras are for teachers and administrators only, and never for somebody who drives a school bus.",
+    "description": "Shown in the form when the person cannot be chosen for classroom cameras."
+  },
+  "m92.viewer.weekdays": {
+    "message": "Days of the week",
+    "description": "Heading of the weekdays on which a person may watch cameras."
+  },
+  "m92.viewer.startTime": {
+    "message": "From this time",
+    "description": "Field: time of the day from which a person may watch cameras."
+  },
+  "m92.viewer.endTime": {
+    "message": "Until this time",
+    "description": "Field: time of the day until which a person may watch cameras."
+  },
+  "m92.viewer.from": {
+    "message": "First day",
+    "description": "Field: first date on which a person may watch cameras."
+  },
+  "m92.viewer.to": {
+    "message": "Last day",
+    "description": "Field: last date on which a person may watch cameras."
+  },
+  "m92.viewer.toHint": {
+    "message": "At most a year after the first day.",
+    "description": "Hint under the field for the last day."
+  },
+  "m92.classroom.title": {
+    "message": "Classroom cameras",
+    "description": "Heading above the lock on watching classrooms."
+  },
+  "m92.classroom.locked": {
+    "message": "Locked",
+    "description": "State: nobody can be chosen to watch classrooms."
+  },
+  "m92.classroom.open": {
+    "message": "Allowed",
+    "description": "State: people can be chosen to watch classrooms."
+  },
+  "m92.classroom.lockedBody": {
+    "message": "Nobody can watch a classroom until your school confirms that its local rules allow it.",
+    "description": "Explains why classroom cameras are locked."
+  },
+  "m92.classroom.confirmedBy": {
+    "message": "Confirmed by {name}, {time}",
+    "description": "Who confirmed the local rules, and when. {name} is a person, {time} a date and time."
+  },
+  "m92.classroom.wholeSchool": {
+    "message": "Only somebody who chooses viewers for the whole school can change this.",
+    "description": "Shown to a person whose right covers one campus only."
+  },
+  "m92.classroom.unlock": {
+    "message": "Confirm the local rules",
+    "description": "Button that allows choosing people for classroom cameras."
+  },
+  "m92.classroom.unlockTitle": {
+    "message": "Allow classroom viewing at {name}?",
+    "description": "Title of the dialog that opens classroom cameras. {name} is a school."
+  },
+  "m92.classroom.unlockBody": {
+    "message": "NexusCampus does not know the law where you are. Your school decides, and your name is kept with this confirmation.",
+    "description": "Text of the dialog that opens classroom cameras."
+  },
+  "m92.classroom.unlockDone": {
+    "message": "You can now choose people for classroom cameras.",
+    "description": "Shown after the local rules were confirmed."
+  },
+  "m92.classroom.basis": {
+    "message": "What was checked",
+    "description": "Field: in the school's own words, which rules were checked."
+  },
+  "m92.classroom.basisHint": {
+    "message": "Which rules, with whom and when. Do not write about a single learner.",
+    "description": "Hint under the field about the checked rules."
+  },
+  "m92.classroom.rulesChecked": {
+    "message": "Our local rules allow chosen staff to watch classrooms",
+    "description": "Checkbox: the local rules were checked."
+  },
+  "m92.classroom.peopleTold": {
+    "message": "Staff, families and learners were told about the classroom cameras",
+    "description": "Checkbox: the people at the school were told."
+  },
+  "m92.classroom.lock": {
+    "message": "Lock classrooms",
+    "description": "Button that locks classroom cameras again."
+  },
+  "m92.classroom.lockTitle": {
+    "message": "Lock classroom viewing at {name}?",
+    "description": "Title of the dialog that locks classroom cameras. {name} is a school."
+  },
+  "m92.classroom.lockBody": {
+    "message": "Every choice that has a classroom camera ends at once, also for its other cameras. If you allow it again later, you have to choose the people again.",
+    "description": "Explains what locking classrooms does."
+  },
+  "m92.classroom.lockDone": {
+    "message": "Classrooms are locked.",
+    "description": "Shown after classroom cameras were locked."
+  },
+  "m92.notice.title": {
+    "message": "Cameras are in use",
+    "description": "Heading of the notice about cameras on the home page of everybody."
+  },
+  "m92.notice.body": {
+    "message": "Only staff whom the school has chosen by name may watch. Cameras are not allowed in toilets, changing areas, sick rooms or counselling rooms. Ask the school office if you have questions.",
+    "description": "Text of the notice about cameras."
+  },
+  "m92.notice.entrance": {
+    "message": "entrances",
+    "description": "Kind of place in the notice about cameras."
+  },
+  "m92.notice.corridor": {
+    "message": "corridors",
+    "description": "Kind of place in the notice about cameras."
+  },
+  "m92.notice.outdoor": {
+    "message": "outdoor areas",
+    "description": "Kind of place in the notice about cameras."
+  },
+  "m92.notice.hall": {
+    "message": "halls",
+    "description": "Kind of place in the notice about cameras."
+  },
+  "m92.notice.classroom": {
+    "message": "classrooms",
+    "description": "Kind of place in the notice about cameras."
+  },
+  "m92.notice.vehicle": {
+    "message": "school buses",
+    "description": "Kind of place in the notice about cameras."
+  },
   "m82.nav.title": {
     "message": "Trust centre",
     "description": "Menu entry and page title of the trust centre."

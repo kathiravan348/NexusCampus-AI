@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
+  CameraClassroomRuleInputSchema,
+  CameraViewerSchema,
+  CameraViewingSchema,
+} from "./camera-viewers";
+import {
   CameraInputSchema,
   CameraPlaceKindSchema,
   CameraRecorderSchema,
   CameraSchema,
-  CameraViewerSchema,
-  CameraViewingSchema,
   PRIVATE_PLACE_KINDS,
   RecorderAccessInputSchema,
 } from "./cameras";
@@ -37,6 +40,8 @@ const camera = {
 const viewer = {
   id: "cvw-1",
   tenantId: "ten-1",
+  institutionId: "ins-1",
+  campusId: "cmp-1",
   staffProfileId: "prf-1",
   cameraIds: ["x-1"],
   weekdays: [1, 2, 3],
@@ -91,6 +96,7 @@ describe("M92 cameras", () => {
   it.each([
     { endTime: "08:00" },
     { to: "2026-12-25" },
+    { to: "2027-12-28" },
     { cameraIds: [] },
     { cameraIds: ["x-1", "x-1"] },
     { weekdays: [] },
@@ -99,6 +105,13 @@ describe("M92 cameras", () => {
     { chosenByStaffProfileId: "prf-1" },
   ])("refuses a viewer with %o", (change) => {
     expect(CameraViewerSchema.safeParse({ ...viewer, ...change }).success).toBe(false);
+  });
+
+  it("opens classrooms only with both confirmations and a written basis", () => {
+    const rule = { institutionId: "ins-1", basis: "Checked", rulesChecked: true, peopleTold: true };
+    expect(CameraClassroomRuleInputSchema.safeParse(rule).success).toBe(true);
+    for (const change of [{ rulesChecked: false }, { peopleTold: false }, { basis: " " }])
+      expect(CameraClassroomRuleInputSchema.safeParse({ ...rule, ...change }).success).toBe(false);
   });
 
   it("keeps the end and its reason together", () => {

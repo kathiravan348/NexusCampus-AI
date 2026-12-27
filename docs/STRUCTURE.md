@@ -222,3 +222,5 @@ NEX-884 — m17/leave.py holds learner leave (ask, withdraw, decide, hint for th
 NEX-866 — m92/ holds recorders and cameras (migration 0203). Contracts: cameras.ts. Mocks: m92.ts, fixtures/cameras.ts, stage10-access.ts. Campus: modules/m92 (CamerasPage.tsx, RecorderForms.tsx, CameraForms.tsx).
 
 NEX-867 — m92/probe.py asks one recorder (ONVIF, RTSP), m92/health.py is the job of the worker (migration 0204). Campus: modules/m92/Health.tsx.
+
+NEX-868 — m92/watchers.py says who can be chosen to watch, m92/viewers.py keeps the choices and the lock on classrooms (migration 0205). Mock: handlers/m92-{viewers,watchers}.ts. Campus: modules/m92/{Viewers,ViewerForms}.tsx, app/CameraNotice.tsx on the home page.

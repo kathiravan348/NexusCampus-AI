@@ -84,7 +84,7 @@ describe("CamerasPage", () => {
   it("switches a camera off without offering another place", async () => {
     open();
     const list = await screen.findByRole("list", { name: "Cameras of South building recorder" });
-    fireEvent.click(within(list).getByRole("button", { name: "Change camera" }));
+    fireEvent.click(within(list).getAllByRole("button", { name: "Change camera" })[0]!);
     const box = within(await screen.findByRole("dialog"));
     expect(box.queryByRole("combobox")).not.toBeInTheDocument();
     fireEvent.click(box.getByRole("switch"));

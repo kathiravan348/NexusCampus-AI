@@ -20,6 +20,8 @@ STAGE7_MODELS: dict[str, type[BaseModel]] = {
     "CameraRecorder": m92.RecorderOut,
     "Camera": m92.CameraOut,
     "CameraProblem": m92.ProblemOut,
+    "CameraClassroomRule": m92.ClassroomRuleOut,
+    "CameraViewer": m92.ViewerRow,
     "CameraPlaces": m92.PlacesOut,
     "GroupKpiValue": m73.KpiValueOut,
     "SharedCatalogueItem": m73.CatalogueItemOut,

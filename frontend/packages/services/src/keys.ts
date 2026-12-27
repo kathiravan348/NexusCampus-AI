@@ -1002,6 +1002,9 @@ export const queryKeys = {
     cameras: (s: KeyScope) => scoped(s, "m92", "cameras"),
     places: (s: KeyScope) => scoped(s, "m92", "places"),
     problems: (s: KeyScope) => scoped(s, "m92", "problems"),
+    viewers: (s: KeyScope) => scoped(s, "m92", "viewers"),
+    viewerChoices: (s: KeyScope) => scoped(s, "m92", "viewer-choices"),
+    notice: (s: KeyScope) => scoped(s, "m92", "notice"),
   },
   m80: {
     reader: (s: KeyScope, kind: string) => scoped(s, "m80", "reader", kind),

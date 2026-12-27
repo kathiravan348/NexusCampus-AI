@@ -1,4 +1,10 @@
-import type { Camera, CameraProblem, CameraRecorder } from "@nexus/contracts";
+import type {
+  Camera,
+  CameraClassroomRule,
+  CameraProblem,
+  CameraRecorder,
+  CameraViewer,
+} from "@nexus/contracts";
 import { CAMPUS, INSTITUTION, TENANT } from "./ids";
 import { ROOM } from "./ids-stage3";
 import { VEHICLE } from "./ids-stage6-transport";
@@ -81,6 +87,7 @@ export const CAMERAS: readonly Camera[] = [
   camera("cam-rv-n101", CAMERA_RECORDER.rvNorth, 3, "Room 101", "classroom", ROOM.rvNorth[0]),
   camera("cam-rv-yard-old", CAMERA_RECORDER.rvNorth, 4, "Old yard camera", "outdoor", null, false),
   camera("cam-rv-south-gate", CAMERA_RECORDER.rvSouth, 1, "South gate", "entrance"),
+  camera("cam-rv-s1", CAMERA_RECORDER.rvSouth, 2, "Year 5 room", "classroom", ROOM.rvSouth[0]),
   camera("cam-rv-bus", CAMERA_RECORDER.rvBus, 1, "Bus door", "vehicle", VEHICLE.bus.rv),
   camera("cam-ax-entrance", CAMERA_RECORDER.axMain, 1, "Entrance", "entrance"),
 ];
@@ -117,5 +124,58 @@ export const CAMERA_PROBLEMS: readonly CameraProblem[] = [
     "gap",
     "2026-12-10T04:00:00Z",
     "2026-12-11T05:30:00Z",
+  ),
+];
+
+/** Riverside has not confirmed its local rules, so its classrooms are locked; Apex has (NEX-868, D349). */
+export const CAMERA_CLASSROOM_RULES: readonly CameraClassroomRule[] = [
+  {
+    id: "ccr-ax",
+    tenantId: TENANT.apex,
+    institutionId: INSTITUTION.apex,
+    basis: "Demo entry: the school writes here what it checked, with whom and when.",
+    confirmedByStaffProfileId: "rp-ax-karthik-staff",
+    confirmedAt: "2026-12-05T06:00:00Z",
+    endedAt: null,
+  },
+];
+
+const chosen = (
+  id: string,
+  place: typeof north | typeof south,
+  staffProfileId: string,
+  cameraIds: string[],
+  createdAt: string,
+  endedAt: string | null = null,
+): CameraViewer => ({
+  id,
+  ...place,
+  staffProfileId,
+  cameraIds,
+  weekdays: [1, 2, 3, 4, 5],
+  startTime: "07:30",
+  endTime: "16:00",
+  from: createdAt.slice(0, 10),
+  to: "2027-05-31",
+  chosenByStaffProfileId: "rp-rv-helen-staff",
+  createdAt,
+  endedAt,
+});
+
+export const CAMERA_VIEWERS: readonly CameraViewer[] = [
+  chosen(
+    "cvw-rv-tom",
+    north,
+    "rp-rv-tom-staff",
+    ["cam-rv-corridor", "cam-rv-gate"],
+    "2026-12-14T09:00:00Z",
+  ),
+  chosen(
+    "cvw-rv-amira",
+    south,
+    "rp-rv-amira-staff",
+    ["cam-rv-south-gate"],
+    "2026-12-07T09:00:00Z",
+    "2026-12-18T10:15:00Z",
   ),
 ];

@@ -3336,6 +3336,10 @@
     "valid": true
   },
   {
+    "text": "Allow classroom viewing at {name}?",
+    "valid": true
+  },
+  {
     "text": "Allow sharing",
     "valid": true
   },
@@ -4341,6 +4345,10 @@
   },
   {
     "text": "At least {min} {system}",
+    "valid": true
+  },
+  {
+    "text": "At most a year after the first day.",
     "valid": true
   },
   {
@@ -5492,6 +5500,10 @@
     "valid": true
   },
   {
+    "text": "Cameras are in use",
+    "valid": true
+  },
+  {
     "text": "Cameras are never allowed in toilets, changing areas, sick rooms or counselling rooms.",
     "valid": true
   },
@@ -5713,6 +5725,10 @@
   },
   {
     "text": "Cancelled by the learner",
+    "valid": true
+  },
+  {
+    "text": "Cannot watch now",
     "valid": true
   },
   {
@@ -7052,6 +7068,10 @@
     "valid": true
   },
   {
+    "text": "Choose only the cameras, days and hours that this person needs for their work.",
+    "valid": true
+  },
+  {
     "text": "Choose settings to set up this tutor.",
     "valid": true
   },
@@ -7180,6 +7200,10 @@
     "valid": true
   },
   {
+    "text": "Chosen by {name}, {time}",
+    "valid": true
+  },
+  {
     "text": "Chosen quote: {quote}",
     "valid": true
   },
@@ -7272,7 +7296,19 @@
     "valid": true
   },
   {
+    "text": "Classroom cameras",
+    "valid": true
+  },
+  {
+    "text": "Classroom cameras are for teachers and administrators only, and never for somebody who drives a school bus.",
+    "valid": true
+  },
+  {
     "text": "Classroom or lab",
+    "valid": true
+  },
+  {
+    "text": "Classrooms are locked.",
     "valid": true
   },
   {
@@ -7952,6 +7988,10 @@
     "valid": true
   },
   {
+    "text": "Confirm the local rules",
+    "valid": true
+  },
+  {
     "text": "Confirm the project’s new status.",
     "valid": true
   },
@@ -7993,6 +8033,10 @@
   },
   {
     "text": "Confirmed by staff",
+    "valid": true
+  },
+  {
+    "text": "Confirmed by {name}, {time}",
     "valid": true
   },
   {
@@ -9173,6 +9217,10 @@
   },
   {
     "text": "Days count from the event. Expired entries leave the list. The original records stay in the database.",
+    "valid": true
+  },
+  {
+    "text": "Days of the week",
     "valid": true
   },
   {
@@ -10908,6 +10956,14 @@
     "valid": true
   },
   {
+    "text": "End access",
+    "valid": true
+  },
+  {
+    "text": "End access of {name}?",
+    "valid": true
+  },
+  {
     "text": "End allocation",
     "valid": true
   },
@@ -11009,6 +11065,10 @@
   },
   {
     "text": "Ended",
+    "valid": true
+  },
+  {
+    "text": "Ended choices",
     "valid": true
   },
   {
@@ -12348,6 +12408,10 @@
     "valid": true
   },
   {
+    "text": "Every choice that has a classroom camera ends at once, also for its other cameras. If you allow it again later, you have to choose the people again.",
+    "valid": true
+  },
+  {
     "text": "Every day",
     "valid": true
   },
@@ -13460,6 +13524,10 @@
     "valid": true
   },
   {
+    "text": "From this time",
+    "valid": true
+  },
+  {
     "text": "From year",
     "valid": true
   },
@@ -13469,6 +13537,10 @@
   },
   {
     "text": "From {from}",
+    "valid": true
+  },
+  {
+    "text": "From {from} to {to}",
     "valid": true
   },
   {
@@ -15888,6 +15960,10 @@
     "valid": true
   },
   {
+    "text": "Last day has passed",
+    "valid": true
+  },
+  {
     "text": "Last done {date}",
     "valid": true
   },
@@ -16649,6 +16725,14 @@
   },
   {
     "text": "Location: {location}",
+    "valid": true
+  },
+  {
+    "text": "Lock classroom viewing at {name}?",
+    "valid": true
+  },
+  {
+    "text": "Lock classrooms",
     "valid": true
   },
   {
@@ -17581,6 +17665,10 @@
   },
   {
     "text": "May be shown on: {sites}",
+    "valid": true
+  },
+  {
+    "text": "May watch",
     "valid": true
   },
   {
@@ -18760,7 +18848,15 @@
     "valid": true
   },
   {
+    "text": "NexusCampus does not know the law where you are. Your school decides, and your name is kept with this confirmation.",
+    "valid": true
+  },
+  {
     "text": "NexusCampus {version} on your own servers, {channel} channel.",
+    "valid": true
+  },
+  {
+    "text": "NexusCampus आपके यहाँ का कानून नहीं जानता। निर्णय आपका स्कूल लेता है, और इस पुष्टि के साथ आपका नाम रखा जाता है।",
     "valid": true
   },
   {
@@ -20556,7 +20652,19 @@
     "valid": true
   },
   {
+    "text": "Nobody can watch a camera until you choose them here by name. Parents and learners can never be chosen.",
+    "valid": true
+  },
+  {
+    "text": "Nobody can watch a classroom until your school confirms that its local rules allow it.",
+    "valid": true
+  },
+  {
     "text": "Nobody has to pay it any more, and it stays in the list as void. You can then create a new invoice for this instalment. You cannot undo this.",
+    "valid": true
+  },
+  {
+    "text": "Nobody may watch",
     "valid": true
   },
   {
@@ -21424,7 +21532,15 @@
     "valid": true
   },
   {
+    "text": "Only somebody who chooses viewers for the whole school can change this.",
+    "valid": true
+  },
+  {
     "text": "Only staff who manage the academic structure can change the weight of moderated or published assessments.",
+    "valid": true
+  },
+  {
+    "text": "Only staff whom the school has chosen by name may watch. Cameras are not allowed in toilets, changing areas, sick rooms or counselling rooms. Ask the school office if you have questions.",
     "valid": true
   },
   {
@@ -21885,6 +22001,10 @@
   },
   {
     "text": "Other voices",
+    "valid": true
+  },
+  {
+    "text": "Our local rules allow chosen staff to watch classrooms",
     "valid": true
   },
   {
@@ -29052,6 +29172,10 @@
     "valid": true
   },
   {
+    "text": "Staff, families and learners were told about the classroom cameras",
+    "valid": true
+  },
+  {
     "text": "Stage",
     "valid": true
   },
@@ -30208,6 +30332,10 @@
     "valid": true
   },
   {
+    "text": "Teachers, administrators and gate staff of this campus. You cannot choose yourself.",
+    "valid": true
+  },
+  {
     "text": "Teaches the same subject",
     "valid": true
   },
@@ -30465,6 +30593,10 @@
   },
   {
     "text": "The API client was made.",
+    "valid": true
+  },
+  {
+    "text": "The access was ended.",
     "valid": true
   },
   {
@@ -30876,6 +31008,14 @@
     "valid": true
   },
   {
+    "text": "The person can no longer watch these cameras, from this moment on. You can choose them again later.",
+    "valid": true
+  },
+  {
+    "text": "The person was chosen.",
+    "valid": true
+  },
+  {
     "text": "The photo could not be opened. Try again.",
     "valid": true
   },
@@ -30981,6 +31121,10 @@
   },
   {
     "text": "The review date cannot be before the start date.",
+    "valid": true
+  },
+  {
+    "text": "The role of this person no longer allows it, or they now drive a school bus. End this choice if it stays so.",
     "valid": true
   },
   {
@@ -31185,6 +31329,10 @@
   },
   {
     "text": "There is already a draft of this page. Edit that one.",
+    "valid": true
+  },
+  {
+    "text": "There is no camera here that this person may watch.",
     "valid": true
   },
   {
@@ -32789,6 +32937,10 @@
   },
   {
     "text": "Until",
+    "valid": true
+  },
+  {
+    "text": "Until this time",
     "valid": true
   },
   {
@@ -34404,6 +34556,10 @@
     "valid": true
   },
   {
+    "text": "What was checked",
+    "valid": true
+  },
+  {
     "text": "What was done",
     "valid": true
   },
@@ -34448,6 +34604,10 @@
     "valid": true
   },
   {
+    "text": "Which rules, with whom and when. Do not write about a single learner.",
+    "valid": true
+  },
+  {
     "text": "Who",
     "valid": true
   },
@@ -34465,6 +34625,10 @@
   },
   {
     "text": "Who gets it",
+    "valid": true
+  },
+  {
+    "text": "Who may watch",
     "valid": true
   },
   {
@@ -34968,6 +35132,10 @@
     "valid": true
   },
   {
+    "text": "You can now choose people for classroom cameras.",
+    "valid": true
+  },
+  {
     "text": "You can only edit your own lesson plans.",
     "valid": true
   },
@@ -35332,6 +35500,10 @@
     "valid": true
   },
   {
+    "text": "classrooms",
+    "valid": true
+  },
+  {
     "text": "cloud service",
     "valid": true
   },
@@ -35341,6 +35513,10 @@
   },
   {
     "text": "cmi5",
+    "valid": true
+  },
+  {
+    "text": "corridors",
     "valid": true
   },
   {
@@ -35372,6 +35548,10 @@
     "valid": true
   },
   {
+    "text": "entrances",
+    "valid": true
+  },
+  {
     "text": "fish",
     "valid": true
   },
@@ -35385,6 +35565,10 @@
   },
   {
     "text": "gluten",
+    "valid": true
+  },
+  {
+    "text": "halls",
     "valid": true
   },
   {
@@ -35536,6 +35720,10 @@
     "valid": true
   },
   {
+    "text": "outdoor areas",
+    "valid": true
+  },
+  {
     "text": "pack",
     "valid": true
   },
@@ -35569,6 +35757,10 @@
   },
   {
     "text": "s",
+    "valid": true
+  },
+  {
+    "text": "school buses",
     "valid": true
   },
   {
@@ -38672,6 +38864,10 @@
     "valid": true
   },
   {
+    "text": "{name} की पहुँच समाप्त करें?",
+    "valid": true
+  },
+  {
     "text": "{name} के कैमरे",
     "valid": true
   },
@@ -38824,7 +39020,15 @@
     "valid": true
   },
   {
+    "text": "{name} ने चुना, {time}",
+    "valid": true
+  },
+  {
     "text": "{name} ने दर्ज किया: {event}",
+    "valid": true
+  },
+  {
+    "text": "{name} ने पुष्टि की, {time}",
     "valid": true
   },
   {
@@ -38841,6 +39045,14 @@
   },
   {
     "text": "{name} बदलें",
+    "valid": true
+  },
+  {
+    "text": "{name} में कक्षा देखना बंद करें?",
+    "valid": true
+  },
+  {
+    "text": "{name} में कक्षा देखने की अनुमति दें?",
     "valid": true
   },
   {
@@ -38880,6 +39092,10 @@
     "valid": true
   },
   {
+    "text": "{name} அவர்களின் அணுகலை முடிக்கவா?",
+    "valid": true
+  },
+  {
     "text": "{name} அவர்களின் புகைப்படம்",
     "valid": true
   },
@@ -38893,6 +39109,10 @@
   },
   {
     "text": "{name} உருவாக்கங்கள்",
+    "valid": true
+  },
+  {
+    "text": "{name} உறுதிசெய்தார், {time}",
     "valid": true
   },
   {
@@ -39032,6 +39252,10 @@
     "valid": true
   },
   {
+    "text": "{name} தேர்ந்தெடுத்தார், {time}",
+    "valid": true
+  },
+  {
     "text": "{name} நீட்டிப்புக்கு ஒப்புதல் அளிக்கவா?",
     "valid": true
   },
@@ -39085,6 +39309,14 @@
   },
   {
     "text": "{name} பள்ளியிலிருந்து புறப்பட்டார்",
+    "valid": true
+  },
+  {
+    "text": "{name} பள்ளியில் வகுப்பறைப் பார்வையைப் பூட்டவா?",
+    "valid": true
+  },
+  {
+    "text": "{name} பள்ளியில் வகுப்பறையைப் பார்க்க அனுமதிக்கவா?",
     "valid": true
   },
   {
@@ -39736,6 +39968,10 @@
     "valid": true
   },
   {
+    "text": "{time} को समाप्त",
+    "valid": true
+  },
+  {
     "text": "{time} को समाप्त हुआ",
     "valid": true
   },
@@ -39809,6 +40045,10 @@
   },
   {
     "text": "{time} அன்று மறுஆய்வு செய்யப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "{time} அன்று முடிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -40433,6 +40673,10 @@
   },
   {
     "text": "अंतिम दिन पहले दिन से पहले है।",
+    "valid": true
+  },
+  {
+    "text": "अंतिम दिन बीत गया",
     "valid": true
   },
   {
@@ -41128,6 +41372,10 @@
     "valid": true
   },
   {
+    "text": "अनुमति है",
+    "valid": true
+  },
+  {
     "text": "अनुमतियाँ",
     "valid": true
   },
@@ -41605,6 +41853,10 @@
   },
   {
     "text": "अब",
+    "valid": true
+  },
+  {
+    "text": "अब आप कक्षा के कैमरों के लिए लोगों को चुन सकते हैं।",
     "valid": true
   },
   {
@@ -42405,6 +42657,10 @@
   },
   {
     "text": "अभी नहीं",
+    "valid": true
+  },
+  {
+    "text": "अभी नहीं देख सकते",
     "valid": true
   },
   {
@@ -44944,6 +45200,10 @@
     "valid": true
   },
   {
+    "text": "इस परिसर के शिक्षक, प्रशासक और गेट कर्मचारी। आप स्वयं को नहीं चुन सकते।",
+    "valid": true
+  },
+  {
     "text": "इस परीक्षा का कोई प्रश्नपत्र नहीं है।",
     "valid": true
   },
@@ -45356,6 +45616,10 @@
     "valid": true
   },
   {
+    "text": "इस व्यक्ति की भूमिका अब इसकी अनुमति नहीं देती, या वे अब स्कूल बस चलाते हैं। यदि ऐसा ही रहे तो यह चयन समाप्त करें।",
+    "valid": true
+  },
+  {
     "text": "इस शिक्षार्थी का मान्य स्थानांतरण प्रमाणपत्र पहले से है। उसे प्रिंट करें या पहले रद्द करें।",
     "valid": true
   },
@@ -45505,6 +45769,14 @@
   },
   {
     "text": "इस समय उनका पीरियड खाली है",
+    "valid": true
+  },
+  {
+    "text": "इस समय तक",
+    "valid": true
+  },
+  {
+    "text": "इस समय से",
     "valid": true
   },
   {
@@ -45676,6 +45948,10 @@
     "valid": true
   },
   {
+    "text": "इसी क्षण से यह व्यक्ति ये कैमरे नहीं देख सकेगा। आप उन्हें बाद में फिर चुन सकते हैं।",
+    "valid": true
+  },
+  {
     "text": "इसी समय दूसरे परीक्षा पत्र को यही कमरा चाहिए।",
     "valid": true
   },
@@ -45685,6 +45961,10 @@
   },
   {
     "text": "इसे केवल गोपनीयता प्रभाव आकलन के बाद ही चालू करें।",
+    "valid": true
+  },
+  {
+    "text": "इसे केवल वही बदल सकता है जो पूरे स्कूल के लिए दर्शक चुनता है।",
     "valid": true
   },
   {
@@ -47452,6 +47732,14 @@
     "valid": true
   },
   {
+    "text": "कक्षा के कैमरे",
+    "valid": true
+  },
+  {
+    "text": "कक्षा के कैमरे केवल शिक्षकों और प्रशासकों के लिए हैं, और स्कूल बस चलाने वाले के लिए कभी नहीं।",
+    "valid": true
+  },
+  {
     "text": "कक्षा के परिवार",
     "valid": true
   },
@@ -47565,6 +47853,14 @@
   },
   {
     "text": "कक्षाएँ",
+    "valid": true
+  },
+  {
+    "text": "कक्षाएँ बंद करें",
+    "valid": true
+  },
+  {
+    "text": "कक्षाएँ बंद हैं।",
     "valid": true
   },
   {
@@ -47949,6 +48245,10 @@
   },
   {
     "text": "कर्मचारियों द्वारा जारी करने पर",
+    "valid": true
+  },
+  {
+    "text": "कर्मचारियों, परिवारों और विद्यार्थियों को कक्षा के कैमरों के बारे में बताया गया है",
     "valid": true
   },
   {
@@ -49140,7 +49440,15 @@
     "valid": true
   },
   {
+    "text": "केवल वही कर्मचारी देख सकते हैं जिन्हें स्कूल ने नाम से चुना है। शौचालय, कपड़े बदलने की जगह, बीमार कक्ष या परामर्श कक्ष में कैमरे की अनुमति नहीं है। प्रश्न हों तो स्कूल कार्यालय से पूछें।",
+    "valid": true
+  },
+  {
     "text": "केवल वही लिखें जो स्कूल को जानना ज़रूरी है।",
+    "valid": true
+  },
+  {
+    "text": "केवल वे कैमरे, दिन और समय चुनें जिनकी इस व्यक्ति को अपने काम के लिए आवश्यकता है।",
     "valid": true
   },
   {
@@ -49329,6 +49637,10 @@
   },
   {
     "text": "कैमरे",
+    "valid": true
+  },
+  {
+    "text": "कैमरे उपयोग में हैं",
     "valid": true
   },
   {
@@ -49653,6 +49965,10 @@
   },
   {
     "text": "कोई नहीं",
+    "valid": true
+  },
+  {
+    "text": "कोई नहीं देख सकता",
     "valid": true
   },
   {
@@ -50148,7 +50464,15 @@
     "valid": true
   },
   {
+    "text": "कौन देख सकता है",
+    "valid": true
+  },
+  {
     "text": "कौन रद्द कर रहा है?",
+    "valid": true
+  },
+  {
+    "text": "कौन से नियम, किसके साथ और कब। किसी एक विद्यार्थी के बारे में न लिखें।",
     "valid": true
   },
   {
@@ -50269,6 +50593,10 @@
   },
   {
     "text": "क्या खराब है?",
+    "valid": true
+  },
+  {
+    "text": "क्या जाँचा गया",
     "valid": true
   },
   {
@@ -51029,6 +51357,10 @@
   },
   {
     "text": "गलियारा या सीढ़ियाँ",
+    "valid": true
+  },
+  {
+    "text": "गलियारे",
     "valid": true
   },
   {
@@ -52236,6 +52568,14 @@
     "valid": true
   },
   {
+    "text": "जब तक आप यहाँ नाम से किसी को नहीं चुनते, कोई कैमरा नहीं देख सकता। माता-पिता और विद्यार्थी कभी नहीं चुने जा सकते।",
+    "valid": true
+  },
+  {
+    "text": "जब तक आपका स्कूल यह पुष्टि नहीं करता कि स्थानीय नियम इसकी अनुमति देते हैं, कोई कक्षा नहीं देख सकता।",
+    "valid": true
+  },
+  {
     "text": "जब तक कोई इसे फिर शुरू नहीं करता, यह रिपोर्ट किसी को नहीं मिलेगी।",
     "valid": true
   },
@@ -52553,6 +52893,10 @@
   },
   {
     "text": "जिस पोस्ट का आपने उत्तर दिया वह अब उपलब्ध नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "जिस भी चयन में कक्षा का कैमरा है, वह तुरंत समाप्त हो जाता है, उसके अन्य कैमरों के लिए भी। बाद में फिर अनुमति देने पर लोगों को दोबारा चुनना होगा।",
     "valid": true
   },
   {
@@ -54381,6 +54725,10 @@
   },
   {
     "text": "दे",
+    "valid": true
+  },
+  {
+    "text": "देख सकते हैं",
     "valid": true
   },
   {
@@ -56784,6 +57132,10 @@
     "valid": true
   },
   {
+    "text": "पहले दिन से अधिक से अधिक एक वर्ष बाद।",
+    "valid": true
+  },
+  {
     "text": "पहले दिन हर खाते का शेष लिखें। हर मुद्रा के लिए यह एक बार होता है; बाद में सुधार जर्नल प्रविष्टि से करें।",
     "valid": true
   },
@@ -56917,6 +57269,14 @@
   },
   {
     "text": "पहुँच रद्द की गई।",
+    "valid": true
+  },
+  {
+    "text": "पहुँच समाप्त कर दी गई।",
+    "valid": true
+  },
+  {
+    "text": "पहुँच समाप्त करें",
     "valid": true
   },
   {
@@ -58812,6 +59172,10 @@
     "valid": true
   },
   {
+    "text": "प्रवेश द्वार",
+    "valid": true
+  },
+  {
     "text": "प्रवेश पत्र",
     "valid": true
   },
@@ -60504,6 +60868,10 @@
     "valid": true
   },
   {
+    "text": "बाद में शुरू",
+    "valid": true
+  },
+  {
     "text": "बाद में शुरू होगा",
     "valid": true
   },
@@ -60541,6 +60909,10 @@
   },
   {
     "text": "बाहरी क्रेडिट: {external} · स्वीकृत क्रेडिट: {granted}",
+    "valid": true
+  },
+  {
+    "text": "बाहरी क्षेत्र",
     "valid": true
   },
   {
@@ -63868,6 +64240,10 @@
     "valid": true
   },
   {
+    "text": "यहाँ ऐसा कोई कैमरा नहीं है जिसे यह व्यक्ति देख सके।",
+    "valid": true
+  },
+  {
     "text": "यहाँ कर्मचारी के रूप में काम करते हैं",
     "valid": true
   },
@@ -66908,6 +67284,10 @@
     "valid": true
   },
   {
+    "text": "व्यक्ति को चुन लिया गया।",
+    "valid": true
+  },
+  {
     "text": "व्यक्ति चुनें",
     "valid": true
   },
@@ -68764,6 +69144,10 @@
     "valid": true
   },
   {
+    "text": "सप्ताह के दिन",
+    "valid": true
+  },
+  {
     "text": "सप्ताह चुनें",
     "valid": true
   },
@@ -69341,6 +69725,10 @@
   },
   {
     "text": "समाप्त करें",
+    "valid": true
+  },
+  {
+    "text": "समाप्त किए गए चयन",
     "valid": true
   },
   {
@@ -71064,6 +71452,10 @@
     "valid": true
   },
   {
+    "text": "स्कूल बसें",
+    "valid": true
+  },
+  {
     "text": "स्कूल संपर्क फोन (ड्राइवर शीट हेतु)",
     "valid": true
   },
@@ -71481,6 +71873,10 @@
   },
   {
     "text": "स्थानापन्न शिक्षण की ज़िम्मेदारियाँ प्रबंधित करें",
+    "valid": true
+  },
+  {
+    "text": "स्थानीय नियमों की पुष्टि करें",
     "valid": true
   },
   {
@@ -71992,6 +72388,10 @@
     "valid": true
   },
   {
+    "text": "हमारे स्थानीय नियम चुने हुए कर्मचारियों को कक्षाएँ देखने की अनुमति देते हैं",
+    "valid": true
+  },
+  {
     "text": "हर {days} दिन",
     "valid": true
   },
@@ -72421,6 +72821,10 @@
   },
   {
     "text": "हीटिंग, वेंटिलेशन और वातानुकूलन",
+    "valid": true
+  },
+  {
+    "text": "हॉल",
     "valid": true
   },
   {
@@ -72996,6 +73400,10 @@
     "valid": true
   },
   {
+    "text": "அணுகலை முடிக்கவும்",
+    "valid": true
+  },
+  {
     "text": "அணுகல்",
     "valid": true
   },
@@ -73029,6 +73437,10 @@
   },
   {
     "text": "அணுகல் திரும்பப் பெறப்பட்டது.",
+    "valid": true
+  },
+  {
+    "text": "அணுகல் முடிக்கப்பட்டது.",
     "valid": true
   },
   {
@@ -73420,6 +73832,10 @@
     "valid": true
   },
   {
+    "text": "அனுமதிக்கப்பட்டுள்ளது",
+    "valid": true
+  },
+  {
     "text": "அனுமதித்த நேரத்திற்கு வெளியே.",
     "valid": true
   },
@@ -73797,6 +74213,10 @@
   },
   {
     "text": "அரங்கம், நூலகம் அல்லது உணவகம்",
+    "valid": true
+  },
+  {
+    "text": "அரங்குகள்",
     "valid": true
   },
   {
@@ -76780,6 +77200,10 @@
     "valid": true
   },
   {
+    "text": "இந்த நேரத்திலிருந்து",
+    "valid": true
+  },
+  {
     "text": "இந்த நேரத்தில் அவருக்குப் பாடவேளை இல்லை",
     "valid": true
   },
@@ -76792,11 +77216,19 @@
     "valid": true
   },
   {
+    "text": "இந்த நேரம் வரை",
+    "valid": true
+  },
+  {
     "text": "இந்த நேர்காணலின் முடிவு ஏற்கனவே பதிவு செய்யப்பட்டுவிட்டது. அதைப் பார்க்க புதுப்பிக்கவும்.",
     "valid": true
   },
   {
     "text": "இந்த நேர்காணலுக்கான முடிவைத் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த நொடி முதல் இவரால் இந்தக் கேமராக்களைப் பார்க்க முடியாது. பின்னர் மீண்டும் தேர்ந்தெடுக்கலாம்.",
     "valid": true
   },
   {
@@ -77097,6 +77529,10 @@
   },
   {
     "text": "இந்த வளாக நிகழ்வின் விவரங்களைப் புதுப்பிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்த வளாகத்தின் ஆசிரியர்கள், நிர்வாகிகள், வாயில் பணியாளர்கள். உங்களை நீங்களே தேர்ந்தெடுக்க முடியாது.",
     "valid": true
   },
   {
@@ -78920,7 +79356,15 @@
     "valid": true
   },
   {
+    "text": "இப்போது பார்க்க முடியாது",
+    "valid": true
+  },
+  {
     "text": "இப்போது முடியாது — நிகழ்வு நிரம்பியிருக்கலாம் அல்லது பணப்பையில் இருப்பு போதாமல் இருக்கலாம்",
+    "valid": true
+  },
+  {
+    "text": "இப்போது வகுப்பறைக் கேமராக்களுக்கு நபர்களைத் தேர்ந்தெடுக்கலாம்.",
     "valid": true
   },
   {
@@ -79460,7 +79904,19 @@
     "valid": true
   },
   {
+    "text": "இவரின் பொறுப்பு இப்போது இதை அனுமதிக்கவில்லை, அல்லது இவர் இப்போது பள்ளிப் பேருந்து ஓட்டுகிறார். இதே நிலை தொடர்ந்தால் இந்தத் தேர்வை முடிக்கவும்.",
+    "valid": true
+  },
+  {
+    "text": "இவரின் வேலைக்குத் தேவையான கேமராக்கள், நாட்கள், நேரங்களை மட்டும் தேர்ந்தெடுக்கவும்.",
+    "valid": true
+  },
+  {
     "text": "இவருக்கு ஏற்கனவே பணியாளர் பதிவு உள்ளது.",
+    "valid": true
+  },
+  {
+    "text": "இவர் பார்க்கக்கூடிய கேமரா இங்கே இல்லை.",
     "valid": true
   },
   {
@@ -79825,6 +80281,10 @@
   },
   {
     "text": "உங்கள் நிறுவனம் வழங்குவதைத் தேர்ந்தெடுக்கவும். பெயர்கள் இப்போது பயன்படுத்தும் மொழியில் சேமிக்கப்படும்; பின்னர் அனைத்தையும் மாற்றலாம்.",
+    "valid": true
+  },
+  {
+    "text": "உங்கள் பகுதியின் சட்டம் NexusCampus-க்குத் தெரியாது. முடிவு உங்கள் பள்ளியுடையது; இந்த உறுதியுடன் உங்கள் பெயர் சேமிக்கப்படும்.",
     "valid": true
   },
   {
@@ -80724,6 +81184,14 @@
     "valid": true
   },
   {
+    "text": "உள்ளூர் விதிகளை உறுதிசெய்யவும்",
+    "valid": true
+  },
+  {
+    "text": "உள்ளூர் விதிகள் அனுமதிக்கின்றன என்று உங்கள் பள்ளி உறுதிசெய்யும் வரை யாரும் வகுப்பறையைப் பார்க்க முடியாது.",
+    "valid": true
+  },
+  {
     "text": "உள்ளே",
     "valid": true
   },
@@ -80925,6 +81393,10 @@
   },
   {
     "text": "எ.கா. m02.user.invited",
+    "valid": true
+  },
+  {
+    "text": "எங்கள் உள்ளூர் விதிகள் தேர்ந்தெடுக்கப்பட்ட பணியாளர்கள் வகுப்பறையைப் பார்க்க அனுமதிக்கின்றன",
     "valid": true
   },
   {
@@ -81252,6 +81724,10 @@
     "valid": true
   },
   {
+    "text": "எது சரிபார்க்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "எதுவுமில்லை",
     "valid": true
   },
@@ -81305,6 +81781,10 @@
   },
   {
     "text": "எந்த வழியும்",
+    "valid": true
+  },
+  {
+    "text": "எந்த விதிகள், யாருடன், எப்போது. தனிப்பட்ட மாணவரைப் பற்றி எழுத வேண்டாம்.",
     "valid": true
   },
   {
@@ -82492,6 +82972,10 @@
     "valid": true
   },
   {
+    "text": "ஒருவரைத் தேர்ந்தெடுக்கவும்",
+    "valid": true
+  },
+  {
     "text": "ஒருவர் அழைக்கப்படும்போது",
     "valid": true
   },
@@ -83093,6 +83577,10 @@
   },
   {
     "text": "கடைசி நாள் இன்னும் முடிவாகவில்லை என்றால் காலியாக விடவும்.",
+    "valid": true
+  },
+  {
+    "text": "கடைசி நாள் முடிந்தது",
     "valid": true
   },
   {
@@ -85905,6 +86393,10 @@
   },
   {
     "text": "கேமராக்கள்",
+    "valid": true
+  },
+  {
+    "text": "கேமராக்கள் பயன்பாட்டில் உள்ளன",
     "valid": true
   },
   {
@@ -91612,6 +92104,10 @@
     "valid": true
   },
   {
+    "text": "நடைபாதைகள்",
+    "valid": true
+  },
+  {
     "text": "நடைபெறுகிறது",
     "valid": true
   },
@@ -91709,6 +92205,10 @@
   },
   {
     "text": "நபர் சேர்க்கப்பட்டார், ஆனால் மின்னஞ்சல் அனுப்பப்படவில்லை",
+    "valid": true
+  },
+  {
+    "text": "நபர் தேர்ந்தெடுக்கப்பட்டார்.",
     "valid": true
   },
   {
@@ -93084,6 +93584,10 @@
     "valid": true
   },
   {
+    "text": "நீங்கள் இங்கே பெயரைத் தேர்ந்தெடுக்கும் வரை யாராலும் கேமராவைப் பார்க்க முடியாது. பெற்றோரையும் மாணவர்களையும் ஒருபோதும் தேர்ந்தெடுக்க முடியாது.",
+    "valid": true
+  },
+  {
     "text": "நீங்கள் இணைந்த நேரம்: {time} · நிமிடங்கள்: {minutes, number}",
     "valid": true
   },
@@ -93213,6 +93717,10 @@
   },
   {
     "text": "நுழைவாயில் ஒரு பார்வையில்",
+    "valid": true
+  },
+  {
+    "text": "நுழைவாயில்கள்",
     "valid": true
   },
   {
@@ -94549,6 +95057,10 @@
   },
   {
     "text": "பணியாளர்கள் வெளியிடும்போது",
+    "valid": true
+  },
+  {
+    "text": "பணியாளர்கள், குடும்பங்கள், மாணவர்களுக்கு வகுப்பறைக் கேமராக்கள் பற்றித் தெரிவிக்கப்பட்டது",
     "valid": true
   },
   {
@@ -95968,6 +96480,10 @@
     "valid": true
   },
   {
+    "text": "பள்ளி பெயர் குறிப்பிட்டுத் தேர்ந்தெடுத்த பணியாளர்கள் மட்டுமே பார்க்கலாம். கழிப்பறை, உடை மாற்றும் இடம், நோயாளர் அறை, ஆலோசனை அறை ஆகியவற்றில் கேமராவுக்கு அனுமதி இல்லை. கேள்விகள் இருந்தால் பள்ளி அலுவலகத்தைக் கேளுங்கள்.",
+    "valid": true
+  },
+  {
     "text": "பள்ளி மாற்றத்தை உறுதிசெய்தது. இது வெளியேறுவதற்கான அனுமதிச் சீட்டு அல்ல.",
     "valid": true
   },
@@ -95985,6 +96501,10 @@
   },
   {
     "text": "பள்ளிக்குத் தெரிய வேண்டியதை மட்டும் எழுதவும்.",
+    "valid": true
+  },
+  {
+    "text": "பள்ளிப் பேருந்துகள்",
     "valid": true
   },
   {
@@ -96517,6 +97037,10 @@
   },
   {
     "text": "பார்",
+    "valid": true
+  },
+  {
+    "text": "பார்க்கலாம்",
     "valid": true
   },
   {
@@ -97329,6 +97853,10 @@
   },
   {
     "text": "பூட்டப்பட்டது",
+    "valid": true
+  },
+  {
+    "text": "பூட்டப்பட்டுள்ளது",
     "valid": true
   },
   {
@@ -99756,6 +100284,14 @@
     "valid": true
   },
   {
+    "text": "முடிக்கப்பட்ட தேர்வுகள்",
+    "valid": true
+  },
+  {
+    "text": "முடிக்கப்பட்டது",
+    "valid": true
+  },
+  {
     "text": "முடித்த பணிகளை உள்ளிடவும் (2000 எழுத்துக்கள் வரை)",
     "valid": true
   },
@@ -100340,6 +100876,10 @@
     "valid": true
   },
   {
+    "text": "முதல் நாளிலிருந்து அதிகபட்சம் ஓராண்டு.",
+    "valid": true
+  },
+  {
     "text": "முதல் நாளில் ஒவ்வொரு கணக்கிலும் உள்ள இருப்பை உள்ளிடவும். ஒவ்வொரு நாணயத்துக்கும் ஒருமுறை மட்டுமே; பின்னர் நாட்குறிப்புப் பதிவால் திருத்தவும்.",
     "valid": true
   },
@@ -100765,6 +101305,10 @@
   },
   {
     "text": "முழுத் தேர்ச்சி",
+    "valid": true
+  },
+  {
+    "text": "முழுப் பள்ளிக்கும் பார்வையாளர்களைத் தேர்ந்தெடுப்பவர் மட்டுமே இதை மாற்ற முடியும்.",
     "valid": true
   },
   {
@@ -101212,6 +101756,10 @@
     "valid": true
   },
   {
+    "text": "யாரும் பார்க்க முடியாது",
+    "valid": true
+  },
+  {
     "text": "யார்",
     "valid": true
   },
@@ -101221,6 +101769,10 @@
   },
   {
     "text": "யார் கடந்தார் என்பதை இந்தப் பட்டியல் காட்டாது; இதில் ஒருவரைத் தேடவும் முடியாது.",
+    "valid": true
+  },
+  {
+    "text": "யார் பார்க்கலாம்",
     "valid": true
   },
   {
@@ -101389,6 +101941,30 @@
   },
   {
     "text": "வகுப்பறை அல்லது ஆய்வகம்",
+    "valid": true
+  },
+  {
+    "text": "வகுப்பறைகளைப் பூட்டவும்",
+    "valid": true
+  },
+  {
+    "text": "வகுப்பறைகள்",
+    "valid": true
+  },
+  {
+    "text": "வகுப்பறைகள் பூட்டப்பட்டன.",
+    "valid": true
+  },
+  {
+    "text": "வகுப்பறைக் கேமரா உள்ள ஒவ்வொரு தேர்வும் உடனே முடியும்; அதிலுள்ள மற்ற கேமராக்களுக்கும் சேர்த்து. பின்னர் மீண்டும் அனுமதித்தால் நபர்களை மறுபடியும் தேர்ந்தெடுக்க வேண்டும்.",
+    "valid": true
+  },
+  {
+    "text": "வகுப்பறைக் கேமராக்கள்",
+    "valid": true
+  },
+  {
+    "text": "வகுப்பறைக் கேமராக்கள் ஆசிரியர்களுக்கும் நிர்வாகிகளுக்கும் மட்டுமே; பள்ளிப் பேருந்து ஓட்டுபவருக்கு ஒருபோதும் இல்லை.",
     "valid": true
   },
   {
@@ -103320,6 +103896,10 @@
     "valid": true
   },
   {
+    "text": "வாரத்தின் நாட்கள்",
+    "valid": true
+  },
+  {
     "text": "வாரத்தின் நாள்",
     "valid": true
   },
@@ -104521,6 +105101,10 @@
   },
   {
     "text": "வெளிப்புற வழிகள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "வெளிப்புறப் பகுதிகள்",
     "valid": true
   },
   {
