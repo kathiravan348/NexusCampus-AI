@@ -15,7 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from nexus.agent.tenant_export import ENCRYPTED_COLUMNS
 from nexus.core.tenancy import TENANT_SETTING
 from nexus.core.vault import HttpVault, Vault
-from nexus.demo import accounts, attendance, cover, timetable
+from nexus.demo import accounts, attendance, cover, fees, timetable, transport
 from nexus.demo.calendar import academic_years
 from nexus.demo.institutions import Institution
 from nexus.demo.people import build
@@ -151,10 +151,12 @@ def create(
     community = build(school, years)
     chosen = accounts.choose(school, years, community)
     plan = timetable.slots(school, years, community.teaching)
-    place = accounts.parent_of_two(community)[1].places[-1]
+    child = accounts.parent_of_two(community)[1]
+    place = child.places[-1]
     rolls = attendance.plan(school, years, community, today, place)
     teacher = community.teaching.leaders[years[-1].index, place.level.code, place.section]
     office = StaffLeave(school, years, community.staff, plan, today, teacher)
+    riders = transport.rides(school, community)
     rows = [
         *tables(school, years, community, today),
         *accounts.tables(school, years, community, chosen, today),
@@ -162,6 +164,8 @@ def create(
         *attendance.tables(rolls),
         *office.tables(),
         *cover.tables(school, years, community, plan, office, today),
+        *fees.plan(school, years, community, riders, today, child.home).tables(),
+        *transport.tables(school, years, community, riders, rolls, office, today),
     ]
     engine = create_engine(owner_url)
     counts: dict[str, int] = {}
