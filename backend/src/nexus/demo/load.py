@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 
 from nexus.core.tenancy import TENANT_SETTING
 from nexus.core.vault import HttpVault, Vault
+from nexus.demo import accounts
 from nexus.demo.calendar import academic_years
 from nexus.demo.institutions import Institution
 from nexus.demo.people import build
@@ -136,7 +137,11 @@ def create(
     owner_url = url or settings.migrate_database_url.get_secret_value()
     years = academic_years(today)
     community = build(school, years)
-    rows = tables(school, years, community, today)
+    chosen = accounts.choose(school, years, community)
+    rows = [
+        *tables(school, years, community, today),
+        *accounts.tables(school, years, community, chosen, today),
+    ]
     engine = create_engine(owner_url)
     counts: dict[str, int] = {}
     try:

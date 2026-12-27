@@ -27,3 +27,7 @@ no health report.
 same but stops when it exists. The people are the same each time; the dates move, so today is always in the second term. On a Sunday the
 school is closed. `save` keeps a copy of the whole demo in `backend/.demo-dumps/` (git-ignored) and `restore` brings it back; both ask first
 (`--yes` skips the question). A copy opens only with the key store that made it. Reset and restore need the database owner of the dev stack.
+
+**Accounts** (NEX-889): `create` and `reset` also put six people of each institution into the Keycloak realm `nexus-demo` (principal, office,
+accountant, class teacher, parent, learner) and list their sign-in names. The password is `NEXUS_DEMO_USER_PASSWORD` in `backend/.env`.
+`nexus-demo accounts` does only that; run it after the Keycloak container was made anew. The other user records have no way to sign in.

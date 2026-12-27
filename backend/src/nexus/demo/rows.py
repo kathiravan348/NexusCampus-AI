@@ -164,7 +164,9 @@ def _learner_rows(school: Institution, community: Community, today: date) -> dic
         person = learner_person(learner)
         minor = add_years(learner.born, 18) > today
         preferred = learner.name.tamil if _is_tamil(learner.shown) else learner.name.latin
-        out["people"].append(_person(school, person, learner.shown, learner.born, minor, preferred=preferred))
+        out["people"].append(
+            _person(school, person, learner.shown, learner.born, minor, preferred=preferred, email=learner.email)
+        )
         out["role_profiles"].append(
             _profile(school, learner_profile(learner), person, "learner", learner.joined_on, learner.left_on)
         )
@@ -216,12 +218,10 @@ def _structure_rows(school: Institution, years: tuple[AcademicYear, ...], staff:
         }
         for level in school.levels
     ]
-    teachers = [member.id for member in staff if member.job.teaching and member.job.department != "Leadership"]
     groups: list[Row] = []
     for year in years:
         for level in school.levels:
             for section in level.sections:
-                nth = len(groups) % (len(groups_per_year(school)))
                 groups.append(
                     {
                         "id": group_id(school, year, level.code, section),
@@ -234,14 +234,17 @@ def _structure_rows(school: Institution, years: tuple[AcademicYear, ...], staff:
                         "code": f"{level.code}-{section}",
                         "name": f"{level.name} {section}",
                         "capacity": level.size + 4,
-                        "homeroom_staff_profile_id": teachers[(nth + year.index) % len(teachers)],
+                        "homeroom_staff_profile_id": class_teacher(school, year, staff, level.code, section),
                     }
                 )
     return [("programs", programs), ("year_levels", levels), ("class_groups", groups)]
 
 
-def groups_per_year(school: Institution) -> list[tuple[str, str]]:
-    return [(level.code, section) for level in school.levels for section in level.sections]
+def class_teacher(school: Institution, year: AcademicYear, staff: list[Staff], level: str, section: str) -> str:
+    """Another teacher leads the class each year."""
+    teachers = [member.id for member in staff if member.job.teaching and member.job.department != "Leadership"]
+    classes = [(one.code, letter) for one in school.levels for letter in one.sections]
+    return teachers[(classes.index((level, section)) + year.index) % len(teachers)]
 
 
 def _enrolment_rows(school: Institution, years: tuple[AcademicYear, ...], community: Community) -> list[Row]:

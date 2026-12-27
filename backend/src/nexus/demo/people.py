@@ -58,6 +58,7 @@ class Learner:
     home: Home
     joined_on: date
     places: list[Place]
+    email: str | None = None
     status: str = "enrolled"
     left_on: date | None = None
 
