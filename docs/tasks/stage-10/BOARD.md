@@ -6,7 +6,7 @@
 
 **Step:** in build since 2026-12-26 (D340). List and order approved by the Owner on 2026-12-24 (D310).
 **Goal:** each person opens the product and sees what needs doing, and the people chosen by the admin can view cameras safely.
-**Builder:** Claude, one task at a time (D340); both full checks on `main` once per 5 to 10 tasks (last: 2026-12-27 after NEX-867: frontend green; backend green but for one test of the night hours, fixed and green alone, see NEX-885) · **Tasks:** 26 (NEX-851–873, 883–885), checked again when the stage opens
+**Builder:** Claude, one task at a time (D340); both full checks on `main` once per 5 to 10 tasks (last: 2026-12-27 after NEX-870: both green) · **Tasks:** 26 (NEX-851–873, 883–885), checked again when the stage opens
 
 ## How this stage works
 - Dashboards come first; cameras do not depend on them and can move earlier if the Owner wants.
