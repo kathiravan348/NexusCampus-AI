@@ -13,6 +13,7 @@ from sqlalchemy.exc import OperationalError
 
 from nexus.core.timing import utf8_console
 from nexus.demo import accounts, sign_in
+from nexus.demo.academy import ACADEMY
 from nexus.demo.arts import ARTS
 from nexus.demo.calendar import SUNDAY, academic_years, india_today
 from nexus.demo.cbse import CBSE
@@ -30,7 +31,9 @@ from nexus.devtools.demo_keys import DemoKeysError
 from nexus.devtools.demo_stack import DemoRefused, use_demo
 from nexus.settings import Settings
 
-INSTITUTIONS = {one.key: one for one in (MATRIC, CBSE, WINGS, NURSERY, ENGINEERING, ARTS, POLYTECHNIC, NURSING)}
+INSTITUTIONS = {
+    one.key: one for one in (MATRIC, CBSE, WINGS, NURSERY, ENGINEERING, ARTS, POLYTECHNIC, NURSING, ACADEMY)
+}
 
 
 def _exists(settings: Settings, school: Institution) -> bool:

@@ -37,6 +37,8 @@ class Degree:
     #: Section → what its name adds, e.g. the shift.
     notes: Mapping[str, str] = field(default_factory=dict)
     week: str = "college"
+    #: Hours a week of a subject.
+    hours: int = THEORY
 
     @property
     def teachers(self) -> str:
@@ -57,10 +59,10 @@ def _bells(times: str, name: str) -> tuple[Bell, ...]:
     return tuple(found)
 
 
-def week(name: str, times: str, days: int = 5) -> Week:
-    bells = _bells(times, "Hour")
+def week(title: str, times: str, days: int = 5, name: str = "Hour") -> Week:
+    bells = _bells(times, name)
     hours = [nth for nth, bell in enumerate(bells) if not bell.is_break]
-    return Week(name, bells, tuple(tuple((day, hour) for hour in hours) for day in range(1, days + 1)))
+    return Week(title, bells, tuple(tuple((day, hour) for hour in hours) for day in range(1, days + 1)))
 
 
 WEEKS = {
@@ -85,13 +87,15 @@ WEEKS = {
 class Courses:
     """All levels, subjects and homework of a list of degrees."""
 
-    def __init__(self, degrees: Sequence[Degree], sport: str = "PET", *, mentor: bool = True) -> None:
-        self.degrees, self.mentor, self.sport = degrees, mentor, sport
-        self.subjects: dict[str, Subject] = {
-            "MENTOR": Subject("Mentor hour", "activity"),
-            "READ": Subject("Library hour", "activity"),
-            "PED": Subject("Sports and yoga", "activity"),
-        }
+    def __init__(
+        self, degrees: Sequence[Degree], sport: str = "PET", *, own: Mapping[str, tuple[str, int]] | None = None
+    ) -> None:
+        """`own`: code → name and hours a week of what the class teacher holds instead of library and mentor hour."""
+        self.degrees, self.sport = degrees, sport
+        self.held = own or {"READ": ("Library hour", 1), "MENTOR": ("Mentor hour", 1)}
+        self.subjects: dict[str, Subject] = {code: Subject(name, "activity") for code, (name, _) in self.held.items()}
+        if sport:
+            self.subjects["PED"] = Subject("Sports and yoga", "activity")
         self.codes: dict[tuple[str, str], str] = {}
         self.expert_of: dict[str, str] = {}
         #: Job and department → hours a week.
@@ -114,7 +118,7 @@ class Courses:
             text, _, rooms = text.strip().partition("!")
             text, _, expert = text.partition("@")
             project, elective = text.endswith("*"), text.endswith("?")
-            hours = LAB if rooms else PROJECT if project else THEORY
+            hours = LAB if rooms else PROJECT if project else one.hours
             kind = "lab" if rooms else "project" if project else "core"
             expert = expert.strip() or one.expert
             code = self._subject(text.strip(" *?"), expert, year, "elective" if elective else kind)
@@ -122,29 +126,31 @@ class Courses:
                 Lesson(code, hours, "expert", expert, job=one.teachers, rooms=tuple(filter(None, rooms.split(","))))
             )
             self.hours[one.teachers, expert] += hours * one.sections
-        extra = [Lesson("READ", 1, "leader", rooms=("LIB",))]
-        extra += [Lesson("MENTOR", 1, "leader")] if self.mentor else []
+        extra = [
+            Lesson(code, hours, "leader", rooms=("LIB",) if code == "READ" else ())
+            for code, (_, hours) in self.held.items()
+        ]
         extra += (
             [Lesson("PED", 1, "expert", job=self.sport, rooms=("GR1", "GR2", "IND"))]
             if self.sport and one.teachers == FACULTY
             else []
         )
-        self.hours[one.teachers, one.expert] += (1 + self.mentor) * one.sections
+        self.hours[one.teachers, one.expert] += sum(hours for _, hours in self.held.values()) * one.sections
         return (*made, *extra)
 
     def _level(self, one: Degree, year: int) -> Level:
         sections = tuple("ABCDEFGHIJKLMNOP"[: one.sections])
-        return Level(one.code, f"{one.code}{year}", f"{one.short}, year {year}", year, sections, one.size,
-                     one.age + year - 1, one.teachers, {"": self._lessons(one, year)}, track=one.code, week=one.week,
-                     notes=one.notes)  # fmt: skip
+        name = f"{one.short}, year {year}" if len(one.years) > 1 else one.short
+        return Level(one.code, f"{one.code}{year}", name, year, sections, one.size, one.age + year - 1, one.teachers,
+                     {"": self._lessons(one, year)}, track=one.code, week=one.week, notes=one.notes)  # fmt: skip
 
-    def faculty(self, load: float = LOAD, job: str = FACULTY) -> dict[str, int]:
-        """How many teachers each department needs: one for each class of its own to lead, and for all hours."""
+    def faculty(self, load: float = LOAD, job: str = FACULTY, *, leads: bool = True) -> dict[str, int]:
+        """How many teachers each department needs: for all hours and, if `leads`, one for each class of its own."""
         led = Counter[tuple[str, str]]()
         for one in self.degrees:
             led[one.teachers, one.expert] += one.sections * len(one.years)
         return {
-            expert: max(2, led[of, expert] + 1, ceil(hours / load))
+            expert: max(2, led[of, expert] + 1 if leads else 0, ceil(hours / load))
             for (of, expert), hours in self.hours.items()
             if of == job
         }

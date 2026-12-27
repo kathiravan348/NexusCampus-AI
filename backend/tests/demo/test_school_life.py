@@ -10,6 +10,7 @@ import pytest
 from nexus.core.schemas import Contract
 from nexus.demo import fees, transport
 from nexus.demo.accounts import parent_of_two
+from nexus.demo.attendance import Rolls
 from nexus.demo.calendar import academic_years
 from nexus.demo.chart import BANK, GIFTS
 from nexus.demo.kit import Kit
@@ -47,7 +48,7 @@ class Case:
         focus = (*elder.home.children, self.people.learners[-1])
         self.kit = Kit(MATRIC, self.years, self.people, today, focus)
         money = fees.plan(MATRIC, self.years, self.people, transport.rides(MATRIC, self.people), today, elder.home)
-        self.life = SchoolLife(self.kit, money)
+        self.life = SchoolLife(self.kit, money, Rolls())
         self.rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for table, content in self.life.tables():
             assert table not in self.rows and content, table

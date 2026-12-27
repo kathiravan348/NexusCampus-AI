@@ -104,6 +104,7 @@ Each is told with the same generators: what is not named here is as in the Matri
 | **Porunai Nila Arts and Science College** (`arts`) | 75 classes of 40 = 3,000 in two shifts: 8:30 to 13:00 and 13:30 to 17:55, six days · shift II has its own teachers · 162 teachers, 54 others · 10 firms · 5 buses |
 | **Thenpennai Chudar Polytechnic College** (`polytechnic`) | Six diplomas over three years, 21 classes of 40 = 840 · seven workshops and laboratories · 61 teachers, 30 others · 8 firms, apprenticeship in year 3 · small hostel · 3 buses |
 | **Servarayan Nila College of Nursing and Allied Health Sciences** (`nursing`) | B.Sc. Nursing, Physiotherapy, Laboratory, Radiology: 18 classes = 652 · 49 teachers, 45 others · postings in hospitals, no patient named · hostel for half of them · 4 buses |
+| **Kalangarai Ilakku Academy** (`academy`) | NEET, JEE, TNPSC: 50 batches of 40 = 2,000, day and evening · six mock series with ranks and percentiles, 4 marks right, 1 off for wrong; TNPSC 1.5 and none · doubts, weak topics, monthly reports to parents · 94 teachers, 36 others · INR 12,000 to 115,000 a year · off: buses, canteen, cards, shop, sports, trips, aid — **placeholders** |
 
 **Accounts:** principal, office, accountant, class teacher, a parent of two learners, a Class 12 learner.
 

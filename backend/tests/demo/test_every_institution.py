@@ -28,6 +28,7 @@ class Case:
         self.school, self.years = school, academic_years(TODAY)
         tables, _, self.house = plan_rows(school, TODAY)
         self.rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        self.blocks = tables
         for table, content in tables:
             self.rows[table] += content
 
@@ -50,6 +51,12 @@ def test_ids_are_unique(case: Case) -> None:
         ids = [row["id"] for row in content if "id" in row]
         # A stop has its number inside its route.
         assert len(ids) == len(set(ids)) or table == "transport_route_stops", table
+
+
+def test_all_rows_of_a_block_have_the_same_columns(case: Case) -> None:
+    """The loader takes the columns from the first row; others would be lost without a word."""
+    for table, content in case.blocks:
+        assert len({frozenset(row) for row in content}) <= 1, table
 
 
 def test_nobody_and_no_room_is_needed_twice(case: Case) -> None:
@@ -132,6 +139,9 @@ def test_the_database_rules_hold(case: Case) -> None:
             if len(values) != len(set(values)):
                 wrong.add(f"{name}: twice {columns}")
         for column in table.columns:
+            given = column.name in have or column.server_default is not None or column.identity is not None
+            if not given and not column.nullable:
+                wrong.add(f"{name}: {column.name} is not given")
             if column.name in have and not column.nullable and any(row[column.name] is None for row in content):
                 wrong.add(f"{name}: {column.name} is missing")
         for link in table.foreign_keys:

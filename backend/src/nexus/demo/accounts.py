@@ -63,7 +63,8 @@ def choose(school: Institution, years: tuple[AcademicYear, ...], community: Comm
     label = f"Class teacher of {place.level.name} {place.section}"
     add(label, teacher.adult.id, teacher.adult, f"teacher@{school.domain}")
     add("Parent of two learners", parent.id, parent, f"parent.{school.key}@family.test")
-    shown = school.college.shown if school.college else ""
+    special = school.college or school.prep
+    shown = special.shown if special else ""
     last = next((one for one in school.levels if one.code == shown), school.levels[-1])
     if last.age >= LEARNERS_WITH_ACCOUNT_FROM:
         here = [x for x in community.learners if x.status == "enrolled" and x.places[-1].level is last]
