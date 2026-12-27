@@ -56,7 +56,12 @@ describe("HealthCentrePage (M61)", () => {
     const oliverName = learnerName(oliverLearner.id);
     expect(await within(visitList).findByRole("heading", { name: oliverName }, T)).toBeVisible();
     expect(within(visitList).getByText("Sent home")).toBeVisible();
-    expect(within(visitList).getByRole("heading", { name: "Staff member" })).toBeVisible();
+    const colleague = mockDb.clinicVisits.find(
+      (v) => v.tenantId === visit.tenantId && v.patientKind === "staff",
+    )!;
+    const profile = mockDb.roleProfiles.find((row) => row.id === colleague.patientRefId)!;
+    const name = mockDb.people.find((row) => row.id === profile.personId)!.legalName;
+    expect(await within(visitList).findByRole("heading", { name }, T)).toBeVisible();
     expect(within(visitList).queryByText(visit.assessment!)).not.toBeInTheDocument();
     fireEvent.click(within(visitList).getByRole("button", { name: "Show assessment" }));
     expect(await within(visitList).findByText(visit.assessment!, {}, T)).toBeVisible();

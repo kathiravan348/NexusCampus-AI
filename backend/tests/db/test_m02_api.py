@@ -163,6 +163,28 @@ def test_sessions_revoke_and_teacher_limits(client: TestClient, kc: FakeKeycloak
     assert revoked.status_code == 200 and revoked.json()["revokedAt"] is not None
 
 
+def test_staff_read_names_of_colleagues_and_families_do_not(
+    client: TestClient, kc: FakeKeycloak, test_db: DbUrls
+) -> None:
+    with create_engine(test_db.owner_url).connect() as db:
+        query = "SELECT id, kind FROM role_profiles WHERE tenant_id = (SELECT tenant_id FROM users WHERE id = :u)"
+        rows = db.execute(text(query), {"u": "usr-ls-arjun"}).all()
+        other = db.execute(
+            text("SELECT id FROM role_profiles WHERE kind = 'staff' AND id <> ALL(:own)"),
+            {"own": [row.id for row in rows]},
+        ).scalars().first()  # fmt: skip
+    staff = [row.id for row in rows if row.kind == "staff"]
+    ids = [*staff, *(row.id for row in rows if row.kind == "learner"), other]
+    path = f"/api/v1/staff-names?pageSize=100&ids={','.join(ids[:100])}"
+    sign_in(client, kc, **ARJUN)
+    answer = client.get(path).json()["items"]
+    assert {row["staffProfileId"] for row in answer} == set(staff)
+    assert all(row.keys() == {"staffProfileId", "name"} for row in answer)
+    assert client.get("/api/v1/staff-names").status_code == 400
+    sign_in(client, kc, **SUNITA)
+    assert client.get(path).json()["items"] == []
+
+
 def test_minor_details_are_masked_except_for_family_and_restricted_access(client: TestClient, kc: FakeKeycloak) -> None:
     sign_in(client, kc, **SUNITA)  # guardian of Rohan and Ishaan
     people = {p["id"]: p for p in client.get("/api/v1/people").json()["items"]}

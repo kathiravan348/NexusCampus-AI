@@ -9,6 +9,7 @@ import {
   RoleSchema,
   SessionSchema,
   SsoProviderSchema,
+  StaffNameSchema,
   UserSchema,
   pageSchema,
   type Person,
@@ -17,7 +18,14 @@ import { z } from "zod";
 import { READ_RESTRICTED, familyOf, maskPerson, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { familyPeopleAt, peopleAt } from "./peopleReach";
-import { narrowPeople, narrowUsers, personFilter, userFilter, readablePeople } from "./lists";
+import {
+  narrowPeople,
+  narrowUsers,
+  personFilter,
+  userFilter,
+  readablePeople,
+  staffNameFilter,
+} from "./lists";
 import { found, get, list, ok, param, searched } from "./route";
 import { readBody, writeRoute } from "./write";
 import { hasStaffProfile, holdsStaffRole } from "./m02Store";
@@ -88,6 +96,18 @@ export const m02Handlers = [
     const wanted = await readBody(ctx.request, UserSearchSchema);
     const rows = narrowUsers(ctx.viewer, readableUsers(ctx.viewer), wanted);
     return searched(ctx, rows, wanted, (row) => row, pageSchema(UserSchema));
+  }),
+
+  /** Names of staff by profile, for their colleagues; nobody else gets a row (D362). */
+  get("/staff-names", { module: M }, (ctx) => {
+    const { tenantId, personId, permissions } = ctx.viewer;
+    const staff = ofTenant(mockDb.roleProfiles, tenantId).filter((row) => row.kind === "staff");
+    const isStaff = staff.some((row) => row.personId === personId && row.status === "active");
+    const ids = new Set(staffNameFilter(ctx.url).ids);
+    const rows = isStaff || permissions.has(USER_READ) ? staff.filter((r) => ids.has(r.id)) : [];
+    const people = new Map(ofTenant(mockDb.people, tenantId).map((row) => [row.id, row.legalName]));
+    const names = rows.map((r) => ({ staffProfileId: r.id, name: found(people.get(r.personId)) }));
+    return list(ctx, names, pageSchema(StaffNameSchema));
   }),
 
   /** Accounts with a role that staff hold and no staff profile (NEX-786). */

@@ -53,7 +53,9 @@ describe("WalletPage (M56)", () => {
     const sofiaCard = within(walletList).getByRole("button", { name: sofiaName }).closest("li")!;
     expect(sofiaCard).toHaveTextContent("$15.00");
     expect(sofiaCard).toHaveTextContent("Low balance");
-    expect(within(walletList).getByRole("button", { name: "Staff member" })).toBeVisible();
+    expect(
+      await within(walletList).findByRole("button", { name: "Robert Hayes" }, T),
+    ).toBeVisible();
 
     // Choosing Jordan's wallet loads ledger newest first with signed amounts and spending limit.
     expect(screen.queryByRole("list", { name: "Ledger" })).not.toBeInTheDocument();

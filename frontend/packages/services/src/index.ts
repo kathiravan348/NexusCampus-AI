@@ -100,6 +100,7 @@ export * from "./modules/m12";
 export * from "./modules/m12-public";
 export * from "./modules/m13";
 export * from "./modules/find";
+export * from "./modules/staffNames";
 export * from "./modules/m14";
 export * from "./modules/m15";
 export * from "./modules/m16";

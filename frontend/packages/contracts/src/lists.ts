@@ -89,3 +89,12 @@ export const HouseholdSearchSchema = z.strictObject({
   search: SearchTextSchema,
 });
 export type HouseholdSearch = z.input<typeof HouseholdSearchSchema>;
+
+export const StaffNameFilterSchema = z.strictObject({ ids: IdsSchema });
+
+/** `GET /staff-names?ids=`: what staff may know of a colleague whose profile stands on a record (D362). */
+export const StaffNameSchema = z.strictObject({
+  staffProfileId: IdSchema,
+  name: z.string().min(1),
+});
+export type StaffName = z.infer<typeof StaffNameSchema>;

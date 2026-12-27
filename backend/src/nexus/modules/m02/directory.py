@@ -15,12 +15,15 @@ from nexus.modules.m02.lists import (
     READ,
     PersonFilter,
     PersonSearchIn,
+    StaffNameFilter,
     UserFilter,
     UserSearchIn,
+    colleague_names,
     narrowed,
     narrowed_users,
     person_filter,
     readable_people,
+    staff_name_filter,
     user_filter,
 )
 from nexus.modules.m02.models import Person, User
@@ -32,6 +35,7 @@ from nexus.modules.m02.schemas import (
     RoleOut,
     ScopeOut,
     SessionOut,
+    StaffNameOut,
     UserOut,
 )
 from nexus.modules.m02.service import (
@@ -48,6 +52,7 @@ from nexus.modules.m02.service import (
 router = APIRouter(prefix="/api/v1", tags=["m02 users & access"])
 Paging = Annotated[PageQuery, Depends(page_query)]
 Anyone = Annotated[Authorized, Depends(require(None, "M02", any_of=("m02.user.read",)), scope="function")]
+Colleague = Annotated[Authorized, Depends(require(None, "M02", people_only=True), scope="function")]
 UserReader = Annotated[Authorized, Depends(require("m02.user.read", "M02"), scope="function")]
 UserManager = Annotated[Authorized, Depends(require("m02.user.invite", "M02"), scope="function")]
 RoleManager = Annotated[Authorized, Depends(require("m02.role.manage", "M02"), scope="function")]
@@ -122,6 +127,15 @@ async def _users(auth: Authorized, wanted: UserFilter, page: PageQuery) -> Page[
     query = query.where(User.person_id.in_(people_at(auth, READ, family)))
     rows, total = await _rows(auth.ctx.db, narrowed_users(query, wanted), page)
     return Page.of([UserOut.model_validate(r) for r in rows], total, page)
+
+
+@router.get("/staff-names", response_model=Page[StaffNameOut])
+async def staff_names(
+    auth: Colleague, page: Paging, wanted: Annotated[StaffNameFilter, Depends(staff_name_filter)]
+) -> Page[StaffNameOut]:
+    """Names of up to 100 staff by staff profile, for their colleagues (NEX-916)."""
+    rows, total = await _rows(auth.ctx.db, colleague_names(auth, wanted), page)
+    return Page.of([StaffNameOut.model_validate(r) for r in rows], total, page)
 
 
 @router.get("/users/without-staff-profile", response_model=Page[UserOut])

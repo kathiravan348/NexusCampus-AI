@@ -4480,10 +4480,6 @@
     "valid": true
   },
   {
-    "text": "Attendance rate",
-    "valid": true
-  },
-  {
     "text": "Attendance reader",
     "valid": true
   },
@@ -4509,6 +4505,10 @@
   },
   {
     "text": "Attendance taker",
+    "valid": true
+  },
+  {
+    "text": "Attendance, last 10 class days",
     "valid": true
   },
   {
@@ -47040,10 +47040,6 @@
     "valid": true
   },
   {
-    "text": "उपस्थिति दर",
-    "valid": true
-  },
-  {
     "text": "उपस्थिति दर्ज करने वाला",
     "valid": true
   },
@@ -47097,6 +47093,10 @@
   },
   {
     "text": "उपस्थिति स्थिति",
+    "valid": true
+  },
+  {
+    "text": "उपस्थिति, कक्षाओं के पिछले 10 दिन",
     "valid": true
   },
   {
@@ -103780,7 +103780,7 @@
     "valid": true
   },
   {
-    "text": "வருகை விகிதம்",
+    "text": "வருகை, கடந்த 10 வகுப்பு நாட்கள்",
     "valid": true
   },
   {
