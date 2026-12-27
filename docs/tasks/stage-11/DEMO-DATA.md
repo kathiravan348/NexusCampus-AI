@@ -40,11 +40,18 @@ Every institution: learners, guardians, staff, timetable, attendance, leave, fee
 ## Rules for the data
 - **Same every time:** a fixed seed number gives the same people and results on each run.
 - **Dates move with today:** a reset sets the year to start on the first of the month six months earlier, so today is mid-term,
-  and no holiday falls within seven days of it. The year before it is generated in the same way. Schools work Monday to Saturday. On a Sunday the demo is closed, as in life.
-- **History (Owner, 2026-12-27):** at least the last 12 months in every institution: the second half of last year with its results
-  and promotion, and this year up to today. Attendance is one mark a day in the first version.
+  and no holiday falls within seven days of it. The two years before it are generated in the same way. Schools work Monday to Saturday. On a Sunday the demo is closed, as in life.
+- **History (Owner, 2026-12-27):** at least the last 24 months in every institution. They touch three academic years, so there are two
+  finished year-ends with results, promotion and leavers, and this year up to today. Attendance is one mark a day in the first version.
+- **Leavers and alumni:** the learners who left at the two year-ends stay as former learners with their marks, fees and certificates, on top
+  of the active numbers above. Five older batches are alumni records only (name, batch, course, work), so M70 is not thin: events,
+  donations and campaigns across the 24 months.
+- **Placements (M67) and internships (M68):** in the colleges and the university two seasons, the first finished and the second in
+  progress: recruiters, drives, applications, interviews, offers, refusals and learners not yet placed. Recruiters are invented companies.
+- **Things that need more than a year:** library loans and renewals, staff who join and leave, yearly appraisals, asset wear, statutory
+  returns, accreditation evidence, scholarship renewals, fee dues carried forward, and comparisons with last year.
 - **All modules that fit:** `MODULES.md` says which types a module serves; a nursery has no placements. Each such module has records
-  across the 12 months. Modules that need an outside service or device (live classes, gateways, sensors, cameras) show their lists,
+  across the 24 months. Modules that need an outside service or device (live classes, gateways, sensors, cameras) show their lists,
   settings and history, not a live connection.
 - **Not perfect on purpose:** about 12% of invoices late, 6% of learners below 75% attendance, teachers on leave without
   cover, a late bus, leave requests waiting, a few missing papers.
@@ -67,7 +74,7 @@ Every institution: learners, guardians, staff, timetable, attendance, leave, fee
 | Fees | Three terms, INR 20,000 to 45,000 a year by class, bus fee apart — **placeholder amounts** |
 | Buses | 6 buses, about 270 learners |
 | Support staff (30) | Office 6, accounts 3, labs and library 4, transport 12, housekeeping and security 5 |
-| Rough size, 12 months | 350,000 attendance marks, 4,800 invoices |
+| Rough size, 24 months | 700,000 attendance marks, 9,600 invoices, about 400 leavers |
 
 **Accounts:** principal, office, accountant, class teacher, a parent of two learners, a Class 12 learner.
 

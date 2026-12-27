@@ -12,7 +12,7 @@
 - The demo has its own database, `nexus_demo` (D356). Development, tests and the five small demo institutions do not change.
 - Screens are the point, data is the means: each family of institutions ends with a review by the Owner. Its findings become tasks here.
 - Matric is built in full first. Engineering and the academy are the full examples of their families; the rest are variations.
-- Every module that fits an institution's type holds at least 12 months of data (Owner, 2026-12-27); see `DEMO-DATA.md`.
+- Every module that fits an institution's type holds at least 24 months of data (Owner, 2026-12-27); see `DEMO-DATA.md`.
 - No real person, institution, logo or phone number. No message, payment or call to an outside service leaves the PC.
 - Search, filters and paging change released contracts of M02 and M13; approval of this board is the Owner's OK for that.
 
@@ -53,7 +53,7 @@
 | NEX-897 | Matric 4: exams, marks, report cards, homework and notices | draft | — | 895 |
 | NEX-910 | Matric 5: staff year: HR, payroll, staff attendance, appraisal, accounts, stock, purchasing, repairs | draft | — | 896 |
 | NEX-911 | Matric 6: campus year: library, canteen, store, gate, health, wellbeing, events, sports, trips, drills — **SP** | draft | — | 895 |
-| NEX-912 | Matric 7: all other modules that fit, last year's results and promotion, and a check that no module is empty | draft | — | 897, 910, 911 |
+| NEX-912 | Matric 7: all other modules that fit, two year-ends with results and promotion, leavers and alumni, and a check that no module is empty | draft | — | 897, 910, 911 |
 | NEX-898 | **Owner review of the Matric screens**; findings become UI tasks | draft | — | 891–897, 910–912 |
 | NEX-899 | CBSE school | draft | — | 898 |
 | NEX-900 | Multi-wing school | draft | — | 899 |
@@ -63,7 +63,7 @@
 
 | ID | Title | Status | Owner | Depends on |
 |---|---|---|---|---|
-| NEX-902 | Engineering college, with **Owner review** | draft | — | 898 |
+| NEX-902 | Engineering college, with two placement seasons, internships, alumni and **Owner review** | draft | — | 898 |
 | NEX-903 | Arts & science college | draft | — | 902 |
 | NEX-904 | Polytechnic | draft | — | 902 |
 | NEX-905 | Nursing & allied health college | draft | — | 902 |
@@ -78,6 +78,6 @@
 | NEX-909 | Harden and release checks — **SP** | draft | — | 908 |
 
 ## Risks
-- **Volume on one PC:** a full year is about 7 million attendance marks at one mark a day; the database container has 512 MB of memory. NEX-888 measures it with Matric and NEX-907 with the university before any limit is raised.
+- **Volume on one PC:** two years are about 14 million attendance marks at one mark a day; the database container has 512 MB of memory. NEX-888 measures it with Matric and NEX-907 with the university before any limit is raised.
 - **Work behind the screens:** NEX-890 to 893 touch many released modules. They land before the big institutions, in small merges.
 - **Local rules:** fees, boards and exam rules here are drafts until the Owner has checked them.
