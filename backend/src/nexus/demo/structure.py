@@ -3,7 +3,7 @@
 from typing import Any
 
 from nexus.demo.calendar import AcademicYear
-from nexus.demo.institutions import Institution
+from nexus.demo.institutions import Institution, Job
 from nexus.demo.teaching import Taught, Teaching
 
 Row = dict[str, Any]
@@ -25,6 +25,16 @@ def program_id(school: Institution, code: str) -> str:
 
 def subject_id(school: Institution, code: str) -> str:
     return f"sub-{school.short}-{code}".lower()
+
+
+#: The product takes at most 500 people on one post.
+MOST_ON_A_POST = 499
+
+
+def position_id(school: Institution, job: Job, expert: str = "") -> str:
+    """The post of somebody. A job with very many people has one for each department."""
+    many = f"-{expert or next(iter(job.experts))}" if job.count > MOST_ON_A_POST else ""
+    return f"pos-{school.short}-{job.code}{many}".lower()
 
 
 def offering_id(school: Institution, year: AcademicYear, one: Taught) -> str:

@@ -76,14 +76,14 @@
 | NEX-904 | Polytechnic | done | Claude | 902 |
 | NEX-905 | Nursing & allied health college | done | Claude | 902 |
 | NEX-906 | NEET / JEE / TNPSC academy, with **Owner review** | done | Claude | 898 |
-| NEX-907 | University: the full-size test | draft | — | 903 |
+| NEX-907 | University: the full-size test | done | Claude | 903 |
 
 ## Finish
 
 | ID | Title | Status | Owner | Depends on |
 |---|---|---|---|---|
 | NEX-913 | Self-hosted install: the key policy lacks `transit/hmac`, which anonymous surveys (M44) and credentials (M45) call (found in NEX-887) — **SP** | draft, waits for the Owner's OK | — | — |
-| NEX-908 | Speed (the attendance figure of the dashboard counts every mark since the start: 2 s with 875,000 marks; with 3.2 million the figures of the dashboard take 10 s) and clarity of the main screens in all ten, phone and desktop, English and Tamil | draft | — | 899–907 |
+| NEX-908 | Speed (the attendance figure of the dashboard counts every mark since the start: 2 s with 875,000 marks; with 3.2 million the figures of the dashboard take 10 s, at the university 24 s), the empty timetable of a student at the university (`m16/WeekTab.tsx` reads the subjects of all classes, and the list ends at 2,000 of 8,760) and clarity of the main screens in all ten, phone and desktop, English and Tamil | draft | — | 899–907 |
 | NEX-909 | Harden and release checks — **SP** | draft | — | 908 |
 
 ## Risks

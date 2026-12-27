@@ -105,6 +105,7 @@ Each is told with the same generators: what is not named here is as in the Matri
 | **Thenpennai Chudar Polytechnic College** (`polytechnic`) | Six diplomas over three years, 21 classes of 40 = 840 · seven workshops and laboratories · 61 teachers, 30 others · 8 firms, apprenticeship in year 3 · small hostel · 3 buses |
 | **Servarayan Nila College of Nursing and Allied Health Sciences** (`nursing`) | B.Sc. Nursing, Physiotherapy, Laboratory, Radiology: 18 classes = 652 · 49 teachers, 45 others · postings in hospitals, no patient named · hostel for half of them · 4 buses |
 | **Kalangarai Ilakku Academy** (`academy`) | NEET, JEE, TNPSC: 50 batches of 40 = 2,000, day and evening · six mock series with ranks and percentiles, 4 marks right, 1 off for wrong; TNPSC 1.5 and none · doubts, weak topics, monthly reports to parents · 94 teachers, 36 others · INR 12,000 to 115,000 a year · off: buses, canteen, cards, shop, sports, trips, aid — **placeholders** |
+| **Palar Thendral University** (`university`) | Four faculties, 30 courses, 304 classes = 11,992 · 710 teachers, 387 others · exams, credits and placements as in the engineering college · 41 research projects with grants, papers and ethics approvals · hostel with ten blocks for a third of the students · 14 buses — **placeholders** |
 
 **Accounts:** principal, office, accountant, class teacher, a parent of two learners, a Class 12 learner.
 

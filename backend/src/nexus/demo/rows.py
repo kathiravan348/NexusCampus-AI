@@ -79,23 +79,26 @@ def _staff_rows(
     last4 = random.Random(f"{school.key}:bank")  # noqa: S311
     people, profiles, positions, jobs = [], [], [], []
     for job in school.jobs:
-        # A post of somebody on notice is still filled.
-        free = sum(one.job == job.code and one.nth is None for one in school.staff_plan.vacancies)
-        positions.append(
-            {
-                "id": f"pos-{school.short}-{job.code}".lower(),
-                "tenant_id": school.tenant_id,
-                "institution_id": school.institution_id,
-                "campus_id": school.campus_id,
-                "code": job.code,
-                "title": job.title,
-                "department": job.department,
-                "employment_type": "permanent",
-                "headcount": job.count + free,
-                "filled_count": job.count,
-                "status": "open" if free else "closed",
-            }
-        )
+        parts = job.experts.items() if job.count > structure.MOST_ON_A_POST else [("", job.count)]
+        for nth, (expert, count) in enumerate(parts):
+            # A post of somebody on notice is still filled; a free one without a department belongs to the first.
+            free = sum(one.job == job.code and one.nth is None and (one.expert == expert or not expert
+                       or (not one.expert and nth == 0)) for one in school.staff_plan.vacancies)  # fmt: skip
+            positions.append(
+                {
+                    "id": structure.position_id(school, job, expert),
+                    "tenant_id": school.tenant_id,
+                    "institution_id": school.institution_id,
+                    "campus_id": school.campus_id,
+                    "code": f"{job.code}-{expert}" if expert else job.code,
+                    "title": job.title,
+                    "department": f"Department {expert}" if expert else job.department,
+                    "employment_type": "permanent",
+                    "headcount": count + free,
+                    "filled_count": count,
+                    "status": "open" if free else "closed",
+                }
+            )
     head = next(s for s in staff if s.job.department == "Leadership")
     for number, member in enumerate(staff, 1):
         adult = member.adult
@@ -106,7 +109,7 @@ def _staff_rows(
                 "id": member.id.replace("rp-", "emp-"),
                 "tenant_id": school.tenant_id,
                 "staff_profile_id": member.id,
-                "position_id": f"pos-{school.short}-{member.job.code}".lower(),
+                "position_id": structure.position_id(school, member.job, member.expert),
                 "employee_number": f"{school.short.upper()}-{number:04d}",
                 "employment_type": "permanent",
                 "start_date": member.started_on,
