@@ -41,6 +41,20 @@ describe("WeekTab (M16)", () => {
     expect(within(mobile).getByText("No room")).toBeInTheDocument();
   });
 
+  it("asks for the subjects of a learner's own lessons only", async () => {
+    const asked: string[] = [];
+    server.events.on("request:start", ({ request }) => {
+      const url = new URL(request.url);
+      if (url.pathname.endsWith("/subject-offerings")) asked.push(url.search);
+    });
+    renderApp("/timetable", { as: persona(TENANT.riverside, "learner"), modules: MODULES });
+    expect(await screen.findByRole("table")).toBeInTheDocument();
+    server.events.removeAllListeners();
+    expect(asked.length).toBeGreaterThan(0);
+    // A university has 8,760 of them; the whole list would be cut (NEX-908).
+    expect(asked.every((search) => /ids=|classGroupId=/.test(search))).toBe(true);
+  });
+
   it("formats weekday headers from Intl in the active locale", async () => {
     localStorage.setItem(LOCALE_STORAGE_KEY, JSON.stringify({ [TENANT.riverside]: "hi-IN" }));
     const mondayHindi = new Intl.DateTimeFormat("hi-IN", {

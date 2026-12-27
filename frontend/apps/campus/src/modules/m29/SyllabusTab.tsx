@@ -46,7 +46,7 @@ export function SyllabusTab() {
   const [chosenGroupId, setChosenGroupId] = useState("");
   const [selectedOfferingId, setSelectedOfferingId] = useState("");
   const choices = useClassChoices(chosenGroupId);
-  const offerings = useSubjectOfferings(choices.yearId, null, !choices.loading);
+  const offerings = useSubjectOfferings(choices.yearId, chosenGroupId || null, !choices.loading);
 
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const offeringList = useMemo(

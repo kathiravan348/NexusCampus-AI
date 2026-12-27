@@ -3,7 +3,6 @@ import {
   ExamPaperSchema,
   SeatAssignmentSchema,
   SubjectSchema,
-  SubjectOfferingSchema,
   HallTicketSchema,
   RevaluationRequestSchema,
   PAGE_SIZE_MAX,
@@ -15,6 +14,7 @@ import { queryKeys } from "../keys";
 import { idempotencyHeaders } from "../mutation";
 import type { PageAsked } from "../pages";
 import { useScopedQuery, useServices } from "../query";
+import { useSubjectOfferingsByIds } from "./m15";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const ExamPage = pageSchema(ExamSchema);
@@ -22,7 +22,6 @@ const ExamPaperPage = pageSchema(ExamPaperSchema);
 const SeatAssignmentPage = pageSchema(SeatAssignmentSchema);
 const HallTicketPage = pageSchema(HallTicketSchema);
 const SubjectPage = pageSchema(SubjectSchema);
-const OfferingPage = pageSchema(SubjectOfferingSchema);
 const RevaluationRequestPage = pageSchema(RevaluationRequestSchema);
 
 export function useExams(enabled = true) {
@@ -39,17 +38,12 @@ function loadPapers(client: ApiClient, examId: string, signal: AbortSignal) {
 
 // Re-evaluation requests reference papers directly. Share the schedule cache when
 // resolving them for staff and subscribe only once per exam.
-export function useExamTicketNames(staff: boolean, hasRequests: boolean) {
+export function useExamTicketNames(staff: boolean, paperIds: readonly string[]) {
   const exams = useExams();
-  const resolvePapers = staff && hasRequests;
+  const resolvePapers = staff && paperIds.length > 0;
   const subjects = useScopedQuery(
     queryKeys.m15.subjects,
     (c, signal) => c.get("/subjects", SubjectPage, all, { signal }),
-    resolvePapers,
-  );
-  const offerings = useScopedQuery(
-    (s) => queryKeys.m15.subjectOfferings(s, null),
-    (c, signal) => c.get("/subject-offerings", OfferingPage, all, { signal }),
     resolvePapers,
   );
   const examRows = !exams.isError ? (exams.data?.items ?? []) : [];
@@ -64,22 +58,20 @@ export function useExamTicketNames(staff: boolean, hasRequests: boolean) {
         }))
       : [],
   });
+  const papers = pages.flatMap((page) =>
+    page.isError ? [] : (page.data?.items ?? []).filter((row) => paperIds.includes(row.id)),
+  );
+  const offerings = useSubjectOfferingsByIds(papers.map((row) => row.subjectOfferingId));
   const subjectNames = new Map(
     subjects.isError ? [] : subjects.data?.items.map((row) => [row.id, row.name]),
   );
   const offeringNames = new Map(
     offerings.isError
       ? []
-      : offerings.data?.items.map((row) => [row.id, subjectNames.get(row.subjectId)]),
+      : offerings.data?.map((row) => [row.id, subjectNames.get(row.subjectId)]),
   );
   const paperNames = new Map(
-    pages.flatMap((page) =>
-      page.isError
-        ? []
-        : (page.data?.items ?? []).map(
-            (paper) => [paper.id, offeringNames.get(paper.subjectOfferingId)] as const,
-          ),
-    ),
+    papers.map((paper) => [paper.id, offeringNames.get(paper.subjectOfferingId)] as const),
   );
   return { examNames: new Map(examRows.map((row) => [row.id, row.name])), paperNames };
 }

@@ -8,37 +8,21 @@ from sqlalchemy import ColumnElement, Integer, cast, func, select
 from nexus.modules.m12.models import Application
 from nexus.modules.m12.places import applications_at
 from nexus.modules.m15.places import learners_at
-from nexus.modules.m17.latest import latest_mark
-from nexus.modules.m17.models import AttendanceMark, AttendanceSession
+from nexus.modules.m17.latest import attended_by_day
+from nexus.modules.m17.models import AttendanceSession
 from nexus.modules.m17.places import sessions_at
 from nexus.modules.m18.models import FeeInvoice, FeePayment
 from nexus.modules.m18.places import payments_within
 from nexus.modules.m28.home_parts import Figure, Found, Home, Series
-from nexus.modules.m28.service import ATTENDED, OPEN_APPLICATIONS
+from nexus.modules.m28.service import OPEN_APPLICATIONS
 from nexus.modules.m28.viewer import Viewer
 
-SCHOOL_DAYS, LOOK_BACK_DAYS, MONTHS = 10, 60, 6
-HANDED_IN = ("submitted", "locked")
+MONTHS = 6
 
 
 async def attendance_days(v: Viewer, right: str, *only: ColumnElement[bool]) -> list[tuple[date, float]]:
     """Share of learners who attended on the last school days, from registers that were handed in."""
-    session, mark = AttendanceSession, AttendanceMark
-    days = (
-        select(session.date, func.count(), func.count().filter(mark.status.in_(ATTENDED)))
-        .join(mark, mark.session_id == session.id)
-        .where(
-            session.status.in_(HANDED_IN),
-            session.date > v.today - timedelta(days=LOOK_BACK_DAYS),
-            session.date <= v.today,
-            session.id.in_(sessions_at(v.auth, right)),
-            latest_mark(),
-            *only,
-        )
-        .group_by(session.date)
-        .order_by(session.date.desc())
-        .limit(SCHOOL_DAYS)
-    )
+    days = attended_by_day(v.today, AttendanceSession.id.in_(sessions_at(v.auth, right)), *only)
     rows = (await v.auth.ctx.db.execute(days)).all()
     return [(day, attended / marks * 100) for day, marks, attended in reversed(rows)]
 

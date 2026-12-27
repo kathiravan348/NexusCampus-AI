@@ -109,6 +109,12 @@ class FeeInvoice(FeeRow, Base):
         UniqueConstraint("id", "tenant_id", name="uq_fee_invoices_ref_tenant"),
         UniqueConstraint("tenant_id", "invoice_number", name="uq_fee_invoices_number"),
         Index(
+            "ix_fee_invoices_open",
+            "tenant_id",
+            "due_on",
+            postgresql_where=text("status IN ('issued', 'part_paid')"),
+        ),
+        Index(
             "uq_fee_invoices_instalment",
             "tenant_id",
             "learner_id",
@@ -141,6 +147,7 @@ class FeePayment(FeeRow, Base):
         ForeignKeyConstraint(["payer_person_id", "tenant_id"], ["people.id", "people.tenant_id"]),
         UniqueConstraint("id", "tenant_id", name="uq_fee_payments_ref_tenant"),
         UniqueConstraint("tenant_id", "receipt_number", name="uq_fee_payments_receipt"),
+        Index("ix_fee_payments_received", "tenant_id", "received_at"),
     )
 
     invoice_ids: Mapped[list[str]] = mapped_column(ARRAY(String(ID_LENGTH)))

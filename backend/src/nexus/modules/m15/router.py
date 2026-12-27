@@ -6,9 +6,12 @@ from fastapi import APIRouter, Depends, Query, Request, Response
 from pydantic import ValidationError
 from sqlalchemy import select
 
+from nexus.core.bodies import parse_body
 from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
+from nexus.core.schemas import Contract
+from nexus.core.search import Ids, given
 from nexus.modules.m15 import classes
 from nexus.modules.m15.models import ClassGroup, Program, Subject, SubjectOffering, YearLevel
 from nexus.modules.m15.schemas import (
@@ -41,6 +44,10 @@ Person = Annotated[Authorized, Depends(require("m15.structure.manage", "M15", pe
 Paging = Annotated[PageQuery, Depends(page_query)]
 
 
+class OfferingFilter(Contract):
+    ids: Ids | None = None
+
+
 @router.get("/programs")
 async def programs(auth: Reader, page: Paging) -> Page[ProgramOut]:
     return await read_page(auth.ctx.db, select(Program).order_by(Program.id), ProgramOut, page)
@@ -67,8 +74,12 @@ async def subject_offerings(
     page: Paging,
     academic_year_id: Annotated[str | None, Query(alias="academicYearId")] = None,
     class_group_id: Annotated[str | None, Query(alias="classGroupId")] = None,
+    ids: Annotated[str | None, Query()] = None,
 ) -> Page[SubjectOfferingOut]:
     query = select(SubjectOffering).order_by(SubjectOffering.id)
+    wanted = parse_body(OfferingFilter, given({"ids": ids}, lists=("ids",))).ids
+    if wanted is not None:
+        query = query.where(SubjectOffering.id.in_(wanted))
     if academic_year_id is not None:
         if not await year_exists(auth.ctx.db, academic_year_id):
             raise ApiError(404, "not_found", "Not found.")

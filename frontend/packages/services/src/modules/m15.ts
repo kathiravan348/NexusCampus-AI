@@ -1,6 +1,7 @@
 import {
   ClassGroupCopyResultSchema,
   ClassGroupSchema,
+  LIST_IDS_MAX,
   PAGE_SIZE_MAX,
   ProgramSchema,
   StructureResultSchema,
@@ -15,6 +16,7 @@ import {
   type ProgramInput,
   type StructureInput,
   type SubjectInput,
+  type SubjectOffering,
   type SubjectOfferingUpdate,
   type SubjectOfferingsInput,
 } from "@nexus/contracts";
@@ -23,6 +25,7 @@ import type { Parser } from "../client";
 import { queryKeys } from "../keys";
 import { useScopedQuery, useServices } from "../query";
 import { useSession } from "../session";
+import { inParts, useIds, type Ids } from "./find";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const ProgramPage = pageSchema(ProgramSchema);
@@ -68,6 +71,24 @@ export function useSubjectOfferings(
     (c, signal) =>
       c.get("/subject-offerings", SubjectOfferingPage, { ...all, ...filter }, { signal }),
     enabled,
+  );
+}
+
+/** The offerings with these ids. A large institution has too many to read them all (NEX-908). */
+export function useSubjectOfferingsByIds(ids: Ids, enabled = true) {
+  const wanted = useIds(ids);
+  return useScopedQuery<SubjectOffering[]>(
+    (s) => queryKeys.m15.subjectOfferingsByIds(s, wanted),
+    (c, signal) =>
+      inParts(wanted, (part) =>
+        c.get(
+          "/subject-offerings",
+          SubjectOfferingPage,
+          { ids: part.join(","), pageSize: LIST_IDS_MAX },
+          { signal },
+        ),
+      ),
+    enabled && wanted.length > 0,
   );
 }
 

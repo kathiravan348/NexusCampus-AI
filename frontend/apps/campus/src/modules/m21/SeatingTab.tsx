@@ -26,7 +26,7 @@ export function SeatingTab({ canManage }: { readonly canManage: boolean }) {
   const [choice, setChoice] = useState("");
   const paper = papers.data?.items.find((row) => row.id === choice) ?? papers.data?.items[0];
   const seats = useExamSeats(paper?.id ?? null);
-  const names = usePaperNames();
+  const { names } = usePaperNames(papers.data?.items);
   const rooms = useRooms();
   const learners = useNamesOfLearners(
     (seats.data?.items ?? []).map((seat) => seat.learnerId),

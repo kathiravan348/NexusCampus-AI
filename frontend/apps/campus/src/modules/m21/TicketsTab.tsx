@@ -47,7 +47,10 @@ export function TicketsTab({
   );
   // A family with one child needs no name on every ticket.
   const children = useLearnerPage({ page: 1, pageSize: 1 }, !staff);
-  const { examNames, paperNames } = useExamTicketNames(staff, Boolean(requests.data?.items.length));
+  const { examNames, paperNames } = useExamTicketNames(
+    staff,
+    (requests.data?.items ?? []).map((row) => row.examPaperId),
+  );
   const showNames = staff || (children.data?.total ?? 0) > 1;
   const { issued, number } = useExamFormats();
   const ticketState = readState(tickets);

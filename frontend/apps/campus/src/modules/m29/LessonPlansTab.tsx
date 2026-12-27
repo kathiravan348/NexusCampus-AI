@@ -62,7 +62,7 @@ export function LessonPlansTab({ canWrite, ownStaffProfileId }: LessonPlansTabPr
   const [chosenGroupId, setChosenGroupId] = useState("");
   const [selectedOfferingId, setSelectedOfferingId] = useState("");
   const choices = useClassChoices(chosenGroupId);
-  const offerings = useSubjectOfferings(choices.yearId, null, !choices.loading);
+  const offerings = useSubjectOfferings(choices.yearId, chosenGroupId || null, !choices.loading);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingPlan, setEditingPlan] = useState<LessonPlan | null>(null);
 

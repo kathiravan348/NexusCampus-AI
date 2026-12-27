@@ -103,7 +103,7 @@ describe("Dashboards", () => {
     state.error = new Error();
     state.data = [cached];
     show();
-    expect(screen.getByRole("heading", { name: "Attendance rate" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Attendance, last 10 class days" })).toBeTruthy();
     expect(state.synced).toHaveBeenCalledWith(1000);
     expect(screen.queryByRole("button", { name: "Ask Assist" })).toBeNull();
   });
@@ -122,7 +122,7 @@ describe("Dashboards", () => {
     state.data = [cached];
     show();
     expect(screen.getByRole("heading", { name: "No access" })).toBeTruthy();
-    expect(screen.queryByText("Attendance rate")).toBeNull();
+    expect(screen.queryByText("Attendance, last 10 class days")).toBeNull();
   });
 
   it("discards the cached view when the service denies access", () => {
@@ -130,7 +130,7 @@ describe("Dashboards", () => {
     state.error = Object.assign(Object.create(ApiRequestError.prototype) as Error, { status: 403 });
     show();
     expect(screen.getByRole("heading", { name: "No access" })).toBeTruthy();
-    expect(screen.queryByText("Attendance rate")).toBeNull();
+    expect(screen.queryByText("Attendance, last 10 class days")).toBeNull();
   });
 
   it("opens Assist from a loaded dashboard", () => {

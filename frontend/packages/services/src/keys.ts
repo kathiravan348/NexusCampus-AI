@@ -137,6 +137,8 @@ export const queryKeys = {
       classGroupId === null
         ? scoped(s, "m15", "subject-offerings", academicYearId)
         : scoped(s, "m15", "subject-offerings", academicYearId, classGroupId),
+    subjectOfferingsByIds: (s: KeyScope, ids: readonly string[]) =>
+      scoped(s, "m15", "subject-offerings", "by-ids", ids),
     teachers: (s: KeyScope) => scoped(s, "m15", "teachers"),
   },
   m16: {

@@ -7,6 +7,7 @@ import {
   useClassGroups,
   useSubjects,
   useSubjectOfferings,
+  useSubjectOfferingsByIds,
   useRooms,
 } from "@nexus/services";
 import { useState, useRef } from "react";
@@ -37,13 +38,16 @@ export function Publication({
   const pending = slots.filter((s) => ids.includes(s.id));
   const groups = useClassGroups().data?.items ?? [];
   const rooms = useRooms().data?.items ?? [];
-  const year = groups.find((g) => g.id === group)?.academicYearId ?? null;
-  const offers = useSubjectOfferings(year, null, year !== null).data?.items ?? [];
+  // One class names the year; the teaching load of that year names all its teachers.
+  const offers = useSubjectOfferings(null, group).data?.items ?? [];
   const subjects = useSubjects().data?.items ?? [];
   const staff = useStaffOptions(offers);
   const [kind, setKind] = useState<TimetablePrint["kind"]>("class");
   const [selected, select] = useState("");
   const [copy, set] = useState<TimetableSlot[]>();
+  const taught = useSubjectOfferingsByIds(
+    [...slots, ...(copy ?? [])].map((row) => row.subjectOfferingId),
+  ).data;
   const owner = useRef<HTMLDivElement>(null);
   const categories = [
     { value: "class", label: t("m16.week.classGroup") },
@@ -66,7 +70,7 @@ export function Publication({
     return (
       <ul className="divide-y">
         {rows.map((s) => {
-          const o = offers.find((o) => o.id === s.subjectOfferingId);
+          const o = taught?.find((o) => o.id === s.subjectOfferingId);
           return (
             <li key={s.id} className="break-words py-2">
               {[

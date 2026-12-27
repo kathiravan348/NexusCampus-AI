@@ -421,7 +421,7 @@ Open **Staff portal** from the menu to see your teaching day. Guardians, learner
 
 Open **Dashboards** from the menu or select **Key metrics** on the leader home page. Owners and administrators with dashboard access can see totals for their institution. Other roles see **No access** if they open the page directly.
 
-- **Attendance rate** shows a percentage. **Fees collected** and **Fees outstanding** use the institution’s currency. **Open admissions** and **Active learners** show counts.
+- **Attendance, last 10 class days** shows the share of learners who attended, from registers that were handed in. **Fees collected** and **Fees outstanding** use the institution’s currency. **Open admissions** and **Active learners** show counts.
 - **As of** gives the date and time of each metric in the institution’s time zone. When a trend is available, the tile shows **Increasing**, **Decreasing** or **No change** beside an icon.
 - Offline, you can read the figures last saved on this device. **Last synced** shows when they were fetched. If you open the page offline before any figures have been saved, you see **Dashboards could not be loaded.** Reconnect and select **Try again**.
 - Choose **Ask Assist** to ask about the metrics when you are online, your institution enables Assist and your role has access.

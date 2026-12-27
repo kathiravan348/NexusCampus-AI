@@ -15,12 +15,11 @@ from nexus.core.entitlements import enabled_modules
 from nexus.core.permissions import Authorized
 from nexus.modules.m01.models import Institution
 from nexus.modules.m13.models import Enrolment, Learner
-from nexus.modules.m17.latest import latest_mark
+from nexus.modules.m17.latest import ATTENDED, HANDED_IN, latest_mark
 from nexus.modules.m17.models import AttendanceMark, AttendanceSession, LeaveRequest
 from nexus.modules.m18.models import FeeInvoice
-from nexus.modules.m28.home_leader import HANDED_IN
 from nexus.modules.m28.schemas import ChildrenOut
-from nexus.modules.m28.service import ATTENDED, CHILDREN_MAX, family_learners
+from nexus.modules.m28.service import CHILDREN_MAX, family_learners
 from nexus.modules.m28.viewer import Viewer, viewer_of
 from nexus.modules.m30.models import CourseSpace
 from nexus.modules.m32.models import Assignment, AssignmentSubmission

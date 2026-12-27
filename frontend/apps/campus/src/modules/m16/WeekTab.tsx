@@ -4,6 +4,7 @@ import {
   useClassGroups,
   useRooms,
   useSubjectOfferings,
+  useSubjectOfferingsByIds,
   useSubjects,
   useTimetableSlots,
 } from "@nexus/services";
@@ -42,17 +43,23 @@ export function WeekTab({ canManage, online, isStaff }: WeekTabProps) {
   const rooms = useRooms();
   // Families and learners choose only among the classes that their own lessons name.
   const ownSlots = useTimetableSlots(null, null, !isStaff);
-  const allOfferings = useSubjectOfferings(null, null, !isStaff);
+  const ownOfferings = useSubjectOfferingsByIds(
+    (ownSlots.data?.items ?? []).map((slot) => slot.subjectOfferingId),
+    !isStaff,
+  );
   const [chosenGroupId, setChosenGroupId] = useState("");
   const ownGroups = useMemo(() => {
     if (isStaff) return undefined;
-    const classOf = new Map(allOfferings.data?.items.map((row) => [row.id, row.classGroupId]));
-    return new Set(
-      (ownSlots.data?.items ?? []).flatMap((slot) => classOf.get(slot.subjectOfferingId) ?? []),
-    );
-  }, [isStaff, allOfferings.data?.items, ownSlots.data?.items]);
+    return new Set((ownOfferings.data ?? []).map((row) => row.classGroupId));
+  }, [isStaff, ownOfferings.data]);
   const choices = useClassChoices(chosenGroupId, ownGroups);
-  const offerings = useSubjectOfferings(choices.yearId, null, !choices.loading);
+  const visibleGroups = choices.rows;
+  const effectiveGroupId = visibleGroups.some((group) => group.id === chosenGroupId)
+    ? chosenGroupId
+    : (visibleGroups[0]?.id ?? null);
+  const slots = useTimetableSlots(effectiveGroupId, null, effectiveGroupId !== null);
+  // Only the subjects of the class on the screen: a university has thousands in one year.
+  const offerings = useSubjectOfferings(null, effectiveGroupId, effectiveGroupId !== null);
   const [addOpen, setAddOpen] = useState(false);
   const maps = useMemo(
     () => ({
@@ -63,16 +70,11 @@ export function WeekTab({ canManage, online, isStaff }: WeekTabProps) {
     }),
     [offerings.data?.items, subjects.data?.items, rooms.data?.items, classGroups.data?.items],
   );
-  const visibleGroups = choices.rows;
-  const effectiveGroupId = visibleGroups.some((group) => group.id === chosenGroupId)
-    ? chosenGroupId
-    : (visibleGroups[0]?.id ?? null);
-  const slots = useTimetableSlots(effectiveGroupId, null, effectiveGroupId !== null);
   const loading =
     choices.loading ||
-    (offerings.isPending && !offerings.data) ||
+    (effectiveGroupId !== null && offerings.isPending && !offerings.data) ||
     (subjects.isPending && !subjects.data) ||
-    (!isStaff && ownSlots.isPending && !ownSlots.data);
+    (!isStaff && (ownSlots.isLoading || ownOfferings.isLoading));
   const failed =
     (classGroups.isError && !classGroups.data) ||
     (offerings.isError && !offerings.data) ||

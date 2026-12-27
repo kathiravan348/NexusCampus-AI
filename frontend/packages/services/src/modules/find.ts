@@ -88,15 +88,18 @@ export function useUserPage(wanted: UserListQuery, enabled = true) {
   );
 }
 
-type Ids = readonly (string | null | undefined)[];
+export type Ids = readonly (string | null | undefined)[];
 
 /** Each id once, in a steady order, so that the same rows share one answer. */
-function useIds(ids: Ids): string[] {
+export function useIds(ids: Ids): string[] {
   const joined = [...new Set(ids.filter((id): id is string => Boolean(id)))].sort().join(",");
   return useMemo(() => (joined === "" ? [] : joined.split(",")), [joined]);
 }
 
-async function inParts<T>(ids: readonly string[], ask: (part: string[]) => Promise<Page<T>>) {
+export async function inParts<T>(
+  ids: readonly string[],
+  ask: (part: string[]) => Promise<Page<T>>,
+) {
   const parts: string[][] = [];
   for (let i = 0; i < ids.length; i += LIST_IDS_MAX) parts.push(ids.slice(i, i + LIST_IDS_MAX));
   return (await Promise.all(parts.map(ask))).flatMap((page) => page.items);

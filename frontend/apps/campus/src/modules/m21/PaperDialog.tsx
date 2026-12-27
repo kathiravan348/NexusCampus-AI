@@ -5,6 +5,7 @@ import {
   useRooms,
   useSaveExamPaper,
   useSubjectOfferings,
+  useSubjectOfferingsByIds,
   useSubjects,
 } from "@nexus/services";
 import { Checkbox, Input, Modal, Select, useToast } from "@nexus/ui-core";
@@ -34,7 +35,6 @@ export function PaperDialog({ exam, paper, online, onClose }: PaperDialogProps) 
   const t = useText();
   const toast = useToast();
   const save = useSaveExamPaper();
-  const offerings = useSubjectOfferings(null).data?.items ?? [];
   const subjects = new Map(useSubjects().data?.items.map((row) => [row.id, row.name]));
   const groups = (useClassGroups().data?.items ?? []).filter(
     (row) => row.institutionId === exam.institutionId && row.academicYearId === exam.academicYearId,
@@ -44,7 +44,7 @@ export function PaperDialog({ exam, paper, online, onClose }: PaperDialogProps) 
       row.institutionId === exam.institutionId &&
       (row.active || paper?.roomIds.includes(row.id) === true),
   );
-  const own = offerings.find((row) => row.id === paper?.subjectOfferingId);
+  const own = useSubjectOfferingsByIds([paper?.subjectOfferingId]).data?.[0];
   const [group, setGroup] = useState("");
   const [subject, setSubject] = useState(paper?.subjectOfferingId ?? "");
   const [fields, setFields] = useState({
@@ -56,8 +56,9 @@ export function PaperDialog({ exam, paper, online, onClose }: PaperDialogProps) 
   const [roomIds, setRoomIds] = useState<readonly string[]>(paper?.roomIds ?? []);
   const [tried, setTried] = useState(false);
   const [alert, setAlert] = useState<MessageKey | null>(null);
-  const groupId = group || own?.classGroupId || groups[0]?.id || "";
-  const choices = offerings.filter((row) => row.classGroupId === groupId);
+  // A saved paper waits for its own class, so that it never gets the subject of another one.
+  const groupId = group || (paper ? own?.classGroupId : groups[0]?.id) || "";
+  const choices = useSubjectOfferings(null, groupId, groupId !== "").data?.items ?? [];
   const input = {
     subjectOfferingId: choices.some((row) => row.id === subject) ? subject : (choices[0]?.id ?? ""),
     date: fields.date,

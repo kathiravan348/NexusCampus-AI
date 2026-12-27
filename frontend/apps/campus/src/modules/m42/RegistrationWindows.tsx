@@ -4,7 +4,7 @@ import {
   useElectiveRegistrations,
   useMe,
   useRegistrationWindows,
-  useSubjectOfferings,
+  useSubjectOfferingsByIds,
 } from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
 import { useState } from "react";
@@ -43,17 +43,19 @@ function WindowRequests({ win }: { win: RegistrationWindow }) {
   const t = useText();
   const time = useTime();
   const requests = useElectiveRegistrations(null, win.id);
-  const offerings = useSubjectOfferings(win.academicYearId);
+  const offerings = useSubjectOfferingsByIds(
+    (requests.data?.items ?? []).flatMap((row) => row.choices.map((x) => x.subjectOfferingId)),
+  );
   const subjectName = useSubjectName();
   const learnerName = usePlanLearnerName((requests.data?.items ?? []).map((row) => row.learnerId));
   const staffName = useStaffName();
   const canDecide = useCanDecide() && win.status !== "draft";
   const choiceName = (offeringId: string) => {
-    const offering = offerings.data?.items.find((row) => row.id === offeringId);
+    const offering = offerings.data?.find((row) => row.id === offeringId);
     return offering ? subjectName(offering.subjectId) : t("m42.subjects.unknown");
   };
 
-  if (!requests.data || readFailed(requests))
+  if (!requests.data || readFailed(requests) || offerings.isLoading)
     return <LoadState {...(requests.isError && { retry: requests.refetch })} />;
   if (requests.data.items.length === 0) return <EmptyState title={t("m42.requests.empty")} />;
   return (

@@ -22,6 +22,11 @@ describe("FigureCard", () => {
     expect(screen.getByText("Two registers are open")).toBeInTheDocument();
   });
 
+  it("shows a long amount smaller, so that the number does not break", () => {
+    render(<FigureCard label="Overdue fees" value="₹4,38,27,154.50" />);
+    expect(screen.getByText("₹4,38,27,154.50")).toHaveClass("text-section-title");
+  });
+
   it("keeps the label and hides the figure while loading", () => {
     render(<FigureCard label="Absences" value="36" loading />);
     expect(screen.getByRole("heading", { name: "Absences" })).toBeInTheDocument();
