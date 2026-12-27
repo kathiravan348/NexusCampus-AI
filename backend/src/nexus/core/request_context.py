@@ -27,6 +27,8 @@ from nexus.core.tenancy import TenantContext, tenant_transaction
 from nexus.settings import Settings
 
 SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
+#: These only read. They are a `POST` so that typed names stand in no address or log (NEX-890).
+SEARCHES = frozenset({"/api/v1/learners/search", "/api/v1/people/search"})
 
 
 @dataclass(frozen=True)
@@ -73,9 +75,8 @@ async def session_context(request: Request, *, narrowed: bool = False) -> AsyncI
     check_csrf(request)
     settings = app_settings(request)
     ctx = TenantContext(parts.tenant_id)
-    async with tenant_transaction(
-        db.sessionmaker(), ctx, settings, write=request.method not in SAFE_METHODS
-    ) as session:
+    write = request.method not in SAFE_METHODS and request.url.path not in SEARCHES
+    async with tenant_transaction(db.sessionmaker(), ctx, settings, write=write) as session:
         active = await resolve_session(session, parts, settings)
         if active is None:
             raise ApiError(401, "unauthorized", "Please sign in again.")

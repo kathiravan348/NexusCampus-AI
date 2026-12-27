@@ -2,6 +2,7 @@ import {
   PermissionCodeSchema,
   PermissionSchema,
   PersonSchema,
+  PersonSearchSchema,
   RoleAssignmentSchema,
   RoleProfileSchema,
   RoleSchema,
@@ -9,17 +10,30 @@ import {
   SsoProviderSchema,
   UserSchema,
   pageSchema,
+  type Person,
 } from "@nexus/contracts";
 import { z } from "zod";
-import { READ_RESTRICTED, familyOf, maskPerson, ofTenant } from "../context";
+import { READ_RESTRICTED, familyOf, maskPerson, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { familyPeopleAt, peopleAt } from "./peopleReach";
-import { found, get, list, ok } from "./route";
+import { narrowPeople, personFilter, readablePeople } from "./lists";
+import { found, get, list, ok, searched } from "./route";
+import { readBody, writeRoute } from "./write";
 import { hasStaffProfile, holdsStaffRole } from "./m02Store";
 import { m02WriteHandlers } from "./m02Writes";
 
 const M = "M02";
 const USER_READ = "m02.user.read";
+
+function visiblePeople(viewer: Viewer) {
+  const readable = readablePeople(viewer);
+  const openTo = new Set([...familyOf(viewer), ...familyPeopleAt(viewer, READ_RESTRICTED)]);
+  return {
+    people: ofTenant(mockDb.people, viewer.tenantId).filter((row) => readable.has(row.id)),
+    mask: (row: Person) => maskPerson(row, openTo),
+  };
+}
+
 /** Session lists of other users (device, IP) are for people who manage users. */
 const USER_MANAGE = "m02.user.invite";
 
@@ -49,15 +63,15 @@ export const m02Handlers = [
 
   /** Everyone may list people; without `m02.user.read` only themselves and their linked learners. */
   get("/people", { module: M }, (ctx) => {
-    const people = ofTenant(mockDb.people, ctx.viewer.tenantId);
-    const family = familyOf(ctx.viewer);
-    const reach = ctx.viewer.permissions.has(USER_READ) ? peopleAt(ctx.viewer, USER_READ) : family;
-    const openTo = new Set([...family, ...familyPeopleAt(ctx.viewer, READ_RESTRICTED)]);
-    return list(
-      ctx,
-      people.filter((p) => reach.has(p.id)).map((p) => maskPerson(p, openTo)),
-      pageSchema(PersonSchema),
-    );
+    const { people, mask } = visiblePeople(ctx.viewer);
+    const rows = narrowPeople(ctx.viewer, people, personFilter(ctx.url));
+    return list(ctx, rows, pageSchema(PersonSchema), mask);
+  }),
+  writeRoute("post", "/people/search", { module: M, permission: null }, async (ctx) => {
+    const { people, mask } = visiblePeople(ctx.viewer);
+    const wanted = await readBody(ctx.request, PersonSearchSchema);
+    const rows = narrowPeople(ctx.viewer, people, wanted);
+    return searched(ctx, rows, wanted, mask, pageSchema(PersonSchema));
   }),
 
   get("/users", { module: M, permission: USER_READ }, (ctx) => {
