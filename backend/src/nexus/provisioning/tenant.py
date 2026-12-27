@@ -281,8 +281,12 @@ async def provision_tenant(
     args: ProvisionTenantArgs,
     *,
     owner_url: str | None = None,
+    invite_owner: bool = True,
 ) -> StepReport:
-    """Runs the 5 idempotent tenant provisioning steps; stops at first failure and returns machine-coded StepReport."""
+    """Runs the 5 idempotent tenant provisioning steps; stops at first failure and returns machine-coded StepReport.
+
+    The local demo (D356) passes `invite_owner=False`: it makes its own accounts and no invitation is sent.
+    """
     report = StepReport(tenant_id=args.tenant_id)
     if args.region != settings.region:
         report.reason = "wrong_region"
@@ -311,6 +315,8 @@ async def provision_tenant(
             ("seed", lambda s: _step_seed(s, ctx, args)),
             ("invite_owner", lambda s: _step_invite_owner(s, ctx, args, keycloak)),
         ]
+        if not invite_owner:
+            runners.pop()
         for step_name, fn in runners:
             try:
                 async with maker() as session, session.begin():

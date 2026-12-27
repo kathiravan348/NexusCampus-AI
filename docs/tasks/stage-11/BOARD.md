@@ -30,7 +30,7 @@
 | ID | Title | Status | Owner | Depends on |
 |---|---|---|---|---|
 | NEX-887 | Demo stack: database `nexus_demo`, keys that survive a restart, own start command — **SP** | done | Claude | — |
-| NEX-888 | Generator: people, homes, dates that move with today; create, reset, save and restore — **SP** | planned | — | 887 |
+| NEX-888 | Generator: people, homes, dates that move with today; create, reset, save and restore — **SP** | done | Claude | 887 |
 | NEX-889 | Demo accounts and sign-in: about six per institution — **SP** | draft | — | 888 |
 
 ## Long lists

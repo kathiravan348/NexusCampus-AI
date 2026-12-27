@@ -1,0 +1,68 @@
+"""The demo generator against a real database (NEX-888): every row passes the rules of its table, protected fields are
+sealed, and one institution is replaced without touching another."""
+
+from datetime import date
+
+import pytest
+from sqlalchemy import Connection, create_engine, text
+
+from nexus.core.vault import FakeVault
+from nexus.demo.institutions import MATRIC
+from nexus.demo.load import create, remove
+from nexus.settings import Settings
+from tests.db.conftest import DbUrls
+
+TODAY = date(2026, 12, 28)
+T = {"t": MATRIC.tenant_id}
+
+
+def _others(conn: Connection) -> list[tuple[str, int]]:
+    names = ("people", "learners", "enrolments", "entitlements", "audit_events")
+    return [
+        (name, conn.scalar(text(f"SELECT count(*) FROM {name} WHERE tenant_id <> :t"), T) or 0)  # noqa: S608
+        for name in names
+    ]
+
+
+def test_matric_is_written_replaced_and_removed(test_db: DbUrls) -> None:
+    engine, settings, vault = create_engine(test_db.owner_url), Settings(), FakeVault()
+    try:
+        with engine.connect() as conn:
+            others = _others(conn)
+        counts = create(settings, MATRIC, TODAY, url=test_db.owner_url, vault=vault)
+        assert counts["enrolments"] == 4800
+        with engine.begin() as conn:
+            flags = conn.scalars(text("SELECT health_flags FROM learners WHERE tenant_id = :t"), T).all()
+            assert 0 < sum(flag is not None for flag in flags) < 200
+            assert all(flag is None or flag.startswith("v1:") for flag in flags)
+            assert conn.scalar(text("SELECT live_at IS NOT NULL FROM institutions WHERE tenant_id = :t"), T)
+            on = conn.scalars(text("SELECT module_id FROM entitlements WHERE tenant_id = :t AND enabled"), T)
+            assert {"M13", "M17", "M18"} <= (modules := set(on.all())) and not modules & MATRIC.without
+            conn.execute(text("UPDATE people SET legal_name = 'Changed' WHERE id = 'per-mat-00001'"))
+        create(settings, MATRIC, TODAY, url=test_db.owner_url, vault=vault)
+        with engine.connect() as conn:
+            assert conn.scalar(text("SELECT legal_name FROM people WHERE id = 'per-mat-00001'")) != "Changed"
+            assert conn.scalar(text("SELECT count(*) FROM learners WHERE tenant_id = :t"), T) == counts["learners"]
+            assert _others(conn) == others
+    finally:
+        with engine.begin() as conn:
+            remove(conn, MATRIC.tenant_id)
+            assert conn.scalar(text("SELECT count(*) FROM people WHERE tenant_id = :t"), T) == 0
+        engine.dispose()
+
+
+def test_the_app_role_sees_the_demo_only_inside_its_tenant(test_db: DbUrls) -> None:
+    owner, app = create_engine(test_db.owner_url), create_engine(test_db.app_url)
+    try:
+        create(Settings(), MATRIC, TODAY, url=test_db.owner_url, vault=FakeVault())
+        with app.begin() as conn:
+            assert conn.scalar(text("SELECT count(*) FROM people WHERE id LIKE 'per-mat-%'")) == 0
+            conn.execute(text("SELECT set_config('app.tenant_id', :t, true)"), T)
+            assert (conn.scalar(text("SELECT count(*) FROM people")) or 0) > 5000
+        with pytest.raises(Exception, match="permission denied"), app.begin() as conn:
+            remove(conn, MATRIC.tenant_id)
+    finally:
+        with owner.begin() as conn:
+            remove(conn, MATRIC.tenant_id)
+        owner.dispose()
+        app.dispose()
