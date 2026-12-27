@@ -7,7 +7,8 @@ import pytest
 from sqlalchemy import Connection, create_engine, text
 
 from nexus.core.vault import FakeVault
-from nexus.demo import attendance
+from nexus.demo import attendance, books
+from nexus.demo.calendar import add_months
 from nexus.demo.load import create, remove
 from nexus.demo.matric import MATRIC
 from nexus.settings import Settings
@@ -21,6 +22,8 @@ T = {"t": MATRIC.tenant_id}
 def short_history(monkeypatch: pytest.MonkeyPatch) -> None:
     """Two months of roll calls instead of 24: the rows are of the same kind, and there are a tenth of them."""
     monkeypatch.setattr(attendance, "MONTHS", 2)
+    # The accounts keep their two years, so closed ones are among them.
+    monkeypatch.setattr(books, "since", lambda years, today: add_months(today, -24))
 
 
 def _others(conn: Connection) -> list[tuple[str, int]]:
@@ -71,8 +74,20 @@ def test_matric_is_written_replaced_and_removed(test_db: DbUrls) -> None:
             ):
                 plain = f"SELECT count(*) FILTER (WHERE {column} NOT LIKE 'v1:%') FROM {table} WHERE tenant_id = :t"  # noqa: S608
                 assert counts[table] and conn.scalar(text(plain), T) == 0
-            for table in ("payslips", "statutory_filings", "staff_clock_events", "offers", "staff_certifications"):
+            for table in (
+                "journal_entries",
+                "stock_movements",
+                "vendor_invoices",
+                "maintenance_tickets",
+                "payslips",
+                "statutory_filings",
+                "staff_clock_events",
+                "offers",
+                "staff_certifications",
+            ):
                 assert counts[table], table
+            closed = "SELECT count(*) FROM financial_years WHERE tenant_id = :t AND status = 'closed'"
+            assert conn.scalar(text(closed), T) == 2
             assert {"M13", "M17", "M18"} <= (modules := set(on.all())) and not modules & MATRIC.without
             conn.execute(text("UPDATE people SET legal_name = 'Changed' WHERE id = 'per-mat-00001'"))
         create(settings, MATRIC, TODAY, url=test_db.owner_url, vault=vault)

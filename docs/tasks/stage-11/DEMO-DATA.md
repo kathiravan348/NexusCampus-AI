@@ -76,6 +76,11 @@ Every institution: learners, guardians, staff, timetable, attendance, leave, fee
 | Support staff (30) | Office 6, accounts 3, labs and library 4, transport 12, housekeeping and security 5 |
 | Staff changes | 12 posts change hands in 24 months: 8 teachers at a year-end, 4 others also at the start of a term; one teacher is on notice, two posts are open |
 | Pay | By job, INR 11,000 to 72,000 a month, 6% more each year — **placeholder amounts**; provident fund, state insurance and professional tax by example rules that no expert has checked |
+| Stores | 5 stores, 35 items, about 2,500 movements; a count at the end of each term; every delivery belongs to an order |
+| Purchases | 18 invented firms, about 145 requests with two or three offers each, and one purchase at every step today — **placeholder prices** |
+| Equipment | 200 things from the building to the microscope, with yearly wear and a yearly walk to check them |
+| Repairs and rooms | About 190 repairs, 15 regular services, about 390 rooms booked after lessons |
+| Accounts | 35 accounts, about 1,200 entries from fees, pay, purchases and bills; financial years April to March, two of them closed; an income of about INR 4 crore a year — **an example, not checked by an accountant** |
 | Rough size, 24 months | 875,000 attendance marks, 9,600 school and 1,600 bus invoices, 6,600 bus trips, 117,000 marks, 13,300 report cards, 28,600 pieces of homework, about 400 leavers |
 
 **Accounts:** principal, office, accountant, class teacher, a parent of two learners, a Class 12 learner.
