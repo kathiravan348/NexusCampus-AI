@@ -7,12 +7,14 @@ import {
   PAGE_SIZE_MAX,
   pageSchema,
   type DataSubjectRequest,
+  type ConsentPurpose,
+  type ConsentStatus,
 } from "@nexus/contracts";
 import { useMutation, useQuery, useQueryClient, type QueryKey } from "@tanstack/react-query";
 import { z } from "zod";
 import type { ApiClient } from "../client";
 import { queryKeys, type KeyScope } from "../keys";
-import { NO_PERSIST, useServices } from "../query";
+import { NO_PERSIST, useScopedQuery, useServices } from "../query";
 import { useSession } from "../session";
 
 /* M06 audit, privacy & consent — L0: online only, never persisted on the device. */
@@ -59,9 +61,20 @@ export function useAuditEvents(filters: AuditFilters, page: number, pageSize: nu
   );
 }
 
-export function useConsents() {
-  return useL0Query(queryKeys.m06.consents, (c, signal) =>
-    c.get("/consents", ConsentPage, all, { signal }),
+export interface ConsentQuery {
+  readonly purpose?: ConsentPurpose;
+  readonly status?: ConsentStatus;
+  readonly page: number;
+  readonly pageSize: number;
+}
+
+export function useConsents(wanted: ConsentQuery) {
+  return useScopedQuery(
+    (s) => queryKeys.m06.consents(s, wanted),
+    (c, signal) => c.get("/consents", ConsentPage, { ...wanted }, { signal }),
+    true,
+    NO_PERSIST,
+    { keepPrevious: true },
   );
 }
 

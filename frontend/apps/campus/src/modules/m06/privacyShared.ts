@@ -14,8 +14,8 @@ import {
   SOURCE_LOCALE,
   type MessageKey,
 } from "@nexus/i18n";
-import { usePeopleByIds, useUsers } from "@nexus/services";
-import { useMemo } from "react";
+import { personName, usePeopleByIds } from "@nexus/services";
+import { useCallback } from "react";
 
 export const PURPOSE_KEY: Readonly<Record<ConsentPurpose, MessageKey>> = {
   ai_features: "m06.purpose.aiFeatures",
@@ -86,20 +86,16 @@ export function day(value: string, locale: string, timeZone: string): string {
   return formatDate(value, { locale: formatLocale(locale), timeZone });
 }
 
-/** Person and user display names (people come masked per G-6; names are not restricted). */
-export function useNames(withUsers: boolean, personIds: readonly (string | null)[] = []) {
-  const users = useUsers(withUsers);
-  const { byId } = usePeopleByIds([
-    ...personIds,
-    ...(users.data?.items ?? []).map((u) => u.personId),
-  ]);
-  return useMemo(() => {
-    const person = new Map<string, string>();
-    for (const p of byId.values()) person.set(p.id, p.preferredName ?? p.legalName);
-    const user = new Map<string, string>();
-    for (const u of users.data?.items ?? []) user.set(u.id, person.get(u.personId) ?? u.email);
-    return { person, user };
-  }, [byId, users.data]);
+/** Names of the people in the rows on the screen; their names are not restricted (G-6). */
+export function useNames(personIds: readonly (string | null)[]): (personId: string) => string {
+  const { byId, isUpdating } = usePeopleByIds(personIds);
+  return useCallback(
+    (personId) => {
+      const person = byId.get(personId);
+      return person ? personName(person) : isUpdating ? "…" : personId;
+    },
+    [byId, isUpdating],
+  );
 }
 
 /**

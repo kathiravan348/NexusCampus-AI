@@ -37,9 +37,12 @@ describe("m06 hooks", () => {
 
   it("loads consents and compliance packs", async () => {
     signInAs(ADMIN);
-    const { result } = renderHook(() => ({ c: useConsents(), p: useCompliancePacks() }), {
-      wrapper: wrapper({ db: freshDb() }),
-    });
+    const { result } = renderHook(
+      () => ({ c: useConsents({ page: 1, pageSize: 25 }), p: useCompliancePacks() }),
+      {
+        wrapper: wrapper({ db: freshDb() }),
+      },
+    );
     await waitFor(() =>
       expect(result.current.c.isSuccess && result.current.p.isSuccess).toBe(true),
     );

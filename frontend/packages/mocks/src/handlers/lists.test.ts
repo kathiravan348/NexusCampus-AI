@@ -88,3 +88,31 @@ describe("search, filters and order (NEX-890)", () => {
     expect((await learnersOf(await search("/learners", { search: learnerNumber }))).total).toBe(1);
   });
 });
+
+describe("accounts and families (NEX-893)", () => {
+  const items = async (answer: Response) =>
+    ((await answer.json()) as { items: { id: string; userId?: string }[] }).items;
+
+  it("finds an account by name or email and narrows by status and id", async () => {
+    const account = mockDb.users.find((row) => row.id === USER.lsPriya)!;
+    const person = mockDb.people.find((row) => row.id === account.personId)!;
+    for (const words of [person.legalName, account.email]) {
+      const found = await items(await search("/users", { search: words, status: account.status }));
+      expect(found.map((row) => row.id)).toEqual([account.id]);
+    }
+    expect(await items(await get(`/users?ids=${account.id},nobody&sort=name`))).toHaveLength(1);
+    expect((await get("/users?sort=email")).status).toBe(400);
+    const roles = await items(await get(`/role-assignments?userIds=${account.id}`));
+    expect(new Set(roles.map((row) => row.userId))).toEqual(new Set([account.id]));
+  });
+
+  it("finds a family by its name or by a member", async () => {
+    const family = mockDb.households.find((row) => row.tenantId === TENANT.littleSteps)!;
+    const member = mockDb.people.find((row) => row.id === family.guardianPersonIds[0])!;
+    for (const words of [family.name, member.legalName]) {
+      const found = await items(await search("/households", { search: words }));
+      expect(found.map((row) => row.id)).toContain(family.id);
+    }
+    expect(await items(await search("/households", { search: "nobody-here" }))).toEqual([]);
+  });
+});

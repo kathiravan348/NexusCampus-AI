@@ -43,6 +43,11 @@ Developers: start Compose, migrate and seed, run `uv run --project backend nexus
 - Where a form takes several learners, each one you choose appears as a button below the field; choose it again to take the learner out.
 - Offline, forms such as **Award points** or **Open visit** offer only the first 50 names in a large institution; finding anyone else needs the internet. Registers, bus lists, trip and hostel roll calls keep their own full lists.
 
+## Long lists
+- A table with more than 100 rows turns pages by itself.
+- If a list has more than 2,000 entries, a notice says **This list is very long** and how many you see. Use a filter or a search to find the others.
+- The list for releasing children in an emergency always holds everybody.
+
 ## Switching user, institution, language, or appearance
 - **Switch user** (in the top bar) opens a window listing the demo roles for your current institution, with **Current** beside your active role. Pick another role to switch right away, or choose **Switch institution** to return to the sign-in screen.
 - **Language** (at the bottom of the menu) lets you pick any language your institution offers. NexusCampus ships in English, Hindi and Tamil.
@@ -67,6 +72,8 @@ Available to administrators from **Institution setup** in the menu (requires an 
 
 ## Users & access
 Available from **Users & access** in the menu to administrators and to staff who may see users. Staff see all colleagues, and learners and guardians only of the places their role is for. You can look at cached lists while offline, but every change needs an internet connection.
+
+The **Users** list shows 25 accounts at a time. **Search** finds an account by name or e-mail, **Status** shows for example only locked ones, and **Order** puts the latest sign-in or the longest without a sign-in first.
 
 - **Users** lists accounts with **Name**, **Contact**, **Roles**, **Status**, and **Last sign-in**. Use **Search** and the **Status** filter to narrow the list. Contact details of children are shown as **Restricted** unless you may see restricted personal data or are the child's guardian.
 - To give an existing guardian or learner an account, open **Invite user**, choose the **Guardian** or **Learner** role, then choose **Person on record** and **Own records only**. Check the name and email before selecting **Send invitation**. The person needs a current profile and a visible email on record. Guardians also need a current learner link. The institution must be live. The picker uses the first page of the people directory. Check **Invited** accounts to see who has yet to sign in.
@@ -217,6 +224,7 @@ Available from **Learners** and **Families** in the menu. Administrators and tea
 - On a profile, **Edit** changes the name, contact details, campus, learner number and admission date. If your role may not see the private details of a child, the form says so and leaves them as they are. **Enrol in a class** puts the learner in a class group from a day on; from that day the learner is on the attendance roll of that class.
 - **Health flags** and **Additional details** appear only with the fields your role is allowed to see; restricted health flags and sensitive fields are hidden from teachers (except for their own family) and omitted rather than shown as empty.
 - **Families** lists each household with its name, home address (when returned), **Members**, and — for each learner — their **Guardians** and **Authorised pickups** (name, relationship, phone number, and valid dates).
+- **Families** shows 10 families at a time; turn pages below the list. **Search families** finds one by any part of the family's name or the name of a member. A search, or a page not opened before, needs the internet.
 - With permission and a connection, choose **Add family**, name the household and select at least one learner. Use **Edit** to change its members, address or language. Household membership alone gives nobody access.
 - Under a learner, choose **Add guardian**. Select an existing adult or enter a new one. Check any matching contact before confirming a different person. Set the relationship, responsibilities, contact order, pickup right and dates. **No emergency contact** means no current unrestricted guardian has a visible phone number.
 - While online, choose **Print contact list** under a learner for current guardian phone numbers in contact order. **Print pickup cards** prepares a separate dated card for each eligible person. The print preview shows the institution’s letterhead and a **Confidential** marking. Choose A4 and switch off browser headers and footers. To keep a private PDF, select the PDF destination in the print dialog and store it securely. Cards do not contain phone numbers or court notes. Check identity and live permissions before releasing a learner. A printed card alone is insufficient. Only family managers can prepare these papers. Keep them secure and discard outdated copies.

@@ -17,7 +17,6 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { day, DSR_KIND_KEY, DSR_STATUS_KEY, DSR_TONE, useNames } from "./privacyShared";
 
 export interface DataRequestsTabProps {
-  readonly canSeeUsers: boolean;
   /** Injected in tests; defaults to the current time. */
   readonly now?: Date;
 }
@@ -25,16 +24,13 @@ export interface DataRequestsTabProps {
 const isOpen = (r: DataSubjectRequest) => r.status === "received" || r.status === "in_progress";
 
 /** Data subject requests with due dates, overdue badge and status steps (received → in progress → done). */
-export function DataRequestsTab({ canSeeUsers, now }: DataRequestsTabProps) {
+export function DataRequestsTab({ now }: DataRequestsTabProps) {
   const t = useText();
   const toast = useToast();
   const { locale, timeZone } = useRuntime();
   const requests = useDataRequests();
   const update = useUpdateDataRequest();
-  const names = useNames(
-    canSeeUsers,
-    (requests.data?.items ?? []).map((r) => r.personId),
-  );
+  const nameOf = useNames((requests.data?.items ?? []).map((r) => r.personId));
   const [openId, setOpenId] = useState<string | null>(null);
   const [rejecting, setRejecting] = useState(false);
   const [reason, setReason] = useState("");
@@ -48,7 +44,7 @@ export function DataRequestsTab({ canSeeUsers, now }: DataRequestsTabProps) {
     () => [
       {
         id: "person",
-        accessorFn: (r) => names.person.get(r.personId) ?? r.personId,
+        accessorFn: (r) => nameOf(r.personId),
         header: t("m06.requests.colPerson"),
         meta: { primary: true },
         cell: ({ row }) => (
@@ -61,7 +57,7 @@ export function DataRequestsTab({ canSeeUsers, now }: DataRequestsTabProps) {
               setReason("");
             }}
           >
-            {names.person.get(row.original.personId) ?? row.original.personId}
+            {nameOf(row.original.personId)}
           </button>
         ),
       },
@@ -95,7 +91,7 @@ export function DataRequestsTab({ canSeeUsers, now }: DataRequestsTabProps) {
         ),
       },
     ],
-    [t, names, locale, timeZone, overdue],
+    [t, nameOf, locale, timeZone, overdue],
   );
 
   const current = requests.data?.items.find((r) => r.id === openId) ?? null;
@@ -148,7 +144,7 @@ export function DataRequestsTab({ canSeeUsers, now }: DataRequestsTabProps) {
           open
           onOpenChange={(next) => !next && setOpenId(null)}
           title={t(DSR_KIND_KEY[current.kind])}
-          description={names.person.get(current.personId) ?? current.personId}
+          description={nameOf(current.personId)}
           footer={
             <Button variant="secondary" onClick={() => setOpenId(null)}>
               {t("common.close")}

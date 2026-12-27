@@ -89,7 +89,8 @@ export function useEmergencyBroadcasts(eventId: string | null = null) {
 export function useMusterEntries(filters: MusterEntryFilters = {}) {
   return useScopedQuery(
     (s) => queryKeys.m85.musterEntries(s, filters),
-    (c, signal) => c.get("/muster-entries", MusterPage, { ...all, ...filters }, { signal }),
+    (c, signal) =>
+      c.get("/muster-entries", MusterPage, { ...all, ...filters }, { signal, everyRow: true }),
   );
 }
 

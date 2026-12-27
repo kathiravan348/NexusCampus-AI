@@ -2,14 +2,27 @@
 
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Body, Depends
+from fastapi import APIRouter, Body, Depends, Query
 from sqlalchemy import Select, func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from nexus.core.bodies import parse_body
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import CATALOGUE, Authorized, require
-from nexus.modules.m02.lists import READ, PersonFilter, PersonSearchIn, narrowed, person_filter, readable_people
+from nexus.core.schemas import Contract
+from nexus.core.search import Ids, given
+from nexus.modules.m02.lists import (
+    READ,
+    PersonFilter,
+    PersonSearchIn,
+    UserFilter,
+    UserSearchIn,
+    narrowed,
+    narrowed_users,
+    person_filter,
+    readable_people,
+    user_filter,
+)
 from nexus.modules.m02.models import Person, User
 from nexus.modules.m02.reach import family_people_at, people_at
 from nexus.modules.m02.schemas import (
@@ -92,11 +105,22 @@ async def _people(auth: Authorized, wanted: PersonFilter, page: PageQuery) -> Pa
 
 
 @router.get("/users", response_model=Page[UserOut])
-async def users(auth: UserReader, page: Paging) -> Page[UserOut]:
+async def users(auth: UserReader, page: Paging, wanted: Annotated[UserFilter, Depends(user_filter)]) -> Page[UserOut]:
+    return await _users(auth, wanted, page)
+
+
+@router.post("/users/search", response_model=Page[UserOut])
+async def search_users(auth: UserReader, body: Annotated[Any, Body()]) -> Page[UserOut]:
+    """Accounts by typed name or email; a `POST`, so that neither stands in an address or a log."""
+    wanted = parse_body(UserSearchIn, body)
+    return await _users(auth, wanted, wanted.paging)
+
+
+async def _users(auth: Authorized, wanted: UserFilter, page: PageQuery) -> Page[UserOut]:
     family = await family_of(auth.ctx.db, auth.ctx.person_id)
     query = select(*(getattr(User, key) for key in UserOut.model_fields))
     query = query.where(User.person_id.in_(people_at(auth, READ, family)))
-    rows, total = await _rows(auth.ctx.db, query.order_by(User.created_at, User.id), page)
+    rows, total = await _rows(auth.ctx.db, narrowed_users(query, wanted), page)
     return Page.of([UserOut.model_validate(r) for r in rows], total, page)
 
 
@@ -124,13 +148,21 @@ async def permissions(auth: RoleManager, page: Paging) -> Page[PermissionOut]:
     return Page.of(items[page.offset : page.offset + page.page_size], len(items), page)
 
 
+class AssignmentFilter(Contract):
+    user_ids: Ids | None = None
+
+
 @router.get("/role-assignments", response_model=Page[RoleAssignmentOut])
-async def role_assignments(auth: RoleManager, page: Paging) -> Page[RoleAssignmentOut]:
+async def role_assignments(
+    auth: RoleManager, page: Paging, user_ids: Annotated[str | None, Query(alias="userIds")] = None
+) -> Page[RoleAssignmentOut]:
+    wanted = parse_body(AssignmentFilter, given({"userIds": user_ids}, lists=("userIds",)))
     sql = (
         "SELECT id, tenant_id, user_id, role_id, scope_kind, scope_target_id, academic_year_id, "
         "effective_from, effective_to, granted_by, created_at FROM role_assignments"
     )
-    rows, total = await _page(auth.ctx.db, sql, "", {}, page)
+    where = "" if wanted.user_ids is None else "WHERE user_id = ANY(:users)"
+    rows, total = await _page(auth.ctx.db, sql, where, {"users": wanted.user_ids} if where else {}, page)
     return Page.of([assignment_out(r) for r in rows], total, page)
 
 

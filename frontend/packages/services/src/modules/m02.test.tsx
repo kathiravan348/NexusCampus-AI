@@ -8,10 +8,10 @@ import {
   useRoles,
   useSaveRole,
   useSessions,
-  useUsers,
   useUsersWithoutStaffProfile,
   useMe,
 } from "./m02";
+import { useNamesOfUsers, useUserPage } from "./find";
 
 startMockServer();
 
@@ -25,10 +25,24 @@ describe("m02 hooks", () => {
     expect(result.current.data?.permissions).toContain("m05.plan.read");
   });
 
+  it("names only the accounts that were asked for", async () => {
+    signInAs(ADMIN);
+    const { result } = renderHook(() => useNamesOfUsers([ADMIN.userId, null, ADMIN.userId]), {
+      wrapper: wrapper({ db: freshDb() }),
+    });
+    await waitFor(() => expect(result.current.get(ADMIN.userId)).toBeTruthy());
+    await waitFor(() => expect(result.current.get(ADMIN.userId)).not.toContain("@"));
+    expect(result.current.size).toBe(1);
+  });
+
   it("invites a user and refetches the users list", async () => {
     signInAs(ADMIN);
     const { result } = renderHook(
-      () => ({ users: useUsers(), roles: useRoles(), invite: useInviteUser() }),
+      () => ({
+        users: useUserPage({ sort: "name", page: 1, pageSize: 200 }),
+        roles: useRoles(),
+        invite: useInviteUser(),
+      }),
       { wrapper: wrapper({ db: freshDb() }) },
     );
     await waitFor(() =>

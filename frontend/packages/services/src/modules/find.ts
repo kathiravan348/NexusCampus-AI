@@ -2,12 +2,15 @@ import {
   LIST_IDS_MAX,
   LearnerSchema,
   PersonSchema,
+  UserSchema,
   pageSchema,
   type Learner,
   type LearnerFilter,
   type Page,
   type Person,
   type PersonFilter,
+  type User,
+  type UserFilter,
 } from "@nexus/contracts";
 import { useMemo } from "react";
 import type { ApiClient, Parser } from "../client";
@@ -18,21 +21,23 @@ import { NO_PERSIST, useScopedQuery } from "../query";
 
 const LearnerPage = pageSchema(LearnerSchema);
 const PeoplePage = pageSchema(PersonSchema);
+const UserPage = pageSchema(UserSchema);
 /** Typed words are not kept for long and never written to the device. */
-const SEARCH = { keepPrevious: true, gcTime: 5 * 60 * 1000 } as const;
+export const SEARCH = { keepPrevious: true, gcTime: 5 * 60 * 1000 } as const;
 
-interface Paged {
+export interface Paged {
   readonly search?: string;
   readonly page?: number;
   readonly pageSize?: number;
 }
 export type LearnerListQuery = LearnerFilter & Paged;
 export type PersonListQuery = PersonFilter & Paged;
+export type UserListQuery = UserFilter & Paged;
 
-type ListQuery = LearnerListQuery | PersonListQuery;
+type ListQuery = LearnerListQuery | PersonListQuery | UserListQuery;
 
 /** Typed words go in a body, so that no name stands in an address; everything else is a plain `GET`. */
-function read<T>(
+export function readList<T>(
   c: ApiClient,
   path: string,
   schema: Parser<T>,
@@ -54,7 +59,7 @@ export function useLearnerPage(wanted: LearnerListQuery, enabled = true) {
   const typed = Boolean(wanted.search?.trim());
   return useScopedQuery<Page<Learner>>(
     (s) => queryKeys.m13.learnerPage(s, wanted),
-    (c, signal) => read(c, "/learners", LearnerPage, wanted, signal),
+    (c, signal) => readList(c, "/learners", LearnerPage, wanted, signal),
     enabled,
     typed ? NO_PERSIST : undefined,
     typed ? SEARCH : { keepPrevious: true },
@@ -65,7 +70,18 @@ export function usePeoplePage(wanted: PersonListQuery, enabled = true) {
   const typed = Boolean(wanted.search?.trim());
   return useScopedQuery<Page<Person>>(
     (s) => queryKeys.m02.peoplePage(s, wanted),
-    (c, signal) => read(c, "/people", PeoplePage, wanted, signal),
+    (c, signal) => readList(c, "/people", PeoplePage, wanted, signal),
+    enabled,
+    typed ? NO_PERSIST : undefined,
+    typed ? SEARCH : { keepPrevious: true },
+  );
+}
+
+export function useUserPage(wanted: UserListQuery, enabled = true) {
+  const typed = Boolean(wanted.search?.trim());
+  return useScopedQuery<Page<User>>(
+    (s) => queryKeys.m02.userPage(s, wanted),
+    (c, signal) => readList(c, "/users", UserPage, wanted, signal),
     enabled,
     typed ? NO_PERSIST : undefined,
     typed ? SEARCH : { keepPrevious: true },
@@ -85,6 +101,8 @@ async function inParts<T>(ids: readonly string[], ask: (part: string[]) => Promi
   for (let i = 0; i < ids.length; i += LIST_IDS_MAX) parts.push(ids.slice(i, i + LIST_IDS_MAX));
   return (await Promise.all(parts.map(ask))).flatMap((page) => page.items);
 }
+
+export const personName = (person: Person): string => person.preferredName ?? person.legalName;
 
 export interface Found<T> {
   readonly byId: ReadonlyMap<string, T>;
@@ -106,7 +124,7 @@ export function usePeopleByIds(ids: Ids, enabled = true): Found<Person> {
     (s) => queryKeys.m02.peopleByIds(s, wanted),
     (c, signal) =>
       inParts(wanted, (part) =>
-        read(c, "/people", PeoplePage, { ids: part, ...wholePart }, signal),
+        readList(c, "/people", PeoplePage, { ids: part, ...wholePart }, signal),
       ),
     enabled && wanted.length > 0,
     undefined,
@@ -115,6 +133,29 @@ export function usePeopleByIds(ids: Ids, enabled = true): Found<Person> {
   const byId = useMemo(() => new Map((data ?? []).map((row) => [row.id, row])), [data]);
   const isUpdating = enabled && wanted.length > 0 && (isLoading || isPlaceholderData);
   return { byId, isLoading, isUpdating, isError, error, refetch };
+}
+
+/** Names of the accounts with these ids: the person's, or the email where the person may not be read. */
+export function useNamesOfUsers(ids: Ids, enabled = true): ReadonlyMap<string, string> {
+  const wanted = useIds(ids);
+  const { data } = useScopedQuery<User[]>(
+    (s) => queryKeys.m02.usersByIds(s, wanted),
+    (c, signal) =>
+      inParts(wanted, (part) =>
+        readList(c, "/users", UserPage, { ids: part, ...wholePart }, signal),
+      ),
+    enabled && wanted.length > 0,
+    undefined,
+    { keepPrevious: true },
+  );
+  const { byId } = usePeopleByIds((data ?? []).map((user) => user.personId));
+  return useMemo(() => {
+    const nameOf = (user: User) => {
+      const person = byId.get(user.personId);
+      return person ? personName(person) : user.email;
+    };
+    return new Map((data ?? []).map((user) => [user.id, nameOf(user)]));
+  }, [data, byId]);
 }
 
 /** Which id is known: the learner's own, the person's or that of the learner profile. */
@@ -131,7 +172,7 @@ export function useLearnersByIds(
     (s) => queryKeys.m13.learnersByIds(s, kind, wanted),
     (c, signal) =>
       inParts(wanted, (part) =>
-        read(c, "/learners", LearnerPage, { [kind]: part, ...wholePart }, signal),
+        readList(c, "/learners", LearnerPage, { [kind]: part, ...wholePart }, signal),
       ),
     enabled && wanted.length > 0,
     undefined,
@@ -141,8 +182,6 @@ export function useLearnersByIds(
   const isUpdating = enabled && wanted.length > 0 && (isLoading || isPlaceholderData);
   return { byId, isLoading, isUpdating, isError, error, refetch };
 }
-
-export const personName = (person: Person): string => person.preferredName ?? person.legalName;
 
 const KEY_OF = { ids: "id", personIds: "personId", roleProfileIds: "roleProfileId" } as const;
 

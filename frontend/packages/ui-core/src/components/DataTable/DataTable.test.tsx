@@ -120,6 +120,50 @@ describe("DataTable", () => {
     expect(within(table).getByText("Chandra")).toBeInTheDocument();
   });
 
+  it("turns pages by itself when there are too many rows to draw", () => {
+    const rows = Array.from({ length: 101 }, (_, n) => ({
+      id: `r${n}`,
+      name: `Row ${n}`,
+      code: "",
+      score: n,
+      notes: "",
+    }));
+    const { rerender } = renderWithI18n(
+      <DataTable columns={columns} data={rows.slice(0, 100)} caption="Learners" />,
+    );
+    const table = () => within(screen.getByRole("table", { name: "Learners" }));
+    expect(table().getByText("Row 99")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Next page" })).not.toBeInTheDocument();
+
+    rerender(
+      <I18nProvider locale="en">
+        <DataTable columns={columns} data={rows} caption="Learners" />
+      </I18nProvider>,
+    );
+    expect(table().getByText("Row 49")).toBeInTheDocument();
+    expect(table().queryByText("Row 50")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+    expect(table().getByText("Row 50")).toBeInTheDocument();
+  });
+
+  it("shows a value that a column learns later, e.g. a name that was still loading", () => {
+    const rows = [{ id: "1", name: "", code: "a", score: 1, notes: "" }];
+    const named = (names: Record<string, string>): ColumnDef<LearnerRow>[] => [
+      { id: "who", header: "Who", accessorFn: (row) => names[row.id] ?? "…" },
+    ];
+    const { rerender } = renderWithI18n(
+      <DataTable columns={named({})} data={rows} caption="Learners" />,
+    );
+    const table = within(screen.getByRole("table", { name: "Learners" }));
+    expect(table.getByText("…")).toBeInTheDocument();
+    rerender(
+      <I18nProvider locale="en">
+        <DataTable columns={named({ "1": "Amina" })} data={rows} caption="Learners" />
+      </I18nProvider>,
+    );
+    expect(table.getByText("Amina")).toBeInTheDocument();
+  });
+
   it("renders loading, error, and localized empty states", () => {
     const { rerender } = renderWithI18n(
       <DataTable columns={columns} data={[]} caption="Learners" loading />,

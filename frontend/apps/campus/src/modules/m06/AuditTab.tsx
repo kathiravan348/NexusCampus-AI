@@ -1,6 +1,6 @@
 import type { AuditEvent } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import { useAuditEvents, type AuditFilters } from "@nexus/services";
+import { useAuditEvents, useNamesOfUsers, type AuditFilters } from "@nexus/services";
 import {
   Badge,
   Button,
@@ -8,14 +8,14 @@ import {
   EmptyState,
   Input,
   Modal,
-  Select,
   type DataTableProps,
 } from "@nexus/ui-core";
 import { ScrollText, ShieldAlert } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
+import { UserField } from "../../app/PersonField";
 import { useRuntime } from "../../app/TenantRuntime";
 import { ChainCheck } from "./ChainCheck";
-import { useNames, when } from "./privacyShared";
+import { when } from "./privacyShared";
 
 const PAGE_SIZES = [25, 50, 100];
 
@@ -23,7 +23,6 @@ const PAGE_SIZES = [25, 50, 100];
 export function AuditTab({ canSeeUsers }: { readonly canSeeUsers: boolean }) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
-  const names = useNames(canSeeUsers);
   const [action, setAction] = useState("");
   const [actorId, setActorId] = useState("");
   const [from, setFrom] = useState("");
@@ -44,13 +43,17 @@ export function AuditTab({ canSeeUsers }: { readonly canSeeUsers: boolean }) {
   const filtered = Object.keys(filters).length > 0;
   const events = useAuditEvents(filters, page, pageSize);
   const rows = events.data?.items ?? [];
+  const names = useNamesOfUsers(
+    rows.map((e) => (e.actorKind === "user" ? e.actorId : null)),
+    canSeeUsers,
+  );
 
   const actor = useCallback(
     (e: AuditEvent) => {
       if (e.actorKind === "system") return t("m06.audit.system");
       if (e.actorKind === "provider_grant") return t("m06.audit.providerStaff");
       if (e.actorKind === "api_client") return t("m06.audit.apiClient");
-      return names.user.get(e.actorId ?? "") ?? e.actorId ?? "";
+      return names.get(e.actorId ?? "") ?? e.actorId ?? "";
     },
     [t, names],
   );
@@ -117,8 +120,6 @@ export function AuditTab({ canSeeUsers }: { readonly canSeeUsers: boolean }) {
     [t, locale, timeZone, actor],
   );
 
-  const userOptions = [...names.user.entries()].map(([value, label]) => ({ value, label }));
-
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -131,13 +132,13 @@ export function AuditTab({ canSeeUsers }: { readonly canSeeUsers: boolean }) {
             setPage(1);
           }}
         />
-        <Select
+        <UserField
           label={t("m06.audit.filterActor")}
-          options={[{ value: "", label: t("m06.audit.anyone") }, ...userOptions]}
+          noneLabel={t("m06.audit.anyone")}
           value={actorId}
           disabled={!canSeeUsers}
-          onChange={(e) => {
-            setActorId(e.target.value);
+          onChange={(id) => {
+            setActorId(id);
             setPage(1);
           }}
         />

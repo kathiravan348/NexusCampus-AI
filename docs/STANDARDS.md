@@ -15,6 +15,7 @@
 - Search and vectors use PostgreSQL only: full text, trigram and `pgvector` (D47).
 - `Person` is separate from `RoleProfile`; records have validity dates; audit is append-only and hash-chained; retention states are active, archived, crypto-shredded; one domain event envelope (D25).
 - Lists use `{ items, total, page, pageSize }`, errors use `ApiError`; contracts are versioned (D15, D31).
+- A list on a screen is whole or says what is missing: up to 2,000 rows are gathered, more are searched and paged by the server (D358).
 - Stages can be added; module and task IDs never change (D3, D18). Released contracts and screens are frozen: a change needs a new task and the Owner's OK (D43, D56, D78, D96, D173, D208, D284). A new write is an added input shape, not a change to a frozen read shape (D96).
 - Shipped infrastructure is open source only: OpenBao, not Vault, and Valkey, not Redis (D46, D48).
 

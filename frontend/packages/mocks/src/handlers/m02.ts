@@ -3,6 +3,7 @@ import {
   PermissionSchema,
   PersonSchema,
   PersonSearchSchema,
+  UserSearchSchema,
   RoleAssignmentSchema,
   RoleProfileSchema,
   RoleSchema,
@@ -16,8 +17,8 @@ import { z } from "zod";
 import { READ_RESTRICTED, familyOf, maskPerson, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { familyPeopleAt, peopleAt } from "./peopleReach";
-import { narrowPeople, personFilter, readablePeople } from "./lists";
-import { found, get, list, ok, searched } from "./route";
+import { narrowPeople, narrowUsers, personFilter, userFilter, readablePeople } from "./lists";
+import { found, get, list, ok, param, searched } from "./route";
 import { readBody, writeRoute } from "./write";
 import { hasStaffProfile, holdsStaffRole } from "./m02Store";
 import { m02WriteHandlers } from "./m02Writes";
@@ -45,6 +46,11 @@ export const MeResponseSchema = z.strictObject({
   permissions: z.array(PermissionCodeSchema),
 });
 export type MeResponse = z.infer<typeof MeResponseSchema>;
+
+function readableUsers(viewer: Viewer) {
+  const reach = peopleAt(viewer, USER_READ);
+  return ofTenant(mockDb.users, viewer.tenantId).filter((row) => reach.has(row.personId));
+}
 
 export const m02Handlers = [
   get("/me", { module: M }, (ctx) => {
@@ -75,13 +81,13 @@ export const m02Handlers = [
   }),
 
   get("/users", { module: M, permission: USER_READ }, (ctx) => {
-    const reach = peopleAt(ctx.viewer, USER_READ);
-    const users = ofTenant(mockDb.users, ctx.viewer.tenantId);
-    return list(
-      ctx,
-      users.filter((row) => reach.has(row.personId)),
-      pageSchema(UserSchema),
-    );
+    const rows = narrowUsers(ctx.viewer, readableUsers(ctx.viewer), userFilter(ctx.url));
+    return list(ctx, rows, pageSchema(UserSchema));
+  }),
+  writeRoute("post", "/users/search", { module: M, permission: USER_READ }, async (ctx) => {
+    const wanted = await readBody(ctx.request, UserSearchSchema);
+    const rows = narrowUsers(ctx.viewer, readableUsers(ctx.viewer), wanted);
+    return searched(ctx, rows, wanted, (row) => row, pageSchema(UserSchema));
   }),
 
   /** Accounts with a role that staff hold and no staff profile (NEX-786). */
@@ -101,13 +107,15 @@ export const m02Handlers = [
     list(ctx, mockDb.permissions, pageSchema(PermissionSchema)),
   ),
 
-  get("/role-assignments", { module: M, permission: "m02.role.manage" }, (ctx) =>
-    list(
+  get("/role-assignments", { module: M, permission: "m02.role.manage" }, (ctx) => {
+    const userIds = param(ctx.url, "userIds")?.split(",");
+    const rows = ofTenant(mockDb.roleAssignments, ctx.viewer.tenantId);
+    return list(
       ctx,
-      ofTenant(mockDb.roleAssignments, ctx.viewer.tenantId),
+      userIds ? rows.filter((row) => userIds.includes(row.userId)) : rows,
       pageSchema(RoleAssignmentSchema),
-    ),
-  ),
+    );
+  }),
 
   get("/sso-providers", { module: M, permission: "m02.sso.manage" }, (ctx) =>
     list(ctx, ofTenant(mockDb.ssoProviders, ctx.viewer.tenantId), pageSchema(SsoProviderSchema)),

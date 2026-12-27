@@ -1,6 +1,6 @@
 import { DEMO_PERSONAS, HOUSEHOLD, PERSON, USER } from "@nexus/mocks";
 import { renderHook, waitFor } from "@testing-library/react";
-import { useAuthorisedPickups, useGuardianRelationships, useHouseholds } from "../index";
+import { useAuthorisedPickups, useGuardianRelationships, useHouseholdPage } from "../index";
 import { freshDb, signInAs, startMockServer, wrapper } from "../test-utils";
 
 startMockServer();
@@ -11,7 +11,7 @@ describe("M14 hooks", () => {
     signInAs(teacher);
     const { result } = renderHook(
       () => ({
-        households: useHouseholds(),
+        households: useHouseholdPage({}),
         relationships: useGuardianRelationships(PERSON.rvElla),
       }),
       { wrapper: wrapper({ db: freshDb() }) },

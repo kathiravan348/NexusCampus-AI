@@ -1,6 +1,6 @@
 import { TENANT } from "@nexus/mocks";
 import { server } from "@nexus/mocks/node";
-import { useServices } from "@nexus/services";
+import { useFeeHeads, useServices } from "@nexus/services";
 import { act, screen, waitFor, within } from "@testing-library/react";
 import { Users } from "lucide-react";
 import { HttpResponse, http } from "msw";
@@ -30,6 +30,34 @@ describe("Shell", () => {
     expect(within(nav).getByRole("link", { name: "User" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("note")).toBeInTheDocument();
     expect(screen.queryByText("This institution is frozen")).not.toBeInTheDocument();
+  });
+
+  it("says so while a list on the screen is too long to be loaded whole", async () => {
+    server.use(
+      http.get("*/api/v1/fee-heads", ({ request }) => {
+        const page = Number(new URL(request.url).searchParams.get("page") ?? 1);
+        return HttpResponse.json({ items: [], total: 9600, page, pageSize: 200 });
+      }),
+    );
+    function LongList() {
+      useFeeHeads();
+      return <p>long list</p>;
+    }
+    const modules: readonly ModuleEntry[] = [
+      {
+        moduleId: "M02",
+        path: "people",
+        navKey: "m02.persona.user",
+        summaryKey: "m02.nav.summary",
+        icon: Users,
+        permission: "m02.user.read",
+        offlineLevel: "L1",
+        load: () => Promise.resolve({ default: LongList }),
+      },
+    ];
+    renderApp("/people", { as: persona(TENANT.littleSteps, "admin"), modules });
+    expect(await screen.findByText("This list is very long")).toBeInTheDocument();
+    expect(screen.getByText(/of 9,600 entries/)).toBeInTheDocument();
   });
 
   it("shows the frozen-institution banner only after a 423 tenant_frozen response", async () => {

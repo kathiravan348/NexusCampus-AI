@@ -61,7 +61,7 @@ export function PrivacyPage() {
                 {
                   value: "consents",
                   label: t("m06.privacy.tabConsents"),
-                  content: <ConsentsTab canSeeUsers={canSeeUsers} />,
+                  content: <ConsentsTab />,
                 },
               ]
             : []),
@@ -70,7 +70,7 @@ export function PrivacyPage() {
                 {
                   value: "requests",
                   label: t("m06.privacy.tabRequests"),
-                  content: <DataRequestsTab canSeeUsers={canSeeUsers} />,
+                  content: <DataRequestsTab />,
                 },
               ]
             : []),

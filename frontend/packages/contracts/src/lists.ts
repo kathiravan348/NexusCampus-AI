@@ -3,6 +3,7 @@ import { IdSchema } from "./common";
 import { LearnerStatusSchema } from "./learners";
 import { PageQuerySchema } from "./page";
 import { RoleProfileKindSchema } from "./person";
+import { UserStatusSchema } from "./user";
 
 /** Most ids one request may ask for. */
 export const LIST_IDS_MAX = 100;
@@ -61,3 +62,30 @@ export const PersonSearchSchema = z.strictObject({
   search: SearchTextSchema,
 });
 export type PersonSearch = z.input<typeof PersonSearchSchema>;
+
+/** `lastSignIn` puts those who never signed in last. */
+export const UserSortSchema = z.enum(["name", "-name", "lastSignIn", "-lastSignIn"]);
+export type UserSort = z.infer<typeof UserSortSchema>;
+
+/** Filters of `GET /users`. */
+export const UserFilterSchema = z.strictObject({
+  status: UserStatusSchema.optional(),
+  ids: IdsSchema.optional(),
+  sort: UserSortSchema.optional(),
+});
+export type UserFilter = z.infer<typeof UserFilterSchema>;
+
+/** Body of `POST /users/search`: every word must occur in the name or the email. */
+export const UserSearchSchema = z.strictObject({
+  ...UserFilterSchema.shape,
+  ...PageQuerySchema.shape,
+  search: SearchTextSchema,
+});
+export type UserSearch = z.input<typeof UserSearchSchema>;
+
+/** Body of `POST /households/search`: every word must occur in the family's name or in that of one member. */
+export const HouseholdSearchSchema = z.strictObject({
+  ...PageQuerySchema.shape,
+  search: SearchTextSchema,
+});
+export type HouseholdSearch = z.input<typeof HouseholdSearchSchema>;

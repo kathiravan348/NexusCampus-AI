@@ -17,7 +17,7 @@ describe("ConsentsTab", () => {
     await waitFor(() =>
       expect(within(table).queryByText("Oliver Bennett")).not.toBeInTheDocument(),
     );
-    const row = within(table).getByText("Leo Shah").closest("tr")!;
+    const row = (await within(table).findByText("Leo Shah")).closest("tr")!;
     expect(within(row).getByText("Photos and media")).toBeInTheDocument();
     expect(within(row).getByText("Pending")).toBeInTheDocument();
   });

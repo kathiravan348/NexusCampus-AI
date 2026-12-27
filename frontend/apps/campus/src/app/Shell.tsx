@@ -1,5 +1,5 @@
 import { useText } from "@nexus/i18n";
-import { DATA_MODE, useDeviceHeartbeat, useTenantFrozen } from "@nexus/services";
+import { DATA_MODE, useCutList, useDeviceHeartbeat, useTenantFrozen } from "@nexus/services";
 import { AppShell, Banner, DemoBanner, NavItem } from "@nexus/ui-core";
 import { House } from "lucide-react";
 import { Link, Outlet, useLocation, useOutletContext } from "react-router";
@@ -33,14 +33,20 @@ export function Shell({ modules }: { readonly modules: readonly ModuleEntry[] })
   const access = useModuleAccess();
   const visibleModules = modules.filter((m) => m.inMenu !== false && access.isVisible(m));
   const tenantFrozen = useTenantFrozen();
+  const cut = useCutList();
   const isMock = DATA_MODE === "mock";
   const banner =
-    isMock || tenantFrozen ? (
+    isMock || tenantFrozen || cut ? (
       <>
         {isMock && <DemoBanner />}
         {tenantFrozen && (
           <Banner tone="warning" title={t("common.tenantFrozen.title")}>
             {t("common.tenantFrozen.body")}
+          </Banner>
+        )}
+        {cut && (
+          <Banner tone="info" title={t("common.cutList.title")}>
+            {t("common.cutList.body", { shown: cut.shown, total: cut.total })}
           </Banner>
         )}
       </>
