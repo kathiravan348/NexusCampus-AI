@@ -71,10 +71,10 @@
 
 | ID | Title | Status | Owner | Depends on |
 |---|---|---|---|---|
-| NEX-902 | Engineering college, with two placement seasons, internships, alumni and **Owner review** | draft | — | 898 |
-| NEX-903 | Arts & science college | draft | — | 902 |
-| NEX-904 | Polytechnic | draft | — | 902 |
-| NEX-905 | Nursing & allied health college | draft | — | 902 |
+| NEX-902 | Engineering college, with two placement seasons, internships, alumni and **Owner review** | done | Claude | 898 |
+| NEX-903 | Arts & science college | done | Claude | 902 |
+| NEX-904 | Polytechnic | done | Claude | 902 |
+| NEX-905 | Nursing & allied health college | done | Claude | 902 |
 | NEX-906 | NEET / JEE / TNPSC academy, with **Owner review** | draft | — | 898 |
 | NEX-907 | University: the full-size test | draft | — | 903 |
 
