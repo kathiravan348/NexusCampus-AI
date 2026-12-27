@@ -31,7 +31,7 @@ export function Shell({ modules }: { readonly modules: readonly ModuleEntry[] })
   const { pathname } = useLocation();
   const { tenantName } = useRuntime();
   const access = useModuleAccess();
-  const visibleModules = modules.filter((m) => access.isVisible(m));
+  const visibleModules = modules.filter((m) => m.inMenu !== false && access.isVisible(m));
   const tenantFrozen = useTenantFrozen();
   const isMock = DATA_MODE === "mock";
   const banner =

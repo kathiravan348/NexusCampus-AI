@@ -10,19 +10,17 @@ from ipaddress import IPv4Address
 
 import httpx2
 from sqlalchemy import func, or_, select, text, update
-from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from nexus.core.entitlements import module_enabled
 from nexus.core.errors import ApiError
-from nexus.core.events import emit_event
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.ids import new_id
 from nexus.core.tenancy import TenantContext, tenant_transaction
 from nexus.core.vault import HttpVault, key_name
-from nexus.modules.m07.models import NotificationTemplate
 from nexus.modules.m92 import probe
 from nexus.modules.m92.models import FIELD, Camera, CameraProblem, CameraRecorder
+from nexus.modules.m92.tell import tell
 from nexus.settings import Settings
 
 log = logging.getLogger("nexus.m92")
@@ -119,22 +117,7 @@ async def _tell(session: AsyncSession, ctx: TenantContext, recorder: CameraRecor
     people = list(await session.scalars(_MANAGERS, {"campus": recorder.campus_id, "right": MANAGE, "now": now}))
     if not people:
         return
-    for locale, body in TEXTS.items():
-        template = insert(NotificationTemplate).values(
-            id=new_id("ntp"),
-            tenant_id=ctx.tenant_id,
-            event_type=EVENT,
-            channel="push",
-            locale=locale,
-            body=body,
-            version=1,
-            enabled=True,
-            updated_at=now,
-        )
-        await session.execute(template.on_conflict_do_nothing(constraint="one_per_event_channel_locale"))
-    payload = {"recipientPersonIds": people, "values": {}, "urgent": False, "channels": ["push"]}
-    source = f"m92-problem-{problems[0].id}"
-    await emit_event(session, ctx, event_type=EVENT, actor_id=None, correlation_id=source, payload=payload)
+    await tell(session, ctx, EVENT, TEXTS, people, f"m92-problem-{problems[0].id}", now)
 
 
 async def _settle(session: AsyncSession, ctx: TenantContext, item: Item, report: probe.Report, now: datetime) -> None:

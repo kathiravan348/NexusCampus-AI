@@ -112,6 +112,11 @@ class Settings(BaseSettings):
     #: Where the recorders of the school are, e.g. `["192.168.10.0/24"]` (M92, D348). The worker contacts no recorder
     #: outside these networks; empty = none at all.
     camera_networks: list[IPv4Network] = []
+    #: The video server of the school (MediaMTX, M92, D350), reached inside the installation only: its control API, its
+    #: WebRTC sign-on and the password of both. Any of them empty = nobody can watch.
+    video_api_url: str = ""
+    video_webrtc_url: str = ""
+    video_password: SecretStr = SecretStr("")
     #: Nexus Control base URL for outbound PII-free health reports (NEX-114).
     control_url: str = "https://control.nexuscampus.example"
     #: Per-deployment bearer token issued by `nexus-control-agent-token`; empty = not paired.

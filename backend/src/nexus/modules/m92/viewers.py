@@ -1,7 +1,7 @@
 """M92 who may watch (NEX-868, D311 (5), D346, D349): people chosen by name, and the lock on classrooms.
 
 No right lets anybody watch. The roles only say who can be chosen, and they are asked again each time: a role that
-ends takes the person out. NEX-869 asks `watchers` once more before it shows a picture."""
+ends takes the person out, also while they watch (`watching.py`)."""
 
 from typing import Annotated, Any
 
@@ -18,7 +18,7 @@ from nexus.modules.m02.models import Person, RoleProfile
 from nexus.modules.m53.service import profiles
 from nexus.modules.m60.service import tenant_today
 from nexus.modules.m78.pages import now
-from nexus.modules.m92.models import PLACES, Camera, CameraRecorder, CameraViewer, ClassroomRule
+from nexus.modules.m92.models import PLACES, Camera, CameraRecorder, CameraViewer, CameraViewing, ClassroomRule
 from nexus.modules.m92.schemas import (
     CameraChoice,
     CampusChoice,
@@ -33,10 +33,18 @@ from nexus.modules.m92.schemas import (
     ViewerOut,
     ViewerRow,
 )
+from nexus.modules.m92.tell import tell
 from nexus.modules.m92.watchers import watchers
+from nexus.modules.m92.watching import end_views
 from nexus.modules.online import Writer, conflict, invalid_field, not_found, online_writer, out, parse, read_any
 
 CHOOSE = "m92.viewers.manage"
+CHOSEN = "m92.viewer.chosen"
+TEXTS = {
+    "en": "You were chosen to watch cameras of your school. Open Watch cameras to see which ones and when.",
+    "hi": "आपको अपने स्कूल के कैमरे देखने के लिए चुना गया है। कौन से और कब, यह देखने के लिए कैमरे देखें खोलें।",
+    "ta": "உங்கள் பள்ளியின் கேமராக்களைப் பார்க்க நீங்கள் தேர்ந்தெடுக்கப்பட்டுள்ளீர்கள். எவை, எப்போது என்பதை அறிய கேமராக்களைப் பார் என்பதைத் திறக்கவும்.",
+}
 router = APIRouter(prefix="/api/v1", tags=["m92"])
 Chooser = Annotated[Authorized, Depends(read_any("M92", CHOOSE), scope="function")]
 Decider = Annotated[Writer, Depends(online_writer("M92", CHOOSE), scope="function")]
@@ -182,11 +190,12 @@ async def choose(writer: Decider, request: Request) -> ViewerOut:
     db.add(row)
     fields = ("staffProfileId", "cameraIds", "weekdays", "startTime", "endTime", "from", "to")
     await writer.audit("cameraViewer", row.id, *fields)
+    await tell(db, auth.ctx.tenant, CHOSEN, TEXTS, [who.person_id], f"m92-viewer-{row.id}", row.created_at)
     return (await _entries(auth, [row]))[0]
 
 
 @router.post("/camera-viewers/{row_id}/end")
-async def end(writer: Decider, row_id: str) -> ViewerOut:
+async def end(writer: Decider, request: Request, row_id: str) -> ViewerOut:
     query = select(CameraViewer).where(CameraViewer.id == row_id, _here(writer.auth))
     row = None if "\x00" in row_id else await writer.auth.ctx.db.scalar(query)
     if row is None:
@@ -195,6 +204,8 @@ async def end(writer: Decider, row_id: str) -> ViewerOut:
         raise conflict()
     row.ended_at = max(now(), row.created_at)
     await writer.audit("cameraViewer", row.id, "endedAt")
+    video = request.app.state.video
+    await end_views(writer.auth.ctx.db, video, CameraViewing.viewer_id == row.id, "access_ended", row.ended_at)
     return (await _entries(writer.auth, [row]))[0]
 
 
@@ -222,7 +233,7 @@ async def confirm(writer: Decider, request: Request) -> ClassroomRuleOut:
 
 
 @router.post("/camera-classroom-rules/{row_id}/end")
-async def lock(writer: Decider, row_id: str) -> ClassroomRuleOut:
+async def lock(writer: Decider, request: Request, row_id: str) -> ClassroomRuleOut:
     """Classrooms are locked again: every choice with a classroom camera ends now."""
     auth, db = writer.auth, writer.auth.ctx.db
     row = None if "\x00" in row_id else await db.scalar(select(ClassroomRule).where(ClassroomRule.id == row_id))
@@ -245,8 +256,10 @@ async def lock(writer: Decider, row_id: str) -> ClassroomRuleOut:
         .values(ended_at=func.greatest(at, CameraViewer.created_at))
         .returning(CameraViewer.id)
     )
-    for viewer_id in sorted(ended):
+    chosen = sorted(ended)
+    for viewer_id in chosen:
         await writer.audit("cameraViewer", viewer_id, "endedAt")
+    await end_views(db, request.app.state.video, CameraViewing.viewer_id.in_(chosen), "access_ended", at)
     await writer.audit("cameraClassroomRule", row.id, "endedAt")
     return out(ClassroomRuleOut, row)
 

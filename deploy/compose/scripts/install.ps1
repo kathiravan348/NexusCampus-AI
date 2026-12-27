@@ -30,8 +30,8 @@ if (-not (Test-Path .env)) {
   foreach ($line in Get-Content .env) { if ($line -match '^([A-Z][A-Z0-9_]*)=generate$') { Set-EnvValue $Matches[1] (New-Secret) } }
   Write-Output "created deploy/compose/.env with new secrets"
 }
-# Upgrades may predate the storage credentials. Keep configured credentials on reruns.
-foreach ($key in @("NEXUS_S3_ACCESS_KEY", "NEXUS_S3_SECRET_KEY")) {
+# Upgrades may predate the credentials of the storage and of the video server. Keep configured credentials on reruns.
+foreach ($key in @("NEXUS_S3_ACCESS_KEY", "NEXUS_S3_SECRET_KEY", "NEXUS_VIDEO_PASSWORD")) {
   if (-not ((Get-Content .env) -match "^${key}=(?!generate$).+$")) { Set-EnvValue $key (New-Secret) }
 }
 if ($Seed) { Set-EnvValue NEXUS_SEED $Seed }
@@ -105,5 +105,6 @@ if ($env:NEXUS_SEED -eq "demo") {
 
 # 6. Application.
 Invoke-Dc up -d --wait api worker agent web
+if ($env:NEXUS_VIDEO_HOST) { Invoke-Dc up -d video } # live view of cameras (M92)
 Write-Output ("[timing] compose:up: {0:N2}s" -f $watch.Elapsed.TotalSeconds)
 Write-Output "NexusCampus is running at $env:NEXUS_PUBLIC_URL"

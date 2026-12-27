@@ -54,12 +54,13 @@ const viewer = {
   endedAt: null,
 };
 const viewing = {
+  ...owned,
   id: "cvl-1",
-  tenantId: "ten-1",
   cameraId: "x-1",
   viewerId: "cvw-1",
   staffProfileId: "prf-1",
   startedAt: at,
+  connectedAt: null,
   endedAt: null,
   endReason: null,
 };

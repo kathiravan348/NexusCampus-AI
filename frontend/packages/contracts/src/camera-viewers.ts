@@ -144,25 +144,83 @@ export const CameraNoticeSchema = z.strictObject({
 });
 export type CameraNotice = z.infer<typeof CameraNoticeSchema>;
 
+/** What the person who was chosen sees about themselves (NEX-869, D350). */
+export const CameraAccessSchema = z.strictObject({
+  /** The school has a video server. */
+  ready: z.boolean(),
+  choices: z.array(
+    z.strictObject({
+      id: IdSchema,
+      campusName: NameSchema,
+      chosenByName: NameSchema,
+      weekdays: choice.weekdays,
+      startTime: ClockTimeSchema,
+      endTime: ClockTimeSchema,
+      from: IsoDateSchema,
+      to: IsoDateSchema,
+      /** `later`: outside the chosen days and hours. `stopped`: the roles or the lock on classrooms do not allow it. */
+      state: z.enum(["now", "later", "stopped"]),
+      cameras: z.array(
+        z.strictObject({ id: IdSchema, name: NameSchema, placeKind: CameraPlaceKindSchema }),
+      ),
+    }),
+  ),
+});
+export type CameraAccess = z.infer<typeof CameraAccessSchema>;
+
 export const CameraViewingEndSchema = z.enum(["closed", "access_ended", "hours_over", "lost"]);
 export type CameraViewingEnd = z.infer<typeof CameraViewingEndSchema>;
 
-/** Append-only log: who watched which camera, and when. */
-export const CameraViewingSchema = z
-  .strictObject({
-    id: IdSchema,
-    tenantId: IdSchema,
-    cameraId: IdSchema,
-    viewerId: IdSchema,
-    staffProfileId: IdSchema,
-    startedAt: UtcDateTimeSchema,
-    endedAt: UtcDateTimeSchema.nullable(),
-    endReason: CameraViewingEndSchema.nullable(),
-  })
-  .superRefine((viewing, ctx) => {
-    if ((viewing.endedAt === null) !== (viewing.endReason === null))
-      issue(ctx, "endReason", "endReason is set iff the viewing has ended");
-    if (viewing.endedAt !== null && Date.parse(viewing.endedAt) < Date.parse(viewing.startedAt))
-      issue(ctx, "endedAt", "Must be at or after startedAt");
-  });
+const viewing = {
+  ...owned,
+  cameraId: IdSchema,
+  viewerId: IdSchema,
+  staffProfileId: IdSchema,
+  startedAt: UtcDateTimeSchema,
+  /** When the first picture was on its way; null: there was none. */
+  connectedAt: UtcDateTimeSchema.nullable(),
+  endedAt: UtcDateTimeSchema.nullable(),
+  endReason: CameraViewingEndSchema.nullable(),
+};
+function checkViewing(
+  row: {
+    startedAt: string;
+    connectedAt: string | null;
+    endedAt: string | null;
+    endReason: string | null;
+  },
+  ctx: z.RefinementCtx,
+): void {
+  if ((row.endedAt === null) !== (row.endReason === null))
+    issue(ctx, "endReason", "endReason is set iff the viewing has ended");
+  for (const key of ["connectedAt", "endedAt"] as const) {
+    const at = row[key];
+    if (at !== null && Date.parse(at) < Date.parse(row.startedAt))
+      issue(ctx, key, "Must be at or after startedAt");
+  }
+}
+
+/** The log: who watched which camera, and when. Nothing changes it after the view has ended. */
+export const CameraViewingSchema = z.strictObject(viewing).superRefine(checkViewing);
 export type CameraViewing = z.infer<typeof CameraViewingSchema>;
+
+export const CameraViewingEntrySchema = z
+  .strictObject({ ...viewing, staffName: NameSchema, cameraName: NameSchema })
+  .superRefine(checkViewing);
+export type CameraViewingEntry = z.infer<typeof CameraViewingEntrySchema>;
+
+export const CameraViewingInputSchema = z.strictObject({ cameraId: IdSchema });
+export type CameraViewingInput = z.infer<typeof CameraViewingInputSchema>;
+
+/** What the browser can receive (SDP). */
+export const CameraConnectInputSchema = z.strictObject({ offer: z.string().min(1).max(20_000) });
+export type CameraConnectInput = z.infer<typeof CameraConnectInputSchema>;
+
+/** The answer of the video server, or why there is no picture. */
+export const CameraConnectSchema = z
+  .strictObject({
+    answer: z.string().min(1).nullable(),
+    problem: z.enum(["no_picture", "not_set_up"]).nullable(),
+  })
+  .refine((row) => (row.answer === null) !== (row.problem === null), { path: ["problem"] });
+export type CameraConnect = z.infer<typeof CameraConnectSchema>;

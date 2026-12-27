@@ -61187,6 +61187,47 @@
         "createdAt": "2026-12-07T09:00:00Z",
         "endedAt": "2026-12-18T10:15:00Z"
       }
+    ],
+    "cameraViewings": [
+      {
+        "id": "cvg-rv-1",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "cameraId": "cam-rv-gate",
+        "viewerId": "cvw-rv-tom",
+        "staffProfileId": "rp-rv-tom-staff",
+        "startedAt": "2026-12-16T09:10:00Z",
+        "connectedAt": "2026-12-16T09:10:02Z",
+        "endedAt": "2026-12-16T09:21:40Z",
+        "endReason": "closed"
+      },
+      {
+        "id": "cvg-rv-2",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "cameraId": "cam-rv-corridor",
+        "viewerId": "cvw-rv-tom",
+        "staffProfileId": "rp-rv-tom-staff",
+        "startedAt": "2026-12-17T15:50:00Z",
+        "connectedAt": "2026-12-17T15:50:03Z",
+        "endedAt": "2026-12-17T16:00:04Z",
+        "endReason": "hours_over"
+      },
+      {
+        "id": "cvg-rv-3",
+        "tenantId": "ten-rv",
+        "institutionId": "ins-rv",
+        "campusId": "cmp-rv-north",
+        "cameraId": "cam-rv-gate",
+        "viewerId": "cvw-rv-tom",
+        "staffProfileId": "rp-rv-tom-staff",
+        "startedAt": "2026-12-18T05:00:00Z",
+        "connectedAt": null,
+        "endedAt": "2026-12-18T05:00:05Z",
+        "endReason": "lost"
+      }
     ]
   }
 }

@@ -105,6 +105,7 @@ export const STAGE7_CONTRACTS: readonly (readonly [string, z.ZodType, readonly u
   ["CameraProblem", C.CameraProblemSchema, F.CAMERA_PROBLEMS],
   ["CameraClassroomRule", C.CameraClassroomRuleSchema, F.CAMERA_CLASSROOM_RULES],
   ["CameraViewer", C.CameraViewerSchema, F.CAMERA_VIEWERS],
+  ["CameraViewing", C.CameraViewingSchema, F.CAMERA_VIEWINGS],
   [
     "CameraPlaces",
     C.CameraPlacesSchema,

@@ -1,0 +1,42 @@
+# MediaMTX, the video server for the live view of cameras (M92, D350). The same file is in the Helm chart (files/).
+# It starts with nothing to show. The API adds one path for one view and removes it when the view ends.
+# From outside this file: MTX_AUTHINTERNALUSERS_0_PASS (without it nobody gets in), MTX_WEBRTCADDITIONALHOSTS (the
+# address of this server on the school network) and, in Kubernetes, MTX_WEBRTCLOCALUDPADDRESS.
+logLevel: error
+logDestinations: [stdout]
+
+# One user: our API and our worker. There is no user "any", so nothing works without the password.
+authMethod: internal
+authInternalUsers:
+  - user: nexus
+    # The hash of random bytes that nobody kept: it opens nothing until the password is set from outside.
+    pass: sha256:kwATfykEHttAD/yBlK2dcEhS6+GnePBOWrmSe3j1Bhc=
+    ips: []
+    permissions:
+      - action: api
+      - action: read
+
+api: true
+apiAddress: :9997
+metrics: false
+pprof: false
+playback: false
+ui: false
+
+# Only WebRTC goes out; the streams of the recorders are fetched by RTSP, which needs no server here.
+rtsp: false
+rtmp: false
+hls: false
+srt: false
+moq: false
+webrtc: true
+webrtcAddress: :8889
+webrtcAllowOrigins: []
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: ""
+webrtcIPsFromInterfaces: false
+webrtcICEServers2: []
+
+pathDefaults:
+  record: false
+paths: {}

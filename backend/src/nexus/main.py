@@ -171,6 +171,8 @@ from nexus.modules.m90 import write_router as m90_writes
 from nexus.modules.m91 import router as m91
 from nexus.modules.m92 import router as m92
 from nexus.modules.m92 import viewers as m92_viewers
+from nexus.modules.m92 import viewings as m92_viewings
+from nexus.modules.m92.video import VideoServer
 from nexus.settings import Settings, get_settings
 
 log = logging.getLogger("nexus")
@@ -202,6 +204,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if not hasattr(app.state, "vault"):
             app.state.vault = HttpVault(cfg, http)
         app.state.field_cipher = FieldCipher(app.state.vault)
+        # Inside the installation: never through a proxy.
+        inside = httpx2.AsyncClient(timeout=10.0, trust_env=False)
+        if not hasattr(app.state, "video"):
+            app.state.video = VideoServer(cfg, inside)
         # AI gateway (NEX-058): tests may install their own fake before startup.
         if not hasattr(app.state, "ai_gateway"):
             app.state.ai_gateway = build_gateway(cfg)
@@ -217,6 +223,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             print(timing_line("backend:start", "backend:start", elapsed), flush=True)
         yield
         await http.aclose()
+        await inside.aclose()
         await close_redis()
         await dispose_engine()
 
@@ -342,6 +349,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(m80_gateway.router)
     app.include_router(m92.router)
     app.include_router(m92_viewers.router)
+    app.include_router(m92_viewings.router)
     app.include_router(m81.router)
     app.include_router(m81_writes.router)
     app.include_router(m56.router)

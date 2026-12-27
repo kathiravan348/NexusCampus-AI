@@ -127,6 +127,14 @@ only stores that are encrypted at rest, with `kind` (`database`, `object_storage
 that you name: set `NEXUS_CAMERA_NETWORKS=["192.168.10.0/24"]` in `.env` and restart the worker. Name the camera network
 only, never a network of Docker or of other servers. Without it no recorder is contacted.
 
+**Live view of cameras (M92).** Set `NEXUS_VIDEO_HOST` in `.env` to the private address of this server on the school
+network (for example `192.168.10.5`) and run the install script again. It starts MediaMTX (open source, MIT), which passes
+live pictures on and keeps nothing. Open **UDP port 8189** on this server for the school network only; never forward it from
+the internet. Browsers get the encrypted pictures straight from this address, so watching works on the school network or its
+VPN only. An address that is not private is refused: then no picture is shown. To switch it off, empty the setting, run
+`docker compose -f compose.yaml stop video` and the install script. Recorders that send H.265 only show no picture; set a
+second stream to H.264 on the recorder.
+
 ### Offline updates (no internet on the server)
 
 Every release comes with a signed manifest, and for servers without internet an offline bundle

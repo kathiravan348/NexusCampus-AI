@@ -18,8 +18,8 @@ if [ ! -f .env ]; then
   while IFS= read -r key; do set_env "$key" "$(rand)"; done < <(grep -E '=generate$' .env | cut -d= -f1)
   echo "created deploy/compose/.env with new secrets"
 fi
-# Upgrades may predate the storage credentials. Keep configured credentials on reruns.
-for key in NEXUS_S3_ACCESS_KEY NEXUS_S3_SECRET_KEY; do
+# Upgrades may predate the credentials of the storage and of the video server. Keep configured credentials on reruns.
+for key in NEXUS_S3_ACCESS_KEY NEXUS_S3_SECRET_KEY NEXUS_VIDEO_PASSWORD; do
   if ! grep -Eq "^${key}=.+" .env || grep -qx "${key}=generate" .env; then
     set_env "$key" "$(rand)"
   fi
@@ -98,6 +98,7 @@ fi
 
 # 6. Application.
 dc up -d --wait api worker agent web
+[ -n "${NEXUS_VIDEO_HOST:-}" ] && dc up -d video # live view of cameras (M92)
 elapsed=$(( $(date +%s%3N) - start_ms ))
 echo "[timing] compose:up: $((elapsed / 1000)).$(( (elapsed % 1000) / 10 ))s"
 echo "NexusCampus is running at ${NEXUS_PUBLIC_URL}"

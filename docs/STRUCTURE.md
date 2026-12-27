@@ -224,3 +224,5 @@ NEX-866 — m92/ holds recorders and cameras (migration 0203). Contracts: camera
 NEX-867 — m92/probe.py asks one recorder (ONVIF, RTSP), m92/health.py is the job of the worker (migration 0204). Campus: modules/m92/Health.tsx.
 
 NEX-868 — m92/watchers.py says who can be chosen to watch, m92/viewers.py keeps the choices and the lock on classrooms (migration 0205). Mock: handlers/m92-{viewers,watchers}.ts. Campus: modules/m92/{Viewers,ViewerForms}.tsx, app/CameraNotice.tsx on the home page.
+
+NEX-869 — live view: m92/stream.py finds the stream on the recorder, m92/video.py talks to MediaMTX (settings in deploy/compose/video and deploy/helm/nexuscampus/files, the same file), m92/viewings.py has the routes and the log, m92/watching.py says whether a view stands and ends it, m92/tell.py sends short messages (migration 0206). Mock: handlers/m92-{viewings,picture}.ts. Services: modules/m92-live.ts. Campus: modules/m92/{WatchPage,LivePicture,Viewings}.tsx, app/MyCameras.tsx on the home page; the page is in no menu (`inMenu: false`).

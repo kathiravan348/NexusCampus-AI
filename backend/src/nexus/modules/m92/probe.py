@@ -48,6 +48,7 @@ class Access:
     port: int
     username: str = field(repr=False)
     password: str = field(repr=False)
+    video_path: str | None = field(default=None, repr=False)
 
 
 @dataclass

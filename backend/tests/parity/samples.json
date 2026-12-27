@@ -366750,6 +366750,630 @@
       ]
     },
     {
+      "contract": "CameraViewing",
+      "samples": [
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-2",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-corridor",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-17T15:50:00Z",
+            "connectedAt": "2026-12-17T15:50:03Z",
+            "endedAt": "2026-12-17T16:00:04Z",
+            "endReason": "hours_over"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-3",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-18T05:00:00Z",
+            "connectedAt": null,
+            "endedAt": "2026-12-18T05:00:05Z",
+            "endReason": "lost"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed",
+            "unexpectedField": 1
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": null,
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": 12345,
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": null,
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": 12345,
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": null,
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": 12345,
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": null,
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": 12345,
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": null,
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": 12345,
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": null,
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": 12345,
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": null,
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": 12345,
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": null,
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": 12345,
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": null,
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": true,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": 12345,
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": null,
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": 12345,
+            "endReason": "closed"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z"
+          },
+          "valid": false,
+          "shapeValid": false
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": null
+          },
+          "valid": false,
+          "shapeValid": true
+        },
+        {
+          "sample": {
+            "id": "cvg-rv-1",
+            "tenantId": "ten-rv",
+            "institutionId": "ins-rv",
+            "campusId": "cmp-rv-north",
+            "cameraId": "cam-rv-gate",
+            "viewerId": "cvw-rv-tom",
+            "staffProfileId": "rp-rv-tom-staff",
+            "startedAt": "2026-12-16T09:10:00Z",
+            "connectedAt": "2026-12-16T09:10:02Z",
+            "endedAt": "2026-12-16T09:21:40Z",
+            "endReason": 12345
+          },
+          "valid": false,
+          "shapeValid": false
+        }
+      ]
+    },
+    {
       "contract": "CameraPlaces",
       "samples": [
         {

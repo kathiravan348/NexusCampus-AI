@@ -4642,6 +4642,11 @@
   {
     "module": "M92",
     "method": "GET",
+    "path": "/camera-access"
+  },
+  {
+    "module": "M92",
+    "method": "GET",
     "path": "/camera-notice"
   },
   {
@@ -4668,6 +4673,11 @@
     "module": "M92",
     "method": "GET",
     "path": "/camera-viewers"
+  },
+  {
+    "module": "M92",
+    "method": "GET",
+    "path": "/camera-viewings"
   },
   {
     "module": "M92",
@@ -4708,6 +4718,26 @@
     "module": "M92",
     "method": "POST",
     "path": "/camera-viewers/{id}/end"
+  },
+  {
+    "module": "M92",
+    "method": "POST",
+    "path": "/camera-viewings"
+  },
+  {
+    "module": "M92",
+    "method": "POST",
+    "path": "/camera-viewings/{id}/close"
+  },
+  {
+    "module": "M92",
+    "method": "POST",
+    "path": "/camera-viewings/{id}/connect"
+  },
+  {
+    "module": "M92",
+    "method": "POST",
+    "path": "/camera-viewings/{id}/seen"
   },
   {
     "module": "M92",
