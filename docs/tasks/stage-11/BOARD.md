@@ -1,0 +1,79 @@
+# Stage 11 — Tamil Nadu demo & UI at real size · task board
+
+> Statuses: draft · planned · in-progress · ready-for-review · in-review · changes-requested · done · withdrawn
+> `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5). **SP** = security pass (D168).
+> What the demo holds: [`DEMO-DATA.md`](DEMO-DATA.md). Rules: [`STANDARDS.md`](../../STANDARDS.md).
+
+**Step:** planned; **nothing is built until the Owner approves this board.**
+**Goal:** ten fictional Tamil Nadu institutions of realistic size run on the Owner's PC, and every main screen is clear and quick with that data.
+**Builder:** Claude, one task at a time (as D340) once approved · **Tasks:** 23 (NEX-887–909)
+
+## How this stage works
+- The demo has its own database, `nexus_demo` (D356). Development, tests and the five small demo institutions do not change.
+- Screens are the point, data is the means: each family of institutions ends with a review by the Owner. Its findings become tasks here.
+- Matric is built in full first. Engineering and the academy are the full examples of their families; the rest are variations.
+- No real person, institution, logo or phone number. No message, payment or call to an outside service leaves the PC.
+- Search, filters and paging change released contracts of M02 and M13; approval of this board is the Owner's OK for that.
+
+## Needed from the Owner
+
+| What | Before |
+|---|---|
+| Approval of this board and of D356 | NEX-887 |
+| Check of the Matric draft: fees, exam names, medium, school day, Class 11–12 groups | NEX-894 |
+| Check of the calendars and exam rules of CBSE, colleges, nursing and the academy | each task |
+| OK of three planner choices: multi-wing school = one campus with four wings; polytechnic = diploma only; English first, Tamil one tap away | NEX-900, 904, 894 |
+| May learners see their own ranks and ask doubts (M40)? They have no right to it today | NEX-906 |
+
+## Foundation
+
+| ID | Title | Status | Owner | Depends on |
+|---|---|---|---|---|
+| NEX-887 | Demo stack: database `nexus_demo`, keys that survive a restart, own start command — **SP** | planned | — | — |
+| NEX-888 | Generator: people, homes, dates that move with today; create, reset, save and restore — **SP** | planned | — | 887 |
+| NEX-889 | Demo accounts and sign-in: about six per institution — **SP** | draft | — | 888 |
+
+## Long lists
+
+| ID | Title | Status | Owner | Depends on |
+|---|---|---|---|---|
+| NEX-890 | Search, class and status filters, sorting for learners and people: contracts, backend, mocks — **SP** | draft | — | 887 |
+| NEX-891 | Learner list and one shared "find a person" field that load only what is shown | draft | — | 890 |
+| NEX-892 | The other screens that load every learner or person (67 files use these reads today; split by module group if needed) | draft | — | 891 |
+| NEX-893 | Lists that silently stop at 200 rows: accounts, staff, households, concessions and others | draft | — | 890 |
+
+## Schools
+
+| ID | Title | Status | Owner | Depends on |
+|---|---|---|---|---|
+| NEX-894 | Matric 1: classes, subjects, staff, learners and families | draft | — | 889 |
+| NEX-895 | Matric 2: timetable, attendance, leave and cover | draft | — | 894 |
+| NEX-896 | Matric 3: fees, payments and buses | draft | — | 894 |
+| NEX-897 | Matric 4: exams, marks, report cards, homework and notices | draft | — | 895 |
+| NEX-898 | **Owner review of the Matric screens**; findings become UI tasks | draft | — | 891–897 |
+| NEX-899 | CBSE school | draft | — | 898 |
+| NEX-900 | Multi-wing school | draft | — | 899 |
+| NEX-901 | Nursery | draft | — | 898 |
+
+## Colleges and academy
+
+| ID | Title | Status | Owner | Depends on |
+|---|---|---|---|---|
+| NEX-902 | Engineering college, with **Owner review** | draft | — | 898 |
+| NEX-903 | Arts & science college | draft | — | 902 |
+| NEX-904 | Polytechnic | draft | — | 902 |
+| NEX-905 | Nursing & allied health college | draft | — | 902 |
+| NEX-906 | NEET / JEE / TNPSC academy, with **Owner review** | draft | — | 898 |
+| NEX-907 | University: the full-size test | draft | — | 903 |
+
+## Finish
+
+| ID | Title | Status | Owner | Depends on |
+|---|---|---|---|---|
+| NEX-908 | Speed and clarity of the main screens in all ten, phone and desktop, English and Tamil | draft | — | 899–907 |
+| NEX-909 | Harden and release checks — **SP** | draft | — | 908 |
+
+## Risks
+- **Volume on one PC:** the database container has 512 MB. NEX-888 measures it with Matric and NEX-907 with the university before any limit is raised.
+- **Work behind the screens:** NEX-890 to 893 touch many released modules. They land before the big institutions, in small merges.
+- **Local rules:** fees, boards and exam rules here are drafts until the Owner has checked them.

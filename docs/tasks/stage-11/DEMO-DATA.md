@@ -1,0 +1,72 @@
+# Stage 11 — What the demo holds
+
+All names, people, fees and places of work are fictional. Towns are real; institution names are chosen in each task and
+checked so that they match no real institution. Numbers are targets; a generated institution may differ by 2%.
+
+## The ten institutions
+
+| # | Institution, town | Type | Learners | Guardians | Teaching / support | Sections |
+|---|---|---|---|---|---|---|
+| 1 | Nursery, Erode | EY | 110 | 200 | 7 / 5 | 5 |
+| 2 | Matric school, Madurai | K12 | 1,600 | 2,800 | 75 / 30 | 44 |
+| 3 | CBSE school, Coimbatore | K12 | 2,400 | 4,200 | 110 / 45 | 64 |
+| 4 | Multi-wing school, Chennai | K12 | 5,800 | 10,000 | 250 / 90 | 145 |
+| 5 | Polytechnic, Hosur | HE | 850 | 850 | 50 / 25 | 22 |
+| 6 | Arts & science college, Tirunelveli | HE | 3,000 | 3,000 | 150 / 55 | 75 |
+| 7 | Engineering college, Coimbatore | HE | 3,600 | 3,600 | 230 / 85 | 90 |
+| 8 | Nursing & allied health college, Salem | HE | 650 | 650 | 75 / 50 | 18 |
+| 9 | NEET / JEE / TNPSC academy, Chennai | TP | 2,000 | 2,000 | 80 / 50 | 50 |
+| 10 | University, Chennai (one campus, four faculties) | HE | 12,000 | 12,000 | 750 / 400 | 300 |
+| | **Together** | | **32,010** | **39,300** | **1,777 / 835** | **813** |
+
+Nursing is listed under VOC in `REQUIREMENTS.md` §3; here it is a degree college, so HE (planner's choice, checked in NEX-905).
+
+## What each one shows
+Every institution: learners, guardians, staff, timetable, attendance, leave, fees in INR, marks, notices. On top:
+
+| Institution | Its own part |
+|---|---|
+| Nursery | Daily diary, pickup, milestones; no marks |
+| Matric | State Board, Class 10 and 12 board focus, Tamil and English medium, buses |
+| CBSE | CBSE subjects and grading, clubs, labs, buses |
+| Multi-wing | Nursery, primary, secondary and senior wings, one office view, a large bus fleet |
+| Polytechnic | Diploma branches, workshops, internships |
+| Arts & science | UG and PG, semesters, credits, two shifts |
+| Engineering | Departments, labs, hostel, placements |
+| Nursing | Clinical postings (places and dates only, never patients), practical sign-off, hostel |
+| Academy | Batches, mock tests, ranks, doubts; adult learners for TNPSC |
+| University | Engineering, arts & science, management and health sciences |
+
+## Rules for the data
+- **Same every time:** a fixed seed number gives the same people and results on each run.
+- **Dates move with today:** a reset sets the year to start on the first of the month six months earlier, so today is mid-term,
+  and no holiday falls within seven days of it. Schools work Monday to Saturday. On a Sunday the demo is closed, as in life.
+- **History:** Matric has one full term of attendance; the others the last four weeks.
+- **Not perfect on purpose:** about 12% of invoices late, 6% of learners below 75% attendance, teachers on leave without
+  cover, a late bus, leave requests waiting, a few missing papers.
+- **Local:** Tamil names in English letters for most and in Tamil script for some; mostly initials, few surnames; INR; UPI, cash and bank.
+- **Safe:** emails end in `.example.edu` or `.test`; phones start with `+910`, which no Indian line has; no ID numbers;
+  no SMS, email, payment or AI provider is configured.
+
+## Matric school in detail (draft for the Owner)
+
+| Area | Proposal |
+|---|---|
+| Classes | LKG, UKG: 2 sections each · Classes 1–10: 3 each · Classes 11–12: 5 each = 44 |
+| Learners | KG 4 × 30 = 120 · Classes 1–10 30 × 36 = 1,080 · Classes 11–12 10 × 40 = 400 → 1,600 |
+| Families | About 1,400 homes, 2,800 guardians, about 200 younger brothers and sisters |
+| Medium | English; in Classes 6–10 one section of three is Tamil medium |
+| Subjects to Class 10 | Tamil, English, Mathematics, Science, Social Science |
+| Classes 11–12, each year | Biology-Mathematics 2, Computer Science 2, Commerce 1 |
+| School day | 9:00 to 16:00, 8 periods, Monday to Friday; Saturday until 12:30 |
+| Exams | Unit tests, quarterly, half-yearly, annual; pass mark 35% |
+| Fees | Three terms, INR 20,000 to 45,000 a year by class, bus fee apart — **placeholder amounts** |
+| Buses | 6 buses, about 270 learners |
+| Support staff (30) | Office 6, accounts 3, labs and library 4, transport 12, housekeeping and security 5 |
+| Rough size | 120,000 attendance marks, 4,800 invoices |
+
+**Accounts:** principal, office, accountant, class teacher, a parent of two learners, a Class 12 learner.
+
+**Screens to review with the Owner (NEX-898):** home of each account · learner list and profile · roll call on a phone ·
+timetable · cover for an absent teacher · fee dues and a payment · bus list · marks entry · report card · notices.
+For each: is the next step clear, is anything cut off or slow, does it read well in Tamil, does it work at 360 px?
