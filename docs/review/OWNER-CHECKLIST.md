@@ -1,12 +1,11 @@
 # Owner checklist
 
-> Everything that still waits for you, as of 2026-12-27. Stages 1–9 are released; Stage 10 is built and waits for you. Nothing here blocks using the demo.
+> Everything that still waits for you, as of 2026-12-27. Stages 1–10 are released. Nothing here blocks using the demo.
 > What Stage 10 tested and left out: [`STAGE-10-RELEASE.md`](STAGE-10-RELEASE.md). Older reports are in git under
 > the tag `docs-archive-stage7`.
 
 ## 1. Decide
 
-- [ ] **Approve the release of Stage 10** ([report](STAGE-10-RELEASE.md)), or say what must come first.
 - [ ] What should change in Stage 10, after trying the [walkthrough](STAGE-10-WALKTHROUGH.md); each change becomes a new task.
 - [ ] What should change in Stage 9, after trying the [walkthrough](STAGE-9-WALKTHROUGH.md); each change becomes a new task (D339).
 - [ ] Whether bus positions and door events past their time are also deleted, not only hidden; how long gate restrictions are

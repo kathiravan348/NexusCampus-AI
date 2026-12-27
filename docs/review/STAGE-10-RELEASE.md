@@ -1,6 +1,6 @@
 # Stage 10 release checklist (NEX-873)
 
-> 2026-12-27. **Waits for the release approval of the Owner.** Security: [STAGE-10-SECURITY.md](STAGE-10-SECURITY.md). Try it:
+> 2026-12-27. **Release approved by the Owner 2026-12-27 (D353).** Security: [STAGE-10-SECURITY.md](STAGE-10-SECURITY.md). Try it:
 > [STAGE-10-WALKTHROUGH.md](STAGE-10-WALKTHROUGH.md).
 
 ## 1. Results
@@ -36,7 +36,7 @@ Found by the live screens and fixed: **Cameras**, **Incidents** failed at an ins
 ## 3. For the Owner
 
 1. Try the review build and write down what should change; each change becomes a new task.
-2. **Approve the release of Stage 10**, or say what must come first.
+2. ~~Approve the release of Stage 10.~~ Approved 2026-12-27 (D353). The other items stay open.
 3. A camera and a recorder for the test (NEX-871, part 2); a reader and a tracker, or a GPS company (NEX-883).
 4. The legal check for each country, before a school opens classroom viewing.
 5. Whether teachers who also drive a school bus may be chosen for classroom cameras. Today they may not.

@@ -4,7 +4,7 @@ A multi-tenant platform for every kind of learning institution, from play school
 institutes. It works offline, and AI features are optional. What it covers: [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md).
 Plan and stages: [`docs/PLAN.md`](docs/PLAN.md).
 
-> **Current state:** Stages 1 to 9 are released (last: Stage 9, 2026-12-26); Stage 10 is built and waits for its release: the campus app
+> **Current state:** Stages 1 to 10 are built and released (last: Stage 10, 2026-12-27): the campus app
 > (M01–M92), **Nexus Control**, our own provider app (P01–P18), and the **M84 install agent** for self-hosted installs.
 > What was tested and what is still open: [`docs/review/STAGE-10-RELEASE.md`](docs/review/STAGE-10-RELEASE.md) and
 > [`docs/review/OWNER-CHECKLIST.md`](docs/review/OWNER-CHECKLIST.md).
