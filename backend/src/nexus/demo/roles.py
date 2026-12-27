@@ -5,13 +5,18 @@ from typing import Any
 from nexus.demo.institutions import Institution
 from nexus.demo.structure import Tables
 
-#: What everyone on the staff may do: read notices and policies, clock in, ask for leave or help, see the own payslip.
+#: What everyone on the staff may do: read notices and policies, clock in, ask for leave or help, report a repair, and
+#: see the own hours, payslips, reviews and courses.
 _EVERYONE = (
     "m07.preference.manage",
     "m24.notices.read",
     "m48.payslip.read",
     "m49.attendance.clock",
+    "m49.attendance.read",
     "m49.leave.request",
+    "m50.appraisal.read",
+    "m50.pd.read",
+    "m59.ticket.create",
     "m63.ticket.create",
     "m63.ticket.read",
     "m90.policy.acknowledge",
@@ -27,10 +32,9 @@ def _staff(*codes: str) -> tuple[str, ...]:
 OWN_ROLES: dict[str, tuple[str, tuple[str, ...]]] = {
     "accounts": (
         "Accountant",
-        (
+        _staff(
             "m01.institution.read",
             "m02.user.read",
-            "m07.preference.manage",
             "m13.learner.read",
             "m14.family.read",
             "m15.structure.read",
@@ -38,25 +42,22 @@ OWN_ROLES: dict[str, tuple[str, tuple[str, ...]]] = {
             "m18.fees.read",
             "m19.accounts.manage",
             "m19.accounts.read",
-            "m24.notices.read",
             "m28.dashboards.read",
-            "m49.attendance.clock",
-            "m49.leave.request",
+            "m48.filing.manage",
+            "m48.payroll.read",
+            "m48.payroll.run",
             "m58.invoice.match",
             "m58.procurement.read",
             "m74.reports.read",
             "m74.reports.run",
             "m87.aid.read",
-            "m90.policy.acknowledge",
-            "m90.policy.read",
         ),
     ),
     "office": (
         "Office staff",
-        (
+        _staff(
             "m01.institution.read",
             "m02.user.read",
-            "m07.preference.manage",
             "m12.admissions.manage",
             "m12.admissions.read",
             "m13.learner.manage",
@@ -71,16 +72,9 @@ OWN_ROLES: dict[str, tuple[str, tuple[str, ...]]] = {
             "m23.documents.issue",
             "m23.documents.read",
             "m24.notices.publish",
-            "m24.notices.read",
             "m28.dashboards.read",
-            "m49.attendance.clock",
-            "m49.leave.request",
             "m60.visitor.manage",
             "m60.visitor.read",
-            "m63.ticket.create",
-            "m63.ticket.read",
-            "m90.policy.acknowledge",
-            "m90.policy.read",
         ),
     ),
     "lab": ("Laboratory staff", _staff("m89.lab.manage", "m89.lab.read", "m89.lab.record")),

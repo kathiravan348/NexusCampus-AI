@@ -67,9 +67,12 @@ def test_matric_is_written_replaced_and_removed(test_db: DbUrls) -> None:
                 ("submission_feedback", "comment"),
                 ("revaluation_requests", "reason"),
                 ("meeting_bookings", "note"),
+                ("staff_observations", "comments"),
             ):
                 plain = f"SELECT count(*) FILTER (WHERE {column} NOT LIKE 'v1:%') FROM {table} WHERE tenant_id = :t"  # noqa: S608
                 assert counts[table] and conn.scalar(text(plain), T) == 0
+            for table in ("payslips", "statutory_filings", "staff_clock_events", "offers", "staff_certifications"):
+                assert counts[table], table
             assert {"M13", "M17", "M18"} <= (modules := set(on.all())) and not modules & MATRIC.without
             conn.execute(text("UPDATE people SET legal_name = 'Changed' WHERE id = 'per-mat-00001'"))
         create(settings, MATRIC, TODAY, url=test_db.owner_url, vault=vault)

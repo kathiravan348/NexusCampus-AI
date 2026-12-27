@@ -74,6 +74,8 @@ Every institution: learners, guardians, staff, timetable, attendance, leave, fee
 | Fees | Three terms, INR 20,000 to 45,000 a year by class, bus fee apart — **placeholder amounts** |
 | Buses | 6 buses, about 270 learners |
 | Support staff (30) | Office 6, accounts 3, labs and library 4, transport 12, housekeeping and security 5 |
+| Staff changes | 12 posts change hands in 24 months: 8 teachers at a year-end, 4 others also at the start of a term; one teacher is on notice, two posts are open |
+| Pay | By job, INR 11,000 to 72,000 a month, 6% more each year — **placeholder amounts**; provident fund, state insurance and professional tax by example rules that no expert has checked |
 | Rough size, 24 months | 875,000 attendance marks, 9,600 school and 1,600 bus invoices, 6,600 bus trips, 117,000 marks, 13,300 report cards, 28,600 pieces of homework, about 400 leavers |
 
 **Accounts:** principal, office, accountant, class teacher, a parent of two learners, a Class 12 learner.

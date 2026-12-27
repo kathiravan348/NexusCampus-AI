@@ -25,7 +25,7 @@ class _Cover:
         office: StaffLeave,
         today: date,
     ) -> None:
-        self.school, self.years, self.staff, self.today = school, years, community.staff, today
+        self.school, self.years, self.staff, self.today = school, years, community.everyone, today
         self.random = random.Random(f"{school.key}:cover")  # noqa: S311
         self.away, self.deputy = office.away, office.deputy
         self.slots: dict[tuple[int, int, str], list[Slot]] = defaultdict(list)
@@ -92,7 +92,7 @@ class _Cover:
         free = [
             member
             for member in self.staff
-            if member.job.teaching and member.job.department != "Leadership"
+            if member.job.teaching and member.job.department != "Leadership" and member.is_here(day)
             if member.id not in busy and member.id not in self.away[day]
             if (day, slot.start, member.id) not in self.taken
         ]

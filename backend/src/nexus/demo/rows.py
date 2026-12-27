@@ -5,7 +5,7 @@ from datetime import date
 from typing import Any
 
 from nexus.demo import structure
-from nexus.demo.calendar import AcademicYear, add_years
+from nexus.demo.calendar import AcademicYear, add_months, add_years
 from nexus.demo.institutions import Institution
 from nexus.demo.names import MEN, WOMEN, with_initial
 from nexus.demo.people import Adult, Community, Learner, Staff, phone
@@ -63,9 +63,24 @@ def _is_tamil(shown: str) -> bool:
     return not shown.isascii()
 
 
-def _staff_rows(school: Institution, staff: list[Staff]) -> tuple[list[Row], list[Row], list[Row], list[Row]]:
+def on_notice(school: Institution, community: Community) -> list[Staff]:
+    """Who has handed in their notice and leaves at the end of the year."""
+    return [
+        [s for s in community.staff if s.job.code == one.job and s.expert == one.expert][one.nth]
+        for one in school.staff_plan.vacancies
+        if one.nth is not None
+    ]
+
+
+def _staff_rows(
+    school: Institution, years: tuple[AcademicYear, ...], community: Community
+) -> tuple[list[Row], list[Row], list[Row], list[Row]]:
+    staff, notice = community.everyone, on_notice(school, community)
+    last4 = random.Random(f"{school.key}:bank")  # noqa: S311
     people, profiles, positions, jobs = [], [], [], []
     for job in school.jobs:
+        # A post of somebody on notice is still filled.
+        free = sum(one.job == job.code and one.nth is None for one in school.staff_plan.vacancies)
         positions.append(
             {
                 "id": f"pos-{school.short}-{job.code}".lower(),
@@ -76,16 +91,16 @@ def _staff_rows(school: Institution, staff: list[Staff]) -> tuple[list[Row], lis
                 "title": job.title,
                 "department": job.department,
                 "employment_type": "permanent",
-                "headcount": job.count,
+                "headcount": job.count + free,
                 "filled_count": job.count,
-                "status": "closed",
+                "status": "open" if free else "closed",
             }
         )
     head = next(s for s in staff if s.job.department == "Leadership")
     for number, member in enumerate(staff, 1):
         adult = member.adult
         people.append(_person(school, adult.id, adult.shown, adult.born, False, email=adult.email, phone=adult.phone))
-        profiles.append(_profile(school, member.id, adult.id, "staff", member.started_on))
+        profiles.append(_profile(school, member.id, adult.id, "staff", member.started_on, member.left_on))
         jobs.append(
             {
                 "id": member.id.replace("rp-", "emp-"),
@@ -95,7 +110,11 @@ def _staff_rows(school: Institution, staff: list[Staff]) -> tuple[list[Row], lis
                 "employee_number": f"{school.short.upper()}-{number:04d}",
                 "employment_type": "permanent",
                 "start_date": member.started_on,
-                "status": "active",
+                "end_date": years[-1].ends_on if member in notice else member.left_on,
+                "probation_ends_on": add_months(member.started_on, 6) if member.id in community.before else None,
+                "status": "left" if member.left_on else "on_notice" if member in notice else "active",
+                "left_reason": member.left_reason,
+                "bank_account_last4": f"{last4.randint(0, 9999):04d}",
                 "line_manager_staff_profile_id": None if member is head else head.id,
             }
         )
@@ -150,7 +169,7 @@ def _pickup_rows(school: Institution, community: Community) -> list[Row]:
     """A third of the smaller learners may also be fetched by a grandparent, an uncle or the van driver."""
     rng = random.Random(f"{school.key}:pickups")  # noqa: S311
     rows: list[Row] = []
-    adults = len(community.staff) + sum(len(home.guardians) for home in community.homes)
+    adults = len(community.everyone) + sum(len(home.guardians) for home in community.homes)
     for child in community.learners:
         if child.status != "enrolled" or child.places[-1].level.age > PICKUP_UNTIL_AGE or rng.random() > 1 / 3:
             continue
@@ -244,7 +263,7 @@ def _enrolment_rows(school: Institution, years: tuple[AcademicYear, ...], commun
 
 def tables(school: Institution, years: tuple[AcademicYear, ...], community: Community, today: date) -> Tables:
     """All rows, parents first. `created_at` is left to the loader."""
-    staff_people, staff_profiles, positions, jobs = _staff_rows(school, community.staff)
+    staff_people, staff_profiles, positions, jobs = _staff_rows(school, years, community)
     family = _guardian_rows(school, community)
     learners = _learner_rows(school, community, today)
     calendars = [year.row(year_id(school, year), school.tenant_id, school.institution_id) for year in years]

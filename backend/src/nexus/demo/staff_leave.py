@@ -2,6 +2,7 @@
 
 import random
 from collections import Counter, defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date, timedelta
 
@@ -52,8 +53,10 @@ class StaffLeave:
         plan: list[Slot],
         today: date,
         demo_teacher: str,
+        former: Sequence[Staff] = (),
     ) -> None:
         self.school, self.years, self.staff, self.plan, self.today = school, years, staff, plan, today
+        self.former = former
         #: Is at work today: a visitor signs in as them.
         self.demo_teacher = demo_teacher
         self.random = random.Random(f"{school.key}:staff-leave")  # noqa: S311
@@ -65,6 +68,8 @@ class StaffLeave:
 
     def ask(self, member: Staff, days: list[date], status: str, half: bool = False) -> None:
         rng = self.random
+        if not all(member.is_here(day) for day in days):
+            return
         amount = 0.5 if half else float(len(days))
         kinds = [k for k in KINDS if self.left(member, k, days[0].year) >= amount and (k.code == "CL" or not half)]
         if not kinds or self.away_on(member, days):
@@ -121,7 +126,7 @@ class StaffLeave:
                 self.ask(member, [self.today], "approved")
         for year in self.years:
             days = [day for day in year.school_days(self.today - timedelta(1)) if day >= start]
-            for member in self.staff:
+            for member in (*self.staff, *self.former):
                 for _ in range(round(SPELLS_A_YEAR * len(days) / 270 * rng.uniform(0.5, 1.5))):
                     first = rng.randrange(len(days))
                     spell = days[first : first + rng.choice((1, 1, 1, 2, 3))]
@@ -138,7 +143,9 @@ class StaffLeave:
     def balances(self) -> list[Row]:
         rows = []
         for year in range(since(self.years, self.today).year, self.today.year + 1):
-            for member in self.staff:
+            for member in (*self.staff, *self.former):
+                if member.started_on.year > year or (member.left_on and member.left_on.year < year):
+                    continue
                 for kind in KINDS:
                     taken, pending = (self.used[member.id, kind.code, year, x] / 2 for x in ("approved", "pending"))
                     rows.append(

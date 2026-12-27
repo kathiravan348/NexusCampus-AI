@@ -5,6 +5,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
+from nexus.demo.staff_plan import StaffPlan
+
 
 @dataclass(frozen=True)
 class Subject:
@@ -98,6 +100,9 @@ class Job:
     role: str = ""
     #: Subject → number of staff who are experts in it.
     experts: Mapping[str, int] = field(default_factory=dict)
+    #: The lowest and the highest pay for this job, in rupees a month, and its shift (code of the staff plan).
+    pay: tuple[int, int] = (15_000, 20_000)
+    shift: str = "office"
 
 
 @dataclass(frozen=True)
@@ -203,6 +208,7 @@ class Institution:
     #: Lowest marks out of ten → what the teacher may write, the best first.
     comments: tuple[tuple[int, tuple[str, ...]], ...]
     jobs: tuple[Job, ...]
+    staff_plan: StaffPlan
     #: Modules of the plan that do not fit this institution (`docs/MODULES.md`); all others are switched on.
     without: frozenset[str]
 

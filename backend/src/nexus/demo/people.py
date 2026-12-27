@@ -6,7 +6,7 @@ same people."""
 
 import random
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 
 from nexus.demo.calendar import AcademicYear, add_years
@@ -72,6 +72,11 @@ class Staff:
     started_on: date
     #: The subject of a teacher who gives only that one.
     expert: str = ""
+    left_on: date | None = None
+    left_reason: str | None = None
+
+    def is_here(self, day: date) -> bool:
+        return self.started_on <= day and (self.left_on is None or day <= self.left_on)
 
 
 @dataclass(frozen=True)
@@ -80,6 +85,13 @@ class Community:
     learners: list[Learner]
     staff: list[Staff]
     teaching: Teaching
+    #: Those who left in the years shown, and who came after each: profile of the new one → the one before.
+    former: list[Staff] = field(default_factory=list)
+    before: dict[str, Staff] = field(default_factory=dict)
+
+    @property
+    def everyone(self) -> list[Staff]:
+        return [*self.staff, *self.former]
 
 
 def phone(number: int) -> str:
@@ -218,9 +230,47 @@ class _Builder:
                 people.append(Staff(f"rp-{self.school.short}-s{len(people) + 1:04d}", adult, job, started, expert))
         return people
 
+    def hand_over(self, staff: list[Staff]) -> dict[str, Staff]:
+        """Lets some posts change hands; returns who had them before, by the profile of the one who has them now."""
+        rng = random.Random(f"{self.school.key}:handovers")  # noqa: S311
+        before: dict[str, Staff] = {}
+        for number, one in enumerate(self.school.staff_plan.handovers, 1):
+            new = [s for s in staff if s.job.code == one.job and s.expert == one.expert][one.nth]
+            year = self.years[one.year]
+            left_on = year.terms[one.term - 1].ends_on if one.term else self.years[one.year - 1].ends_on
+            name, father = rng.choice(MEN if rng.random() < 0.4 else WOMEN), rng.choice(MEN)
+            mail = f"{name.latin}.{father.latin[0]}.f{number}@{self.school.domain}".lower()
+            adult = self.adult(name, "staff", with_initial(name, father), mail)
+            age = 58 if one.reason == "retired" else rng.randint(27, 45)
+            adult.born = add_years(left_on, -age) - timedelta(rng.randint(5, 300))
+            started = add_years(self.years[0].starts_on, -rng.randint(0, 2 if age < 58 else 20))
+            id_ = f"rp-{self.school.short}-s{len(staff) + number:04d}"
+            before[new.id] = Staff(id_, adult, new.job, started, new.expert, left_on, one.reason)
+            new.started_on = year.terms[one.term].starts_on
+        return before
+
+
+def _as_it_was(
+    teaching: Teaching, years: tuple[AcademicYear, ...], before: dict[str, Staff], new: list[Staff]
+) -> Teaching:
+    """Classes of the years before a teacher came belong to the one who had the post."""
+    old = {
+        (year.index, one.id): before[one.id].id
+        for one in new
+        if one.id in before
+        for year in years
+        if year.ends_on < one.started_on
+    }
+    return Teaching(
+        tuple(replace(one, teacher=old.get((one.year, one.teacher), one.teacher)) for one in teaching.lessons),
+        {key: old.get((key[0], teacher), teacher) for key, teacher in teaching.leaders.items()},
+    )
+
 
 def build(school: Institution, years: tuple[AcademicYear, ...]) -> Community:
     builder = _Builder(school, years)
     builder.play()
     staff = builder.staff()
-    return Community(builder.homes, builder.learners, staff, teach(school, years, staff))
+    before = builder.hand_over(staff)
+    teaching = _as_it_was(teach(school, years, staff), years, before, staff)
+    return Community(builder.homes, builder.learners, staff, teaching, list(before.values()), before)
