@@ -1,4 +1,5 @@
 import type {
+  CameraIncidentCheck,
   CertificateContent,
   FinancialYear,
   LaunchStepKey,
@@ -564,6 +565,7 @@ function createDb() {
     cameraClassroomRules: clone(F.CAMERA_CLASSROOM_RULES),
     cameraViewers: clone(F.CAMERA_VIEWERS),
     cameraViewings: clone(F.CAMERA_VIEWINGS),
+    cameraIncidentChecks: [] as CameraIncidentCheck[],
     iotIdentities: clone(F.IOT_IDENTITIES),
     iotReadings: clone(F.IOT_READINGS),
     iotAccessEvents: clone(F.IOT_EVENTS),

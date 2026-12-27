@@ -4647,6 +4647,11 @@
   {
     "module": "M92",
     "method": "GET",
+    "path": "/camera-incidents"
+  },
+  {
+    "module": "M92",
+    "method": "GET",
     "path": "/camera-notice"
   },
   {
@@ -4703,6 +4708,11 @@
     "module": "M92",
     "method": "POST",
     "path": "/camera-classroom-rules/{id}/end"
+  },
+  {
+    "module": "M92",
+    "method": "POST",
+    "path": "/camera-incident-checks"
   },
   {
     "module": "M92",

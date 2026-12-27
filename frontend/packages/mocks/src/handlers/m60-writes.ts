@@ -145,6 +145,7 @@ function createPass(ctx: WriteContext): WriteResult {
     checkedInAt: null,
     checkedOutAt: null,
     deniedReason: null,
+    deniedAt: null,
     createdByStaffProfileId: ctx.staffProfileId,
     createdAt: now,
     updatedAt: now,
@@ -273,6 +274,7 @@ export const m60WriteHandlers = [
     MANAGE,
     passTransition("pre_registered", "denied", (ctx) => ({
       deniedReason: input(VisitorDenyInputSchema, ctx.raw).reason,
+      deniedAt: ctx.now.toISOString(),
     })),
   ),
   post("/visitor-passes/:id/cancel", MANAGE, passTransition("pre_registered", "cancelled")),

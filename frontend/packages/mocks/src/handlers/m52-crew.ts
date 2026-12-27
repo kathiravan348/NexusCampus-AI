@@ -33,6 +33,9 @@ export function failed(trip: TransportTrip) {
       .sort((a, b) => b.at.localeCompare(a.at))[0]?.kind === "defect"
   );
 }
+/** Every SOS of the tenant, also after somebody took it over (NEX-870). */
+export const sosReports = (tenantId: string) =>
+  all().filter((row) => row.kind === "sos" && row.trip.tenantId === tenantId);
 function receipt(row: Row) {
   return { id: row.id, kind: row.kind, acknowledged: row.acknowledged };
 }

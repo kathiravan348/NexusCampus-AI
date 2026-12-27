@@ -107,6 +107,8 @@ export const VisitorPassSchema = z
     checkedOutAt: UtcDateTimeSchema.nullable(),
     /** Set iff `denied`. Personal data. */
     deniedReason: trimmed(300).nullable(),
+    /** Only if `denied`; null when it is not known, for old refusals (D351). */
+    deniedAt: UtcDateTimeSchema.nullable(),
     createdByStaffProfileId: IdSchema,
     createdAt: UtcDateTimeSchema,
     updatedAt: UtcDateTimeSchema,
@@ -119,6 +121,8 @@ export const VisitorPassSchema = z
     const inside = pass.status === "checked_in" || pass.status === "checked_out";
     if (inside !== (pass.checkedInAt !== null))
       issue("checkedInAt", "checkedInAt is set iff checked in or out");
+    if (pass.deniedAt !== null && pass.status !== "denied")
+      issue("deniedAt", "deniedAt is set only if denied");
     if ((pass.status === "checked_out") !== (pass.checkedOutAt !== null)) {
       issue("checkedOutAt", "checkedOutAt is set iff checked out");
     }

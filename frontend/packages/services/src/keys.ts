@@ -1007,6 +1007,7 @@ export const queryKeys = {
     notice: (s: KeyScope) => scoped(s, "m92", "notice"),
     access: (s: KeyScope) => scoped(s, "m92", "access"),
     viewings: (s: KeyScope) => scoped(s, "m92", "viewings"),
+    incidents: (s: KeyScope) => scoped(s, "m92", "incidents"),
   },
   m80: {
     reader: (s: KeyScope, kind: string) => scoped(s, "m80", "reader", kind),

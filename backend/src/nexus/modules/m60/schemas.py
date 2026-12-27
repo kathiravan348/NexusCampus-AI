@@ -35,6 +35,7 @@ class VisitorPassOut(Contract):
     checked_in_at: datetime | None
     checked_out_at: datetime | None
     denied_reason: str | None
+    denied_at: datetime | None
     created_by_staff_profile_id: str
     created_at: datetime
     updated_at: datetime

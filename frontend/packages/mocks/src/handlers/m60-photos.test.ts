@@ -48,6 +48,7 @@ function passIn(status: "pre_registered" | "checked_in") {
     checkedInAt: inside ? row.createdAt : null,
     checkedOutAt: null,
     deniedReason: null,
+    deniedAt: null,
   });
   mockDb.visitorPasses[mockDb.visitorPasses.indexOf(row)] = pass;
   return pass;

@@ -3,6 +3,7 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import { useChecklist, useDispatch, useDispatchInbox } from "@nexus/services";
 import { Button, EmptyState } from "@nexus/ui-core";
 import { useEffect, useState } from "react";
+import { RecorderLink } from "../../app/RecorderLink";
 import { useOnline } from "../../app/RouteGuard";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { m52ErrorKey } from "./actionError";
@@ -128,6 +129,7 @@ export function DispatchInbox() {
           <Button disabled={!online || action.isPending} onClick={() => action.mutate(row.id)}>
             {t("m52.crew.take")}
           </Button>
+          {row.kind === "sos" && <RecorderLink />}
         </article>
       ))}
     </div>
