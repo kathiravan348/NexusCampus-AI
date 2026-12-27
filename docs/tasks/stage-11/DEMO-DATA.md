@@ -40,8 +40,12 @@ Every institution: learners, guardians, staff, timetable, attendance, leave, fee
 ## Rules for the data
 - **Same every time:** a fixed seed number gives the same people and results on each run.
 - **Dates move with today:** a reset sets the year to start on the first of the month six months earlier, so today is mid-term,
-  and no holiday falls within seven days of it. Schools work Monday to Saturday. On a Sunday the demo is closed, as in life.
-- **History:** Matric has one full term of attendance; the others the last four weeks.
+  and no holiday falls within seven days of it. The year before it is generated in the same way. Schools work Monday to Saturday. On a Sunday the demo is closed, as in life.
+- **History (Owner, 2026-12-27):** at least the last 12 months in every institution: the second half of last year with its results
+  and promotion, and this year up to today. Attendance is one mark a day in the first version.
+- **All modules that fit:** `MODULES.md` says which types a module serves; a nursery has no placements. Each such module has records
+  across the 12 months. Modules that need an outside service or device (live classes, gateways, sensors, cameras) show their lists,
+  settings and history, not a live connection.
 - **Not perfect on purpose:** about 12% of invoices late, 6% of learners below 75% attendance, teachers on leave without
   cover, a late bus, leave requests waiting, a few missing papers.
 - **Local:** Tamil names in English letters for most and in Tamil script for some; mostly initials, few surnames; INR; UPI, cash and bank.
@@ -63,7 +67,7 @@ Every institution: learners, guardians, staff, timetable, attendance, leave, fee
 | Fees | Three terms, INR 20,000 to 45,000 a year by class, bus fee apart — **placeholder amounts** |
 | Buses | 6 buses, about 270 learners |
 | Support staff (30) | Office 6, accounts 3, labs and library 4, transport 12, housekeeping and security 5 |
-| Rough size | 120,000 attendance marks, 4,800 invoices |
+| Rough size, 12 months | 350,000 attendance marks, 4,800 invoices |
 
 **Accounts:** principal, office, accountant, class teacher, a parent of two learners, a Class 12 learner.
 
