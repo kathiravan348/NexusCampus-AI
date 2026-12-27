@@ -19,6 +19,26 @@
     "message": "Search",
     "description": "Placeholder and label for a search box."
   },
+  "common.find.placeholder": {
+    "message": "Type a name or number…",
+    "description": "Placeholder of a field that finds one person among many."
+  },
+  "common.find.none": {
+    "message": "Nobody found",
+    "description": "Shown under a find field when no person fits the typed words."
+  },
+  "common.find.count": {
+    "message": "{count, plural, one {# person found} other {# people found}}",
+    "description": "Read aloud: how many people fit the typed words."
+  },
+  "common.find.more": {
+    "message": "Showing {shown} of {total}. Type more to narrow the list.",
+    "description": "Shown under a find field when more people fit than the list holds."
+  },
+  "common.find.failed": {
+    "message": "The search did not work. Check your connection and try again.",
+    "description": "Shown in a find field when the search failed."
+  },
   "common.loading": {
     "message": "Loading…",
     "description": "Shown while data is loading."
@@ -4370,6 +4390,42 @@
   "m13.learners.searchPlaceholder": {
     "message": "Search by name or learner number…",
     "description": "Placeholder inside the learner search input."
+  },
+  "m13.learners.needsInternet": {
+    "message": "This list is not saved on this device. Connect to the internet to see it.",
+    "description": "Shown offline for a search, filter or page of learners that was not opened before."
+  },
+  "m13.learners.classFilter": {
+    "message": "Class",
+    "description": "Label of the class filter on the learners list."
+  },
+  "m13.learners.allClasses": {
+    "message": "All classes",
+    "description": "Choice of the class filter: no filter."
+  },
+  "m13.learners.statusFilter": {
+    "message": "Status",
+    "description": "Label of the status filter on the learners list."
+  },
+  "m13.learners.allStatuses": {
+    "message": "All statuses",
+    "description": "Choice of the status filter: no filter."
+  },
+  "m13.learners.sortLabel": {
+    "message": "Order",
+    "description": "Label of the choice of order on the learners list."
+  },
+  "m13.learners.sort.name": {
+    "message": "Name",
+    "description": "Order of the learners list: by name."
+  },
+  "m13.learners.sort.number": {
+    "message": "Learner number",
+    "description": "Order of the learners list: by learner number."
+  },
+  "m13.learners.sort.newest": {
+    "message": "Newest first",
+    "description": "Order of the learners list: last admitted first."
   },
   "m13.learners.listLabel": {
     "message": "Learners",

@@ -36,6 +36,8 @@ export const queryKeys = {
     /** Prefix of every M02 list below; invalidated after each M02 write. */
     all: (s: KeyScope) => scoped(s, "m02"),
     people: (s: KeyScope) => scoped(s, "m02", "people"),
+    peoplePage: (s: KeyScope, wanted: unknown) => scoped(s, "m02", "people", "page", wanted),
+    peopleByIds: (s: KeyScope, ids: readonly string[]) => scoped(s, "m02", "people", "by-ids", ids),
     users: (s: KeyScope) => scoped(s, "m02", "users"),
     usersWithoutStaffProfile: (s: KeyScope) => scoped(s, "m02", "users-without-staff-profile"),
     roles: (s: KeyScope) => scoped(s, "m02", "roles"),
@@ -95,6 +97,9 @@ export const queryKeys = {
   },
   m13: {
     learners: (s: KeyScope) => scoped(s, "m13", "learners"),
+    learnerPage: (s: KeyScope, wanted: unknown) => scoped(s, "m13", "learners", "page", wanted),
+    learnersByIds: (s: KeyScope, ids: readonly string[]) =>
+      scoped(s, "m13", "learners", "by-ids", ids),
     learner: (s: KeyScope, learnerId: string | null) => scoped(s, "m13", "learners", learnerId),
     learnerEnrolments: (s: KeyScope, learnerId: string | null) =>
       scoped(s, "m13", "learners", learnerId, "enrolments"),

@@ -9,6 +9,7 @@ import {
   QueryClient,
   QueryClientProvider,
   defaultShouldDehydrateQuery,
+  keepPreviousData,
   useQuery,
   useQueryClient,
   type QueryClientConfig,
@@ -239,12 +240,19 @@ export function shouldPersistQuery(
   return defaultShouldDehydrateQuery(query) && query.meta?.["persist"] !== false;
 }
 
+export interface ScopedQueryOptions {
+  /** Shows the last answer until the next one is there, e.g. while turning a page. */
+  readonly keepPrevious?: boolean;
+  readonly gcTime?: number;
+}
+
 /** A query for the signed-in user; disabled (never fetched) while signed out. */
 export function useScopedQuery<T>(
   key: (scope: KeyScope) => QueryKey,
   fetch: (client: ApiClient, signal: AbortSignal) => Promise<T>,
   enabled = true,
   meta?: QueryMeta,
+  options: ScopedQueryOptions = {},
 ): UseQueryResult<T, Error> {
   const { client, scope } = useServices();
   return useQuery({
@@ -252,6 +260,8 @@ export function useScopedQuery<T>(
     queryFn: ({ signal }) => fetch(client, signal),
     enabled: scope !== null && enabled,
     ...(meta ? { meta } : {}),
+    ...(options.keepPrevious ? { placeholderData: keepPreviousData } : {}),
+    ...(options.gcTime === undefined ? {} : { gcTime: options.gcTime }),
   });
 }
 

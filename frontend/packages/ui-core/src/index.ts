@@ -26,6 +26,7 @@ export { Field, getDescribedBy, type FieldProps } from "./components/Field/Field
 export { Input, type InputProps } from "./components/Input/Input";
 export { ColorField, type ColorFieldProps } from "./components/ColorField/ColorField";
 export { Textarea, type TextareaProps } from "./components/Textarea/Textarea";
+export { Combobox, type ComboboxProps, type ComboboxOption } from "./components/Combobox/Combobox";
 export { Select, type SelectProps, type SelectOption } from "./components/Select/Select";
 export { Checkbox, type CheckboxProps } from "./components/Checkbox/Checkbox";
 export {

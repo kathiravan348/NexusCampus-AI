@@ -18760,6 +18760,10 @@
     "valid": true
   },
   {
+    "text": "Newest first",
+    "valid": true
+  },
+  {
     "text": "News",
     "valid": true
   },
@@ -20737,6 +20741,10 @@
   },
   {
     "text": "Nobody can watch a classroom until your school confirms that its local rules allow it.",
+    "valid": true
+  },
+  {
+    "text": "Nobody found",
     "valid": true
   },
   {
@@ -28744,6 +28752,10 @@
     "valid": true
   },
   {
+    "text": "Showing {shown} of {total}. Type more to narrow the list.",
+    "valid": true
+  },
+  {
     "text": "Showing {start, number}–{end, number} of {total, number}",
     "valid": true
   },
@@ -31324,6 +31336,10 @@
     "valid": true
   },
   {
+    "text": "The search did not work. Check your connection and try again.",
+    "valid": true
+  },
+  {
     "text": "The selected academic year is not valid for this institution.",
     "valid": true
   },
@@ -31973,6 +31989,10 @@
   },
   {
     "text": "This list does not say who passed, and you cannot look for a person in it.",
+    "valid": true
+  },
+  {
+    "text": "This list is not saved on this device. Connect to the internet to see it.",
     "valid": true
   },
   {
@@ -32929,6 +32949,10 @@
   },
   {
     "text": "Type",
+    "valid": true
+  },
+  {
+    "text": "Type a name or number…",
     "valid": true
   },
   {
@@ -36648,6 +36672,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# person found} other {# people found}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# person is} other {# people are}} not yet confirmed present.",
     "valid": true
   },
@@ -37004,6 +37032,10 @@
     "valid": true
   },
   {
+    "text": "{count, plural, one {# व्यक्ति मिला} other {# व्यक्ति मिले}}",
+    "valid": true
+  },
+  {
     "text": "{count, plural, one {# व्यक्ति: {names}} other {# लोग: {names}}}",
     "valid": true
   },
@@ -37173,6 +37205,10 @@
   },
   {
     "text": "{count, plural, one {# நபரிடம் ஏற்கனவே இருந்தது} other {# நபர்களிடம் ஏற்கனவே இருந்தது}}",
+    "valid": true
+  },
+  {
+    "text": "{count, plural, one {# நபர் கிடைத்தார்} other {# பேர் கிடைத்தனர்}}",
     "valid": true
   },
   {
@@ -40468,6 +40504,10 @@
     "valid": true
   },
   {
+    "text": "{total} में से {shown} दिख रहे हैं। सूची छोटी करने के लिए और लिखें।",
+    "valid": true
+  },
+  {
     "text": "{total} में से {shown} दिखाए गए।",
     "valid": true
   },
@@ -40489,6 +40529,10 @@
   },
   {
     "text": "{total} படிகளில் {available} கிடைக்கின்றன",
+    "valid": true
+  },
+  {
+    "text": "{total} பேரில் {shown} பேர் காட்டப்படுகின்றனர். பட்டியலைச் சுருக்க மேலும் தட்டச்சு செய்க.",
     "valid": true
   },
   {
@@ -50356,6 +50400,10 @@
     "valid": true
   },
   {
+    "text": "कोई नहीं मिला",
+    "valid": true
+  },
+  {
     "text": "कोई नामांकन दर्ज नहीं है।",
     "valid": true
   },
@@ -51581,6 +51629,10 @@
   },
   {
     "text": "खोज इंजनों से इस पृष्ठ को न दिखाने को कहा गया है।",
+    "valid": true
+  },
+  {
+    "text": "खोज नहीं हो सकी। अपना कनेक्शन जाँचें और फिर कोशिश करें।",
     "valid": true
   },
   {
@@ -55776,6 +55828,10 @@
     "valid": true
   },
   {
+    "text": "नवीनतम पहले",
+    "valid": true
+  },
+  {
     "text": "नवीनतम हाउस अंक",
     "valid": true
   },
@@ -55833,6 +55889,10 @@
   },
   {
     "text": "नाम बदलें",
+    "valid": true
+  },
+  {
+    "text": "नाम या नंबर लिखें…",
     "valid": true
   },
   {
@@ -64657,6 +64717,10 @@
   },
   {
     "text": "यह सूची अपडेट नहीं हो सकी।",
+    "valid": true
+  },
+  {
+    "text": "यह सूची इस डिवाइस पर सहेजी नहीं गई है। इसे देखने के लिए इंटरनेट से जुड़ें।",
     "valid": true
   },
   {
@@ -74472,6 +74536,10 @@
     "valid": true
   },
   {
+    "text": "அனைத்து வகுப்புகள்",
+    "valid": true
+  },
+  {
     "text": "அனைத்து வகுப்புக் குழுக்களும்",
     "valid": true
   },
@@ -78869,6 +78937,10 @@
   },
   {
     "text": "இந்தப் பட்டியலைப் புதுப்பிக்க முடியவில்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பட்டியல் இந்தச் சாதனத்தில் சேமிக்கப்படவில்லை. இதைப் பார்க்க இணையத்துடன் இணையவும்.",
     "valid": true
   },
   {
@@ -91572,6 +91644,10 @@
     "valid": true
   },
   {
+    "text": "தேடல் வேலை செய்யவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "valid": true
+  },
+  {
     "text": "தேடு",
     "valid": true
   },
@@ -98320,6 +98396,10 @@
     "valid": true
   },
   {
+    "text": "புதியவர்கள் முதலில்",
+    "valid": true
+  },
+  {
     "text": "புதுப்பி",
     "valid": true
   },
@@ -98569,6 +98649,10 @@
   },
   {
     "text": "பெயர் ({locale})",
+    "valid": true
+  },
+  {
+    "text": "பெயர் அல்லது எண்ணைத் தட்டச்சு செய்க…",
     "valid": true
   },
   {
@@ -102425,6 +102509,10 @@
   },
   {
     "text": "யாரும் எடுக்காத பழுதுபார்ப்புகள்",
+    "valid": true
+  },
+  {
+    "text": "யாரும் கிடைக்கவில்லை",
     "valid": true
   },
   {
