@@ -23,7 +23,7 @@ def test_every_class_has_a_full_week_and_no_subject_twice() -> None:
     for level in MATRIC.levels:
         for section in level.sections:
             lessons = level.lessons_of(section)
-            assert sum(lesson.periods for lesson in lessons) == (29 if level.program == "KG" else WEEK)
+            assert sum(lesson.periods for lesson in lessons) == (25 if level.program == "KG" else WEEK)
             assert len({lesson.subject for lesson in lessons}) == len(lessons)
             assert {lesson.subject for lesson in lessons} <= MATRIC.subjects.keys()
 

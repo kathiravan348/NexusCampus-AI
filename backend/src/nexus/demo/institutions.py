@@ -23,6 +23,38 @@ class Lesson:
     by: Literal["leader", "shared", "expert"]
     expert: str = ""
     job: str = ""
+    #: Special rooms to use when one is free, for the first `practicals` lessons of the week (0: for all).
+    rooms: tuple[str, ...] = ()
+    practicals: int = 0
+
+
+@dataclass(frozen=True)
+class Bell:
+    label: str
+    start: str
+    end: str
+    is_break: bool = False
+
+
+@dataclass(frozen=True)
+class Week:
+    """Bell times of one day, and the periods of the week in blocks of equal length: (weekday, index of the bell)."""
+
+    name: str
+    bells: tuple[Bell, ...]
+    blocks: tuple[tuple[tuple[int, int], ...], ...]
+
+    @property
+    def weekdays(self) -> frozenset[int]:
+        return frozenset(weekday for block in self.blocks for weekday, _ in block)
+
+
+@dataclass(frozen=True)
+class Room:
+    name: str
+    #: As in M16: classroom, lab, hall, library, sports, online or other.
+    kind: str
+    capacity: int
 
 
 @dataclass(frozen=True)
@@ -40,6 +72,8 @@ class Level:
     teachers: str
     #: Section → its lessons; the entry "" serves every section without one of its own.
     lessons: Mapping[str, tuple[Lesson, ...]]
+    #: Which of the institution's weeks these classes have.
+    week: str = "school"
     #: The class teacher gives most lessons, as with small children.
     one_teacher: bool = False
     #: Section → what its name adds, e.g. the language it is taught in.
@@ -81,6 +115,9 @@ class Institution:
     programs: dict[str, tuple[str, str]]
     #: Subject code → name and kind.
     subjects: dict[str, Subject]
+    weeks: dict[str, Week]
+    #: Special rooms by code; every class also has a classroom of its own.
+    rooms: dict[str, Room]
     levels: tuple[Level, ...]
     jobs: tuple[Job, ...]
     #: Modules of the plan that do not fit this institution (`docs/MODULES.md`); all others are switched on.

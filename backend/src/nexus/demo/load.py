@@ -5,18 +5,22 @@ Rows are written inside the tenant's context and sealed like the app does. Calle
 
 import json
 from datetime import date
+from itertools import product
+from typing import Any
 
 import httpx2
 from sqlalchemy import Connection, create_engine, text
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 
+from nexus.agent.tenant_export import ENCRYPTED_COLUMNS
 from nexus.core.tenancy import TENANT_SETTING
 from nexus.core.vault import HttpVault, Vault
-from nexus.demo import accounts
+from nexus.demo import accounts, attendance, cover, timetable
 from nexus.demo.calendar import academic_years
 from nexus.demo.institutions import Institution
 from nexus.demo.people import build
 from nexus.demo.rows import tables
+from nexus.demo.staff_leave import StaffLeave
 from nexus.demo.structure import Row
 from nexus.modules.m02.keycloak_admin import HttpKeycloakAdmin
 from nexus.provisioning.plans import ensure_plans
@@ -44,12 +48,19 @@ def write(conn: Connection, sealer: Sealer, table: str, rows: list[Row]) -> int:
         f"INSERT INTO {table} ({columns}) SELECT {columns} "  # noqa: S608  (names come from this package)
         f"FROM jsonb_populate_recordset(NULL::{table}, CAST(:rows AS jsonb))"
     )
+    secret = [name for name in rows[0] if (table, name) in ENCRYPTED_COLUMNS]
+    # The same few sentences come back often; each is sealed once.
+    known: dict[tuple[str, str], Any] = {}
     for start in range(0, len(rows), BATCH):
-        sealed = [
-            {name: sealer.seal(row["tenant_id"], table, name, value) for name, value in row.items()}
-            for row in rows[start : start + BATCH]
-        ]
-        conn.execute(statement, {"rows": json.dumps(sealed, default=str, ensure_ascii=False)})
+        batch = rows[start : start + BATCH]
+        if secret:
+            batch = [dict(row) for row in batch]
+            for row, name in product(batch, secret):
+                key = (name, json.dumps(row[name]))
+                if key not in known:
+                    known[key] = sealer.seal(row["tenant_id"], table, name, row[name])
+                row[name] = known[key]
+        conn.execute(statement, {"rows": json.dumps(batch, default=str, ensure_ascii=False)})
     return len(rows)
 
 
@@ -139,9 +150,18 @@ def create(
     years = academic_years(today)
     community = build(school, years)
     chosen = accounts.choose(school, years, community)
+    plan = timetable.slots(school, years, community.teaching)
+    place = accounts.parent_of_two(community)[1].places[-1]
+    rolls = attendance.plan(school, years, community, today, place)
+    teacher = community.teaching.leaders[years[-1].index, place.level.code, place.section]
+    office = StaffLeave(school, years, community.staff, plan, today, teacher)
     rows = [
         *tables(school, years, community, today),
         *accounts.tables(school, years, community, chosen, today),
+        *timetable.tables(school, years, plan),
+        *attendance.tables(rolls),
+        *office.tables(),
+        *cover.tables(school, years, community, plan, office, today),
     ]
     engine = create_engine(owner_url)
     counts: dict[str, int] = {}
@@ -156,6 +176,7 @@ def create(
                 _finish_institution(conn, school, years[0].starts_on)
                 for table, content in rows:
                     counts[table] = counts.get(table, 0) + write(conn, sealer, table, content)
+                counts["attendance_marks"] = attendance.fill(conn, school.tenant_id, rolls)
         finally:
             sealer.close()
         with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as conn:
