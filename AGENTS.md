@@ -9,7 +9,7 @@
 > Platform names come from `brand.config.ts` only. An institution's name, theme, fonts and texts are tenant data.
 
 ## 1. Current stage
-**None in build.** Stage 10 — Dashboards & cameras was released on 2026-12-27 (D353); NEX-871 (part 2) and NEX-883 stay open until the Owner has the devices (`docs/tasks/stage-10/BOARD.md`). No next stage is approved yet. Stages 1–10 are released; their contracts and screens change only through a task with the Owner's OK.
+**None in build.** Stage 10 — Dashboards & cameras was released on 2026-12-27 (D353); NEX-871 (part 2) and NEX-883 wait for devices of the Owner (`docs/review/DEVICE-TESTS.md`). No next stage is approved yet. Stages 1–10 are released; their contracts and screens change only through a task with the Owner's OK.
 Rules that stay in force: `docs/STANDARDS.md` (read the sections your task touches). Plan: `docs/PLAN.md`; modules:
 `docs/MODULES.md`. Never build a module or stage the Owner has not opened.
 v1 is archived at git tag `legacy-v1`: never read or copy it.

@@ -30,6 +30,7 @@
 ## 3. Check before real users
 
 - [ ] **Hindi and Tamil texts** by native speakers, all stages. Steps: [`TRANSLATIONS.md`](TRANSLATIONS.md).
+- [ ] **Real devices:** what is open, and what to check before buying: [`DEVICE-TESTS.md`](DEVICE-TESTS.md).
 - [ ] **Real hardware:** attendance reader and bus tracker ([steps](STAGE-9-DEVICE-TEST.md), NEX-883), campus server, meter, and
       a store account for the apps. A map file for the region.
 - [ ] **Real camera and recorder** ([steps](STAGE-10-DEVICE-TEST.md), NEX-871): the live picture, the clock and the channel order.

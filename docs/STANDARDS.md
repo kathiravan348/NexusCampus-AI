@@ -120,7 +120,7 @@
 - The archive is append-only; purge only by retention rules and legal holds; a submitted return is never edited (D140, D185).
 
 ### Campus life (Stage 6)
-- A person, not a device, releases a child (D192, D303).
+- A person, not a device, releases a child (D192, D303). Scans, roll calls and handovers are only added, never changed. Everything also works by hand when a school has no devices. How long door events and bus positions are shown is a setting, not a fixed number of days.
 - Visitor photos belong to one pass, are optional, and never use face matching; badges hold no phone, document or purpose (D280). Old passes are deleted by the shortest retention rule after the visit; without a rule nothing is deleted (D305).
 - Wallet: one active card per holder, spending limits checked in one shared place (`check_limit`), refunds are `refund` entries (D227, D229, D234, D236). Shop sales move stock only for variants with a store link (D230).
 - Trip consent is per guardian and trip version; a leader's medical summary is online only and audited (D192, D233).
@@ -138,7 +138,8 @@
 - **Campus server (M79):** joining needs a second person; it acts only for people signed in through it, for 7 days, on listed paths; only added entries travel; a refused change is sealed and kept; safety records keep the central version (D245, D256, D276, D300, D301).
 - **Devices (M80):** signed messages, one live certificate, unknown fields refused; door events never say who and cannot be filtered by person (D246, D257, D277, D302, D303).
 - **Sustainability (M81):** only the server calculates; no guessed figures; approved reports can only be withdrawn; drafts say they must not be quoted (D247, D258, D278, D304).
-- **Cameras (M92):** video stays on the school's own recorder; no right lets anybody watch, each viewer is chosen by name; never parents, learners or support staff; private places are refused; all rights are sensitive. Live view: one path per view on our own video server, no sound, no recording, every view logged. An incident only leads to the recorder and its clock, never to a recording (D311, D346, D350, D351).
+- **Dashboards (M25–M28):** a figure shows only what the viewer may already see, and says when it was last updated and when its data is incomplete (D341, D342, D343).
+- **Cameras (M92):** no face recognition and no automatic attendance from cameras; video stays on the school's own recorder; no right lets anybody watch, each viewer is chosen by name; never parents, learners or support staff; private places are refused; all rights are sensitive. Live view: one path per view on our own video server, no sound, no recording, every view logged. An incident only leads to the recorder and its clock, never to a recording (D311, D346, D350, D351).
 
 ## 12. Demo data
 - Five fictional tenants with consistent ids and no real personal data (D16). Demo-only access and data stay in the mocks until a stage's freeze, then join the export and seed (D75, D196).

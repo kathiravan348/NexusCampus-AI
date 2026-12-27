@@ -37,9 +37,9 @@ How to add a module or a stage: `docs/STANDARDS.md` §14. **Approved by the Owne
 
 | Stage | Name | Modules | Exit: what is true after it |
 |---|---|---|---|
-| 8 | Real records & papers | M01, M02, M09, M12–M23, M47, M54, M74, M86, P15 | A new institution starts empty, imports or enters its people, runs attendance, fees, marks and results, prints its papers and closes the year. Tasks: `docs/tasks/stage-8/BOARD.md` |
-| 9 | Connected campus | M17, M25, M52, M60, M64–M66, M75, M80 | Bus attendance by crew, teacher or student leader, long trips, gate attendance, plug-in connectors and a live bus map work with real learners. Tasks: `docs/tasks/stage-9/BOARD.md` |
-| 10 | Dashboards & cameras | M25–M28, M74, cameras (new, planned as M92) | Each role has a useful home page and trends; people chosen by the admin can view cameras. Tasks: `docs/tasks/stage-10/BOARD.md` |
+| 8 | Real records & papers | M01, M02, M09, M12–M23, M47, M54, M74, M86, P15 | A new institution starts empty, imports or enters its people, runs attendance, fees, marks and results, prints its papers and closes the year. Released |
+| 9 | Connected campus | M17, M25, M52, M60, M64–M66, M75, M80 | Bus attendance by crew, teacher or student leader, long trips, gate attendance, plug-in connectors and a live bus map work with real learners. Released |
+| 10 | Dashboards & cameras | M25–M28, M74, cameras (new, planned as M92) | Each role has a useful home page and trends; people chosen by the admin can view cameras. Released |
 
 The Stage 9 and 10 lists are checked again when each stage opens, because Stage 8 may change what they need. Task files are written two ahead.
 
