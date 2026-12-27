@@ -2,7 +2,7 @@
 
 They narrow what a reader may see and never widen it."""
 
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from fastapi import Query
 from sqlalchemy import Select, func, select
@@ -53,6 +53,31 @@ def readable_people(auth: Authorized, family: set[str]) -> Select[str]:
     if auth.grants.has(READ):
         return people_at(auth, READ, family)
     return select(Person.id).where(Person.id.in_(family))
+
+
+class StaffNameFilter(Contract):
+    ids: Ids
+
+
+def staff_name_filter(ids: Text = None) -> StaffNameFilter:
+    return parse_body(StaffNameFilter, given({"ids": ids}, lists=("ids",)))
+
+
+def colleague_names(auth: Authorized, wanted: StaffNameFilter) -> Select[Any]:
+    """Names of the staff asked for, for staff and readers of people; nobody else gets a row (D362)."""
+    columns: list[Any] = [RoleProfile.id.label("staff_profile_id"), Person.legal_name.label("name")]
+    names = (
+        select(*columns)
+        .join(Person, Person.id == RoleProfile.person_id)
+        .where(RoleProfile.kind == "staff", RoleProfile.id.in_(wanted.ids))
+        .order_by(RoleProfile.id)
+    )
+    if auth.grants.has(READ):
+        return names
+    own = select(RoleProfile.id).where(
+        RoleProfile.person_id == auth.ctx.person_id, RoleProfile.kind == "staff", RoleProfile.status == "active"
+    )
+    return names.where(own.exists())
 
 
 def narrowed[T: tuple[object, ...]](query: Select[T], wanted: PersonFilter) -> Select[T]:

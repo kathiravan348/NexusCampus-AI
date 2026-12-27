@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { Link, useSearchParams } from "react-router";
 import { LastSynced } from "../../app/LastSynced";
+import { useStaffName } from "../m41/SessionSchedule";
 import { FlagReview } from "./FlagReview";
 import { IdentityDecision } from "./IdentityDecision";
 import { SessionList } from "./SessionList";
@@ -30,11 +31,7 @@ export function ProctoringReviewPage() {
   const selected = rows.find((row) => row.id === selectedId);
   const titles = new Map(tests.data?.items.map((test) => [test.id, test.title]));
   const { names: learnerNames } = useNamesOfLearners(rows.map((row) => row.learnerId));
-  const staffName = (id: string) => {
-    const self = me.data?.person;
-    const own = me.data?.roleProfiles.some((row) => row.id === id && row.personId === self?.id);
-    return own && self ? self.legalName : id;
-  };
+  const staffName = useStaffName();
 
   return (
     <div className="space-y-6">

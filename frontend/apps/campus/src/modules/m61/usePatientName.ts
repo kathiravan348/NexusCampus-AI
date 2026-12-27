@@ -1,6 +1,11 @@
 import type { PatientKind } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import { personName, useNamesOfLearners, type LearnerNames } from "@nexus/services";
+import {
+  personName,
+  useNamesOfLearners,
+  useStaffProfileNames,
+  type LearnerNames,
+} from "@nexus/services";
 import {
   createContext,
   createElement,
@@ -56,11 +61,12 @@ export function LearnerNamesProvider({ children }: { readonly children: ReactNod
 export function usePatientName(kind: PatientKind, refId: string): string {
   const t = useText();
   const { names, want } = useContext(PatientNamesContext);
+  const staffName = useStaffProfileNames();
   const learner = kind === "learner" && refId !== "";
   useEffect(() => {
     if (learner) want(refId);
   }, [learner, refId, want]);
-  if (kind === "staff") return t("m61.patient.staff");
+  if (kind === "staff") return staffName(refId) ?? t("m61.patient.staff");
   return names.get(refId) ?? t("m61.patient.learner");
 }
 

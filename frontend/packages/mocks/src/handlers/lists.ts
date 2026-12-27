@@ -1,6 +1,7 @@
 import {
   LearnerFilterSchema,
   PersonFilterSchema,
+  StaffNameFilterSchema,
   UserFilterSchema,
   type Household,
   type Learner,
@@ -51,6 +52,8 @@ export const personFilter = (url: URL) =>
   filterOf(url, PersonFilterSchema, ["kind", "ids", "sort"]);
 
 export const userFilter = (url: URL) => filterOf(url, UserFilterSchema, ["status", "ids", "sort"]);
+
+export const staffNameFilter = (url: URL) => filterOf(url, StaffNameFilterSchema, ["ids"]);
 
 /** People whose name the viewer may read; without `m02.user.read` only the own family. */
 export const readablePeople = (viewer: Viewer): ReadonlySet<string> =>

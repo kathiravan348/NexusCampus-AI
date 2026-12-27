@@ -45,6 +45,7 @@ export const queryKeys = {
     all: (s: KeyScope) => scoped(s, "m02"),
     people: (s: KeyScope) => scoped(s, "m02", "people"),
     peoplePage: (s: KeyScope, wanted: unknown) => scoped(s, "m02", "people", "page", wanted),
+    staffNames: (s: KeyScope) => scoped(s, "m02", "staff-names"),
     peopleByIds: (s: KeyScope, ids: readonly string[]) => scoped(s, "m02", "people", "by-ids", ids),
     users: (s: KeyScope) => scoped(s, "m02", "users"),
     userPage: (s: KeyScope, wanted: unknown) => scoped(s, "m02", "users", "page", wanted),

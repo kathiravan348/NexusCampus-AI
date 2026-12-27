@@ -1,8 +1,13 @@
 import type { ClassSession } from "@nexus/contracts";
 import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { useCatalogueCourses, useClassSessions, useMe } from "@nexus/services";
+import {
+  useCatalogueCourses,
+  useClassSessions,
+  useMe,
+  useStaffProfileNames,
+} from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { LoadState, readFailed } from "../m35/MasteryList";
 import { camel } from "../m38/SupportPlanList";
@@ -26,15 +31,18 @@ function dayBefore(date: string): string {
   return previous.toISOString().slice(0, 10);
 }
 
-/** Staff name from the viewer's own profiles; other staff show "Staff member" (no staff directory yet). */
+/** Name of a member of staff; families, and everyone while the name is on its way, read "Staff member". */
 export function useStaffName() {
   const t = useText();
-  const me = useMe();
-  return (id: string) => {
-    const self = me.data?.person;
-    const own = me.data?.roleProfiles.some((row) => row.id === id && row.personId === self?.id);
-    return own && self ? self.legalName : t("m41.sessions.staff");
-  };
+  const me = useMe().data;
+  const nameOf = useStaffProfileNames();
+  return useCallback(
+    (id: string) => {
+      const own = me?.roleProfiles.some((row) => row.id === id && row.personId === me.person.id);
+      return own ? me!.person.legalName : (nameOf(id) ?? t("m41.sessions.staff"));
+    },
+    [me, nameOf, t],
+  );
 }
 
 /** Upcoming (from today) or past (up to yesterday) class sessions, in the institution's time zone. */

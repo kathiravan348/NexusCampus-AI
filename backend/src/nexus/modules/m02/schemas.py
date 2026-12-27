@@ -26,6 +26,11 @@ class InvitedUserOut(UserOut):
     invitation_sent: bool
 
 
+class StaffNameOut(Contract):
+    staff_profile_id: str
+    name: str
+
+
 class PersonOut(Contract):
     id: str
     tenant_id: str

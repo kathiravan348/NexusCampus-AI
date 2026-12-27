@@ -51,7 +51,7 @@
 | NEX-914 | Class pickers open on the running year; Timetable and Attendance load only what they show | done | Claude | 895 |
 | NEX-896 | Matric 3: fees, payments and buses | done | Claude | 894 |
 | NEX-915 | Fees and Transport show the newest first, a page at a time | done | Claude | 896 |
-| NEX-916 | Staff names by profile: bus drivers, tutors and other staff show by name instead of "Staff member" — **SP** | draft | — | 915 |
+| NEX-916 | Staff names by profile: bus drivers, tutors and other staff show by name instead of "Staff member" — **SP** | done | Claude | 915 |
 | NEX-897 | Matric 4: exams, marks, report cards, homework and notices | done | Claude | 895 |
 | NEX-918 | Courses, homework, tests and live classes follow the place of the right — **SP** | done | Claude | 897 |
 | NEX-917 | Exams, report cards, homework, notices and meetings show what matters first, a page at a time — **SP** | done | Claude | 897, 918 |

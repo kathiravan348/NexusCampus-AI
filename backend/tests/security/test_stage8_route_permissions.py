@@ -23,6 +23,8 @@ EXPECTED = {
     ("GET", "/api/v1/people", 200),
     # Finds only themself, as the list does (proved below); an empty body has no words to look for.
     ("POST", "/api/v1/people/search", 400),
+    # Names of colleagues are for staff: the ids are checked first, then the list is empty (NEX-916).
+    ("GET", "/api/v1/staff-names", 400),
     ("GET", "/api/v1/sessions", 200),
     ("DELETE", "/api/v1/sessions/{session_id}", 404),
     ("POST", LOGOUT, 200),
@@ -44,6 +46,8 @@ EXPECTED = {
 def test_a_person_without_rights_gets_nothing(without_rights: TestClient) -> None:
     me = without_rights.get("/api/v1/me").json()["person"]["id"]
     assert [row["id"] for row in without_rights.get("/api/v1/people").json()["items"]] == [me]
+    names = without_rights.get("/api/v1/staff-names?ids=rp-ls-arjun-staff")
+    assert names.status_code == 200 and names.json()["items"] == []
     found: set[str] = set()
     for words in "aeiou":  # every name in the database has one of these
         answer = without_rights.post("/api/v1/people/search", json={"search": words})
