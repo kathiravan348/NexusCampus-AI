@@ -53,6 +53,7 @@ def months(first: date, before: date) -> Iterator[date]:
 class Building:
     def __init__(self, kit: Kit) -> None:
         self.kit, self.random, self.short = kit, kit.random("building"), kit.school.short
+        self.uses = USES if kit.school.buses.lines else USES[:-1]
         self.begun = at(kit.years[0].starts_on - timedelta(20), 10)
         self.labs = [code for code, room in kit.school.rooms.items() if room.kind == "lab"]
         self.head = kit.duty.head.id
@@ -115,7 +116,7 @@ class Building:
         busy = {day for _, day in kit.days}
         amounts: dict[tuple[date, str], float] = {}
         first = kit.years[0].starts_on
-        for (utility, unit, metric, name), (activity, *_, month) in zip(METERS, USES, strict=False):
+        for (utility, unit, metric, name), (activity, *_, month) in zip(METERS, self.uses, strict=False):
             device, total = self.device(utility, name, "energy_meter", None), 10_000.0
             day = first
             while day < kit.today:
@@ -127,7 +128,7 @@ class Building:
                 day += timedelta(1)
             kit.add("iot_energy_meters", id=f"iom-{self.short}-{utility}", device_id=device, utility=utility, unit=unit,
                     last_reading_at=at(kit.today - timedelta(1), 23))  # fmt: skip
-        for activity, _, unit, factor, _ in USES:
+        for activity, _, unit, factor, _ in self.uses:
             kit.add("esg_emission_factors", id=f"esf-{self.short}-{activity}", activity=activity, unit=unit,
                     kg_co2e_per_unit=factor, source_label="Demo factor, not for reporting", valid_from=first,
                     created_at=self.begun)  # fmt: skip
@@ -135,7 +136,7 @@ class Building:
         for begin in full:
             end = begin.replace(day=monthrange(begin.year, begin.month)[1])
             part = sum(begin <= day <= end for day in busy) / 25
-            for activity, category, unit, _, month in USES:
+            for activity, category, unit, _, month in self.uses:
                 meter = {"electricity": "electricity", "borewell": "water"}.get(activity)
                 if not meter:
                     amounts[begin, activity] = size * month * part * rng.uniform(0.85, 1.15) + 1
@@ -163,7 +164,7 @@ class Building:
         end = begin.replace(day=monthrange(begin.year, begin.month)[1])
         lines = [{"activity": activity, "quantity": amounts[begin, activity], "unit": unit,
                   "factorId": f"esf-{self.short}-{activity}", "kgCo2e": round(amounts[begin, activity] * factor, 2)}
-                 for activity, _, unit, factor, _ in USES]  # fmt: skip
+                 for activity, _, unit, factor, _ in self.uses]  # fmt: skip
         made = at(end + timedelta(1), 15)
         self.kit.add(
             "esg_carbon_reports",

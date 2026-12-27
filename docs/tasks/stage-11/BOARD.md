@@ -75,7 +75,7 @@
 | NEX-903 | Arts & science college | done | Claude | 902 |
 | NEX-904 | Polytechnic | done | Claude | 902 |
 | NEX-905 | Nursing & allied health college | done | Claude | 902 |
-| NEX-906 | NEET / JEE / TNPSC academy, with **Owner review** | draft | — | 898 |
+| NEX-906 | NEET / JEE / TNPSC academy, with **Owner review** | done | Claude | 898 |
 | NEX-907 | University: the full-size test | draft | — | 903 |
 
 ## Finish

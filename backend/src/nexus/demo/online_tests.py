@@ -88,6 +88,7 @@ class OnlineTests:
             time_limit_minutes=15,
             opens_at=opens,
             closes_at=closes,
+            attempts_allowed=None,
             shuffle_options=True,
             show_results="immediately",
             pass_mark_bps=5_000,

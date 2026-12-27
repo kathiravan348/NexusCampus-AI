@@ -10,6 +10,7 @@ from typing import Any, Literal
 from nexus.demo.campus_plan import CampusPlan
 from nexus.demo.college_life import CollegeLife
 from nexus.demo.house_plan import HousePlan
+from nexus.demo.prep_plan import Prep
 from nexus.demo.staff_plan import StaffPlan
 
 USUAL_SIZE = 1_600
@@ -233,6 +234,8 @@ class Institution:
     siblings: float = 0.14
     #: What only a college has.
     college: CollegeLife | None = None
+    #: What only a coaching academy has.
+    prep: Prep | None = None
 
     @property
     def institution_id(self) -> str:

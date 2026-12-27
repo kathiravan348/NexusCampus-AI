@@ -7,6 +7,7 @@ from datetime import date
 from nexus.demo.admissions import Admissions
 from nexus.demo.aid import Aid
 from nexus.demo.alumni import Alumni
+from nexus.demo.attendance import Rolls
 from nexus.demo.building import Building
 from nexus.demo.campus import Part
 from nexus.demo.course_content import CourseContent
@@ -24,13 +25,14 @@ from nexus.demo.placements import Placements
 from nexus.demo.structure import Tables
 from nexus.demo.support import Support
 from nexus.demo.syllabus import Syllabus, courses
+from nexus.demo.test_series import TestSeries
 from nexus.demo.voices import Voices
 from nexus.demo.website import Website
 from nexus.demo.year_end import YearEnd
 
 
 class SchoolLife:
-    def __init__(self, kit: Kit, fees: Fees) -> None:
+    def __init__(self, kit: Kit, fees: Fees, rolls: Rolls) -> None:
         all_ = courses(kit)
         syllabus = Syllabus(kit, all_)
         college = kit.school.college
@@ -48,6 +50,8 @@ class SchoolLife:
         self.parts += [syllabus]
         if kit.has("M30"):
             self.parts += [CourseContent(kit, syllabus), OnlineTests(kit, syllabus), Support(kit, all_)]
+        if kit.school.prep:
+            self.parts += [TestSeries(kit, kit.school.prep, syllabus, rolls)]
         others: tuple[tuple[str, Callable[[Kit], Part]], ...] = (
             ("M37", EarlyYears), ("M44", Voices), ("M91", Honours), ("M90", Governance), ("M87", Aid),
             ("M80", Building), ("M78", Website), ("M09", OfficeSetup),

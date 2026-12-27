@@ -214,7 +214,7 @@ def plan_rows(school: Institution, today: date) -> tuple[list[tuple[str, list[Ro
         (child, *(x for x in child.home.children if x is not child), *signs_in),
         tests.averages(),
     )
-    life = SchoolLife(campus.kit, money)
+    life = SchoolLife(campus.kit, money, rolls)
     house = House(school, years, community, money, payroll, today, together(campus.takings(), life.takings()))
     taught_and_tested: Tables = (
         []
