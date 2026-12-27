@@ -1,11 +1,16 @@
 """The demo generator against a real database (NEX-888): every row passes the rules of its table, protected fields are
 sealed, and one institution is replaced without touching another."""
 
+from collections.abc import Mapping
 from datetime import date
+from importlib import import_module
+from pathlib import Path
 
 import pytest
 from sqlalchemy import Connection, create_engine, text
 
+import nexus.modules
+from nexus.core.models import Base
 from nexus.core.vault import FakeVault
 from nexus.demo import attendance, books
 from nexus.demo.calendar import add_months
@@ -24,6 +29,23 @@ def short_history(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(attendance, "MONTHS", 2)
     # The accounts keep their two years, so closed ones are among them.
     monkeypatch.setattr(books, "since", lambda years, today: add_months(today, -24))
+
+
+#: These fill while the product is used: devices, AI requests, own home pages, the copy of the public trust page, keys.
+FILLED_BY_USE = {"M10", "M11", "M28", "M82", "M83", "M84"}
+
+
+def _empty_modules(counts: Mapping[str, int], modules: set[str]) -> set[str]:
+    """Modules with tables of their own, of which not one has a row."""
+    folder = Path(nexus.modules.__path__[0])
+    for file in folder.glob("m*/models.py"):
+        import_module(f"nexus.modules.{file.parent.name}.models")
+    tables: dict[str, set[str]] = {}
+    for mapper in Base.registry.mappers:
+        parts = mapper.class_.__module__.split(".")
+        if parts[:2] == ["nexus", "modules"]:
+            tables.setdefault(parts[2].upper(), set()).add(mapper.class_.__tablename__)
+    return {module for module, names in tables.items() if module in modules and not any(counts.get(x) for x in names)}
 
 
 def _others(conn: Connection) -> list[tuple[str, int]]:
@@ -77,6 +99,13 @@ def test_matric_is_written_replaced_and_removed(test_db: DbUrls) -> None:
                 ("counselling_sessions", "notes"),
                 ("safeguarding_chronology_entries", "text"),
                 ("crisis_log_entries", "text"),
+                ("support_goals", "statement"),
+                ("observations", "text"),
+                ("portfolio_entries", "reflection"),
+                ("interventions", "plan"),
+                ("service_requests", "body"),
+                ("aid_applications", "statement"),
+                ("aid_means_tests", "annual_household_income"),
             ):
                 plain = f"SELECT count(*) FILTER (WHERE {column} NOT LIKE 'v1:%') FROM {table} WHERE tenant_id = :t"  # noqa: S608
                 assert counts[table] and conn.scalar(text(plain), T) == 0
@@ -94,11 +123,21 @@ def test_matric_is_written_replaced_and_removed(test_db: DbUrls) -> None:
                 "wallet_entries",
                 "visitor_passes",
                 "trip_consents",
+                "applications",
+                "issued_documents",
+                "promotion_decisions",
+                "donations",
+                "content_items",
+                "test_attempts",
+                "consents",
+                "esg_carbon_reports",
+                "website_pages",
             ):
                 assert counts[table], table
             closed = "SELECT count(*) FROM financial_years WHERE tenant_id = :t AND status = 'closed'"
             assert conn.scalar(text(closed), T) == 2
             assert {"M13", "M17", "M18"} <= (modules := set(on.all())) and not modules & MATRIC.without
+            assert _empty_modules(counts, modules) <= FILLED_BY_USE
             conn.execute(text("UPDATE people SET legal_name = 'Changed' WHERE id = 'per-mat-00001'"))
         create(settings, MATRIC, TODAY, url=test_db.owner_url, vault=vault)
         with engine.connect() as conn:

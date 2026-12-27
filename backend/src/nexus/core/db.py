@@ -22,8 +22,9 @@ def init_engine(settings: Settings) -> AsyncEngine:
             pool_pre_ping=True,
             pool_size=5,
             max_overflow=5,
-            # PostgreSQL would compile each list query for 200 ms and run it in 10 (D357).
-            connect_args={"connect_timeout": 3, "options": "-c jit=off"},
+            # PostgreSQL would compile each list query for 200 ms and run it in 10 (D357). Helper processes for one
+            # query fill the shared memory of a container (64 MB) when many people open a screen at once (D360).
+            connect_args={"connect_timeout": 3, "options": "-c jit=off -c max_parallel_workers_per_gather=0"},
         )
         _sessions = async_sessionmaker(_engine, expire_on_commit=False)
     return _engine

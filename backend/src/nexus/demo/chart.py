@@ -3,7 +3,7 @@
 CASH, BANK, OWED, LAND, WEAR = "1010", "1020", "1100", "1510", "1590"
 TO_PAY, WITHHELD, LOAN, FUND, RESULT = "2010", "2020", "2500", "3010", "3020"
 SALARIES, SCHOOL_SHARE, INTEREST, WORN, GIVEN_BACK = "5010", "5020", "5180", "5190", "5200"
-ON_CARDS, COUNTER, TRIPS = "2030", "4500", "4510"
+ON_CARDS, COUNTER, TRIPS, GIFTS = "2030", "4500", "4510", "4520"
 EQUIPMENT = "1500"
 
 #: Code, name, kind and the account above.
@@ -24,6 +24,7 @@ CHART = (
     ("4000", "Fees", "income", ""),
     (COUNTER, "Canteen and school shop", "income", ""),
     (TRIPS, "Trips, paid by families", "income", ""),
+    (GIFTS, "Gifts of former students and friends", "income", ""),
     ("5000", "Running costs", "expense", ""),
     (SALARIES, "Salaries", "expense", ""),
     (SCHOOL_SHARE, "Provident fund and insurance, share of the school", "expense", ""),

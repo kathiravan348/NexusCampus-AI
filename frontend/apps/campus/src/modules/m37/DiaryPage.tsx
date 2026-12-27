@@ -92,7 +92,8 @@ export function DiaryPage() {
               }}
             />
           ) : (
-            canRecord && (
+            canRecord &&
+            learnerId !== "" && (
               <Button
                 className="min-h-11 w-full sm:w-auto"
                 onClick={() => {
@@ -104,7 +105,7 @@ export function DiaryPage() {
               </Button>
             )
           )}
-          <DiaryDayList learnerId={learnerId} date={date} pending={pending} />
+          {learnerId !== "" && <DiaryDayList learnerId={learnerId} date={date} pending={pending} />}
         </>
       )}
     </div>

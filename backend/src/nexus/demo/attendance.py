@@ -48,7 +48,7 @@ class Rolls:
     leave: list[Row] = field(default_factory=list)
 
 
-def at(day: date, hour: int, minute: int) -> datetime:
+def at(day: date, hour: int, minute: int = 0) -> datetime:
     return datetime.combine(day, time(hour, minute), INDIA)
 
 

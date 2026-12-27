@@ -82,7 +82,15 @@ Every institution: learners, guardians, staff, timetable, attendance, leave, fee
 | Repairs and rooms | About 190 repairs, 15 regular services, about 390 rooms booked after lessons |
 | Accounts | 35 accounts, about 1,200 entries from fees, pay, purchases and bills; financial years April to March, two of them closed; an income of about INR 4 crore a year — **an example, not checked by an accountant** |
 | Campus | 370 books in 1,100 copies and 12,700 loans, 65,000 canteen sales by card, 2,200 visitors, 1,500 visits to the sick room, 9 clubs, 6 teams, 13 events and 7 trips a year, 4 drills a year — **placeholder prices, invented texts** |
+| Learning | 210 courses with lessons, homework and discussions, short online tests with 65 invented questions, progress and extra practice, 5 surveys, portfolios, awards, support plans |
+| Office and care | Admissions of two years, 2 year-ends with a decision for each learner, about 400 leavers and 2,000 older alumni with gifts and events, scholarships, help requests, consents, meetings, policies, a quality review, website, room sensors, energy and carbon |
 | Rough size, 24 months | 875,000 attendance marks, 9,600 school and 1,600 bus invoices, 6,600 bus trips, 117,000 marks, 13,300 report cards, 28,600 pieces of homework, about 400 leavers |
+
+**Switched off in the Matric school:** M34 proctored exams, M40 test preparation, M41 packs, M42 terms and credits, M43 course store, M53 hostel,
+M67 placements, M68 internships, M69 international, M71 group office, M73 research, and M75, M76, M77, M79 and M92, which need another system,
+a device or a camera. **Empty until used:** M10 devices, M11 AI requests, M28 own home pages, M82 trust page (copied from Nexus Control), M83 keys, M84.
+**Without files:** minutes, policy texts, sent returns, archive, uploaded papers, photos and recordings have no file, so those lists stay empty.
+**Placeholders no expert has checked:** the quality framework, yearly returns, emission factors, questions, risk scores ("demo-1"), support plans.
 
 **Accounts:** principal, office, accountant, class teacher, a parent of two learners, a Class 12 learner.
 

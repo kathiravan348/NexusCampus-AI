@@ -1,11 +1,11 @@
 """Trips (M66, NEX-911): the plan, its risks, the consent of the families, payments and roll calls on the way."""
 
-from datetime import UTC, date, timedelta
+from datetime import date, timedelta
 
 from nexus.demo.attendance import at
 from nexus.demo.calendar import AcademicYear, add_years
 from nexus.demo.campus_plan import Trip
-from nexus.demo.kit import RUPEE, Kit, clock, stamp
+from nexus.demo.kit import RUPEE, Kit, clock, instant, stamp
 from nexus.demo.people import Learner
 from nexus.demo.rows import learner_person
 from nexus.demo.structure import Tables
@@ -54,7 +54,7 @@ class Outings:
             destination=one.destination,
             itinerary=[
                 {
-                    "at": clock(day, time).astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "at": instant(clock(day, time)),
                     "place": place,
                     "activity": what,
                 }
