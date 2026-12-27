@@ -6,7 +6,7 @@ from datetime import datetime
 from typing import Annotated, Any, get_args
 
 from fastapi import APIRouter, Depends, Request
-from sqlalchemy import Row, Subquery, and_, func, literal, null, or_, select, union_all
+from sqlalchemy import Row, String, Subquery, and_, cast, func, literal, null, or_, select, union_all
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from nexus.core.entitlements import enabled_modules
@@ -61,13 +61,14 @@ async def _incidents(auth: Authorized) -> Subquery | None:
     if "M60" in on:
         parts.append(
             select(
-                literal("gate_refusal"),
-                VisitorPass.id,
-                VisitorPass.denied_at,
-                Campus.name,
-                null(),
-                null(),
-                VisitorPass.campus_id,
+                # Named like the first part: without transport this is the first part.
+                literal("gate_refusal").label("kind"),
+                VisitorPass.id.label("id"),
+                VisitorPass.denied_at.label("at"),
+                Campus.name.label("place_name"),
+                cast(null(), String).label("vehicle_plate"),
+                cast(null(), String).label("vehicle_id"),
+                VisitorPass.campus_id.label("campus_id"),
             )
             .join(Campus, Campus.id == VisitorPass.campus_id)
             .where(VisitorPass.denied_at.is_not(None), VisitorPass.campus_id.in_(campuses_at(auth, VISITOR_READ)))
