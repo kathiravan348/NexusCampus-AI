@@ -16,7 +16,7 @@ import { ApiFailure, apiError, ofTenant, tenantDate, type Viewer } from "../cont
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
 import { campusesWithin } from "./m61Places";
-import { found, get, list } from "./route";
+import { found, get, list, sorted, newest } from "./route";
 import { appendAudit } from "./write";
 
 const READ = { module: "M66", permission: "m66.trips.read" } as const;
@@ -290,7 +290,7 @@ export const m66Handlers = [
               own.has(row.learnerId) &&
               (row.guardianPersonId === viewer.personId || self.has(row.learnerId)))),
       )
-      .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+      .sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
     return list(ctx, rows, pageSchema(TripConsentSchema));
   }),
   get("/trip-payments", READ, (ctx) => {
@@ -305,7 +305,14 @@ export const m66Handlers = [
         (tripId === null || row.tripId === tripId) &&
         (managed.has(row.tripId) || (family.has(row.tripId) && own.has(row.learnerId))),
     );
-    return list(ctx, rows, pageSchema(TripPaymentSchema));
+    return list(
+      ctx,
+      sorted(
+        rows,
+        newest((row) => row.at),
+      ),
+      pageSchema(TripPaymentSchema),
+    );
   }),
   get("/trip-roll-calls", READ, (ctx) => {
     const { viewer } = ctx;

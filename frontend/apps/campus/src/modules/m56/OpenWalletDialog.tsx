@@ -44,7 +44,7 @@ function OpenWalletForm({
 }) {
   const t = useText();
   const online = useOnline();
-  const wallets = useWallets();
+  const recent = useWallets({ page: 1, pageSize: 25 });
   const employments = useStaffEmployments();
   const staffName = useM49StaffName();
   const openOne = useOpenWallet();
@@ -60,18 +60,20 @@ function OpenWalletForm({
 
   const staffAvailable = Boolean(employments.data);
   const effectiveKind: CardHolderKind = kind === "staff" && staffAvailable ? "staff" : "learner";
+  // Leaves out who has a wallet already. In a very long list some stay; the server skips those.
+  const wallets = useWallets({ holderKind: effectiveKind });
 
   const currencies = useMemo(() => {
     const seen = new Set<string>();
     const list: string[] = [];
-    for (const w of wallets.data?.items ?? []) {
+    for (const w of [...(recent.data?.items ?? []), ...(wallets.data?.items ?? [])]) {
       if (!seen.has(w.currency)) {
         seen.add(w.currency);
         list.push(w.currency);
       }
     }
     return list;
-  }, [wallets.data]);
+  }, [recent.data, wallets.data]);
 
   const activeCurrency =
     currencies.length > 0

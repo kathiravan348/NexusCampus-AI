@@ -362,14 +362,11 @@ export const queryKeys = {
     catalogueRecords: (s: KeyScope) => scoped(s, "m39", "catalogue-records", "list"),
     catalogueRecord: (s: KeyScope, recordId: string | null) =>
       scoped(s, "m39", "catalogue-records", recordId),
-    libraryCopies: (s: KeyScope, recordId: string | null) =>
-      scoped(s, "m39", "library-copies", recordId),
-    loans: (s: KeyScope, borrowerProfileId: string | null) =>
-      scoped(s, "m39", "loans", borrowerProfileId),
+    libraryCopies: (s: KeyScope, recordId: unknown) => scoped(s, "m39", "library-copies", recordId),
+    loans: (s: KeyScope, filters: unknown) => scoped(s, "m39", "loans", filters),
     holds: (s: KeyScope, borrowerProfileId: string | null) =>
       scoped(s, "m39", "holds", borrowerProfileId),
-    libraryFines: (s: KeyScope, borrowerProfileId: string | null) =>
-      scoped(s, "m39", "library-fines", borrowerProfileId),
+    libraryFines: (s: KeyScope, filters: unknown) => scoped(s, "m39", "library-fines", filters),
     readingRecommendations: (s: KeyScope, borrowerProfileId: string | null) =>
       scoped(s, "m39", "reading-recommendations", borrowerProfileId),
   },
@@ -538,8 +535,8 @@ export const queryKeys = {
       scoped(s, "m51", "cover-requests", "list", date),
     coverRequest: (s: KeyScope, coverRequestId: string | null) =>
       scoped(s, "m51", "cover-requests", "detail", coverRequestId),
-    coverAssignments: (s: KeyScope, coverRequestId: string | null) =>
-      scoped(s, "m51", "cover-assignments", coverRequestId),
+    coverAssignments: (s: KeyScope, coverRequestId: string | null, date: string | null) =>
+      scoped(s, "m51", "cover-assignments", coverRequestId, date),
     coverProposals: (s: KeyScope, coverRequestId: string | null) =>
       scoped(s, "m51", "cover-proposals", coverRequestId),
     coverFairnessRules: (s: KeyScope) => scoped(s, "m51", "cover-fairness-rules"),
@@ -769,8 +766,7 @@ export const queryKeys = {
     clinicVisit: (s: KeyScope, visitId: string | null) =>
       scoped(s, "m61", "clinic-visits", "detail", visitId),
     allergies: (s: KeyScope, filters: unknown) => scoped(s, "m61", "allergies", filters),
-    immunisations: (s: KeyScope, learnerId: string | null) =>
-      scoped(s, "m61", "immunisations", learnerId),
+    immunisations: (s: KeyScope, filters: unknown) => scoped(s, "m61", "immunisations", filters),
     incidents: (s: KeyScope, filters: unknown) => scoped(s, "m61", "incidents", "list", filters),
     incident: (s: KeyScope, incidentId: string | null) =>
       scoped(s, "m61", "incidents", "detail", incidentId),
@@ -786,8 +782,8 @@ export const queryKeys = {
       scoped(s, "m62", "behaviour-incidents", "list", filters),
     behaviourIncident: (s: KeyScope, incidentId: string | null) =>
       scoped(s, "m62", "behaviour-incidents", "detail", incidentId),
-    counsellingSessions: (s: KeyScope, learnerId: string | null) =>
-      scoped(s, "m62", "counselling-sessions", learnerId),
+    counsellingSessions: (s: KeyScope, filters: unknown) =>
+      scoped(s, "m62", "counselling-sessions", filters),
     safeguardingCases: (s: KeyScope, filters: unknown) =>
       scoped(s, "m62", "safeguarding-cases", "list", filters),
     safeguardingCase: (s: KeyScope, caseId: string | null) =>

@@ -19,7 +19,7 @@ export function RequestsTab({
   const t = useText();
   const staffName = useM49StaffName();
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const assignments = useCoverAssignments(selectedId);
+  const assignments = useCoverAssignments(selectedId, null, selectedId !== null);
   if (!query.data) return <TimeQueryState query={query} />;
   if (query.data.items.length === 0) return <EmptyState title={t("m51.requests.empty")} />;
 

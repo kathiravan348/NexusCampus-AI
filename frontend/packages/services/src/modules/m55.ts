@@ -11,6 +11,7 @@ import {
   type ShopOrderStatus,
   type ShopSale,
 } from "@nexus/contracts";
+import { keepWhilePaging, type PageAsked } from "../pages";
 import { z } from "zod";
 import { queryKeys } from "../keys";
 import { useScopedQuery } from "../query";
@@ -74,10 +75,13 @@ export function useShopVariants(productId: string | null) {
   );
 }
 
-export function useShopOrders(filters: ShopOrderFilters = {}) {
+export function useShopOrders(filters: ShopOrderFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m55.orders(s, filters),
     (c, signal) => c.get("/shop-orders", ShopOrderPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
@@ -92,10 +96,13 @@ export function useShopOrder(id: string | null) {
   );
 }
 
-export function useShopSales(filters: ShopSaleFilters = {}) {
+export function useShopSales(filters: ShopSaleFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m55.sales(s, filters),
     (c, signal) => c.get("/shop-sales", ShopSalePage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 

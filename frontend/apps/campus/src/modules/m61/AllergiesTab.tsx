@@ -4,6 +4,7 @@ import { useAllergies } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { AlertTriangle } from "lucide-react";
 import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { AllergyFormModal } from "./AllergyForm";
@@ -24,7 +25,9 @@ export function AllergiesTab() {
   const t = useText();
   const [severity, setSeverity] = useState<AllergySeverity | "">("");
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const allergies = useAllergies(severity === "" ? {} : { severity });
+  const allergiesFilter = severity === "" ? {} : { severity };
+  const paging = usePageState(JSON.stringify(allergiesFilter));
+  const allergies = useAllergies({ ...allergiesFilter, ...pageOf(paging) });
 
   const options = [
     { value: "", label: t("m61.filter.allSeverities") },
@@ -66,6 +69,7 @@ export function AllergiesTab() {
           ))}
         </ul>
       )}
+      <Pager state={paging} data={allergies.data} loading={allergies.isPlaceholderData} />
     </section>
   );
 }

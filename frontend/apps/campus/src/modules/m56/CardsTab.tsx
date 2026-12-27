@@ -3,6 +3,7 @@ import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } f
 import { useCampusCards } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -29,7 +30,8 @@ const STATUS_TONE: Readonly<
 export function CardsTab() {
   const t = useText();
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const cards = useCampusCards();
+  const paging = usePageState();
+  const cards = useCampusCards(pageOf(paging));
 
   return (
     <section className="space-y-3">
@@ -55,6 +57,7 @@ export function CardsTab() {
           ))}
         </ul>
       )}
+      <Pager state={paging} data={cards.data} loading={cards.isPlaceholderData} />
     </section>
   );
 }

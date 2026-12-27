@@ -3,10 +3,12 @@
 from collections.abc import Mapping
 from typing import Annotated, Any
 
+from fastapi import Depends, Query
 from pydantic import Field, StringConstraints
 from sqlalchemy import ColumnElement, and_, or_
 from sqlalchemy.orm import InstrumentedAttribute
 
+from nexus.core.bodies import parse_body
 from nexus.core.pagination import PAGE_SIZE_DEFAULT, PAGE_SIZE_MAX, PageQuery
 from nexus.core.schemas import Contract
 
@@ -36,3 +38,15 @@ def given(values: Mapping[str, str | None], lists: tuple[str, ...] = ()) -> dict
     """Query values that were given; an empty one means no filter. Those in `lists` are split at commas."""
     found = {key: value.strip() for key, value in values.items() if value and value.strip()}
     return {key: value.split(",") if key in lists else value for key, value in found.items()}
+
+
+class IdsFilter(Contract):
+    ids: Ids | None = None
+
+
+def ids_filter(ids: Annotated[str | None, Query()] = None) -> list[str] | None:
+    return parse_body(IdsFilter, given({"ids": ids}, lists=("ids",))).ids
+
+
+#: `?ids=a,b`: only the rows that a screen names, at most 100. It narrows what the reader may see and never widens it.
+WantedIds = Annotated[list[str] | None, Depends(ids_filter)]

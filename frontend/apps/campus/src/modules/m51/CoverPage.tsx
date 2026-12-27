@@ -80,7 +80,7 @@ export function CoverPage() {
   const [date, setDate] = useState(today);
   const [tab, setTab] = useState("requests");
   const requests = useCoverRequests(date || today);
-  const assignments = useCoverAssignments();
+  const assignments = useCoverAssignments(null, date || today);
   // Keep the replay handler mounted across tabs and selection changes.
   const markDone = useMarkCoverDone();
   const queued = useQueuedCover();

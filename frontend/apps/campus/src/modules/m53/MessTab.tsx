@@ -3,6 +3,7 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import { useHostelBlocks, useMessSubscriptions } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -26,7 +27,8 @@ function MessContent({ blocks }: { readonly blocks: readonly HostelBlock[] }) {
   const online = useOnline();
   const canManage = useM53Permission("m53.hostel.manage");
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const subscriptions = useMessSubscriptions();
+  const paging = usePageState();
+  const subscriptions = useMessSubscriptions(pageOf(paging));
 
   const blockNames = useMemo(() => new Map(blocks.map((b) => [b.id, b.name])), [blocks]);
 
@@ -63,6 +65,7 @@ function MessContent({ blocks }: { readonly blocks: readonly HostelBlock[] }) {
           ))}
         </ul>
       )}
+      <Pager state={paging} data={subscriptions.data} loading={subscriptions.isPlaceholderData} />
     </section>
   );
 }

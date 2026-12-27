@@ -157,7 +157,7 @@ describe("M61 read handlers", () => {
       pageSchema(MedicationAdministrationSchema),
     );
     const times = doses.items.map((r) => Date.parse(r.givenAt));
-    expect(times).toEqual([...times].sort((a, b) => a - b));
+    expect(times).toEqual([...times].sort((a, b) => b - a));
     expect(doses.items).toHaveLength(3);
 
     expect((await get("/clinic-visits?open=maybe")).status).toBe(400);

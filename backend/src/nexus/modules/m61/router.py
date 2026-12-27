@@ -115,7 +115,7 @@ async def allergies(
 ) -> Page[AllergyOut]:
     await require_learner_at(auth, learner_id, service.READ)
     severity = parse_enum(severity, "severity", frozenset({"mild", "moderate", "severe", "anaphylaxis"}))
-    stmt = select(Allergy).where(reaches(auth, Allergy, service.READ)).order_by(Allergy.created_at, Allergy.id)
+    stmt = select(Allergy).where(reaches(auth, Allergy, service.READ)).order_by(Allergy.created_at.desc(), Allergy.id)
     if learner_id is not None:
         stmt = stmt.where(Allergy.learner_id == learner_id)
     if severity is not None:
@@ -131,7 +131,7 @@ async def immunisations(
     stmt = (
         select(Immunisation)
         .where(reaches(auth, Immunisation, service.READ))
-        .order_by(Immunisation.created_at, Immunisation.id)
+        .order_by(Immunisation.given_on.desc(), Immunisation.id)
     )
     if learner_id is not None:
         stmt = stmt.where(Immunisation.learner_id == learner_id)
@@ -181,7 +181,7 @@ async def orders(
     stmt = (
         select(MedicationOrder)
         .where(reaches(auth, MedicationOrder, *MEDICATION))
-        .order_by(MedicationOrder.created_at, MedicationOrder.id)
+        .order_by(MedicationOrder.starts_on.desc(), MedicationOrder.id)
     )
     if flag(active, "active"):
         today = await service.tenant_date(auth, service.now())
@@ -198,7 +198,7 @@ async def doses(
     stmt = (
         select(MedicationAdministration)
         .where(reaches(auth, MedicationAdministration, *MEDICATION))
-        .order_by(MedicationAdministration.given_at, MedicationAdministration.id)
+        .order_by(MedicationAdministration.given_at.desc(), MedicationAdministration.id)
     )
     if order_id is not None:
         await service.own_row(auth, MedicationOrder, order_id, *MEDICATION)

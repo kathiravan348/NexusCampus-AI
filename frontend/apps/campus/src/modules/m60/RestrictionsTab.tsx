@@ -3,6 +3,7 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import { useEndGateRestriction, useGateRestrictions } from "@nexus/services";
 import { Badge, Button, EmptyState, Input, Modal, Switch } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -14,7 +15,9 @@ export function RestrictionsTab() {
   const t = useText();
   const [activeOnly, setActiveOnly] = useState(true);
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const restrictions = useGateRestrictions(activeOnly ? { active: true } : {});
+  const restrictionsFilter = activeOnly ? { active: true } : {};
+  const paging = usePageState(JSON.stringify(restrictionsFilter));
+  const restrictions = useGateRestrictions({ ...restrictionsFilter, ...pageOf(paging) });
 
   return (
     <section className="space-y-3">
@@ -45,6 +48,7 @@ export function RestrictionsTab() {
           ))}
         </ul>
       )}
+      <Pager state={paging} data={restrictions.data} loading={restrictions.isPlaceholderData} />
     </section>
   );
 }

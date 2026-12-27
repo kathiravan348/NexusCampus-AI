@@ -13,7 +13,7 @@ import {
 import { ApiFailure, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
-import { found, get, list } from "./route";
+import { found, get, list, nextFirst } from "./route";
 
 const READ = { module: "M65", permission: "m65.sports.read" } as const;
 const FITNESS = { module: "M65", permission: "m65.fitness.record" } as const;
@@ -104,7 +104,7 @@ export const m65Handlers = [
           (to === null || date <= to)
         );
       })
-      .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+      .sort(nextFirst((row) => row.startsAt));
     return list(ctx, rows, pageSchema(FixtureSchema));
   }),
   get("/match-contributions", READ, (ctx) => {
@@ -139,7 +139,7 @@ export const m65Handlers = [
           (to === null || date <= to)
         );
       })
-      .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+      .sort(nextFirst((row) => row.startsAt));
     return list(ctx, rows, pageSchema(TrainingSessionSchema));
   }),
   get("/training-attendance", READ, (ctx) => {

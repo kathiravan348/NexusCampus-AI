@@ -7,7 +7,7 @@ import {
   type CampusCard,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { useRecordAccessTap, useThisDeviceId } from "@nexus/services";
+import { useRecordAccessTap, useThisDeviceId, useCampusCards } from "@nexus/services";
 import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
 import { camel } from "../m38/SupportPlanList";
@@ -31,7 +31,8 @@ function AccessTapFields({
   readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
-  const [cardId, setCardId] = useState(cards[0]?.id ?? "");
+  const [chosenCard, setCardId] = useState<string | null>(null);
+  const cardId = chosenCard ?? cards[0]?.id ?? "";
   const [readerId, setReaderId] = useState("");
   const [result, setResult] = useState<TapResult>("granted");
   const [deniedReason, setDeniedReason] = useState<AccessDeniedReason>("card_blocked");
@@ -186,18 +187,24 @@ function AccessTapFields({
   );
 }
 
-/** L3 offline-capable door access tap modal (`m56.wallet.manage` only; taps go only through the outbox). */
-export function AccessTapForm({
-  cards,
-  onNotice,
-}: {
-  readonly cards: readonly CampusCard[];
-  readonly onNotice: (key: MessageKey) => void;
+/** The whole list is asked for when the form opens; until then, or without a network, the newest cards serve. */
+function AccessTapCards({
+  newest,
+  ...props
+}: Omit<Parameters<typeof AccessTapFields>[0], "cards"> & {
+  readonly newest: readonly CampusCard[];
 }) {
+  const cards = useCampusCards();
+  return <AccessTapFields {...props} cards={cards.data?.items ?? newest} />;
+}
+
+/** L3 offline-capable door access tap modal (`m56.wallet.manage` only; taps go only through the outbox). */
+export function AccessTapForm({ onNotice }: { readonly onNotice: (key: MessageKey) => void }) {
   const t = useText();
   const canManage = useM56Permission("m56.wallet.manage");
   const deviceId = useThisDeviceId();
   const recordTap = useRecordAccessTap();
+  const newest = useCampusCards({ page: 1, pageSize: 100 });
   const [open, setOpen] = useState(false);
 
   if (!canManage) return null;
@@ -216,8 +223,8 @@ export function AccessTapForm({
         description={t("m56.tap.record.description")}
       >
         {open && deviceId !== null && (
-          <AccessTapFields
-            cards={cards}
+          <AccessTapCards
+            newest={newest.data?.items ?? []}
             deviceId={deviceId}
             recordTap={recordTap}
             onClose={() => setOpen(false)}

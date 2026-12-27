@@ -8,7 +8,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
-import { found, get, list, ok, param } from "./route";
+import { found, get, list, ok, param, sorted, newest, ranked } from "./route";
 
 const READ = { module: "M63", permission: "m63.ticket.read" } as const;
 const MANAGE = { module: "M63", permission: "m63.ticket.manage" } as const;
@@ -50,7 +50,15 @@ export const m63Handlers = [
     ),
   ),
   get("/service-requests", READ, (ctx) =>
-    list(ctx, visibleRequests(ctx.viewer), pageSchema(ServiceRequestSchema)),
+    list(
+      ctx,
+      sorted(
+        visibleRequests(ctx.viewer),
+        ranked((row) => row.status, ["open", "in_progress", "waiting"]),
+        newest((row) => row.createdAt),
+      ),
+      pageSchema(ServiceRequestSchema),
+    ),
   ),
   get("/service-requests/:id", READ, (ctx) => {
     const row = found(visibleRequests(ctx.viewer).find((item) => item.id === ctx.params["id"]));

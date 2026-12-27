@@ -13,6 +13,7 @@ import {
 import { ApiRequestError, useMe, useVisitorPasses } from "@nexus/services";
 import { Badge, Button, EmptyState, Modal, Select } from "@nexus/ui-core";
 import { useState, type ReactNode } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { RecorderLink } from "../../app/RecorderLink";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
@@ -149,7 +150,9 @@ export function PassesTab() {
   const t = useText();
   const [status, setStatus] = useState<VisitorPassStatus | "">("");
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const passes = useVisitorPasses(status === "" ? {} : { status });
+  const passesFilter = status === "" ? {} : { status };
+  const paging = usePageState(JSON.stringify(passesFilter));
+  const passes = useVisitorPasses({ ...passesFilter, ...pageOf(paging) });
   const options = [
     { value: "", label: t("m60.filter.allStatuses") },
     ...VisitorPassStatusSchema.options.map((value) => ({
@@ -190,6 +193,7 @@ export function PassesTab() {
           ))}
         </ul>
       )}
+      <Pager state={paging} data={passes.data} loading={passes.isPlaceholderData} />
     </section>
   );
 }

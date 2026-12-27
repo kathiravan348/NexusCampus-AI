@@ -6,6 +6,11 @@ export interface PageAsked {
   readonly pageSize: number;
 }
 
+/** The page before stays on the screen until the next one is there. */
+export const keepWhilePaging = ({ page }: Partial<PageAsked>) => ({
+  keepPrevious: page !== undefined,
+});
+
 /** The most rows a screen loads of one list; a longer list needs a filter or a search. */
 export const LIST_ROWS_MAX = 2000;
 /** Pages asked for at the same time. */

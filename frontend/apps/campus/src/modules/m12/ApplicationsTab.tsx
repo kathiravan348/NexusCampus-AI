@@ -1,4 +1,5 @@
 import type { ApplicationStatus } from "@nexus/contracts";
+import { Pager, onPage, usePageState } from "../../app/Pager";
 import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
 import {
   ApiRequestError,
@@ -33,7 +34,9 @@ export function ApplicationsTab() {
   const displayLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const applications = useApplications();
   const enquiries = useEnquiries();
-  const people = usePeopleByIds((applications.data?.items ?? []).map((a) => a.applicantPersonId));
+  const paging = usePageState();
+  const shown = onPage(applications.data?.items ?? [], paging);
+  const people = usePeopleByIds(shown.map((a) => a.applicantPersonId));
   const programs = usePrograms();
 
   if (applications.isError) {
@@ -58,36 +61,41 @@ export function ApplicationsTab() {
   if (!applications.data.items.length) return <EmptyState title={t("m12.applications.empty")} />;
 
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
-      {applications.data.items.map((row) => {
-        const lead = enquiries.data?.items.find((r) => r.id === row.enquiryId);
-        const applicant = people.byId.get(row.applicantPersonId ?? "");
-        const program = programs.data?.items.find((item) => item.id === row.programId);
-        const institution = tenant.data?.institutions.find((item) => item.id === row.institutionId);
-        return (
-          <li
-            key={row.id}
-            className="min-w-0 space-y-2 break-words rounded-md border border-border-default bg-bg-raised p-4"
-          >
-            <h2 className="text-body font-semibold">{row.applicationNumber}</h2>
-            {applicant && <p>{applicant.legalName}</p>}
-            {program && <p>{program.name}</p>}
-            {lead && <p>{t(ENQUIRY_SOURCE_KEYS[lead.source])}</p>}
-            <DecisionDialog row={row} />
-            <Badge tone="info">{t(APPLICATION_STATUS_KEYS[row.status])}</Badge>
-            {row.submittedAt && institution && (
-              <p>
-                {t("m12.applications.submitted", {
-                  date: formatDate(row.submittedAt, {
-                    locale: displayLocale,
-                    timeZone: institution.locale.timeZone,
-                  }),
-                })}
-              </p>
-            )}
-          </li>
-        );
-      })}
-    </ul>
+    <div className="space-y-4">
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {shown.map((row) => {
+          const lead = enquiries.data?.items.find((r) => r.id === row.enquiryId);
+          const applicant = people.byId.get(row.applicantPersonId ?? "");
+          const program = programs.data?.items.find((item) => item.id === row.programId);
+          const institution = tenant.data?.institutions.find(
+            (item) => item.id === row.institutionId,
+          );
+          return (
+            <li
+              key={row.id}
+              className="min-w-0 space-y-2 break-words rounded-md border border-border-default bg-bg-raised p-4"
+            >
+              <h2 className="text-body font-semibold">{row.applicationNumber}</h2>
+              {applicant && <p>{applicant.legalName}</p>}
+              {program && <p>{program.name}</p>}
+              {lead && <p>{t(ENQUIRY_SOURCE_KEYS[lead.source])}</p>}
+              <DecisionDialog row={row} />
+              <Badge tone="info">{t(APPLICATION_STATUS_KEYS[row.status])}</Badge>
+              {row.submittedAt && institution && (
+                <p>
+                  {t("m12.applications.submitted", {
+                    date: formatDate(row.submittedAt, {
+                      locale: displayLocale,
+                      timeZone: institution.locale.timeZone,
+                    }),
+                  })}
+                </p>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <Pager state={paging} data={{ total: applications.data.items.length }} loading={false} />
+    </div>
   );
 }

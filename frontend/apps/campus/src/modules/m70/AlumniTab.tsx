@@ -3,6 +3,7 @@ import { isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
 import { useAlumni, usePrograms } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -55,10 +56,12 @@ function AlumniContent() {
   const [year, setYear] = useState("");
   const [knownYears, setKnownYears] = useState<readonly number[]>([]);
 
-  const alumni = useAlumni({
+  const alumniFilter = {
     ...(status === "" ? {} : { status }),
     ...(year === "" ? {} : { graduationYear: Number(year) }),
-  });
+  };
+  const paging = usePageState(JSON.stringify(alumniFilter));
+  const alumni = useAlumni({ ...alumniFilter, ...pageOf(paging) });
 
   const rows = alumni.data?.items ?? null;
 
@@ -119,6 +122,7 @@ function AlumniContent() {
             ))}
           </ul>
         )}
+        <Pager state={paging} data={alumni.data} loading={alumni.isPlaceholderData} />
       </section>
     </WriteNotice>
   );

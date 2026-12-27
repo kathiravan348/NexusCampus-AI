@@ -16,6 +16,7 @@ import {
   type DonationMethod,
   type DonorSegmentDecision,
 } from "@nexus/contracts";
+import { keepWhilePaging, type PageAsked } from "../pages";
 import { queryKeys } from "../keys";
 import { NO_PERSIST, useScopedQuery } from "../query";
 
@@ -34,12 +35,13 @@ export interface AlumnusFilters {
   readonly consentToContact?: boolean;
 }
 
-export function useAlumni(filters: AlumnusFilters = {}) {
+export function useAlumni(filters: AlumnusFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m70.alumni(s, filters),
     (c, signal) => c.get("/alumni", AlumnusPage, { ...all, ...filters }, { signal }),
     true,
     NO_PERSIST,
+    keepWhilePaging(filters),
   );
 }
 
@@ -86,12 +88,13 @@ export interface DonationFilters {
   readonly method?: DonationMethod;
 }
 
-export function useDonations(filters: DonationFilters = {}) {
+export function useDonations(filters: DonationFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m70.donations(s, filters),
     (c, signal) => c.get("/donations", DonationPage, { ...all, ...filters }, { signal }),
     true,
     NO_PERSIST,
+    keepWhilePaging(filters),
   );
 }
 

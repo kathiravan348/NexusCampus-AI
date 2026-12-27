@@ -13,6 +13,7 @@ import {
   type EventPlanDecision,
   type RegistrationStatus,
 } from "@nexus/contracts";
+import { keepWhilePaging, type PageAsked } from "../pages";
 import { z } from "zod";
 import { queryKeys } from "../keys";
 import { useScopedQuery } from "../query";
@@ -71,10 +72,13 @@ export interface EventPlanDraftFilters {
   readonly decision?: EventPlanDecision;
 }
 
-export function useCampusEvents(filters: CampusEventFilters = {}) {
+export function useCampusEvents(filters: CampusEventFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m64.campusEvents(s, filters),
     (c, signal) => c.get("/campus-events", CampusEventPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
@@ -85,19 +89,25 @@ export function useClubs(filters: ClubFilters = {}) {
   );
 }
 
-export function useClubMemberships(filters: ClubMembershipFilters = {}) {
+export function useClubMemberships(filters: ClubMembershipFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m64.clubMemberships(s, filters),
     (c, signal) =>
       c.get("/club-memberships", ClubMembershipPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
-export function useEventRegistrations(filters: EventRegistrationFilters = {}) {
+export function useEventRegistrations(filters: EventRegistrationFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m64.eventRegistrations(s, filters),
     (c, signal) =>
       c.get("/event-registrations", EventRegistrationPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
@@ -108,10 +118,13 @@ export function useHouses(filters: HouseFilters = {}) {
   );
 }
 
-export function useHousePoints(filters: HousePointFilters = {}) {
+export function useHousePoints(filters: HousePointFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m64.housePoints(s, filters),
     (c, signal) => c.get("/house-points", HousePointPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 

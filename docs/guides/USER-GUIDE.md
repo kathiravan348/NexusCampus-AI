@@ -214,6 +214,8 @@ Open **Admissions** to follow an enquiry through the admissions process. Your ro
 - **Offers & waitlist** shows offers with their class group, status and expiry date. The waitlist shows applications in position order.
 - While offline, you can read previously loaded records and see **Last synced**. Adding an enquiry requires a connection. When available, **Ask Assist** opens the helper. Staff make admissions decisions.
 
+Enquiries and applications show 25 at a time; turn pages below them. Whoever takes admissions can choose among the admission forms without access to **Forms & fields**.
+
 ## Learners and families
 Available from **Learners** and **Families** in the menu. Administrators and teachers see the learners and households of the places their role is for: the group, institution, campus or class. The same holds for **Admissions**, **Attendance** and **Fees**. Parents/guardians and learners see only their own family. Cached lists and opened profiles stay readable offline, showing **Last synced …** under the heading. If your role has no access, the screen shows **No access**.
 
@@ -601,6 +603,8 @@ Under **Catalogue**, type in **Search title, author or subject** or pick a **Kin
 
 Library staff who manage circulation also see **Circulation**. **Issue a copy** lends a **Copy** on the shelf to a **Borrower** with a **Due date** (two weeks ahead unless you change it, at most 120 days); it works offline too — the loan is **Saved on this device** and sent once you are back online. Below it is every **Current loan** (overdue first, with the borrower and due date) with **Return** (after you confirm; the next person waiting is told the book is ready) and **Renew**, and every **Open fine** with the total. Past loans are not listed there. Returning, renewing and holds need a connection: offline these buttons say **Connect to save this change.** If a copy or loan changed meanwhile you see a short message asking you to refresh.
 
+The desk shows only what is out or still to pay, 25 at a time: overdue loans first, then those due next. The catalogue shows 25 titles at a time.
+
 ## Test prep
 
 Coaching and test-prep institutes open **Test prep** to follow mock test series. Only staff have access in this version; learners and families do not see it. Series, ranks and reports are read-only for now. Pages you have opened stay readable offline and show when they were **Last synced**.
@@ -835,6 +839,8 @@ Open **Service desk** to see the requests you raised under **My requests**. Open
 
 While offline you can view previously loaded requests and activity. Requests and complaints saved offline show **Queued — sends when you are back online**. Grievances, comments, withdrawals and manager actions require a connection and show **Connect to save** while offline. Closing the form clears an unsent grievance.
 
+Requests that are still open come first, then the newest. The lists show 25 rows at a time; turn pages below them.
+
 ## Scholarships & aid
 
 Open **Scholarships & aid** and choose **Applications**. Learners and guardians who can apply see open **Aid programmes** and **My applications**.
@@ -908,6 +914,8 @@ Open **Visitors & gate** where your institution has enabled it and your role can
 
 Previously loaded records remain available offline. Gate log entries and corrections work offline: they show **Saved on this device — sends when back online** and sync once when your connection returns. Visitor passes and gate restrictions require a connection (**Needs a connection**).
 
+The latest visitors, gate entries and restrictions come first. The lists show 25 rows at a time; turn pages below them. The printed register runs from morning to evening.
+
 ## Emergency & safety
 
 Open **Emergency & safety** where your institution has enabled it and your role can view emergencies. When an emergency is active, a notice at the top reads **Emergency in progress** with its mode (**Drill** or **Real**).
@@ -932,6 +940,8 @@ Open **Health centre** where your institution has enabled it and your role can v
 
 Previously loaded records remain available offline. Opening or closing clinic visits and recording medication doses also work offline: changes queue on the device (**Saved on this device — sends when back online**) and send once when back online. Adding or editing allergies, adding immunisations, reporting incidents, and attaching or opening emergency plans and immunisation evidence require a connection (**Needs a connection**).
 
+The newest records come first. The lists show 25 rows at a time; turn pages below them.
+
 ## Wellbeing & safeguarding
 
 Open **Wellbeing & safeguarding** where your institution has enabled it and your role can view or record behaviour, manage counselling, or manage safeguarding. A notice at the top reads **Restricted wellbeing data — every view is recorded**. Only the tabs allowed by your role appear, each tab loads only when you open it, and AI assistance is turned off throughout this module.
@@ -943,6 +953,8 @@ Open **Wellbeing & safeguarding** where your institution has enabled it and your
 - In **Risk signals**, a fixed notice explains **AI suggestions from attendance and behaviour only. A trained person decides.** The **AI risk signals setting** panel shows whether signals are on or off, who last changed the setting and when, and **PIA on file** (safeguarding leads can choose **Open PIA** next to it). Choose **Switch on** (requires uploading the **Privacy impact assessment** — PDF, JPEG or PNG, up to 10 MB, online only — and confirmation) or **Switch off** (confirmation; hides signals while keeping existing records). Where switched on, each card shows the learner, **AI suggestion** and level (**Watch** or **Elevated**) badges, reasons list, and decision (**Pending**, **Acted on**, or **Dismissed**) with decision date; on pending signals, choose **Acted on** or **Dismiss** and confirm (online only).
 
 Previously loaded records remain available offline. **Award points** works offline (**Saved on this device — sends when back online**) and sends once automatically when you reconnect. All other actions require a connection and are disabled offline with **Needs a connection**.
+
+The lists show 25 rows at a time; turn pages below them.
 
 ## Campus card & wallet
 
@@ -963,6 +975,8 @@ Open **Campus card & wallet** where your institution has enabled it and your rol
 
 Previously loaded records remain available offline. **Record tap** also works offline: taps are queued on the device (**Saved on this device — sends when back online**) and sent once when a connection returns. All other actions (**Open wallets**, **Top up**, **Set spending limits**, **Freeze wallet**, **Unfreeze wallet**, **Add ledger entry**, **Report lost**, **Block card**, **Issue card**, and **Replace card**) require a connection and are disabled offline with **Needs a connection**.
 
+The newest cards and the wallets used last come first. The lists show 25 rows at a time; turn pages below them. **Issue card** offers everyone with a wallet who has no card in use.
+
 ## Canteen & meal plans
 
 Open **Canteen & meal plans** where your institution has enabled it and your role can view menus. Everyone with menu access sees daily menus; guardians and learners who can pre-order meals also see their children's or their own meal plans and pre-orders; menu managers see all meal plans, pre-orders, till sales and AI demand forecasts. Each tab loads only when you open it.
@@ -974,6 +988,8 @@ Open **Canteen & meal plans** where your institution has enabled it and your rol
 - In **Forecasts** (menu managers only), filter by **Decision** (**Pending**, **Accepted**, **Edited**, or **Rejected**) to review demand forecasts labelled **AI suggestion — a person decides**, showing the menu date, expected portions per item, expected waste, reasons and decision status. Menu managers can **Accept**, **Edit** expected portions, or **Reject** any **Pending** forecast.
 
 Previously loaded records remain available offline. Recording a till sale works offline once the device is registered (**Saved on this device — sends when back online**, sent once on reconnect; if not registered, the button is disabled with **Register this device first**). The allergy check needs a connection, so while offline a learner can buy only items that list no allergens. Every other write action requires a connection and is disabled with **Needs a connection** when offline.
+
+The latest menus and plans come first. The lists show 25 rows at a time; turn pages below them.
 
 ## Campus store
 
@@ -989,6 +1005,8 @@ Open **Campus store** where your institution has enabled it and your role can vi
 - In **Restock suggestions** (store managers only), filter by **Decision** (**Pending**, **Accepted**, **Edited**, or **Rejected**) to review suggestions labelled **AI suggestion — a person decides**, showing the date, suggested quantity per variant, reasons and decision status. On a **Pending** suggestion, store managers choose **Accept**, **Edit** (adjusting quantities before saving as **Edited**), or **Reject**; once decided, no decision controls appear.
 
 Previously loaded records remain available offline. Every store write except till sales and returns requires a connection (those buttons are disabled offline with **Needs a connection**).
+
+The lists show 25 rows at a time; turn pages below them.
 
 ## Transport
 
@@ -1033,6 +1051,8 @@ Previously loaded records remain available offline, and roll calls and marks can
 
 When campus security records a matching gate departure or return, the pass becomes **Out** or **Returned** automatically. If the return-by time passes while a learner is out, the pass becomes **Overdue** and urgent push and email notices are queued for the block wardens and guardians.
 
+The lists show 25 rows at a time; turn pages below them.
+
 ## Events & clubs
 
 Open **Events & clubs** where your institution has enabled it and your role can view events, clubs and house points. Every viewer sees upcoming and past events, active clubs and house standings. Learners, guardians and staff without event-management access also see **My registrations** with their own registrations and club memberships. Event managers also see draft events, inactive clubs and houses, each event's registrations (including guests) inside the opened event, and **Plan drafts**. Each tab loads only when you open it, and event registrations or club memberships load only when you expand a row.
@@ -1046,6 +1066,8 @@ Open **Events & clubs** where your institution has enabled it and your role can 
 
 Previously loaded records remain available offline. Door check-ins work offline and sync when back online; all other changes require a connection and show **Needs a connection** when offline.
 
+Events to come stand first, the nearest on top; past ones follow. The lists show 25 rows at a time; turn pages below them.
+
 ## Sports & athletics
 
 Open **Sports & athletics** where your institution has enabled it and your role can view sports teams, fixtures and training sessions. Every viewer sees active teams, fixtures and results, and training sessions scoped to their role: learners and guardians see only their own or linked learners in squads, match contributions and training attendance, while coaches see their teams in full. Sports managers also see inactive teams and full squads across the institution and can manage teams, squads, fixtures, results, contributions, training sessions and pitch-side attendance. Authorised coaches and health staff with the restricted fitness-record permission also see the **Fitness** tab and can add fitness entries; a sports manager without that permission sees neither the tab nor any fitness control. Each tab loads only when you open it, and match contributions or training attendance load only when you expand a row.
@@ -1056,6 +1078,8 @@ Open **Sports & athletics** where your institution has enabled it and your role 
 - In **Fitness** (restricted to authorised coaches and health staff with the fitness-record permission), filter by **Learner** to review fitness records newest first with learner, test name, measurement and unit, tested date, note (or **—**) and recorder, and choose **New fitness entry** to record a test measurement (tested date cannot be in the future; entries are never edited or deleted, and values or notes never appear in status notices or page titles).
 
 Previously loaded records remain available offline. Pitch-side training attendance queues offline and syncs once back online; all other write actions require an internet connection and are disabled with **Needs a connection** while offline.
+
+Fixtures and training to come stand first, the nearest on top; past ones follow. The lists show 25 rows at a time; turn pages below them.
 
 ## Trips & consent
 
@@ -1085,6 +1109,8 @@ Open **Trips & consent** where your institution has enabled it and your role can
 
 Previously loaded records remain available offline, except the **Medical summary**, which is online only and never stored on the device. Taking roll calls works offline on a registered device; all other actions require a connection and are disabled while offline.
 
+The newest answers and payments come first. The lists show 25 rows at a time; turn pages below them.
+
 ## Placement & careers
 
 Open **Placement & careers** where your institution has enabled it and your role can view placements. Every viewer sees recruiters and drives scoped to their role: placement managers see all recruiters (including **Blocked** recruiters) and all drives (including **Draft** drives), while other viewers see only active recruiters and drives past **Draft**. Applications, offers and guidance sessions are scoped to placement managers, the counsellor who ran a session, and the learner. Each tab loads only when you open it, and offers load only when you expand an application.
@@ -1096,6 +1122,8 @@ Open **Placement & careers** where your institution has enabled it and your role
 
 Every write and file action in **Placement & careers** is online only; when offline, action and file buttons are disabled and show **Needs a connection**.
 
+The lists show 25 rows at a time; turn pages below them.
+
 ## Internships & apprenticeships
 
 Open **Internships & apprenticeships** where your institution has enabled it and your role can view internships. Managers see all internships across the institution, faculty mentors see the internships they mentor, and learners see only their own. Each tab loads only when you open it.
@@ -1106,6 +1134,8 @@ Open **Internships & apprenticeships** where your institution has enabled it and
 - In **AI summaries**, filter by **Internship** and **Decision** (**Pending**, **Accepted**, **Edited**, or **Rejected**) to review AI-generated summaries of logbook weeks for managers and mentors. Every summary is labelled **AI suggestion — a person decides** and shows the weeks covered, summary text, reasons, decision, and decider details (or **Not decided**). Managers and mentors with approval access can choose **Review summary** on a **Pending** summary and explicitly choose **Accept**, **Edit and accept** (with updated text), or **Reject** — nothing is accepted automatically. Learners see **No summaries to show**.
 
 When offline, **Showing saved data** appears and previously loaded data remains readable from the device cache. Learners can still write and edit weekly logbook entries offline (queued on the device and sent once when back online); all other write actions require a connection and show **Needs a connection**.
+
+The lists show 25 rows at a time; turn pages below them.
 
 ## International & mobility
 
@@ -1370,6 +1400,8 @@ This screen requires an internet connection: when offline, **Needs a connection*
 - Donation managers decide AI suggestions using **Accept**, **Dismiss**, **Edit and accept** or **Reject**. Accepting sends nothing.
 - To send an accepted or edited draft, choose **Send appeal** and who gets it: **All alumni who agreed to be contacted**, or one accepted segment. The campaign must be live. The text goes out by e-mail once and cannot be called back. It reaches only alumni who agree to be contacted at that moment, and notices they switched off stay off. Afterwards the draft shows who sent it, when, and how many people it reached. Alumni who agreed but are not linked to a person record get nothing; the draft says how many.
 - A refund and its ledger entry are two steps. Staff who may also post in **Accounting** see **Post refund to ledger** on a refunded gift. Choose the account the gift was booked to and the account the refund was paid from. One journal entry is added, dated the day of the refund; it cannot be changed. The gift then shows **Refund is in the ledger**. Recording a gift does not add a ledger entry by itself.
+
+The lists show 25 rows at a time; turn pages below them.
 
 ## Install the app, offline and updates
 - **Install:** when your browser offers it, an install button (download icon) appears in the top bar. Choose it to add NexusCampus to your device like an app. The button only shows when installation is possible and disappears once installed.

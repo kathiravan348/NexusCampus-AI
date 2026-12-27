@@ -9,6 +9,7 @@ import {
 import { useGuidanceSessions } from "@nexus/services";
 import { Button, EmptyState } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { useStaffName } from "../m41/SessionSchedule";
@@ -27,7 +28,8 @@ export function GuidanceTab({ canManage }: { readonly canManage: boolean }) {
   const online = useOnline();
   const [openSessionId, setOpenSessionId] = useState<string | null>(null);
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const sessions = useGuidanceSessions();
+  const paging = usePageState();
+  const sessions = useGuidanceSessions(pageOf(paging));
   const staffName = useStaffName();
 
   const sorted = useMemo(
@@ -75,6 +77,7 @@ export function GuidanceTab({ canManage }: { readonly canManage: boolean }) {
           })}
         </ul>
       )}
+      <Pager state={paging} data={sessions.data} loading={sessions.isPlaceholderData} />
     </section>
   );
 }

@@ -15,6 +15,7 @@ import {
   type PosPayment,
   type PreOrderStatus,
 } from "@nexus/contracts";
+import { keepWhilePaging, type PageAsked } from "../pages";
 import { queryKeys } from "../keys";
 import { useScopedQuery } from "../query";
 
@@ -78,24 +79,33 @@ export function useDailyMenu(id: string | null) {
   );
 }
 
-export function useMealPlans(filters: MealPlanFilters = {}) {
+export function useMealPlans(filters: MealPlanFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m54.mealPlans(s, filters),
     (c, signal) => c.get("/meal-plans", MealPlanPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
-export function usePreOrders(filters: PreOrderFilters = {}) {
+export function usePreOrders(filters: PreOrderFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m54.preOrders(s, filters),
     (c, signal) => c.get("/pre-orders", PreOrderPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
-export function usePosSales(filters: PosSaleFilters = {}) {
+export function usePosSales(filters: PosSaleFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m54.posSales(s, filters),
     (c, signal) => c.get("/pos-sales", PosSalePage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 

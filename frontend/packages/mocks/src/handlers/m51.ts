@@ -8,7 +8,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant } from "../context";
 import { mockDb } from "../db";
-import { found, get, list, ok, param } from "./route";
+import { found, get, list, ok, param, sorted, newest } from "./route";
 
 const READ = { module: "M51", permission: "m51.cover.read" } as const;
 const MANAGE = { module: "M51", permission: "m51.cover.manage" } as const;
@@ -31,7 +31,14 @@ export const m51Handlers = [
     const date = param(ctx.url, "date");
     const tenantRows = ofTenant(mockDb.coverRequests, ctx.viewer.tenantId);
     const rows = date === null ? tenantRows : tenantRows.filter((row) => row.date === date);
-    return list(ctx, rows, pageSchema(CoverRequestSchema));
+    return list(
+      ctx,
+      sorted(
+        rows,
+        newest((row) => row.date),
+      ),
+      pageSchema(CoverRequestSchema),
+    );
   }),
   get("/cover-requests/:id", READ, (ctx) => {
     const row = found(
@@ -49,7 +56,17 @@ export const m51Handlers = [
       coverRequestId === null
         ? tenantRows
         : tenantRows.filter((row) => row.coverRequestId === coverRequestId);
-    return list(ctx, rows, pageSchema(CoverAssignmentSchema));
+    const date = param(ctx.url, "date");
+    const ofDay = new Set(
+      ofTenant(mockDb.coverRequests, tenantId)
+        .filter((row) => date === null || row.date === date)
+        .map((row) => row.id),
+    );
+    return list(
+      ctx,
+      rows.filter((row) => ofDay.has(row.coverRequestId)),
+      pageSchema(CoverAssignmentSchema),
+    );
   }),
   get("/cover-proposals", MANAGE, (ctx) => {
     const tenantId = ctx.viewer.tenantId;

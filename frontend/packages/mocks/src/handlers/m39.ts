@@ -10,7 +10,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
-import { found, get, list, ok, param } from "./route";
+import { found, get, list, ok, param, sorted, newest, ranked, namedIn } from "./route";
 
 const LIB = { module: "M39", permission: "m39.library.read" } as const;
 
@@ -92,7 +92,7 @@ export const m39Handlers = [
     const rows = ofTenant(mockDb.libraryCopies, ctx.viewer.tenantId).filter(
       (row) => recordId === null || row.recordId === recordId,
     );
-    return list(ctx, rows, pageSchema(LibraryCopySchema));
+    return list(ctx, rows.filter(namedIn(ctx.url)), pageSchema(LibraryCopySchema));
   }),
   get("/loans", LIB, (ctx) => {
     const {
@@ -106,12 +106,22 @@ export const m39Handlers = [
     checkBorrower(allowedForLoansAndFines, borrowerProfileId);
     const rows = ofTenant(mockDb.libraryLoans, ctx.viewer.tenantId).filter(
       (row) =>
+        (param(ctx.url, "open") !== "true" || isCurrentLoan(row)) &&
         (borrowerProfileId === null || row.borrowerProfileId === borrowerProfileId) &&
         (canManage ||
           ownProfileIds.has(row.borrowerProfileId) ||
           (minorChildProfileIds.has(row.borrowerProfileId) && isCurrentLoan(row))),
     );
-    return list(ctx, rows, pageSchema(LoanSchema));
+    return list(
+      ctx,
+      sorted(
+        rows,
+        ranked((row) => row.status, ["overdue"], ["active"]),
+        (a, b) => (isCurrentLoan(a) && isCurrentLoan(b) ? a.dueOn.localeCompare(b.dueOn) : 0),
+        newest((row) => row.issuedAt),
+      ),
+      pageSchema(LoanSchema),
+    );
   }),
   get("/holds", LIB, (ctx) => {
     const { allowedForHistory, checkBorrower } = m39Scope(ctx.viewer);
@@ -130,10 +140,18 @@ export const m39Handlers = [
     checkBorrower(allowedForLoansAndFines, borrowerProfileId);
     const rows = ofTenant(mockDb.libraryFines, ctx.viewer.tenantId).filter(
       (row) =>
+        (param(ctx.url, "open") !== "true" || row.status === "open") &&
         allowedForLoansAndFines.has(row.borrowerProfileId) &&
         (borrowerProfileId === null || row.borrowerProfileId === borrowerProfileId),
     );
-    return list(ctx, rows, pageSchema(LibraryFineSchema));
+    return list(
+      ctx,
+      sorted(
+        rows,
+        ranked((row) => row.status, ["open"]),
+      ),
+      pageSchema(LibraryFineSchema),
+    );
   }),
   get("/reading-recommendations", LIB, (ctx) => {
     const { allowedForHistory, checkBorrower } = m39Scope(ctx.viewer);

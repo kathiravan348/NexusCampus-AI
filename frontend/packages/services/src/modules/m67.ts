@@ -14,6 +14,7 @@ import {
   type PlacementOfferStatus,
   type JobMatchDecision,
 } from "@nexus/contracts";
+import { keepWhilePaging, type PageAsked } from "../pages";
 import { queryKeys } from "../keys";
 import { useScopedQuery } from "../query";
 
@@ -55,7 +56,9 @@ export interface PlacementApplicationFilters {
   readonly status?: PlacementApplicationStatus;
 }
 
-export function usePlacementApplications(filters: PlacementApplicationFilters = {}) {
+export function usePlacementApplications(
+  filters: PlacementApplicationFilters & Partial<PageAsked> = {},
+) {
   return useScopedQuery(
     (s) => queryKeys.m67.placementApplications(s, filters),
     (c, signal) =>
@@ -65,6 +68,9 @@ export function usePlacementApplications(filters: PlacementApplicationFilters = 
         { ...all, ...filters },
         { signal },
       ),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
@@ -85,11 +91,14 @@ export interface GuidanceSessionFilters {
   readonly learnerId?: string;
 }
 
-export function useGuidanceSessions(filters: GuidanceSessionFilters = {}) {
+export function useGuidanceSessions(filters: GuidanceSessionFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m67.guidanceSessions(s, filters),
     (c, signal) =>
       c.get("/guidance-sessions", GuidanceSessionPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
@@ -97,10 +106,13 @@ export interface ResumeReviewFilters {
   readonly applicationId?: string;
 }
 
-export function useResumeReviews(filters: ResumeReviewFilters = {}) {
+export function useResumeReviews(filters: ResumeReviewFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m67.resumeReviews(s, filters),
     (c, signal) => c.get("/resume-reviews", ResumeReviewPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
@@ -109,10 +121,13 @@ export interface JobMatchFilters {
   readonly decision?: JobMatchDecision;
 }
 
-export function useJobMatches(filters: JobMatchFilters = {}) {
+export function useJobMatches(filters: JobMatchFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m67.jobMatches(s, filters),
     (c, signal) => c.get("/job-matches", JobMatchPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 

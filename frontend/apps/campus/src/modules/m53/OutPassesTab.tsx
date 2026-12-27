@@ -9,6 +9,7 @@ import {
 import { useOutPasses } from "@nexus/services";
 import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
@@ -43,7 +44,9 @@ export function OutPassesTab() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [notice, setNotice] = useState<MessageKey | null>(null);
 
-  const passes = useOutPasses(status === "" ? {} : { status });
+  const passesFilter = status === "" ? {} : { status };
+  const paging = usePageState(JSON.stringify(passesFilter));
+  const passes = useOutPasses({ ...passesFilter, ...pageOf(paging) });
   const staffName = useStaffName();
 
   const statusOptions = [
@@ -124,6 +127,7 @@ export function OutPassesTab() {
           })}
         </ul>
       )}
+      <Pager state={paging} data={passes.data} loading={passes.isPlaceholderData} />
     </section>
   );
 }

@@ -15,7 +15,7 @@ import {
 import { ApiFailure, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
-import { found, get, list, ok, type RouteContext } from "./route";
+import { found, get, list, ok, type RouteContext, sorted, newest, namedIn, param } from "./route";
 
 const MANAGE = { module: "M56", permission: "m56.wallet.manage" } as const;
 const READ = { module: "M56", permission: "m56.wallet.read" } as const;
@@ -85,17 +85,39 @@ export const m56Handlers = [
         (holderKind === null || row.holderKind === holderKind) &&
         (status === null || row.status === status),
     );
-    return list(ctx, rows, pageSchema(CampusCardSchema));
+    return list(
+      ctx,
+      sorted(
+        rows.filter(namedIn(ctx.url)),
+        newest((row) => row.issuedOn),
+      ),
+      pageSchema(CampusCardSchema),
+    );
   }),
   get("/wallets", READ, (ctx) => {
     const holderKind = filterValue(ctx.url, "holderKind", CardHolderKindSchema);
     const status = filterValue(ctx.url, "status", WalletSchema.shape.status);
+    const withCard = new Set(
+      param(ctx.url, "withoutCard") === "true"
+        ? heldInScope(mockDb.campusCards, ctx.viewer)
+            .filter((card) => card.status === "active")
+            .map((card) => `${card.holderKind}:${card.holderRefId}`)
+        : [],
+    );
     const rows = heldInScope(mockDb.wallets, ctx.viewer).filter(
       (row) =>
+        !withCard.has(`${row.holderKind}:${row.holderRefId}`) &&
         (holderKind === null || row.holderKind === holderKind) &&
         (status === null || row.status === status),
     );
-    return list(ctx, rows, pageSchema(WalletSchema));
+    return list(
+      ctx,
+      sorted(
+        rows,
+        newest((row) => row.updatedAt),
+      ),
+      pageSchema(WalletSchema),
+    );
   }),
   get("/wallets/:id", READ, (ctx) => ok(WalletSchema, walletOf(ctx))),
   get("/wallets/:id/entries", READ, (ctx) => {

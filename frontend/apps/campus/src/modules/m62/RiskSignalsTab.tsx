@@ -9,6 +9,7 @@ import {
 import { useRiskSignals } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -34,7 +35,8 @@ const DECISION_TONE: Readonly<Record<RiskDecision, "info" | "success" | "neutral
 export function RiskSignalsTab() {
   const t = useText();
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const signals = useRiskSignals();
+  const paging = usePageState();
+  const signals = useRiskSignals(pageOf(paging));
 
   return (
     <section className="space-y-3">
@@ -59,6 +61,7 @@ export function RiskSignalsTab() {
           ))}
         </ul>
       )}
+      <Pager state={paging} data={signals.data} loading={signals.isPlaceholderData} />
     </section>
   );
 }

@@ -19,6 +19,7 @@ import {
 import { ApiRequestError, useSpendingLimit, useTopUps, useWalletEntries } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
@@ -63,9 +64,12 @@ export function WalletDetail({ wallet }: { readonly wallet: Wallet }) {
   const canManage = useM56Permission("m56.wallet.manage");
   const hasActions = canTopUp || canSetLimit || canManage;
 
-  const entries = useWalletEntries(wallet.id, kind === "" ? {} : { kind });
+  const entriesFilter = kind === "" ? {} : { kind };
+  const paging = usePageState(JSON.stringify(entriesFilter));
+  const entries = useWalletEntries(wallet.id, { ...entriesFilter, ...pageOf(paging) });
   const allEntries = useWalletEntries(wallet.id, {});
-  const topUps = useTopUps(wallet.id);
+  const topUpsPaging = usePageState(wallet.id);
+  const topUps = useTopUps(wallet.id, pageOf(topUpsPaging));
   const spendingLimit = useSpendingLimit(wallet.id);
 
   const kindOptions = [
@@ -142,6 +146,7 @@ export function WalletDetail({ wallet }: { readonly wallet: Wallet }) {
             ))}
           </ul>
         )}
+        <Pager state={paging} data={entries.data} loading={entries.isPlaceholderData} />
       </div>
 
       <div className="space-y-2">
@@ -157,6 +162,7 @@ export function WalletDetail({ wallet }: { readonly wallet: Wallet }) {
             ))}
           </ul>
         )}
+        <Pager state={topUpsPaging} data={topUps.data} loading={topUps.isPlaceholderData} />
       </div>
     </section>
   );

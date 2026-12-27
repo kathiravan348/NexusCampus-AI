@@ -14,6 +14,7 @@ import { useBehaviourIncidents } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { AlertTriangle } from "lucide-react";
 import { Fragment, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -33,7 +34,9 @@ export function IncidentsTab() {
   const t = useText();
   const [severity, setSeverity] = useState<BehaviourSeverity | "">("");
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const incidents = useBehaviourIncidents(severity === "" ? {} : { severity });
+  const incidentsFilter = severity === "" ? {} : { severity };
+  const paging = usePageState(JSON.stringify(incidentsFilter));
+  const incidents = useBehaviourIncidents({ ...incidentsFilter, ...pageOf(paging) });
 
   const options = [
     { value: "", label: t("m62.filter.allSeverities") },
@@ -73,6 +76,7 @@ export function IncidentsTab() {
           ))}
         </ul>
       )}
+      <Pager state={paging} data={incidents.data} loading={incidents.isPlaceholderData} />
     </section>
   );
 }

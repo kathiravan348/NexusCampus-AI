@@ -53,6 +53,17 @@ describe("M08 read handlers", () => {
   );
 });
 
+it("gives whoever takes admissions the admission forms only", async () => {
+  for (const role of mockDb.roles)
+    role.permissions = role.permissions.filter((code) => code !== "m08.config.read");
+  const form = mockDb.formDefinitions.find((row) => row.tenantId === TENANT.littleSteps)!;
+  mockDb.formDefinitions = [form, { ...form, id: "frm-apply", entity: "application" }];
+  form.entity = "learner";
+  const { items } = pageSchema(FormDefinitionSchema).parse(await (await get("/forms")).json());
+  expect(items.map((row) => row.id)).toEqual(["frm-apply"]);
+  expect((await get("/workflows")).status).toBe(403);
+});
+
 describe("POST /custom-fields", () => {
   const tenantId = TENANT.littleSteps;
   function input() {

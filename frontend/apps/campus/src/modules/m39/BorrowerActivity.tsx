@@ -12,13 +12,13 @@ import {
   useCancelHold,
   useCatalogueRecords,
   useHolds,
-  useLibraryCopies,
   useLibraryFines,
   useLoans,
   useMe,
   useNamesOfLearners,
   useReadingRecommendations,
   useRenewLoan,
+  useLibraryCopiesByIds,
 } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import type { ReactElement } from "react";
@@ -50,15 +50,14 @@ export function useBorrowerName(profileIds: readonly string[] = []) {
 }
 
 /** Record title for a loan's copy or a hold's / suggestion's record. */
-export function useTitles() {
+export function useTitles(copyIds: readonly string[]) {
   const t = useText();
   const records = useCatalogueRecords();
-  const copies = useLibraryCopies();
+  const copies = useLibraryCopiesByIds(copyIds);
   const titles = new Map(records.data?.items.map((r) => [r.id, r.title]));
-  const copyRecord = new Map(copies.data?.items.map((c) => [c.id, c.recordId]));
   const title = (recordId: string | undefined) =>
     (recordId && titles.get(recordId)) ?? t("m39.mine.unknownTitle");
-  return { title, ofCopy: (copyId: string) => title(copyRecord.get(copyId)) };
+  return { title, ofCopy: (copyId: string) => title(copies.get(copyId)?.recordId) };
 }
 
 const LOAN_TONE = {
@@ -75,11 +74,17 @@ export function BorrowerActivity() {
   const { locale, timeZone } = useRuntime();
   const safe = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const day = useCalendarDate();
-  const { title, ofCopy } = useTitles();
-  const loans = useLoans();
-  const holds = useHolds();
-  const fines = useLibraryFines();
-  const suggestions = useReadingRecommendations();
+  const me = useMe();
+  // The desk reads every borrower; here it needs only its own rows.
+  const desk = me.data?.permissions.includes("m39.circulation.manage") ?? false;
+  const self = desk
+    ? (me.data?.roleProfiles.find((p) => p.kind === "staff" && p.status === "active")?.id ?? null)
+    : null;
+  const loans = useLoans(self);
+  const { title, ofCopy } = useTitles((loans.data?.items ?? []).map((row) => row.copyId));
+  const holds = useHolds(self);
+  const fines = useLibraryFines(self);
+  const suggestions = useReadingRecommendations(self);
   const renew = useRenewLoan();
   const cancelHold = useCancelHold();
   const queries = [loans, holds, fines, suggestions];

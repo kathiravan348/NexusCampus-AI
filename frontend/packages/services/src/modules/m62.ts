@@ -14,6 +14,7 @@ import {
   type SafeguardingLevel,
   type SafeguardingStatus,
 } from "@nexus/contracts";
+import { keepWhilePaging, type PageAsked } from "../pages";
 import { queryKeys } from "../keys";
 import { useScopedQuery } from "../query";
 
@@ -51,17 +52,23 @@ export interface RiskSignalFilters {
   readonly level?: RiskSignalLevel;
 }
 
-export function useBehaviourPoints(filters: BehaviourPointFilters = {}) {
+export function useBehaviourPoints(filters: BehaviourPointFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m62.behaviourPoints(s, filters),
     (c, signal) => c.get("/behaviour-points", PointPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
-export function useBehaviourIncidents(filters: BehaviourIncidentFilters = {}) {
+export function useBehaviourIncidents(filters: BehaviourIncidentFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m62.behaviourIncidents(s, filters),
     (c, signal) => c.get("/behaviour-incidents", IncidentPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
@@ -74,18 +81,25 @@ export function useBehaviourIncident(incidentId: string | null) {
   );
 }
 
-export function useCounsellingSessions(learnerId: string | null = null) {
-  const query = learnerId === null ? all : { ...all, learnerId };
+export function useCounsellingSessions(
+  filters: { readonly learnerId?: string } & Partial<PageAsked> = {},
+) {
   return useScopedQuery(
-    (s) => queryKeys.m62.counsellingSessions(s, learnerId),
-    (c, signal) => c.get("/counselling-sessions", SessionPage, query, { signal }),
+    (s) => queryKeys.m62.counsellingSessions(s, filters),
+    (c, signal) => c.get("/counselling-sessions", SessionPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
-export function useSafeguardingCases(filters: SafeguardingCaseFilters = {}) {
+export function useSafeguardingCases(filters: SafeguardingCaseFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m62.safeguardingCases(s, filters),
     (c, signal) => c.get("/safeguarding-cases", CasePage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
@@ -107,9 +121,12 @@ export function useSafeguardingChronology(caseId: string | null) {
   );
 }
 
-export function useRiskSignals(filters: RiskSignalFilters = {}) {
+export function useRiskSignals(filters: RiskSignalFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m62.riskSignals(s, filters),
     (c, signal) => c.get("/risk-signals", SignalPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }

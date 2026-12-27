@@ -14,6 +14,7 @@ import {
   type Wallet,
   type WalletEntryKind,
 } from "@nexus/contracts";
+import { keepWhilePaging, type PageAsked } from "../pages";
 import { queryKeys } from "../keys";
 import { useScopedQuery } from "../query";
 
@@ -32,6 +33,8 @@ export interface CampusCardFilters {
 export interface WalletFilters {
   readonly holderKind?: CardHolderKind;
   readonly status?: Wallet["status"];
+  /** Only wallets whose holder has no card in use. */
+  readonly withoutCard?: "true";
 }
 
 export interface WalletEntryFilters {
@@ -49,17 +52,23 @@ export interface AccessTapFilters {
 
 const walletPath = (walletId: string | null) => `/wallets/${encodeURIComponent(walletId ?? "")}`;
 
-export function useCampusCards(filters: CampusCardFilters = {}) {
+export function useCampusCards(filters: CampusCardFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m56.campusCards(s, filters),
     (c, signal) => c.get("/campus-cards", CardPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
-export function useWallets(filters: WalletFilters = {}) {
+export function useWallets(filters: WalletFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m56.wallets(s, filters),
     (c, signal) => c.get("/wallets", WalletPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
@@ -71,21 +80,31 @@ export function useWallet(walletId: string | null) {
   );
 }
 
-export function useWalletEntries(walletId: string | null, filters: WalletEntryFilters = {}) {
+export function useWalletEntries(
+  walletId: string | null,
+  filters: WalletEntryFilters & Partial<PageAsked> = {},
+) {
   return useScopedQuery(
     (s) => queryKeys.m56.walletEntries(s, walletId, filters),
     (c, signal) =>
       c.get(`${walletPath(walletId)}/entries`, EntryPage, { ...all, ...filters }, { signal }),
     Boolean(walletId),
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
-export function useTopUps(walletId: string | null, filters: TopUpFilters = {}) {
+export function useTopUps(
+  walletId: string | null,
+  filters: TopUpFilters & Partial<PageAsked> = {},
+) {
   return useScopedQuery(
     (s) => queryKeys.m56.topUps(s, walletId, filters),
     (c, signal) =>
       c.get(`${walletPath(walletId)}/top-ups`, TopUpPage, { ...all, ...filters }, { signal }),
     Boolean(walletId),
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
@@ -98,9 +117,12 @@ export function useSpendingLimit(walletId: string | null) {
   );
 }
 
-export function useAccessTaps(filters: AccessTapFilters = {}) {
+export function useAccessTaps(filters: AccessTapFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m56.accessTaps(s, filters),
     (c, signal) => c.get("/access-taps", TapPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }

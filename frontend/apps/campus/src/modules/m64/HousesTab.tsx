@@ -9,6 +9,7 @@ import {
 import { useHousePoints, useHouses } from "@nexus/services";
 import { Badge, EmptyState, Switch } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -29,7 +30,8 @@ export function HousesTab({ canManage }: { readonly canManage: boolean }) {
   const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const houses = useHouses(canManage && includeInactive ? {} : { active: true });
-  const points = useHousePoints();
+  const paging = usePageState();
+  const points = useHousePoints(pageOf(paging));
 
   const houseById = useMemo(
     () => new Map((houses.data?.items ?? []).map((h) => [h.id, h])),
@@ -105,6 +107,7 @@ export function HousesTab({ canManage }: { readonly canManage: boolean }) {
             ))}
           </ul>
         )}
+        <Pager state={paging} data={points.data} loading={points.isPlaceholderData} />
       </section>
     </div>
   );

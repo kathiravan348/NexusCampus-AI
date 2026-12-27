@@ -9,6 +9,7 @@ import {
 import { useHealthIncidents } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -28,7 +29,9 @@ export function IncidentsTab() {
   const t = useText();
   const [injury, setInjury] = useState<InjuryLevel | "">("");
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const incidents = useHealthIncidents(injury === "" ? {} : { injury });
+  const incidentsFilter = injury === "" ? {} : { injury };
+  const paging = usePageState(JSON.stringify(incidentsFilter));
+  const incidents = useHealthIncidents({ ...incidentsFilter, ...pageOf(paging) });
 
   const options = [
     { value: "", label: t("m61.filter.allInjuries") },
@@ -70,6 +73,7 @@ export function IncidentsTab() {
           ))}
         </ul>
       )}
+      <Pager state={paging} data={incidents.data} loading={incidents.isPlaceholderData} />
     </section>
   );
 }

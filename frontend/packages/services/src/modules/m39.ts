@@ -48,10 +48,15 @@ export function useLibraryCopies(recordId: string | null = null) {
   );
 }
 
-export function useLoans(borrowerProfileId: string | null = null) {
-  const query = borrowerProfileId === null ? all : { ...all, borrowerProfileId };
+/** `open`: only what is still out. */
+export function useLoans(borrowerProfileId: string | null = null, open = false) {
+  const filters = {
+    ...(borrowerProfileId === null ? {} : { borrowerProfileId }),
+    ...(open ? { open: "true" } : {}),
+  };
+  const query = { ...all, ...filters };
   return useScopedQuery(
-    (s) => queryKeys.m39.loans(s, borrowerProfileId),
+    (s) => queryKeys.m39.loans(s, filters),
     (c, signal) => c.get("/loans", LoanPage, query, { signal }),
   );
 }
@@ -64,10 +69,15 @@ export function useHolds(borrowerProfileId: string | null = null) {
   );
 }
 
-export function useLibraryFines(borrowerProfileId: string | null = null) {
-  const query = borrowerProfileId === null ? all : { ...all, borrowerProfileId };
+/** `open`: only what is still to pay. */
+export function useLibraryFines(borrowerProfileId: string | null = null, open = false) {
+  const filters = {
+    ...(borrowerProfileId === null ? {} : { borrowerProfileId }),
+    ...(open ? { open: "true" } : {}),
+  };
+  const query = { ...all, ...filters };
   return useScopedQuery(
-    (s) => queryKeys.m39.libraryFines(s, borrowerProfileId),
+    (s) => queryKeys.m39.libraryFines(s, filters),
     (c, signal) => c.get("/library-fines", LibraryFinePage, query, { signal }),
   );
 }

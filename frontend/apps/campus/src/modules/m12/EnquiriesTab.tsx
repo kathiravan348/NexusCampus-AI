@@ -1,4 +1,5 @@
 import { EnquiryStatusSchema, type EnquiryStatus } from "@nexus/contracts";
+import { Pager, onPage, usePageState } from "../../app/Pager";
 import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
 import { ApiRequestError, useEnquiries, useEnquiryForms, usePrograms } from "@nexus/services";
 import { Badge, Button, EmptyState, Select, Skeleton, useToast } from "@nexus/ui-core";
@@ -24,6 +25,7 @@ export function EnquiriesTab({ canManage, online }: { canManage: boolean; online
   const [expanded, setExpanded] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const enquiries = useEnquiries(status);
+  const paging = usePageState(status ?? "");
   const programs = usePrograms();
   const forms = useEnquiryForms(canManage);
   const publicFormId = forms.data?.items[0]?.id ?? null;
@@ -96,7 +98,7 @@ export function EnquiriesTab({ canManage, online }: { canManage: boolean; online
         <EmptyState title={t("m12.enquiries.empty")} />
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2">
-          {enquiries.data.items.map((row) => {
+          {onPage(enquiries.data.items, paging).map((row) => {
             const open = expanded === row.id;
             const program = programs.data?.items.find((item) => item.id === row.programId);
             return (
@@ -138,6 +140,7 @@ export function EnquiriesTab({ canManage, online }: { canManage: boolean; online
           })}
         </ul>
       )}
+      <Pager state={paging} data={{ total: enquiries.data?.items.length ?? 0 }} loading={false} />
       {canManage && adding && (
         <AddEnquiryDialog
           online={online}

@@ -15,6 +15,7 @@ import {
 } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
@@ -37,9 +38,11 @@ export function RegistrationsTab() {
   const canRegister = useM64Permission("m64.registration.create");
   const canManage = useM64Permission("m64.events.manage");
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const registrations = useEventRegistrations();
+  const paging = usePageState();
+  const registrations = useEventRegistrations(pageOf(paging));
   const events = useCampusEvents();
-  const memberships = useClubMemberships();
+  const membershipsPaging = usePageState();
+  const memberships = useClubMemberships(pageOf(membershipsPaging));
   const clubs = useClubs({ active: true });
 
   const eventTitles = useMemo(
@@ -84,6 +87,7 @@ export function RegistrationsTab() {
             ))}
           </ul>
         )}
+        <Pager state={paging} data={registrations.data} loading={registrations.isPlaceholderData} />
       </section>
 
       <section className="space-y-3">
@@ -103,6 +107,11 @@ export function RegistrationsTab() {
             ))}
           </ul>
         )}
+        <Pager
+          state={membershipsPaging}
+          data={memberships.data}
+          loading={memberships.isPlaceholderData}
+        />
       </section>
     </div>
   );

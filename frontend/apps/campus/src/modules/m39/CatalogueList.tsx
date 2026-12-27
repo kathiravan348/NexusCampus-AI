@@ -1,4 +1,5 @@
 import { CatalogueKindSchema, type CatalogueKind } from "@nexus/contracts";
+import { Pager, onPage, usePageState } from "../../app/Pager";
 import { useText } from "@nexus/i18n";
 import { useCatalogueRecords } from "@nexus/services";
 import { Badge, Button, EmptyState, Input, Select } from "@nexus/ui-core";
@@ -12,6 +13,7 @@ export function CatalogueList({ onOpen }: { onOpen: (recordId: string) => void }
   const records = useCatalogueRecords();
   const [search, setSearch] = useState("");
   const [kind, setKind] = useState<CatalogueKind | null>(null);
+  const paging = usePageState(`${kind} ${search}`);
 
   if (!records.data || readFailed(records))
     return <LoadState {...(records.isError && { retry: records.refetch })} />;
@@ -56,7 +58,7 @@ export function CatalogueList({ onOpen }: { onOpen: (recordId: string) => void }
         <EmptyState title={t("m39.catalogue.noMatch")} />
       ) : (
         <ul aria-label={t("m39.catalogue.label")} className="space-y-3">
-          {rows.map((row) => (
+          {onPage(rows, paging).map((row) => (
             <li
               key={row.id}
               className="flex flex-col gap-3 rounded-lg border border-border-default bg-bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
@@ -95,6 +97,7 @@ export function CatalogueList({ onOpen }: { onOpen: (recordId: string) => void }
           ))}
         </ul>
       )}
+      <Pager state={paging} data={{ total: rows.length }} loading={false} />
     </div>
   );
 }

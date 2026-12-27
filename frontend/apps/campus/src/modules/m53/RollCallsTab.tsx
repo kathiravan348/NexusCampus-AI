@@ -6,6 +6,7 @@ import {
   type RollCallKind,
   type RollCallMarkInput,
 } from "@nexus/contracts";
+import { Pager, onPage, usePageState } from "../../app/Pager";
 import {
   formatDateTime,
   isPseudoLocale,
@@ -96,12 +97,10 @@ function RollCallsContent({
     Readonly<Record<string, readonly RollCallMarkInput[]>>
   >({});
 
-  const rollCalls = useRollCalls({
-    ...(blockId === "" ? {} : { blockId }),
-    ...(kind === "" ? {} : { kind }),
-    ...(date === "" ? {} : { date }),
-  });
+  const filters = { ...(blockId && { blockId }), ...(kind && { kind }), ...(date && { date }) };
+  const rollCalls = useRollCalls(filters);
   const staffName = useStaffName();
+  const paging = usePageState(JSON.stringify(filters));
   const ownStaffId =
     me.data?.roleProfiles.find((p) => p.kind === "staff" && p.status === "active")?.id ?? "";
 
@@ -207,7 +206,7 @@ function RollCallsContent({
         <EmptyState title={t("common.empty")} />
       ) : (
         <ul aria-label={t("m53.tab.rollCalls")} className="space-y-3">
-          {sorted.map((call) => {
+          {onPage(sorted, paging).map((call) => {
             const open = openCallId === call.id;
             return (
               <RollCallCard
@@ -226,6 +225,7 @@ function RollCallsContent({
           })}
         </ul>
       )}
+      <Pager state={paging} data={{ total: sorted?.length ?? 0 }} loading={false} />
     </section>
   );
 }

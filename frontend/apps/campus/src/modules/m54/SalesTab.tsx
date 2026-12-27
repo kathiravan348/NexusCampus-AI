@@ -15,6 +15,7 @@ import {
 import { usePosSaleRefunds, usePosSales, useRecordPosSale } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -37,7 +38,9 @@ export function SalesTab() {
   const t = useText();
   const [payment, setPayment] = useState<PosPayment | "">("");
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const sales = usePosSales(payment === "" ? {} : { payment });
+  const salesFilter = payment === "" ? {} : { payment };
+  const paging = usePageState(JSON.stringify(salesFilter));
+  const sales = usePosSales({ ...salesFilter, ...pageOf(paging) });
   const refunds = usePosSaleRefunds();
   const recordSale = useRecordPosSale();
 
@@ -86,6 +89,7 @@ export function SalesTab() {
           ))}
         </ul>
       )}
+      <Pager state={paging} data={sales.data} loading={sales.isPlaceholderData} />
     </section>
   );
 }

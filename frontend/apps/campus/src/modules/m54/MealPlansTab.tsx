@@ -10,6 +10,7 @@ import {
 import { useMealPlans } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -31,7 +32,9 @@ export function MealPlansTab() {
   const t = useText();
   const [status, setStatus] = useState<MealPlanStatus | "">("");
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const plans = useMealPlans(status === "" ? {} : { status });
+  const plansFilter = status === "" ? {} : { status };
+  const paging = usePageState(JSON.stringify(plansFilter));
+  const plans = useMealPlans({ ...plansFilter, ...pageOf(paging) });
 
   const options = [
     { value: "", label: t("m54.filter.allStatuses") },
@@ -73,6 +76,7 @@ export function MealPlansTab() {
           ))}
         </ul>
       )}
+      <Pager state={paging} data={plans.data} loading={plans.isPlaceholderData} />
     </section>
   );
 }

@@ -3,6 +3,7 @@ import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } f
 import { useClubMemberships, useClubs } from "@nexus/services";
 import { Badge, Button, EmptyState, Switch } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
@@ -161,7 +162,9 @@ function ClubMembersList({
   readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
-  const memberships = useClubMemberships({ clubId: club.id });
+  const membershipsFilter = { clubId: club.id };
+  const paging = usePageState(JSON.stringify(membershipsFilter));
+  const memberships = useClubMemberships({ ...membershipsFilter, ...pageOf(paging) });
 
   return (
     <div className="space-y-2 border-t border-border-default pt-2">
@@ -187,6 +190,7 @@ function ClubMembersList({
           ))}
         </ul>
       )}
+      <Pager state={paging} data={memberships.data} loading={memberships.isPlaceholderData} />
     </div>
   );
 }

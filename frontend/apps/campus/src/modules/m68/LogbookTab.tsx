@@ -13,9 +13,10 @@ import {
   useText,
   type MessageKey,
 } from "@nexus/i18n";
-import { useInternships, useLogbookEntries } from "@nexus/services";
+import { useInternships, useLogbookEntries, useInternshipsByIds } from "@nexus/services";
 import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
@@ -49,16 +50,20 @@ export function LogbookTab() {
   const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const internships = useInternships();
-  const entries = useLogbookEntries({
+  const entriesFilter = {
     ...(internshipId === "" ? {} : { internshipId }),
     ...(status === "" ? {} : { status }),
-  });
+  };
+  const paging = usePageState(JSON.stringify(entriesFilter));
+  const entries = useLogbookEntries({ ...entriesFilter, ...pageOf(paging) });
 
-  const internshipLabels = useMemo(
-    () => new Map((internships.data?.items ?? []).map((row) => [row.id, internshipLabel(row)])),
-    [internships.data],
+  const shownInternships = useInternshipsByIds(
+    (entries.data?.items ?? []).map((row) => row.internshipId),
   );
-
+  const labelOf = (id: string) => {
+    const row = shownInternships.get(id);
+    return row ? internshipLabel(row) : t("m68.common.unknownInternship");
+  };
   const internshipOptions = [
     { value: "", label: t("m68.filter.allInternships") },
     ...(internships.data?.items ?? []).map((row) => ({
@@ -134,9 +139,7 @@ export function LogbookTab() {
                 key={entry.id}
                 entry={entry}
                 internships={internshipList}
-                internshipText={
-                  internshipLabels.get(entry.internshipId) ?? t("m68.common.unknownInternship")
-                }
+                internshipText={labelOf(entry.internshipId)}
                 open={open}
                 onToggle={() => setOpenId(open ? null : entry.id)}
                 onNotice={setNotice}
@@ -145,6 +148,7 @@ export function LogbookTab() {
           })}
         </ul>
       )}
+      <Pager state={paging} data={entries.data} loading={entries.isPlaceholderData} />
     </section>
   );
 }

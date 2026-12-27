@@ -71,7 +71,20 @@ describe("M39 read handlers", () => {
     );
 
     const loans = await parse(await get("/loans"), pageSchema(LoanSchema));
-    expect(loans.items).toEqual(mockDb.libraryLoans.filter((row) => row.tenantId === rv));
+    expect(new Set(loans.items)).toEqual(
+      new Set(mockDb.libraryLoans.filter((row) => row.tenantId === rv)),
+    );
+    const out = await parse(await get("/loans?open=true"), pageSchema(LoanSchema));
+    expect(out.items.map((row) => row.id)).toEqual(
+      loans.items.filter((row) => ["active", "overdue"].includes(row.status)).map((row) => row.id),
+    );
+    const some = mockDb.libraryCopies.filter((row) => row.tenantId === rv).slice(0, 2);
+    const named = await parse(
+      await get(`/library-copies?ids=${some.map((row) => row.id).join(",")}`),
+      pageSchema(LibraryCopySchema),
+    );
+    expect(named.items).toEqual(some);
+    expect((await get("/library-copies?ids=a,,b")).status).toBe(400);
 
     const miaLoans = await parse(
       await get(`/loans?borrowerProfileId=${miaProfile}`),
@@ -168,9 +181,9 @@ describe("M39 read handlers", () => {
     // Catalogue remains readable.
     expect((await get("/catalogue-records", USER.rvGrace)).status).toBe(200);
 
-    // Current loans only (active + overdue) for own minor children; never returned or lost.
+    // Current loans only (overdue first, then active) for own minor children; never returned or lost.
     const loans = await parse(await get("/loans", USER.rvGrace), pageSchema(LoanSchema));
-    expect(loans.items.map((row) => row.id)).toEqual([miaActive.id, oliverOverdue.id]);
+    expect(loans.items.map((row) => row.id)).toEqual([oliverOverdue.id, miaActive.id]);
 
     const miaOnly = await parse(
       await get(`/loans?borrowerProfileId=${miaProfile}`, USER.rvGrace),

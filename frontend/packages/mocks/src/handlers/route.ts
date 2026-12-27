@@ -1,4 +1,4 @@
-import type { ModuleId, Page } from "@nexus/contracts";
+import { LIST_IDS_MAX, type ModuleId, type Page } from "@nexus/contracts";
 import { HttpResponse, http, type HttpHandler, type JsonBodyType } from "msw";
 import {
   ApiFailure,
@@ -126,6 +126,23 @@ export function ranked<T>(state: (row: T) => string, ...groups: readonly string[
     return at < 0 ? groups.length : at;
   };
   return (a, b) => place(a) - place(b);
+}
+
+/** What is still to come stands first, the nearest on top; what is over follows, the latest first. */
+export function nextFirst<T>(moment: (row: T) => string): Compare<T> {
+  const now = Date.now();
+  const away = (row: T) => Date.parse(moment(row)) - now;
+  return (a, b) =>
+    Number(away(a) < 0) - Number(away(b) < 0) || Math.abs(away(a)) - Math.abs(away(b));
+}
+
+/** `?ids=a,b`: tells whether a row is one of those named; without `ids` every row is. */
+export function namedIn(url: URL): (row: { readonly id: string }) => boolean {
+  const ids = param(url, "ids")?.split(",");
+  if (ids === undefined) return () => true;
+  if (ids.length > LIST_IDS_MAX || ids.includes("")) throw new ApiFailure("invalid_request");
+  const wanted = new Set(ids);
+  return (row) => wanted.has(row.id);
 }
 
 /** Sorts by a text, such as a name. */

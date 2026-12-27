@@ -6,6 +6,7 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import { usePlacementApplications, usePlacementDrives } from "@nexus/services";
 import { EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -30,10 +31,12 @@ export function ApplicationsTab({
   const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const drives = usePlacementDrives();
-  const applications = usePlacementApplications({
+  const applicationsFilter = {
     ...(driveId === "" ? {} : { driveId }),
     ...(status === "" ? {} : { status }),
-  });
+  };
+  const paging = usePageState(JSON.stringify(applicationsFilter));
+  const applications = usePlacementApplications({ ...applicationsFilter, ...pageOf(paging) });
 
   const driveById = useMemo(
     () => new Map((drives.data?.items ?? []).map((drive) => [drive.id, drive])),
@@ -113,6 +116,7 @@ export function ApplicationsTab({
           })}
         </ul>
       )}
+      <Pager state={paging} data={applications.data} loading={applications.isPlaceholderData} />
     </section>
   );
 }

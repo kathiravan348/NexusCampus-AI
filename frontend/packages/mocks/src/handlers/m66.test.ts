@@ -185,7 +185,7 @@ describe("M66 read handlers", () => {
       rows(mockDb.trips).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
     );
     expect(await load("/trip-consents", ConsentPage)).toEqual(
-      rows(mockDb.tripConsents).sort((a, b) => a.at.localeCompare(b.at)),
+      rows(mockDb.tripConsents).sort((a, b) => b.at.localeCompare(a.at)),
     );
     expect(await load("/trip-payments", PaymentPage)).toEqual(rows(mockDb.tripPayments));
     expect(await load("/trip-ai-drafts", DraftPage)).toEqual(

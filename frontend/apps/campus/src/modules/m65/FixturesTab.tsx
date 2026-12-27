@@ -16,6 +16,7 @@ import {
 import { useHouses, useSportFixtures, useSportTeams } from "@nexus/services";
 import { Badge, Button, EmptyState, Input, Select } from "@nexus/ui-core";
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
@@ -79,12 +80,14 @@ function FixturesContent({ canManage }: { readonly canManage: boolean }) {
   const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const teams = useSportTeams(canManage ? {} : { active: true });
-  const fixtures = useSportFixtures({
+  const fixturesFilter = {
     ...(teamId ? { teamId } : {}),
     ...(status ? { status } : {}),
     ...(from ? { from } : {}),
     ...(to ? { to } : {}),
-  });
+  };
+  const paging = usePageState(JSON.stringify(fixturesFilter));
+  const fixtures = useSportFixtures({ ...fixturesFilter, ...pageOf(paging) });
 
   const teamById = useMemo(
     () => new Map((teams.data?.items ?? []).map((team) => [team.id, team.name])),
@@ -192,6 +195,7 @@ function FixturesContent({ canManage }: { readonly canManage: boolean }) {
           })}
         </ul>
       )}
+      <Pager state={paging} data={fixtures.data} loading={fixtures.isPlaceholderData} />
     </section>
   );
 }

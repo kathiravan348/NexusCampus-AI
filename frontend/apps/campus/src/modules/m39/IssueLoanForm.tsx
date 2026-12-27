@@ -32,7 +32,7 @@ export function IssueLoanForm() {
   const prefix = useId();
   const { timeZone } = useRuntime();
   const copies = useLibraryCopies();
-  const { ofCopy } = useTitles();
+  const { title } = useTitles([]);
   const issue = useIssueLoan();
   const [copyId, setCopyId] = useState("");
   const [learner, setLearner] = useState<Learner | null>(null);
@@ -94,7 +94,7 @@ export function IssueLoanForm() {
         placeholder={t("m39.issue.copyPlaceholder")}
         options={available.map((copy) => ({
           value: copy.id,
-          label: t("m39.issue.copyOption", { title: ofCopy(copy.id), barcode: copy.barcode }),
+          label: t("m39.issue.copyOption", { title: title(copy.recordId), barcode: copy.barcode }),
         }))}
       />
       <LearnerField

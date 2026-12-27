@@ -17,7 +17,7 @@ import {
 import { ApiFailure, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
-import { found, get, list } from "./route";
+import { found, get, list, sorted, newest, namedIn } from "./route";
 
 const READ = { module: "M67", permission: "m67.placement.read" } as const;
 const canManage = (viewer: Viewer) => viewer.permissions.has("m67.placement.manage");
@@ -111,7 +111,14 @@ export const m67Handlers = [
           (manage || own.has(row.learnerId)),
       )
       .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
-    return list(ctx, rows, pageSchema(PlacementApplicationSchema));
+    return list(
+      ctx,
+      sorted(
+        rows.filter(namedIn(ctx.url)),
+        newest((row) => row.updatedAt),
+      ),
+      pageSchema(PlacementApplicationSchema),
+    );
   }),
   get("/placement-offers", READ, (ctx) => {
     const { viewer } = ctx;

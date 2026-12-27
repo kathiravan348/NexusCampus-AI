@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
+from nexus.core.search import WantedIds
 from nexus.modules.m47.service import not_found, read_page
 from nexus.modules.m56 import service
 from nexus.modules.m56.models import AccessTap, CampusCard, SpendingLimit, TopUp, Wallet, WalletEntry
@@ -21,11 +22,13 @@ Holder = Annotated[str | None, Query(alias="holderKind")]
 
 @router.get("/campus-cards")
 async def campus_cards(
-    auth: Read, page: Paging, holder_kind: Holder = None, status: str | None = None
+    auth: Read, page: Paging, ids: WantedIds, holder_kind: Holder = None, status: str | None = None
 ) -> Page[CampusCardOut]:
     holder_kind = service.filter_value(holder_kind, "holderKind", ("learner", "staff"))
     status = service.filter_value(status, "status", ("active", "lost", "blocked", "expired"))
-    stmt = service.visible(auth, CampusCard).order_by(CampusCard.id)
+    stmt = service.visible(auth, CampusCard).order_by(CampusCard.issued_on.desc(), CampusCard.id)
+    if ids is not None:
+        stmt = stmt.where(CampusCard.id.in_(ids))
     if holder_kind is not None:
         stmt = stmt.where(CampusCard.holder_kind == holder_kind)
     if status is not None:
@@ -34,14 +37,29 @@ async def campus_cards(
 
 
 @router.get("/wallets")
-async def wallets(auth: Read, page: Paging, holder_kind: Holder = None, status: str | None = None) -> Page[WalletOut]:
+async def wallets(
+    auth: Read,
+    page: Paging,
+    holder_kind: Holder = None,
+    status: str | None = None,
+    without_card: Annotated[str | None, Query(alias="withoutCard")] = None,
+) -> Page[WalletOut]:
+    """`withoutCard=true`: only wallets whose holder has no card in use."""
     holder_kind = service.filter_value(holder_kind, "holderKind", ("learner", "staff"))
     status = service.filter_value(status, "status", ("active", "frozen", "closed"))
-    stmt = service.visible(auth, Wallet).order_by(Wallet.id)
+    without_card = service.filter_value(without_card, "withoutCard", ("true", "false"))
+    stmt = service.visible(auth, Wallet).order_by(Wallet.updated_at.desc(), Wallet.id)
     if holder_kind is not None:
         stmt = stmt.where(Wallet.holder_kind == holder_kind)
     if status is not None:
         stmt = stmt.where(Wallet.status == status)
+    if without_card == "true":
+        in_use = select(CampusCard.id).where(
+            CampusCard.holder_kind == Wallet.holder_kind,
+            CampusCard.holder_ref_id == Wallet.holder_ref_id,
+            CampusCard.status == "active",
+        )
+        stmt = stmt.where(~in_use.exists())
     db = auth.ctx.db
     total = (await db.execute(select(func.count()).select_from(stmt.order_by(None).subquery()))).scalar_one()
     rows = await db.scalars(stmt.limit(page.page_size).offset(page.offset))

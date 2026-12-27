@@ -15,6 +15,7 @@ import {
 import { useShopOrders } from "@nexus/services";
 import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
@@ -55,7 +56,9 @@ export function OrdersTab() {
   const [status, setStatus] = useState<ShopOrderStatus | "">("");
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const orders = useShopOrders(status === "" ? {} : { status });
+  const ordersFilter = status === "" ? {} : { status };
+  const paging = usePageState(JSON.stringify(ordersFilter));
+  const orders = useShopOrders({ ...ordersFilter, ...pageOf(paging) });
 
   const options = [
     { value: "", label: t("m55.filter.allStatuses") },
@@ -112,6 +115,7 @@ export function OrdersTab() {
           })}
         </ul>
       )}
+      <Pager state={paging} data={orders.data} loading={orders.isPlaceholderData} />
     </section>
   );
 }

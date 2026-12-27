@@ -4,6 +4,7 @@ import {
   type MealService,
   type MenuItem,
 } from "@nexus/contracts";
+import { Pager, onPage, usePageState } from "../../app/Pager";
 import {
   formatDate,
   formatMoney,
@@ -89,6 +90,7 @@ export function MenusTab({ canManage }: { readonly canManage: boolean }) {
   const [notice, setNotice] = useState<MessageKey | null>(null);
   const menus = useDailyMenus(service === "" ? {} : { service });
   const menuItems = useMenuItems();
+  const paging = usePageState(service);
 
   const activeItems = useMemo(
     () => (menuItems.data?.items ?? []).filter((item) => item.active),
@@ -161,7 +163,7 @@ export function MenusTab({ canManage }: { readonly canManage: boolean }) {
         <EmptyState title={t("common.empty")} />
       ) : (
         <div className="space-y-4">
-          {grouped.map(([date, dayMenus]) => (
+          {onPage(grouped, paging).map(([date, dayMenus]) => (
             <section key={date} className="space-y-2">
               <h3 className="text-body font-semibold text-text-primary">
                 {formatDate(date, { locale: safeLocale, timeZone })}
@@ -182,6 +184,7 @@ export function MenusTab({ canManage }: { readonly canManage: boolean }) {
               </ul>
             </section>
           ))}
+          <Pager state={paging} data={{ total: grouped.length }} loading={false} />
         </div>
       )}
     </section>

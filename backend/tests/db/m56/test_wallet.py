@@ -74,6 +74,14 @@ def test_reads(client: TestClient, kc: FakeKeycloak, wallet_db: Engine) -> None:
         assert client.get(API + path + "?status=active").json()["total"] == 2
         assert client.get(API + path + "?holderKind=unknown").status_code == 422
         assert client.get(API + path + "?status=unknown").status_code == 422
+    bare = API + "wallets?withoutCard=true"
+    assert client.get(bare).json()["total"] == 0  # both holders have a card in use
+    with wallet_db.begin() as conn:
+        conn.execute(text("UPDATE campus_cards SET status = 'lost' WHERE id = 'm56-ten-nb-staff'"))
+    assert [row["id"] for row in client.get(bare).json()["items"]] == ["m56-ten-nb-staff"]
+    assert client.get(API + "wallets?withoutCard=maybe").status_code == 422
+    named = client.get(API + "campus-cards?ids=m56-ten-nb-staff,m56-ten-rv-staff").json()["items"]
+    assert [row["id"] for row in named] == ["m56-ten-nb-staff"]  # never another institution's
     wallet = API + "wallets/m56-ten-nb-learner"
     assert client.get(wallet).json()["balance"] == 0
     for path in ("entries", "top-ups"):

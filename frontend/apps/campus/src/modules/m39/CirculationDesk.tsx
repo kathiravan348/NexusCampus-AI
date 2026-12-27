@@ -1,4 +1,5 @@
 import { formatMoney, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import { Pager, onPage, usePageState } from "../../app/Pager";
 import { useLibraryFines, useLoans, useRenewLoan, useReturnLoan } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
@@ -19,14 +20,23 @@ export function CirculationDesk() {
   const { locale } = useRuntime();
   const safe = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const day = useCalendarDate();
-  const { ofCopy } = useTitles();
-  const loans = useLoans();
-  const fines = useLibraryFines();
+  const loans = useLoans(null, true);
+  const fines = useLibraryFines(null, true);
+  const loanPaging = usePageState();
+  const finePaging = usePageState();
+  const current = (loans.data?.items ?? [])
+    .filter((row) => row.status === "active" || row.status === "overdue")
+    .sort(
+      (a, b) =>
+        Number(b.status === "overdue") - Number(a.status === "overdue") ||
+        a.dueOn.localeCompare(b.dueOn),
+    );
+  const open = (fines.data?.items ?? []).filter((row) => row.status === "open");
+  const loansShown = onPage(current, loanPaging);
+  const finesShown = onPage(open, finePaging);
+  const { ofCopy } = useTitles(loansShown.map((row) => row.copyId));
   const { name } = useBorrowerName([
-    ...(loans.data?.items ?? [])
-      .filter((row) => row.status !== "returned")
-      .map((row) => row.borrowerProfileId),
-    ...(fines.data?.items ?? []).map((row) => row.borrowerProfileId),
+    ...[...loansShown, ...finesShown].map((row) => row.borrowerProfileId),
   ]);
   const giveBack = useReturnLoan();
   const renew = useRenewLoan();
@@ -41,14 +51,6 @@ export function CirculationDesk() {
       />
     );
   if (!loans.data || !fines.data) return <LoadState />;
-  const current = loans.data.items
-    .filter((row) => row.status === "active" || row.status === "overdue")
-    .sort(
-      (a, b) =>
-        Number(b.status === "overdue") - Number(a.status === "overdue") ||
-        a.dueOn.localeCompare(b.dueOn),
-    );
-  const open = fines.data.items.filter((row) => row.status === "open");
   const totals = new Map<string, number>();
   for (const row of open) totals.set(row.currency, (totals.get(row.currency) ?? 0) + row.amount);
   const borrowers = [...new Set([...current, ...open].map((row) => row.borrowerProfileId))];
@@ -63,7 +65,7 @@ export function CirculationDesk() {
           <EmptyState title={t("m39.desk.noLoans")} />
         ) : (
           <ul className="space-y-2">
-            {current.map((row) => (
+            {loansShown.map((row) => (
               <li key={row.id} className={card}>
                 <p className="break-words font-semibold">{ofCopy(row.copyId)}</p>
                 <p>{who(row.borrowerProfileId)}</p>
@@ -92,6 +94,7 @@ export function CirculationDesk() {
             ))}
           </ul>
         )}
+        <Pager state={loanPaging} data={{ total: current.length }} loading={false} />
       </section>
       <section className="space-y-2">
         <h2 className="text-section-title font-semibold">{t("m39.desk.fines")}</h2>
@@ -105,7 +108,7 @@ export function CirculationDesk() {
               </p>
             ))}
             <ul className="space-y-2">
-              {open.map((row) => (
+              {finesShown.map((row) => (
                 <li key={row.id} className={card}>
                   <p className="font-semibold">{formatMoney(row.amount, row.currency, safe)}</p>
                   <p>{who(row.borrowerProfileId)}</p>
@@ -115,6 +118,7 @@ export function CirculationDesk() {
                 </li>
               ))}
             </ul>
+            <Pager state={finePaging} data={{ total: open.length }} loading={false} />
           </>
         )}
       </section>

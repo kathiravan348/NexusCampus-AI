@@ -81,9 +81,21 @@ describe("M51 read handlers", () => {
       ],
     ];
 
+    const byId = (rows: readonly { readonly id?: string }[]) =>
+      [...rows].sort((a, b) => (a.id ?? "").localeCompare(b.id ?? ""));
     for (const [route, schema, expected] of cases) {
-      expect((await parse(await get(route), schema)).items).toEqual(expected);
+      const { items } = await parse(await get(route), schema);
+      expect(byId(items as { id?: string }[])).toEqual(byId(expected as { id?: string }[]));
     }
+
+    const requests = (await parse(await get("/cover-requests"), RequestPage)).items;
+    const dates = requests.map((row) => row.date);
+    expect(dates).toEqual([...dates].sort().reverse());
+    const ofDay = new Set(requests.filter((row) => row.date === dates[0]).map((row) => row.id));
+    const assigned = await parse(await get(`/cover-assignments?date=${dates[0]}`), AssignmentPage);
+    expect(assigned.items).toEqual(
+      ofNb(mockDb.coverAssignments).filter((row) => ofDay.has(row.coverRequestId)),
+    );
 
     const detail = await parse(
       await get(`/cover-requests/${COVER_IDS[nb].reqCovered}`),

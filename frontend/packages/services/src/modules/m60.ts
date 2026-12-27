@@ -14,6 +14,7 @@ import {
   type VisitorPassCreateInput,
   type VisitorPassStatus,
 } from "@nexus/contracts";
+import { keepWhilePaging, type PageAsked } from "../pages";
 import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
 import type { Parser } from "../client";
 import { queryKeys, type KeyScope } from "../keys";
@@ -52,11 +53,16 @@ export interface GateRestrictionFilters {
   readonly active?: boolean;
 }
 
-export function useVisitorPasses(filters: VisitorPassFilters = {}, enabled = true) {
+export function useVisitorPasses(
+  filters: VisitorPassFilters & Partial<PageAsked> = {},
+  enabled = true,
+) {
   return useScopedQuery(
     (s) => queryKeys.m60.visitorPasses(s, filters),
     (c, signal) => c.get("/visitor-passes", VisitorPassPage, { ...all, ...filters }, { signal }),
     enabled,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
@@ -69,10 +75,13 @@ export function useVisitorPass(passId: string | null) {
   );
 }
 
-export function useGateLog(filters: GateLogFilters = {}) {
+export function useGateLog(filters: GateLogFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m60.gateLog(s, filters),
     (c, signal) => c.get("/gate-log", GateLogPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
@@ -100,7 +109,7 @@ export function useGateRegister() {
         if (rows.has(item.id)) throw new Error("Register changed");
         rows.set(item.id, item);
       }
-      if (rows.size === total) return Array.from(rows.values());
+      if (rows.size === total) return Array.from(rows.values()).reverse(); // The printed register runs from morning to evening.
       if (rows.size > total) throw new Error("Register changed");
     }
   };
@@ -115,11 +124,14 @@ export function useGateLogEntry(entryId: string | null) {
   );
 }
 
-export function useGateRestrictions(filters: GateRestrictionFilters = {}) {
+export function useGateRestrictions(filters: GateRestrictionFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m60.gateRestrictions(s, filters),
     (c, signal) =>
       c.get("/gate-restrictions", GateRestrictionPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 

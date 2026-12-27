@@ -11,9 +11,11 @@ import {
   usePlacementApplications,
   usePlacementDrives,
   useResumeReviews,
+  usePlacementApplicationsByIds,
 } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
@@ -51,10 +53,12 @@ export function AiAdviceTab({
   const t = useText();
   const online = useOnline();
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const reviews = useResumeReviews();
-  const matches = useJobMatches();
+  const paging = usePageState();
+  const reviews = useResumeReviews(pageOf(paging));
+  const matchesPaging = usePageState();
+  const matches = useJobMatches(pageOf(matchesPaging));
   const drives = usePlacementDrives();
-  const applications = usePlacementApplications();
+  const applications = usePlacementApplications({ page: 1, pageSize: 100 });
   const staffName = useStaffName();
 
   const driveTitles = useMemo(
@@ -62,9 +66,8 @@ export function AiAdviceTab({
     [drives.data],
   );
 
-  const applicationDriveIds = useMemo(
-    () => new Map((applications.data?.items ?? []).map((app) => [app.id, app.driveId])),
-    [applications.data],
+  const reviewed = usePlacementApplicationsByIds(
+    (reviews.data?.items ?? []).map((row) => row.applicationId),
   );
 
   return (
@@ -97,7 +100,7 @@ export function AiAdviceTab({
             {reviews.data.items.map((review) => {
               const driveId =
                 review.applicationId !== null
-                  ? applicationDriveIds.get(review.applicationId)
+                  ? reviewed.get(review.applicationId)?.driveId
                   : undefined;
               const linkedTitle =
                 review.applicationId === null
@@ -108,6 +111,7 @@ export function AiAdviceTab({
             })}
           </ul>
         )}
+        <Pager state={paging} data={reviews.data} loading={reviews.isPlaceholderData} />
       </section>
 
       <section className="space-y-3">
@@ -138,6 +142,7 @@ export function AiAdviceTab({
             ))}
           </ul>
         )}
+        <Pager state={matchesPaging} data={matches.data} loading={matches.isPlaceholderData} />
       </section>
     </div>
   );

@@ -75,12 +75,20 @@ export const m08Handlers = [
       throw error;
     }
   }),
-  get("/forms", M, (ctx) =>
-    list(
-      ctx,
-      ofTenant(mockDb.formDefinitions, ctx.viewer.tenantId),
-      pageSchema(FormDefinitionSchema),
-    ),
+  get(
+    "/forms",
+    { module: "M08", permission: ["m08.config.read", "m12.admissions.manage"] },
+    (ctx) =>
+      list(
+        ctx,
+        ofTenant(mockDb.formDefinitions, ctx.viewer.tenantId).filter(
+          (form) =>
+            ctx.viewer.permissions.has("m08.config.read") ||
+            form.entity === "enquiry" ||
+            form.entity === "application",
+        ),
+        pageSchema(FormDefinitionSchema),
+      ),
   ),
   get("/workflows", M, (ctx) =>
     list(

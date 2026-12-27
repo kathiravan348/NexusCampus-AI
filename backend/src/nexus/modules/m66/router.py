@@ -132,7 +132,7 @@ async def consents(
     trip_id = filter_value(trip_id, "tripId")
     learner_id = filter_value(learner_id, "learnerId")
     await trip_filter(auth, trip_id)
-    stmt = select(TripConsent).order_by(TripConsent.at, TripConsent.id)
+    stmt = select(TripConsent).order_by(TripConsent.at.desc(), TripConsent.id)
     if trip_id is not None:
         stmt = stmt.where(TripConsent.trip_id == trip_id)
     if learner_id is not None:
@@ -155,7 +155,7 @@ async def consents(
 @router.get("/trip-payments")
 async def payments(auth: Read, page: Paging, trip_id: TripId = None) -> Page[TripPaymentOut]:
     trip_id = await trip_filter(auth, trip_id)
-    stmt = select(TripPayment).order_by(TripPayment.at, TripPayment.id)
+    stmt = select(TripPayment).order_by(TripPayment.at.desc(), TripPayment.id)
     if trip_id is not None:
         stmt = stmt.where(TripPayment.trip_id == trip_id)
     stmt = stmt.where(
@@ -170,7 +170,7 @@ async def payments(auth: Read, page: Paging, trip_id: TripId = None) -> Page[Tri
 @router.get("/trip-refunds")
 async def trip_refunds(auth: Read, page: Paging, trip_id: TripId = None) -> Page[TripRefundOut]:
     trip_id = await trip_filter(auth, trip_id)
-    stmt = select(TripRefund).order_by(TripRefund.at, TripRefund.id)
+    stmt = select(TripRefund).order_by(TripRefund.at.desc(), TripRefund.id)
     if trip_id is not None:
         stmt = stmt.where(TripRefund.trip_id == trip_id)
     stmt = stmt.where(

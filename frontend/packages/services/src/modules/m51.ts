@@ -41,11 +41,20 @@ export function useCoverRequest(coverRequestId: string | null) {
   );
 }
 
-export function useCoverAssignments(coverRequestId: string | null = null) {
-  const query = coverRequestId === null ? all : { ...all, coverRequestId };
+export function useCoverAssignments(
+  coverRequestId: string | null = null,
+  date: string | null = null,
+  enabled = true,
+) {
+  const query = {
+    ...all,
+    ...(coverRequestId === null ? {} : { coverRequestId }),
+    ...(date === null ? {} : { date }),
+  };
   return useScopedQuery(
-    (s) => queryKeys.m51.coverAssignments(s, coverRequestId),
+    (s) => queryKeys.m51.coverAssignments(s, coverRequestId, date),
     (c, signal) => c.get("/cover-assignments", CoverAssignmentPage, query, { signal }),
+    enabled,
   );
 }
 
@@ -77,7 +86,7 @@ const noBody = () => undefined;
 
 const coverWritePrefixes = (s: KeyScope): readonly QueryKey[] => [
   queryKeys.m51.coverRequests(s, null).slice(0, -2),
-  queryKeys.m51.coverAssignments(s, null).slice(0, -1),
+  queryKeys.m51.coverAssignments(s, null, null).slice(0, -2),
   queryKeys.m51.coverProposals(s, null).slice(0, -1),
   queryKeys.m51.coverLoads(s, null).slice(0, -1),
 ];

@@ -14,7 +14,7 @@ import {
 import { ApiFailure, ofTenant, tenantDate } from "../context";
 import { mockDb } from "../db";
 import { healthPlaces, learnersWithin } from "./m61Places";
-import { found, get, list, ok, param, type RouteContext } from "./route";
+import { found, get, list, ok, param, type RouteContext, sorted, newest } from "./route";
 import { appendAudit } from "./write";
 
 /**
@@ -153,14 +153,38 @@ export const m61Handlers = [
         (learnerId === null || row.learnerId === learnerId) &&
         (severity === null || row.severity === severity),
     );
-    return audited(ctx, "allergy", null, list(ctx, rows, pageSchema(AllergySchema)));
+    return audited(
+      ctx,
+      "allergy",
+      null,
+      list(
+        ctx,
+        sorted(
+          rows,
+          newest((row) => row.createdAt),
+        ),
+        pageSchema(AllergySchema),
+      ),
+    );
   }),
   get("/immunisations", HEALTH, (ctx) => {
     const { reach, learnerId } = learnersOf(ctx, HEALTH.permission);
     const rows = ofTenant(mockDb.immunisations, ctx.viewer.tenantId).filter(
       (row) => reach.has(row.learnerId) && (learnerId === null || row.learnerId === learnerId),
     );
-    return audited(ctx, "immunisation", null, list(ctx, rows, pageSchema(ImmunisationSchema)));
+    return audited(
+      ctx,
+      "immunisation",
+      null,
+      list(
+        ctx,
+        sorted(
+          rows,
+          newest((row) => row.givenOn),
+        ),
+        pageSchema(ImmunisationSchema),
+      ),
+    );
   }),
   get("/health-incidents", HEALTH, (ctx) => {
     const tenantId = ctx.viewer.tenantId;
@@ -201,7 +225,14 @@ export const m61Handlers = [
       ctx,
       "medicationOrder",
       null,
-      list(ctx, rows, pageSchema(MedicationOrderSchema)),
+      list(
+        ctx,
+        sorted(
+          rows,
+          newest((row) => row.startsOn),
+        ),
+        pageSchema(MedicationOrderSchema),
+      ),
     );
   }),
   get("/medication-administrations", MEDICATION, (ctx) => {
@@ -212,7 +243,7 @@ export const m61Handlers = [
     const orderId = ownId(orders, tenantId, ctx.url, "orderId");
     const rows = ofTenant(mockDb.medicationAdministrations, tenantId)
       .filter((row) => orderIds.has(row.orderId) && (orderId === null || row.orderId === orderId))
-      .sort((a, b) => Date.parse(a.givenAt) - Date.parse(b.givenAt));
+      .sort((a, b) => Date.parse(b.givenAt) - Date.parse(a.givenAt));
     return audited(
       ctx,
       "medicationAdministration",

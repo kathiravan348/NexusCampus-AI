@@ -17,7 +17,7 @@ import {
 import { ApiFailure, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
-import { found, get, list, ok } from "./route";
+import { found, get, list, ok, sorted, newest } from "./route";
 
 const READ = { module: "M54", permission: "m54.menu.read" } as const;
 const MANAGE = { module: "M54", permission: "m54.menu.manage" } as const;
@@ -74,7 +74,7 @@ export const m54Handlers = [
         (row) =>
           (service === null || row.service === service) && (from === null || row.date >= from),
       )
-      .sort((a, b) => a.date.localeCompare(b.date));
+      .sort((a, b) => b.date.localeCompare(a.date));
     return list(ctx, rows, pageSchema(DailyMenuSchema));
   }),
   get("/daily-menus/:id", READ, (ctx) => {
@@ -86,7 +86,14 @@ export const m54Handlers = [
     const rows = inLearnerScope(mockDb.mealPlans, ctx.viewer).filter(
       (row) => status === null || row.status === status,
     );
-    return list(ctx, rows, pageSchema(MealPlanSchema));
+    return list(
+      ctx,
+      sorted(
+        rows,
+        newest((row) => row.startsOn),
+      ),
+      pageSchema(MealPlanSchema),
+    );
   }),
   get("/pre-orders", READ, (ctx) => {
     const status = filterValue(ctx.url, "status", PreOrderStatusSchema);

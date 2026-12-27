@@ -14,6 +14,7 @@ import {
 import { useClinicVisits, useCloseClinicVisit, useOpenClinicVisit } from "@nexus/services";
 import { Badge, EmptyState, Select, Switch } from "@nexus/ui-core";
 import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -39,10 +40,12 @@ export function VisitsTab() {
   const [notice, setNotice] = useState<MessageKey | null>(null);
   const openVisit = useOpenClinicVisit();
   const closeVisit = useCloseClinicVisit();
-  const visits = useClinicVisits({
+  const visitsFilter = {
     ...(openOnly ? { open: true } : {}),
     ...(patientKind === "" ? {} : { patientKind }),
-  });
+  };
+  const paging = usePageState(JSON.stringify(visitsFilter));
+  const visits = useClinicVisits({ ...visitsFilter, ...pageOf(paging) });
 
   const kindOptions = [
     { value: "", label: t("m61.filter.allPatients") },
@@ -93,6 +96,7 @@ export function VisitsTab() {
           ))}
         </ul>
       )}
+      <Pager state={paging} data={visits.data} loading={visits.isPlaceholderData} />
     </section>
   );
 }

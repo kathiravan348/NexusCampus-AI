@@ -3,6 +3,7 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import { useImmunisations } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { HealthFileOpen } from "./HealthFileOpen";
@@ -14,7 +15,8 @@ import { card } from "./VisitsTab";
 export function ImmunisationsTab() {
   const t = useText();
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const immunisations = useImmunisations();
+  const paging = usePageState();
+  const immunisations = useImmunisations(pageOf(paging));
 
   return (
     <section className="space-y-3">
@@ -40,6 +42,7 @@ export function ImmunisationsTab() {
           ))}
         </ul>
       )}
+      <Pager state={paging} data={immunisations.data} loading={immunisations.isPlaceholderData} />
     </section>
   );
 }

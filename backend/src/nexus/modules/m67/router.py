@@ -7,6 +7,7 @@ from sqlalchemy import or_, select
 
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
+from nexus.core.search import WantedIds
 from nexus.modules.m13.models import Learner
 from nexus.modules.m47.service import read_page
 from nexus.modules.m53.service import filter_value
@@ -65,6 +66,7 @@ async def placement_drives(
 async def placement_applications(
     auth: Read,
     page: Paging,
+    ids: WantedIds,
     status: str | None = None,
     drive_id: Annotated[str | None, Query(alias="driveId")] = None,
 ) -> Page[ApplicationOut]:
@@ -75,6 +77,8 @@ async def placement_applications(
     if drive_id is not None:
         await service.row_of(auth, Drive, drive_id)
     stmt = select(Application).order_by(Application.updated_at.desc(), Application.id)
+    if ids is not None:
+        stmt = stmt.where(Application.id.in_(ids))
     if status is not None:
         stmt = stmt.where(Application.status == status)
     if drive_id is not None:

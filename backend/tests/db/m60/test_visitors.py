@@ -126,7 +126,10 @@ def test_reads_filters_order_and_decryption(client: TestClient, kc: FakeKeycloak
     res = client.get(f"{API}visitor-passes")
     assert res.status_code == 200, res.text
     pass_ids = [item["id"] for item in res.json()["items"]]
-    assert pass_ids == [rows_a["pass_denied"], rows_a["pass_pre"]]
+    assert pass_ids == [rows_a["pass_pre"], rows_a["pass_denied"]]  # newest first
+    named = client.get(f"{API}visitor-passes", params={"ids": f"{rows_a['pass_pre']},{rows_b['pass_pre']}"})
+    assert [i["id"] for i in named.json()["items"]] == [rows_a["pass_pre"]]  # never another institution's
+    assert client.get(f"{API}visitor-passes", params={"ids": "a,,b"}).status_code == 400
     assert rows_b["pass_pre"] not in pass_ids
 
     denied = client.get(f"{API}visitor-passes/{rows_a['pass_denied']}")
@@ -158,10 +161,10 @@ def test_reads_filters_order_and_decryption(client: TestClient, kc: FakeKeycloak
     assert reversed_window.status_code == 422
     assert reversed_window.json()["error"]["details"][0]["path"] == "to"
 
-    # Gate log (ordered oldest first)
+    # Gate log (newest first)
     gate_res = client.get(f"{API}gate-log")
     assert gate_res.status_code == 200, gate_res.text
-    assert [i["id"] for i in gate_res.json()["items"]] == [rows_a["gate_first"], rows_a["gate_second"]]
+    assert [i["id"] for i in gate_res.json()["items"]] == [rows_a["gate_second"], rows_a["gate_first"]]
 
     gate_filter = client.get(f"{API}gate-log", params={"gateId": rows_a["gate_name"], "subjectKind": "visitor"})
     assert [i["id"] for i in gate_filter.json()["items"]] == [rows_a["gate_first"]]
