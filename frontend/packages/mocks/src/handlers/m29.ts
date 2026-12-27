@@ -49,7 +49,7 @@ function filtered<T extends { tenantId: string }>(
 }
 
 function activeStaffProfile(viewer: Viewer) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = tenantDate(viewer.tenantId);
   const staff = ofTenant(db.roleProfiles, viewer.tenantId).find(
     (row) =>
       row.kind === "staff" &&

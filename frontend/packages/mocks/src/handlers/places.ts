@@ -1,4 +1,4 @@
-import { ofTenant, type Viewer } from "../context";
+import { ofTenant, type Viewer, tenantDate } from "../context";
 import { mockDb } from "../db";
 import { allowedAt } from "./m02Granting";
 
@@ -44,7 +44,7 @@ export function offeringsAt(viewer: Viewer, permission: string): ReadonlySet<str
 
 export function learnersAt(viewer: Viewer, permission: string): ReadonlySet<string> {
   const own = ownClasses(viewer, permission);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = tenantDate(viewer.tenantId);
   // A learner who left the class is no longer within a right given for that class.
   const members = new Set(
     ofTenant(mockDb.enrolments, viewer.tenantId)

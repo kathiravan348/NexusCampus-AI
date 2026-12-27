@@ -71,11 +71,13 @@ export interface Viewer {
   readonly permissions: ReadonlySet<string>;
 }
 
-/** Permission codes of a user: union of the roles assigned to them. */
+/** Permission codes of a user: union of the roles given to them that are in force today at the school (D352). */
 export function permissionsOf(userId: string): Set<string> {
   const out = new Set<string>();
   for (const a of mockDb.roleAssignments) {
     if (a.userId !== userId) continue;
+    const today = tenantDate(a.tenantId);
+    if (a.effectiveFrom > today || (a.effectiveTo !== null && a.effectiveTo < today)) continue;
     const role = mockDb.roles.find((r) => r.id === a.roleId && r.tenantId === a.tenantId);
     for (const code of role?.permissions ?? []) out.add(code);
   }

@@ -38,7 +38,6 @@ from nexus.modules.m20.service import (
     mark_page,
     roster_of,
     save_mark,
-    today,
 )
 from nexus.modules.m83.keys import cipher_of
 
@@ -71,7 +70,7 @@ async def rubrics(auth: Reader, page: Paging) -> Page[RubricOut]:
 @router.get("/assessments/{assessment_id}/roster")
 async def roster(assessment_id: str, auth: Reader, page: Paging) -> Page[RosterEntryOut]:
     assessment = await assessment_of(auth, assessment_id)
-    entries = await roster_of(auth, assessment.subject_offering_id, today())
+    entries = await roster_of(auth, assessment.subject_offering_id)
     return Page.of(entries[page.offset : page.offset + page.page_size], len(entries), page)
 
 

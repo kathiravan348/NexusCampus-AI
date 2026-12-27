@@ -1,4 +1,4 @@
-import { ofTenant, type Viewer } from "../context";
+import { ofTenant, type Viewer, tenantDate } from "../context";
 import { mockDb } from "../db";
 
 /**
@@ -6,7 +6,7 @@ import { mockDb } from "../db";
  * them for a guardian or learner who is not staff today, none for everybody else.
  */
 export function hiddenFrom({ tenantId, personId }: Viewer): ReadonlySet<string> {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = tenantDate(tenantId);
   const profiles = ofTenant(mockDb.roleProfiles, tenantId).filter(
     (row) => row.personId === personId,
   );

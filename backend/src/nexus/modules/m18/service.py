@@ -1,6 +1,5 @@
 """M18 fee operations in the caller's tenant transaction (order, errors and family scope as `m18.ts`)."""
 
-from datetime import UTC, datetime
 from typing import Any
 
 from pydantic import BaseModel, ValidationError
@@ -14,6 +13,7 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
+from nexus.core.school_day import day_at
 from nexus.core.vault import key_name
 from nexus.modules.m01.live import hidden_from
 from nexus.modules.m02.models import RoleProfile
@@ -45,7 +45,7 @@ def stored[Out: BaseModel](schema: type[Out], value: Any) -> Out:
 async def _staff_ids(auth: Authorized, *, active_today: bool) -> list[str]:
     query = select(RoleProfile.id).where(RoleProfile.person_id == auth.ctx.person_id, RoleProfile.kind == "staff")
     if active_today:
-        today = datetime.now(UTC).date()
+        today = day_at(RoleProfile.institution_id)
         query = query.where(
             RoleProfile.status == "active",
             RoleProfile.effective_from <= today,

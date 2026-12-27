@@ -14,7 +14,7 @@ reachable on a grant.
 
 from collections.abc import AsyncIterator, Callable
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime
 from typing import Any, Literal
 
 from fastapi import Request
@@ -25,6 +25,7 @@ from nexus.core import idempotency
 from nexus.core.entitlements import ensure_module_enabled
 from nexus.core.errors import ApiError
 from nexus.core.request_context import EXTENSION_HEADER, RequestContext, session_context
+from nexus.core.school_day import assignment_day
 from nexus.modules.m75.tokens import client_context, token_of
 from nexus.modules.m76.narrow import extension_places
 from nexus.modules.m83.grant_auth import credential_of, provider_context
@@ -391,19 +392,22 @@ class Grants:
         return False
 
 
-async def load_grants(db: AsyncSession, user_id: str, today: date | None = None) -> Grants:
-    """Permissions of the user's assignments in force on `today`, with their scopes (RLS: own tenant)."""
-    rows = (
-        await db.execute(
-            text(
-                "SELECT rp.permission_code, ra.scope_kind, ra.scope_target_id FROM role_assignments ra "
-                "JOIN role_permissions rp ON rp.role_id = ra.role_id AND rp.tenant_id = ra.tenant_id "
-                "WHERE ra.user_id = :u AND ra.effective_from <= :d "
-                "AND (ra.effective_to IS NULL OR ra.effective_to >= :d)"
-            ),
-            {"u": user_id, "d": today or date.today()},
-        )
-    ).all()
+_IN_FORCE = text(
+    "SELECT rp.permission_code, ra.scope_kind, ra.scope_target_id FROM role_assignments ra "  # noqa: S608
+    "JOIN role_permissions rp ON rp.role_id = ra.role_id AND rp.tenant_id = ra.tenant_id "
+    "CROSS JOIN LATERAL (SELECT COALESCE(CAST(:d AS date), "
+    f"{assignment_day('ra', 'COALESCE(CAST(:at AS timestamptz), now())')}) AS today) day "
+    "WHERE ra.user_id = :u AND ra.effective_from <= day.today "
+    "AND (ra.effective_to IS NULL OR ra.effective_to >= day.today)"
+)
+
+
+async def load_grants(
+    db: AsyncSession, user_id: str, today: date | None = None, *, at: datetime | None = None
+) -> Grants:
+    """Permissions of the user's assignments in force, with their scopes (RLS: own tenant): on `today`, else on the day
+    it is now (or `at`) where each assignment was given (D352)."""
+    rows = (await db.execute(_IN_FORCE, {"u": user_id, "d": today, "at": at})).all()
     collected: dict[str, list[Scope]] = {}
     for code, kind, target in rows:
         scopes = collected.setdefault(code, [])

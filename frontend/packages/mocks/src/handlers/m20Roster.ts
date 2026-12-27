@@ -1,11 +1,11 @@
 import type { SubjectOffering } from "@nexus/contracts";
-import { ofTenant } from "../context";
+import { ofTenant, tenantDate } from "../context";
 import { mockDb } from "../db";
 
 /** Learners placed in the offering's class today: roll numbers in natural order, one row each. */
 export function rosterFor(offering: SubjectOffering | undefined) {
   if (!offering) return [];
-  const today = new Date().toISOString().slice(0, 10);
+  const today = tenantDate(offering.tenantId);
   const learners = new Set(ofTenant(mockDb.learners, offering.tenantId).map((row) => row.id));
   const placements = ofTenant(mockDb.enrolments, offering.tenantId)
     .filter(

@@ -7,7 +7,7 @@ import {
   type RolloverRun,
   type RunListInput,
 } from "@nexus/contracts";
-import { ApiFailure, entitled, type Viewer } from "../context";
+import { ApiFailure, entitled, type Viewer, tenantDate } from "../context";
 import { mockDb as db } from "../db";
 import { allowedAt } from "./m02Granting";
 import { clash } from "./m18Setup";
@@ -71,7 +71,7 @@ function finder(run: RolloverRun): Record<RehearsalKey, () => Found> {
   const here = { institutionId: run.institutionId, academicYearId: run.fromAcademicYearId };
   const ofOldYear = (row: { institutionId: string; academicYearId: string | null }) =>
     row.institutionId === here.institutionId && row.academicYearId === here.academicYearId;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = tenantDate(run.tenantId);
   return {
     placement: () => {
       const skipped = decisions

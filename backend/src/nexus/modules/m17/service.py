@@ -1,7 +1,6 @@
 """M17 attendance operations in the caller's tenant transaction (order, errors and masking as `m17.ts`)."""
 
 import re
-from datetime import UTC, datetime
 from typing import Any
 
 from pydantic import BaseModel, ValidationError
@@ -15,6 +14,7 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
+from nexus.core.school_day import day_at
 from nexus.core.vault import key_name
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m02.service import family_of
@@ -177,7 +177,7 @@ async def mark_page(auth: Authorized, page: PageQuery, session_id: str, cipher: 
 
 
 async def active_staff(auth: Authorized) -> str:
-    today = datetime.now(UTC).date()
+    today = day_at(RoleProfile.institution_id)
     profile = await auth.ctx.db.scalar(
         select(RoleProfile.id)
         .where(

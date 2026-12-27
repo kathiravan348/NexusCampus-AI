@@ -28,6 +28,7 @@ import {
   ofTenant,
   readViewer,
   type Viewer,
+  tenantDate,
 } from "../context";
 import { mockDb } from "../db";
 import { auditHashInput } from "../fixtures/audit";
@@ -76,7 +77,7 @@ function managedId(ctx: RouteContext): string {
 /** What is ready for going live, as `m01/live.py`; another place than the viewer's answers 404. */
 function readinessOf(ctx: RouteContext): InstitutionReadiness {
   const id = managedId(ctx);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = tenantDate(ctx.viewer.tenantId);
   const here = (row: { institutionId: string }) => row.institutionId === id;
   const templates = ofTenant(mockDb.notificationTemplates, ctx.viewer.tenantId);
   const staff = mockDb.roleProfiles.some(

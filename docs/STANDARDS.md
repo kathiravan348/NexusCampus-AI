@@ -35,7 +35,7 @@
 - An empty installation must complete a year without demo data: `tests/db/first_year` walks it for every institution type. A new everyday module joins `ALWAYS_ON` in `provisioning/plans.py`, an optional one a plan there (D327).
 - A menu entry shows only screens the user can open, by permission or audience (D77). A module entry may list further permissions that open it (D202, D203).
 - Own-profile rules use the viewer's active profile on the institution's date (D103). Guardian rights need parental responsibility in effect that day (D93, D105).
-- Day rules use the institution's time zone, never UTC or the machine's date; tests freeze the clock (D103).
+- Day rules use the institution's time zone, never UTC or the machine's date; tests freeze the clock (D103). Rights and roles too: use `core/school_day.py` (D352).
 
 ## 4. Security, privacy and sealed data
 - Zero standing access: provider staff read institution data only through an approved, scoped, time-boxed, audited grant; break-glass needs two approvers and notice; self-hosted installs have no inbound path (D22).

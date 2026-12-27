@@ -3,7 +3,7 @@ import {
   AttendanceSessionSchema,
   type AttendanceSession,
 } from "@nexus/contracts";
-import { ApiFailure, ofTenant, type Viewer } from "../context";
+import { ApiFailure, ofTenant, type Viewer, tenantDate } from "../context";
 import { mockDb as db } from "../db";
 import { found } from "./route";
 import { appendAudit, writeRoute, readBody, json } from "./write";
@@ -16,7 +16,7 @@ export function access(
   denied: "forbidden" | "not_found" = "forbidden",
   permission: string = guard.permission,
 ) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = tenantDate(v.tenantId);
   const staff = ofTenant(db.roleProfiles, v.tenantId).find(
     (r) =>
       r.kind === "staff" &&

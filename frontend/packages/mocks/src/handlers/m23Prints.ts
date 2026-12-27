@@ -4,7 +4,7 @@ import {
   IdCardPrintInputSchema,
   IdCardPrintSchema,
 } from "@nexus/contracts";
-import { ApiFailure, ofTenant, type Viewer } from "../context";
+import { ApiFailure, ofTenant, type Viewer, tenantDate } from "../context";
 import { mockDb as db } from "../db";
 import { allowedAt } from "./m02Granting";
 import { familyLearnerIds } from "./m18";
@@ -14,7 +14,7 @@ import { found } from "./route";
 import { appendAudit, json, readBody, writeRoute } from "./write";
 
 const READ = "m23.documents.read";
-const today = () => new Date().toISOString().slice(0, 10);
+const today = (tenantId: string) => tenantDate(tenantId);
 
 function nameOf(personId: string) {
   const person = found(db.people.find((row) => row.id === personId));
@@ -43,7 +43,7 @@ function classLearners(viewer: Viewer, classGroupId: string) {
     (row) =>
       row.classGroupId === group.id &&
       row.status === "active" &&
-      row.effectiveFrom <= today() &&
+      row.effectiveFrom <= today(viewer.tenantId) &&
       db.learners.some((learner) => learner.id === row.learnerId && learner.leftOn === null),
   );
   const ids = [...new Set(here.map((row) => row.learnerId))];
@@ -54,7 +54,8 @@ function classLearners(viewer: Viewer, classGroupId: string) {
 function learnerCard(viewer: Viewer, id: string) {
   const learner = found(ofTenant(db.learners, viewer.tenantId).find((row) => row.id === id));
   const place = placeOf(viewer, learner.institutionId, learner.campusId, LEARNER_READ);
-  const later = (row: { effectiveFrom: string }) => Number(row.effectiveFrom > today());
+  const later = (row: { effectiveFrom: string }) =>
+    Number(row.effectiveFrom > today(viewer.tenantId));
   const [placement] = db.enrolments
     .filter((row) => row.learnerId === id && row.status === "active")
     .sort((a, b) => later(a) - later(b) || b.effectiveFrom.localeCompare(a.effectiveFrom));
@@ -140,7 +141,7 @@ export const m23PrintHandlers = [
       const cards = chosen.map((id) => (kind === "learner" ? learnerCard : staffCard)(viewer, id));
       const wrong = cards.some(
         (card) =>
-          (card.validUntil !== null && card.validUntil < today()) ||
+          (card.validUntil !== null && card.validUntil < today(viewer.tenantId)) ||
           (kind === "learner" && card.detail === null),
       );
       if (wrong) clash("ids", "Only learners with a class and staff who work here now");

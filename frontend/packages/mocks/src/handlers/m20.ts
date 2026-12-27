@@ -18,6 +18,7 @@ import {
   ofTenant,
   readViewer,
   type Viewer,
+  tenantDate,
 } from "../context";
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
@@ -140,7 +141,7 @@ export const m20Handlers = [
       const { tenantId } = viewer;
       if (!entitled(tenantId, "M20")) throw new ApiFailure("module_disabled");
       if (!viewer.permissions.has(ENTER)) throw new ApiFailure("forbidden");
-      const today = new Date().toISOString().slice(0, 10);
+      const today = tenantDate(tenantId);
       const staffProfile = ofTenant(mockDb.roleProfiles, tenantId).find(
         (row) =>
           row.kind === "staff" &&
