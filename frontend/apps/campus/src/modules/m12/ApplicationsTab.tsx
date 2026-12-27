@@ -4,7 +4,7 @@ import {
   ApiRequestError,
   useApplications,
   useEnquiries,
-  usePeople,
+  usePeopleByIds,
   usePrograms,
   useTenant,
 } from "@nexus/services";
@@ -33,7 +33,7 @@ export function ApplicationsTab() {
   const displayLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const applications = useApplications();
   const enquiries = useEnquiries();
-  const people = usePeople();
+  const people = usePeopleByIds((applications.data?.items ?? []).map((a) => a.applicantPersonId));
   const programs = usePrograms();
 
   if (applications.isError) {
@@ -61,7 +61,7 @@ export function ApplicationsTab() {
     <ul className="grid gap-3 sm:grid-cols-2">
       {applications.data.items.map((row) => {
         const lead = enquiries.data?.items.find((r) => r.id === row.enquiryId);
-        const applicant = people.data?.items.find((person) => person.id === row.applicantPersonId);
+        const applicant = people.byId.get(row.applicantPersonId ?? "");
         const program = programs.data?.items.find((item) => item.id === row.programId);
         const institution = tenant.data?.institutions.find((item) => item.id === row.institutionId);
         return (

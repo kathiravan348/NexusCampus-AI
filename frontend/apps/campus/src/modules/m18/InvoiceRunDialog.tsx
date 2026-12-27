@@ -7,7 +7,7 @@ import { formatDate, formatMoney, isPseudoLocale, SOURCE_LOCALE, useText } from 
 import {
   useClassGroups,
   useFeePlans,
-  useLearners,
+  useNamesOfLearners,
   usePostFeeInvoices,
   usePreviewFeeInvoices,
 } from "@nexus/services";
@@ -15,7 +15,7 @@ import { Badge, Button, Modal, Select, useToast } from "@nexus/ui-core";
 import { useState } from "react";
 import { ActionResult, useOnlineAction } from "../../app/OnlineAction";
 import { useRuntime } from "../../app/TenantRuntime";
-import { useLearnerNames } from "./InvoicesTab";
+import { LearnerField } from "../../app/PersonField";
 
 export interface InvoiceRunDialogProps {
   readonly onClose: () => void;
@@ -32,8 +32,6 @@ export function InvoiceRunDialog({ onClose }: InvoiceRunDialogProps) {
   const post = usePostFeeInvoices();
   const plans = useFeePlans().data?.items ?? [];
   const groups = useClassGroups().data?.items ?? [];
-  const learners = useLearners().data?.items ?? [];
-  const names = useLearnerNames(true);
   const [planId, setPlanId] = useState("");
   const [code, setCode] = useState("");
   const [single, setSingle] = useState(false);
@@ -50,12 +48,7 @@ export function InvoiceRunDialog({ onClose }: InvoiceRunDialogProps) {
       (plan.programId === null || row.programId === plan.programId) &&
       (plan.yearLevelId === null || row.yearLevelId === plan.yearLevelId),
   );
-  const options = single
-    ? learners
-        .filter((row) => row.institutionId === plan?.institutionId)
-        .map((row) => ({ value: row.id, label: names.get(row.id) ?? row.learnerNumber }))
-        .sort((a, b) => a.label.localeCompare(b.label))
-    : classes.map((row) => ({ value: row.id, label: row.name }));
+  const { names } = useNamesOfLearners((shown?.run.rows ?? []).map((row) => row.learnerId));
   const input = FeeInvoiceRunInputSchema.safeParse({
     feePlanId: planId,
     instalmentCode: code,
@@ -161,14 +154,25 @@ export function InvoiceRunDialog({ onClose }: InvoiceRunDialogProps) {
               })
             }
           />
-          <Select
-            label={t(single ? "m18.recordDialog.learner" : "m18.run.class")}
-            required
-            placeholder={t("common.selectOption")}
-            value={target}
-            options={options}
-            onChange={(event) => change(() => setTarget(event.target.value))}
-          />
+          {single ? (
+            <LearnerField
+              label={t("m18.recordDialog.learner")}
+              required
+              value={target}
+              disabled={!plan}
+              {...(plan ? { filter: { institutionId: plan.institutionId } } : {})}
+              onChange={(id) => change(() => setTarget(id))}
+            />
+          ) : (
+            <Select
+              label={t("m18.run.class")}
+              required
+              placeholder={t("common.selectOption")}
+              value={target}
+              options={classes.map((row) => ({ value: row.id, label: row.name }))}
+              onChange={(event) => change(() => setTarget(event.target.value))}
+            />
+          )}
         </div>
         {action.result && (!action.result.ok || !shown) && <ActionResult action={action} />}
         {shown && (

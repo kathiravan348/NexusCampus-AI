@@ -8,12 +8,7 @@ import {
   type MessSubscription,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import {
-  useAddMessSubscription,
-  useLearners,
-  usePeople,
-  useUpdateMessSubscription,
-} from "@nexus/services";
+import { useAddMessSubscription, useUpdateMessSubscription } from "@nexus/services";
 import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useMemo, useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
@@ -21,6 +16,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { dayIn } from "../m41/SessionSchedule";
 import { m53ErrorKey, serverFieldPaths, useM53Permission } from "./actionError";
+import { LearnerField, useStartLearner } from "../../app/PersonField";
 
 type FieldName = "learnerId" | "blockId" | "services" | "fromDate" | "toDate";
 type FieldErrors = Partial<Record<FieldName, MessageKey>>;
@@ -40,8 +36,6 @@ function MessForm({
   const online = useOnline();
   const { timeZone } = useRuntime();
   const today = dayIn(timeZone, new Date());
-  const learners = useLearners();
-  const people = usePeople();
   const addSub = useAddMessSubscription();
   const updateSub = useUpdateMessSubscription();
   const pending = addSub.isPending || updateSub.isPending;
@@ -53,16 +47,6 @@ function MessForm({
         .sort((a, b) => a.name.localeCompare(b.name)),
     [blocks, subscription?.blockId],
   );
-  const learnerOptions = useMemo(() => {
-    const byPerson = new Map(
-      (people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]),
-    );
-    return (learners.data?.items ?? []).map((l) => ({
-      value: l.id,
-      label: byPerson.get(l.personId) ?? t("m61.patient.learner"),
-    }));
-  }, [learners.data, people.data, t]);
-
   const [learnerId, setLearnerId] = useState(subscription?.learnerId ?? "");
   const [blockId, setBlockId] = useState(subscription?.blockId ?? "");
   const [services, setServices] = useState<readonly MealService[]>(
@@ -74,7 +58,7 @@ function MessForm({
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
-  const effectiveLearnerId = learnerId || learnerOptions[0]?.value || "";
+  const effectiveLearnerId = useStartLearner(learnerId);
   const effectiveBlockId = blockId || activeBlocks[0]?.id || "";
 
   function toggleService(value: MealService) {
@@ -152,13 +136,12 @@ function MessForm({
 
   return (
     <form noValidate onSubmit={(event) => void handleSubmit(event)} className="space-y-3">
-      <Select
+      <LearnerField
         label={t("m53.mess.form.learner")}
-        options={learnerOptions}
         value={effectiveLearnerId}
         required
         className="min-h-11"
-        onChange={(e) => setLearnerId(e.target.value)}
+        onChange={(id) => setLearnerId(id)}
         {...(fieldErrors.learnerId ? { error: t(fieldErrors.learnerId) } : {})}
       />
       <Select

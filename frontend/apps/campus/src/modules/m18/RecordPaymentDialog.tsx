@@ -10,12 +10,11 @@ import {
   type MessageKey,
   type Translate,
 } from "@nexus/i18n";
-import { ApiRequestError, type useRecordFeePayment } from "@nexus/services";
+import { ApiRequestError, useNamesOfLearners, type useRecordFeePayment } from "@nexus/services";
 import { Button, Checkbox, Input, Modal, Select, useToast } from "@nexus/ui-core";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm, type UseFormSetError } from "react-hook-form";
 import { useRuntime } from "../../app/TenantRuntime";
-import { useLearnerNames } from "./InvoicesTab";
 import {
   defaultReceivedAtLocal,
   groupOpenInvoices,
@@ -77,9 +76,8 @@ export function RecordPaymentDialog(props: RecordPaymentDialogProps) {
   const toast = useToast();
   const { locale } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
-  const learnerLabels = useLearnerNames(true);
-
   const openInvoices = useMemo(() => invoices.filter(isOpen), [invoices]);
+  const { names: learnerLabels } = useNamesOfLearners(openInvoices.map((row) => row.learnerId));
   const learnerGroups = useMemo(
     () => groupOpenInvoices(openInvoices, learnerLabels),
     [learnerLabels, openInvoices],

@@ -4,31 +4,21 @@ import {
   type CampusEvent,
   type EventAudience,
   type EventRegistration,
+  type Learner,
   type TicketPayment,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { useLearners, useMe, usePeople, useRegisterForEvent } from "@nexus/services";
+import { useRegisterForEvent } from "@nexus/services";
 import { Button, Input, Modal, Select } from "@nexus/ui-core";
-import { useMemo, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { camel } from "../m38/SupportPlanList";
-import {
-  isConflictError,
-  m64ErrorKey,
-  serverFieldPaths,
-  useM64Permission,
-  useOwnStaffProfileId,
-} from "./actionError";
+import { isConflictError, m64ErrorKey, serverFieldPaths, useM64Permission } from "./actionError";
+import { FIND_LEARNER, useAttendeeOptions } from "./attendees";
+import { LearnerField } from "../../app/PersonField";
 
 type FieldName = "eventId" | "attendeeRefId" | "guestName" | "ticketCount" | "providerReference";
 type FieldErrors = Partial<Record<FieldName, MessageKey>>;
-interface AttendeeOption {
-  readonly value: string;
-  readonly kind: AttendeeKind;
-  readonly refId: string | null;
-  readonly label: string;
-}
-
 const AUDIENCE_FOR: Readonly<Record<AttendeeKind, EventAudience>> = {
   learner: "learners",
   staff: "staff",
@@ -44,44 +34,6 @@ const FIELD_KEYS: Readonly<Record<FieldName, MessageKey>> = {
   providerReference: "m64.registration.form.providerReferenceRequired",
 };
 
-function useAttendeeOptions(canManage: boolean): readonly AttendeeOption[] {
-  const t = useText();
-  const me = useMe().data;
-  const ownStaffId = useOwnStaffProfileId();
-  const learners = useLearners().data;
-  const people = usePeople().data;
-  return useMemo<readonly AttendeeOption[]>(() => {
-    const out: AttendeeOption[] = [];
-    const seen = new Set<string>();
-    const names = new Map((people?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]));
-    const add = (value: string, kind: AttendeeKind, refId: string | null, label: string) => {
-      if (seen.has(value)) return;
-      seen.add(value);
-      out.push({ value, kind, refId, label });
-    };
-    const fallback = t("m64.registration.attendeeKind.learner");
-    for (const l of learners?.items ?? []) {
-      const id = l.roleProfileId;
-      add(`learner:${id}`, "learner", id, names.get(l.personId) ?? fallback);
-    }
-    const roles = me?.roleProfiles ?? [];
-    const selfL = roles.find((r) => r.kind === "learner" && r.status === "active");
-    if (selfL) {
-      const name = me?.person.preferredName ?? me?.person.legalName ?? t("m64.registration.you");
-      add(`learner:${selfL.id}`, "learner", selfL.id, name);
-    }
-    if (ownStaffId)
-      add(`staff:${ownStaffId}`, "staff", ownStaffId, t("m64.registration.form.selfStaff"));
-    const isGuard = roles.some((r) => r.kind === "guardian" && r.status === "active");
-    if (isGuard && me?.person.id) {
-      const label = t("m64.registration.form.selfGuardian");
-      add(`guardian:${me.person.id}`, "guardian", me.person.id, label);
-    }
-    if (canManage) add("guest", "guest", null, t("m64.registration.form.guestOption"));
-    return out;
-  }, [learners, people, me, ownStaffId, canManage, t]);
-}
-
 function RegisterForm(props: {
   readonly events: readonly CampusEvent[];
   readonly canManage: boolean;
@@ -93,7 +45,8 @@ function RegisterForm(props: {
   const online = useOnline();
   const register = useRegisterForEvent();
   const pending = register.isPending;
-  const allAttendees = useAttendeeOptions(canManage);
+  const [learner, setLearner] = useState<Learner | null>(null);
+  const allAttendees = useAttendeeOptions(canManage, learner);
   const publishedEvents = events.filter((e) => e.status === "published");
   const [eventId, setEventId] = useState("");
   const [attendeeKey, setAttendeeKey] = useState("");
@@ -135,7 +88,10 @@ function RegisterForm(props: {
       if (bad) errors[f] = FIELD_KEYS[f];
     };
     req(!selectedEvent, "eventId");
-    req(!effectiveAttendee, "attendeeRefId");
+    req(
+      !effectiveAttendee || (effectiveAttendee.kind !== "guest" && !effectiveAttendee.refId),
+      "attendeeRefId",
+    );
     req(effectiveAttendee?.kind === "guest" && !guestName.trim(), "guestName");
     const tickets = /^\d+$/.test(ticketText.trim()) ? Number(ticketText.trim()) : NaN;
     req(!Number.isInteger(tickets) || tickets < 1 || tickets > 10, "ticketCount");
@@ -186,8 +142,18 @@ function RegisterForm(props: {
         required
         className="min-h-11"
         onChange={(e) => (setAttendeeKey(e.target.value), clear("attendeeRefId"))}
-        {...errProp("attendeeRefId")}
+        {...(effectiveAttendee?.value === FIND_LEARNER ? {} : errProp("attendeeRefId"))}
       />
+      {effectiveAttendee?.value === FIND_LEARNER && (
+        <LearnerField
+          label={t("term.learner")}
+          value={learner?.id ?? ""}
+          required
+          className="min-h-11"
+          onChange={(_, row) => (setLearner(row), clear("attendeeRefId"))}
+          {...errProp("attendeeRefId")}
+        />
+      )}
       {canManage && effectiveAttendee?.kind === "guest" && (
         <Input
           type="text"

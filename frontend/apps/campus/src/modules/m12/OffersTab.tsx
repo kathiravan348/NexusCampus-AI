@@ -4,8 +4,8 @@ import {
   useAdmissionOffers,
   useApplications,
   useClassGroups,
+  usePeopleByIds,
   usePrograms,
-  usePeople,
   useWaitlist,
 } from "@nexus/services";
 import { Badge, Button, Card, EmptyState, Skeleton } from "@nexus/ui-core";
@@ -17,10 +17,10 @@ export function OffersTab() {
   const t = useText();
   const { locale } = useRuntime();
   const displayLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
-  const people = usePeople();
   const offers = useAdmissionOffers();
   const waitlist = useWaitlist();
   const applications = useApplications();
+  const people = usePeopleByIds((applications.data?.items ?? []).map((a) => a.applicantPersonId));
   const groups = useClassGroups();
   const programs = usePrograms();
   const failed = [offers, waitlist, applications].find((query) => query.isError);
@@ -80,10 +80,7 @@ export function OffersTab() {
                       row={application}
                       offer={row}
                       group={group.name}
-                      name={
-                        people.data?.items.find((p) => p.id === application.applicantPersonId)
-                          ?.legalName
-                      }
+                      name={people.byId.get(application.applicantPersonId ?? "")?.legalName}
                     />
                   )}
                 </li>

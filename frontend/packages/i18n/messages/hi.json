@@ -9,6 +9,7 @@
   "common.find.count": "{count, plural, one {# व्यक्ति मिला} other {# व्यक्ति मिले}}",
   "common.find.more": "{total} में से {shown} दिख रहे हैं। सूची छोटी करने के लिए और लिखें।",
   "common.find.failed": "खोज नहीं हो सकी। अपना कनेक्शन जाँचें और फिर कोशिश करें।",
+  "common.find.remove": "{name} को हटाएँ",
   "common.loading": "लोड हो रहा है…",
   "common.empty": "अभी यहाँ कुछ नहीं है",
   "common.error": "कुछ गलत हो गया",

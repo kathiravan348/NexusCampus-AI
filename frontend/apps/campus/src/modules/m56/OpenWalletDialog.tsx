@@ -7,6 +7,7 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import {
   ApiRequestError,
   useBulkOpenWallets,
+  useLearnersByIds,
   useOpenWallet,
   useStaffEmployments,
   useWallets,
@@ -15,8 +16,8 @@ import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useMemo, useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { useM49StaffName } from "../m49/StaffPicker";
-import { useLearnerPickerData } from "../m61/actionError";
 import { m56ErrorKey, useM56Permission } from "./actionError";
+import { LearnerChecks } from "../../app/PeopleChecks";
 
 export interface OpenWalletNotice {
   readonly opened: number;
@@ -44,7 +45,6 @@ function OpenWalletForm({
   const t = useText();
   const online = useOnline();
   const wallets = useWallets();
-  const learners = useLearnerPickerData();
   const employments = useStaffEmployments();
   const staffName = useM49StaffName();
   const openOne = useOpenWallet();
@@ -54,6 +54,8 @@ function OpenWalletForm({
   const [kind, setKind] = useState<CardHolderKind>("learner");
   const [currencyInput, setCurrencyInput] = useState("");
   const [selectedIds, setSelectedIds] = useState<readonly string[]>([]);
+  const [learnerIds, setLearnerIds] = useState<string[]>([]);
+  const { byId: chosenLearners } = useLearnersByIds(learnerIds);
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
   const staffAvailable = Boolean(employments.data);
@@ -89,9 +91,6 @@ function OpenWalletForm({
   }, [wallets.data, effectiveKind, activeCurrency]);
 
   const candidates = useMemo(() => {
-    if (effectiveKind === "learner") {
-      return learners.byProfile.filter((item) => !existingHolders.has(item.value));
-    }
     const seen = new Set<string>();
     const out: { value: string; label: string }[] = [];
     (employments.data?.items ?? []).forEach((emp, index) => {
@@ -101,8 +100,21 @@ function OpenWalletForm({
       out.push({ value: emp.staffProfileId, label: staffName(emp.staffProfileId, index) });
     });
     return out;
-  }, [effectiveKind, learners.byProfile, employments.data, existingHolders, staffName]);
+  }, [employments.data, existingHolders, staffName]);
 
+  const holderIds =
+    effectiveKind === "staff"
+      ? selectedIds
+      : learnerIds.flatMap((id) => chosenLearners.get(id)?.roleProfileId ?? []);
+  const nobody =
+    effectiveKind === "staff"
+      ? selectedIds.length === 0
+      : holderIds.length < Math.max(1, learnerIds.length);
+  const clearChosen = () => {
+    setSelectedIds([]);
+    setLearnerIds([]);
+    setSubmitError(null);
+  };
   const selectedSet = new Set(selectedIds);
   const toggleId = (id: string) => {
     setSubmitError(null);
@@ -114,14 +126,14 @@ function OpenWalletForm({
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!online) return setSubmitError("m56.action.offline");
-    if (selectedIds.length === 0) return;
-    if (selectedIds.length > MAX_BULK) return setSubmitError("m56.wallet.open.tooMany");
+    if (nobody) return;
+    if (holderIds.length > MAX_BULK) return setSubmitError("m56.wallet.open.tooMany");
     setSubmitError(null);
     try {
-      if (selectedIds.length === 1) {
+      if (holderIds.length === 1) {
         const parsed = WalletOpenInputSchema.safeParse({
           holderKind: effectiveKind,
-          holderRefId: selectedIds[0],
+          holderRefId: holderIds[0],
           currency: activeCurrency,
           lowBalanceAlert: null,
         });
@@ -133,7 +145,7 @@ function OpenWalletForm({
         const parsed = WalletBulkOpenInputSchema.safeParse({
           holderKind: effectiveKind,
           currency: activeCurrency,
-          holderRefIds: selectedIds,
+          holderRefIds: holderIds,
         });
         if (!parsed.success) return setSubmitError("m56.action.invalid");
         const result = await openBulk.mutateAsync(parsed.data);
@@ -162,8 +174,7 @@ function OpenWalletForm({
         className="min-h-11"
         onChange={(event) => {
           setKind(event.target.value as CardHolderKind);
-          setSelectedIds([]);
-          setSubmitError(null);
+          clearChosen();
         }}
       />
       {currencies.length > 0 ? (
@@ -174,8 +185,7 @@ function OpenWalletForm({
           className="min-h-11"
           onChange={(event) => {
             setCurrencyInput(event.target.value);
-            setSelectedIds([]);
-            setSubmitError(null);
+            clearChosen();
           }}
         />
       ) : (
@@ -188,12 +198,23 @@ function OpenWalletForm({
           value={currencyInput}
           onChange={(event) => {
             setCurrencyInput(event.target.value.toUpperCase());
-            setSelectedIds([]);
-            setSubmitError(null);
+            clearChosen();
           }}
         />
       )}
-      {candidates.length === 0 ? (
+      {effectiveKind === "learner" ? (
+        <LearnerChecks
+          legend={t("m56.wallet.open.kindLearner")}
+          value={learnerIds}
+          max={MAX_BULK}
+          empty={t("m56.wallet.open.nobody")}
+          accept={(learner) => !existingHolders.has(learner.roleProfileId)}
+          onChange={(ids) => {
+            setLearnerIds(ids);
+            setSubmitError(null);
+          }}
+        />
+      ) : candidates.length === 0 ? (
         <p className="text-body-sm text-text-secondary">{t("m56.wallet.open.nobody")}</p>
       ) : (
         <fieldset className="max-h-60 space-y-1 overflow-y-auto rounded-md border border-border-default p-2">
@@ -230,7 +251,7 @@ function OpenWalletForm({
           type="submit"
           variant="primary"
           className="min-h-11"
-          disabled={!online || busy || selectedIds.length === 0 || candidates.length === 0}
+          disabled={!online || busy || nobody}
         >
           {busy ? t("m56.action.saving") : t("m56.wallet.open.submit")}
         </Button>

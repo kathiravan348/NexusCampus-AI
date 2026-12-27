@@ -22,7 +22,7 @@ import {
   useLearnerDocuments,
   useLearnerEnrolments,
   useMe,
-  usePeople,
+  usePeopleByIds,
   usePrograms,
   useYearLevels,
 } from "@nexus/services";
@@ -97,7 +97,7 @@ export function LearnerProfile({ learnerId, onBack }: LearnerProfileProps) {
   const learner = useLearner(learnerId);
   const enrolments = useLearnerEnrolments(learnerId);
   const documents = useLearnerDocuments(learnerId);
-  const people = usePeople();
+  const { byId: peopleById } = usePeopleByIds([learner.data?.personId]);
   const me = useMe();
   const online = useOnline();
   const [open, setOpen] = useState<"edit" | "enrol" | null>(null);
@@ -144,7 +144,6 @@ export function LearnerProfile({ learnerId, onBack }: LearnerProfileProps) {
 
   const record = learner.data;
   if (!record) return null;
-  const peopleById = new Map((people.data?.items ?? []).map((p) => [p.id, p]));
   const fieldDefs = new Map((customFields.data?.items ?? []).map((d) => [d.key, d]));
   const progNames = byName(programs.data?.items);
   const levelNames = byName(yearLevels.data?.items);
@@ -322,11 +321,7 @@ export function LearnerProfile({ learnerId, onBack }: LearnerProfileProps) {
         })}
       </Card>
       <Card title={t("m13.profile.guardiansHeading")}>
-        <GuardianList
-          learnerPersonId={record.personId}
-          peopleById={peopleById}
-          showPickups={false}
-        />
+        <GuardianList learnerPersonId={record.personId} showPickups={false} />
       </Card>
       {open === "edit" && person && (
         <LearnerDialog

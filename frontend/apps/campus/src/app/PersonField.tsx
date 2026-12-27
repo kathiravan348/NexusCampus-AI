@@ -29,14 +29,27 @@ interface FieldProps {
   readonly value: string;
 }
 
+interface PersonOption extends ComboboxOption {
+  /** The name with the legal name, for a long list in which many share a first name. */
+  readonly full?: string;
+}
+
+/** "Arun (Arun Kumar)" where someone goes by another name. */
+const fullName = (person: Person) =>
+  personName(person) === person.legalName
+    ? person.legalName
+    : `${personName(person)} (${person.legalName})`;
+
 interface Lookup {
-  readonly options: readonly ComboboxOption[];
+  readonly options: readonly PersonOption[];
   /** How many there are without any typed words. */
   readonly all: number;
   readonly total: number;
   readonly loading: boolean;
   readonly failed: boolean;
   readonly valueLabel: string;
+  /** Tells the chosen one apart from others with the same name. */
+  readonly valueHint?: string | undefined;
   readonly onSearch: (text: string) => void;
 }
 
@@ -57,7 +70,7 @@ function FindField({
   ...field
 }: FieldProps & { lookup: Lookup; onChange: (value: string) => void }) {
   const t = useText();
-  const { options, all, total, loading, failed, valueLabel, onSearch } = lookup;
+  const { options, all, total, loading, failed, valueLabel, valueHint, onSearch } = lookup;
   const none = noneLabel === undefined ? [] : [{ value: "", label: noneLabel }];
   if (all <= PLAIN_LIST_MAX) {
     const { placeholder = t("common.selectOption"), error, ...rest } = field;
@@ -81,11 +94,11 @@ function FindField({
     <Combobox
       {...field}
       placeholder={field.placeholder ?? noneLabel ?? t("common.find.placeholder")}
-      options={options}
+      options={options.map(({ full, ...option }) => ({ ...option, label: full ?? option.label }))}
       total={total}
       loading={loading}
       {...(failed ? { failed: t("common.find.failed") } : {})}
-      valueLabel={valueLabel}
+      valueLabel={valueLabel && valueHint ? `${valueLabel} · ${valueHint}` : valueLabel}
       onChange={onChange}
       onSearch={onSearch}
     />
@@ -98,39 +111,79 @@ export interface LearnerFieldProps extends FieldProps {
   readonly filter?: LearnerFilter;
   /** Learners that cannot be chosen, e.g. those who are already in the group. */
   readonly omit?: ReadonlySet<string>;
+  /** Hides learners who do not fit. */
+  readonly accept?: (learner: Learner) => boolean;
+}
+
+const everyLearner = (filter?: LearnerFilter) =>
+  ({ sort: "name", ...filter, page: 1, pageSize: PLAIN_LIST_MAX }) as const;
+
+/** The first learners by name and whether there are more than a plain list holds; shares its answer with the field. */
+export function useFirstLearners(filter?: LearnerFilter, enabled = true) {
+  const query = useLearnerPage(everyLearner(filter), enabled);
+  const many = (query.data?.total ?? 0) > PLAIN_LIST_MAX;
+  return { query, rows: query.data?.items ?? [], many };
+}
+
+/**
+ * The learner a form starts with. In a small list the first one is chosen, as in any drop-down; among many nobody is,
+ * so that no form is sent for a stranger. Use the same `filter` as the field.
+ */
+export function useStartLearner(chosen: string, filter?: LearnerFilter, enabled = true): string {
+  const { rows, many } = useFirstLearners(filter, enabled);
+  return chosen !== "" || many ? chosen : (rows[0]?.id ?? "");
+}
+
+/** Loads the field's first list early, for a form that must also open without a network. */
+export function useLearnersReady(enabled = true, filter?: LearnerFilter) {
+  const { rows } = useFirstLearners(filter, enabled);
+  useNamesOfLearners(
+    rows.map((row) => row.id),
+    enabled,
+  );
 }
 
 /** Finds one learner: a drop-down in a small institution, typing in a large one. */
-export function LearnerField({ onChange, filter, omit, ...field }: LearnerFieldProps) {
+export function LearnerField({ onChange, filter, omit, accept, ...field }: LearnerFieldProps) {
   const [text, setText] = useState("");
   const search = useSettled(text.trim());
-  const wanted = { sort: "name", ...filter, page: 1, pageSize: PLAIN_LIST_MAX } as const;
+  const wanted = everyLearner(filter);
   const everyone = useLearnerPage(wanted);
   const typed = useLearnerPage({ ...wanted, search }, search !== "");
   // The last rows stay until the answer to the typed words is there.
   const page = search !== "" && (typed.data || typed.isError) ? typed : everyone;
-  const rows = (page.data?.items ?? []).filter((row) => !omit?.has(row.id));
-  const { names, learners, isUpdating } = useNamesOfLearners([
-    ...rows.map((r) => r.id),
-    field.value,
-  ]);
+  const found = page.data?.items ?? [];
+  const rows = found.filter((row) => !omit?.has(row.id) && (accept?.(row) ?? true));
+  const { names, people, isUpdating } = useNamesOfLearners(found.map((row) => row.id));
+  // The chosen one is often in the list already; only one who is not is asked for.
+  const chosen = useNamesOfLearners(
+    found.some((row) => row.id === field.value) ? [] : [field.value],
+  );
   return (
     <FindField
       {...field}
       lookup={{
-        options: rows.map((row) => ({
-          value: row.id,
-          label: names.get(row.id) ?? (isUpdating ? "…" : row.learnerNumber),
-          hint: row.learnerNumber,
-        })),
+        options: rows.map((row) => {
+          const person = people.get(row.personId);
+          return {
+            value: row.id,
+            label: names.get(row.id) ?? (isUpdating ? "…" : row.learnerNumber),
+            hint: row.learnerNumber,
+            ...(person ? { full: fullName(person) } : {}),
+          };
+        }),
         all: everyone.data?.total ?? 0,
         total: page.data?.total ?? 0,
         loading: everyone.isFetching || typed.isFetching || isUpdating || search !== text.trim(),
         failed: page.isError,
-        valueLabel: names.get(field.value) ?? "",
+        valueLabel: names.get(field.value) ?? chosen.names.get(field.value) ?? "",
+        valueHint: (found.find((row) => row.id === field.value) ?? chosen.learners.get(field.value))
+          ?.learnerNumber,
         onSearch: setText,
       }}
-      onChange={(id) => onChange(id, rows.find((row) => row.id === id) ?? learners.get(id) ?? null)}
+      onChange={(id) =>
+        onChange(id, rows.find((row) => row.id === id) ?? chosen.learners.get(id) ?? null)
+      }
     />
   );
 }
@@ -140,10 +193,14 @@ export interface PersonFieldProps extends FieldProps {
   readonly onChange: (personId: string, person: Person | null) => void;
   readonly filter?: PersonFilter;
   readonly omit?: ReadonlySet<string>;
+  /** Hides people who do not fit, e.g. those without an email address. */
+  readonly accept?: (person: Person) => boolean;
+  /** What tells two people with the same name apart; else the legal name. */
+  readonly hint?: (person: Person) => string;
 }
 
 /** Finds one person, e.g. a colleague with `filter={{ kind: "staff" }}`. */
-export function PersonField({ onChange, filter, omit, ...field }: PersonFieldProps) {
+export function PersonField({ onChange, filter, omit, accept, hint, ...field }: PersonFieldProps) {
   const [text, setText] = useState("");
   const search = useSettled(text.trim());
   const wanted = { sort: "name", ...filter, page: 1, pageSize: PLAIN_LIST_MAX } as const;
@@ -151,7 +208,9 @@ export function PersonField({ onChange, filter, omit, ...field }: PersonFieldPro
   const typed = usePeoplePage({ ...wanted, search }, search !== "");
   // The last rows stay until the answer to the typed words is there.
   const page = search !== "" && (typed.data || typed.isError) ? typed : everyone;
-  const rows = (page.data?.items ?? []).filter((row) => !omit?.has(row.id));
+  const rows = (page.data?.items ?? []).filter(
+    (row) => !omit?.has(row.id) && (accept?.(row) ?? true),
+  );
   const chosen = usePeopleByIds([field.value]).byId.get(field.value);
   return (
     <FindField
@@ -160,7 +219,7 @@ export function PersonField({ onChange, filter, omit, ...field }: PersonFieldPro
         options: rows.map((row) => ({
           value: row.id,
           label: personName(row),
-          ...(row.preferredName ? { hint: row.legalName } : {}),
+          hint: hint?.(row) || (row.preferredName ? row.legalName : undefined),
         })),
         all: everyone.data?.total ?? 0,
         total: page.data?.total ?? 0,

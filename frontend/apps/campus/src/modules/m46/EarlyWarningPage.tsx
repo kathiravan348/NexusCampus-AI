@@ -14,9 +14,9 @@ import { RiskScoreList } from "./RiskScoreList";
 export function EarlyWarningPage() {
   const t = useText();
   const me = useMe();
-  const name = usePlanLearnerName();
   const [level, setLevel] = useState<RiskLevel | null>(null);
   const [score, setScore] = useState<RiskScore | null>(null);
+  const name = usePlanLearnerName([score?.learnerId]);
 
   if (!me.data || readFailed(me)) return <LoadState {...(me.isError && { retry: me.refetch })} />;
   const viewer = me.data;

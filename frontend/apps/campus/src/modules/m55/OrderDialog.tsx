@@ -5,14 +5,7 @@ import {
   type ShopVariant,
 } from "@nexus/contracts";
 import { formatMoney, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
-import {
-  useLearners,
-  usePeople,
-  usePlaceShopOrder,
-  useShopProducts,
-  useShopVariants,
-  useTenant,
-} from "@nexus/services";
+import { usePlaceShopOrder, useShopProducts, useShopVariants, useTenant } from "@nexus/services";
 import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
@@ -25,6 +18,7 @@ import {
   spendingLimitReason,
   useM55Permission,
 } from "./actionError";
+import { LearnerField, useFirstLearners, useStartLearner } from "../../app/PersonField";
 
 export interface CatalogVariant {
   readonly variant: ShopVariant;
@@ -105,8 +99,6 @@ function OrderForm({
   const { locale } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const tenant = useTenant();
-  const learners = useLearners();
-  const people = usePeople();
   const placeOrder = usePlaceShopOrder();
 
   const campuses = useMemo(() => tenant.data?.campuses ?? [], [tenant.data]);
@@ -123,18 +115,10 @@ function OrderForm({
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
   const effectiveCampusId = campusId || campuses[0]?.id || "";
-  const learnerOptions = useMemo(() => {
-    const byPerson = new Map(
-      (people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]),
-    );
-    const list = (learners.data?.items ?? []).map((l) => ({
-      value: l.id,
-      label: byPerson.get(l.personId) ?? t("m61.patient.learner"),
-    }));
-    return canManage ? [...list, { value: "", label: t("m55.order.form.staffOrder") }] : list;
-  }, [learners.data, people.data, canManage, t]);
-
-  const effectiveLearnerId = learnerId ?? learnerOptions[0]?.value ?? "";
+  // `null` until somebody chooses: an emptied field means an order for staff.
+  const firstLearnerId = useStartLearner("");
+  const choosing = useFirstLearners().query.isLoading;
+  const effectiveLearnerId = learnerId ?? firstLearnerId;
   const availableVariants = useMemo(
     () => catalog.filter((item) => item.campusId === null || item.campusId === effectiveCampusId),
     [catalog, effectiveCampusId],
@@ -240,13 +224,13 @@ function OrderForm({
         )}
         {...(fieldErrors.campusId ? { error: t(fieldErrors.campusId) } : {})}
       />
-      <Select
+      <LearnerField
         label={t("m55.order.form.learner")}
-        options={learnerOptions}
+        {...(canManage ? { noneLabel: t("m55.order.form.staffOrder") } : {})}
         value={effectiveLearnerId}
         className="min-h-11"
-        onChange={(e) => (
-          setLearnerId(e.target.value),
+        onChange={(id) => (
+          setLearnerId(id),
           setFieldErrors((p) => ({ ...p, learnerId: undefined }))
         )}
         {...(fieldErrors.learnerId ? { error: t(fieldErrors.learnerId) } : {})}
@@ -381,7 +365,7 @@ function OrderForm({
           type="submit"
           variant="primary"
           className="min-h-11"
-          disabled={!online || placeOrder.isPending || availableVariants.length === 0}
+          disabled={choosing || !online || placeOrder.isPending || availableVariants.length === 0}
         >
           {placeOrder.isPending ? t("m55.action.saving") : t("m55.order.place.submit")}
         </Button>

@@ -34,7 +34,7 @@ describe("MeetingsTab", () => {
     const items = list.getAllByRole("listitem");
     expect(items).toHaveLength(2);
 
-    expect(within(items[0]!).getByText(learnerName)).toBeVisible();
+    expect(await within(items[0]!).findByText(learnerName)).toBeVisible();
     expect(within(items[0]!).getByText("14:00–14:20")).toBeVisible();
     expect(within(items[0]!).getByText("In person")).toBeVisible();
     expect(within(items[0]!).getByText("Conference Room A")).toBeVisible();

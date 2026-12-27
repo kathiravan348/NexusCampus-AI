@@ -1,16 +1,12 @@
 import type { MediaConsentAnswer } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import {
-  ApiRequestError,
-  useAnswerMediaConsent,
-  useLearnerMediaConsents,
-  useLearners,
-} from "@nexus/services";
-import { Button, EmptyState, Select } from "@nexus/ui-core";
+import { ApiRequestError, useAnswerMediaConsent, useLearnerMediaConsents } from "@nexus/services";
+import { Button, EmptyState } from "@nexus/ui-core";
 import { useId, useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { readFailed } from "../m35/MasteryList";
-import { camel, usePlanLearnerName } from "../m38/SupportPlanList";
+import { camel } from "../m38/SupportPlanList";
+import { LearnerField, useFirstLearners, useStartLearner } from "../../app/PersonField";
 
 type Answer = MediaConsentAnswer["status"];
 const ANSWERS: readonly Answer[] = ["allowed", "opted_out"];
@@ -20,11 +16,9 @@ export function MediaConsentForm() {
   const t = useText();
   const online = useOnline();
   const prefix = useId();
-  const name = usePlanLearnerName();
-  const learners = useLearners();
+  const { query: learners } = useFirstLearners();
   const [choice, setChoice] = useState("");
-  const ids = learners.data?.items.map((l) => l.id) ?? [];
-  const learnerId = ids.includes(choice) ? choice : (ids[0] ?? "");
+  const learnerId = useStartLearner(choice);
   const consents = useLearnerMediaConsents(learnerId || null);
   const save = useAnswerMediaConsent(learnerId);
   const [answer, setAnswer] = useState<Answer | "">("");
@@ -32,7 +26,7 @@ export function MediaConsentForm() {
 
   if (readFailed(learners)) return <EmptyState tone="error" title={t("common.error")} />;
   if (!learners.data) return <p role="status">{t("common.loading")}</p>;
-  if (ids.length === 0) return <EmptyState title={t("m91.sharing.noChildren")} />;
+  if (learners.data.total === 0) return <EmptyState title={t("m91.sharing.noChildren")} />;
 
   const current = consents.data?.items.find((row) => row.learnerId === learnerId);
   const status = current?.status ?? "pending";
@@ -57,12 +51,11 @@ export function MediaConsentForm() {
   return (
     <form className="space-y-4 pt-4" noValidate onSubmit={submit}>
       <p className="text-body text-text-secondary">{t("m91.sharing.intro")}</p>
-      <Select
+      <LearnerField
         label={t("m91.sharing.child")}
         value={learnerId}
-        options={ids.map((id, i) => ({ value: id, label: name(id, i) }))}
-        onChange={(e) => {
-          setChoice(e.target.value);
+        onChange={(id) => {
+          setChoice(id);
           setAnswer("");
           setOutcome(null);
         }}

@@ -31,6 +31,9 @@ export function useReportCards(
     },
     (c, signal) =>
       c.get("/report-cards", ReportCardPage, { ...all, learnerId, classGroupId }, { signal }),
+    true,
+    undefined,
+    { keepPrevious: true },
   );
 }
 

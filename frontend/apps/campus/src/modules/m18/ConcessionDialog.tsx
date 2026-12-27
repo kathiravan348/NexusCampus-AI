@@ -5,7 +5,7 @@ import {
   type FeePlan,
 } from "@nexus/contracts";
 import { formatMoney, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
-import { useGiveConcession, useLearners } from "@nexus/services";
+import { useGiveConcession } from "@nexus/services";
 import { Input, Modal, Select, Textarea, useToast } from "@nexus/ui-core";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -13,8 +13,8 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { FormAlert, FormFooter, fieldKey, refusedPath } from "../m15/structureForm";
 import { CONCESSION_KIND_KEY, CONCESSION_MODE_KEY } from "./concessionKinds";
 import { focusFirstProblem, percentToBasisPoints, problemsOf } from "./feeForm";
-import { useLearnerNames } from "./InvoicesTab";
 import { defaultReceivedAtLocal, majorToMinor } from "./PaymentsTab";
+import { LearnerField } from "../../app/PersonField";
 
 const FORM = "m18-concession-form";
 
@@ -30,8 +30,6 @@ export function ConcessionDialog({ plans, online, onClose }: ConcessionDialogPro
   const toast = useToast();
   const { locale } = useRuntime();
   const give = useGiveConcession();
-  const learners = useLearners();
-  const names = useLearnerNames(true);
   const [tried, setTried] = useState(false);
   const [alert, setAlert] = useState<MessageKey | null>(null);
   const { register, handleSubmit, watch, setValue } = useForm({
@@ -58,11 +56,6 @@ export function ConcessionDialog({ plans, online, onClose }: ConcessionDialogPro
   };
   const problems = tried ? problemsOf(ConcessionInputSchema, draft) : new Set<string>();
   const tooLarge = !percent && draft.value > planTotal;
-  const options = (learners.data?.items ?? [])
-    .filter((row) => row.institutionId === plan?.institutionId)
-    .map((row) => ({ value: row.id, label: names.get(row.id) ?? row.learnerNumber }))
-    .sort((a, b) => a.label.localeCompare(b.label));
-
   const onSubmit = handleSubmit(async () => {
     setTried(true);
     setAlert(null);
@@ -102,13 +95,14 @@ export function ConcessionDialog({ plans, online, onClose }: ConcessionDialogPro
           options={plans.map((row) => ({ value: row.id, label: row.name }))}
           {...register("feePlanId", { onChange: () => setValue("learnerId", "") })}
         />
-        <Select
+        <LearnerField
           label={t("m18.recordDialog.learner")}
           required
-          options={[{ value: "", label: t("m18.concession.chooseLearner") }, ...options]}
-          error={problems.has("learnerId") ? t("common.required") : undefined}
-          {...register("learnerId")}
+          placeholder={t("m18.concession.chooseLearner")}
+          {...(plan ? { filter: { institutionId: plan.institutionId } } : {})}
+          {...(problems.has("learnerId") ? { error: t("common.required") } : {})}
           value={form.learnerId}
+          onChange={(id) => setValue("learnerId", id)}
         />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Select

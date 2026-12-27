@@ -1,9 +1,8 @@
 import type { Address, Person } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import { ApiRequestError, useHouseholds, usePeople } from "@nexus/services";
+import { ApiRequestError, useHouseholds, usePeopleByIds } from "@nexus/services";
 import { Badge, Button, Card, EmptyState, Skeleton } from "@nexus/ui-core";
 import { HeartHandshake, MapPin } from "lucide-react";
-import { useMemo } from "react";
 import { LastSynced } from "../../app/LastSynced";
 import { Forbidden } from "../../pages/Forbidden";
 import { HouseholdDialog } from "./HouseholdDialog";
@@ -37,17 +36,15 @@ function formatAddress(address: Address): string {
 export function FamiliesPage() {
   const t = useText();
   const households = useHouseholds();
-  const people = usePeople();
+  const people = usePeopleByIds(
+    (households.data?.items ?? []).flatMap((row) => [
+      ...row.learnerPersonIds,
+      ...row.guardianPersonIds,
+    ]),
+  );
+  const peopleById = people.byId;
 
-  const peopleById = useMemo(() => {
-    const map = new Map<string, Person>();
-    for (const person of people.data?.items ?? []) {
-      map.set(person.id, person);
-    }
-    return map;
-  }, [people.data]);
-
-  const loading = (households.isPending && !households.data) || (people.isPending && !people.data);
+  const loading = (households.isPending && !households.data) || people.isLoading;
 
   if (households.isError && !households.data) {
     if (isForbidden(households.error)) return <Forbidden />;
@@ -73,7 +70,7 @@ export function FamiliesPage() {
           {t("m14.nav.title")}
         </h1>
         <p className="text-body text-text-secondary">{t("m14.families.intro")}</p>
-        <HouseholdDialog people={peopleById} />
+        <HouseholdDialog />
         <LastSynced updatedAt={households.dataUpdatedAt} />
       </header>
 
@@ -94,7 +91,7 @@ export function FamiliesPage() {
             <li key={household.id} className="min-w-0">
               <Card title={<span className="break-words">{household.name}</span>} headingAs="h2">
                 <div className="space-y-5">
-                  <HouseholdDialog people={peopleById} row={household} />
+                  <HouseholdDialog row={household} />
                   {household.address !== null && (
                     <div
                       aria-label={t("m14.families.addressLabel")}
@@ -160,7 +157,6 @@ export function FamiliesPage() {
                           </h3>
                           <GuardianList
                             learnerPersonId={learnerPersonId}
-                            peopleById={peopleById}
                             showPickups
                             headingAs="h4"
                           />

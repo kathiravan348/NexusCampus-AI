@@ -20,9 +20,11 @@ _ORDER = {"name": shown_name, "number": Learner.learner_number, "admitted": Lear
 
 class LearnerFilter(Contract):
     status: Literal["enrolled", "on_leave", "withdrawn", "transferred_out", "graduated", "alumni"] | None = None
+    institution_id: Id | None = None
     class_group_id: Id | None = None
     ids: Ids | None = None
     person_ids: Ids | None = None
+    role_profile_ids: Ids | None = None
     sort: Literal["name", "-name", "number", "-number", "admitted", "-admitted"] | None = None
 
 
@@ -32,19 +34,31 @@ class LearnerSearchIn(LearnerFilter, SearchPage):
 
 def learner_filter(
     status: Text = None,
+    institution_id: Annotated[str | None, Query(alias="institutionId")] = None,
     class_group_id: Annotated[str | None, Query(alias="classGroupId")] = None,
     ids: Text = None,
     person_ids: Annotated[str | None, Query(alias="personIds")] = None,
+    role_profile_ids: Annotated[str | None, Query(alias="roleProfileIds")] = None,
     sort: Text = None,
 ) -> LearnerFilter:
-    values = {"status": status, "classGroupId": class_group_id, "ids": ids, "personIds": person_ids, "sort": sort}
-    return parse_body(LearnerFilter, given(values, lists=("ids", "personIds")))
+    values = {
+        "status": status,
+        "institutionId": institution_id,
+        "classGroupId": class_group_id,
+        "ids": ids,
+        "personIds": person_ids,
+        "roleProfileIds": role_profile_ids,
+        "sort": sort,
+    }
+    return parse_body(LearnerFilter, given(values, lists=("ids", "personIds", "roleProfileIds")))
 
 
 def narrowed(access: LearnerAccess, wanted: LearnerFilter) -> Select[Learner]:
     query = access.query
     if wanted.status is not None:
         query = query.where(Learner.status == wanted.status)
+    if wanted.institution_id is not None:
+        query = query.where(Learner.institution_id == wanted.institution_id)
     if wanted.class_group_id is not None:
         now_in = select(Enrolment.learner_id).where(
             Enrolment.class_group_id == wanted.class_group_id,
@@ -55,6 +69,8 @@ def narrowed(access: LearnerAccess, wanted: LearnerFilter) -> Select[Learner]:
         query = query.where(Learner.id.in_(wanted.ids))
     if wanted.person_ids is not None:
         query = query.where(Learner.person_id.in_(wanted.person_ids))
+    if wanted.role_profile_ids is not None:
+        query = query.where(Learner.role_profile_id.in_(wanted.role_profile_ids))
     by, back = (wanted.sort or "").removeprefix("-"), (wanted.sort or "").startswith("-")
     words = wanted.search if isinstance(wanted, LearnerSearchIn) else None
     if words is not None or by == "name":

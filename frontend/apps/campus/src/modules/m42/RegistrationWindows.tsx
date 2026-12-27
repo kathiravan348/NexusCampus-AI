@@ -45,7 +45,7 @@ function WindowRequests({ win }: { win: RegistrationWindow }) {
   const requests = useElectiveRegistrations(null, win.id);
   const offerings = useSubjectOfferings(win.academicYearId);
   const subjectName = useSubjectName();
-  const learnerName = usePlanLearnerName();
+  const learnerName = usePlanLearnerName((requests.data?.items ?? []).map((row) => row.learnerId));
   const staffName = useStaffName();
   const canDecide = useCanDecide() && win.status !== "draft";
   const choiceName = (offeringId: string) => {

@@ -16,10 +16,10 @@ export function PortfolioView() {
   const { locale, timeZone } = useRuntime();
   const safe = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const when = (value: string) => formatDateTime(value, { locale: safe, timeZone });
-  const name = usePlanLearnerName();
   const portfolios = usePortfolios();
   const [choice, setChoice] = useState("");
   const list = portfolios.data?.items ?? [];
+  const name = usePlanLearnerName(list.map((row) => row.learnerId));
   const selected = list.find((p) => p.id === choice) ?? list[0];
   const entries = usePortfolioEntries(selected?.id ?? null);
   const file = useOpenMediaFile();

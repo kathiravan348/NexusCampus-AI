@@ -12,7 +12,7 @@ export function InclusionPage() {
   const t = useText();
   const me = useMe();
   const plans = useSupportPlans();
-  const name = usePlanLearnerName();
+  const name = usePlanLearnerName((plans.data?.items ?? []).map((row) => row.learnerId));
   const [planId, setPlanId] = useState<string | null>(null);
 
   if (!me.data || readFailed(me)) return <LoadState {...(me.isError && { retry: me.refetch })} />;

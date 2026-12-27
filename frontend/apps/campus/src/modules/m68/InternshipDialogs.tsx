@@ -15,7 +15,6 @@ import {
   INTERNSHIP_FIELD_ERRORS,
   m68ErrorKey,
   serverFieldPaths,
-  useM68LearnerOptions,
   useM68MentorOptions,
   useM68Permission,
   validateInternshipForm,
@@ -24,6 +23,7 @@ import {
 } from "./actionError";
 import { DialogFooter, FormStatus } from "./InternshipStatusActions";
 import { INTERNSHIP_INPUT_FIELDS } from "./internshipFields";
+import { LearnerField, useStartLearner } from "../../app/PersonField";
 
 function InternshipForm({
   internship,
@@ -38,7 +38,6 @@ function InternshipForm({
 }) {
   const t = useText();
   const online = useOnline();
-  const learnerOptions = useM68LearnerOptions();
   const mentorOptions = useM68MentorOptions(internships);
   const addInternship = useAddInternship();
   const updateInternship = useUpdateInternship();
@@ -61,7 +60,7 @@ function InternshipForm({
   const [errors, setErrors] = useState<Partial<Record<InternshipFieldKey, MessageKey>>>({});
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
-  const effectiveLearner = v.learnerId || learnerOptions[0]?.value || "";
+  const effectiveLearner = useStartLearner(v.learnerId, undefined, !internship);
   const effectiveMentor = v.mentorId || mentorOptions[0]?.value || "";
   const busy = addInternship.isPending || updateInternship.isPending;
 
@@ -142,13 +141,12 @@ function InternshipForm({
   return (
     <form noValidate onSubmit={(e) => void handleSubmit(e)} className="space-y-3">
       {!internship && (
-        <Select
+        <LearnerField
           label={t("m68.internship.field.learner")}
-          options={learnerOptions}
           value={effectiveLearner}
           error={err("learnerId")}
           className="min-h-11"
-          onChange={(e) => set("learnerId", e.target.value, "learnerId")}
+          onChange={(id) => set("learnerId", id, "learnerId")}
         />
       )}
       <div className="grid gap-3 sm:grid-cols-2">

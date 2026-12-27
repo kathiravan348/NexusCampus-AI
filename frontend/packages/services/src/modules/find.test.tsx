@@ -61,6 +61,22 @@ describe("finding learners and people (NEX-891)", () => {
     expect(seen).toHaveLength(0);
   });
 
+  it("names learners by the id of their profile", async () => {
+    signInAs(ADMIN);
+    const learner = mockDb.learners.find((row) => row.id === LEARNER.lsKavya)!;
+    const person = mockDb.people.find((row) => row.id === learner.personId)!;
+    const { result } = renderHook(
+      () => useNamesOfLearners([learner.roleProfileId], true, "roleProfileIds"),
+      { wrapper: wrapper({ db: freshDb() }) },
+    );
+    await waitFor(() =>
+      expect(result.current.names.get(learner.roleProfileId)).toBe(
+        person.preferredName ?? person.legalName,
+      ),
+    );
+    expect([...result.current.learners.keys()]).toEqual([learner.id]);
+  });
+
   it("names learners and keeps the last page while the next one loads", async () => {
     signInAs(ADMIN);
     const { result, rerender } = renderHook(

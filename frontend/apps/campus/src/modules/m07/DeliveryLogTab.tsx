@@ -6,7 +6,7 @@ import {
   type NotificationDelivery,
 } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import { useDeliveries, usePeople, type DeliveryFilters } from "@nexus/services";
+import { type DeliveryFilters, personName, useDeliveries, usePeopleByIds } from "@nexus/services";
 import { Badge, Button, DataTable, EmptyState, Select, type DataTableProps } from "@nexus/ui-core";
 import { Send } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -17,7 +17,6 @@ import { CHANNEL_KEY, STATUS_KEY, STATUS_TONE, when } from "./notifyShared";
 export function DeliveryLogTab() {
   const t = useText();
   const { locale, timeZone } = useRuntime();
-  const people = usePeople();
   const [status, setStatus] = useState<DeliveryStatus | "">("");
   const [channel, setChannel] = useState<Channel | "">("");
   const [page, setPage] = useState(1);
@@ -27,9 +26,8 @@ export function DeliveryLogTab() {
     [status, channel],
   );
   const deliveries = useDeliveries(page, pageSize, filters);
-  const name = useMemo(
-    () => new Map(people.data?.items.map((p) => [p.id, p.preferredName ?? p.legalName])),
-    [people.data],
+  const { byId: people } = usePeopleByIds(
+    (deliveries.data?.items ?? []).map((row) => row.recipientPersonId),
   );
 
   const columns = useMemo<DataTableProps<NotificationDelivery>["columns"]>(
@@ -49,8 +47,10 @@ export function DeliveryLogTab() {
         header: t("m07.log.colRecipient"),
         enableSorting: false,
         meta: { primary: true },
-        cell: ({ row }) =>
-          name.get(row.original.recipientPersonId) ?? row.original.recipientPersonId,
+        cell: ({ row }) => {
+          const person = people.get(row.original.recipientPersonId);
+          return person ? personName(person) : row.original.recipientPersonId;
+        },
       },
       {
         id: "channel",
@@ -75,7 +75,7 @@ export function DeliveryLogTab() {
         cell: ({ row }) => row.original.reason ?? "—",
       },
     ],
-    [t, locale, timeZone, name],
+    [t, locale, timeZone, people],
   );
 
   return (

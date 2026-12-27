@@ -15,20 +15,12 @@ import {
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Parser } from "../client";
 import { queryKeys } from "../keys";
-import { collectPages } from "../pages";
 import { useScopedQuery, useServices } from "../query";
 import { useSession } from "../session";
 
 const all = { pageSize: PAGE_SIZE_MAX };
-const LearnerPage = pageSchema(LearnerSchema);
 const EnrolmentPage = pageSchema(EnrolmentSchema);
 const LearnerDocumentPage = pageSchema(LearnerDocumentSchema);
-
-export function useLearners() {
-  return useScopedQuery(queryKeys.m13.learners, (c, signal) =>
-    collectPages((page) => c.get("/learners", LearnerPage, { ...all, page }, { signal })),
-  );
-}
 
 export function useLearner(learnerId: string | null) {
   return useScopedQuery(

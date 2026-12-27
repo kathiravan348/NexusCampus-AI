@@ -3,7 +3,6 @@ import { formatMoney, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } 
 import {
   ApiRequestError,
   useFeeInvoices,
-  useLearners,
   usePackPurchases,
   useRecordPackPurchase,
   useSessionPacks,
@@ -12,7 +11,7 @@ import { Button, Select } from "@nexus/ui-core";
 import { useId, useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
-import { usePlanLearnerName } from "../m38/SupportPlanList";
+import { LearnerField } from "../../app/PersonField";
 
 /** Invoices a paid pack may not name (D108): never issued, cancelled or written off. */
 const UNUSABLE = new Set(["draft", "void", "written_off"]);
@@ -27,8 +26,6 @@ export function PackPurchaseForm() {
   const { locale } = useRuntime();
   const safe = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const online = useOnline();
-  const name = usePlanLearnerName();
-  const learners = useLearners();
   const packs = useSessionPacks();
   const purchases = usePackPurchases();
   const record = useRecordPackPurchase();
@@ -88,17 +85,15 @@ export function PackPurchaseForm() {
       <h2 id={prefix + "title"} className="text-section-title font-semibold text-text-primary">
         {t("m41.purchase.title")}
       </h2>
-      <Select
+      <LearnerField
         label={t("m41.purchase.learner")}
         value={learnerId}
-        onChange={(e) => {
-          setLearnerId(e.target.value);
+        onChange={(id) => {
+          setLearnerId(id);
           setInvoiceId("");
         }}
         placeholder={t("m41.purchase.learnerPlaceholder")}
-        options={(learners.data?.items ?? [])
-          .filter((row) => row.status === "enrolled")
-          .map((row, index) => ({ value: row.id, label: name(row.id, index) }))}
+        filter={{ status: "enrolled" }}
       />
       <Select
         label={t("m41.purchase.pack")}

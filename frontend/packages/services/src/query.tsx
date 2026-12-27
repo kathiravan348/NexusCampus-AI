@@ -9,7 +9,6 @@ import {
   QueryClient,
   QueryClientProvider,
   defaultShouldDehydrateQuery,
-  keepPreviousData,
   useQuery,
   useQueryClient,
   type QueryClientConfig,
@@ -35,7 +34,7 @@ import {
 import { ApiClient, ApiRequestError } from "./client";
 import { serverDeviceId } from "./device";
 import { DATA_MODE, type DataMode } from "./config";
-import type { KeyScope } from "./keys";
+import { queryKeys, type KeyScope } from "./keys";
 import { getMockScenario, useSession, type SessionIdentity, type SignOutGuard } from "./session";
 
 /** Cache key of the whole persisted query client inside the user's encrypted L1 store. */
@@ -246,6 +245,10 @@ export interface ScopedQueryOptions {
   readonly gcTime?: number;
 }
 
+/** Whether an answer belongs to this user and tenant; a kept one must never be somebody else's (O-3). */
+const isOf = (scope: KeyScope, key: QueryKey | undefined) =>
+  queryKeys.scope(scope).every((part, i) => key?.[i] === part);
+
 /** A query for the signed-in user; disabled (never fetched) while signed out. */
 export function useScopedQuery<T>(
   key: (scope: KeyScope) => QueryKey,
@@ -255,12 +258,14 @@ export function useScopedQuery<T>(
   options: ScopedQueryOptions = {},
 ): UseQueryResult<T, Error> {
   const { client, scope } = useServices();
-  return useQuery({
+  return useQuery<T, Error>({
     queryKey: scope ? key(scope) : ["signed-out"],
     queryFn: ({ signal }) => fetch(client, signal),
     enabled: scope !== null && enabled,
     ...(meta ? { meta } : {}),
-    ...(options.keepPrevious ? { placeholderData: keepPreviousData } : {}),
+    ...(options.keepPrevious && scope
+      ? { placeholderData: (last, query) => (isOf(scope, query?.queryKey) ? last : undefined) }
+      : {}),
     ...(options.gcTime === undefined ? {} : { gcTime: options.gcTime }),
   });
 }

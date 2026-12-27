@@ -1,6 +1,6 @@
 import type { SportTeam, SquadMember } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { useLearners, usePeople, useSportTeams } from "@nexus/services";
+import { useNamesOfLearners, useSportTeams } from "@nexus/services";
 import { Badge, Button, EmptyState, Switch } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
@@ -69,23 +69,16 @@ export function DialogFooter({
   );
 }
 
-export function useLearnerOptions(filterIds?: readonly string[]) {
+/** Learners of a squad by name, for a drop-down. */
+export function useLearnerOptions(learnerIds: readonly string[]) {
   const t = useText();
   const canReadLearners = useM65Permission("m13.learner.read");
-  const learners = useLearners();
-  const people = usePeople();
-  return useMemo(() => {
-    const byPerson = new Map(
-      (people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]),
-    );
-    const learnerById = new Map((learners.data?.items ?? []).map((l) => [l.id, l]));
-    const ids = filterIds ?? (learners.data?.items ?? []).map((l) => l.id);
-    return ids.map((id) => {
-      const learner = canReadLearners ? learnerById.get(id) : undefined;
-      const name = learner ? byPerson.get(learner.personId) : undefined;
-      return { value: id, label: name ?? t("m65.learner.fallback") };
-    });
-  }, [canReadLearners, filterIds, learners.data, people.data, t]);
+  const { names } = useNamesOfLearners(learnerIds, canReadLearners);
+  return useMemo(
+    () =>
+      learnerIds.map((id) => ({ value: id, label: names.get(id) ?? t("m65.learner.fallback") })),
+    [learnerIds, names, t],
+  );
 }
 
 /** Sports teams and squads (M65, `m65.sports.read`). Squads are rendered strictly as the server scopes them. */

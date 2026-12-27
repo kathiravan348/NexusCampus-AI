@@ -22,6 +22,9 @@ export function useIssuedDocuments(learnerId: string | null = null) {
     (s) => queryKeys.m23.issuedDocuments(s, learnerId),
     (c, signal) =>
       c.get("/issued-documents", IssuedDocumentPage, { ...all, learnerId }, { signal }),
+    true,
+    undefined,
+    { keepPrevious: true },
   );
 }
 

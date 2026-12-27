@@ -41,7 +41,7 @@ describe("ThreadView", () => {
     expect(within(items[0]!).getByText("Earlier welcome note.")).toBeVisible();
     expect(within(items[1]!).getByText("You")).toBeVisible();
     expect(within(items[1]!).getByText("Edited")).toBeVisible();
-    expect(within(items[2]!).getByText(otherName)).toBeVisible();
+    expect(await within(items[2]!).findByText(otherName)).toBeVisible();
 
     const textbox = screen.getByLabelText(/Reply/);
     fireEvent.change(textbox, { target: { value: "See you on Thursday" } });

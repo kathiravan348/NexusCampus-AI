@@ -79,9 +79,9 @@ describe("IssueCredentialForm", () => {
     }
     renderForm();
     const dialog = await screen.findByRole("dialog");
-    fireEvent.change(await within(dialog).findByLabelText(/Learner/), {
-      target: { value: LEARNER.rvMia },
-    });
+    const learner = await within(dialog).findByLabelText<HTMLSelectElement>(/Learner/);
+    await waitFor(() => expect(learner.options.length).toBeGreaterThan(1));
+    fireEvent.change(learner, { target: { value: LEARNER.rvMia } });
     const boxes = await within(dialog).findAllByRole("checkbox");
     expect(boxes.length).toBeGreaterThanOrEqual(11);
     for (let i = 0; i < 10; i += 1) fireEvent.click(boxes[i]!);

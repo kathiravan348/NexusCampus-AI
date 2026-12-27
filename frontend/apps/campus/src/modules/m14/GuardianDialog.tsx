@@ -2,26 +2,25 @@ import {
   GuardianInputSchema,
   GuardianEditSchema,
   type GuardianRelationshipView,
-  type Person,
   type GuardianRelationshipKind,
   type PickupRight,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
 import { Input, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { PersonField } from "../../app/PersonField";
 import { useRuntime } from "../../app/TenantRuntime";
 import { todayIn } from "../m02/accessShared";
 import { useFamilyForm, value } from "./HouseholdDialog";
 
 interface Props {
   learnerPersonId: string;
-  people: ReadonlyMap<string, Person>;
   row?: GuardianRelationshipView;
   end?: boolean;
   kinds: Readonly<Record<GuardianRelationshipKind, MessageKey>>;
   rights: Readonly<Record<PickupRight, MessageKey>>;
 }
-export function GuardianDialog({ learnerPersonId, people, row, kinds, rights, end }: Props) {
+export function GuardianDialog({ learnerPersonId, row, kinds, rights, end }: Props) {
   const t = useText();
   const { dialog, restricted, error, open } = useFamilyForm();
   const today = todayIn(useRuntime().timeZone);
@@ -80,21 +79,15 @@ export function GuardianDialog({ learnerPersonId, people, row, kinds, rights, en
       <>
         {!row && (
           <>
-            <Select
+            <PersonField
               label={t("m14.write.person")}
+              noneLabel={t("m14.write.new")}
               value={id}
-              onChange={(e) => setId(e.target.value)}
-              options={[
-                { value: "", label: t("m14.write.new") },
-                ...Array.from(people.values())
-                  .filter(
-                    (p) => !p.isMinor && p.id !== learnerPersonId && p.retentionState === "active",
-                  )
-                  .map((p) => ({
-                    value: p.id,
-                    label: [p.legalName, p.phone, p.email].filter(Boolean).join(" · "),
-                  })),
-              ]}
+              onChange={setId}
+              accept={(p) =>
+                !p.isMinor && p.id !== learnerPersonId && p.retentionState === "active"
+              }
+              hint={(p) => [p.phone, p.email].filter(Boolean).join(" · ")}
             />
             {!id && (
               <>

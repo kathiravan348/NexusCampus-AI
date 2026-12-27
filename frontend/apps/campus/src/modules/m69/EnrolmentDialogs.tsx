@@ -11,8 +11,9 @@ import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { camel } from "../m38/SupportPlanList";
-import { m69ErrorKey, useLearnerOptions, useM69Permission } from "./actionError";
+import { m69ErrorKey, useM69Permission } from "./actionError";
 import { DialogFooter } from "./DialogFooter";
+import { LearnerField, useStartLearner } from "../../app/PersonField";
 
 /** Online-only Nominate learner dialog on an active agreement (`m69.international.manage`). */
 export function NominateDialog({
@@ -64,7 +65,6 @@ function NominateForm({
 }) {
   const t = useText();
   const online = useOnline();
-  const learners = useLearnerOptions();
   const nominate = useAddExchangeEnrolment();
   const allowed: readonly ("inbound" | "outbound")[] =
     agreement.direction === "both" ? ["inbound", "outbound"] : [agreement.direction];
@@ -73,7 +73,7 @@ function NominateForm({
   const [term, setTerm] = useState("");
   const [termErr, setTermErr] = useState<MessageKey | null>(null);
   const [error, setError] = useState<MessageKey | null>(null);
-  const selected = learnerId || learners[0]?.value || "";
+  const selected = useStartLearner(learnerId);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -98,11 +98,10 @@ function NominateForm({
 
   return (
     <form noValidate onSubmit={(e) => void submit(e)} className="space-y-3">
-      <Select
+      <LearnerField
         label={t("m69.profile.form.learner")}
-        options={learners}
         value={selected}
-        onChange={(e) => setLearnerId(e.target.value)}
+        onChange={(id) => setLearnerId(id)}
       />
       <Select
         label={t("m69.enrolment.form.direction")}

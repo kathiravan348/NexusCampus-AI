@@ -108,11 +108,22 @@ def test_words_filters_and_order(school: Engine, client: TestClient, kc: FakeKey
     ids = client.get(URL, params={"ids": "s890-b,s890-a,nobody", "sort": "number"}).json()
     assert [row["id"] for row in ids["items"]] == ["s890-b", "s890-a"]
     assert client.get(URL, params={"personIds": "s890-c"}).json()["total"] == 1
+    by_profile = client.get(URL, params={"roleProfileIds": "s890-c,nobody", "institutionId": "ins-ls"}).json()
+    assert [row["id"] for row in by_profile["items"]] == ["s890-c"]
+    assert client.get(URL, params={"institutionId": "ins-rv"}).json()["total"] == 0
     assert client.get(PEOPLE, params={"ids": "s890-c"}).json()["total"] == 1
 
 
 @pytest.mark.parametrize(
-    "query", ["status=gone", "sort=email", "ids=" + ",".join(f"x{n}" for n in range(101)), "ids=,", "page=0"]
+    "query",
+    [
+        "status=gone",
+        "sort=email",
+        "ids=" + ",".join(f"x{n}" for n in range(101)),
+        "ids=,",
+        "roleProfileIds=,",
+        "page=0",
+    ],
 )
 def test_wrong_filters_answer_400(client: TestClient, kc: FakeKeycloak, query: str) -> None:
     sign_in(client, kc)

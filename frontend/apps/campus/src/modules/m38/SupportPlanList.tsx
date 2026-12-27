@@ -1,6 +1,6 @@
 import type { SupportPlan } from "@nexus/contracts";
 import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { useLearners, usePeople } from "@nexus/services";
+import { useNamesOfLearners } from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
 
@@ -12,15 +12,12 @@ export function camel<S extends string>(value: S): Camel<S> {
   return value.replace(/_([a-z0-9])/g, (_, c: string) => c.toUpperCase()) as Camel<S>;
 }
 
-/** Learner display name; a numbered fallback when the viewer may not read the name. */
-export function usePlanLearnerName() {
+/** Names of the learners on the screen; a numbered fallback for those the viewer may not read. */
+export function usePlanLearnerName(learnerIds: readonly (string | null | undefined)[]) {
   const t = useText();
-  const learners = useLearners();
-  const people = usePeople();
-  const names = new Map(people.data?.items.map((p) => [p.id, p.legalName]));
-  const byId = new Map(learners.data?.items.map((l) => [l.id, names.get(l.personId)]));
+  const { names } = useNamesOfLearners(learnerIds);
   return (learnerId: string, index: number) =>
-    byId.get(learnerId) ?? t("m38.list.learnerNumber", { number: index + 1 });
+    names.get(learnerId) ?? t("m38.list.learnerNumber", { number: index + 1 });
 }
 
 /** Calendar date in the viewer's locale (never shifted by a time zone). */
@@ -38,7 +35,7 @@ export function SupportPlanList({
   onOpen: (planId: string) => void;
 }) {
   const t = useText();
-  const name = usePlanLearnerName();
+  const name = usePlanLearnerName(plans.map((plan) => plan.learnerId));
   const date = useCalendarDate();
   if (plans.length === 0) return <EmptyState title={t("m38.list.empty")} />;
   return (

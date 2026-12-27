@@ -1,5 +1,5 @@
 import { formatDateTime, formatNumber, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { useAssignmentSubmissions, useLearners, usePeople } from "@nexus/services";
+import { useAssignmentSubmissions, useNamesOfLearners } from "@nexus/services";
 import { Badge, Card } from "@nexus/ui-core";
 import { Clock, FilePenLine, RotateCcw, Send, Undo2 } from "lucide-react";
 import { LastSynced } from "../../app/LastSynced";
@@ -26,8 +26,7 @@ export function SubmissionList({ assignmentId }: { assignmentId: string }) {
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const submissions = useAssignmentSubmissions(assignmentId);
-  const learners = useLearners();
-  const people = usePeople();
+  const { names } = useNamesOfLearners((submissions.data?.items ?? []).map((row) => row.learnerId));
   return (
     <Card headingAs="h3" title={t("m32.list.submissions")}>
       <LastSynced updatedAt={submissions.dataUpdatedAt} />
@@ -38,8 +37,6 @@ export function SubmissionList({ assignmentId }: { assignmentId: string }) {
       ) : (
         <ul className="space-y-2">
           {submissions.data.items.map((row) => {
-            const learner = learners.data?.items.find((l) => l.id === row.learnerId);
-            const person = people.data?.items.find((p) => p.id === learner?.personId);
             const Icon = icons[row.status];
             return (
               <li
@@ -47,7 +44,7 @@ export function SubmissionList({ assignmentId }: { assignmentId: string }) {
                 className="flex flex-wrap items-center gap-3 rounded-md border border-border-default p-3"
               >
                 <span className="break-words font-medium">
-                  {person?.legalName || row.learnerId}
+                  {names.get(row.learnerId) ?? row.learnerId}
                 </span>
                 <Badge tone="info">
                   <Icon className="size-4" aria-hidden="true" />

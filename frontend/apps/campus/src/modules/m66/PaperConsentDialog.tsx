@@ -7,9 +7,10 @@ import {
 import { useText, type MessageKey } from "@nexus/i18n";
 import {
   ApiRequestError,
+  personName,
   useGuardianRelationships,
-  useLearners,
-  usePeople,
+  useLearnersByIds,
+  usePeopleByIds,
   useRecordTripConsent,
   useUploadTripConsentFile,
 } from "@nexus/services";
@@ -43,8 +44,6 @@ function PaperConsentForm({
 }) {
   const t = useText();
   const online = useOnline();
-  const learners = useLearners();
-  const people = usePeople();
   const uploadFile = useUploadTripConsentFile();
   const recordConsent = useRecordTripConsent();
   const fileInputId = useId();
@@ -59,27 +58,28 @@ function PaperConsentForm({
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
   const effLearnerId = trip.learnerIds.includes(learnerId) ? learnerId : (trip.learnerIds[0] ?? "");
-  const selectedLearner = (learners.data?.items ?? []).find((l) => l.id === effLearnerId) ?? null;
+  const selectedLearner = useLearnersByIds([effLearnerId]).byId.get(effLearnerId) ?? null;
   const relationships = useGuardianRelationships(selectedLearner?.personId ?? null);
 
-  const personNames = useMemo(
-    () => new Map((people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName])),
-    [people.data],
-  );
+  const { byId: people } = usePeopleByIds([
+    selectedLearner?.personId,
+    ...(relationships.data?.items ?? []).map((rel) => rel.guardianPersonId),
+  ]);
   const guardianOptions = useMemo(() => {
-    if (!people.data?.items.some((p) => p.id === selectedLearner?.personId && p.isMinor)) return [];
+    if (!people.get(selectedLearner?.personId ?? "")?.isMinor) return [];
     const seen = new Set<string>();
     return (relationships.data?.items ?? []).flatMap((rel) => {
       if (seen.has(rel.guardianPersonId)) return [];
       seen.add(rel.guardianPersonId);
+      const guardian = people.get(rel.guardianPersonId);
       return [
         {
           value: rel.guardianPersonId,
-          label: personNames.get(rel.guardianPersonId) ?? t("m66.consent.paper.guardian"),
+          label: guardian ? personName(guardian) : t("m66.consent.paper.guardian"),
         },
       ];
     });
-  }, [relationships.data, personNames, people.data, selectedLearner, t]);
+  }, [relationships.data, people, selectedLearner, t]);
 
   const effGuardianId = guardianOptions.some((o) => o.value === guardianPersonId)
     ? guardianPersonId

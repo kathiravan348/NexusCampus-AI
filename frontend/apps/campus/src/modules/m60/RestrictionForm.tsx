@@ -4,12 +4,13 @@ import {
   type GateRestrictionKind,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { useCreateGateRestriction, useLearners, usePeople } from "@nexus/services";
+import { useCreateGateRestriction } from "@nexus/services";
 import { Button, Input, Modal, Select, Textarea } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { camel } from "../m38/SupportPlanList";
 import { DialogFooter, m60ErrorKey, serverFieldPaths, useM60Permission } from "./PassesTab";
+import { LearnerField } from "../../app/PersonField";
 
 type FieldName = "subjectName" | "learnerId" | "note" | "activeFrom" | "activeTo";
 type FieldErrors = Partial<Record<FieldName, MessageKey>>;
@@ -40,27 +41,14 @@ function LearnerSelectField({
   readonly onChange: (next: string) => void;
 }) {
   const t = useText();
-  const learners = useLearners();
-  const people = usePeople();
-  const names = new Map(
-    (people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]),
-  );
-  const options = (learners.data?.items ?? []).map((learner) => ({
-    value: learner.id,
-    label: names.get(learner.personId)
-      ? `${names.get(learner.personId)} (${learner.learnerNumber})`
-      : learner.learnerNumber,
-  }));
-
   return (
-    <Select
+    <LearnerField
       label={t("m60.restriction.create.learner")}
       placeholder={t("m60.restriction.create.learnerPlaceholder")}
-      options={options}
       value={value}
       required
       className="min-h-11"
-      onChange={(e) => onChange(e.target.value)}
+      onChange={(id) => onChange(id)}
       {...(error ? { error: t(error) } : {})}
     />
   );

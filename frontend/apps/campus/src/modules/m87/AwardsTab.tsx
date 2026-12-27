@@ -13,9 +13,8 @@ import {
   useAidProgrammes,
   useAidRenewalChecks,
   useAidSponsorReports,
-  useLearners,
-  usePeople,
   type useAidSponsors,
+  useNamesOfLearners,
 } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import type { ComponentProps, ReactNode } from "react";
@@ -79,13 +78,10 @@ export function AwardsTab({ sponsors }: { readonly sponsors?: ReturnType<typeof 
   const renewals = useAidRenewalChecks();
   const disbursements = useAidDisbursements();
   const reports = useAidSponsorReports();
-  const learners = useLearners();
-  const people = usePeople();
-  const names = new Map(
-    people.data?.items.map((row) => [row.id, row.preferredName || row.legalName]),
-  );
-  const learnerNames = new Map(
-    learners.data?.items.map((row) => [row.id, names.get(row.personId) ?? row.learnerNumber]),
+  const { names: learnerNames } = useNamesOfLearners(
+    [awards, renewals].flatMap((q) =>
+      (q.data?.items ?? []).map((row) => ("learnerId" in row ? row.learnerId : null)),
+    ),
   );
   const programmeNames = new Map(programmes.data?.items.map((row) => [row.id, row.name]));
   const sponsorNames = new Map(sponsors?.data?.items.map((row) => [row.id, row.name]));

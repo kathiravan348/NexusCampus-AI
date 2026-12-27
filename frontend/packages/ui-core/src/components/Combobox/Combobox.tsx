@@ -8,7 +8,7 @@ export interface ComboboxOption {
   value: string;
   label: string;
   /** Second line, e.g. a number that tells two people with the same name apart. */
-  hint?: string;
+  hint?: string | undefined;
 }
 
 export interface ComboboxProps {

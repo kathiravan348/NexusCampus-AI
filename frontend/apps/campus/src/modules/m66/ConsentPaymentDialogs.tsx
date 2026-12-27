@@ -5,7 +5,7 @@ import {
   type TripConsent,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { useLearners, usePeople, useRecordTripConsent } from "@nexus/services";
+import { useNamesOfLearners, useRecordTripConsent } from "@nexus/services";
 import { Button, Modal, Select, Switch } from "@nexus/ui-core";
 import { useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { useOnline } from "../../app/RouteGuard";
@@ -26,18 +26,11 @@ type LearnerSelProps = {
 
 function LearnerSelectWithNames({ learnerIds, value, onChange }: LearnerSelProps) {
   const t = useText();
-  const learners = useLearners();
-  const people = usePeople();
-  const options = useMemo(() => {
-    const pNames = new Map(
-      (people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]),
-    );
-    const lNames = new Map((learners.data?.items ?? []).map((l) => [l.id, pNames.get(l.personId)]));
-    return learnerIds.map((id) => ({
-      value: id,
-      label: lNames.get(id) ?? t("m61.patient.learner"),
-    }));
-  }, [learnerIds, learners.data, people.data, t]);
+  const { names } = useNamesOfLearners(learnerIds);
+  const options = learnerIds.map((id) => ({
+    value: id,
+    label: names.get(id) ?? t("m61.patient.learner"),
+  }));
   return (
     <Select
       label={t("m66.consent.form.learner")}

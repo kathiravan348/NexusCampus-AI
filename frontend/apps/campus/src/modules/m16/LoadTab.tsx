@@ -1,6 +1,6 @@
 import type { Person, RoleProfile, SubjectOffering, TeacherLoad } from "@nexus/contracts";
 import { formatNumber, isPseudoLocale, SOURCE_LOCALE, useText, type Translate } from "@nexus/i18n";
-import { ApiRequestError, useMe, usePeople, useTeacherLoad } from "@nexus/services";
+import { ApiRequestError, useMe, usePeopleByIds, useTeacherLoad } from "@nexus/services";
 import { Badge, Button, Card, EmptyState, Skeleton } from "@nexus/ui-core";
 import { ShieldX, Users } from "lucide-react";
 import { useMemo } from "react";
@@ -13,7 +13,7 @@ function formatPersonName(person: Person): string {
 }
 
 /**
- * Resolves a staff role profile ID to a display name only from people returned by `usePeople()`
+ * Resolves a staff role profile ID to a display name only from people the viewer may read
  * (respecting `GET /people` directory visibility in `m02.ts`).
  */
 export function resolveStaffName(
@@ -26,14 +26,21 @@ export function resolveStaffName(
     const self = peopleById.get(own.personId);
     if (self) return formatPersonName(self);
   }
-  const direct = peopleById.get(staffProfileId);
-  if (direct) return formatPersonName(direct);
   const match = STAFF_PROFILE_PREFIX.exec(staffProfileId);
   if (match?.[1]) {
     const person = peopleById.get(`per-${match[1]}`);
     if (person) return formatPersonName(person);
   }
   return null;
+}
+
+/** Ids of the people who may stand behind these staff profiles. */
+function personIdsOf(staffProfileIds: readonly string[], ownProfiles: readonly RoleProfile[]) {
+  return staffProfileIds.flatMap((id) => {
+    const own = ownProfiles.find((profile) => profile.id === id);
+    const named = STAFF_PROFILE_PREFIX.exec(id)?.[1];
+    return own ? [own.personId] : named ? [`per-${named}`] : [];
+  });
 }
 
 /** Builds unique selectable staff options from teacher load and subject offerings. */
@@ -64,19 +71,27 @@ export function buildStaffOptions(
 export function useStaffOptions(offerings: readonly SubjectOffering[]) {
   const t = useText();
   const me = useMe();
-  const people = usePeople();
   const load = useTeacherLoad();
+  const { byId: people } = usePeopleByIds(
+    personIdsOf(
+      [
+        ...(load.data?.items ?? []).map((row) => row.staffProfileId),
+        ...offerings.flatMap((row) => row.staffProfileIds),
+      ],
+      me.data?.roleProfiles ?? [],
+    ),
+  );
   return useMemo(
     () =>
       buildStaffOptions(
         load.data?.items ?? [],
         offerings,
-        people.data?.items ?? [],
+        [...people.values()],
         me.data?.person,
         me.data?.roleProfiles ?? [],
         t,
       ),
-    [load.data?.items, offerings, people.data?.items, me.data, t],
+    [load.data?.items, offerings, people, me.data, t],
   );
 }
 
@@ -85,18 +100,20 @@ export function LoadTab() {
   const t = useText();
   const { locale } = useRuntime();
   const me = useMe();
-  const people = usePeople();
   const load = useTeacherLoad();
+  const { byId: people } = usePeopleByIds(
+    personIdsOf(
+      (load.data?.items ?? []).map((row) => row.staffProfileId),
+      me.data?.roleProfiles ?? [],
+    ),
+  );
 
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const peopleById = useMemo(() => {
-    const map = new Map<string, Person>();
-    for (const person of people.data?.items ?? []) {
-      map.set(person.id, person);
-    }
+    const map = new Map(people);
     if (me.data?.person) map.set(me.data.person.id, me.data.person);
     return map;
-  }, [people.data?.items, me.data?.person]);
+  }, [people, me.data?.person]);
 
   if (load.isPending && !load.data) {
     return (

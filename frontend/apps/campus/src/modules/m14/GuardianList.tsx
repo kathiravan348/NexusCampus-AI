@@ -8,7 +8,12 @@ import {
   useText,
   type MessageKey,
 } from "@nexus/i18n";
-import { ApiRequestError, useAuthorisedPickups, useGuardianRelationships } from "@nexus/services";
+import {
+  ApiRequestError,
+  useAuthorisedPickups,
+  useGuardianRelationships,
+  usePeopleByIds,
+} from "@nexus/services";
 import { Badge, Button, EmptyState, Skeleton, type BadgeProps } from "@nexus/ui-core";
 import { Phone, TriangleAlert } from "lucide-react";
 import { FamilyPrint } from "./FamilyPrint";
@@ -136,7 +141,6 @@ function AuthorisedPickupsSection({
 
 export interface GuardianListProps {
   readonly learnerPersonId: string;
-  readonly peopleById: ReadonlyMap<string, Person>;
   /** When true (default), renders authorised non-guardian pickups below the guardians list. */
   readonly showPickups?: boolean;
   /** Heading level used when subheadings are shown inside this section. */
@@ -149,7 +153,6 @@ export interface GuardianListProps {
  */
 export function GuardianList({
   learnerPersonId,
-  peopleById,
   showPickups = true,
   headingAs = "h4",
 }: GuardianListProps) {
@@ -159,11 +162,14 @@ export function GuardianList({
   const today = todayIn(useRuntime().timeZone);
   const props = {
     learnerPersonId,
-    people: peopleById,
     kinds: RELATIONSHIP_KIND_KEY,
     rights: PICKUP_RIGHT_KEY,
   };
   const relationships = useGuardianRelationships(learnerPersonId);
+  const guardians = usePeopleByIds(
+    (relationships.data?.items ?? []).map((row) => row.guardianPersonId),
+  );
+  const peopleById = guardians.byId;
   const Heading = headingAs;
 
   const sorted = [...(relationships.data?.items ?? [])].sort(
@@ -187,6 +193,7 @@ export function GuardianList({
         )}
         {showPickups &&
           relationships.data &&
+          !guardians.isUpdating &&
           !sorted.some(
             (r) =>
               r.pickupRight !== "court_restricted" &&

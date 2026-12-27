@@ -113,32 +113,44 @@ export function usePeopleByIds(ids: Ids, enabled = true): Found<Person> {
     { keepPrevious: true },
   );
   const byId = useMemo(() => new Map((data ?? []).map((row) => [row.id, row])), [data]);
-  const isUpdating = isLoading || isPlaceholderData;
+  const isUpdating = enabled && wanted.length > 0 && (isLoading || isPlaceholderData);
   return { byId, isLoading, isUpdating, isError, error, refetch };
 }
 
-/** The learners with these ids whom the viewer may see. */
-export function useLearnersByIds(ids: Ids, enabled = true): Found<Learner> {
+/** Which id is known: the learner's own, the person's or that of the learner profile. */
+export type LearnerIdKind = "ids" | "personIds" | "roleProfileIds";
+
+/** The learners with these ids whom the viewer may see, by learner id. */
+export function useLearnersByIds(
+  ids: Ids,
+  enabled = true,
+  kind: LearnerIdKind = "ids",
+): Found<Learner> {
   const wanted = useIds(ids);
   const { data, isLoading, isPlaceholderData, isError, error, refetch } = useScopedQuery<Learner[]>(
-    (s) => queryKeys.m13.learnersByIds(s, wanted),
+    (s) => queryKeys.m13.learnersByIds(s, kind, wanted),
     (c, signal) =>
       inParts(wanted, (part) =>
-        read(c, "/learners", LearnerPage, { ids: part, ...wholePart }, signal),
+        read(c, "/learners", LearnerPage, { [kind]: part, ...wholePart }, signal),
       ),
     enabled && wanted.length > 0,
     undefined,
     { keepPrevious: true },
   );
   const byId = useMemo(() => new Map((data ?? []).map((row) => [row.id, row])), [data]);
-  const isUpdating = isLoading || isPlaceholderData;
+  const isUpdating = enabled && wanted.length > 0 && (isLoading || isPlaceholderData);
   return { byId, isLoading, isUpdating, isError, error, refetch };
 }
 
 export const personName = (person: Person): string => person.preferredName ?? person.legalName;
 
+const KEY_OF = { ids: "id", personIds: "personId", roleProfileIds: "roleProfileId" } as const;
+
 export interface LearnerNames {
-  /** Learner id → name, or the learner number where the viewer may not read the name. */
+  /**
+   * Name by the id that was asked for, or the learner number where the viewer may not read the name. A name that is
+   * still on its way is missing.
+   */
   readonly names: ReadonlyMap<string, string>;
   readonly learners: ReadonlyMap<string, Learner>;
   readonly people: ReadonlyMap<string, Person>;
@@ -148,9 +160,13 @@ export interface LearnerNames {
   readonly error: Error | null;
 }
 
-/** Names for the learners on the screen. */
-export function useNamesOfLearners(learnerIds: Ids, enabled = true): LearnerNames {
-  const learners = useLearnersByIds(learnerIds, enabled);
+/** Names for the learners on the screen, e.g. `kind` "roleProfileIds" for borrowers. */
+export function useNamesOfLearners(
+  ids: Ids,
+  enabled = true,
+  kind: LearnerIdKind = "ids",
+): LearnerNames {
+  const learners = useLearnersByIds(ids, enabled, kind);
   const people = usePeopleByIds(
     [...learners.byId.values()].map((row) => row.personId),
     enabled,
@@ -159,10 +175,12 @@ export function useNamesOfLearners(learnerIds: Ids, enabled = true): LearnerName
     const found = new Map<string, string>();
     for (const row of learners.byId.values()) {
       const person = people.byId.get(row.personId);
-      found.set(row.id, person ? personName(person) : row.learnerNumber);
+      if (person || !people.isUpdating) {
+        found.set(row[KEY_OF[kind]], person ? personName(person) : row.learnerNumber);
+      }
     }
     return found;
-  }, [learners.byId, people.byId]);
+  }, [learners.byId, people.byId, people.isUpdating, kind]);
   return {
     names,
     learners: learners.byId,

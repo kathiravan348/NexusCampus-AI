@@ -1,28 +1,33 @@
 import { IssuedDocumentKindSchema } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import { ApiRequestError, useIssuedDocuments, useLearners, useMe } from "@nexus/services";
+import { ApiRequestError, useIssuedDocuments, useMe, useNamesOfLearners } from "@nexus/services";
 import { Button, EmptyState, Select, Skeleton } from "@nexus/ui-core";
 import { useState } from "react";
 import { useSearchParams } from "react-router";
 import { LastSynced } from "../../app/LastSynced";
 import { useOnline } from "../../app/RouteGuard";
 import { Forbidden } from "../../pages/Forbidden";
-import { useLearnerNames } from "../m18/InvoicesTab";
 import { DocumentList } from "./DocumentList";
 import { DocumentView } from "./DocumentView";
 import { IdCardsDialog } from "./IdCardsDialog";
 import { IssueDialog } from "./IssueDialog";
+import { LearnerField, useFirstLearners } from "../../app/PersonField";
 
 export function DocumentsPage() {
   const t = useText();
   const online = useOnline();
   const me = useMe();
-  const documents = useIssuedDocuments();
-  const names = useLearnerNames(true);
   const [learnerId, setLearnerId] = useState("");
+  const staff = !!me.data?.permissions.includes("m23.documents.read");
+  // For staff the server looks for the documents of the chosen learner, who may stand far down the list.
+  const documents = useIssuedDocuments(staff ? learnerId || null : null);
   const [kind, setKind] = useState("");
   const [open, setOpen] = useState<"issue" | "cards" | null>(null);
-  const directory = useLearners();
+  const family = useFirstLearners(undefined, me.data !== undefined && !staff);
+  const { names } = useNamesOfLearners([
+    ...(documents.data?.items ?? []).map((row) => row.learnerId),
+    ...(staff ? [] : family.rows.map((row) => row.id)),
+  ]);
   const [params, setParams] = useSearchParams();
   const id = params.get("document");
   if ([me.error, documents.error].some((e) => e instanceof ApiRequestError && e.status === 403)) {
@@ -30,13 +35,11 @@ export function DocumentsPage() {
   }
 
   const may = (permission: string) => !!me.data?.permissions.includes(permission);
-  const staff = may("m23.documents.read");
   const canIssue = may("m23.documents.issue");
   const canLearners = may("m13.learner.read");
   const canStaff = may("m47.staff.read");
-  const everyone = directory.data?.items ?? [];
   const items = documents.data?.items ?? [];
-  const learners = new Set(names.keys());
+  const learners = new Set(family.rows.map((row) => row.id));
   for (const row of items) {
     if (row.learnerId !== null) learners.add(row.learnerId);
   }
@@ -116,7 +119,16 @@ export function DocumentsPage() {
       ) : (
         <>
           <div className="grid gap-3 sm:grid-cols-2">
-            {(staff || learners.size > 1) && (
+            {staff && (
+              <LearnerField
+                className="min-h-11"
+                label={t("m23.filter.learner")}
+                noneLabel={t("m23.filter.allLearners")}
+                value={learnerId}
+                onChange={(id) => setLearnerId(id)}
+              />
+            )}
+            {!staff && learners.size > 1 && (
               <Select
                 className="min-h-11"
                 label={t("m23.filter.learner")}
@@ -147,21 +159,25 @@ export function DocumentsPage() {
               />
             )}
           </div>
-          <DocumentList
-            documents={items.filter(
-              (row) =>
-                (!learnerId || row.learnerId === learnerId) &&
-                (!staff || !kind || row.kind === kind),
-            )}
-            names={names}
-            onOpen={openDocument}
-          />
+          {documents.isPlaceholderData ? (
+            <div role="status" aria-label={t("common.loading")}>
+              <Skeleton className="h-24 w-full" />
+            </div>
+          ) : (
+            <DocumentList
+              documents={items.filter(
+                (row) =>
+                  (!learnerId || row.learnerId === learnerId) &&
+                  (!staff || !kind || row.kind === kind),
+              )}
+              names={names}
+              onOpen={openDocument}
+            />
+          )}
         </>
       )}
       {open === "issue" && (
         <IssueDialog
-          learners={everyone}
-          names={names}
           learnerId={learnerId}
           online={online}
           onClose={() => setOpen(null)}
@@ -173,8 +189,6 @@ export function DocumentsPage() {
       )}
       {open === "cards" && (
         <IdCardsDialog
-          learners={everyone}
-          names={names}
           canLearners={canLearners}
           canStaff={canStaff}
           onClose={() => setOpen(null)}

@@ -9,7 +9,7 @@ import { useRecordTripRollCall, useThisDeviceId } from "@nexus/services";
 import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
 import { camel } from "../m38/SupportPlanList";
-import { usePatientName } from "../m61/usePatientName";
+import { useLearnerNamesReady, usePatientName } from "../m61/usePatientName";
 import { m66ErrorKey, useM66Permission } from "./actionError";
 
 function LearnerMarkSelect({
@@ -166,6 +166,7 @@ export function RollCallForm({
   const [open, setOpen] = useState(false);
 
   const allowed = (canManage || (canRollCall && isTripStaff)) && trip.status === "running";
+  useLearnerNamesReady(allowed ? trip.learnerIds : []);
   if (!allowed) return null;
 
   return (

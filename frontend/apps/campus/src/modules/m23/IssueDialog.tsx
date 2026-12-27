@@ -2,14 +2,19 @@ import {
   CertificateInputSchema,
   CertificateKindSchema,
   type CertificateKind,
-  type Learner,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { useCalendars, useIssueCertificate, useLearnerEnrolments } from "@nexus/services";
+import {
+  useCalendars,
+  useIssueCertificate,
+  useLearnerEnrolments,
+  useLearnersByIds,
+} from "@nexus/services";
 import { Modal, Select, Textarea } from "@nexus/ui-core";
 import { useState } from "react";
 import { FormAlert, FormFooter, refusedPath } from "../m15/structureForm";
 import { focusFirstProblem, problemsOf } from "../m18/feeForm";
+import { LearnerField } from "../../app/PersonField";
 
 const FORM = "m23-issue-form";
 const REFUSED: Readonly<Record<string, MessageKey>> = {
@@ -22,8 +27,6 @@ const REFUSED: Readonly<Record<string, MessageKey>> = {
 };
 
 export interface IssueDialogProps {
-  readonly learners: readonly Learner[];
-  readonly names: ReadonlyMap<string, string>;
   /** The learner chosen on the page, when there is one. */
   readonly learnerId: string;
   readonly online: boolean;
@@ -33,7 +36,7 @@ export interface IssueDialogProps {
 
 /** Issues one certificate; the server reads the facts and keeps them with the document (NEX-814). */
 export function IssueDialog(props: IssueDialogProps) {
-  const { learners, names, online, onIssued, onClose } = props;
+  const { online, onIssued, onClose } = props;
   const t = useText();
   const issue = useIssueCertificate();
   const [learnerId, setLearnerId] = useState(props.learnerId);
@@ -42,7 +45,7 @@ export function IssueDialog(props: IssueDialogProps) {
   const [words, setWords] = useState({ purpose: "", conduct: "", reason: "" });
   const [problems, setProblems] = useState<ReadonlySet<string>>(new Set());
   const [alert, setAlert] = useState<MessageKey | null>(null);
-  const learner = learners.find((row) => row.id === learnerId);
+  const learner = useLearnersByIds([learnerId]).byId.get(learnerId);
   const placements = useLearnerEnrolments(learnerId || null).data?.items ?? [];
   const calendars = useCalendars(learner?.institutionId ?? null).data?.items ?? [];
   const years = calendars
@@ -108,19 +111,13 @@ export function IssueDialog(props: IssueDialogProps) {
         }}
       >
         <FormAlert messageKey={alert} />
-        <Select
+        <LearnerField
           label={t("m23.filter.learner")}
           required
           value={learnerId}
-          error={errorOf("learnerId")}
-          options={[
-            { value: "", label: t("m23.issue.choose") },
-            ...learners.map((row) => ({
-              value: row.id,
-              label: `${names.get(row.id) ?? t("term.learner")} · ${row.learnerNumber}`,
-            })),
-          ]}
-          onChange={(event) => setLearnerId(event.target.value)}
+          placeholder={t("m23.issue.choose")}
+          {...(problems.has("learnerId") ? { error: t("common.required") } : {})}
+          onChange={(id) => setLearnerId(id)}
         />
         <div className="grid gap-4 sm:grid-cols-2">
           <Select

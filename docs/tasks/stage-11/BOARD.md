@@ -39,8 +39,8 @@
 |---|---|---|---|---|
 | NEX-890 | Search, class and status filters, sorting for learners and people: contracts, backend, mocks — **SP** | done | Claude | 887 |
 | NEX-891 | Learner list and one shared "find a person" field that load only what is shown | done | Claude | 890 |
-| NEX-892 | The other screens that load every learner or person (67 files use these reads today; split by module group if needed) | draft | — | 891 |
-| NEX-893 | Lists that silently stop at 200 rows: accounts, staff, households, concessions and others | draft | — | 890 |
+| NEX-892 | The other screens load only the learners and people they show (47 modules) | done | Claude | 891 |
+| NEX-893 | Lists that silently stop at 200 rows: accounts, staff, households, concessions, the emergency roll (**Release a child**) and others | draft | — | 890 |
 
 ## Schools
 

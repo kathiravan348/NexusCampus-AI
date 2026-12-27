@@ -1,6 +1,6 @@
 import type { ClassSession } from "@nexus/contracts";
 import { formatDateTime, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { useCatalogueCourses, useClassSessions, useMe, usePeople } from "@nexus/services";
+import { useCatalogueCourses, useClassSessions, useMe } from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
 import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
@@ -30,11 +30,10 @@ function dayBefore(date: string): string {
 export function useStaffName() {
   const t = useText();
   const me = useMe();
-  const people = usePeople();
-  const names = new Map(people.data?.items.map((person) => [person.id, person.legalName]));
   return (id: string) => {
-    const profile = me.data?.roleProfiles.find((row) => row.id === id);
-    return (profile && names.get(profile.personId)) ?? t("m41.sessions.staff");
+    const self = me.data?.person;
+    const own = me.data?.roleProfiles.some((row) => row.id === id && row.personId === self?.id);
+    return own && self ? self.legalName : t("m41.sessions.staff");
   };
 }
 

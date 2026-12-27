@@ -11,9 +11,10 @@ import { Input, Select, Textarea } from "@nexus/ui-core";
 import { useMemo, useState, type FormEvent } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
-import { m61ErrorKey, m61FieldPaths, useCampusOptions, useLearnerPickerData } from "./actionError";
+import { m61ErrorKey, m61FieldPaths, useCampusOptions } from "./actionError";
 import { M61FormFooter, OnlineCareModal } from "./FormParts";
 import { localInputNow, validateIncident } from "./validation";
+import { LearnerField } from "../../app/PersonField";
 
 type Notice = (key: MessageKey) => void;
 
@@ -28,7 +29,6 @@ function IncidentFields({
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const { firstId, options: campusOptions } = useCampusOptions();
-  const { byId: learners, roleProfileById } = useLearnerPickerData();
   const visits = useClinicVisits({ patientKind: "learner" });
   const report = useReportHealthIncident();
   const [f, setF] = useState({
@@ -52,7 +52,7 @@ function IncidentFields({
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
   const effectiveCampusId = f.campusId || firstId;
-  const selectedProfile = roleProfileById.get(f.learnerId);
+  const [selectedProfile, setSelectedProfile] = useState<string | null>(null);
   const visitOptions = useMemo(() => {
     const matching = selectedProfile
       ? (visits.data?.items ?? []).filter((v) => v.patientRefId === selectedProfile)
@@ -98,15 +98,15 @@ function IncidentFields({
           onChange={(e) => setF((p) => ({ ...p, campusId: e.target.value }))}
           {...(errors.campusId ? { error: t(errors.campusId) } : {})}
         />
-        <Select
+        <LearnerField
           label={t("m61.allergy.learner")}
           placeholder={t("m61.allergy.learnerPlaceholder")}
-          options={learners}
           value={f.learnerId}
           required
           className="min-h-11"
-          onChange={(e) => {
-            setF((p) => ({ ...p, learnerId: e.target.value, clinicVisitId: "" }));
+          onChange={(id, learner) => {
+            setSelectedProfile(learner?.roleProfileId ?? null);
+            setF((p) => ({ ...p, learnerId: id, clinicVisitId: "" }));
             setErrors((p) => ({ ...p, learnerId: undefined }));
           }}
           {...(errors.learnerId ? { error: t(errors.learnerId) } : {})}

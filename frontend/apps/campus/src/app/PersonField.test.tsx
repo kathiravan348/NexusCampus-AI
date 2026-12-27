@@ -1,10 +1,11 @@
-import { TENANT, mockDb } from "@nexus/mocks";
+import { TENANT } from "@nexus/mocks";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { AppProviders } from "../App";
 import { freshDb, persona, signInAs } from "../test/renderApp";
-import { LearnerField } from "./PersonField";
+import { manyLearners } from "../test/manyLearners";
+import { LearnerField, useStartLearner } from "./PersonField";
 
 function Harness({ onChange }: { onChange: (id: string) => void }) {
   const [value, setValue] = useState("");
@@ -29,6 +30,34 @@ function show(onChange: (id: string) => void) {
   );
 }
 
+function Start() {
+  return <p>start: {useStartLearner("") || "nobody"}</p>;
+}
+
+describe("useStartLearner (NEX-892)", () => {
+  const start = () => {
+    signInAs(persona(TENANT.riverside, "admin"));
+    render(
+      <AppProviders db={freshDb()}>
+        <Start />
+        <LearnerField label="Learner" value="" onChange={() => undefined} />
+      </AppProviders>,
+    );
+  };
+
+  it("starts with the first learner of a small institution", async () => {
+    start();
+    expect(await screen.findByText(/^start: lrn-/)).toBeInTheDocument();
+  });
+
+  it("starts with nobody among many", async () => {
+    manyLearners();
+    start();
+    await waitFor(() => expect(screen.getByRole("combobox").tagName).toBe("INPUT"));
+    expect(screen.getByText("start: nobody")).toBeInTheDocument();
+  });
+});
+
 describe("LearnerField (NEX-891)", () => {
   it("is a plain drop-down in a small institution", async () => {
     const onChange = vi.fn();
@@ -41,22 +70,7 @@ describe("LearnerField (NEX-891)", () => {
   });
 
   it("finds by typing among many and shows the number beside the name", async () => {
-    const base = mockDb.learners.find((row) => row.tenantId === TENANT.riverside)!;
-    const person = mockDb.people.find((row) => row.id === base.personId)!;
-    for (let n = 0; n < 120; n++) {
-      mockDb.people.push({
-        ...person,
-        id: `per-m${n}`,
-        legalName: `Many ${n}`,
-        preferredName: null,
-      });
-      mockDb.learners.push({
-        ...base,
-        id: `lrn-m${n}`,
-        personId: `per-m${n}`,
-        learnerNumber: `M-${n}`,
-      });
-    }
+    manyLearners();
     const onChange = vi.fn();
     show(onChange);
     await waitFor(() => expect(screen.getByRole("combobox").tagName).toBe("INPUT"));
@@ -66,6 +80,6 @@ describe("LearnerField (NEX-891)", () => {
     await waitFor(() => expect(within(list).getAllByRole("option").length).toBeLessThan(20));
     fireEvent.click(await screen.findByRole("option", { name: "Many 117 M-117" }));
     expect(onChange).toHaveBeenLastCalledWith("lrn-m117");
-    await waitFor(() => expect(field).toHaveValue("Many 117"));
+    await waitFor(() => expect(field).toHaveValue("Many 117 · M-117"));
   });
 });

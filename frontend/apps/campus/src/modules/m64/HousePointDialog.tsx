@@ -1,10 +1,11 @@
 import { HousePointInputSchema, type House, type HousePoint } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { useAwardHousePoints, useCampusEvents, useLearners, usePeople } from "@nexus/services";
+import { useAwardHousePoints, useCampusEvents } from "@nexus/services";
 import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useMemo, useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { m64ErrorKey, serverFieldPaths, useM64Permission } from "./actionError";
+import { LearnerField } from "../../app/PersonField";
 
 type FieldName = "houseId" | "points" | "reason";
 type FieldErrors = Partial<Record<FieldName, MessageKey>>;
@@ -28,8 +29,6 @@ function HousePointForm({
 }) {
   const t = useText();
   const online = useOnline();
-  const learners = useLearners();
-  const people = usePeople();
   const events = useCampusEvents();
   const award = useAwardHousePoints();
 
@@ -43,19 +42,6 @@ function HousePointForm({
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
   const effectiveHouseId = houseId || activeHouses[0]?.id || "";
-
-  const learnerOptions = useMemo(() => {
-    const names = new Map(
-      (people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]),
-    );
-    return [
-      { value: "", label: t("m64.houses.form.none") },
-      ...(learners.data?.items ?? []).map((l) => ({
-        value: l.id,
-        label: names.get(l.personId) ?? t("m64.club.member.form.learner"),
-      })),
-    ];
-  }, [learners.data, people.data, t]);
 
   const eventOptions = useMemo(
     () => [
@@ -141,12 +127,12 @@ function HousePointForm({
         {...(fieldErrors.reason ? { error: t(fieldErrors.reason) } : {})}
       />
       <div className="grid gap-3 sm:grid-cols-2">
-        <Select
+        <LearnerField
           label={t("m64.houses.form.learner")}
-          options={learnerOptions}
+          noneLabel={t("m64.houses.form.none")}
           value={learnerId}
           className="min-h-11"
-          onChange={(e) => setLearnerId(e.target.value)}
+          onChange={(id) => setLearnerId(id)}
         />
         <Select
           label={t("m64.houses.form.event")}

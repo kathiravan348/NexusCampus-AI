@@ -1,10 +1,11 @@
-import { LoanIssueInputSchema } from "@nexus/contracts";
+import { LoanIssueInputSchema, type Learner } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { ApiRequestError, useIssueLoan, useLearners, useLibraryCopies } from "@nexus/services";
+import { ApiRequestError, useIssueLoan, useLibraryCopies } from "@nexus/services";
 import { Button, Select } from "@nexus/ui-core";
 import { useId, useState, type FormEvent } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
-import { useBorrowerName, useTitles } from "./BorrowerActivity";
+import { useTitles } from "./BorrowerActivity";
+import { LearnerField } from "../../app/PersonField";
 
 const inputClass =
   "mt-1 block min-h-11 w-full min-w-0 rounded-md border border-border-default bg-bg-surface px-3 py-2 text-text-primary";
@@ -31,18 +32,16 @@ export function IssueLoanForm() {
   const prefix = useId();
   const { timeZone } = useRuntime();
   const copies = useLibraryCopies();
-  const learners = useLearners();
-  const { name } = useBorrowerName();
   const { ofCopy } = useTitles();
   const issue = useIssueLoan();
   const [copyId, setCopyId] = useState("");
-  const [borrower, setBorrower] = useState("");
+  const [learner, setLearner] = useState<Learner | null>(null);
+  const borrower = learner?.roleProfileId ?? "";
   const [dueOn, setDueOn] = useState(() => institutionDay(timeZone, DEFAULT_DAYS));
   const [error, setError] = useState<MessageKey | null>(null);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
 
   const available = (copies.data?.items ?? []).filter((copy) => copy.status === "available");
-  const borrowers = (learners.data?.items ?? []).filter((row) => row.status === "enrolled");
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -65,7 +64,7 @@ export function IssueLoanForm() {
       const result = await issue.mutateAsync(parsed.data);
       setOutcome(result.queued ? "queued" : "sent");
       setCopyId("");
-      setBorrower("");
+      setLearner(null);
     } catch (err) {
       const status = err instanceof ApiRequestError ? err.status : 0;
       setError(
@@ -98,15 +97,12 @@ export function IssueLoanForm() {
           label: t("m39.issue.copyOption", { title: ofCopy(copy.id), barcode: copy.barcode }),
         }))}
       />
-      <Select
+      <LearnerField
         label={t("m39.issue.borrower")}
-        value={borrower}
-        onChange={(e) => setBorrower(e.target.value)}
+        value={learner?.id ?? ""}
+        onChange={(_, row) => setLearner(row)}
         placeholder={t("m39.issue.borrowerPlaceholder")}
-        options={borrowers.map((row, index) => ({
-          value: row.roleProfileId,
-          label: name(row.roleProfileId, index),
-        }))}
+        filter={{ status: "enrolled" }}
       />
       <label className="block">
         <span className="font-semibold text-text-primary">{t("m39.issue.due")}</span>

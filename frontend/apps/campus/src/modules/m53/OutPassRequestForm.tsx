@@ -5,11 +5,12 @@ import {
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
 import {
+  personName,
   useAuthorisedPickups,
   useGuardianRelationships,
-  useLearners,
+  useLearnersByIds,
   useMe,
-  usePeople,
+  usePeopleByIds,
   useRequestOutPass,
 } from "@nexus/services";
 import { Button, Input, Select } from "@nexus/ui-core";
@@ -17,6 +18,7 @@ import { useMemo, useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { camel } from "../m38/SupportPlanList";
 import { m53ErrorKey, serverFieldPaths } from "./actionError";
+import { LearnerField, useStartLearner } from "../../app/PersonField";
 
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 type ReqField = "learnerId" | "reason" | "leaveAt" | "returnBy" | "collectorRefId";
@@ -43,23 +45,7 @@ export function RequestOutPassForm({
   const t = useText();
   const online = useOnline();
   const me = useMe();
-  const learners = useLearners();
-  const people = usePeople();
   const requestPass = useRequestOutPass();
-
-  const personNames = useMemo(
-    () => new Map((people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName])),
-    [people.data],
-  );
-  const learnerItems = useMemo(() => learners.data?.items ?? [], [learners.data]);
-  const learnerOptions = useMemo(
-    () =>
-      learnerItems.map((l) => ({
-        value: l.id,
-        label: personNames.get(l.personId) ?? t("m61.patient.learner"),
-      })),
-    [learnerItems, personNames, t],
-  );
 
   const [learnerId, setLearnerId] = useState("");
   const [reason, setReason] = useState("");
@@ -70,10 +56,14 @@ export function RequestOutPassForm({
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<ReqField, MessageKey>>>({});
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
-  const effectiveLearnerId = learnerId || learnerOptions[0]?.value || "";
-  const selectedLearner = learnerItems.find((l) => l.id === effectiveLearnerId) ?? null;
+  const effectiveLearnerId = useStartLearner(learnerId);
+  const selectedLearner =
+    useLearnersByIds([effectiveLearnerId]).byId.get(effectiveLearnerId) ?? null;
   const relationships = useGuardianRelationships(selectedLearner?.personId ?? null);
   const pickups = useAuthorisedPickups(selectedLearner?.personId ?? null);
+  const { byId: guardians } = usePeopleByIds(
+    (relationships.data?.items ?? []).map((rel) => rel.guardianPersonId),
+  );
 
   const needsRef = collectorKind === "guardian" || collectorKind === "authorised_person";
   const collectorOptions = useMemo(() => {
@@ -84,7 +74,8 @@ export function RequestOutPassForm({
       const seen = new Set<string>();
       const out: { value: string; label: string }[] = [];
       for (const rel of relationships.data?.items ?? []) {
-        const label = personNames.get(rel.guardianPersonId) ?? t("m53.outPass.collector.guardian");
+        const guardian = guardians.get(rel.guardianPersonId);
+        const label = guardian ? personName(guardian) : t("m53.outPass.collector.guardian");
         seen.add(rel.id);
         out.push({ value: rel.id, label });
       }
@@ -103,7 +94,7 @@ export function RequestOutPassForm({
       return out;
     }
     return [];
-  }, [collectorKind, pickups.data, relationships.data, personNames, me.data, t]);
+  }, [collectorKind, pickups.data, relationships.data, guardians, me.data, t]);
 
   const effectiveRefId = needsRef
     ? collectorOptions.some((o) => o.value === collectorRefId)
@@ -164,13 +155,12 @@ export function RequestOutPassForm({
 
   return (
     <form noValidate onSubmit={(event) => void handleSubmit(event)} className="space-y-3">
-      <Select
+      <LearnerField
         label={t("m53.outPass.form.learner")}
-        options={learnerOptions}
         value={effectiveLearnerId}
         required
         className="min-h-11"
-        onChange={(e) => (setLearnerId(e.target.value), setCollectorRefId(""))}
+        onChange={(id) => (setLearnerId(id), setCollectorRefId(""))}
         {...(fieldErrors.learnerId ? { error: t(fieldErrors.learnerId) } : {})}
       />
       <Input

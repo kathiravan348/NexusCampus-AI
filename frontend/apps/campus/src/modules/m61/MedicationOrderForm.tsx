@@ -13,10 +13,11 @@ import { useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
-import { m61ErrorKey, m61FieldPaths, useLearnerPickerData, useM61Permission } from "./actionError";
+import { m61ErrorKey, m61FieldPaths, useM61Permission } from "./actionError";
 import { M61FormFooter } from "./FormParts";
 import { HealthFileField } from "./HealthFileField";
 import { localDateInZone, type ValidationResult } from "./validation";
+import { LearnerField } from "../../app/PersonField";
 
 type OrderField =
   | "learnerId"
@@ -108,7 +109,6 @@ function MedicationOrderFields({
   readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
-  const { byId: learners } = useLearnerPickerData();
   const add = useAddMedicationOrder();
   const minStart = shiftIsoDate(today, -7);
   const [f, setF] = useState({
@@ -152,15 +152,14 @@ function MedicationOrderFields({
 
   return (
     <form noValidate onSubmit={(e) => void onSubmit(e)} className="space-y-3">
-      <Select
+      <LearnerField
         label={t("m61.allergy.learner")}
         placeholder={t("m61.allergy.learnerPlaceholder")}
-        options={learners}
         value={f.learnerId}
         required
         className="min-h-11"
-        onChange={(e) => {
-          setF((p) => ({ ...p, learnerId: e.target.value, consentFileId: null }));
+        onChange={(id) => {
+          setF((p) => ({ ...p, learnerId: id, consentFileId: null }));
           setErrors((p) => ({ ...p, learnerId: undefined, consentFileId: undefined }));
         }}
         {...(errors.learnerId ? { error: t(errors.learnerId) } : {})}

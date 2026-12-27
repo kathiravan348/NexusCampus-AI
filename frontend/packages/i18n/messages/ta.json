@@ -9,6 +9,7 @@
   "common.find.count": "{count, plural, one {# நபர் கிடைத்தார்} other {# பேர் கிடைத்தனர்}}",
   "common.find.more": "{total} பேரில் {shown} பேர் காட்டப்படுகின்றனர். பட்டியலைச் சுருக்க மேலும் தட்டச்சு செய்க.",
   "common.find.failed": "தேடல் வேலை செய்யவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
+  "common.find.remove": "{name} ஐ நீக்கவும்",
   "common.loading": "ஏற்றுகிறது…",
   "common.empty": "இங்கே இன்னும் எதுவும் இல்லை",
   "common.error": "ஏதோ தவறு நடந்தது",

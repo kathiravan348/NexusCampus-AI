@@ -1,6 +1,5 @@
-import { useText, type MessageKey } from "@nexus/i18n";
-import { ApiRequestError, useLearners, useMe, usePeople } from "@nexus/services";
-import { useMemo } from "react";
+import { type MessageKey } from "@nexus/i18n";
+import { ApiRequestError, useMe } from "@nexus/services";
 import { countryName } from "./LearnersTab";
 
 export const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -78,21 +77,6 @@ export function countryOptions(
   return [...codes]
     .map((value) => ({ value, label: countryName(value, locale) }))
     .sort((a, b) => a.label.localeCompare(b.label));
-}
-
-/** Active learners the viewer can read, labelled by preferred or legal name (never raw ids). */
-export function useLearnerOptions(): { value: string; label: string }[] {
-  const t = useText();
-  const learners = useLearners();
-  const people = usePeople();
-  return useMemo(() => {
-    const byPerson = new Map<string, string>();
-    for (const p of people.data?.items ?? []) byPerson.set(p.id, p.preferredName ?? p.legalName);
-    return (learners.data?.items ?? []).map((learner) => ({
-      value: learner.id,
-      label: byPerson.get(learner.personId) ?? t("m69.learner.fallback"),
-    }));
-  }, [learners.data, people.data, t]);
 }
 
 export type VisaField = "referenceLast4" | "issuedOn" | "expiresOn" | "conditions";

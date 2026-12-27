@@ -29,6 +29,7 @@ import { TimeQueryState } from "../m49/StaffPicker";
 import { card } from "./BlocksTab";
 import { StartRollCallDialog } from "./RollCallForm";
 import { RollCallMarksList } from "./RollCallMarkPanel";
+import { useLearnerNamesReady } from "../m61/usePatientName";
 
 const EMPTY_BOARDERS: ReadonlyMap<string, readonly string[]> = new Map();
 
@@ -251,6 +252,7 @@ function RollCallCard({
   readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
+  useLearnerNamesReady(boarderIds);
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
 

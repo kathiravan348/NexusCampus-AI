@@ -235,7 +235,7 @@ describe("M85 writes (Emergency & safety)", () => {
       fireEvent.click(await screen.findByRole("button", { name: "Release a child" }, T));
       const relDialog = await screen.findByRole("dialog", { name: "Release a child" }, T);
       const learnerSelect = within(relDialog).getByLabelText<HTMLSelectElement>(/Learner/);
-      await waitFor(() => expect(learnerSelect.options.length).toBeGreaterThan(1), T);
+      await waitFor(() => expect(learnerSelect).toHaveTextContent("Sofia"), T);
       const sofiaOption = Array.from(learnerSelect.options).find((o) =>
         (o.textContent ?? "").includes("Sofia"),
       )!;
@@ -255,6 +255,7 @@ describe("M85 writes (Emergency & safety)", () => {
       )!;
       const linkedGuardian = mockDb.people.find((p) => p.id === sofiaRel.guardianPersonId)!;
       const otherGuardian = mockDb.people.find((p) => p.id === otherRel.guardianPersonId)!;
+      await waitFor(() => expect(collectorSelect).toHaveTextContent(linkedGuardian.legalName), T);
       const collectorLabels = Array.from(collectorSelect.options).map((o) => o.textContent ?? "");
       expect(collectorLabels.some((label) => label.includes(linkedGuardian.legalName))).toBe(true);
       expect(collectorLabels.some((label) => label.includes(otherGuardian.legalName))).toBe(false);

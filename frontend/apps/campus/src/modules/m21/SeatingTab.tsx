@@ -4,12 +4,12 @@ import {
   useExamPapers,
   useExamSeats,
   useGenerateSeatPlan,
+  useNamesOfLearners,
   useRooms,
 } from "@nexus/services";
 import { Button, Card, Modal, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
-import { useLearnerNames } from "../m18/InvoicesTab";
 import {
   paperTime,
   readState,
@@ -28,7 +28,9 @@ export function SeatingTab({ canManage }: { readonly canManage: boolean }) {
   const seats = useExamSeats(paper?.id ?? null);
   const names = usePaperNames();
   const rooms = useRooms();
-  const learners = useLearnerNames(true);
+  const learners = useNamesOfLearners(
+    (seats.data?.items ?? []).map((seat) => seat.learnerId),
+  ).names;
   const { day } = useExamFormats();
   const plan = useGenerateSeatPlan(paper?.id ?? null);
   const [confirmPaper, setConfirmPaper] = useState<string | null>(null);

@@ -1,18 +1,13 @@
 import { StopAssignmentInputSchema, type StopAssignment } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import {
-  useAddStopAssignment,
-  useEndStopAssignment,
-  useLearners,
-  usePeople,
-  useTransportRoutes,
-} from "@nexus/services";
+import { useAddStopAssignment, useEndStopAssignment, useTransportRoutes } from "@nexus/services";
 import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useMemo, useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { m52ErrorKey, serverFieldPaths, todayIsoDate, useM52Permission } from "./actionError";
 import { DialogFooter, FormStatus } from "./RoutesTab";
+import { LearnerField, useStartLearner } from "../../app/PersonField";
 
 type StopField = "learnerId" | "routeId" | "stopId" | "validFrom" | "validTo";
 
@@ -27,21 +22,8 @@ function StopAssignmentForm({
   const online = useOnline();
   const { timeZone } = useRuntime();
   const canReadLearners = useM52Permission("m13.learner.read");
-  const learners = useLearners();
-  const people = usePeople();
   const routes = useTransportRoutes({ active: true });
   const addStop = useAddStopAssignment();
-
-  const learnerOptions = useMemo(() => {
-    if (!canReadLearners) return [];
-    const byPerson = new Map(
-      (people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]),
-    );
-    return (learners.data?.items ?? []).map((l) => ({
-      value: l.id,
-      label: byPerson.get(l.personId) ?? t("m52.learner.fallback"),
-    }));
-  }, [canReadLearners, learners.data, people.data, t]);
 
   const activeRoutes = useMemo(
     () => [...(routes.data?.items ?? [])].sort((a, b) => a.code.localeCompare(b.code)),
@@ -55,7 +37,7 @@ function StopAssignmentForm({
   const [errors, setErrors] = useState<Partial<Record<StopField, MessageKey>>>({});
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
-  const effectiveLearnerId = learnerId || learnerOptions[0]?.value || "";
+  const effectiveLearnerId = useStartLearner(learnerId, undefined, canReadLearners);
   const effectiveRouteId = routeId || activeRoutes[0]?.id || "";
   const selectedRoute = activeRoutes.find((r) => r.id === effectiveRouteId);
   const stopOptions = useMemo(
@@ -111,14 +93,13 @@ function StopAssignmentForm({
 
   return (
     <form noValidate onSubmit={(e) => void handleSubmit(e)} className="space-y-3">
-      <Select
+      <LearnerField
         label={t("m52.stopAssignment.learner")}
         placeholder={t("m52.stopAssignment.learnerPlaceholder")}
-        options={learnerOptions}
         value={effectiveLearnerId}
         required
         className="min-h-11"
-        onChange={(e) => (setLearnerId(e.target.value), clear("learnerId"))}
+        onChange={(id) => (setLearnerId(id), clear("learnerId"))}
         {...err("learnerId")}
       />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

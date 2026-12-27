@@ -34,16 +34,16 @@ async function chooseCopyAndBorrower() {
   );
   fireEvent.change(copy, { target: { value: LIBRARY_COPY.rvAvailable } });
   const borrower = screen.getByLabelText("Borrower");
-  const profile = enrolledRiverside().roleProfileId;
+  const learner = enrolledRiverside();
   await waitFor(() =>
     expect(
       within(borrower)
         .getAllByRole("option")
         .map((o) => o.getAttribute("value")),
-    ).toContain(profile),
+    ).toContain(learner.id),
   );
-  fireEvent.change(borrower, { target: { value: profile } });
-  return profile;
+  fireEvent.change(borrower, { target: { value: learner.id } });
+  return learner.roleProfileId;
 }
 
 describe("CirculationDesk", () => {

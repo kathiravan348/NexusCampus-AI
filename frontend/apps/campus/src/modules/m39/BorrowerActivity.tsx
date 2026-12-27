@@ -9,15 +9,14 @@ import {
   useText,
 } from "@nexus/i18n";
 import {
+  useCancelHold,
   useCatalogueRecords,
   useHolds,
-  useLearners,
   useLibraryCopies,
   useLibraryFines,
   useLoans,
   useMe,
-  usePeople,
-  useCancelHold,
+  useNamesOfLearners,
   useReadingRecommendations,
   useRenewLoan,
 } from "@nexus/services";
@@ -29,24 +28,23 @@ import { useCalendarDate } from "../m38/SupportPlanList";
 import { CirculationActionButton } from "./CirculationActionButton";
 
 /** "You" for the viewer's own borrower profiles, a learner's name, else a numbered borrower. */
-export function useBorrowerName() {
+export function useBorrowerName(profileIds: readonly string[] = []) {
   const t = useText();
   const me = useMe();
-  const learners = useLearners();
-  const people = usePeople();
   const own = new Set(
     (me.data?.roleProfiles ?? [])
       .filter((p) => p.tenantId === me.data?.user.tenantId && ["learner", "staff"].includes(p.kind))
       .map((p) => p.id),
   );
-  const names = new Map(people.data?.items.map((p) => [p.id, p.legalName]));
-  const byProfile = new Map(
-    learners.data?.items.map((l) => [l.roleProfileId, names.get(l.personId)]),
+  const { names } = useNamesOfLearners(
+    profileIds.filter((id) => !own.has(id)),
+    true,
+    "roleProfileIds",
   );
   const name = (profileId: string, index: number) =>
     own.has(profileId)
       ? t("m39.mine.you")
-      : (byProfile.get(profileId) ?? t("m39.borrower.number", { number: index + 1 }));
+      : (names.get(profileId) ?? t("m39.borrower.number", { number: index + 1 }));
   const manage = me.data?.permissions.includes("m39.circulation.manage") ?? false;
   return { own, manage, name };
 }
@@ -77,7 +75,6 @@ export function BorrowerActivity() {
   const { locale, timeZone } = useRuntime();
   const safe = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const day = useCalendarDate();
-  const { own, manage, name } = useBorrowerName();
   const { title, ofCopy } = useTitles();
   const loans = useLoans();
   const holds = useHolds();
@@ -86,6 +83,9 @@ export function BorrowerActivity() {
   const renew = useRenewLoan();
   const cancelHold = useCancelHold();
   const queries = [loans, holds, fines, suggestions];
+  const { own, manage, name } = useBorrowerName(
+    queries.flatMap((q) => (q.data?.items ?? []).map((row) => row.borrowerProfileId)),
+  );
 
   if (queries.some(readFailed))
     return <LoadState retry={() => queries.forEach((q) => void q.refetch())} />;

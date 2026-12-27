@@ -37,6 +37,12 @@ Developers: start Compose, migrate and seed, run `uv run --project backend nexus
 - **Home** greets you by name and shows a tile for each module you can open. If no modules are available yet for your role, you see **No modules yet**.
 - Opening a link to a module that is not in your institution's plan shows **Not in your plan**. Opening a page your role may not use shows **No access**. Unknown addresses show **Page not found**. Each offers **Go to home**.
 
+## Finding a learner or a person in a form
+- In a small institution (up to 50 people) every form shows a plain list, with the first learner already chosen where a form needs one.
+- In a larger one, start typing a part of the name or the learner number and choose from the list. The full name and the number stand beside each other, because many share a first name. Nobody is chosen for you, so that nothing is saved for the wrong learner.
+- Where a form takes several learners, each one you choose appears as a button below the field; choose it again to take the learner out.
+- Offline, forms such as **Award points** or **Open visit** offer only the first 50 names in a large institution; finding anyone else needs the internet. Registers, bus lists, trip and hostel roll calls keep their own full lists.
+
 ## Switching user, institution, language, or appearance
 - **Switch user** (in the top bar) opens a window listing the demo roles for your current institution, with **Current** beside your active role. Pick another role to switch right away, or choose **Switch institution** to return to the sign-in screen.
 - **Language** (at the bottom of the menu) lets you pick any language your institution offers. NexusCampus ships in English, Hindi and Tamil.

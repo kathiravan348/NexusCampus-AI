@@ -1,6 +1,6 @@
 import type { AuthMethod, Session } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { usePeople, useRevokeSession, useSessions, useUsers } from "@nexus/services";
+import { usePeopleByIds, useRevokeSession, useSessions, useUsers } from "@nexus/services";
 import {
   Badge,
   Button,
@@ -34,18 +34,17 @@ export function SessionsTab({ online, showUser, selfUserId }: SessionsTabProps) 
   const { locale, timeZone } = useRuntime();
   const sessions = useSessions();
   const users = useUsers(showUser);
-  const people = usePeople();
+  const { byId: person } = usePeopleByIds((users.data?.items ?? []).map((u) => u.personId));
   const revoke = useRevokeSession();
 
   const nameOf = useMemo(() => {
-    const person = new Map(people.data?.items.map((p) => [p.id, p]));
     const map = new Map<string, string>();
     for (const u of users.data?.items ?? []) {
       const p = person.get(u.personId);
       map.set(u.id, p?.preferredName ?? p?.legalName ?? u.email);
     }
     return map;
-  }, [users.data, people.data]);
+  }, [users.data, person]);
 
   const active = (sessions.data?.items ?? []).filter((s) => s.revokedAt === null);
 

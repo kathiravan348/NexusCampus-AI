@@ -2,9 +2,10 @@ import { ThreadMessageInputSchema, type MessageThread } from "@nexus/contracts";
 import { formatDateTime, formatNumber, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
 import {
   ApiRequestError,
-  usePeople,
-  useThreadMessages,
+  personName,
+  usePeopleByIds,
   type useSendThreadMessage,
+  useThreadMessages,
 } from "@nexus/services";
 import { Badge, Button, EmptyState, Textarea } from "@nexus/ui-core";
 import { useRef, useState, type FormEvent } from "react";
@@ -25,7 +26,9 @@ export function ThreadView({ thread, viewerPersonId, canSend, writer }: ThreadVi
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const messages = useThreadMessages(thread.id);
-  const people = usePeople();
+  const { byId: people } = usePeopleByIds(
+    (messages.data?.items ?? []).map((row) => row.senderPersonId),
+  );
   const [body, setBody] = useState("");
   const [validationError, setValidationError] = useState<"required" | "tooLong" | null>(null);
   const [sendError, setSendError] = useState<"archived" | "invalid" | "failed" | null>(null);
@@ -52,16 +55,10 @@ export function ThreadView({ thread, viewerPersonId, canSend, writer }: ThreadVi
     return <p role="status">{t("common.loading")}</p>;
   }
 
-  const personNames = new Map(
-    (people.isError ? [] : people.data?.items)?.map((person) => [
-      person.id,
-      person.preferredName || person.legalName,
-    ]),
-  );
-
   function senderLabel(senderPersonId: string): string {
     if (senderPersonId === viewerPersonId) return t("m24.thread.you");
-    return personNames.get(senderPersonId) ?? t("m24.thread.member");
+    const person = people.get(senderPersonId);
+    return person ? personName(person) : t("m24.thread.member");
   }
 
   const sorted = [...messages.data.items].sort(

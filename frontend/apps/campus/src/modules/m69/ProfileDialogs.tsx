@@ -18,11 +18,11 @@ import {
   m69ErrorKey,
   PASSPORT_LAST4_RE,
   serverFieldPaths,
-  useLearnerOptions,
   useM69Permission,
 } from "./actionError";
 import { DialogFooter } from "./DialogFooter";
 import { ScanControls } from "./ScanControls";
+import { LearnerField, useStartLearner } from "../../app/PersonField";
 
 type ProfileField =
   | "learnerId"
@@ -137,14 +137,13 @@ function ProfileForm({
   const online = useOnline();
   const { locale } = useRuntime();
   const isEdit = profile !== undefined;
-  const learners = useLearnerOptions();
   const addProfile = useAddInternationalProfile();
   const updateProfile = useUpdateInternationalProfile();
   const [draft, setDraft] = useState<ProfileDraft>(() => initialDraft(profile));
   const [fields, setFields] = useState<Partial<Record<ProfileField, MessageKey>>>({});
   const [error, setError] = useState<MessageKey | null>(null);
 
-  const selectedLearnerId = draft.learnerId || learners[0]?.value || "";
+  const selectedLearnerId = useStartLearner(draft.learnerId, undefined, !isEdit);
   const countries = countryOptions(locale, [profile?.nationality, profile?.secondNationality]);
   const secondOptions = [{ value: "", label: t("m69.profile.form.noneOption") }, ...countries];
   const sponsorOptions = InternationalSponsorSchema.options.map((value) => ({
@@ -205,12 +204,11 @@ function ProfileForm({
   return (
     <form noValidate onSubmit={(e) => void submit(e)} className="space-y-3">
       {!isEdit && (
-        <Select
+        <LearnerField
           label={t("m69.profile.form.learner")}
-          options={learners}
           value={selectedLearnerId}
-          error={fields.learnerId ? t(fields.learnerId) : undefined}
-          onChange={(e) => setDraft({ ...draft, learnerId: e.target.value })}
+          {...(fields.learnerId ? { error: t(fields.learnerId) } : {})}
+          onChange={(id) => setDraft({ ...draft, learnerId: id })}
         />
       )}
       <Select

@@ -1,4 +1,4 @@
-import type { IdCardPrint, IdCardPrintInput, Learner } from "@nexus/contracts";
+import type { IdCardPrint, IdCardPrintInput } from "@nexus/contracts";
 import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
 import { useClassGroups, useIdCardPrint, useStaffMembers } from "@nexus/services";
 import { Button, Modal, Paper, printPaper, Select } from "@nexus/ui-core";
@@ -7,6 +7,7 @@ import { flushSync } from "react-dom";
 import { ActionResult, useOnlineAction } from "../../app/OnlineAction";
 import { useRuntime } from "../../app/TenantRuntime";
 import "./papers.css";
+import { LearnerField } from "../../app/PersonField";
 
 const WHO = ["class", "learner", "staff"] as const;
 type Who = (typeof WHO)[number];
@@ -14,8 +15,6 @@ const MOST = 100;
 const ALL = "all";
 
 export interface IdCardsDialogProps {
-  readonly learners: readonly Learner[];
-  readonly names: ReadonlyMap<string, string>;
   readonly canLearners: boolean;
   readonly canStaff: boolean;
   readonly onClose: () => void;
@@ -23,7 +22,7 @@ export interface IdCardsDialogProps {
 
 /** ID cards of a class, one learner or staff, for a sheet to cut (NEX-814). */
 export function IdCardsDialog(props: IdCardsDialogProps) {
-  const { learners, names, canLearners, canStaff, onClose } = props;
+  const { canLearners, canStaff, onClose } = props;
   const t = useText();
   const runtime = useRuntime();
   const locale = isPseudoLocale(runtime.locale) ? SOURCE_LOCALE : runtime.locale;
@@ -40,12 +39,7 @@ export function IdCardsDialog(props: IdCardsDialogProps) {
   const owner = useRef<HTMLDivElement>(null);
   const options = {
     class: groups.map((row) => ({ value: row.id, label: row.name })),
-    learner: learners
-      .filter((row) => row.leftOn === null)
-      .map((row) => ({
-        value: row.id,
-        label: `${names.get(row.id) ?? t("term.learner")} · ${row.learnerNumber}`,
-      })),
+    learner: [],
     staff: [
       ...(staff.length > 1 && staff.length <= MOST
         ? [{ value: ALL, label: t("m23.cards.allStaff") }]
@@ -53,7 +47,9 @@ export function IdCardsDialog(props: IdCardsDialogProps) {
       ...staff.map((row) => ({ value: row.staffProfileId, label: row.name })),
     ],
   }[who];
-  const value = options.some((row) => row.value === chosen) ? chosen : (options[0]?.value ?? "");
+  const [learnerId, setLearnerId] = useState("");
+  const listed = options.some((row) => row.value === chosen) ? chosen : (options[0]?.value ?? "");
+  const value = who === "learner" ? learnerId : listed;
 
   async function print() {
     const input: IdCardPrintInput =
@@ -105,12 +101,21 @@ export function IdCardsDialog(props: IdCardsDialogProps) {
           options={offered.map((row) => ({ value: row, label: t(`m23.cards.${row}`) }))}
           onChange={(event) => setWho(WHO.find((row) => row === event.target.value) ?? "class")}
         />
-        <Select
-          label={t(`m23.cards.${who}`)}
-          value={value}
-          options={options}
-          onChange={(event) => setChosen(event.target.value)}
-        />
+        {who === "learner" ? (
+          <LearnerField
+            label={t("m23.cards.learner")}
+            value={learnerId}
+            accept={(learner) => learner.leftOn === null}
+            onChange={(id) => setLearnerId(id)}
+          />
+        ) : (
+          <Select
+            label={t(`m23.cards.${who}`)}
+            value={value}
+            options={options}
+            onChange={(event) => setChosen(event.target.value)}
+          />
+        )}
         <ActionResult action={action} />
       </div>
       {copy && (

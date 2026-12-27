@@ -1,17 +1,12 @@
 import { PatientKindSchema, type PatientKind } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { useMe, useSession, type useOpenClinicVisit } from "@nexus/services";
+import { useMe, type useOpenClinicVisit, useSession } from "@nexus/services";
 import { Button, Input, Modal, Select, Textarea } from "@nexus/ui-core";
 import { useMemo, useState, type FormEvent } from "react";
-import {
-  m61ErrorKey,
-  m61FieldPaths,
-  useCampusOptions,
-  useLearnerPickerData,
-  useM61Permission,
-} from "./actionError";
+import { m61ErrorKey, m61FieldPaths, useCampusOptions, useM61Permission } from "./actionError";
 import { M61FormFooter } from "./FormParts";
 import { localInputNow, validateOpenVisit } from "./validation";
+import { LearnerField, useLearnersReady } from "../../app/PersonField";
 
 type OpenField = "campusId" | "patientRefId" | "arrivedAt" | "complaint";
 export type OpenVisitMutation = ReturnType<typeof useOpenClinicVisit>;
@@ -29,7 +24,6 @@ function OpenVisitFields({
   const me = useMe();
   const tenantId = useSession().session?.tenantId;
   const { firstId, options: campusOptions } = useCampusOptions();
-  const { byProfile } = useLearnerPickerData();
   const canReadLearners = useM61Permission("m13.learner.read");
   const [f, setF] = useState({
     campusId: firstId,
@@ -42,6 +36,7 @@ function OpenVisitFields({
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
   const effectiveCampusId = f.campusId || firstId;
+  const [learnerId, setLearnerId] = useState("");
   const patientOptions = useMemo(() => {
     if (f.patientKind === "staff") {
       const ownName =
@@ -50,8 +45,8 @@ function OpenVisitFields({
         .filter((p) => p.tenantId === tenantId && p.kind === "staff")
         .map((p) => ({ value: p.id, label: ownName }));
     }
-    return canReadLearners ? byProfile : [];
-  }, [byProfile, canReadLearners, f.patientKind, me.data, t, tenantId]);
+    return [];
+  }, [f.patientKind, me.data, t, tenantId]);
 
   const clearErr = (k: OpenField) => setErrors((p) => ({ ...p, [k]: undefined }));
 
@@ -105,23 +100,40 @@ function OpenVisitFields({
           className="min-h-11"
           onChange={(e) => {
             setF((p) => ({ ...p, patientKind: e.target.value as PatientKind, patientRefId: "" }));
+            setLearnerId("");
             clearErr("patientRefId");
           }}
         />
       </div>
-      <Select
-        label={t("m61.visit.patient")}
-        placeholder={t("m61.visit.patientPlaceholder")}
-        options={patientOptions}
-        value={f.patientRefId}
-        required
-        className="min-h-11"
-        onChange={(e) => {
-          setF((p) => ({ ...p, patientRefId: e.target.value }));
-          clearErr("patientRefId");
-        }}
-        {...(errors.patientRefId ? { error: t(errors.patientRefId) } : {})}
-      />
+      {f.patientKind === "learner" && canReadLearners ? (
+        <LearnerField
+          label={t("m61.visit.patient")}
+          placeholder={t("m61.visit.patientPlaceholder")}
+          value={learnerId}
+          required
+          className="min-h-11"
+          onChange={(id, learner) => {
+            setLearnerId(id);
+            setF((p) => ({ ...p, patientRefId: learner?.roleProfileId ?? "" }));
+            clearErr("patientRefId");
+          }}
+          {...(errors.patientRefId ? { error: t(errors.patientRefId) } : {})}
+        />
+      ) : (
+        <Select
+          label={t("m61.visit.patient")}
+          placeholder={t("m61.visit.patientPlaceholder")}
+          options={patientOptions}
+          value={f.patientRefId}
+          required
+          className="min-h-11"
+          onChange={(e) => {
+            setF((p) => ({ ...p, patientRefId: e.target.value }));
+            clearErr("patientRefId");
+          }}
+          {...(errors.patientRefId ? { error: t(errors.patientRefId) } : {})}
+        />
+      )}
       <Input
         type="datetime-local"
         label={t("m61.visit.arrivedAtLabel")}
@@ -165,6 +177,8 @@ export function OpenVisitModal({
 }) {
   const t = useText();
   const canRecord = useM61Permission("m61.health.record");
+  const canReadLearners = useM61Permission("m13.learner.read");
+  useLearnersReady(canRecord && canReadLearners);
   const [open, setOpen] = useState(false);
   if (!canRecord) return null;
   return (

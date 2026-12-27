@@ -7,10 +7,10 @@ import {
   useText,
   type MessageKey,
 } from "@nexus/i18n";
-import { ApiRequestError, useFeeInvoices, useLearners, usePeople } from "@nexus/services";
+import { ApiRequestError, useFeeInvoices, useNamesOfLearners } from "@nexus/services";
 import { Badge, Button, EmptyState, Select, Skeleton, type BadgeProps } from "@nexus/ui-core";
 import { ChevronDown, ChevronUp, Plus, Receipt } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { InvoiceRunDialog } from "./InvoiceRunDialog";
@@ -33,29 +33,6 @@ export interface InvoicesTabProps {
   readonly canManage?: boolean;
 }
 
-/** Resolves learner display names from `/learners` + `/people` (omits entries when unavailable). */
-export function useLearnerNames(fallbackToNumber = false): ReadonlyMap<string, string> {
-  const learners = useLearners();
-  const people = usePeople();
-  return useMemo(() => {
-    const personNames = new Map<string, string>();
-    if (!people.isError) {
-      for (const person of people.data?.items ?? []) {
-        personNames.set(person.id, person.preferredName || person.legalName);
-      }
-    }
-    const map = new Map<string, string>();
-    if (!learners.isError) {
-      for (const learner of learners.data?.items ?? []) {
-        const label =
-          personNames.get(learner.personId) ?? (fallbackToNumber ? learner.learnerNumber : "");
-        if (label) map.set(learner.id, label);
-      }
-    }
-    return map;
-  }, [fallbackToNumber, learners.data, learners.isError, people.data, people.isError]);
-}
-
 /** Fee invoices list with status filter, formatted totals, status badges and expandable lines. */
 export function InvoicesTab({ pendingInvoiceIds, canManage = false }: InvoicesTabProps) {
   const t = useText();
@@ -64,7 +41,9 @@ export function InvoicesTab({ pendingInvoiceIds, canManage = false }: InvoicesTa
   const [status, setStatus] = useState<FeeInvoiceStatus | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const invoices = useFeeInvoices(null, status);
-  const learnerNames = useLearnerNames();
+  const { names: learnerNames } = useNamesOfLearners(
+    (invoices.data?.items ?? []).map((row) => row.learnerId),
+  );
   const online = useOnline();
   const [making, setMaking] = useState(false);
 

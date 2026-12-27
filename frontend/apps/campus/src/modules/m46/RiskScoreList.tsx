@@ -19,8 +19,8 @@ export function RiskScoreList({
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safe = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
-  const name = usePlanLearnerName();
   const scores = useRiskScores(null, level);
+  const name = usePlanLearnerName((scores.data?.items ?? []).map((row) => row.learnerId));
 
   if (readFailed(scores))
     return (
