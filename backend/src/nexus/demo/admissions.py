@@ -247,7 +247,7 @@ class Admissions:
     def now(self) -> None:
         """Families who ask for the next year, and some who want to change schools at once."""
         rng, today, year = random.Random(f"{self.kit.school.key}:asks"), self.kit.today, self.kit.years[-1]  # noqa: S311
-        for _ in range(OPEN_NOW):
+        for _ in range(self.kit.school.sized(OPEN_NOW)):
             back = rng.randint(1, 45)
             status = rng.choice(("new", "contacted") if back < 8 else ("contacted", "visit_booked", "visit_booked"))
             asked = self.when(today - timedelta(back + 1))

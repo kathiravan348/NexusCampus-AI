@@ -21,7 +21,7 @@ class Wellbeing:
     def points(self) -> None:
         kit, rng = self.kit, self.random
         for year, day in kit.days:
-            for _ in range(rng.randint(4, 14)):
+            for _ in range(kit.school.times(rng.randint(4, 14), rng)):
                 one, place = rng.choice(kit.here[year.index])
                 if rng.random() < 0.03:
                     one = rng.choice(kit.focus)
@@ -47,7 +47,7 @@ class Wellbeing:
     def incidents(self) -> None:
         kit, rng = self.kit, self.random
         for year, day in kit.days:
-            if rng.random() > 0.14:
+            if not kit.school.times(0.14, rng):
                 continue
             place, severity, text, done = rng.choice(kit.plan.incidents)
             _, where = rng.choice(kit.here[year.index])

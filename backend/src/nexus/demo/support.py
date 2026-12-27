@@ -51,7 +51,7 @@ class Support:
         for learner, place in here:
             self.use(learner, place)
         older = [(one, place) for one, place in here if place.level.age >= 10]
-        for nth, (learner, place) in enumerate(self.random.sample(older, min(24, len(older)))):
+        for nth, (learner, place) in enumerate(self.random.sample(older, min(kit.school.sized(24), len(older)))):
             self.warn(nth, learner, place)
         for nth, course in enumerate(c for c in courses if c.taught.level.age >= ONLINE_FROM):
             self.lesson(nth, course)

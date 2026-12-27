@@ -49,7 +49,8 @@ class ClubsEvents:
 
     def members(self, club: str, year: AcademicYear, size: int, from_age: int, number: int) -> None:
         kit, rng = self.kit, self.random
-        chosen = rng.sample(kit.of_age(year, from_age), size)
+        fit = kit.of_age(year, from_age)
+        chosen = rng.sample(fit, min(size, len(fit)))
         for nth, one in enumerate(kit.focus):
             if number % 3 == nth and one not in chosen and one in kit.of_age(year, from_age):
                 chosen.append(one)

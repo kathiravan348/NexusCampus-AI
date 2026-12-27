@@ -24,7 +24,7 @@ class Gate:
 
     def visitors(self) -> None:
         for _, day in self.kit.days:
-            for _ in range(self.random.choice((2, 3, 3, 4, 4, 5, 6))):
+            for _ in range(self.kit.school.times(self.random.choice((2, 3, 3, 4, 4, 5, 6)), self.random)):
                 self.visitor(at(day, self.random.randint(9, 14), self.random.choice((0, 15, 30, 45))), 0)
 
     def expected(self) -> None:
@@ -106,7 +106,7 @@ class Gate:
                 one.id,
                 "Court order: may visit, but not take the child home.",
             )
-            for one in rng.sample(small, 2)
+            for one in rng.sample(small, min(2, len(small)))
         ]
         one = rng.choice(small)
         rows.append(("pickup_blocked", "Former van driver", one.id, "The family no longer uses this van."))

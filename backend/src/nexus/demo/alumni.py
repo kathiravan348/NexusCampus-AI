@@ -48,15 +48,15 @@ class Alumni:
         self.kit, self.random = kit, kit.random("alumni")
         self.reachable: list[str] = []
         self.taken: dict[date, dict[str, int]] = defaultdict(lambda: defaultdict(int))
-        last = kit.school.levels[-1]
         for back in range(EARLIER_YEARS, 0, -1):
-            for _ in range(EACH_YEAR):
+            for _ in range(kit.school.sized(EACH_YEAR)):
                 father = self.random.choice(MEN)
                 name = with_initial(self.random.choice(self.random.choice((BOYS, GIRLS))), father)
-                self.one(name, kit.years[0].starts_on.year - back + 1, last.program)
+                self.one(name, kit.years[0].starts_on.year - back + 1, self.random.choice(kit.school.finals).program)
         for learner in kit.community.learners:
             if learner.status == "graduated" and learner.left_on:
-                self.one(learner.shown, learner.left_on.year, last.program, learner.id, learner_person(learner))
+                program = learner.places[-1].level.program
+                self.one(learner.shown, learner.left_on.year, program, learner.id, learner_person(learner))
         self.money()
         self.meetings()
 
@@ -104,9 +104,9 @@ class Alumni:
                     goal=goal * RUPEE, currency="INR", starts_on=starts, ends_on=starts + timedelta(270), status=status,
                     created_at=made, updated_at=made)  # fmt: skip
             days = [starts + timedelta(n) for n in range(270) if kit.start < starts + timedelta(n) < kit.today]
-            for _ in range(len(days) * 70 // 270):
+            for _ in range(kit.school.sized(len(days) * 70 / 270)):
                 self.gift(self.random.choice(days), f"cmp-{short}-{number}", f"fnd-{short}-{fund}")
-        for _ in range(60):
+        for _ in range(kit.school.sized(60)):
             self.gift(self.random.choice(kit.days)[1], None, f"fnd-{short}-2")
         self.number_receipts()
 

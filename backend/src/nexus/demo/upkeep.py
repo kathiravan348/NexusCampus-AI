@@ -35,6 +35,7 @@ class Upkeep:
         self.things, self.today, self.opened = things, today, since(years, today)
         self.random = random.Random(f"{school.key}:upkeep")  # noqa: S311
         self.base = {"tenant_id": school.tenant_id}
+        self.teachers = tuple(dict.fromkeys(level.teachers for level in school.levels))
         self.rows: dict[str, list[Row]] = defaultdict(list)
         self.repairs()
         self.services()
@@ -45,7 +46,8 @@ class Upkeep:
             day = self.today - timedelta(back)
             # The last days always bring something, so the list of today is never empty.
             recent = back in (2, 3, 5, 9)
-            if recent or (self.duty.workday(day) == day and self.random.random() < BREAKS):
+            often = self.school.times(BREAKS, self.random) if self.duty.workday(day) == day else 0
+            for _ in range(max(often, recent)):
                 self.repair(self.random.choice(self.plan.repairs), day, waits=back == 9)
 
     def repair(self, one: Repair, day: date, waits: bool) -> None:
@@ -67,7 +69,7 @@ class Upkeep:
             status = "on_hold"
         resolved = status in ("resolved", "closed")
         id_ = f"mtk-{self.school.short}-{number:04d}"
-        reporter = self.duty.one(("PRT", "BTT", "PGT", "OFFICE", "LAB"), day, rng)
+        reporter = self.duty.one((*self.teachers, "OFFICE", "LAB"), day, rng)
         self.rows["maintenance_tickets"].append(
             {
                 "id": id_,

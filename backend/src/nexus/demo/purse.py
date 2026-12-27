@@ -163,7 +163,7 @@ class Purse:
         """A few payments of yesterday that failed or are not through yet."""
         kit, rng = self.kit, self.random
         active = [row for row in kit.rows["wallets"] if row["status"] == "active"]
-        for row in rng.sample(active, 7):
+        for row in rng.sample(active, min(7, len(active))):
             one = next(x for x in self.owner.values() if learner_profile(x) == row["holder_ref_id"])
             when = at(kit.today - timedelta(1), rng.randint(17, 21), rng.randint(0, 59))
             status = rng.choice(("pending", "failed"))
