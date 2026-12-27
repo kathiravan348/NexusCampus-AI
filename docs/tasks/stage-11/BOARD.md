@@ -46,7 +46,7 @@
 
 | ID | Title | Status | Owner | Depends on |
 |---|---|---|---|---|
-| NEX-894 | Matric 1: classes, subjects, staff, learners and families | draft | — | 889 |
+| NEX-894 | Matric 1: classes, subjects, staff, learners and families — **SP** | done | Claude | 889 |
 | NEX-895 | Matric 2: timetable, attendance, leave and cover | draft | — | 894 |
 | NEX-896 | Matric 3: fees, payments and buses | draft | — | 894 |
 | NEX-897 | Matric 4: exams, marks, report cards, homework and notices | draft | — | 895 |

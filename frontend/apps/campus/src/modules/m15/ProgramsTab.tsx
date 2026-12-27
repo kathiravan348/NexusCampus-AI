@@ -12,6 +12,8 @@ import { Badge, Button, Card, EmptyState, Select, Skeleton } from "@nexus/ui-cor
 import { Layers, Pencil, Plus } from "lucide-react";
 import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
+import { currentYear } from "../m01/calendarYears";
+import { todayIn } from "../m02/accessShared";
 import { AddClassGroupDialog } from "./AddClassGroupDialog";
 import { CopyYearDialog } from "./CopyYearDialog";
 import { PROGRAM_KIND_KEY } from "./kinds";
@@ -33,7 +35,7 @@ export interface ProgramsTabProps {
 /** Programs with ordered year levels and class groups; unassigned batches sit under No year level. */
 export function ProgramsTab({ canManage, online }: ProgramsTabProps) {
   const t = useText();
-  const { locale } = useRuntime();
+  const { locale, timeZone } = useRuntime();
   const programs = usePrograms();
   const yearLevels = useYearLevels();
   const classGroups = useClassGroups();
@@ -42,11 +44,13 @@ export function ProgramsTab({ canManage, online }: ProgramsTabProps) {
   const [addOpen, setAddOpen] = useState(false);
   const [copyOpen, setCopyOpen] = useState(false);
   const [editingGroup, setEditingGroup] = useState<ClassGroup | null>(null);
-  const [yearId, setYearId] = useState("");
+  const [chosenYear, setChosenYear] = useState<string | null>(null);
   const onlyInstitution =
     tenant.data?.institutions.length === 1 ? tenant.data.institutions[0]!.id : null;
   const calendars = useCalendars(onlyInstitution);
   const years = calendars.data?.items ?? [];
+  // Opens on the running year; after a few years the classes of all of them are too many to read.
+  const yearId = chosenYear ?? currentYear(years, todayIn(timeZone))?.id ?? "";
   const [templateOpen, setTemplateOpen] = useState(false);
   /** The program in the dialog; `"new"` adds one. */
   const [editing, setEditing] = useState<Program | "new" | null>(null);
@@ -192,7 +196,7 @@ export function ProgramsTab({ canManage, online }: ProgramsTabProps) {
             ...years.map((year) => ({ value: year.id, label: year.academicYear })),
           ]}
           value={yearId}
-          onChange={(e) => setYearId(e.target.value)}
+          onChange={(e) => setChosenYear(e.target.value)}
           containerClassName="w-full sm:w-56"
         />
       )}
@@ -305,6 +309,7 @@ export function ProgramsTab({ canManage, online }: ProgramsTabProps) {
           classGroups={allGroups}
           online={online}
           onClose={() => setCopyOpen(false)}
+          onCopied={setChosenYear}
         />
       )}
       {editing !== null && (

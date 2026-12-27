@@ -1,6 +1,28 @@
-"""One short description per demo institution (NEX-888). The other nine follow in their tasks."""
+"""What a demo institution is made of (NEX-888). Each one is described in a file of its own; `INSTITUTIONS` in
+`run.py` lists them."""
 
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from typing import Literal
+
+
+@dataclass(frozen=True)
+class Subject:
+    name: str
+    #: As in M15: core, elective, language, activity, lab or project.
+    kind: str
+
+
+@dataclass(frozen=True)
+class Lesson:
+    """A subject in a class, `periods` times a week. It is given by the class teacher, shared out among all teachers of
+    the class level, or taken by an `expert` (of another `job` than the level's own teachers, if named)."""
+
+    subject: str
+    periods: int
+    by: Literal["leader", "shared", "expert"]
+    expert: str = ""
+    job: str = ""
 
 
 @dataclass(frozen=True)
@@ -14,6 +36,21 @@ class Level:
     sections: tuple[str, ...]
     size: int
     age: int
+    #: Code of the job whose staff teach and lead this level.
+    teachers: str
+    #: Section → its lessons; the entry "" serves every section without one of its own.
+    lessons: Mapping[str, tuple[Lesson, ...]]
+    #: The class teacher gives most lessons, as with small children.
+    one_teacher: bool = False
+    #: Section → what its name adds, e.g. the language it is taught in.
+    notes: Mapping[str, str] = field(default_factory=dict)
+
+    def lessons_of(self, section: str) -> tuple[Lesson, ...]:
+        return self.lessons[section] if section in self.lessons else self.lessons[""]
+
+    def title(self, section: str) -> str:
+        note = self.notes.get(section)
+        return f"{self.name} {section} ({note})" if note else f"{self.name} {section}"
 
 
 @dataclass(frozen=True)
@@ -23,6 +60,10 @@ class Job:
     department: str
     count: int
     teaching: bool = False
+    #: Role of everyone with this job; teachers get theirs for the classes they teach.
+    role: str = ""
+    #: Subject → number of staff who are experts in it.
+    experts: Mapping[str, int] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -38,6 +79,8 @@ class Institution:
     domain: str
     #: Program code → name and kind (M15).
     programs: dict[str, tuple[str, str]]
+    #: Subject code → name and kind.
+    subjects: dict[str, Subject]
     levels: tuple[Level, ...]
     jobs: tuple[Job, ...]
     #: Modules of the plan that do not fit this institution (`docs/MODULES.md`); all others are switched on.
@@ -54,54 +97,3 @@ class Institution:
     @property
     def learners(self) -> int:
         return sum(len(level.sections) * level.size for level in self.levels)
-
-
-def _matric_levels() -> tuple[Level, ...]:
-    kindergarten = [Level("KG", code, code, n, ("A", "B"), 30, 3 + n) for n, code in enumerate(("LKG", "UKG"), 1)]
-    spans = (("PRI", 1, 5), ("MID", 6, 8), ("HIGH", 9, 10))
-    classes = [
-        Level(program, str(n), f"Class {n}", n - first + 1, ("A", "B", "C"), 36, n + 5)
-        for program, first, last in spans
-        for n in range(first, last + 1)
-    ]
-    groups = ("BM1", "BM2", "CS1", "CS2", "COM")
-    senior = [Level("HSC", str(n), f"Class {n}", n - 10, groups, 40, n + 5) for n in (11, 12)]
-    return (*kindergarten, *classes, *senior)
-
-
-MATRIC = Institution(
-    key="matric",
-    tenant_id="ten-tn-matric",
-    name="Vaigai Thendral Matriculation Higher Secondary School",
-    short="mat",
-    type="k12",
-    city="Madurai",
-    postal_code="625000",
-    domain="vaigaithendral.example.edu",
-    programs={
-        "KG": ("Kindergarten", "early_years"),
-        "PRI": ("Primary, Classes 1 to 5", "school_stage"),
-        "MID": ("Middle, Classes 6 to 8", "school_stage"),
-        "HIGH": ("High school, Classes 9 and 10", "school_stage"),
-        "HSC": ("Higher secondary, Classes 11 and 12", "school_stage"),
-    },
-    levels=_matric_levels(),
-    jobs=(
-        Job("HEAD", "Principal", "Leadership", 1, teaching=True),
-        Job("VHEAD", "Vice principal", "Leadership", 1, teaching=True),
-        Job("KGT", "Kindergarten teacher", "Kindergarten", 5, teaching=True),
-        Job("PRT", "Primary teacher", "Primary", 20, teaching=True),
-        Job("BTT", "Graduate teacher", "Middle and high school", 28, teaching=True),
-        Job("PGT", "Postgraduate teacher", "Higher secondary", 17, teaching=True),
-        Job("PET", "Physical education teacher", "Sports", 3, teaching=True),
-        Job("OFFICE", "Office assistant", "Office", 6),
-        Job("ACCT", "Accountant", "Accounts", 3),
-        Job("LAB", "Laboratory assistant", "Laboratories", 3),
-        Job("LIB", "Librarian", "Library", 1),
-        Job("DRIVER", "Bus driver", "Transport", 6),
-        Job("ATT", "Bus attendant", "Transport", 6),
-        Job("CARE", "Housekeeping and security", "Campus care", 5),
-    ),
-    without=frozenset({"M34", "M40", "M41", "M42", "M43", "M68", "M71", "M73"}),
-)
-INSTITUTIONS = {MATRIC.key: MATRIC}

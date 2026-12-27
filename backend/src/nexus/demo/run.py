@@ -14,13 +14,16 @@ from sqlalchemy.exc import OperationalError
 from nexus.core.timing import utf8_console
 from nexus.demo import accounts, sign_in
 from nexus.demo.calendar import SUNDAY, academic_years, india_today
-from nexus.demo.institutions import INSTITUTIONS, Institution
+from nexus.demo.institutions import Institution
 from nexus.demo.load import DemoFailed, create
+from nexus.demo.matric import MATRIC
 from nexus.demo.people import build
 from nexus.demo.snapshot import fits, restore, save, saved
 from nexus.devtools.demo_keys import DemoKeysError
 from nexus.devtools.demo_stack import DemoRefused, use_demo
 from nexus.settings import Settings
+
+INSTITUTIONS = {one.key: one for one in (MATRIC,)}
 
 
 def _exists(settings: Settings, school: Institution) -> bool:

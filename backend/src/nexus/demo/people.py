@@ -12,6 +12,7 @@ from datetime import date, timedelta
 from nexus.demo.calendar import AcademicYear, add_years
 from nexus.demo.institutions import Institution, Job, Level
 from nexus.demo.names import BOYS, GIRLS, MEN, STREETS, WOMEN, Name, with_initial
+from nexus.demo.teaching import Teaching, teach
 
 TAMIL_SCRIPT = 0.12
 SIBLING = 0.14
@@ -69,6 +70,8 @@ class Staff:
     adult: Adult
     job: Job
     started_on: date
+    #: The subject of a teacher who gives only that one.
+    expert: str = ""
 
 
 @dataclass(frozen=True)
@@ -76,6 +79,12 @@ class Community:
     homes: list[Home]
     learners: list[Learner]
     staff: list[Staff]
+    teaching: Teaching
+
+
+def phone(number: int) -> str:
+    """`+910…`: no Indian number starts with 0 after the country code: nobody can be reached.."""
+    return f"+910{(number * 7_368_787 + 123_456_789) % 1_000_000_000:09d}"
 
 
 class _Builder:
@@ -88,14 +97,9 @@ class _Builder:
         self.learners: list[Learner] = []
         self.adults = 0
 
-    def _phone(self) -> str:
-        """`+910…`: no Indian number starts with 0 after the country code, so nobody can be reached."""
-        digits = (self.adults * 7_368_787 + 123_456_789) % 1_000_000_000
-        return f"+910{digits:09d}"
-
     def adult(self, name: Name, kind: str, shown: str, email: str | None) -> Adult:
         self.adults += 1
-        return Adult(f"per-{self.school.short}-a{self.adults:05d}", name, shown, kind, self._phone(), email)
+        return Adult(f"per-{self.school.short}-a{self.adults:05d}", name, shown, kind, phone(self.adults), email)
 
     def home(self) -> Home:
         rng, father = self.random, self.random.choice(MEN)
@@ -197,7 +201,8 @@ class _Builder:
         people: list[Staff] = []
         used: set[str] = set()
         for job in self.school.jobs:
-            for _ in range(job.count):
+            subjects = [subject for subject, count in job.experts.items() for _ in range(count)]
+            for nth in range(job.count):
                 men = self.random.random() < (0.35 if job.teaching else 0.6)
                 name, before = self.random.choice(MEN if men else WOMEN), self.random.choice(MEN)
                 mail = f"{name.latin}.{before.latin[0]}".lower()
@@ -209,11 +214,13 @@ class _Builder:
                 adult.born = add_years(self.years[-1].starts_on, -age) - timedelta(self.random.randint(0, 360))
                 # Nobody started before the age of 23, and nobody after the first year shown.
                 started = add_years(self.years[0].starts_on, -self.random.randint(0, min(14, age - 25)))
-                people.append(Staff(f"rp-{self.school.short}-s{len(people) + 1:04d}", adult, job, started))
+                expert = subjects[nth] if subjects else ""
+                people.append(Staff(f"rp-{self.school.short}-s{len(people) + 1:04d}", adult, job, started, expert))
         return people
 
 
 def build(school: Institution, years: tuple[AcademicYear, ...]) -> Community:
     builder = _Builder(school, years)
     builder.play()
-    return Community(builder.homes, builder.learners, builder.staff())
+    staff = builder.staff()
+    return Community(builder.homes, builder.learners, staff, teach(school, years, staff))

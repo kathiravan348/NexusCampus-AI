@@ -7,74 +7,14 @@ real school; nobody can sign in with them.
 import random
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
-from typing import Any
 
+from nexus.demo import roles
 from nexus.demo.calendar import INDIA, AcademicYear
 from nexus.demo.institutions import Institution
 from nexus.demo.people import Adult, Community, Learner
-from nexus.demo.rows import Row, Tables, class_teacher, group_id, learner_person, year_id
+from nexus.demo.rows import learner_person
+from nexus.demo.structure import Row, Tables, group_id, year_id
 
-#: Roles the school made itself, with their rights (codes of `docs/CONTRACTS.md`).
-OWN_ROLES: dict[str, tuple[str, tuple[str, ...]]] = {
-    "accounts": (
-        "Accountant",
-        (
-            "m01.institution.read",
-            "m02.user.read",
-            "m07.preference.manage",
-            "m13.learner.read",
-            "m14.family.read",
-            "m15.structure.read",
-            "m18.fees.manage",
-            "m18.fees.read",
-            "m19.accounts.manage",
-            "m19.accounts.read",
-            "m24.notices.read",
-            "m28.dashboards.read",
-            "m49.attendance.clock",
-            "m49.leave.request",
-            "m58.invoice.match",
-            "m58.procurement.read",
-            "m74.reports.read",
-            "m74.reports.run",
-            "m87.aid.read",
-            "m90.policy.acknowledge",
-            "m90.policy.read",
-        ),
-    ),
-    "office": (
-        "Office staff",
-        (
-            "m01.institution.read",
-            "m02.user.read",
-            "m07.preference.manage",
-            "m12.admissions.manage",
-            "m12.admissions.read",
-            "m13.learner.manage",
-            "m13.learner.read",
-            "m14.family.manage",
-            "m14.family.read",
-            "m15.structure.read",
-            "m16.timetable.read",
-            "m17.attendance.read",
-            "m17.leave.decide",
-            "m18.fees.read",
-            "m23.documents.issue",
-            "m23.documents.read",
-            "m24.notices.publish",
-            "m24.notices.read",
-            "m28.dashboards.read",
-            "m49.attendance.clock",
-            "m49.leave.request",
-            "m60.visitor.manage",
-            "m60.visitor.read",
-            "m63.ticket.create",
-            "m63.ticket.read",
-            "m90.policy.acknowledge",
-            "m90.policy.read",
-        ),
-    ),
-}
 LEARNERS_WITH_ACCOUNT_FROM = 14  # the age reached in Class 9
 
 
@@ -114,7 +54,7 @@ def choose(school: Institution, years: tuple[AcademicYear, ...], community: Comm
     of_staff("Accountant", "ACCT", "accounts")
     parent, elder = _parent(community)
     place = elder.places[-1]
-    teacher_id = class_teacher(school, years[-1], community.staff, place.level.code, place.section)
+    teacher_id = community.teaching.leaders[years[-1].index, place.level.code, place.section]
     teacher = next(s for s in community.staff if s.id == teacher_id)
     label = f"Class teacher of {place.level.name} {place.section}"
     add(label, teacher.adult.id, teacher.adult, f"teacher@{school.domain}")
@@ -133,7 +73,7 @@ def _seen(rng: random.Random, today: date) -> datetime:
 def tables(
     school: Institution, years: tuple[AcademicYear, ...], community: Community, accounts: list[Account], today: date
 ) -> Tables:
-    """Users and what each may do. Staff without a role of their own here get theirs with the timetable (NEX-894)."""
+    """Users and what each may do."""
     rng = random.Random(f"{school.key}:accounts")  # noqa: S311
     tenant, this_year = school.tenant_id, years[-1]
     users: list[Row] = []
@@ -175,21 +115,14 @@ def tables(
             }
         )
 
-    classes = {
-        class_teacher(school, this_year, community.staff, level.code, section): group_id(
-            school, this_year, level.code, section
-        )
-        for level in school.levels
-        for section in level.sections
-    }
-    by_job = {"HEAD": f"{system}owner", "VHEAD": f"{system}admin"}
-    by_job |= {"ACCT": f"{system}accounts", "OFFICE": f"{system}office"}
     for member in community.staff:
         user_id = user(member.adult.id, str(member.adult.email))
-        if member.job.code in by_job:
-            grant(user_id, by_job[member.job.code], "institution", school.institution_id)
-        elif member.id in classes:
-            grant(user_id, f"{system}teacher", "class", classes[member.id], for_year=True)
+        if member.job.role:
+            grant(user_id, f"{system}{member.job.role}", "institution", school.institution_id)
+        # A teacher sees the classes they teach this year, and no others.
+        taught = {(one.level.code, one.section): None for one in community.teaching.of(this_year.index, member.id)}
+        for level, section in taught:
+            grant(user_id, f"{system}teacher", "class", group_id(school, this_year, level, section), for_year=True)
     for home in community.homes:
         if any(child.status == "enrolled" for child in home.children):
             for adult in home.guardians:
@@ -201,16 +134,4 @@ def tables(
             number = learner.id.rsplit("-", 1)[-1]
             email = learner.email or f"{learner.name.latin.lower()}.{number}@student.{school.domain}"
             grant(user(person, email), f"{system}learner", "own", None)
-    return [*_own_roles(school), ("users", users), ("role_assignments", grants)]
-
-
-def _own_roles(school: Institution) -> Tables:
-    prefix = f"rol-{school.tenant_id}-"
-    base: dict[str, Any] = {"tenant_id": school.tenant_id, "system": False, "allowed_scope_kinds": ["institution"]}
-    roles = [{"id": f"{prefix}{key}", "name": name, **base} for key, (name, _) in OWN_ROLES.items()]
-    rights = [
-        {"role_id": f"{prefix}{key}", "permission_code": code, "tenant_id": school.tenant_id}
-        for key, (_, codes) in OWN_ROLES.items()
-        for code in codes
-    ]
-    return [("roles", roles), ("role_permissions", rights)]
+    return [*roles.tables(school), ("users", users), ("role_assignments", grants)]

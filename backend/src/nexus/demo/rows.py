@@ -4,12 +4,12 @@ import random
 from datetime import date
 from typing import Any
 
+from nexus.demo import structure
 from nexus.demo.calendar import AcademicYear, add_years
 from nexus.demo.institutions import Institution
-from nexus.demo.people import Adult, Community, Learner, Staff
-
-Row = dict[str, Any]
-Tables = list[tuple[str, list[Row]]]
+from nexus.demo.names import MEN, WOMEN, with_initial
+from nexus.demo.people import Adult, Community, Learner, Staff, phone
+from nexus.demo.structure import Row, Tables, group_id, program_id, year_id
 
 HEALTH = (
     ("allergy", "Peanut allergy", "Keep away from peanuts; tell the class teacher."),
@@ -18,14 +18,8 @@ HEALTH = (
     ("allergy", "Dust allergy", "Not on cleaning duty."),
     ("medication", "Epilepsy medicine", "The office has the doctor's instructions."),
 )
-
-
-def year_id(school: Institution, year: AcademicYear) -> str:
-    return f"cal-{school.short}-{year.starts_on.year}"
-
-
-def group_id(school: Institution, year: AcademicYear, level: str, section: str) -> str:
-    return f"clg-{school.short}-{year.starts_on.year}-{level}{section}".lower()
+PICKUP_UNTIL_AGE = 10  # Class 5
+PICKUPS = (("Grandfather", MEN), ("Grandmother", WOMEN), ("Uncle", MEN), ("Aunt", WOMEN), ("Van driver", MEN))
 
 
 def _person(school: Institution, id_: str, shown: str, born: date | None, minor: bool, **contact: Any) -> Row:
@@ -152,6 +146,31 @@ def _guardian_rows(school: Institution, community: Community) -> dict[str, list[
     return out
 
 
+def _pickup_rows(school: Institution, community: Community) -> list[Row]:
+    """A third of the smaller learners may also be fetched by a grandparent, an uncle or the van driver."""
+    rng = random.Random(f"{school.key}:pickups")  # noqa: S311
+    rows: list[Row] = []
+    adults = len(community.staff) + sum(len(home.guardians) for home in community.homes)
+    for child in community.learners:
+        if child.status != "enrolled" or child.places[-1].level.age > PICKUP_UNTIL_AGE or rng.random() > 1 / 3:
+            continue
+        label, names = rng.choice(PICKUPS)
+        rows.append(
+            {
+                "id": f"apk-{child.id.removeprefix('lrn-')}",
+                "tenant_id": school.tenant_id,
+                "learner_person_id": learner_person(child),
+                "name": with_initial(rng.choice(names), rng.choice(MEN)),
+                "phone": phone(adults + len(rows) + 1),
+                "relationship_label": label,
+                "valid_from": child.joined_on,
+                "valid_to": None,
+                "added_by_person_id": child.home.guardians[0].id,
+            }
+        )
+    return rows
+
+
 def _guardian(school: Institution, adult: Adult, tamil: bool) -> Row:
     locale = "ta-IN" if tamil else "en-IN"
     return _person(school, adult.id, adult.shown, None, False, email=adult.email, phone=adult.phone, locale=locale)
@@ -191,62 +210,6 @@ def _learner_rows(school: Institution, community: Community, today: date) -> dic
     return out
 
 
-def _structure_rows(school: Institution, years: tuple[AcademicYear, ...], staff: list[Staff]) -> Tables:
-    tenant, institution = school.tenant_id, school.institution_id
-    base = {"tenant_id": tenant, "institution_id": institution}
-    span = {code: sum(1 for level in school.levels if level.program == code) for code in school.programs}
-    programs = [
-        {
-            "id": f"prg-{school.short}-{code}".lower(),
-            **base,
-            "code": code,
-            "name": name,
-            "kind": kind,
-            "duration_years": span[code],
-            "active": True,
-        }
-        for code, (name, kind) in school.programs.items()
-    ]
-    levels = [
-        {
-            "id": f"ylv-{school.short}-{level.code}".lower(),
-            "tenant_id": tenant,
-            "program_id": f"prg-{school.short}-{level.program}".lower(),
-            "code": level.code,
-            "name": level.name,
-            "order": level.order,
-        }
-        for level in school.levels
-    ]
-    groups: list[Row] = []
-    for year in years:
-        for level in school.levels:
-            for section in level.sections:
-                groups.append(
-                    {
-                        "id": group_id(school, year, level.code, section),
-                        **base,
-                        "campus_id": school.campus_id,
-                        "academic_year_id": year_id(school, year),
-                        "program_id": f"prg-{school.short}-{level.program}".lower(),
-                        "year_level_id": f"ylv-{school.short}-{level.code}".lower(),
-                        "kind": "section",
-                        "code": f"{level.code}-{section}",
-                        "name": f"{level.name} {section}",
-                        "capacity": level.size + 4,
-                        "homeroom_staff_profile_id": class_teacher(school, year, staff, level.code, section),
-                    }
-                )
-    return [("programs", programs), ("year_levels", levels), ("class_groups", groups)]
-
-
-def class_teacher(school: Institution, year: AcademicYear, staff: list[Staff], level: str, section: str) -> str:
-    """Another teacher leads the class each year."""
-    teachers = [member.id for member in staff if member.job.teaching and member.job.department != "Leadership"]
-    classes = [(one.code, letter) for one in school.levels for letter in one.sections]
-    return teachers[(classes.index((level, section)) + year.index) % len(teachers)]
-
-
 def _enrolment_rows(school: Institution, years: tuple[AcademicYear, ...], community: Community) -> list[Row]:
     classes: dict[tuple[int, str, str], list[Learner]] = {}
     for learner in community.learners:
@@ -267,7 +230,7 @@ def _enrolment_rows(school: Institution, years: tuple[AcademicYear, ...], commun
                     "tenant_id": school.tenant_id,
                     "learner_id": learner.id,
                     "academic_year_id": year_id(school, year),
-                    "program_id": f"prg-{school.short}-{place.level.program}".lower(),
+                    "program_id": program_id(school, place.level.program),
                     "year_level_id": f"ylv-{school.short}-{place.level.code}".lower(),
                     "class_group_id": group_id(school, year, place.level.code, place.section),
                     "roll_number": rolls[place.year, learner.id],
@@ -289,7 +252,7 @@ def tables(school: Institution, years: tuple[AcademicYear, ...], community: Comm
         ("academic_calendars", calendars),
         ("people", [*staff_people, *family["people"], *learners["people"]]),
         ("role_profiles", [*staff_profiles, *family["role_profiles"], *learners["role_profiles"]]),
-        *_structure_rows(school, years, community.staff),
+        *structure.tables(school, years, community.teaching),
         ("positions", positions),
         ("staff_employments", jobs),
         ("learners", learners["learners"]),
@@ -297,4 +260,5 @@ def tables(school: Institution, years: tuple[AcademicYear, ...], community: Comm
         ("households", family["households"]),
         ("guardian_links", family["guardian_links"]),
         ("guardian_relationships", family["guardian_relationships"]),
+        ("authorised_pickups", _pickup_rows(school, community)),
     ]

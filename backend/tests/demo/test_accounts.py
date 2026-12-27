@@ -8,10 +8,10 @@ import pytest
 from pydantic import SecretStr
 
 from nexus.core.permissions import CODES
-from nexus.demo import accounts, sign_in
+from nexus.demo import accounts, roles, sign_in
 from nexus.demo.calendar import academic_years
-from nexus.demo.institutions import MATRIC
 from nexus.demo.load import DemoFailed
+from nexus.demo.matric import MATRIC
 from nexus.demo.people import build
 from nexus.demo.rows import tables
 from nexus.settings import Settings
@@ -38,6 +38,10 @@ def _grants(rows: Rows, person_id: str) -> list[tuple[str, str, str | None]]:
     ]
 
 
+def _profile(rows: Rows, account: accounts.Account) -> str:
+    return next(str(row["id"]) for row in rows["role_profiles"] if row["person_id"] == account.person_id)
+
+
 def test_each_of_the_six_has_one_role(made: tuple[list[accounts.Account], Rows]) -> None:
     chosen, rows = made
     school = MATRIC.institution_id
@@ -50,7 +54,9 @@ def test_each_of_the_six_has_one_role(made: tuple[list[accounts.Account], Rows])
         ("guardian", "own"),
         ("learner", "own"),
     ]
-    assert all(len(grants) == 1 for grants in found)
+    assert [len(grants) for grants in found[:3] + found[4:]] == [1] * 5
+    # The teacher holds one grant for each class they teach, and none for the whole school.
+    assert len(found[3]) > 1 and {grant[:2] for grant in found[3]} == {("teacher", "class")}
     assert found[0][0][2] == found[1][0][2] == found[2][0][2] == school
 
 
@@ -67,7 +73,41 @@ def test_the_parent_has_two_learners_and_the_teacher_leads_the_class_of_one(
     learners = {row["id"] for row in rows["learners"] if row["person_id"] in children and row["status"] == "enrolled"}
     assert len(learners) == 2
     classes = {row["class_group_id"] for row in rows["enrolments"] if row["learner_id"] in learners}
-    assert _grants(rows, chosen[3].person_id)[0][2] in classes
+    led = {row["id"] for row in rows["class_groups"] if row["homeroom_staff_profile_id"] == _profile(rows, chosen[3])}
+    assert led & classes & {grant[2] for grant in _grants(rows, chosen[3].person_id)}
+
+
+def test_teachers_see_the_classes_they_teach_this_year_and_no_others(
+    made: tuple[list[accounts.Account], Rows],
+) -> None:
+    _, rows = made
+    this_year = f"cal-mat-{YEARS[-1].starts_on.year}"
+    taught = {
+        (staff, row["class_group_id"])
+        for row in rows["subject_offerings"]
+        if row["academic_year_id"] == this_year
+        for staff in row["staff_profile_ids"]
+    }
+    profile_of = {row["person_id"]: row["id"] for row in rows["role_profiles"]}
+    person_of = {row["id"]: row["person_id"] for row in rows["users"]}
+    granted = [
+        (profile_of[person_of[row["user_id"]]], row["scope_target_id"])
+        for row in rows["role_assignments"]
+        if row["role_id"].endswith("-teacher")
+    ]
+    assert set(granted) == taught and len(granted) == len(taught)
+
+
+def test_everyone_on_the_staff_has_a_role(made: tuple[list[accounts.Account], Rows]) -> None:
+    _, rows = made
+    staff = {row["person_id"] for row in rows["role_profiles"] if row["kind"] == "staff"}
+    with_role = {row["user_id"] for row in rows["role_assignments"]}
+    assert all(user["id"] in with_role for user in rows["users"] if user["person_id"] in staff)
+    roles = {row["id"] for row in rows["roles"]} | {f"rol-ten-tn-matric-{x}" for x in ("owner", "admin", "teacher")}
+    assert {row["role_id"] for row in rows["role_assignments"]} - roles <= {
+        "rol-ten-tn-matric-guardian",
+        "rol-ten-tn-matric-learner",
+    }
 
 
 def test_users_are_unique_and_only_one_owner_exists(made: tuple[list[accounts.Account], Rows]) -> None:
@@ -79,7 +119,7 @@ def test_users_are_unique_and_only_one_owner_exists(made: tuple[list[accounts.Ac
 
 
 def test_the_schools_own_roles_hold_known_rights_and_no_sensitive_ones() -> None:
-    for _, codes in accounts.OWN_ROLES.values():
+    for _, codes in roles.OWN_ROLES.values():
         assert set(codes) <= CODES
         assert list(codes) == sorted(set(codes))
         assert not any(code.endswith("read_restricted") or code[:3] in ("m61", "m62", "m83") for code in codes)
