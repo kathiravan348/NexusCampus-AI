@@ -1,9 +1,9 @@
-import { FEE_INVOICE, TENANT } from "@nexus/mocks";
+import { FEE_INVOICE, mockDb, resetMockDb, TENANT } from "@nexus/mocks";
 import { server } from "@nexus/mocks/node";
 import { createNexusQueryClient, type PendingFeePayment } from "@nexus/services";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { AppProviders } from "../../App";
 import { freshDb, persona, signInAs } from "../../test/renderApp";
 import { PaymentsTab } from "./PaymentsTab";
@@ -21,6 +21,8 @@ function renderPayments(pendingPayments: readonly PendingFeePayment[] = []) {
 }
 
 describe("PaymentsTab (M18)", () => {
+  afterEach(() => resetMockDb());
+
   it("lists receipts with amounts, methods, status badges and queued items", async () => {
     const pending: PendingFeePayment = {
       entryId: "outbox-1",
@@ -49,6 +51,25 @@ describe("PaymentsTab (M18)", () => {
     expect(screen.getByText("Waiting to sync")).toBeInTheDocument();
     expect(screen.getByText("Cash")).toBeInTheDocument();
     expect(screen.getByText("£200.00")).toBeInTheDocument();
+  });
+
+  it("shows the newest payments, 25 at a time", async () => {
+    const base = mockDb.feePayments.find((row) => row.tenantId === TENANT.riverside)!;
+    for (let n = 1; n <= 30; n += 1)
+      mockDb.feePayments.push({
+        ...base,
+        id: `pay-many-${n}`,
+        receiptNumber: `MANY-${n}`,
+        receivedAt: new Date(Date.UTC(2099, 0, n)).toISOString(),
+      });
+    renderPayments();
+
+    expect(await screen.findByText("MANY-30")).toBeInTheDocument();
+    expect(screen.getByText("MANY-6")).toBeInTheDocument();
+    expect(screen.queryByText("MANY-5")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+    expect(await screen.findByText("MANY-5")).toBeInTheDocument();
+    expect(screen.queryByText("MANY-30")).not.toBeInTheDocument();
   });
 
   it("shows the empty state when no receipts exist", async () => {

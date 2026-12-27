@@ -3232,6 +3232,10 @@
     "valid": true
   },
   {
+    "text": "All routes",
+    "valid": true
+  },
+  {
     "text": "All services",
     "valid": true
   },
@@ -29592,6 +29596,10 @@
     "valid": true
   },
   {
+    "text": "Still to pay",
+    "valid": true
+  },
+  {
     "text": "Still waiting after dismissal",
     "valid": true
   },
@@ -43056,6 +43064,10 @@
     "valid": true
   },
   {
+    "text": "अभी देय",
+    "valid": true
+  },
+  {
     "text": "अभी नहीं",
     "valid": true
   },
@@ -55345,6 +55357,10 @@
   },
   {
     "text": "देय तिथि बीत गई",
+    "valid": true
+  },
+  {
+    "text": "देय तिथि बीत चुकी",
     "valid": true
   },
   {
@@ -70044,6 +70060,10 @@
     "valid": true
   },
   {
+    "text": "सभी मार्ग",
+    "valid": true
+  },
+  {
     "text": "सभी मोड",
     "valid": true
   },
@@ -74669,6 +74689,10 @@
   },
   {
     "text": "அனைத்து வளாகங்களும்",
+    "valid": true
+  },
+  {
+    "text": "அனைத்து வழித்தடங்களும்",
     "valid": true
   },
   {
@@ -87132,6 +87156,10 @@
     "valid": true
   },
   {
+    "text": "கெடு கடந்தவை",
+    "valid": true
+  },
+  {
     "text": "கெடு தாண்டிய கட்டண விலைப்பட்டியல்கள்",
     "valid": true
   },
@@ -89313,6 +89341,10 @@
   },
   {
     "text": "செலுத்த வேண்டிய நாள் {date}",
+    "valid": true
+  },
+  {
+    "text": "செலுத்த வேண்டியவை",
     "valid": true
   },
   {

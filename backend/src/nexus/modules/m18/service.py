@@ -22,7 +22,7 @@ from nexus.modules.m13.models import Learner
 from nexus.modules.m15.places import learners_at
 from nexus.modules.m18.models import Concession, FeeInvoice, FeePayment, FeePaymentAllocation, FeeRefund
 from nexus.modules.m18.places import payments_within
-from nexus.modules.m18.schemas import FeeInvoiceOut, FeePaymentIn, FeePaymentOut
+from nexus.modules.m18.schemas import FeePaymentIn, FeePaymentOut
 
 READ, MANAGE = "m18.fees.read", "m18.fees.manage"
 
@@ -74,45 +74,6 @@ async def family_learner_ids(auth: Authorized, read_permission: str = READ) -> s
     return ids
 
 
-async def _page[Out: BaseModel](
-    auth: Authorized, query: Any, order: Any, page: PageQuery, schema: type[Out]
-) -> Page[Out]:
-    db = auth.ctx.db
-    total = await db.scalar(select(func.count()).select_from(query.subquery()))
-    rows = await db.scalars(query.order_by(*order).limit(page.page_size).offset(page.offset))
-    return Page.of([stored(schema, row) for row in rows], total or 0, page)
-
-
-async def _learners(auth: Authorized) -> Select[str]:
-    """Learners whose fees the reader may see: at the places of the right, or the own family."""
-    family = await family_learner_ids(auth)
-    return learners_at(auth, READ) if family is None else select(Learner.id).where(Learner.id.in_(family))
-
-
-async def invoice_page(
-    auth: Authorized, page: PageQuery, learner_id: str | None, status: str | None
-) -> Page[FeeInvoiceOut]:
-    here = await _learners(auth)
-    if learner_id is not None and await auth.ctx.db.scalar(here.where(Learner.id == learner_id)) is None:
-        raise not_found()
-    query = select(FeeInvoice).where(FeeInvoice.learner_id.in_(here))
-    if learner_id is not None:
-        query = query.where(FeeInvoice.learner_id == learner_id)
-    if status is not None:
-        query = query.where(FeeInvoice.status == status)
-    return await _page(auth, query, (FeeInvoice.list_order, FeeInvoice.id), page, FeeInvoiceOut)
-
-
-async def payment_page(auth: Authorized, page: PageQuery, invoice_id: str | None) -> Page[FeePaymentOut]:
-    visible = select(FeeInvoice.id).where(FeeInvoice.learner_id.in_(await _learners(auth)))
-    if invoice_id is not None and await auth.ctx.db.scalar(visible.where(FeeInvoice.id == invoice_id)) is None:
-        raise not_found()
-    query = select(FeePayment).where(FeePayment.id.in_(payments_within(visible)))
-    if invoice_id is not None:
-        query = query.where(FeePayment.invoice_ids.any_() == invoice_id)
-    return await _page(auth, query, (FeePayment.list_order, FeePayment.id), page, FeePaymentOut)
-
-
 async def _sensitive_read(auth: Authorized, action: str, target_type: str, target_id: str) -> None:
     await record_audit(
         auth.ctx.db,
@@ -131,7 +92,7 @@ async def _sensitive_read(auth: Authorized, action: str, target_type: str, targe
 async def reason_page[Out: BaseModel](
     auth: Authorized, page: PageQuery, model: type[Concession] | type[FeeRefund], schema: type[Out], cipher: FieldCipher
 ) -> Page[Out]:
-    """Concessions or refunds: reasons decrypted for `m18.fees.read`, one sensitive-read event per page (E-3)."""
+    """Concessions or refunds, newest first: reasons decrypted for `m18.fees.read`, one read event per page (E-3)."""
     db = auth.ctx.db
     here = learners_at(auth, READ)
     query: Select[Any]
@@ -142,7 +103,7 @@ async def reason_page[Out: BaseModel](
         query = select(FeeRefund).where(FeeRefund.payment_id.in_(payments_within(invoices)))
     total = await db.scalar(select(func.count()).select_from(query.subquery()))
     rows = (
-        await db.scalars(query.order_by(model.list_order, model.id).limit(page.page_size).offset(page.offset))
+        await db.scalars(query.order_by(model.list_order.desc(), model.id).limit(page.page_size).offset(page.offset))
     ).all()
     field = f"{model.__tablename__}.reason"
     items = []

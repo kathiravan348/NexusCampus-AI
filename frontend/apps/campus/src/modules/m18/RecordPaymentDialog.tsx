@@ -1,20 +1,20 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FeePaymentInputSchema, type FeeInvoice, type FeePaymentInput } from "@nexus/contracts";
+import { formatMoney, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
 import {
-  formatDate,
-  formatMoney,
-  isKnownMessageKey,
-  isPseudoLocale,
-  SOURCE_LOCALE,
-  useText,
-  type MessageKey,
-  type Translate,
-} from "@nexus/i18n";
-import { ApiRequestError, useNamesOfLearners, type useRecordFeePayment } from "@nexus/services";
-import { Button, Checkbox, Input, Modal, Select, useToast } from "@nexus/ui-core";
+  ApiRequestError,
+  useFeeInvoices,
+  useNamesOfLearners,
+  type useRecordFeePayment,
+} from "@nexus/services";
+import { Button, Input, Modal, Select, useToast } from "@nexus/ui-core";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useForm, type UseFormSetError } from "react-hook-form";
+import { useForm } from "react-hook-form";
+import { PLAIN_LIST_MAX } from "../../app/PersonField";
 import { useRuntime } from "../../app/TenantRuntime";
+import { applyServerDetails, errText } from "./paymentErrors";
+import { PaymentInvoices } from "./PaymentInvoices";
+import { PaymentLearnerField } from "./PaymentLearnerField";
 import {
   defaultReceivedAtLocal,
   groupOpenInvoices,
@@ -28,61 +28,39 @@ export { majorToMinor };
 const isOpen = (i: FeeInvoice) =>
   (i.status === "issued" || i.status === "part_paid") && i.total > i.paid;
 const MANUAL_METHODS: readonly FeePaymentInput["method"][] = ["cash", "cheque", "bank_transfer"];
-const SERVER_FIELD_KEYS: Readonly<Record<string, readonly [keyof FeePaymentInput, MessageKey]>> = {
-  invoiceIds: ["invoiceIds", "m18.recordDialog.invalidInvoices"],
-  currency: ["invoiceIds", "m18.recordDialog.currencyMismatch"],
-  amount: ["amount", "m18.recordDialog.amountExceedsBalance"],
-  method: ["method", "m18.recordDialog.invalidMethod"],
-  receivedAt: ["receivedAt", "m18.recordDialog.invalidDate"],
-};
-
-function errText(
-  err: { readonly message?: unknown } | undefined,
-  fallback: MessageKey,
-  t: Translate,
-): string | undefined {
-  if (!err) return undefined;
-  return typeof err.message === "string" && isKnownMessageKey(err.message)
-    ? t(err.message)
-    : t(fallback);
-}
-
-function applyServerDetails(
-  details: readonly { readonly path: string }[] | undefined,
-  setError: UseFormSetError<FeePaymentInput>,
-): void {
-  let matched = false;
-  for (const detail of details ?? []) {
-    const mapped = SERVER_FIELD_KEYS[detail.path];
-    if (!mapped) continue;
-    setError(mapped[0], { type: "server", message: mapped[1] });
-    matched = true;
-  }
-  if (!matched) setError("root", { type: "server", message: "m18.recordDialog.invalidRequest" });
-}
 
 export interface RecordPaymentDialogProps {
   readonly open: boolean;
   readonly onOpenChange: (open: boolean) => void;
   readonly online: boolean;
   readonly invoices: readonly FeeInvoice[];
+  /** `invoices` is not the whole list of open invoices. */
+  readonly cut?: boolean;
   readonly recordPayment: ReturnType<typeof useRecordFeePayment>;
 }
 
 /** Modal form for recording a manual cash / cheque / bank-transfer receipt (M18, L2 offline). */
 export function RecordPaymentDialog(props: RecordPaymentDialogProps) {
-  const { open, onOpenChange, online, invoices, recordPayment } = props;
+  const { open, onOpenChange, online, invoices, cut = false, recordPayment } = props;
   const t = useText();
   const toast = useToast();
   const { locale } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
-  const openInvoices = useMemo(() => invoices.filter(isOpen), [invoices]);
+  const [selectedLearnerId, setSelectedLearnerId] = useState("");
+  // Too many open invoices to have them all here: ask for those of the chosen learner.
+  const lookUp = cut && online;
+  const own = useFeeInvoices(
+    { learnerId: selectedLearnerId, due: "open" },
+    open && lookUp && selectedLearnerId !== "",
+  );
+  const known = lookUp ? own.data?.items : invoices;
+  const openInvoices = useMemo(() => (known ?? []).filter(isOpen), [known]);
   const { names: learnerLabels } = useNamesOfLearners(openInvoices.map((row) => row.learnerId));
   const learnerGroups = useMemo(
     () => groupOpenInvoices(openInvoices, learnerLabels),
     [learnerLabels, openInvoices],
   );
-  const [selectedLearnerId, setSelectedLearnerId] = useState("");
+  const many = lookUp || learnerGroups.length > PLAIN_LIST_MAX;
   const [amountText, setAmountText] = useState("");
   const [receivedAtLocal, setReceivedAtLocal] = useState(() => defaultReceivedAtLocal());
   const form = useForm<FeePaymentInput>({
@@ -97,16 +75,28 @@ export function RecordPaymentDialog(props: RecordPaymentDialogProps) {
     wasOpen.current = open;
     if (!opening) return;
     const nowLocal = defaultReceivedAtLocal();
-    const firstGroup = learnerGroups[0];
+    // Among many nobody is chosen, so that no money is written down for a stranger.
+    const firstGroup = many ? undefined : learnerGroups[0];
     setSelectedLearnerId(firstGroup?.learnerId ?? "");
     setAmountText("");
     setReceivedAtLocal(nowLocal);
     const iso = toUtcIso(nowLocal) ?? new Date().toISOString();
     reset(makePaymentDefaults(firstGroup?.invoices[0], iso));
-  }, [open, learnerGroups, reset]);
+  }, [open, learnerGroups, many, reset]);
+
+  const firstOwn = lookUp ? learnerGroups[0]?.invoices[0] : undefined;
+  const typedAmount = useRef("");
+  typedAmount.current = amountText;
+  useEffect(() => {
+    if (!firstOwn) return;
+    setValue("invoiceIds", [firstOwn.id], { shouldValidate: true });
+    setValue("currency", firstOwn.currency);
+    setValue("amount", majorToMinor(typedAmount.current, firstOwn.currency));
+  }, [firstOwn, setValue]);
 
   const activeGroup =
-    learnerGroups.find((group) => group.learnerId === selectedLearnerId) ?? learnerGroups[0];
+    learnerGroups.find((group) => group.learnerId === selectedLearnerId) ??
+    (many ? undefined : learnerGroups[0]);
   const learnerInvoices = activeGroup?.invoices ?? [];
   const selectedIds = watch("invoiceIds");
   const selectedInvoices = learnerInvoices.filter((inv) => selectedIds.includes(inv.id));
@@ -127,7 +117,7 @@ export function RecordPaymentDialog(props: RecordPaymentDialogProps) {
   const onLearnerChange = (nextLearnerId: string) => {
     setSelectedLearnerId(nextLearnerId);
     const firstInv = learnerGroups.find((row) => row.learnerId === nextLearnerId)?.invoices[0];
-    setValue("invoiceIds", firstInv ? [firstInv.id] : [], { shouldValidate: true });
+    setValue("invoiceIds", firstInv ? [firstInv.id] : [], { shouldValidate: !lookUp });
     syncAmount(firstInv?.currency ?? activeCurrency);
   };
   const toggleInvoice = (invoiceId: string, checked: boolean) => {
@@ -171,6 +161,11 @@ export function RecordPaymentDialog(props: RecordPaymentDialogProps) {
   const dateFb: MessageKey =
     receivedAtLocal.trim() === "" ? "common.required" : "m18.recordDialog.invalidDate";
   const rootErr = errText(errors.root, "m18.recordDialog.invalidRequest", t);
+  const ownNote = own.isError
+    ? "common.find.failed"
+    : own.data
+      ? "m18.recordDialog.noOpenInvoices"
+      : "common.loading";
   const balText = formatMoney(selectedBalance, activeCurrency, safeLocale);
 
   return (
@@ -201,7 +196,7 @@ export function RecordPaymentDialog(props: RecordPaymentDialogProps) {
         </>
       }
     >
-      {openInvoices.length === 0 ? (
+      {openInvoices.length === 0 && !lookUp ? (
         <p className="text-body-sm text-text-muted">{t("m18.recordDialog.noOpenInvoices")}</p>
       ) : (
         <form
@@ -218,42 +213,23 @@ export function RecordPaymentDialog(props: RecordPaymentDialogProps) {
               {rootErr}
             </p>
           )}
-          <Select
-            label={t("m18.recordDialog.learner")}
-            required
-            value={activeGroup?.learnerId ?? ""}
-            options={learnerGroups.map((g) => ({ value: g.learnerId, label: g.label }))}
-            onChange={(event) => onLearnerChange(event.target.value)}
+          <PaymentLearnerField
+            value={activeGroup?.learnerId ?? selectedLearnerId}
+            learners={learnerGroups}
+            lookUp={lookUp}
+            onChange={onLearnerChange}
           />
-          <fieldset className="space-y-2" aria-describedby={invoiceErr ? "m18-inv" : undefined}>
-            <legend className="text-label font-sans font-semibold text-text-primary rtl:tracking-normal">
-              {t("m18.recordDialog.invoices")}
-            </legend>
-            <div className="space-y-2">
-              {learnerInvoices.map((inv) => {
-                const due = formatDate(inv.dueOn, { locale: safeLocale });
-                const bal = formatMoney(inv.total - inv.paid, inv.currency, safeLocale);
-                return (
-                  <Checkbox
-                    key={inv.id}
-                    label={`${inv.invoiceNumber} · ${due} · ${bal}`}
-                    checked={selectedIds.includes(inv.id)}
-                    onCheckedChange={(checked) => toggleInvoice(inv.id, checked === true)}
-                  />
-                );
-              })}
-            </div>
-            {selectedInvoices.length > 0 && (
-              <p className="font-mono text-number-sm text-text-secondary tabular-nums">
-                {t("m18.recordDialog.selectedBalance", { amount: balText })}
-              </p>
-            )}
-            {invoiceErr && (
-              <p id="m18-inv" role="alert" className="text-body-sm text-danger-text">
-                {invoiceErr}
-              </p>
-            )}
-          </fieldset>
+          <PaymentInvoices
+            invoices={learnerInvoices}
+            selectedIds={selectedIds}
+            locale={safeLocale}
+            balance={selectedInvoices.length > 0 ? balText : null}
+            note={
+              lookUp && selectedLearnerId !== "" && learnerInvoices.length === 0 ? t(ownNote) : null
+            }
+            error={invoiceErr}
+            onToggle={toggleInvoice}
+          />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Input
               type="text"

@@ -19,6 +19,7 @@ import {
 import { Badge, Button, Card, EmptyState, Skeleton } from "@nexus/ui-core";
 import { Plus } from "lucide-react";
 import { useMemo, useState } from "react";
+import { Pager, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { ConcessionsCard } from "./ConcessionsCard";
@@ -44,9 +45,10 @@ export function PlansTab({ canManage = false }: PlansTabProps) {
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const heads = useFeeHeads();
   const plans = useFeePlans();
-  const concessions = useConcessions();
+  const paging = usePageState();
+  const concessions = useConcessions({ page: paging.page, pageSize: paging.pageSize });
   const refunds = useFeeRefunds();
-  const payments = useFeePayments();
+  const payments = useFeePayments({ refunds: true });
   const localeSettings = useLocaleSettings();
 
   const headsById = useMemo(
@@ -212,6 +214,7 @@ export function PlansTab({ canManage = false }: PlansTabProps) {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <ConcessionsCard
           concessions={concessionList}
+          pager={<Pager state={paging} data={concessions.data} loading={concessions.isFetching} />}
           plans={planList}
           fallbackCurrency={fallbackCurrency}
           canManage={canManage}

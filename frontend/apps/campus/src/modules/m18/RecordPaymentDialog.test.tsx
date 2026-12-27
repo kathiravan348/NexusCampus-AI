@@ -10,10 +10,12 @@ import { RecordPaymentDialog, majorToMinor } from "./RecordPaymentDialog";
 function DialogHarness({
   online,
   invoices,
+  cut = false,
   onOpenChange,
 }: {
   readonly online: boolean;
   readonly invoices: readonly FeeInvoice[];
+  readonly cut?: boolean;
   readonly onOpenChange: (open: boolean) => void;
 }) {
   const recordPayment = useRecordFeePayment();
@@ -23,12 +25,17 @@ function DialogHarness({
       onOpenChange={onOpenChange}
       online={online}
       invoices={invoices}
+      cut={cut}
       recordPayment={recordPayment}
     />
   );
 }
 
-function renderDialog(options?: { readonly online?: boolean; readonly invoices?: FeeInvoice[] }) {
+function renderDialog(options?: {
+  readonly online?: boolean;
+  readonly invoices?: FeeInvoice[];
+  readonly cut?: boolean;
+}) {
   const onOpenChange = vi.fn();
   const invoices =
     options?.invoices ??
@@ -42,6 +49,7 @@ function renderDialog(options?: { readonly online?: boolean; readonly invoices?:
       <DialogHarness
         online={options?.online ?? true}
         invoices={invoices}
+        cut={options?.cut ?? false}
         onOpenChange={onOpenChange}
       />
     </AppProviders>,
@@ -141,5 +149,50 @@ describe("RecordPaymentDialog (M18)", () => {
 
     await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
     online.mockRestore();
+  });
+
+  it("chooses nobody among many learners and offers the oldest debt of the chosen one", async () => {
+    const base = mockDb.feeInvoices.find((row) => row.id === FEE_INVOICE.rv[1])!;
+    const row = (n: number, learner: number, dueOn: string): FeeInvoice => ({
+      ...base,
+      id: `inv-many-${n}`,
+      invoiceNumber: `MANY-${String(n).padStart(3, "0")}`,
+      learnerId: `ln-many-${learner}`,
+      dueOn,
+    });
+    const invoices = Array.from({ length: 60 }, (_, n) => row(n, n, "2026-12-01"));
+    renderDialog({ invoices: [...invoices, row(77, 7, "2026-06-01")] });
+    const dialog = await screen.findByRole("dialog", { name: "Record payment" });
+
+    const field = within(dialog).getByRole("combobox", { name: /Learner/ });
+    expect(field).toHaveValue("");
+    expect(within(dialog).queryByRole("checkbox")).not.toBeInTheDocument();
+
+    fireEvent.click(field);
+    fireEvent.change(field, { target: { value: "many-007" } });
+    fireEvent.click(await within(dialog).findByRole("option", { name: "MANY-007" }));
+    const boxes = within(dialog).getAllByRole("checkbox");
+    expect(boxes).toHaveLength(2);
+    expect(within(dialog).getByRole("checkbox", { name: /MANY-077/ })).toBe(boxes[0]);
+    expect(boxes[0]).toBeChecked();
+    expect(boxes[1]).not.toBeChecked();
+  });
+
+  it("asks for the chosen learner's invoices when the list was cut", async () => {
+    const { onOpenChange } = renderDialog({ invoices: [], cut: true });
+    const dialog = await screen.findByRole("dialog", { name: "Record payment" });
+    expect(within(dialog).queryByRole("checkbox")).not.toBeInTheDocument();
+
+    const owing = mockDb.feeInvoices.find((row) => row.id === FEE_INVOICE.rv[1])!;
+    const field = within(dialog).getByLabelText(/Learner/);
+    await waitFor(() => expect(within(field).getAllByRole("option").length).toBeGreaterThan(1));
+    fireEvent.change(field, { target: { value: owing.learnerId } });
+    expect(
+      await within(dialog).findByRole("checkbox", { name: new RegExp(owing.invoiceNumber) }),
+    ).toBeChecked();
+    fireEvent.change(within(dialog).getByLabelText(/Amount/), { target: { value: "200" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Record receipt" }));
+    await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
+    expect(mockDb.feeInvoices.find((row) => row.id === owing.id)).toMatchObject({ status: "paid" });
   });
 });

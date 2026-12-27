@@ -1,6 +1,6 @@
-import { TENANT, mockDb } from "@nexus/mocks";
+import { TENANT, mockDb, resetMockDb } from "@nexus/mocks";
 import { createNexusQueryClient } from "@nexus/services";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { AppProviders } from "../../App";
 import { freshDb, persona, signInAs } from "../../test/renderApp";
@@ -41,5 +41,17 @@ describe("PlansTab (M18)", () => {
 
     expect(screen.queryByText(concession.reason)).not.toBeInTheDocument();
     expect(screen.queryByText(refund.reason)).not.toBeInTheDocument();
+  });
+
+  it("shows 25 concessions at a time, the newest first", async () => {
+    const base = mockDb.concessions.find((row) => row.tenantId === TENANT.riverside)!;
+    for (let n = 1; n <= 30; n += 1)
+      mockDb.concessions.push({ ...base, id: `con-many-${n}`, mode: "percent", value: n * 100 });
+    renderPlans();
+    expect(await screen.findByText("30%")).toBeInTheDocument();
+    expect(screen.queryByText("5%")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+    expect(await screen.findByText("5%")).toBeInTheDocument();
+    resetMockDb();
   });
 });

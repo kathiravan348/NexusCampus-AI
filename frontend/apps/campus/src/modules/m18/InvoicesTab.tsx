@@ -11,6 +11,8 @@ import { ApiRequestError, useFeeInvoices, useNamesOfLearners } from "@nexus/serv
 import { Badge, Button, EmptyState, Select, Skeleton, type BadgeProps } from "@nexus/ui-core";
 import { ChevronDown, ChevronUp, Plus, Receipt } from "lucide-react";
 import { useState } from "react";
+import { Pager, usePageState } from "../../app/Pager";
+import { LearnerField } from "../../app/PersonField";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { InvoiceRunDialog } from "./InvoiceRunDialog";
@@ -27,20 +29,36 @@ const INVOICE_STATUS: Readonly<Record<FeeInvoiceStatus, readonly [MessageKey, Ba
   written_off: ["m18.invoiceStatus.writtenOff", "danger"],
 };
 
+const CHOICES = ["open", "overdue", ...FeeInvoiceStatusSchema.options] as const;
+type Choice = (typeof CHOICES)[number];
+
 export interface InvoicesTabProps {
   readonly pendingInvoiceIds?: ReadonlySet<string>;
   /** The viewer may make invoices and take them back. */
   readonly canManage?: boolean;
+  /** The viewer sees the fees of many learners and may look one up. */
+  readonly canFind?: boolean;
 }
 
 /** Fee invoices list with status filter, formatted totals, status badges and expandable lines. */
-export function InvoicesTab({ pendingInvoiceIds, canManage = false }: InvoicesTabProps) {
+export function InvoicesTab({
+  pendingInvoiceIds,
+  canManage = false,
+  canFind = false,
+}: InvoicesTabProps) {
   const t = useText();
   const { locale } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
-  const [status, setStatus] = useState<FeeInvoiceStatus | null>(null);
+  const [status, setStatus] = useState<Choice | null>(null);
+  const [learnerId, setLearnerId] = useState("");
+  const paging = usePageState();
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const invoices = useFeeInvoices(null, status);
+  const invoices = useFeeInvoices({
+    page: paging.page,
+    pageSize: paging.pageSize,
+    ...(learnerId ? { learnerId } : {}),
+    ...(status === "open" || status === "overdue" ? { due: status } : status ? { status } : {}),
+  });
   const { names: learnerNames } = useNamesOfLearners(
     (invoices.data?.items ?? []).map((row) => row.learnerId),
   );
@@ -49,6 +67,8 @@ export function InvoicesTab({ pendingInvoiceIds, canManage = false }: InvoicesTa
 
   const statusOptions = [
     { value: "", label: t("m18.invoices.allStatuses") },
+    { value: "open", label: t("m18.invoices.open") },
+    { value: "overdue", label: t("m18.invoices.overdue") },
     ...FeeInvoiceStatusSchema.options.map((value) => ({
       value,
       label: t(INVOICE_STATUS[value][0]),
@@ -60,15 +80,31 @@ export function InvoicesTab({ pendingInvoiceIds, canManage = false }: InvoicesTa
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <Select
-          label={t("m18.invoices.filterStatus")}
-          options={statusOptions}
-          value={status ?? ""}
-          onChange={(event) => {
-            setExpandedId(null);
-            setStatus(FeeInvoiceStatusSchema.safeParse(event.target.value).data ?? null);
-          }}
-        />
+        <div className="flex w-full flex-wrap items-end gap-3 sm:w-auto">
+          <Select
+            label={t("m18.invoices.filterStatus")}
+            options={statusOptions}
+            value={status ?? ""}
+            onChange={(event) => {
+              setExpandedId(null);
+              paging.setPage(1);
+              setStatus(CHOICES.find((value) => value === event.target.value) ?? null);
+            }}
+          />
+          {canFind && (
+            <LearnerField
+              label={t("m22.filter.learner")}
+              noneLabel={t("m22.filter.allLearners")}
+              containerClassName="w-full sm:w-64"
+              value={learnerId}
+              onChange={(id) => {
+                setExpandedId(null);
+                paging.setPage(1);
+                setLearnerId(id);
+              }}
+            />
+          )}
+        </div>
         {canManage && (
           <Button variant="secondary" disabled={!online} onClick={() => setMaking(true)}>
             <Plus className="h-4 w-4" aria-hidden="true" />
@@ -241,6 +277,7 @@ export function InvoicesTab({ pendingInvoiceIds, canManage = false }: InvoicesTa
           })}
         </ul>
       )}
+      <Pager state={paging} data={invoices.data} loading={invoices.isFetching} />
       {making && <InvoiceRunDialog onClose={() => setMaking(false)} />}
     </div>
   );

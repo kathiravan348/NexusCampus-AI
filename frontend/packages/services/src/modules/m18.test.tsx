@@ -20,15 +20,18 @@ describe("M18 hooks", () => {
     signInAs(ADMIN);
     const { result } = renderHook(
       () => {
-        const invoices = useFeeInvoices(null, "paid");
+        const invoices = useFeeInvoices({ status: "paid" });
         const invoice = invoices.data?.items[0];
         return {
           heads: useFeeHeads(),
           plans: useFeePlans(),
           concessions: useConcessions(),
           invoices,
-          learnerInvoices: useFeeInvoices(invoice?.learnerId ?? null, "paid"),
-          payments: useFeePayments(FEE_INVOICE.ls[0]),
+          learnerInvoices: useFeeInvoices({
+            ...(invoice ? { learnerId: invoice.learnerId } : {}),
+            status: "paid",
+          }),
+          payments: useFeePayments({ invoiceId: FEE_INVOICE.ls[0] }),
           refunds: useFeeRefunds(),
           invoice,
         };

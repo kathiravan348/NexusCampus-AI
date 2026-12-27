@@ -156,6 +156,25 @@ describe("TransportPage (M52)", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("names the stop of the learner's own route when two routes use the same stop id, and filters by route", async () => {
+    const [first, second] = mockDb.transportRoutes.filter((r) => r.tenantId === TENANT.riverside);
+    const row = mockDb.stopAssignments.find((r) => r.routeId === first!.id)!;
+    const stop = first!.stops.find((s) => s.id === row.stopId)!;
+    second!.stops[0] = { ...second!.stops[0]!, id: stop.id, name: "Far away stop" };
+
+    renderApp(route, { as: persona(TENANT.riverside, "admin"), modules: MODULES });
+    fireEvent.mouseDown(await screen.findByRole("tab", { name: "Assignments" }, T));
+    const list = await screen.findByRole("list", { name: "Stop assignments" }, T);
+    expect((await within(list).findAllByText(new RegExp(stop.name), {}, T))[0]).toBeVisible();
+    expect(within(list).queryByText(/Far away stop/)).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Route"), { target: { value: second!.id } });
+    await waitFor(
+      () => expect(screen.queryByRole("list", { name: "Stop assignments" })).toBeNull(),
+      T,
+    );
+  });
+
   it("shows Routes, Trips, Vehicles and My children's stops for a Riverside guardian with own children only, and requests no driver-assignments or route-suggestions", async () => {
     const fetch = vi.spyOn(globalThis, "fetch");
     try {

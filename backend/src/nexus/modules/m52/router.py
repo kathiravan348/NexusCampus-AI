@@ -132,7 +132,8 @@ async def stops(
 ) -> Page[StopAssignmentOut]:
     learner_id = service.filter_value(learner_id, "learnerId")
     route_id = service.filter_value(route_id, "routeId")
-    stmt = select(StopAssignment).order_by(StopAssignment.id)
+    # Those who ride today come before those who left.
+    stmt = select(StopAssignment).order_by(StopAssignment.valid_to.desc().nulls_first(), StopAssignment.id)
     stmt = stmt.where(
         or_(
             StopAssignment.route_id.in_(service.routes_at(auth, service.MANAGE, service.RECORD)),

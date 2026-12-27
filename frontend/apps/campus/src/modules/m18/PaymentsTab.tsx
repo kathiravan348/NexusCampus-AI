@@ -15,6 +15,7 @@ import {
 import { useFeePayments, type PendingFeePayment } from "@nexus/services";
 import { Badge, Button, EmptyState, Skeleton, type BadgeProps } from "@nexus/ui-core";
 import { Receipt } from "lucide-react";
+import { Pager, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { PaymentActions } from "./PaymentActions";
 
@@ -84,11 +85,14 @@ export function groupOpenInvoices(
     if (list) list.push(inv);
     else grouped.set(inv.learnerId, [inv]);
   }
-  return [...grouped.entries()].map(([learnerId, list]) => ({
-    learnerId,
-    label: learnerLabels.get(learnerId) ?? list[0]?.invoiceNumber ?? learnerId,
-    invoices: list,
-  }));
+  return [...grouped.entries()]
+    .map(([learnerId, list]) => ({
+      learnerId,
+      label: learnerLabels.get(learnerId) ?? list[0]?.invoiceNumber ?? learnerId,
+      // Money goes to the oldest debt first, so that one is offered first.
+      invoices: list.sort((a, b) => a.dueOn.localeCompare(b.dueOn)),
+    }))
+    .sort((a, b) => a.label.localeCompare(b.label));
 }
 
 const PAYMENT_STATUS: Readonly<Record<FeePaymentStatus, readonly [MessageKey, BadgeTone]>> = {
@@ -109,7 +113,8 @@ export function PaymentsTab({ pendingPayments = [], canManage = false }: Payment
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
-  const payments = useFeePayments();
+  const paging = usePageState();
+  const payments = useFeePayments({ page: paging.page, pageSize: paging.pageSize });
 
   if (payments.isPending && !payments.data) {
     return (
@@ -146,70 +151,73 @@ export function PaymentsTab({ pendingPayments = [], canManage = false }: Payment
   }
 
   return (
-    <ul aria-label={t("m18.payments.listLabel")} className="space-y-3">
-      {pendingPayments.map((pending) => (
-        <li
-          key={pending.entryId}
-          className="flex flex-col gap-2 rounded-lg border border-warning bg-warning-subtle p-4 sm:flex-row sm:items-center sm:justify-between"
-        >
-          <div className="min-w-0 space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <p className="break-words text-body font-semibold text-text-primary">
-                {t("m18.payments.pendingReceipt")}
-              </p>
-              <Badge tone="warning">{t("m18.payment.waitingToSync")}</Badge>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-body-sm text-text-secondary">
-              <span>{t(PAYMENT_METHOD_KEY[pending.input.method])}</span>
-              <span>
-                {t("m18.payments.receivedAt", {
-                  date: formatDateTime(pending.input.receivedAt, {
-                    locale: safeLocale,
-                    timeZone,
-                  }),
-                })}
-              </span>
-            </div>
-          </div>
-          <p className="shrink-0 font-mono text-number font-semibold text-text-primary tabular-nums">
-            {formatMoney(pending.input.amount, pending.input.currency, safeLocale)}
-          </p>
-        </li>
-      ))}
-
-      {items.map((payment) => {
-        const [statusKey, statusTone] = PAYMENT_STATUS[payment.status];
-        return (
+    <div className="space-y-4">
+      <ul aria-label={t("m18.payments.listLabel")} className="space-y-3">
+        {pendingPayments.map((pending) => (
           <li
-            key={payment.id}
-            className="flex flex-col gap-2 rounded-lg border border-border-default bg-bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
+            key={pending.entryId}
+            className="flex flex-col gap-2 rounded-lg border border-warning bg-warning-subtle p-4 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="break-words font-mono text-body font-semibold text-text-primary">
-                  {payment.receiptNumber}
+                <p className="break-words text-body font-semibold text-text-primary">
+                  {t("m18.payments.pendingReceipt")}
                 </p>
-                <Badge tone={statusTone}>{t(statusKey)}</Badge>
+                <Badge tone="warning">{t("m18.payment.waitingToSync")}</Badge>
               </div>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-body-sm text-text-secondary">
-                <span>{t(PAYMENT_METHOD_KEY[payment.method])}</span>
+                <span>{t(PAYMENT_METHOD_KEY[pending.input.method])}</span>
                 <span>
                   {t("m18.payments.receivedAt", {
-                    date: formatDateTime(payment.receivedAt, {
+                    date: formatDateTime(pending.input.receivedAt, {
                       locale: safeLocale,
                       timeZone,
                     }),
                   })}
                 </span>
               </div>
-              <PaymentActions payment={payment} canManage={canManage} />
             </div>
             <p className="shrink-0 font-mono text-number font-semibold text-text-primary tabular-nums">
-              {formatMoney(payment.amount, payment.currency, safeLocale)}
+              {formatMoney(pending.input.amount, pending.input.currency, safeLocale)}
             </p>
           </li>
-        );
-      })}
-    </ul>
+        ))}
+
+        {items.map((payment) => {
+          const [statusKey, statusTone] = PAYMENT_STATUS[payment.status];
+          return (
+            <li
+              key={payment.id}
+              className="flex flex-col gap-2 rounded-lg border border-border-default bg-bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div className="min-w-0 space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="break-words font-mono text-body font-semibold text-text-primary">
+                    {payment.receiptNumber}
+                  </p>
+                  <Badge tone={statusTone}>{t(statusKey)}</Badge>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-body-sm text-text-secondary">
+                  <span>{t(PAYMENT_METHOD_KEY[payment.method])}</span>
+                  <span>
+                    {t("m18.payments.receivedAt", {
+                      date: formatDateTime(payment.receivedAt, {
+                        locale: safeLocale,
+                        timeZone,
+                      }),
+                    })}
+                  </span>
+                </div>
+                <PaymentActions payment={payment} canManage={canManage} />
+              </div>
+              <p className="shrink-0 font-mono text-number font-semibold text-text-primary tabular-nums">
+                {formatMoney(payment.amount, payment.currency, safeLocale)}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+      <Pager state={paging} data={payments.data} loading={payments.isFetching} />
+    </div>
   );
 }

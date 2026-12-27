@@ -45,11 +45,15 @@ export interface TransportTripFilters {
   readonly routeId?: string;
   readonly status?: TransportTripStatus;
   readonly date?: string;
+  readonly page?: number;
+  readonly pageSize?: number;
 }
 
 export interface StopAssignmentFilters {
   readonly learnerId?: string;
   readonly routeId?: string;
+  readonly page?: number;
+  readonly pageSize?: number;
 }
 
 export interface BoardingScanFilters {
@@ -89,6 +93,9 @@ export function useTransportTrips(filters: TransportTripFilters = {}) {
   return useScopedQuery(
     (s) => queryKeys.m52.trips(s, filters),
     (c, signal) => c.get("/transport-trips", TransportTripPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    { keepPrevious: filters.page !== undefined },
   );
 }
 
@@ -112,6 +119,9 @@ export function useStopAssignments(filters: StopAssignmentFilters = {}) {
     (s) => queryKeys.m52.stopAssignments(s, filters),
     (c, signal) =>
       c.get("/stop-assignments", StopAssignmentPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    { keepPrevious: filters.page !== undefined },
   );
 }
 

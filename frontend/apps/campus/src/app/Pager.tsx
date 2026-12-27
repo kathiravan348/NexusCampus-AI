@@ -1,0 +1,52 @@
+import type { Page } from "@nexus/contracts";
+import { DataTablePagination } from "@nexus/ui-core";
+import { useState } from "react";
+
+const SIZES = [25, 50, 100];
+
+export interface PageState {
+  readonly page: number;
+  readonly pageSize: number;
+  readonly setPage: (page: number) => void;
+  readonly setPageSize: (size: number) => void;
+}
+
+/** Which page of a long list is shown. Go back to page 1 when a filter changes. */
+export function usePageState(): PageState {
+  const [page, setPage] = useState(1);
+  const [pageSize, setSize] = useState(SIZES[0]!);
+  return {
+    page,
+    pageSize,
+    setPage,
+    setPageSize: (size) => {
+      setSize(size);
+      setPage(1);
+    },
+  };
+}
+
+/** The page buttons below a list of cards; nothing while everything fits on one page. */
+export function Pager({
+  state,
+  data,
+  loading,
+}: {
+  readonly state: PageState;
+  readonly data: Pick<Page<unknown>, "total"> | undefined;
+  readonly loading: boolean;
+}) {
+  const total = data?.total ?? 0;
+  if (total <= SIZES[0]! && state.page === 1) return null;
+  return (
+    <DataTablePagination
+      page={state.page}
+      pageSize={state.pageSize}
+      total={total}
+      pageSizes={SIZES}
+      loading={loading}
+      onPageChange={state.setPage}
+      onPageSizeChange={state.setPageSize}
+    />
+  );
+}

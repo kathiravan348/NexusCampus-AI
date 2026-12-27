@@ -202,6 +202,7 @@ export * from "./modules/m76-frame";
 export * from "./modules/m76-writes";
 export * from "./modules/m77-writes";
 export * from "./modules/m78-pages";
+export { cutList } from "./pages";
 export * from "./modules/m78-writes";
 export * from "./modules/m76";
 export * from "./modules/m77";

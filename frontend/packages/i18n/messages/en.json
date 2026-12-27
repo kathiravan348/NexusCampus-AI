@@ -7607,6 +7607,14 @@
     "message": "All statuses",
     "description": "Select option showing invoices of every status."
   },
+  "m18.invoices.open": {
+    "message": "Still to pay",
+    "description": "Choice in the invoice filter: every invoice that waits for money."
+  },
+  "m18.invoices.overdue": {
+    "message": "Overdue",
+    "description": "Choice in the invoice filter: invoices whose last day to pay is over."
+  },
   "m18.invoices.listLabel": {
     "message": "Fee invoices",
     "description": "Accessible label for the list of fee invoices."
@@ -26782,6 +26790,10 @@
   "m52.filter.allStatuses": {
     "message": "All statuses",
     "description": "Default option in the trip status filter."
+  },
+  "m52.filter.allRoutes": {
+    "message": "All routes",
+    "description": "Choice that shows the stops of learners on every bus route."
   },
   "m52.filter.kind": {
     "message": "Type",

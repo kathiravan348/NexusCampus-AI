@@ -12,6 +12,11 @@ function openFees(role: "admin" | "teacher" | "guardian" | "learner" = "admin") 
   });
 }
 
+function chooseOwing(dialog: HTMLElement) {
+  const { learnerId } = mockDb.feeInvoices.find((row) => row.id === FEE_INVOICE.rv[1])!;
+  fireEvent.change(within(dialog).getByLabelText(/Learner/), { target: { value: learnerId } });
+}
+
 describe("FeesPage (M18)", () => {
   afterEach(() => {
     vi.restoreAllMocks();
@@ -50,6 +55,7 @@ describe("FeesPage (M18)", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Record payment" }));
     const dialog = await screen.findByRole("dialog", { name: "Record payment" });
+    chooseOwing(dialog);
     fireEvent.change(within(dialog).getByLabelText(/Amount/), { target: { value: "200" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Record receipt" }));
 
@@ -81,6 +87,7 @@ describe("FeesPage (M18)", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Record payment" }));
     const dialog = await screen.findByRole("dialog", { name: "Record payment" });
+    chooseOwing(dialog);
     fireEvent.change(within(dialog).getByLabelText(/Amount/), { target: { value: "200" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Record receipt" }));
 

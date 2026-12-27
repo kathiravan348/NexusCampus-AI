@@ -1,4 +1,5 @@
-import type { ConfigEntity, EnquiryStatus, FeeInvoiceStatus, RiskLevel } from "@nexus/contracts";
+import type { ConfigEntity, EnquiryStatus, RiskLevel } from "@nexus/contracts";
+import type { FeeInvoiceFilter, FeePaymentFilter } from "./modules/m18";
 import type { QueryKey } from "@tanstack/react-query";
 
 /** Tenant + user every scoped key starts with, so one user's cache never serves another (O-3). */
@@ -157,11 +158,12 @@ export const queryKeys = {
   m18: {
     feeHeads: (s: KeyScope) => scoped(s, "m18", "fee-heads"),
     feePlans: (s: KeyScope) => scoped(s, "m18", "fee-plans"),
-    concessions: (s: KeyScope) => scoped(s, "m18", "concessions"),
-    feeInvoices: (s: KeyScope, learnerId: string | null, status: FeeInvoiceStatus | null) =>
-      scoped(s, "m18", "fee-invoices", learnerId, status),
-    feePayments: (s: KeyScope, invoiceId: string | null) =>
-      scoped(s, "m18", "fee-payments", invoiceId),
+    concessions: (s: KeyScope, page: number | null = null, pageSize: number | null = null) =>
+      scoped(s, "m18", "concessions", page, pageSize),
+    feeInvoices: (s: KeyScope, filter: FeeInvoiceFilter) =>
+      scoped(s, "m18", "fee-invoices", filter),
+    feePayments: (s: KeyScope, filter: FeePaymentFilter) =>
+      scoped(s, "m18", "fee-payments", filter),
     feeRefunds: (s: KeyScope) => scoped(s, "m18", "fee-refunds"),
   },
   m19: {
