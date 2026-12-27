@@ -226,7 +226,9 @@ def test_reply_replay_and_errors(client: TestClient, kc: FakeKeycloak, comms: En
 
 def test_notice_audiences(client: TestClient, kc: FakeKeycloak, comms: Engine) -> None:
     sign_in(client, kc)  # publisher: every notice
-    assert mine(client.get(API + "notices", params={"pageSize": 100})) == [row[0] for row in NOTICES]
+    assert mine(client.get(API + "notices", params={"pageSize": 100})) == [
+        row[0] for row in sorted(NOTICES, key=lambda row: row[3], reverse=True)
+    ]  # the newest first
     guardian(client, kc, comms)
     assert mine(client.get(API + "notices", params={"pageSize": 100})) == ["m24-n-all", "m24-n-cg", "m24-n-person"]
     sign_in(client, kc, **TEACHER)
@@ -243,6 +245,13 @@ def test_meetings(client: TestClient, kc: FakeKeycloak, comms: Engine) -> None:
         ("m24-b1", NOTE),
         ("m24-b2", None),
     ]
+    assert mine(client.get(API + "meeting-slots", params={"slotIds": "m24-s2,none"})) == ["m24-s2"]
+    # What is to come stands first, the next one on top; then the past, the last one on top.
+    order = {"m24-b1": ("CURRENT_DATE - 9", "m24-s1"), "m24-b2": ("CURRENT_DATE + 3", "m24-s2")}
+    with comms.begin() as conn:
+        for day, slot in order.values():
+            _run(conn, f"UPDATE meeting_slots SET date = {day} WHERE id = '{slot}'")  # noqa: S608
+    assert mine(client.get(API + "meeting-bookings")) == ["m24-b2", "m24-b1"]
     sign_in(client, kc, **TEACHER)  # staff of slot s1: sees the booking, never the note
     assert [(b["id"], b["note"]) for b in client.get(API + "meeting-bookings").json()["items"]] == [("m24-b1", None)]
     guardian(client, kc, comms)  # own booking with its note

@@ -44,3 +44,19 @@ it("withholds unpublished details even when a family opens a direct link", async
   fireEvent.click(screen.getByRole("button", { name: "Back to report cards" }));
   expect(screen.queryByLabelText("Class group")).toBeNull();
 });
+
+it("opens a linked card that stands on a later page", async () => {
+  const card = mockDb.reportCards.find((c) => c.tenantId === TENANT.riverside)!;
+  const createdAt = "2099-01-01T00:00:00Z";
+  for (let n = 0; n < 30; n += 1) {
+    mockDb.reportCards.push({ ...card, id: `newer-${n}`, createdAt, updatedAt: createdAt });
+  }
+  renderApp(`/report-cards?card=${card.id}`, {
+    as: persona(TENANT.riverside, "admin"),
+    modules: MODULES,
+  });
+  expect((await screen.findAllByText("Grade", { selector: "dt" }))[0]).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Back to report cards" }));
+  const list = within(await screen.findByRole("list", { name: "Report cards" }));
+  expect(list.getAllByRole("button")).toHaveLength(25);
+});

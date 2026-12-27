@@ -16,12 +16,13 @@ from nexus.modules.m01.places import allowed_at
 from nexus.modules.m13.models import Learner
 from nexus.modules.m15.models import ClassGroup, SubjectOffering
 from nexus.modules.m15.places import learners_at
+from nexus.modules.m15.service import read_page
 from nexus.modules.m16.models import Room
 from nexus.modules.m17.service import active_staff
 from nexus.modules.m18.service import family_learner_ids
 from nexus.modules.m20.service import roster_of
 from nexus.modules.m21.models import Exam, ExamPaper, HallTicket, RevaluationRequest, SeatAssignment
-from nexus.modules.m21.schemas import HallTicketOut, RevaluationRequestOut, SeatAssignmentOut
+from nexus.modules.m21.schemas import ExamOut, HallTicketOut, RevaluationRequestOut, SeatAssignmentOut
 
 READ, MANAGE = "m21.exams.read", "m21.exams.manage"
 REASON_FIELD = "revaluation_requests.reason"
@@ -50,6 +51,16 @@ async def lock(auth: Authorized, key: str) -> None:
     await auth.ctx.db.execute(text("SELECT pg_advisory_xact_lock(hashtext('m21:' || :key))"), {"key": key})
 
 
+async def exam_page(auth: Authorized, page: PageQuery) -> Page[ExamOut]:
+    """The newest exam first. A family reads the exams its own learners have a hall ticket for, not their papers."""
+    query = select(Exam)
+    family = await family_learner_ids(auth, read_permission=READ)
+    if family is not None:
+        query = query.where(Exam.id.in_(select(HallTicket.exam_id).where(HallTicket.learner_id.in_(family))))
+    query = query.order_by(Exam.starts_on.desc(), Exam.list_order.desc())
+    return await read_page(auth.ctx.db, query, ExamOut, page)
+
+
 async def ticket_page(auth: Authorized, page: PageQuery, learner_id: str | None) -> Page[HallTicketOut]:
     db = auth.ctx.db
     family = await family_learner_ids(auth, read_permission=READ)
@@ -64,7 +75,9 @@ async def ticket_page(auth: Authorized, page: PageQuery, learner_id: str | None)
         query = query.where(HallTicket.learner_id == learner_id)
     total = await db.scalar(select(func.count()).select_from(query.subquery()))
     rows = await db.scalars(
-        query.order_by(HallTicket.list_order, HallTicket.id).limit(page.page_size).offset(page.offset)
+        query.order_by(HallTicket.issued_at.desc(), HallTicket.list_order, HallTicket.id)
+        .limit(page.page_size)
+        .offset(page.offset)
     )
     return Page.of([stored(HallTicketOut, row) for row in rows], total or 0, page)
 
@@ -77,7 +90,7 @@ async def revaluation_page(auth: Authorized, page: PageQuery, cipher: FieldCiphe
     total = await db.scalar(select(func.count()).select_from(query.subquery()))
     rows = (
         await db.scalars(
-            query.order_by(RevaluationRequest.list_order, RevaluationRequest.id)
+            query.order_by(RevaluationRequest.created_at.desc(), RevaluationRequest.list_order.desc())
             .limit(page.page_size)
             .offset(page.offset)
         )

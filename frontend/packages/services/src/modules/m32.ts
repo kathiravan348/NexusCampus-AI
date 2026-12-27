@@ -1,5 +1,6 @@
 import {
   AiMarkingSuggestionSchema,
+  AssignmentCourseSchema,
   AssignmentSchema,
   AssignmentSubmissionSchema,
   OriginalitySignalSchema,
@@ -7,15 +8,18 @@ import {
   SubmissionFeedbackSchema,
   PAGE_SIZE_MAX,
   pageSchema,
+  type AssignmentStatus,
   type AssignmentSubmission,
 } from "@nexus/contracts";
 import { useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "../keys";
 import { idempotencyHeaders, useOutboxMutation } from "../mutation";
+import type { PageAsked } from "../pages";
 import { useScopedQuery } from "../query";
 import { useSession } from "../session";
 
 const all = { pageSize: PAGE_SIZE_MAX };
+const AssignmentCoursePage = pageSchema(AssignmentCourseSchema);
 const AssignmentPage = pageSchema(AssignmentSchema);
 const AssignmentSubmissionPage = pageSchema(AssignmentSubmissionSchema);
 const SubmissionFeedbackPage = pageSchema(SubmissionFeedbackSchema);
@@ -23,16 +27,28 @@ const PeerReviewPage = pageSchema(PeerReviewSchema);
 const OriginalitySignalPage = pageSchema(OriginalitySignalSchema);
 const AiMarkingSuggestionPage = pageSchema(AiMarkingSuggestionSchema);
 
-export function useAssignments(courseSpaceId: string | null = null) {
+export interface AssignmentFilter extends PageAsked {
+  readonly courseSpaceId?: string;
+  readonly status?: AssignmentStatus;
+  /** Only courses the viewer teaches. */
+  readonly mine?: "true";
+}
+
+/** Assignments a page at a time: what is due next first, then the past ones. */
+export function useAssignments(filter: AssignmentFilter, enabled = true) {
   return useScopedQuery(
-    (s) => queryKeys.m32.assignments(s, courseSpaceId),
-    (c, signal) =>
-      c.get(
-        "/assignments",
-        AssignmentPage,
-        courseSpaceId === null ? all : { ...all, courseSpaceId },
-        { signal },
-      ),
+    (s) => queryKeys.m32.assignments(s, filter),
+    (c, signal) => c.get("/assignments", AssignmentPage, { ...filter }, { signal }),
+    enabled,
+    undefined,
+    { keepPrevious: true },
+  );
+}
+
+/** The courses whose assignments the viewer sees, by title. */
+export function useAssignmentCourses() {
+  return useScopedQuery(queryKeys.m32.assignmentCourses, (c, signal) =>
+    c.get("/assignment-courses", AssignmentCoursePage, all, { signal }),
   );
 }
 

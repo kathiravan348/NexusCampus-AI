@@ -1,5 +1,9 @@
 import type { ConfigEntity, EnquiryStatus, RiskLevel } from "@nexus/contracts";
 import type { FeeInvoiceFilter, FeePaymentFilter } from "./modules/m18";
+import type { HallTicketFilter } from "./modules/m21";
+import type { ReportCardFilter } from "./modules/m22";
+import type { AssignmentFilter } from "./modules/m32";
+import type { PageAsked } from "./pages";
 import type { QueryKey } from "@tanstack/react-query";
 
 /** Tenant + user every scoped key starts with, so one user's cache never serves another (O-3). */
@@ -188,13 +192,13 @@ export const queryKeys = {
     examCheck: (s: KeyScope, examId: string | null) => scoped(s, "m21", "exams", examId, "check"),
     examSeats: (s: KeyScope, paperId: string | null) =>
       scoped(s, "m21", "exam-papers", paperId, "seats"),
-    hallTickets: (s: KeyScope, learnerId: string | null) =>
-      scoped(s, "m21", "hall-tickets", learnerId),
+    hallTickets: (s: KeyScope, filter: HallTicketFilter) =>
+      scoped(s, "m21", "hall-tickets", filter),
     revaluationRequests: (s: KeyScope) => scoped(s, "m21", "revaluation-requests"),
   },
   m22: {
-    reportCards: (s: KeyScope, learnerId: string | null) =>
-      scoped(s, "m22", "report-cards", learnerId),
+    reportCards: (s: KeyScope, filter: ReportCardFilter) =>
+      scoped(s, "m22", "report-cards", filter),
   },
   m23: {
     issuedDocuments: (s: KeyScope, learnerId: string | null) =>
@@ -204,10 +208,10 @@ export const queryKeys = {
     messageThreads: (s: KeyScope) => scoped(s, "m24", "message-threads"),
     threadMessages: (s: KeyScope, threadId: string | null) =>
       scoped(s, "m24", "message-threads", threadId, "messages"),
-    notices: (s: KeyScope) => scoped(s, "m24", "notices"),
-    meetingSlots: (s: KeyScope, staffProfileId: string | null) =>
-      scoped(s, "m24", "meeting-slots", staffProfileId),
-    meetingBookings: (s: KeyScope) => scoped(s, "m24", "meeting-bookings"),
+    notices: (s: KeyScope, page: PageAsked) => scoped(s, "m24", "notices", page),
+    meetingSlots: (s: KeyScope, slotIds: readonly string[]) =>
+      scoped(s, "m24", "meeting-slots", slotIds),
+    meetingBookings: (s: KeyScope, page: PageAsked) => scoped(s, "m24", "meeting-bookings", page),
   },
   m28: {
     roleHome: (s: KeyScope) => scoped(s, "m28", "me", "home"),
@@ -255,8 +259,9 @@ export const queryKeys = {
       scoped(s, "m31", "content-attempts", contentItemId),
   },
   m32: {
-    assignments: (s: KeyScope, courseSpaceId: string | null) =>
-      scoped(s, "m32", "assignments", "by-course-space", courseSpaceId),
+    assignments: (s: KeyScope, filter: AssignmentFilter) =>
+      scoped(s, "m32", "assignments", "list", filter),
+    assignmentCourses: (s: KeyScope) => scoped(s, "m32", "assignment-courses"),
     assignment: (s: KeyScope, assignmentId: string | null) =>
       scoped(s, "m32", "assignments", assignmentId),
     assignmentSubmissions: (s: KeyScope, assignmentId: string | null) =>

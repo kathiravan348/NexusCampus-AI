@@ -12627,6 +12627,10 @@
     "message": "Open {title}",
     "description": "Accessible label for the Open button on a course space card. {title} is the course space title."
   },
+  "m30.spaces.noMatch": {
+    "message": "No course matches your search",
+    "description": "Shown when the words typed in the search field match no course."
+  },
   "m30.spaces.empty": {
     "message": "No course spaces yet",
     "description": "Empty state heading when the viewer has no course spaces."
@@ -13470,6 +13474,18 @@
   "m32.list.all": {
     "message": "All statuses",
     "description": "Option to show every assignment status."
+  },
+  "m32.list.course": {
+    "message": "Course",
+    "description": "Label of the field that shows the assignments of one course only."
+  },
+  "m32.list.myCourses": {
+    "message": "My courses",
+    "description": "Choice in the course field: assignments of the courses the viewer teaches."
+  },
+  "m32.list.allCourses": {
+    "message": "All courses",
+    "description": "Choice in the course field: assignments of every course the viewer sees."
   },
   "m32.list.empty": {
     "message": "No assignments to show",

@@ -92,8 +92,14 @@ def _has_remark(card: ReportCardOut) -> bool:
 
 
 async def card_page(
-    auth: Authorized, page: PageQuery, learner_id: str | None, class_group_id: str | None, cipher: FieldCipher
+    auth: Authorized,
+    page: PageQuery,
+    learner_id: str | None,
+    class_group_id: str | None,
+    cipher: FieldCipher,
+    card_id: str | None = None,
 ) -> Page[ReportCardOut]:
+    """The newest first. `card_id` narrows the list to one card, or to none when it is out of reach."""
     db = auth.ctx.db
     family = await family_learner_ids(auth, read_permission=REPORTS_READ)
     await _learner_filter(auth, family, learner_id, REPORTS_READ)
@@ -112,10 +118,11 @@ async def card_page(
         query = query.where(ReportCard.academic_year_id == group.academic_year_id, ReportCard.learner_id.in_(members))
     if learner_id is not None:
         query = query.where(ReportCard.learner_id == learner_id)
+    if card_id is not None:
+        query = query.where(ReportCard.id == card_id)
     total = await db.scalar(select(func.count()).select_from(query.subquery()))
-    rows = (
-        await db.scalars(query.order_by(ReportCard.list_order, ReportCard.id).limit(page.page_size).offset(page.offset))
-    ).all()
+    query = query.order_by(ReportCard.created_at.desc(), ReportCard.list_order, ReportCard.id)
+    rows = (await db.scalars(query.limit(page.page_size).offset(page.offset))).all()
     items = [await card_view(row, cipher) for row in rows]
     if any(_has_remark(item) for item in items):
         await _audit(auth, "m22.reportCard.sensitiveRead", "reportCard", "reportCardList", "remark", sensitive=True)

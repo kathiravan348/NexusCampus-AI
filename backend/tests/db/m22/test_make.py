@@ -68,7 +68,7 @@ def test_make_replace_and_print(client: TestClient, kc: FakeKeycloak, cards: Eng
 
     def mine() -> list[dict[str, Any]]:
         rows = client.get("/api/v1/report-cards", params={"learnerId": "m20-a"}).json()["items"]
-        return [row for row in rows if row["classGroupId"] == "m20-cg"]
+        return [row for row in reversed(rows) if row["classGroupId"] == "m20-cg"]
 
     (card,) = mine()
     (line,) = card["lines"]

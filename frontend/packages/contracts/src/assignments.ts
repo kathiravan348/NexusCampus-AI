@@ -72,6 +72,14 @@ export type PeerReviewSettings = z.infer<typeof PeerReviewSettingsSchema>;
 export const AssignmentStatusSchema = z.enum(["draft", "published", "closed", "archived"]);
 export type AssignmentStatus = z.infer<typeof AssignmentStatusSchema>;
 
+/** A course that assignments belong to; `taught`: the viewer teaches it. */
+export const AssignmentCourseSchema = z.strictObject({
+  id: IdSchema,
+  title: z.string(),
+  taught: z.boolean(),
+});
+export type AssignmentCourse = z.infer<typeof AssignmentCourseSchema>;
+
 export const AssignmentSchema = z
   .strictObject({
     id: IdSchema,

@@ -19,6 +19,7 @@ export const m22Handlers = [
     const learnerId = readLearnerFilter(ctx, reach);
     const classes = family === null ? classesAt(viewer, READ) : null;
     const groupId = family === null ? param(ctx.url, "classGroupId") : null;
+    const cardId = param(ctx.url, "cardId");
     const group =
       groupId === null
         ? null
@@ -36,8 +37,10 @@ export const m22Handlers = [
         (classes && row.classGroupId ? classes.has(row.classGroupId) : reach.has(row.learnerId)) &&
         (family === null || row.status === "published") &&
         (!group || (row.academicYearId === group.academicYearId && members?.has(row.learnerId))) &&
-        (learnerId === null || row.learnerId === learnerId),
+        (learnerId === null || row.learnerId === learnerId) &&
+        (cardId === null || row.id === cardId),
     );
+    cards.sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
     return list(ctx, cards, pageSchema(ReportCardSchema));
   }),
   ...m22CardHandlers,

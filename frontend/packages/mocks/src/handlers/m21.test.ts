@@ -75,7 +75,15 @@ describe("M21 read handlers", () => {
     const requestItems = pageSchema(RevaluationRequestSchema).parse(await requests.json()).items;
     expect(requestItems).toContainEqual(request);
     expect(requestItems.map((row) => row.learnerId)).not.toContain(LEARNER.lsKavya);
-    expect((await get("/exams", USER.lsSunita)).status).toBe(403);
+    // A family reads the exams its own learners have a ticket for, never the papers.
+    const exams = await get("/exams", USER.lsSunita);
+    expect(exams.status).toBe(200);
+    const own = new Set(ticketItems.map((row) => row.examId));
+    const seen = pageSchema(ExamSchema)
+      .parse(await exams.json())
+      .items.map((row) => row.id);
+    expect(new Set(seen)).toEqual(own);
+    expect((await get(`/exams/${seen[0]}/papers`, USER.lsSunita)).status).toBe(403);
   });
 
   it("denies an account without the read permission or family access", async () => {

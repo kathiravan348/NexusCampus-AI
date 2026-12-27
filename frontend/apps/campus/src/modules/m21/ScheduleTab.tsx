@@ -23,6 +23,7 @@ import { useState } from "react";
 import { useSearchParams } from "react-router";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
+import { todayIn } from "../m02/accessShared";
 import { ExamActions } from "./ExamActions";
 import { ExamDialog } from "./ExamDialog";
 import { ExamPrints } from "./ExamPrints";
@@ -45,11 +46,23 @@ export function readState(query: { data: unknown; error: unknown }): MessageKey 
   return query.error ? "common.error" : "common.loading";
 }
 
+/** The exam people ask about: the one that runs, else the next one, else the last one held. */
+export function currentExam(exams: readonly Exam[], today: string): Exam | undefined {
+  const running = exams.find((row) => row.status === "running");
+  const ahead = exams
+    .filter((row) => row.endsOn >= today && row.status !== "published")
+    .sort((a, b) => a.startsOn.localeCompare(b.startsOn));
+  const newest = [...exams].sort((a, b) => b.startsOn.localeCompare(a.startsOn));
+  return running ?? ahead[0] ?? newest[0];
+}
+
 export function useExamSelection() {
+  const { timeZone } = useRuntime();
   const exams = useExams();
   const [params, setParams] = useSearchParams();
   const items = exams.data?.items ?? [];
-  const selected = items.find((row) => row.id === params.get("exam")) ?? items[0];
+  const selected =
+    items.find((row) => row.id === params.get("exam")) ?? currentExam(items, todayIn(timeZone));
   const choose = (id: string) => {
     const next = new URLSearchParams(params);
     next.set("exam", id);

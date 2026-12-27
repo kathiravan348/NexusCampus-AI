@@ -1,5 +1,11 @@
 import type { Page } from "@nexus/contracts";
 
+/** One page of a list, for a screen that shows it a page at a time. */
+export interface PageAsked {
+  readonly page: number;
+  readonly pageSize: number;
+}
+
 /** The most rows a screen loads of one list; a longer list needs a filter or a search. */
 export const LIST_ROWS_MAX = 2000;
 /** Pages asked for at the same time. */

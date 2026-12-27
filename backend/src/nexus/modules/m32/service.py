@@ -22,7 +22,7 @@ from nexus.modules.m13.models import Enrolment, Learner
 from nexus.modules.m30.access import Access
 from nexus.modules.m30.access import access as space_access
 from nexus.modules.m30.models import CourseSpace
-from nexus.modules.m30.service import not_found, page_of, space_by_id
+from nexus.modules.m30.service import not_found, page_of
 from nexus.modules.m32.models import (
     AiMarkingSuggestion,
     Assignment,
@@ -49,7 +49,7 @@ FEEDBACK_COMMENT = "submission_feedback.comment"
 PEER_COMMENT = "peer_reviews.comment"
 
 
-def _visible_assignment(view: Access) -> ColumnElement[bool]:
+def visible_assignment(view: Access) -> ColumnElement[bool]:
     status_ok = or_(view.managed, Assignment.status.in_(("published", "closed")))
     return and_(view.visible(), status_ok)
 
@@ -108,7 +108,7 @@ async def _assignment(auth: Authorized, view: Access, assignment_id: str) -> tup
         await auth.ctx.db.execute(
             select(Assignment, CourseSpace)
             .join(CourseSpace, CourseSpace.id == Assignment.course_space_id)
-            .where(Assignment.id == assignment_id, _visible_assignment(view))
+            .where(Assignment.id == assignment_id, visible_assignment(view))
         )
     ).first()
     if row is None:
@@ -123,7 +123,7 @@ async def _submission_access(auth: Authorized, submission_id: str) -> tuple[Assi
             select(AssignmentSubmission, CourseSpace)
             .join(Assignment, Assignment.id == AssignmentSubmission.assignment_id)
             .join(CourseSpace, CourseSpace.id == Assignment.course_space_id)
-            .where(AssignmentSubmission.id == submission_id, _visible_assignment(view))
+            .where(AssignmentSubmission.id == submission_id, visible_assignment(view))
         )
     ).first()
     if row is None:
@@ -134,21 +134,6 @@ async def _submission_access(auth: Authorized, submission_id: str) -> tuple[Assi
     if not staff and not author:
         raise not_found()
     return submission, staff, author
-
-
-async def assignments(auth: Authorized, page: PageQuery, course_space_id: str | None) -> Page[AssignmentOut]:
-    view = await space_access(auth, MANAGE)
-    if course_space_id is not None:
-        await space_by_id(auth, view, course_space_id)
-    stmt = (
-        select(Assignment)
-        .join(CourseSpace, CourseSpace.id == Assignment.course_space_id)
-        .where(_visible_assignment(view))
-        .order_by(Assignment.id)
-    )
-    if course_space_id is not None:
-        stmt = stmt.where(Assignment.course_space_id == course_space_id)
-    return await page_of(auth, stmt, AssignmentOut, page)
 
 
 async def assignment(auth: Authorized, assignment_id: str) -> AssignmentOut:

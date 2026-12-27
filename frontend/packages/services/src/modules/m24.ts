@@ -13,6 +13,7 @@ import {
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiRequestError } from "../client";
 import { queryKeys, type KeyScope } from "../keys";
+import type { PageAsked } from "../pages";
 import { idempotencyHeaders, useOutboxMutation } from "../mutation";
 import { useScopedQuery } from "../query";
 import { useSession } from "../session";
@@ -41,23 +42,36 @@ export function useThreadMessages(threadId: string | null) {
   );
 }
 
-export function useNotices() {
-  return useScopedQuery(queryKeys.m24.notices, (c, signal) =>
-    c.get("/notices", NoticePage, all, { signal }),
-  );
-}
-
-export function useMeetingSlots(staffProfileId: string | null = null) {
-  const filters = { ...all, staffProfileId };
+/** Notices, the newest first, a page at a time. */
+export function useNotices(page: PageAsked) {
   return useScopedQuery(
-    (scope) => queryKeys.m24.meetingSlots(scope, staffProfileId),
-    (c, signal) => c.get("/meeting-slots", MeetingSlotPage, filters, { signal }),
+    (scope) => queryKeys.m24.notices(scope, page),
+    (c, signal) => c.get("/notices", NoticePage, { ...page }, { signal }),
+    true,
+    undefined,
+    { keepPrevious: true },
   );
 }
 
-export function useMeetingBookings() {
-  return useScopedQuery(queryKeys.m24.meetingBookings, (c, signal) =>
-    c.get("/meeting-bookings", MeetingBookingPage, all, { signal }),
+/** The times of the meetings on the screen. */
+export function useMeetingSlots(slotIds: readonly string[]) {
+  const ids = [...new Set(slotIds)].sort();
+  return useScopedQuery(
+    (scope) => queryKeys.m24.meetingSlots(scope, ids),
+    (c, signal) =>
+      c.get("/meeting-slots", MeetingSlotPage, { ...all, slotIds: ids.join(",") }, { signal }),
+    ids.length > 0,
+  );
+}
+
+/** Booked meetings: those to come first, the next one on top; a page at a time. */
+export function useMeetingBookings(page: PageAsked) {
+  return useScopedQuery(
+    (scope) => queryKeys.m24.meetingBookings(scope, page),
+    (c, signal) => c.get("/meeting-bookings", MeetingBookingPage, { ...page }, { signal }),
+    true,
+    undefined,
+    { keepPrevious: true },
   );
 }
 

@@ -66,8 +66,12 @@ async def notices(auth: NoticesReader, page: Paging) -> Page[NoticeOut]:
 
 @router.get("/meeting-slots")
 async def meeting_slots(
-    auth: MeetingsReader, page: Paging, staff_profile_id: Annotated[str | None, Query(alias="staffProfileId")] = None
+    auth: MeetingsReader,
+    page: Paging,
+    staff_profile_id: Annotated[str | None, Query(alias="staffProfileId")] = None,
+    slot_ids: Annotated[str | None, Query(alias="slotIds", max_length=4000)] = None,
 ) -> Page[MeetingSlotOut]:
+    """`slotIds` (joined by commas) narrows the list to the slots of the meetings on the screen."""
     staff = (staff_profile_id or "").strip() or None
     query = select(MeetingSlot)
     if staff is not None:
@@ -77,6 +81,8 @@ async def meeting_slots(
         if known is None:
             raise ApiError(404, "not_found", "Not found.")
         query = query.where(MeetingSlot.staff_profile_id == staff)
+    if slot_ids is not None:
+        query = query.where(MeetingSlot.id.in_(slot_ids.split(",")))
     return await read_page(auth.ctx.db, query.order_by(MeetingSlot.list_order, MeetingSlot.id), MeetingSlotOut, page)
 
 

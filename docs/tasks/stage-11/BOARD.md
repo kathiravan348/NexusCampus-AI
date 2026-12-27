@@ -54,7 +54,7 @@
 | NEX-916 | Staff names by profile: bus drivers, tutors and other staff show by name instead of "Staff member" — **SP** | draft | — | 915 |
 | NEX-897 | Matric 4: exams, marks, report cards, homework and notices | done | Claude | 895 |
 | NEX-918 | Courses, homework, tests and live classes follow the place of the right — **SP** | done | Claude | 897 |
-| NEX-917 | Exams, report cards, homework, notices and meetings show what matters first, a page at a time | draft | — | 897 |
+| NEX-917 | Exams, report cards, homework, notices and meetings show what matters first, a page at a time — **SP** | done | Claude | 897, 918 |
 | NEX-910 | Matric 5: staff year: HR, payroll, staff attendance, appraisal, accounts, stock, purchasing, repairs | draft | — | 896 |
 | NEX-911 | Matric 6: campus year: library, canteen, store, gate, health, wellbeing, events, sports, trips, drills — **SP** | draft | — | 895 |
 | NEX-912 | Matric 7: all other modules that fit, two year-ends with results and promotion, leavers and alumni, and a check that no module is empty | draft | — | 897, 910, 911 |

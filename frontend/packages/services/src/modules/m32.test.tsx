@@ -22,10 +22,14 @@ describe("M32 hooks", () => {
     signInAs({ ...ADMIN, tenantId: TENANT.riverside, userId: USER.rvHelen });
     const { result } = renderHook(
       () => {
-        const assignments = useAssignments();
+        const assignments = useAssignments({ page: 1, pageSize: 100 });
         const essay = assignments.data?.items.find((row) => row.peerReview !== null);
         const assignment = useAssignment(essay?.id ?? null);
-        const filtered = useAssignments(essay?.courseSpaceId ?? null);
+        const filtered = useAssignments({
+          page: 1,
+          pageSize: 25,
+          ...(essay ? { courseSpaceId: essay.courseSpaceId } : {}),
+        });
         const submissions = useAssignmentSubmissions(essay?.id ?? null);
         const submissionId =
           submissions.data?.items.find((row) => row.status === "returned")?.id ?? null;

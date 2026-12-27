@@ -87,6 +87,14 @@ class PeerReviewSettingsOut(Contract):
     due_at: datetime
 
 
+class AssignmentCourseOut(Contract):
+    """A course that assignments belong to; `taught`: the viewer teaches it."""
+
+    id: Id
+    title: str
+    taught: bool
+
+
 class AssignmentOut(Record):
     course_space_id: Id
     title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]

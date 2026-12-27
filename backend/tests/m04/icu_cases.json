@@ -3136,6 +3136,10 @@
     "valid": true
   },
   {
+    "text": "All courses",
+    "valid": true
+  },
+  {
     "text": "All decisions",
     "valid": true
   },
@@ -18412,6 +18416,10 @@
     "valid": true
   },
   {
+    "text": "My courses",
+    "valid": true
+  },
+  {
     "text": "My cover",
     "valid": true
   },
@@ -19405,6 +19413,10 @@
   },
   {
     "text": "No coupons yet.",
+    "valid": true
+  },
+  {
+    "text": "No course matches your search",
     "valid": true
   },
   {
@@ -44244,6 +44256,10 @@
     "valid": true
   },
   {
+    "text": "आपकी खोज से कोई पाठ्यक्रम मेल नहीं खाता",
+    "valid": true
+  },
+  {
     "text": "आपकी खोज से कोई शीर्षक मेल नहीं खाता।",
     "valid": true
   },
@@ -63688,6 +63704,10 @@
     "valid": true
   },
   {
+    "text": "मेरे पाठ्यक्रम",
+    "valid": true
+  },
+  {
     "text": "मेरे बच्चों के स्टॉप",
     "valid": true
   },
@@ -70021,6 +70041,10 @@
   },
   {
     "text": "सभी परिसर",
+    "valid": true
+  },
+  {
+    "text": "सभी पाठ्यक्रम",
     "valid": true
   },
   {
@@ -80952,6 +80976,10 @@
     "valid": true
   },
   {
+    "text": "உங்கள் தேடலுக்குப் பொருந்தும் பாடநெறி இல்லை",
+    "valid": true
+  },
+  {
     "text": "உங்கள் தேர்வு சேமிக்கப்படும். பொருத்திய புலங்கள் தானாக மாறாது.",
     "valid": true
   },
@@ -82672,6 +82700,10 @@
     "valid": true
   },
   {
+    "text": "என் பாடநெறிகள்",
+    "valid": true
+  },
+  {
     "text": "என் முகப்பு",
     "valid": true
   },
@@ -82717,6 +82749,10 @@
   },
   {
     "text": "எல்லா நிலைகளும்",
+    "valid": true
+  },
+  {
+    "text": "எல்லா பாடநெறிகளும்",
     "valid": true
   },
   {

@@ -1,5 +1,5 @@
 import { AssignmentSchema } from "@nexus/contracts";
-import { TENANT, USER, mockDb } from "@nexus/mocks";
+import { CAMPUS, TENANT, USER, mockDb } from "@nexus/mocks";
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { MODULES } from "../../app/modules";
@@ -55,7 +55,7 @@ describe("Assignments", () => {
     expect(await screen.findByTestId("last-synced")).toBeVisible();
     const filter = screen.getByLabelText("Filter by status");
     fireEvent.change(filter, { target: { value: "closed" } });
-    expect(link).not.toBeInTheDocument();
+    await waitFor(() => expect(link).not.toBeInTheDocument());
     fireEvent.change(filter, { target: { value: "all" } });
     fireEvent.click(await screen.findByRole("link", { name: assignment.title }));
     expect(await screen.findByText("<b>Explain your method.</b>")).toBeVisible();
@@ -186,6 +186,33 @@ describe("Assignments", () => {
     } finally {
       online.mockRestore();
     }
+  });
+
+  it("starts with the own courses of a teacher and opens a linked assignment of another", async () => {
+    const teacher = { ...persona(tenant, "teacher"), userId: USER.rvTom };
+    const personId = mockDb.users.find((u) => u.id === teacher.userId)!.personId;
+    const staff = mockDb.roleProfiles.find((p) => p.kind === "staff" && p.personId === personId)!;
+    const north = new Set(
+      mockDb.classGroups.filter((g) => g.campusId === CAMPUS.riversideNorth).map((g) => g.id),
+    );
+    const here = mockDb.courseSpaces.filter(
+      (s) => s.tenantId === tenant && s.classGroupIds.some((id) => north.has(id)),
+    );
+    const [own, other] = here as [(typeof here)[0], (typeof here)[0]];
+    for (const space of here) space.staffProfileIds = ["rp-someone-else"];
+    own.staffProfileIds = [staff.id];
+    const seed = mockDb.assignments.find((a) => a.tenantId === tenant)!;
+    const add = (id: string, courseSpaceId: string) =>
+      mockDb.assignments.push({ ...seed, id, title: `Work ${id}`, courseSpaceId });
+    add("own-work", own.id);
+    add("other-work", other.id);
+
+    renderApp(route, { as: teacher, modules: MODULES });
+    expect(await screen.findByRole("link", { name: "Work own-work" })).toBeVisible();
+    expect(screen.queryByRole("link", { name: "Work other-work" })).toBeNull();
+    fireEvent.change(screen.getByLabelText("Course"), { target: { value: "" } });
+    fireEvent.click(await screen.findByRole("link", { name: "Work other-work" }));
+    expect(await screen.findByRole("heading", { name: "Work other-work" })).toBeVisible();
   });
 
   it("hides the route from guardians", async () => {

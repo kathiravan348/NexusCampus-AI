@@ -342,7 +342,7 @@ The paper says when marks can still change. Remarks are never printed.
 
 ## Exams
 
-Open **Exams** to check exam arrangements. **Last synced** shows when the hall ticket list was last updated. Lists you have already opened remain available offline.
+Open **Exams** to check exam arrangements. The page opens on the exam that is running, else the next one; choose another under **Exam**, the newest first. **Last synced** shows when the hall ticket list was last updated. Lists you have already opened remain available offline.
 
 - In **Schedule**, staff choose an **Exam** to see its dates and status. **Exam papers** lists each subject, date, start and end times, rooms, and maximum marks.
 - In **Seating**, choose an **Exam** and a **Paper** to see the seats grouped by room. Each seat shows the learner’s name when available, or their learner number.
@@ -352,11 +352,11 @@ Open **Exams** to check exam arrangements. **Last synced** shows when the hall t
 - **Make the schedule final** works when every paper is ready. Then **Issue hall tickets** gives a ticket to each learner who has none, and **Start the exam**, **Finish the exam** and **Mark results as published** move the exam on. Each step can go back.
 - **Exam papers to print** makes **Hall tickets**, a **Seating chart** or an **Exam attendance sheet** with room to sign. Choose **Print or save as PDF** or **Download Excel**. Revoked tickets are not printed. Setup and printing need a connection.
 - **Revoke** in **Hall tickets & re-evaluation** makes a ticket invalid; **Restore** makes it valid again.
-- **Hall tickets & re-evaluation** shows ticket numbers, issue dates and **Revoked** tickets, plus original marks, revised marks when available, and each request’s status. Parents, guardians and learners see only their own family records. Family tickets use the label **Exam** and family requests use **Paper**.
+- **Hall tickets & re-evaluation** shows ticket numbers, issue dates and **Revoked** tickets, plus original marks, revised marks when available, and each request’s status, the newest first and 25 to a page. Staff can choose one **Learner**. Parents, guardians and learners see only their own family records, with the name of the exam; family requests use the label **Paper**.
 
 ## Report cards
 
-Open **Report cards** and select a card to see subject grades, marks and remarks. A dash means a mark has not been recorded. **Back to report cards** returns to the list.
+Open **Report cards** and select a card to see subject grades, marks and remarks. The newest cards stand first; the list of the whole school shows 25 to a page. A dash means a mark has not been recorded. **Back to report cards** returns to the list.
 
 - **Make report cards** (right to publish report cards) asks for the **Class group**, the **Term** or **Whole year**, and the **Grading scheme**. **Check the class** shows for each learner a **New card**, a changed draft, a replacement of the published card with the old and new grade, **No change** or **Waits for marks**. Clear the box of a learner to leave them out, then choose **Make cards**. All assessments of the term must be moderated or published in **Gradebook** first.
 - A draft can have remarks: **Write remarks** on the card. An approved card can go **Back to draft**.
@@ -385,8 +385,8 @@ Open **Messages & notices** from the menu to read message threads, check notices
 
 - **Messages** lists the threads you take part in, newest first, showing the subject, kind (**Direct message**, **Class group**, **Staff group**, or **Broadcast**), last message date, and an **Archived** badge when replies are closed. Select a thread to read messages oldest first (**You** marks your own messages, **Edited** marks edited messages, and **Member** appears when another participant's name is unavailable). Choose **Back to messages** to return to the list.
 - When your role allows sending messages on an active thread, enter a **Reply** (required, up to 4,000 characters) and choose **Send reply**. Replies sent while offline appear at the end of the thread with a **Waiting to send** badge and send once when your connection returns with **Messages & notices** open; a reply that could not be sent shows **Not sent**. **Archived** threads have no reply box.
-- **Notices** displays each notice visible to your role as plain text with its title, publish date, and **Needs acknowledgement** badge where required. Staff with permission to publish notices also see each notice's status badge (**Draft**, **Scheduled**, **Published**, or **Withdrawn**).
-- **Meetings** lists scheduled meeting bookings read-only with the learner's name (or learner number when directory details are unavailable), date, time range, meeting mode (**In person**, **Video call**, or **Phone call**), location where set, and status (**Booked**, **Cancelled**, **Attended**, or **No-show**). Private booking notes are never shown here.
+- **Notices** displays, the newest first and 25 to a page, each notice visible to your role as plain text with its title, publish date, and **Needs acknowledgement** badge where required. Staff with permission to publish notices also see each notice's status badge (**Draft**, **Scheduled**, **Published**, or **Withdrawn**).
+- **Meetings** lists meeting bookings read-only, those to come first and then the past ones, with the learner's name (or learner number when directory details are unavailable), date, time range, meeting mode (**In person**, **Video call**, or **Phone call**), location where set, and status (**Booked**, **Cancelled**, **Attended**, or **No-show**). Private booking notes are never shown here.
 
 ## Family portal
 
@@ -460,7 +460,7 @@ Open **Curriculum** from the menu to inspect outcome frameworks, track syllabus 
 
 Open **Courses** from the menu to browse the course spaces you teach or are enrolled in, follow course outlines and progress, and take part in class discussions. Roles without course access (such as parents and guardians) do not see **Courses** in the menu and see **No access** if they open the address directly. **Last synced** under the heading shows when the course list was last refreshed.
 
-- **Course spaces:** each card shows the space title, kind (**Class**, **Course**, or **Community**), status (**Draft**, **Published**, or **Archived**), **Self-enrol** when learners can join themselves, and any summary or dates. Choose **Open** on a space to view its details, and **Back to courses** to return to the list.
+- **Course spaces:** courses stand by title. With more than 12, type in **Search** to find one; 25 are shown at a time. Each card shows the space title, kind (**Class**, **Course**, or **Community**), status (**Draft**, **Published**, or **Archived**), **Self-enrol** when learners can join themselves, and any summary or dates. Choose **Open** on a space to view its details, and **Back to courses** to return to the list.
 - **Outline:** lists each module in order with any unlock date and prerequisite module names (**Prerequisites:**). Each item shows its kind (**Page**, **File**, **Link**, **Lesson**, **Assignment**, **Test**, **Live class**, or **Discussion**), completion rule (**No completion required**, **View to complete**, **Submit to complete**, or a passing score), and due date when set. Course managers also see **Unpublished** items.
 - **Progress:** learners see **Your progress** as a completion bar with their percentage (to one decimal place) and completed item count, plus a **Done** badge on completed items. Staff see **Learner progress** as an overall count of learners with recorded progress and per-item completion counts, without a list of individual learners.
 - **Discussions:** lists threads with **Pinned** threads first, reply counts, and a **Locked** badge when replies are closed. Select a thread to read replies arranged as a nested reply tree (**You** marks your own posts, **Participant** marks other authors, and **Edited** marks edited posts). Moderators also see hidden posts marked **Hidden**; other viewers do not see hidden posts.
@@ -484,7 +484,7 @@ Open **Content** from the menu to browse learning materials, inspect lesson bloc
 
 ## Assignments
 
-Open **Assignments** to see homework grouped by course. Use **Filter by status** to narrow the list. Each assignment shows its due time and any **Group work** or **Peer review** label. **Last synced** shows when the list was refreshed.
+Open **Assignments** to see homework: what is due next stands first, then the past ones. Use **Filter by status** and **Course** to narrow the list. A teacher who sees the homework of other teachers too starts with **My courses**; choose **All courses** for the rest. Each assignment shows its course, its due time and any **Group work** or **Peer review** label. **Last synced** shows when the list was refreshed.
 
 Choose an assignment title to read its instructions, opening time, due time, any late deadline, allowed answer formats and maximum marks. **Feedback only** means the assignment carries no marks.
 

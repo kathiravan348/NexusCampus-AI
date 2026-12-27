@@ -745,6 +745,29 @@ def m32_data(test_db: DbUrls, client: TestClient) -> Iterator[Engine]:
         engine.dispose()
 
 
+@pytest.mark.usefixtures("m32_data")
+def test_order_filters_and_courses_of_the_list(client: TestClient, kc: FakeKeycloak) -> None:
+    sign_in(client, kc)
+    rows = client.get(API + "assignments", params={"pageSize": 100}).json()["items"]
+    now = datetime.now(UTC)
+    ahead = [row["status"] == "published" and datetime.fromisoformat(row["dueAt"]) >= now for row in rows]
+    assert ahead == sorted(ahead, reverse=True) and any(ahead) and not all(ahead)  # open work first
+    due = [datetime.fromisoformat(row["dueAt"]) for row in rows]
+    split = ahead.count(True)
+    assert due[:split] == sorted(due[:split]) and due[split:] == sorted(due[split:], reverse=True)
+    assert ids(client.get(API + "assignments", params={"status": "draft"})) == [A_DRAFT]
+    assert client.get(API + "assignments", params={"status": "nope"}).status_code == 422
+    assert ids(client.get(API + "assignments", params={"mine": "true"})) == [A_OTHER]
+
+    sign_in(client, kc, **MARKER)
+    seen = client.get(API + "assignment-courses").json()["items"]
+    assert [(row["id"], row["taught"]) for row in seen] == [(SP_CLASS, True)]
+    sign_in(client, kc, **ROHAN)
+    seen = client.get(API + "assignment-courses").json()["items"]
+    assert [(row["id"], row["taught"]) for row in seen] == [(SP_CLASS, False)]
+    assert ids(client.get(API + "assignments", params={"mine": "true"})) == []
+
+
 def test_managing_homework_counts_only_at_the_place_of_the_right(
     client: TestClient, kc: FakeKeycloak, m32_data: Engine
 ) -> None:
@@ -837,7 +860,7 @@ def test_reads_paging_visibility_and_redaction(client: TestClient, kc: FakeKeycl
     # 2. Teacher without m32.assignment.manage (MARKER): published + closed in SP_CLASS only; 404 on SP_OTHER.
     visible_class = sorted([A_PUB, A_CLOSED, A_FUTURE, A_EXPIRED, A_LATE, A_LINK, A_TEXT])
     sign_in(client, kc, **MARKER)
-    assert ids(client.get(API + "assignments")) == visible_class
+    assert sorted(ids(client.get(API + "assignments"))) == visible_class
     for hidden_space in (SP_DRAFT, SP_OTHER, SP_RV, "missing"):
         assert client.get(API + "assignments", params={"courseSpaceId": hidden_space}).status_code == 404
     for hidden_asg in (A_DRAFT, A_ARCH, A_OTHER, A_IN_DRAFT_SP, A_RV):
@@ -865,7 +888,7 @@ def test_reads_paging_visibility_and_redaction(client: TestClient, kc: FakeKeycl
 
     # 3. Enrolled learner (Rohan, author): own submission, released feedback, redacted anon review, 403 mark.
     sign_in(client, kc, **ROHAN)
-    assert ids(client.get(API + "assignments")) == visible_class
+    assert sorted(ids(client.get(API + "assignments"))) == visible_class
     rohan_subs = client.get(API + f"assignments/{A_PUB}/submissions").json()["items"]
     assert [(r["id"], r["text"]) for r in rohan_subs] == [("m32-sub-rohan", ROHAN_TEXT)]
     assert ids(client.get(API + f"assignments/{A_PUB}/submissions", params={"author": "self"})) == ["m32-sub-rohan"]

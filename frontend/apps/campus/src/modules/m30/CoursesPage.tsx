@@ -1,11 +1,12 @@
 import type { CourseSpaceKind, CourseSpaceStatus } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
 import { useCourseSpaces } from "@nexus/services";
-import { Badge, Button, Card, EmptyState, Skeleton } from "@nexus/ui-core";
+import { Badge, Button, Card, EmptyState, Input, Skeleton } from "@nexus/ui-core";
 import { Archive, BookOpen, CheckCircle2, FilePenLine, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { ModuleFigures } from "../../app/ModuleFigures";
 import { LastSynced } from "../../app/LastSynced";
+import { Pager, usePageState } from "../../app/Pager";
 import { CourseSpaceView } from "./CourseSpaceView";
 
 const KIND_KEY: Readonly<Record<CourseSpaceKind, MessageKey>> = {
@@ -29,6 +30,9 @@ const STATUS_META: Readonly<
   archived: { key: "m30.spaceStatus.archived", icon: Archive, tone: "warning" },
 };
 
+/** With so many courses a search field helps more than it is in the way. */
+const SEARCH_FROM = 12;
+
 /**
  * LMS classrooms & courses (M30, L2): lists the viewer's course spaces and opens a space view
  * with its outline, progress and discussions.
@@ -38,7 +42,14 @@ export function CoursesPage() {
   const spaces = useCourseSpaces();
   const [selectedSpaceId, setSelectedSpaceId] = useState<string | null>(null);
 
+  const [words, setWords] = useState("");
+  const paging = usePageState();
   const spaceList = spaces.data?.items ?? [];
+  const wanted = words.trim().toLocaleLowerCase();
+  const found = spaceList
+    .filter((row) => `${row.title} ${row.code}`.toLocaleLowerCase().includes(wanted))
+    .sort((a, b) => a.title.localeCompare(b.title));
+  const first = (paging.page - 1) * paging.pageSize;
   const selectedSpace = selectedSpaceId
     ? (spaceList.find((row) => row.id === selectedSpaceId) ?? null)
     : null;
@@ -82,50 +93,66 @@ export function CoursesPage() {
           description={t("m30.spaces.emptyBody")}
         />
       ) : (
-        <ul
-          aria-label={t("m30.spaces.listLabel")}
-          className="grid grid-cols-1 gap-4 md:grid-cols-2"
-        >
-          {spaceList.map((space) => {
-            const statusMeta = STATUS_META[space.status];
-            const StatusIcon = statusMeta.icon;
-            return (
-              <li key={space.id} className="min-w-0">
-                <Card
-                  headingAs="h2"
-                  title={<span className="break-words">{space.title}</span>}
-                  footer={
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      aria-label={t("m30.spaces.openLabel", { title: space.title })}
-                      onClick={() => setSelectedSpaceId(space.id)}
-                    >
-                      {t("m30.spaces.open")}
-                    </Button>
-                  }
-                >
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge tone="neutral">{space.code}</Badge>
-                      <Badge tone="info">{t(KIND_KEY[space.kind])}</Badge>
-                      <Badge tone={statusMeta.tone}>
-                        <StatusIcon className="h-3 w-3 shrink-0" aria-hidden="true" />
-                        <span>{t(statusMeta.key)}</span>
-                      </Badge>
-                      {space.selfEnrol && <Badge tone="brand">{t("m30.space.selfEnrol")}</Badge>}
+        <div className="space-y-4">
+          {spaceList.length > SEARCH_FROM && (
+            <Input
+              type="search"
+              label={t("common.search")}
+              value={words}
+              onChange={(event) => {
+                paging.setPage(1);
+                setWords(event.target.value);
+              }}
+              containerClassName="w-full sm:max-w-sm"
+            />
+          )}
+          {found.length === 0 && <EmptyState title={t("m30.spaces.noMatch")} />}
+          <ul
+            aria-label={t("m30.spaces.listLabel")}
+            className="grid grid-cols-1 gap-4 md:grid-cols-2"
+          >
+            {found.slice(first, first + paging.pageSize).map((space) => {
+              const statusMeta = STATUS_META[space.status];
+              const StatusIcon = statusMeta.icon;
+              return (
+                <li key={space.id} className="min-w-0">
+                  <Card
+                    headingAs="h2"
+                    title={<span className="break-words">{space.title}</span>}
+                    footer={
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        aria-label={t("m30.spaces.openLabel", { title: space.title })}
+                        onClick={() => setSelectedSpaceId(space.id)}
+                      >
+                        {t("m30.spaces.open")}
+                      </Button>
+                    }
+                  >
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge tone="neutral">{space.code}</Badge>
+                        <Badge tone="info">{t(KIND_KEY[space.kind])}</Badge>
+                        <Badge tone={statusMeta.tone}>
+                          <StatusIcon className="h-3 w-3 shrink-0" aria-hidden="true" />
+                          <span>{t(statusMeta.key)}</span>
+                        </Badge>
+                        {space.selfEnrol && <Badge tone="brand">{t("m30.space.selfEnrol")}</Badge>}
+                      </div>
+                      {space.summary && (
+                        <p className="break-words text-body-sm text-text-secondary">
+                          {space.summary}
+                        </p>
+                      )}
                     </div>
-                    {space.summary && (
-                      <p className="break-words text-body-sm text-text-secondary">
-                        {space.summary}
-                      </p>
-                    )}
-                  </div>
-                </Card>
-              </li>
-            );
-          })}
-        </ul>
+                  </Card>
+                </li>
+              );
+            })}
+          </ul>
+          <Pager state={paging} data={{ total: found.length }} loading={false} />
+        </div>
       )}
     </div>
   );

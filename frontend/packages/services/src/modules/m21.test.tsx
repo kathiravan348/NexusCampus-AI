@@ -27,7 +27,7 @@ describe("M21 hooks", () => {
           papers,
           paperId,
           seats: useExamSeats(paperId),
-          tickets: useHallTickets(),
+          tickets: useHallTickets({ page: 1, pageSize: 25 }),
           requests: useRevaluationRequests(),
         };
       },

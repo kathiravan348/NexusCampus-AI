@@ -153,7 +153,10 @@ def test_report_cards_scope_and_remarks(client: TestClient, kc: FakeKeycloak, re
     ]
     assert [c["id"] for c in mine(client.get(API + "report-cards", params={"learnerId": "m22-b"}))] == ["m22-rc3"]
     assert client.get(API + "report-cards", params={"classGroupId": "nope"}).status_code == 404
+    one = {"cardId": "m22-rc1"}
+    assert [c["id"] for c in client.get(API + "report-cards", params=one).json()["items"]] == ["m22-rc1"]
     guardian(client, kc, records)
+    assert client.get(API + "report-cards", params=one).json()["items"] == []  # a draft of the own child
     assert [c["id"] for c in mine(client.get(API + "report-cards"))] == ["m22-rc2"]
     assert client.get(API + "report-cards", params={"learnerId": "m22-b"}).status_code == 404
 

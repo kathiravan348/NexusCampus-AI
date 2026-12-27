@@ -20,20 +20,23 @@ import { useSession } from "../session";
 const all = { pageSize: PAGE_SIZE_MAX };
 const ReportCardPage = pageSchema(ReportCardSchema);
 
-export function useReportCards(
-  learnerId: string | null = null,
-  classGroupId: string | null = null,
-) {
+export interface ReportCardFilter {
+  readonly learnerId?: string;
+  readonly classGroupId?: string;
+  /** Only this card, when the viewer may see it. */
+  readonly cardId?: string;
+  readonly page?: number;
+  readonly pageSize?: number;
+}
+
+/** Report cards, the newest first; all of them unless a page is named. */
+export function useReportCards(filter: ReportCardFilter = {}, enabled = true) {
   return useScopedQuery(
-    (s) => {
-      const key = queryKeys.m22.reportCards(s, learnerId);
-      return classGroupId === null ? key : [...key, classGroupId];
-    },
-    (c, signal) =>
-      c.get("/report-cards", ReportCardPage, { ...all, learnerId, classGroupId }, { signal }),
-    true,
+    (s) => queryKeys.m22.reportCards(s, filter),
+    (c, signal) => c.get("/report-cards", ReportCardPage, { ...all, ...filter }, { signal }),
+    enabled,
     undefined,
-    { keepPrevious: true },
+    { keepPrevious: filter.cardId === undefined },
   );
 }
 
@@ -55,7 +58,7 @@ export function useUpdateReportCardStatus() {
     onSettled: async () => {
       if (!session) return;
       await qc.invalidateQueries({
-        queryKey: queryKeys.m22.reportCards(session, null).slice(0, -1),
+        queryKey: queryKeys.m22.reportCards(session, {}).slice(0, -1),
       });
     },
   });
@@ -68,7 +71,7 @@ function useCardsAgain() {
   return async () => {
     if (!session) return;
     await qc.invalidateQueries({
-      queryKey: queryKeys.m22.reportCards(session, null).slice(0, -1),
+      queryKey: queryKeys.m22.reportCards(session, {}).slice(0, -1),
     });
   };
 }
