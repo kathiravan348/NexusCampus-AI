@@ -12,6 +12,8 @@ export interface CopyYearDialogProps {
   readonly classGroups: readonly ClassGroup[];
   readonly online: boolean;
   readonly onClose: () => void;
+  /** The year that now has the classes, so the list can show them. */
+  readonly onCopied?: (yearId: string) => void;
 }
 
 /** The last year that has class groups, and the year after it. */
@@ -28,6 +30,7 @@ export function CopyYearDialog({
   classGroups,
   online,
   onClose,
+  onCopied,
 }: CopyYearDialogProps) {
   const t = useText();
   const toast = useToast();
@@ -67,6 +70,7 @@ export function CopyYearDialog({
     try {
       await copy.mutateAsync({ academicYearId: to, classGroupIds: ids, withSubjects });
       toast.show({ tone: "success", title: t("m15.copy.done") });
+      onCopied?.(to);
       onClose();
     } catch (error) {
       setAlert(refusedPath(error)?.conflict ? "m15.template.changed" : "m15.write.saveFailed");

@@ -1,6 +1,7 @@
+import type { AcademicCalendar } from "@nexus/contracts";
 import { CALENDAR, INSTITUTION, PROGRAM, TENANT, mockDb } from "@nexus/mocks";
 import { server } from "@nexus/mocks/node";
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { describe, expect, it } from "vitest";
 import { MODULES } from "../../app/modules";
@@ -56,6 +57,41 @@ describe("ProgramsTab (M15)", () => {
     expect(screen.getByText("BRIDGE")).toBeInTheDocument();
     expect(screen.getByText("Batch")).toBeInTheDocument();
     expect(screen.getByText("Open capacity")).toBeInTheDocument();
+  });
+
+  it("opens on the running year, also for a new class group; other years are one choice away", async () => {
+    const running = mockDb.calendars.find((row) => row.id === CALENDAR.riversideSchool)!;
+    (mockDb.calendars as AcademicCalendar[]).unshift({
+      ...running,
+      id: "cal-rv-old",
+      academicYear: "2019-20",
+      startsOn: "2019-09-01",
+      endsOn: "2020-07-21",
+      periods: [],
+      holidays: [],
+    });
+    mockDb.classGroups.push({
+      ...mockDb.classGroups.find((row) => row.academicYearId === running.id)!,
+      id: "clg-rv-old",
+      code: "OLD",
+      name: "A class of long ago",
+      academicYearId: "cal-rv-old",
+    });
+    openPrograms("admin");
+    const year = await screen.findByLabelText("Academic year");
+    await waitFor(() => expect(year).toHaveValue(running.id));
+    expect(screen.queryByText("A class of long ago")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Add class group" }));
+    const dialog = await screen.findByRole("dialog");
+    await waitFor(() =>
+      expect(within(dialog).getByLabelText(/Academic year/)).toHaveValue(running.id),
+    );
+    fireEvent.keyDown(dialog, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+
+    fireEvent.change(year, { target: { value: "" } });
+    expect(await screen.findByText("A class of long ago")).toBeInTheDocument();
   });
 
   it("shows an empty state when the tenant has no programs", async () => {

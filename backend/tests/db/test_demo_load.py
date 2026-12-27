@@ -7,8 +7,8 @@ import pytest
 from sqlalchemy import Connection, create_engine, text
 
 from nexus.core.vault import FakeVault
-from nexus.demo.institutions import MATRIC
 from nexus.demo.load import create, remove
+from nexus.demo.matric import MATRIC
 from nexus.settings import Settings
 from tests.db.conftest import DbUrls
 

@@ -16,7 +16,8 @@ from nexus.demo import accounts
 from nexus.demo.calendar import academic_years
 from nexus.demo.institutions import Institution
 from nexus.demo.people import build
-from nexus.demo.rows import Row, tables
+from nexus.demo.rows import tables
+from nexus.demo.structure import Row
 from nexus.modules.m02.keycloak_admin import HttpKeycloakAdmin
 from nexus.provisioning.plans import ensure_plans
 from nexus.provisioning.tenant import ProvisionOwner, ProvisionTenantArgs, _run_async, provision_tenant

@@ -12,6 +12,9 @@ import { ApiRequestError, useCalendars, useSaveClassGroup, useTenant } from "@ne
 import { Button, Input, Modal, Select, useToast } from "@nexus/ui-core";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { useRuntime } from "../../app/TenantRuntime";
+import { currentYear } from "../m01/calendarYears";
+import { todayIn } from "../m02/accessShared";
 import { useTeacherOptions } from "./teachers";
 
 const KINDS: readonly ClassGroupKind[] = ["section", "batch", "cohort", "group"];
@@ -99,6 +102,7 @@ export function AddClassGroupDialog({
   yearLevels,
 }: AddClassGroupDialogProps) {
   const t = useText();
+  const { timeZone } = useRuntime();
   const toast = useToast();
   const tenant = useTenant();
   const saveClassGroup = useSaveClassGroup();
@@ -130,7 +134,7 @@ export function AddClassGroupDialog({
     (row) => row.institutionId === institutionId,
   );
   const firstProgramId = programs[0]?.id ?? "";
-  const firstCalendarId = calendarList[0]?.id ?? "";
+  const runningYearId = currentYear(calendarList, todayIn(timeZone))?.id ?? "";
 
   useEffect(() => {
     if (open) reset(group ? inputOf(group) : EMPTY_DEFAULTS);
@@ -139,10 +143,10 @@ export function AddClassGroupDialog({
   useEffect(() => {
     if (!open) return;
     if (firstProgramId && !getValues("programId")) setValue("programId", firstProgramId);
-    if (firstCalendarId && !getValues("academicYearId")) {
-      setValue("academicYearId", firstCalendarId);
+    if (runningYearId && !getValues("academicYearId")) {
+      setValue("academicYearId", runningYearId);
     }
-  }, [open, firstProgramId, firstCalendarId, getValues, setValue]);
+  }, [open, firstProgramId, runningYearId, getValues, setValue]);
 
   const watchedCode = watch("code");
   const watchedName = watch("name");

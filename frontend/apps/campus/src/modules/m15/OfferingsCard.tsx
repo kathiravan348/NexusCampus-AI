@@ -4,6 +4,9 @@ import { useCalendars, useClassGroups, useSubjectOfferings, useTenant } from "@n
 import { Badge, Button, Card, EmptyState, Select, Skeleton } from "@nexus/ui-core";
 import { BookOpen, Pencil, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
+import { useRuntime } from "../../app/TenantRuntime";
+import { currentYear } from "../m01/calendarYears";
+import { todayIn } from "../m02/accessShared";
 import { AddOfferingsDialog } from "./AddOfferingsDialog";
 import { OfferingDialog, RemoveOfferingDialog } from "./OfferingDialog";
 import { institutionOptions } from "./structureForm";
@@ -18,20 +21,22 @@ export interface OfferingsCardProps {
 /** Which class learns which subject, with whom: filtered by academic year and class (M15, L1). */
 export function OfferingsCard({ subjects, canManage, online }: OfferingsCardProps) {
   const t = useText();
+  const { timeZone } = useRuntime();
   const tenant = useTenant();
   const institutions = tenant.data?.institutions ?? [];
   const [chosenInstitution, setChosenInstitution] = useState("");
   const institutionId = chosenInstitution || (institutions[0]?.id ?? null);
   const calendars = useCalendars(institutionId);
   const classGroups = useClassGroups();
-  const [yearId, setYearId] = useState("");
+  const [chosenYear, setChosenYear] = useState<string | null>(null);
+  const years = calendars.data?.items ?? [];
+  const yearId = chosenYear ?? currentYear(years, todayIn(timeZone))?.id ?? "";
   const [groupId, setGroupId] = useState("");
   const offerings = useSubjectOfferings(yearId || null, groupId || null);
   const teacherName = useTeacherNames(canManage);
   const [adding, setAdding] = useState(false);
   const [open, setOpen] = useState<{ row: SubjectOffering; remove: boolean } | null>(null);
 
-  const years = calendars.data?.items ?? [];
   const yearOf = (id: string) => years.find((year) => year.id === id);
   const all = classGroups.data?.items ?? [];
   const groupOf = (id: string) => all.find((row) => row.id === id);
@@ -77,7 +82,7 @@ export function OfferingsCard({ subjects, canManage, online }: OfferingsCardProp
               value={institutionId ?? ""}
               onChange={(e) => {
                 setChosenInstitution(e.target.value);
-                setYearId("");
+                setChosenYear(null);
                 setGroupId("");
               }}
               containerClassName="w-full sm:w-56"
@@ -91,7 +96,7 @@ export function OfferingsCard({ subjects, canManage, online }: OfferingsCardProp
             ]}
             value={yearId}
             onChange={(e) => {
-              setYearId(e.target.value);
+              setChosenYear(e.target.value);
               setGroupId("");
             }}
             containerClassName="w-full sm:w-56"

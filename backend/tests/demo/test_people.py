@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 
 from nexus.demo.calendar import academic_years
-from nexus.demo.institutions import MATRIC
+from nexus.demo.matric import MATRIC
 from nexus.demo.names import BOYS, GIRLS, MEN, WOMEN, tamil_initial
 from nexus.demo.people import Community, build
 from nexus.demo.rows import tables
@@ -72,7 +72,7 @@ def test_brothers_and_sisters_have_different_names_and_classes(community: Commun
 
 
 def test_nobody_can_be_reached(rows: dict[str, list[dict[str, Any]]]) -> None:
-    phones = [row["phone"] for row in rows["people"] if row["phone"]]
+    phones = [row["phone"] for name in ("people", "authorised_pickups") for row in rows[name] if row["phone"]]
     assert all(re.fullmatch(r"\+910\d{9}", phone) for phone in phones)
     assert len(set(phones)) == len(phones)
     emails = [row["email"] for row in rows["people"] if row["email"]]
@@ -93,6 +93,10 @@ def test_every_id_exists(rows: dict[str, list[dict[str, Any]]]) -> None:
         ("enrolments", "class_group_id", "class_groups"),
         ("class_groups", "homeroom_staff_profile_id", "role_profiles"),
         ("staff_employments", "position_id", "positions"),
+        ("subject_offerings", "class_group_id", "class_groups"),
+        ("subject_offerings", "subject_id", "subjects"),
+        ("authorised_pickups", "learner_person_id", "people"),
+        ("authorised_pickups", "added_by_person_id", "people"),
         ("guardian_relationships", "guardian_person_id", "people"),
         ("guardian_relationships", "learner_person_id", "people"),
     )
