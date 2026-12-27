@@ -34,6 +34,9 @@ const TONES: Record<FigureTone, string> = {
   negative: "text-danger-text",
 };
 
+/** An amount in crores: a little smaller, so that it stays on one line in a narrow tile. */
+const isLong = (value: React.ReactNode) => typeof value === "string" && value.length > 13;
+
 /** One figure of a dashboard with its change, last update and a warning when the data is incomplete. */
 export const FigureCard = React.forwardRef<HTMLDivElement, FigureCardProps>(
   (
@@ -73,7 +76,8 @@ export const FigureCard = React.forwardRef<HTMLDivElement, FigureCardProps>(
                   "break-words",
                   empty
                     ? "text-body text-text-secondary"
-                    : "font-mono text-number-lg text-text-primary tabular-nums",
+                    : "font-mono text-text-primary tabular-nums",
+                  !empty && (isLong(value) ? "text-section-title font-medium" : "text-number-lg"),
                 )}
               >
                 {value}

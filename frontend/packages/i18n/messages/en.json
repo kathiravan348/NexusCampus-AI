@@ -10752,8 +10752,8 @@
     "description": "Leadership home card counting items that need attention."
   },
   "m28.kpi.attendance": {
-    "message": "Attendance rate",
-    "description": "Dashboard percentage of attendance marks recorded as present, late or remote."
+    "message": "Attendance, last 10 class days",
+    "description": "Dashboard percentage of attendance marks recorded as present, late or remote on the last 10 class days."
   },
   "m28.kpi.collected": {
     "message": "Fees collected",

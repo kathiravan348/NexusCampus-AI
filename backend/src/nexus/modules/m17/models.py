@@ -40,6 +40,7 @@ class AttendanceSession(AttendanceRow, Base):
             ["taken_by_staff_profile_id", "tenant_id"], ["role_profiles.id", "role_profiles.tenant_id"]
         ),
         UniqueConstraint("id", "tenant_id", name="uq_attendance_sessions_ref_tenant"),
+        Index("ix_attendance_sessions_date", "tenant_id", "date"),
         CheckConstraint("(timetable_slot_id IS NOT NULL) = (mode = 'period')", name="slot_iff_period"),
         CheckConstraint("(submitted_at IS NOT NULL) = (status <> 'open')", name="submitted_iff_closed"),
     )
@@ -66,6 +67,7 @@ class AttendanceMark(AttendanceRow, Base):
             ["marked_by_staff_profile_id", "tenant_id"], ["role_profiles.id", "role_profiles.tenant_id"]
         ),
         Index("ix_attendance_marks_session", "tenant_id", "session_id", "list_order"),
+        Index("ix_attendance_marks_learner", "tenant_id", "learner_id"),
         CheckConstraint("(minutes_late IS NOT NULL) = (status = 'late')", name="late_iff_minutes"),
         CheckConstraint(f"note ~ {CIPHER}", name="note_encrypted"),
     )

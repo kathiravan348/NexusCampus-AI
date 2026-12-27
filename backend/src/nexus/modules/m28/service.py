@@ -21,7 +21,7 @@ from nexus.modules.m13.models import Enrolment, Learner
 from nexus.modules.m15.models import ClassGroup, SubjectOffering
 from nexus.modules.m15.places import learners_at
 from nexus.modules.m16.models import TimetableSlot
-from nexus.modules.m17.latest import latest_mark
+from nexus.modules.m17.latest import attended_by_day, latest_mark
 from nexus.modules.m17.models import AttendanceMark, AttendanceSession, LeaveRequest
 from nexus.modules.m17.places import sessions_at
 from nexus.modules.m18.models import FeeInvoice
@@ -34,7 +34,6 @@ MESSAGES_READ, NOTICES_READ = "m24.messages.read", "m24.notices.read"
 OPEN_APPLICATIONS = ("draft", "submitted", "under_review", "test_scheduled", "offered", "waitlisted")
 #: A home lists this many children of one family.
 CHILDREN_MAX = 10
-ATTENDED = ("present", "late", "remote")
 
 
 def card(kind: str, module: str, href: str, count: int | None, title_key: str | None = None) -> HomeCard:
@@ -168,10 +167,10 @@ async def dashboard_kpis(auth: Authorized, now: datetime) -> list[KpiOut]:
         return module in on and auth.grants.has(right)
 
     if may("M17", right := "m17.attendance.read"):
-        totals = select(func.count(), func.count().filter(AttendanceMark.status.in_(ATTENDED))).where(
-            AttendanceMark.session_id.in_(sessions_at(auth, right)), latest_mark()
-        )
-        marks, attended = (await db.execute(totals)).one()
+        # The same school days as in the figures next to it (D361).
+        days = attended_by_day(await _today(auth, now), AttendanceSession.id.in_(sessions_at(auth, right)))
+        counts = (await db.execute(days)).all()
+        marks, attended = sum(row[1] for row in counts), sum(row[2] for row in counts)
         metric("attendance", 0 if marks == 0 else attended / marks * 100, "percent")
     if may("M18", right := "m18.fees.read"):
         fees = select(FeeInvoice).where(

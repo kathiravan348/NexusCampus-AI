@@ -133,6 +133,10 @@ def test_read_routes_and_tenant_boundaries(client: TestClient, kc: FakeKeycloak)
     row = client.get(offerings, params={"academicYearId": "cal-ls-2026"}).json()["items"][0]
     assert row["periodId"] is None and row["weeklyPeriods"] is None and row["staffProfileIds"] == []
     assert client.get(offerings, params={"academicYearId": "m15-cal"}).json()["total"] == 0
+    for ids, found in ((row["id"], 1), (f"missing,{row['id']}", 1), ("missing", 0)):
+        assert client.get(offerings, params={"ids": ids}).json()["total"] == found, ids
+    too_many = ",".join(f"o{n}" for n in range(101))
+    assert client.get(offerings, params={"ids": too_many}).status_code == 400
     for year in ("cal-rv-2026", "missing"):
         response = client.get(offerings, params={"academicYearId": year})
         assert response.status_code == 404 and response.json()["error"]["code"] == "not_found"

@@ -14,13 +14,14 @@ import {
   useExams,
   useExamPapers,
   useRooms,
-  useSubjectOfferings,
+  useSubjectOfferingsByIds,
   useSubjects,
   useTenant,
 } from "@nexus/services";
 import { Badge, Button, Card, Select } from "@nexus/ui-core";
 import { useState } from "react";
 import { useSearchParams } from "react-router";
+import { Pager, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { todayIn } from "../m02/accessShared";
@@ -71,17 +72,20 @@ export function useExamSelection() {
   return { exams, items, selected, choose };
 }
 
-export function usePaperNames() {
+/** Subject and class of the papers on the screen, by subject offering. */
+export function usePaperNames(papers: readonly ExamPaper[] | undefined) {
   const subjects = useSubjects();
-  const offerings = useSubjectOfferings(null);
+  const groups = useClassGroups();
+  const offerings = useSubjectOfferingsByIds((papers ?? []).map((row) => row.subjectOfferingId));
   const names = new Map(
     readState(subjects) ? [] : subjects.data?.items.map((row) => [row.id, row.name]),
   );
-  return new Map(
-    readState(offerings)
-      ? []
-      : offerings.data?.items.map((row) => [row.id, names.get(row.subjectId)]),
-  );
+  const rows = readState(offerings) ? [] : (offerings.data ?? []);
+  const groupNames = new Map(groups.data?.items.map((row) => [row.id, row.name]));
+  return {
+    names: new Map(rows.map((row) => [row.id, names.get(row.subjectId)])),
+    classOf: new Map(rows.map((row) => [row.id, groupNames.get(row.classGroupId)])),
+  };
 }
 
 export function useExamFormats() {
@@ -116,18 +120,13 @@ export function ScheduleTab({ canManage, canPrint }: ScheduleTabProps) {
   const [paperForm, setPaperForm] = useState<ExamPaper | "new" | null>(null);
   const { exams, items, selected, choose } = useExamSelection();
   const papers = useExamPapers(selected?.id ?? null);
-  const names = usePaperNames();
+  const paging = usePageState(selected?.id);
+  const { names, classOf } = usePaperNames(papers.data?.items);
   const check = useExamCheck(canManage && online ? (selected?.id ?? null) : null);
-  const offerings = useSubjectOfferings(null);
-  const groups = useClassGroups();
   const rooms = useRooms();
   const roomNames = new Map(rooms.data?.items.map((room) => [room.id, room.name]));
   const { day, number } = useExamFormats();
   const examState = readState(exams);
-  const groupNames = new Map(groups.data?.items.map((row) => [row.id, row.name]));
-  const classOf = new Map(
-    offerings.data?.items.map((row) => [row.id, groupNames.get(row.classGroupId)]),
-  );
   const nameOf = (paper: ExamPaper) =>
     names.get(paper.subjectOfferingId) ?? t("m21.revaluation.paper");
   const labelOf = (paper: ExamPaper) =>
@@ -161,6 +160,7 @@ export function ScheduleTab({ canManage, canPrint }: ScheduleTabProps) {
     );
   }
   const paperState = readState(papers);
+  const from = (paging.page - 1) * paging.pageSize;
 
   return (
     <section className="min-w-0 space-y-4 break-words">
@@ -192,7 +192,7 @@ export function ScheduleTab({ canManage, canPrint }: ScheduleTabProps) {
           <p role="status">{t(paperState ?? "m21.schedule.noPapers")}</p>
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2">
-            {papers.data.items.map((paper) => (
+            {papers.data.items.slice(from, from + paging.pageSize).map((paper) => (
               <li
                 key={paper.id}
                 className="min-w-0 space-y-1 rounded-md border border-border-default p-3"
@@ -228,6 +228,11 @@ export function ScheduleTab({ canManage, canPrint }: ScheduleTabProps) {
             ))}
           </ul>
         )}
+        <Pager
+          state={paging}
+          data={papers.data && { total: papers.data.items.length }}
+          loading={false}
+        />
       </Card>
       {canPrint && (
         <ExamPrints

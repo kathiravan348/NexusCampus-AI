@@ -36,6 +36,7 @@ export const m15Handlers = [
     if (academicYearId !== null) {
       found(ofTenant(mockDb.calendars, tenantId).find((row) => row.id === academicYearId));
     }
+    const ids = param(ctx.url, "ids")?.split(",");
     const classGroupId = param(ctx.url, "classGroupId");
     if (classGroupId !== null) {
       found(ofTenant(mockDb.classGroups, tenantId).find((row) => row.id === classGroupId));
@@ -44,6 +45,7 @@ export const m15Handlers = [
       ctx,
       offerings.filter(
         (row) =>
+          (ids === undefined || ids.includes(row.id)) &&
           (academicYearId === null || row.academicYearId === academicYearId) &&
           (classGroupId === null || row.classGroupId === classGroupId),
       ),
