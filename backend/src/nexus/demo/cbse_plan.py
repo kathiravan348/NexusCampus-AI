@@ -2,6 +2,7 @@
 
 from dataclasses import replace
 
+from nexus.demo.institutions import Job
 from nexus.demo.like import sized_campus, sized_house, told
 from nexus.demo.matric_campus import CAMPUS as MATRIC_CAMPUS
 from nexus.demo.matric_house import HOUSE as MATRIC_HOUSE
@@ -18,15 +19,23 @@ EXPERTS = {
 #: Compared with the Matric school: 1.5 times the learners, and pay and prices of a dearer school.
 SIZE, PAY = 1.5, 1.35
 
-JOBS = tuple(
-    replace(
-        job,
-        count=COUNTS.get(job.code, job.count),
-        experts=EXPERTS.get(job.code, {}),
-        pay=(round(job.pay[0] * PAY / 100) * 100, round(job.pay[1] * PAY / 100) * 100),
+
+def staffed(
+    jobs: tuple[Job, ...], counts: dict[str, int], experts: dict[str, dict[str, int]], pay: float
+) -> tuple[Job, ...]:
+    """The same jobs with other numbers of people, and pay so many times as high."""
+    return tuple(
+        replace(
+            job,
+            count=counts.get(job.code, job.count),
+            experts=experts.get(job.code, {}),
+            pay=(round(job.pay[0] * pay / 100) * 100, round(job.pay[1] * pay / 100) * 100),
+        )
+        for job in jobs
     )
-    for job in MATRIC_JOBS
-)
+
+
+JOBS = staffed(MATRIC_JOBS, COUNTS, EXPERTS, PAY)
 
 WORDS = {
     "Vaigai dam": "Aliyar dam",

@@ -6,8 +6,6 @@ from nexus.demo.attendance import at
 from nexus.demo.kit import Kit
 from nexus.demo.structure import Tables
 
-LIGHT = {"brand-primary": "#7A1F3D", "brand-primary-text": "#7A1F3D", "on-brand": "#FFFFFF"}
-DARK = {"brand-primary": "#F2A7BD", "brand-primary-text": "#F2A7BD", "on-brand": "#0B1122"}
 ENGLISH, TAMIL = "en-IN", "ta-IN"
 WORDS = (("term.learner", "Student"), ("term.learners", "Students"), ("term.guardian", "Parent"))  # fmt: skip
 #: Kind, path, language → title, heading, text.
@@ -40,6 +38,10 @@ PAGES = (
 )
 
 
+def _theme(colour: str, on_it: str) -> dict[str, str]:
+    return {"brand-primary": colour, "brand-primary-text": colour, "on-brand": on_it}
+
+
 class Website:
     def __init__(self, kit: Kit) -> None:
         self.kit, self.short, self.head = kit, kit.school.short, kit.duty.head
@@ -56,8 +58,8 @@ class Website:
             id=f"thm-{self.short}",
             scope_kind="institution",
             scope_target_id=kit.school.institution_id,
-            light=LIGHT,
-            dark=DARK,
+            light=_theme(kit.school.colours[0], "#FFFFFF"),
+            dark=_theme(kit.school.colours[1], "#0B1122"),
             fonts={"sans": None, "mono": None},
             radius={},
             density="comfortable",

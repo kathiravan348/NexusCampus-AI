@@ -73,7 +73,8 @@ class FeePlans:
                 amounts = dict(self.school.fees[level.code])
                 amounts[next(iter(amounts))] -= back * CHEAPER_BEFORE
                 self._plan(year, level.code, f"{level.name}, {year.label}", amounts, opened, level.program)
-            self._plan(year, BUS, f"School bus, {year.label}", {BUS: self.school.buses.fee}, opened)
+            if self.school.buses.lines:
+                self._plan(year, BUS, f"School bus, {year.label}", {BUS: self.school.buses.fee}, opened)
 
     def _plan(
         self,

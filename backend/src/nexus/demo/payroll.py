@@ -259,7 +259,7 @@ class Payroll:
             if not slips[run["id"]] or not (open_ or run["id"][-7:] in first):
                 continue
             for n, (kind, severity, name, detail) in enumerate(FLAGS):
-                slip = slips[run["id"]][17 + 31 * n]
+                slip = slips[run["id"]][(17 + 31 * n) % len(slips[run["id"]])]
                 looked_at = None if open_ else slip["created_at"] + timedelta(hours=2)
                 self.rows["payroll_anomaly_flags"].append(
                     {

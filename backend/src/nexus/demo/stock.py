@@ -245,7 +245,9 @@ class Stock:
         """Today: one count is half done, one is planned, and three hints wait for an answer."""
         yesterday = self.duty.workday(self.today - timedelta(3))
         self.sheets.add("OFFICE", min(yesterday, self.today - timedelta(1)), "counting", part=0.5)
-        self.sheets.add("LAB", self.duty.workday(self.today + timedelta(6)), "planned")
+        self.sheets.add(
+            "LAB" if "LAB" in self.plan.stores else "CARE", self.duty.workday(self.today + timedelta(6)), "planned"
+        )
         free = [x for x in self.items if self.ordered.get(x, date.min) < self.today]
         for id_ in sorted(free, key=lambda x: self.level[self.items[x].store, x] / self.items[x].monthly)[:3]:
             self.suggest(id_, self.items[id_].store, self.today - timedelta(1), None)

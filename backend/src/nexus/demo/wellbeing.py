@@ -109,7 +109,7 @@ class Wellbeing:
         kit, rng = self.kit, self.random
         lead = kit.duty.first(kit.plan.counsellor, kit.today).id
         active = [one for one in kit.of_age(kit.years[-1], 8) if one.status == "enrolled" and one not in kit.focus]
-        for number, one in enumerate(rng.sample(active, len(kit.plan.cases))):
+        for number, one in enumerate(rng.sample(active, min(len(active), len(kit.plan.cases)))):
             category, level, notes = kit.plan.cases[number]
             opened = at(kit.duty.workday(max(one.joined_on, kit.today - timedelta(70 + 45 * number))), 11, 0)
             opened = min(opened, at(kit.today - timedelta(12), 11, 0))

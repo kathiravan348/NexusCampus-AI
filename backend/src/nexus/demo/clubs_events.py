@@ -15,14 +15,16 @@ class ClubsEvents:
     def __init__(self, kit: Kit) -> None:
         self.kit, self.random = kit, kit.random("events")
         #: House of a learner, from the first letter of the year they came until they leave.
-        self.house = {one.id: number % len(kit.plan.houses) for number, one in enumerate(kit.community.learners)}
+        houses = len(kit.plan.houses)
+        self.house = {one.id: nth % houses for nth, one in enumerate(kit.community.learners)} if houses else {}
         #: Title and day → event, for the matches that belong to one.
         self.events: dict[tuple[str, date], str] = {}
         for number, (name, colour) in enumerate(kit.plan.houses, 1):
             kit.add("houses", id=self.house_id(number - 1), name=name, colour=colour, active=True)
         self.clubs()
         self.occasions()
-        self.points()
+        if houses:
+            self.points()
 
     def house_id(self, number: int) -> str:
         return f"hse-{self.kit.school.short}-{number + 1}"
@@ -40,7 +42,7 @@ class ClubsEvents:
                 max_members=club.size + 10,
                 active=True,
             )
-            for position, one in enumerate(rng.sample(kit.duty.by_job[club.job], 2)):
+            for position, one in enumerate(rng.sample(kit.duty.staff(club.job), 2)):
                 leader = one if one.left_on is None else kit.duty.first(club.job, kit.today)
                 if position == 0 or leader is one:
                     kit.add("club_leaders", club_id=id_, position=position, staff_profile_id=leader.id)

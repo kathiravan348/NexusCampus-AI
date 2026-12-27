@@ -5,6 +5,9 @@ Rows are written inside the tenant's context and sealed like the app does. Calle
 
 import json
 from datetime import date
+from functools import cache
+from importlib import import_module
+from importlib.util import find_spec
 from itertools import product
 from typing import Any
 
@@ -34,6 +37,7 @@ from nexus.demo.calendar import academic_years
 from nexus.demo.campus import Campus
 from nexus.demo.house import House
 from nexus.demo.institutions import Institution
+from nexus.demo.like import retold
 from nexus.demo.payroll import Payroll
 from nexus.demo.people import build
 from nexus.demo.rows import tables
@@ -41,7 +45,7 @@ from nexus.demo.school_life import SchoolLife, together
 from nexus.demo.shared import SHARED
 from nexus.demo.staff_clock import StaffClock
 from nexus.demo.staff_leave import StaffLeave
-from nexus.demo.structure import Row
+from nexus.demo.structure import Row, Tables
 from nexus.modules.m02.keycloak_admin import HttpKeycloakAdmin
 from nexus.provisioning.plans import ensure_plans
 from nexus.provisioning.tenant import ProvisionOwner, ProvisionTenantArgs, _run_async, provision_tenant
@@ -169,6 +173,22 @@ def _shared(conn: Connection, sealer: Sealer) -> None:
         write(conn, sealer, table, [row for row in rows if row["id"] not in known])
 
 
+def fitting(school: Institution, rows: Tables) -> Tables:
+    """Without the tables of modules that are switched off here, and in the words of the place."""
+    off = {table for module in school.without for table in tables_of(module)}
+    return [(table, retold(content, school.words)) for table, content in rows if table not in off]
+
+
+@cache
+def tables_of(module: str) -> frozenset[str]:
+    name = f"nexus.modules.{module.lower()}.models"
+    if not find_spec(f"nexus.modules.{module.lower()}") or not find_spec(name):
+        return frozenset()
+    found = import_module(name)
+    own = (one for one in vars(found).values() if isinstance(one, type) and one.__module__ == name)
+    return frozenset(one.__tablename__ for one in own if hasattr(one, "__tablename__"))
+
+
 def plan_rows(school: Institution, today: date) -> tuple[list[tuple[str, list[Row]]], attendance.Rolls, House]:
     """All tables of an institution in the order to write them, without a database."""
     years = academic_years(today)
@@ -185,37 +205,41 @@ def plan_rows(school: Institution, today: date) -> tuple[list[tuple[str, list[Ro
     tests = exams.plan(school, years, community, rolls, today, teacher, place)
     money = fees.plan(school, years, community, riders, today, child.home)
     payroll = Payroll(school, years, community, clock, today)
-    learner = next(x for x in community.learners if x.email == chosen[-1].email)
+    signs_in = [one for one in community.learners if one.email == chosen[-1].email]
     campus = Campus(
-        school, years, community, today, (child, *(x for x in child.home.children if x is not child), learner)
+        school, years, community, today, (child, *(x for x in child.home.children if x is not child), *signs_in)
     )
     life = SchoolLife(campus.kit, money)
     house = House(school, years, community, money, payroll, today, together(campus.takings(), life.takings()))
-    return (
-        [
-            *tables(school, years, community, today),
-            *accounts.tables(school, years, community, chosen, today),
-            *timetable.tables(school, years, plan),
-            *attendance.tables(rolls),
-            *office.tables(),
-            *cover.tables(school, years, community, plan, office, today),
-            *money.tables(),
-            *transport.tables(school, years, community, riders, rolls, office, today),
+    taught_and_tested: Tables = (
+        []
+        if not tests.held
+        else [
             *exam_rows.tables(school, community, tests, today),
             *report_cards.tables(school, years, community, tests, today),
             *homework.tables(school, years[-1], community, today),
-            *news.tables(school, years, community, tests.held, today),
-            *hiring.tables(school, community, today),
-            *clock.tables(),
-            *payroll.tables(),
-            *appraisal.tables(school, years, community, today),
-            *house.tables(),
-            *campus.tables(),
-            *life.tables(),
-        ],
-        rolls,
-        house,
+        ]
     )
+    rows = [
+        *tables(school, years, community, today),
+        *accounts.tables(school, years, community, chosen, today),
+        *timetable.tables(school, years, plan),
+        *attendance.tables(rolls),
+        *office.tables(),
+        *cover.tables(school, years, community, plan, office, today),
+        *money.tables(),
+        *(transport.tables(school, years, community, riders, rolls, office, today) if school.buses.lines else []),
+        *taught_and_tested,
+        *news.tables(school, years, community, tests.held, today),
+        *hiring.tables(school, community, today),
+        *clock.tables(),
+        *payroll.tables(),
+        *appraisal.tables(school, years, community, today),
+        *house.tables(),
+        *campus.tables(),
+        *life.tables(),
+    ]
+    return fitting(school, rows), rolls, house
 
 
 def create(

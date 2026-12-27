@@ -282,7 +282,8 @@ class Books:
         for level in self.school.levels:
             for head, rupees in self.school.fees[level.code].items():
                 income[self.heads[head]] += rupees * level.size * len(level.sections)
-        income[self.heads["BUS"]] = self.school.buses.fee * round(self.school.learners * 0.17)
+        if self.school.buses.lines:
+            income[self.heads["BUS"]] = self.school.buses.fee * round(self.school.learners * 0.17)
         planned = {**{code: x * 0.95 for code, x in income.items()}, **self.plan.budget}
         made = at(max(self.opened, year.starts_on - timedelta(45)), 11, 0)
         return {

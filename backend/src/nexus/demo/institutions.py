@@ -223,6 +223,13 @@ class Institution:
     campus: CampusPlan
     #: Modules of the plan that do not fit this institution (`docs/MODULES.md`); all others are switched on.
     without: frozenset[str]
+    #: Primary colour of its theme in light and dark mode; readable on the page and under the text on it.
+    colours: tuple[str, str] = ("#7A1F3D", "#F2A7BD")
+    #: Words the generators use for a school → the words used here, e.g. school → college.
+    words: Mapping[str, str] = field(default_factory=dict)
+    #: Share of the homes with one guardian on record, and of new learners who have a brother or sister here.
+    one_guardian: float = 0.02
+    siblings: float = 0.14
 
     @property
     def institution_id(self) -> str:

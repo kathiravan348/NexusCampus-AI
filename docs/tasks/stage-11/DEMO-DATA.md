@@ -87,7 +87,7 @@ Every institution: learners, guardians, staff, timetable, attendance, leave, fee
 | Rough size, 24 months | 875,000 attendance marks, 9,600 school and 1,600 bus invoices, 6,600 bus trips, 117,000 marks, 13,300 report cards, 28,600 pieces of homework, about 400 leavers |
 
 **Switched off in the Matric school:** M34 proctored exams, M40 test preparation, M41 packs, M42 terms and credits, M43 course store, M53 hostel,
-M67 placements, M68 internships, M69 international, M71 group office, M73 research, and M75, M76, M77, M79 and M92, which need another system,
+M67 placements, M68 internships, M69 international, M71 research, M73 group office, and M75, M76, M77, M79 and M92, which need another system,
 a device or a camera. **Empty until used:** M10 devices, M11 AI requests, M28 own home pages, M82 trust page (copied from Nexus Control), M83 keys, M84.
 **Without files:** minutes, policy texts, sent returns, archive, uploaded papers, photos and recordings have no file, so those lists stay empty.
 **Placeholders no expert has checked:** the quality framework, yearly returns, emission factors, questions, risk scores ("demo-1"), support plans.
@@ -98,6 +98,8 @@ Each is told with the same generators: what is not named here is as in the Matri
 | Institution | What is its own |
 |---|---|
 | **Siruvani Kuyil Senior Secondary School** (`cbse`) | LKG, UKG 3 × 30 · Classes 1–10 5 × 38 · Classes 11–12 4 × 40 (maths, biology, commerce, humanities) = 2,400 · Hindi, Informatics, History, Political Science, Geography · two periodic tests (10% each), Term 1 (25%), Term 2 (20%), annual (35%), A1 to E, pass 33% · INR 48,000 to 96,000 a year · 8 buses — **placeholders** |
+| **Kadal Thendral Integrated School** (`wings`) | Lessons and exams as in the CBSE school · LKG, UKG 8 × 30 · Classes 1–5 11 × 40 · Classes 6–10 11 × 42 · Classes 11–12 9 × 45 = 5,800 in 144 classes · nursery, primary, secondary and senior wing on one campus · 249 teachers, 90 others · 18 buses |
+| **Manjal Mottu Nursery** (`nursery`) | Play group 1, LKG 2, UKG 2 groups of 22 = 110 · 7 teachers, 5 others · diary, pickup, milestones, portfolios · INR 28,000 to 32,000 a year · no learner account · off: marks, exams, courses, library, buses, canteen, cards, shop, clubs, sports, counselling, alumni, aid, governance, sensors |
 
 **Accounts:** principal, office, accountant, class teacher, a parent of two learners, a Class 12 learner.
 

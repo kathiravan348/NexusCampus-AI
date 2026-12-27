@@ -1,12 +1,14 @@
 """All other modules of a demo institution (NEX-912), worked out after its people, lessons, money and campus year."""
 
 from collections import defaultdict
+from collections.abc import Callable
 from datetime import date
 
 from nexus.demo.admissions import Admissions
 from nexus.demo.aid import Aid
 from nexus.demo.alumni import Alumni
 from nexus.demo.building import Building
+from nexus.demo.campus import Part
 from nexus.demo.course_content import CourseContent
 from nexus.demo.early_years import EarlyYears
 from nexus.demo.fees import Fees
@@ -27,28 +29,21 @@ class SchoolLife:
     def __init__(self, kit: Kit, fees: Fees) -> None:
         all_ = courses(kit)
         syllabus = Syllabus(kit, all_)
-        self.alumni = Alumni(kit)
+        self.alumni = Alumni(kit) if kit.has("M70") else None
         # Parts that name rows of another one come after it.
-        self.parts = (
-            Admissions(kit),
-            YearEnd(kit, fees),
-            self.alumni,
-            syllabus,
-            CourseContent(kit, syllabus),
-            OnlineTests(kit, syllabus),
-            EarlyYears(kit),
-            Support(kit, all_),
-            Voices(kit),
-            Honours(kit),
-            Governance(kit),
-            Aid(kit),
-            Building(kit),
-            Website(kit),
-            OfficeSetup(kit),
-        )
+        self.parts: list[Part] = [Admissions(kit), YearEnd(kit, fees)]
+        self.parts += [self.alumni] if self.alumni else []
+        self.parts += [syllabus]
+        if kit.has("M30"):
+            self.parts += [CourseContent(kit, syllabus), OnlineTests(kit, syllabus), Support(kit, all_)]
+        others: tuple[tuple[str, Callable[[Kit], Part]], ...] = (
+            ("M37", EarlyYears), ("M44", Voices), ("M91", Honours), ("M90", Governance), ("M87", Aid),
+            ("M80", Building), ("M78", Website), ("M09", OfficeSetup),
+        )  # fmt: skip
+        self.parts += [part(kit) for module, part in others if kit.has(module)]
 
     def takings(self) -> dict[date, dict[str, int]]:
-        return self.alumni.taken
+        return self.alumni.taken if self.alumni else {}
 
     def tables(self) -> Tables:
         return [table for part in self.parts for table in part.tables()]

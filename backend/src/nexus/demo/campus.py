@@ -1,7 +1,9 @@
 """The year on campus (NEX-911), worked out in the order in which each part needs the others."""
 
 from collections import defaultdict
+from collections.abc import Callable
 from datetime import date
+from typing import Protocol
 
 from nexus.demo.calendar import AcademicYear
 from nexus.demo.canteen import Canteen
@@ -22,6 +24,10 @@ from nexus.demo.structure import Tables
 from nexus.demo.wellbeing import Wellbeing
 
 
+class Part(Protocol):
+    def tables(self) -> Tables: ...
+
+
 class Campus:
     def __init__(
         self,
@@ -32,13 +38,19 @@ class Campus:
         focus: tuple[Learner, ...],
     ) -> None:
         self.kit = kit = Kit(school, years, community, today, focus)
-        self.purse, clinic = Purse(kit), Clinic(kit)
-        canteen, shop = Canteen(kit, self.purse, clinic.allergic), Shop(kit, self.purse)
-        self.purse.play()
-        events = ClubsEvents(kit)
-        # Wallets come before the sales that name their entries.
-        self.parts = (Library(kit), self.purse, canteen, shop, Gate(kit), clinic, Wellbeing(kit), events, Sports(kit),
-                      Outings(kit), Drills(kit))  # fmt: skip
+        clinic = Clinic(kit)
+        self.parts: list[Part] = [clinic]
+        if kit.has("M56"):
+            purse = Purse(kit)
+            canteen, shop = Canteen(kit, purse, clinic.allergic), Shop(kit, purse)
+            purse.play()
+            # Wallets come before the sales that name their entries.
+            self.parts += [purse, canteen, shop]
+        others: tuple[tuple[str, Callable[[Kit], Part]], ...] = (
+            ("M39", Library), ("M60", Gate), ("M62", Wellbeing), ("M64", ClubsEvents), ("M65", Sports),
+            ("M66", Outings), ("M85", Drills),
+        )  # fmt: skip
+        self.parts += [part(kit) for module, part in others if kit.has(module)]
 
     def takings(self) -> dict[date, dict[str, int]]:
         """Day → what the accounts have to show: money put on cards, spent with them, or paid for orders and trips."""

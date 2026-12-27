@@ -39,7 +39,7 @@ def rides(school: Institution, community: Community) -> list[Ride]:
     buses, found = school.buses, list[Ride]()
     full: Counter[tuple[int, int]] = Counter()
     for home in community.homes:
-        if rng.random() >= buses.share:
+        if not buses.lines or rng.random() >= buses.share:
             continue
         line = rng.randrange(len(buses.lines))
         stop = rng.randrange(len(buses.lines[line].stops))

@@ -48,6 +48,9 @@ class Kit:
             if self.start <= day and self.duty.past(day)
         ]
 
+    def has(self, module: str) -> bool:
+        return module not in self.school.without
+
     def random(self, name: str) -> random.Random:
         return random.Random(f"{self.school.key}:{name}")  # noqa: S311
 

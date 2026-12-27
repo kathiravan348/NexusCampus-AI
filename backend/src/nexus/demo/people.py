@@ -15,8 +15,6 @@ from nexus.demo.names import BOYS, GIRLS, MEN, STREETS, WOMEN, Name, with_initia
 from nexus.demo.teaching import Teaching, teach
 
 TAMIL_SCRIPT = 0.12
-SIBLING = 0.14
-ONE_GUARDIAN = 0.02
 MOVES_AWAY = 0.02
 WITHOUT_EMAIL = 0.35
 
@@ -117,7 +115,7 @@ class _Builder:
         rng, father = self.random, self.random.choice(MEN)
         tamil = rng.random() < TAMIL_SCRIPT
         kinds = [("father", father), ("mother", rng.choice(WOMEN))]
-        if rng.random() < ONE_GUARDIAN:
+        if rng.random() < self.school.one_guardian:
             kinds = [rng.choice(kinds)]
         number = len(self.homes) + 1
         guardians = []
@@ -143,7 +141,7 @@ class _Builder:
 
     def _home_for(self, level: Level) -> Home:
         """Now and then the home of a learner two or more classes apart who is still here."""
-        if self.random.random() < SIBLING and self.learners:
+        if self.random.random() < self.school.siblings and self.learners:
             for _ in range(20):
                 other = self.random.choice(self.learners)
                 ages = [child.places[-1].level.age for child in other.home.children]
