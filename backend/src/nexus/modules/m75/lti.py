@@ -23,6 +23,7 @@ from nexus.core import db
 from nexus.core.entitlements import module_enabled
 from nexus.core.errors import ApiError
 from nexus.core.request_context import SAFE_METHODS, app_settings
+from nexus.core.school_day import day_at
 from nexus.core.tenancy import TenantContext, tenant_transaction
 from nexus.core.vault import Vault, key_name
 from nexus.modules.m02.models import Person, RoleProfile
@@ -114,7 +115,7 @@ async def offering_of(session: AsyncSession, tool: LtiTool, offering_id: str) ->
 
 async def members_of(session: AsyncSession, offering: SubjectOffering) -> list[Member]:
     """The teachers and today's learners of an offering, one entry for a person."""
-    today = datetime.now(UTC).date()
+    today = day_at(Learner.institution_id)
     shown = select(Person.id, Person.legal_name, Person.preferred_name)
     teachers = await session.execute(
         shown.join(RoleProfile, RoleProfile.person_id == Person.id)

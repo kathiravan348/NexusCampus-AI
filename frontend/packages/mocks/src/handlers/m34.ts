@@ -19,6 +19,7 @@ import {
   ofTenant,
   readViewer,
   type Viewer,
+  tenantDate,
 } from "../context";
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
@@ -37,7 +38,7 @@ function sessionById(tenantId: string, id: unknown) {
 }
 
 function activeStaffProfile(viewer: Viewer) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = tenantDate(viewer.tenantId);
   const staff = ofTenant(mockDb.roleProfiles, viewer.tenantId).find(
     (row) =>
       row.kind === "staff" &&

@@ -68,7 +68,7 @@ async def may_give(auth: Authorized, right: str, permissions: Iterable[str], kin
 
 
 async def _assigned(db: AsyncSession, column: str, value: str) -> list[Any]:
-    """The distinct places of assignments that still count, now or later."""
+    """The distinct places of assignments that still count, now or later; a day more than needed, in any time zone."""
     sql = (
         "SELECT DISTINCT scope_kind, scope_target_id FROM role_assignments "  # noqa: S608
         f"WHERE {column} = :v AND (effective_to IS NULL OR effective_to >= CURRENT_DATE - 1)"

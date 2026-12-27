@@ -7,7 +7,7 @@ import {
   VisitorPassStatusSchema,
   pageSchema,
 } from "@nexus/contracts";
-import { ApiFailure, ofTenant, type Viewer } from "../context";
+import { ApiFailure, ofTenant, type Viewer, tenantDate } from "../context";
 import { mockDb } from "../db";
 import { campusesWithin, learnersWithin } from "./m61Places";
 import { found, get, list, ok, param } from "./route";
@@ -144,7 +144,7 @@ export const m60Handlers = [
       "learnerId",
     );
     const active = activeOnly(ctx.url);
-    const today = new Date().toISOString().slice(0, 10);
+    const today = tenantDate(ctx.viewer.tenantId);
     const rows = restrictionsOf(ctx.viewer).filter(
       (row) =>
         (learnerId === null || row.learnerId === learnerId) &&

@@ -5,7 +5,7 @@ import {
   IssuedDocumentSchema,
   type Address,
 } from "@nexus/contracts";
-import { ApiFailure, ofTenant } from "../context";
+import { ApiFailure, ofTenant, tenantDate } from "../context";
 import { mockDb as db } from "../db";
 import { allowedAt } from "./m02Granting";
 import { invalid } from "./m15Writes";
@@ -114,7 +114,7 @@ export const m23IssueHandler = writeRoute(
       reason: input.reason,
       paid,
     });
-    const today = new Date().toISOString().slice(0, 10);
+    const today = tenantDate(viewer.tenantId);
     const code = crypto.getRandomValues(new Uint8Array(12));
     const document = IssuedDocumentSchema.parse({
       id: newId("doc"),

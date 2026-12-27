@@ -23,6 +23,7 @@ import {
   ofTenant,
   readViewer,
   type Viewer,
+  tenantDate,
 } from "../context";
 import { mockDb } from "../db";
 import { auditHashInput } from "../fixtures/audit";
@@ -204,8 +205,6 @@ export function assertScope(tenantId: string, allowed: readonly string[], scope:
   }
 }
 
-const today = () => new Date().toISOString().slice(0, 10);
-
 /** Staff roles are given at a place; a guardian's or learner's role covers only their own records. */
 export function isStaffRole(role: Role): boolean {
   return role.allowedScopeKinds.some((kind) => kind !== "own");
@@ -214,7 +213,8 @@ export function isStaffRole(role: Role): boolean {
 /** The account holds, now or later, a role that staff hold. */
 export function holdsStaffRole(tenantId: string, userId: string): boolean {
   return ofTenant(mockDb.roleAssignments, tenantId).some((a) => {
-    if (a.userId !== userId || (a.effectiveTo !== null && a.effectiveTo < today())) return false;
+    if (a.userId !== userId || (a.effectiveTo !== null && a.effectiveTo < tenantDate(tenantId)))
+      return false;
     const role = mockDb.roles.find((r) => r.id === a.roleId && r.tenantId === tenantId);
     return role !== undefined && isStaffRole(role);
   });
@@ -224,7 +224,7 @@ export function holdsStaffRole(tenantId: string, userId: string): boolean {
 export function hasStaffProfile(
   tenantId: string,
   personId: string,
-  from: string = today(),
+  from: string = tenantDate(tenantId),
   institutionId?: string,
 ): boolean {
   return ofTenant(mockDb.roleProfiles, tenantId).some(

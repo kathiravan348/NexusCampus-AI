@@ -17,7 +17,7 @@ from nexus.modules.m13.models import Enrolment
 from nexus.modules.m15.models import SubjectOffering
 from nexus.modules.m20.models import Assessment, GradingScheme, MarkEntry
 from nexus.modules.m20.schemas import GradeBand, GradingSchemeOut, ResultOut
-from nexus.modules.m20.service import roster_of, stored, today
+from nexus.modules.m20.service import roster_of, stored
 
 State = Literal["marked", "absent", "unmarked", "not_enrolled"]
 CENT = Decimal("0.01")
@@ -43,7 +43,7 @@ async def cells_of(
     """The learners of the class today, each with the state of every counting assessment."""
     db = auth.ctx.db
     counting = [row for row in assessments if row.status != "draft"]
-    roster = await roster_of(auth, offering.id, today())
+    roster = await roster_of(auth, offering.id)
     joined: dict[str, date] = {
         row.learner_id: row.first
         for row in await db.execute(

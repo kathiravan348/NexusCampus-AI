@@ -3,12 +3,11 @@
 A certificate shows the facts stored on its issue day. An ID card shows today's facts, and only those a card needs.
 """
 
-from datetime import UTC, date, datetime
-
 from sqlalchemy import func, or_, select
 
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.permissions import Authorized
+from nexus.core.school_day import day_at, school_day
 from nexus.modules.m01.models import AcademicCalendar, Campus, Institution
 from nexus.modules.m01.places import allowed_at
 from nexus.modules.m02.models import Person, RoleProfile
@@ -61,7 +60,7 @@ async def document_print(auth: Authorized, data: DocumentPrintIn, cipher: FieldC
     return stored(DocumentPrintOut, {**values, "content": CertificateContent.model_validate_json(content)})
 
 
-async def _learner_cards(auth: Authorized, ids: list[str], today: date) -> list[tuple[str, str | None, IdCardOut]]:
+async def _learner_cards(auth: Authorized, ids: list[str]) -> list[tuple[str, str | None, IdCardOut]]:
     rows = await auth.ctx.db.execute(
         select(
             Learner.id,
@@ -83,7 +82,11 @@ async def _learner_cards(auth: Authorized, ids: list[str], today: date) -> list[
         .outerjoin(AcademicCalendar, AcademicCalendar.id == Enrolment.academic_year_id)
         .where(Learner.id.in_(ids))
         # The class of today comes before one that starts later.
-        .order_by(Learner.id, (Enrolment.effective_from > today), Enrolment.effective_from.desc())
+        .order_by(
+            Learner.id,
+            Enrolment.effective_from > day_at(Learner.institution_id),
+            Enrolment.effective_from.desc(),
+        )
         .distinct(Learner.id)
     )
     return [
@@ -104,7 +107,7 @@ async def _learner_cards(auth: Authorized, ids: list[str], today: date) -> list[
     ]
 
 
-async def _class_learners(auth: Authorized, class_group_id: str, today: date) -> list[str]:
+async def _class_learners(auth: Authorized, class_group_id: str) -> list[str]:
     """Learners who are in the class now, by roll number."""
     db = auth.ctx.db
     group = await db.get(ClassGroup, class_group_id)
@@ -116,7 +119,7 @@ async def _class_learners(auth: Authorized, class_group_id: str, today: date) ->
         .where(
             Enrolment.class_group_id == group.id,
             Enrolment.status == "active",
-            Enrolment.effective_from <= today,
+            Enrolment.effective_from <= day_at(Learner.institution_id),
             Learner.left_on.is_(None),
         )
         .order_by(func.length(Enrolment.roll_number), Enrolment.roll_number, Learner.learner_number)
@@ -128,7 +131,7 @@ async def _class_learners(auth: Authorized, class_group_id: str, today: date) ->
     return ids
 
 
-async def _staff_cards(auth: Authorized, ids: list[str], today: date) -> list[tuple[str, str | None, IdCardOut]]:
+async def _staff_cards(auth: Authorized, ids: list[str]) -> list[tuple[str, str | None, IdCardOut]]:
     rows = await auth.ctx.db.execute(
         select(
             RoleProfile.id,
@@ -173,11 +176,11 @@ async def _staff_cards(auth: Authorized, ids: list[str], today: date) -> list[tu
 
 async def id_cards(auth: Authorized, data: IdCardPrintIn) -> IdCardPrintOut:
     await active_staff(auth)
-    today, ids = datetime.now(UTC).date(), list(dict.fromkeys(data.ids or []))
+    ids = list(dict.fromkeys(data.ids or []))
     if data.class_group_id is not None:
-        ids = await _class_learners(auth, data.class_group_id, today)
+        ids = await _class_learners(auth, data.class_group_id)
     learners = data.kind == "learner"
-    rows = await (_learner_cards if learners else _staff_cards)(auth, ids, today)
+    rows = await (_learner_cards if learners else _staff_cards)(auth, ids)
     for institution_id, campus_id in {(row[0], row[1]) for row in rows}:
         for right in (DOCUMENTS_ISSUE, LEARNER_READ if learners else STAFF_READ):
             if not await allowed_at(auth, right, institution_id, campus_id):
@@ -185,7 +188,8 @@ async def id_cards(auth: Authorized, data: IdCardPrintIn) -> IdCardPrintOut:
     cards = {row[2].id: row[2] for row in rows}
     if len(cards) != len(ids):
         raise not_found()
-    if any(card.valid_until is not None and card.valid_until < today for card in cards.values()) or (
+    days = {place: await school_day(auth.ctx.db, place) for place in {row[0] for row in rows}}
+    if any(row[2].valid_until is not None and row[2].valid_until < days[row[0]] for row in rows) or (
         learners and any(card.detail is None for card in cards.values())
     ):
         raise conflict("ids", "Only learners with a class and staff who work here now")

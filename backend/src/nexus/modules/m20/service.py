@@ -1,6 +1,6 @@
 """M20 gradebook operations in the caller's tenant transaction (order, errors and scope as `m20.ts`)."""
 
-from datetime import UTC, date, datetime
+from datetime import date
 from typing import Any
 
 from pydantic import BaseModel, ValidationError
@@ -15,6 +15,7 @@ from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
+from nexus.core.school_day import school_day
 from nexus.core.vault import key_name
 from nexus.modules.m01.places import in_places
 from nexus.modules.m13.models import Enrolment, Learner
@@ -72,16 +73,21 @@ async def assessment_of(auth: Authorized, assessment_id: str) -> Assessment:
     return assessment
 
 
-async def roster_of(auth: Authorized, offering_id: str, on: date) -> list[RosterEntryOut]:
+async def roster_of(auth: Authorized, offering_id: str, on: date | None = None) -> list[RosterEntryOut]:
     """Learners placed in the offering's class group on `on`, roll numbers in natural order, one row each.
-    M20 uses today's date; M21 uses the exam paper's date."""
+    M20 asks for today at the school; M21 for the exam paper's date."""
     db = auth.ctx.db
-    group = await db.scalar(select(SubjectOffering.class_group_id).where(SubjectOffering.id == offering_id))
+    group = await db.scalar(
+        select(ClassGroup)
+        .join(SubjectOffering, SubjectOffering.class_group_id == ClassGroup.id)
+        .where(SubjectOffering.id == offering_id)
+    )
     if group is None:
         return []
+    on = on or await school_day(db, group.institution_id)
     rows = await db.execute(
         select(Enrolment.learner_id, Enrolment.roll_number).where(
-            Enrolment.class_group_id == group,
+            Enrolment.class_group_id == group.id,
             Enrolment.learner_id.in_(select(Learner.id)),
             Enrolment.effective_from <= on,
             or_(Enrolment.effective_to.is_(None), Enrolment.effective_to >= on),
@@ -97,10 +103,6 @@ async def roster_of(auth: Authorized, offering_id: str, on: date) -> list[Roster
             seen.add(row.learner_id)
             roster.append(RosterEntryOut(learner_id=row.learner_id, roll_number=row.roll_number))
     return roster
-
-
-def today() -> date:
-    return datetime.now(UTC).date()
 
 
 async def _entry_out(row: MarkEntry, cipher: FieldCipher, show_remark: bool) -> MarkEntryOut:
@@ -203,9 +205,7 @@ async def save_mark(
             [ApiErrorDetail(path="status", message="Assessment is not open for marking")],
         )
     data = parse_mark(body)
-    if not any(
-        entry.learner_id == learner_id for entry in await roster_of(auth, assessment.subject_offering_id, today())
-    ):
+    if not any(entry.learner_id == learner_id for entry in await roster_of(auth, assessment.subject_offering_id)):
         raise _bad("learnerId", "Outside the assessment roster")
     if data.marks is not None and data.marks > float(assessment.max_marks):
         raise _bad("marks", "Marks exceed the assessment maximum")

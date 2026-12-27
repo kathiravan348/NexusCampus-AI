@@ -1,5 +1,5 @@
 import type { InstitutionLaunch, LaunchStepKey } from "@nexus/contracts";
-import { ApiFailure, ofTenant, type Viewer } from "../context";
+import { ApiFailure, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 
 /** The steps in order, and those that need a record before they are signed, as `m01/launch.py`. */
@@ -49,7 +49,7 @@ export function signLaunch(
     if (NEEDS_RECORD.includes(key) && !now.count) {
       throw new ApiFailure("conflict", [{ path: "count", message: "None" }]);
     }
-    days[key] = new Date().toISOString().slice(0, 10);
+    days[key] = tenantDate(viewer.tenantId);
   } else {
     delete days[key];
   }

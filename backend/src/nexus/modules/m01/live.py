@@ -12,34 +12,37 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.permissions import Authorized
+from nexus.core.school_day import day_at_sql
 from nexus.modules.m01.places import allowed_at
 from nexus.modules.m01.schemas import ReadinessCheckOut, ReadinessOut
 
 MANAGE = "m01.institution.manage"
 HELD = "Institution is not live yet"
 
+_STAFF_DAY = day_at_sql("s.institution_id")
 _FAMILY = text(
-    "SELECT i.id, i.live_at IS NOT NULL AS live FROM institutions i WHERE i.id IN ("
+    "SELECT i.id, i.live_at IS NOT NULL AS live FROM institutions i WHERE i.id IN ("  # noqa: S608
     "  SELECT institution_id FROM role_profiles WHERE person_id = :p AND kind IN ('guardian', 'learner')"
     "  UNION SELECT institution_id FROM learners WHERE person_id = :p"
     "  UNION SELECT l.institution_id FROM learners l JOIN current_guardians g ON g.learner_person_id = l.person_id"
     "    WHERE g.guardian_person_id = :p"
     ") AND NOT EXISTS (SELECT 1 FROM role_profiles s WHERE s.person_id = :p AND s.kind = 'staff'"
-    "  AND s.status = 'active' AND s.effective_from <= current_date"
-    "  AND (s.effective_to IS NULL OR s.effective_to >= current_date))"
+    f"  AND s.status = 'active' AND s.effective_from <= {_STAFF_DAY}"
+    f"  AND (s.effective_to IS NULL OR s.effective_to >= {_STAFF_DAY}))"
 )
 
+_TODAY = day_at_sql(":i")
 #: What each check counts, and whether going live needs it. The keys are part of the API.
 _CHECKS: tuple[tuple[str, bool, str], ...] = (
     ("campus", True, "SELECT 1 FROM campuses WHERE institution_id = :i"),
-    ("academicYear", True, "SELECT 1 FROM academic_calendars WHERE institution_id = :i AND ends_on >= current_date"),
+    ("academicYear", True, f"SELECT 1 FROM academic_calendars WHERE institution_id = :i AND ends_on >= {_TODAY}"),  # noqa: S608
     ("classGroups", False, "SELECT 1 FROM class_groups WHERE institution_id = :i"),
     ("subjects", False, "SELECT 1 FROM subjects WHERE institution_id = :i AND active"),
     (
         "staff",
         False,
-        "SELECT 1 FROM role_profiles WHERE institution_id = :i AND kind = 'staff' AND status = 'active' "
-        "AND (effective_to IS NULL OR effective_to >= current_date)",
+        "SELECT 1 FROM role_profiles WHERE institution_id = :i AND kind = 'staff' AND status = 'active' "  # noqa: S608
+        f"AND (effective_to IS NULL OR effective_to >= {_TODAY})",
     ),
     ("notifications", False, "SELECT 1 FROM notification_templates WHERE enabled"),
 )

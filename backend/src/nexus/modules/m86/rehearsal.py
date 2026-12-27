@@ -5,7 +5,7 @@ A check reads its module only when that is switched on and the caller holds its 
 
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
-from datetime import UTC, date, datetime
+from datetime import date
 from typing import Any
 
 from sqlalchemy import ColumnElement, and_, func, or_, select
@@ -13,6 +13,7 @@ from sqlalchemy.orm import InstrumentedAttribute
 
 from nexus.core.entitlements import module_enabled
 from nexus.core.permissions import Authorized
+from nexus.core.school_day import school_day
 from nexus.modules.m01.places import allowed_at
 from nexus.modules.m13.models import Enrolment
 from nexus.modules.m15.models import ClassGroup, SubjectOffering
@@ -251,7 +252,7 @@ async def rehearsal(auth: Authorized, run_id: str) -> RehearsalOut:
     )
     incoming = {group_id: number for group_id, number in coming if group_id is not None}
     groups = await db.scalars(select(ClassGroup).where(ClassGroup.id.in_(incoming)).order_by(ClassGroup.name))
-    state = Rehearsal(auth, run, {row.id: row for row in groups}, incoming, datetime.now(UTC).date())
+    state = Rehearsal(auth, run, {row.id: row for row in groups}, incoming, await school_day(db, run.institution_id))
     checks = []
     for key, module, right, check in CHECKS:
         found = Found()

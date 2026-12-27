@@ -17,7 +17,7 @@ from nexus.modules.m15.writes import conflict
 from nexus.modules.m17.service import active_staff
 from nexus.modules.m20.models import Assessment, GradingScheme, MarkEntry, Rubric
 from nexus.modules.m20.schemas import AssessmentIn, AssessmentOut, AssessmentStatusIn, GradingSchemeIn, GradingSchemeOut
-from nexus.modules.m20.service import ENTER, not_found, roster_of, stored, today
+from nexus.modules.m20.service import ENTER, not_found, roster_of, stored
 
 #: The "head right": grading schemes, and the steps to and from moderated and published.
 HEAD = "m15.structure.manage"
@@ -186,7 +186,7 @@ async def move(auth: Authorized, assessment_id: str, data: AssessmentStatusIn) -
                 )
             )
         )
-        if {who.learner_id for who in await roster_of(auth, row.subject_offering_id, today())} - given:
+        if {who.learner_id for who in await roster_of(auth, row.subject_offering_id)} - given:
             raise conflict("marks", "A learner has neither a mark nor an absence")
     row.status, row.updated_at = data.status, datetime.now(UTC)
     await db.flush()

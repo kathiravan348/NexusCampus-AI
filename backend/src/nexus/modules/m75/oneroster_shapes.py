@@ -1,10 +1,11 @@
 """OneRoster 1.2: where each kind of record comes from and how it looks (M75, D293)."""
 
-from datetime import UTC, date, datetime
+from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy import String, func, literal, or_, select, union_all
 
+from nexus.core.school_day import day_at
 from nexus.modules.m01.models import AcademicCalendar, Institution
 from nexus.modules.m02.models import Person, RoleProfile
 from nexus.modules.m13.models import Enrolment, Learner
@@ -24,10 +25,6 @@ def ref(kind: str, row_id: str) -> dict[str, str]:
 
 def base(row: Any) -> dict[str, Any]:
     return {"sourcedId": row.id, "status": "active", "dateLastModified": time_of(row.updated_at)}
-
-
-def today() -> date:
-    return datetime.now(UTC).date()
 
 
 ORGS = select(Institution.id, Institution.updated_at, Institution.name)
@@ -90,7 +87,7 @@ def class_out(row: Any) -> dict[str, Any]:
 
 def users_query(*kinds: str) -> Any:
     """People with a current role as staff or learner, once each. A person with both counts as a teacher."""
-    day = today()
+    day = day_at(RoleProfile.institution_id)
     current = select(
         RoleProfile.person_id,
         func.max(RoleProfile.kind).label("kind"),
@@ -136,7 +133,7 @@ def user_out(row: Any) -> dict[str, Any]:
 
 def enrolments_query() -> Any:
     """A learner of a class group is a student in each of its classes; each teacher of an offering is a teacher."""
-    day = today()
+    day = day_at(ClassGroup.institution_id)
     students = (
         select(
             (SubjectOffering.id + literal(".") + Enrolment.id).label("id"),

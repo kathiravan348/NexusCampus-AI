@@ -11,7 +11,7 @@ import {
   type FeePlan,
   type FeePlanInput,
 } from "@nexus/contracts";
-import { ApiFailure, ofTenant, type Viewer } from "../context";
+import { ApiFailure, ofTenant, type Viewer, tenantDate } from "../context";
 import { mockDb } from "../db";
 import { allowedAt } from "./m02Granting";
 import { invalid, own, upsert } from "./m15Writes";
@@ -42,7 +42,7 @@ export const isBilled = (planId: string, code: string, learnerId?: string) =>
 
 /** The staff profile the viewer acts with today; without one, fee money and setup stay closed. */
 export function activeStaffId(viewer: Viewer): string {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = tenantDate(viewer.tenantId);
   const profile = ofTenant(mockDb.roleProfiles, viewer.tenantId).find(
     (row) =>
       row.kind === "staff" &&

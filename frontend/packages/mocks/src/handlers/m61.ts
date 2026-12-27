@@ -11,7 +11,7 @@ import {
   UtcDateTimeSchema,
   pageSchema,
 } from "@nexus/contracts";
-import { ApiFailure, ofTenant } from "../context";
+import { ApiFailure, ofTenant, tenantDate } from "../context";
 import { mockDb } from "../db";
 import { healthPlaces, learnersWithin } from "./m61Places";
 import { found, get, list, ok, param, type RouteContext } from "./route";
@@ -190,7 +190,7 @@ export const m61Handlers = [
   get("/medication-orders", MEDICATION, (ctx) => {
     const { reach, learnerId } = learnersOf(ctx, ...MEDICATION.permission);
     const active = flag(ctx.url, "active");
-    const today = new Date().toISOString().slice(0, 10);
+    const today = tenantDate(ctx.viewer.tenantId);
     const rows = ofTenant(mockDb.medicationOrders, ctx.viewer.tenantId).filter(
       (row) =>
         reach.has(row.learnerId) &&

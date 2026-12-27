@@ -74,7 +74,7 @@
 | ID | Title | Status | Owner | Depends on | Ideas |
 |---|---|---|---|---|---|
 | NEX-883 | Test with a real reader and tracker (M80, M52), with the [steps](../../review/STAGE-9-DEVICE-TEST.md) and results table; starts when the Owner has the devices, any other task may go first (D339) — **SP** | draft | — | the Owner's devices | M80-001 |
-| NEX-885 | Access ends with the day at the school: role assignments, class reach and the other rules that count days in UTC, so in India a right that ended yesterday lasts until 05:30 — **SP** | draft | — | — | V-1 |
+| NEX-885 | Access ends with the day at the school: role assignments, class reach and the other rules that count days in UTC, so in India a right that ended yesterday lasts until 05:30 — **SP** | done | Claude | — | V-1 |
 
 ## Not in this stage
 - Clip sharing with approval, anonymous alerts and the coverage test (CAM-005 to CAM-007); campus displays and bells; AI summaries.

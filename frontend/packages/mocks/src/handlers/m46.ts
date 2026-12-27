@@ -20,6 +20,7 @@ import {
   ofTenant,
   readViewer,
   type Viewer,
+  tenantDate,
 } from "../context";
 import { mockDb } from "../db";
 import { DEMO_NOW } from "../fixtures/compliance";
@@ -137,7 +138,7 @@ async function writeM46(
     if (!entitled(viewer.tenantId, M.module)) throw new ApiFailure("module_disabled");
     if (!viewer.permissions.has(M.permission)) throw new ApiFailure("forbidden");
 
-    const today = new Date().toISOString().slice(0, 10);
+    const today = tenantDate(viewer.tenantId);
     const staff = ofTenant(mockDb.roleProfiles, viewer.tenantId).find(
       (row) => row.personId === viewer.personId && isActiveStaff(row, today),
     );

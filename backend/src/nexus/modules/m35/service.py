@@ -20,6 +20,7 @@ from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.fieldcrypto import FieldCipher, FieldUnreadable
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
+from nexus.core.school_day import day_at
 from nexus.core.vault import key_name
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m11.pipeline import readable_modules, settings_row
@@ -269,8 +270,8 @@ def parse(body: bytes) -> TutorSettingsIn:
 
 
 async def _active_staff(auth: Authorized) -> str:
-    """The caller's active staff profile today (UTC), else `403` (the mock's `activeStaffProfile`)."""
-    today = datetime.now(UTC).date()
+    """The caller's active staff profile today, else `403` (the mock's `activeStaffProfile`)."""
+    today = day_at(RoleProfile.institution_id)
     profile = await auth.ctx.db.scalar(
         select(RoleProfile.id)
         .where(

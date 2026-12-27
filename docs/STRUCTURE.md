@@ -228,3 +228,5 @@ NEX-868 — m92/watchers.py says who can be chosen to watch, m92/viewers.py keep
 NEX-869 — live view: m92/stream.py finds the stream on the recorder, m92/video.py talks to MediaMTX (settings in deploy/compose/video and deploy/helm/nexuscampus/files, the same file), m92/viewings.py has the routes and the log, m92/watching.py says whether a view stands and ends it, m92/tell.py sends short messages (migration 0206). Mock: handlers/m92-{viewings,picture}.ts. Services: modules/m92-live.ts. Campus: modules/m92/{WatchPage,LivePicture,Viewings}.tsx, app/MyCameras.tsx on the home page; the page is in no menu (`inMenu: false`).
 
 NEX-870 — from an incident to the recorder: m92/incidents.py reads the SOS of M52 and the refused passes of M60 and keeps the checks (migration 0207, also `visitor_passes.denied_at`). Mock: handlers/m92-incidents.ts. Services: modules/m92-incidents.ts. Campus: modules/m92/Incidents.tsx, app/RecorderLink.tsx in the bus inbox and on a refused pass.
+
+NEX-885 — core/school_day.py says which calendar day it is at a school, for queries, SQL text and role assignments. Mock: `tenantDate` in context.ts.

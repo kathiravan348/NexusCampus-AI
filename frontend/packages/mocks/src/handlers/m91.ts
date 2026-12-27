@@ -27,6 +27,7 @@ import {
   ofTenant,
   readViewer,
   type Viewer,
+  tenantDate,
 } from "../context";
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
@@ -185,7 +186,7 @@ function findMediaConsentIndex(
 
 /** Learners the viewer is a guardian of with parental responsibility in effect today (NEX-276, D93). */
 function responsibleLearnerIds(viewer: Viewer): Set<string> {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = tenantDate(viewer.tenantId);
   const personIds = new Set(
     ofTenant(mockDb.guardianRelationships, viewer.tenantId)
       .filter(

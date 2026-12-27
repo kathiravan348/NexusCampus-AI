@@ -15,6 +15,7 @@ from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.fieldcrypto import FieldCipher, FieldUnreadable
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
+from nexus.core.school_day import day_at
 from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m30.service import not_found, page_of
@@ -76,8 +77,8 @@ def parse[In: BaseModel](schema: type[In], body: bytes, model_path: str) -> In:
 
 
 async def _active_staff(auth: Authorized) -> str:
-    """The caller's active staff profile today (UTC), else `403` (the mock's `activeStaffProfile`)."""
-    today = datetime.now(UTC).date()
+    """The caller's active staff profile today, else `403` (the mock's `activeStaffProfile`)."""
+    today = day_at(RoleProfile.institution_id)
     profile = await auth.ctx.db.scalar(
         select(RoleProfile.id)
         .where(

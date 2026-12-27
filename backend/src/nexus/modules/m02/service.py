@@ -11,6 +11,7 @@ from nexus.core.audit import AuditInput, changes, record_audit
 from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.ids import new_id
 from nexus.core.permissions import Authorized, Resource
+from nexus.core.school_day import assignment_day
 from nexus.modules.m02.keycloak_admin import KeycloakAdmin
 from nexus.modules.m02.schemas import (
     PersonOut,
@@ -44,8 +45,8 @@ SESSION_BY_ID = (
 )
 #: For a query on `users`: the account holds, now or later, a role that staff hold (see `is_staff_role`).
 HOLDS_STAFF_ROLE = (
-    "EXISTS (SELECT 1 FROM role_assignments ra JOIN roles r ON r.id = ra.role_id WHERE ra.user_id = users.id "
-    "AND (ra.effective_to IS NULL OR ra.effective_to >= CURRENT_DATE) "
+    "EXISTS (SELECT 1 FROM role_assignments ra JOIN roles r ON r.id = ra.role_id WHERE ra.user_id = users.id "  # noqa: S608
+    f"AND (ra.effective_to IS NULL OR ra.effective_to >= {assignment_day('ra')}) "
     "AND r.allowed_scope_kinds <> ARRAY['own']::varchar[])"
 )
 #: For a query on `users`: no staff profile, now or later, on the date of its institution (D103).

@@ -10,7 +10,14 @@ import {
   type SeatAssignment,
 } from "@nexus/contracts";
 import { HttpResponse, http } from "msw";
-import { ApiFailure, entitled, failureResponse, ofTenant, readViewer } from "../context";
+import {
+  ApiFailure,
+  entitled,
+  failureResponse,
+  ofTenant,
+  readViewer,
+  tenantDate,
+} from "../context";
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
 import { allowedAt } from "./m02Granting";
@@ -88,7 +95,7 @@ export const m21Handlers = [
       const viewer = readViewer(request);
       const { tenantId } = viewer;
       if (!entitled(tenantId, "M21")) throw new ApiFailure("module_disabled");
-      const today = new Date().toISOString().slice(0, 10);
+      const today = tenantDate(tenantId);
       const activeStaff = ofTenant(mockDb.roleProfiles, tenantId).some(
         (row) =>
           row.kind === "staff" &&

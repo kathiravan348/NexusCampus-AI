@@ -1,5 +1,5 @@
 import type { RoleScope } from "@nexus/contracts";
-import { ApiFailure, ofTenant, type Viewer } from "../context";
+import { ApiFailure, ofTenant, type Viewer, tenantDate } from "../context";
 import { mockDb } from "../db";
 
 /**
@@ -95,12 +95,12 @@ export function assertMayGive(
   check(covers(viewer, [right, ...permissions], scope));
 }
 
-const stillCounts = (effectiveTo: string | null) =>
-  effectiveTo === null || effectiveTo >= new Date().toISOString().slice(0, 10);
+const stillCounts = (tenantId: string, effectiveTo: string | null) =>
+  effectiveTo === null || effectiveTo >= tenantDate(tenantId);
 
 export function assertManagesAccount(viewer: Viewer, right: string, userId: string): void {
   const used = ofTenant(mockDb.roleAssignments, viewer.tenantId).filter(
-    (a) => a.userId === userId && stillCounts(a.effectiveTo),
+    (a) => a.userId === userId && stillCounts(viewer.tenantId, a.effectiveTo),
   );
   check(used.every((a) => covers(viewer, [right], a.scope)));
 }
@@ -113,7 +113,7 @@ export function assertMayDefine(
 ): void {
   check(added.every((code) => viewer.permissions.has(code)));
   const used = ofTenant(mockDb.roleAssignments, viewer.tenantId).filter(
-    (a) => a.roleId === roleId && stillCounts(a.effectiveTo),
+    (a) => a.roleId === roleId && stillCounts(viewer.tenantId, a.effectiveTo),
   );
   check(used.every((a) => covers(viewer, [ROLE_MANAGE, ...added], a.scope)));
 }
