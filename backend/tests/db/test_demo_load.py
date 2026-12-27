@@ -12,8 +12,6 @@ from sqlalchemy import Connection, create_engine, text
 import nexus.modules
 from nexus.core.models import Base
 from nexus.core.vault import FakeVault
-from nexus.demo import attendance, books
-from nexus.demo.calendar import add_months
 from nexus.demo.load import create, remove
 from nexus.demo.matric import MATRIC
 from nexus.settings import Settings
@@ -21,14 +19,6 @@ from tests.db.conftest import DbUrls
 
 TODAY = date(2026, 12, 28)
 T = {"t": MATRIC.tenant_id}
-
-
-@pytest.fixture(autouse=True)
-def short_history(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Two months of roll calls instead of 24: the rows are of the same kind, and there are a tenth of them."""
-    monkeypatch.setattr(attendance, "MONTHS", 2)
-    # The accounts keep their two years, so closed ones are among them.
-    monkeypatch.setattr(books, "since", lambda years, today: add_months(today, -24))
 
 
 #: These fill while the product is used: devices, AI requests, own home pages, the copy of the public trust page, keys.
