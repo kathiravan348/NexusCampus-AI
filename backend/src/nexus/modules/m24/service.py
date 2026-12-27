@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from pydantic import BaseModel, ValidationError
-from sqlalchemy import Select, func, insert, or_, select, update
+from sqlalchemy import Select, case, func, insert, or_, select, update
 from sqlalchemy.exc import StatementError
 from sqlalchemy.sql.elements import ColumnElement
 
@@ -15,6 +15,7 @@ from nexus.core.ids import new_id
 from nexus.core.pagination import Page, PageQuery
 from nexus.core.permissions import Authorized
 from nexus.core.rbac_models import Role, RoleAssignment
+from nexus.core.school_day import day_at
 from nexus.core.vault import key_name
 from nexus.modules.m01.live import hidden_from
 from nexus.modules.m02.models import RoleProfile
@@ -185,14 +186,16 @@ async def visible_notices(auth: Authorized) -> list[Notice]:
 
 
 async def notice_page(auth: Authorized, page: PageQuery) -> Page[NoticeOut]:
-    rows = await visible_notices(auth)
+    """The newest first."""
+    rows = sorted(await visible_notices(auth), key=lambda row: row.publish_at, reverse=True)
     window = rows[page.offset : page.offset + page.page_size]
     return Page.of([stored(NoticeOut, row) for row in window], len(rows), page)
 
 
 async def booking_page(auth: Authorized, page: PageQuery, cipher: FieldCipher) -> Page[MeetingBookingOut]:
     db = auth.ctx.db
-    query = select(MeetingBooking)
+    """Meetings to come, the next one first, then those that were, the last one first."""
+    query = select(MeetingBooking).join(MeetingSlot, MeetingSlot.id == MeetingBooking.slot_id)
     person = auth.ctx.person_id
     own_guardian = False
     if not auth.grants.has(MEETINGS_MANAGE):
@@ -207,11 +210,17 @@ async def booking_page(auth: Authorized, page: PageQuery, cipher: FieldCipher) -
             conditions.append(MeetingBooking.guardian_person_id == person)
         query = query.where(or_(*conditions))
     total = await db.scalar(select(func.count()).select_from(query.subquery()))
-    rows = (
-        await db.scalars(
-            query.order_by(MeetingBooking.list_order, MeetingBooking.id).limit(page.page_size).offset(page.offset)
-        )
-    ).all()
+    staff_place = select(RoleProfile.institution_id).where(RoleProfile.id == MeetingSlot.staff_profile_id)
+    ahead = MeetingSlot.date >= day_at(staff_place.correlate(MeetingSlot).scalar_subquery())
+    query = query.order_by(
+        ahead.desc(),
+        case((ahead, MeetingSlot.date)).asc(),
+        case((ahead, MeetingSlot.start)).asc(),
+        MeetingSlot.date.desc(),
+        MeetingSlot.start.desc(),
+        MeetingBooking.id,
+    )
+    rows = (await db.scalars(query.limit(page.page_size).offset(page.offset))).all()
     manager = auth.grants.has(MEETINGS_MANAGE)
     items = []
     for row in rows:

@@ -1,11 +1,14 @@
 import {
   AiMarkingSuggestionSchema,
+  AssignmentCourseSchema,
   AssignmentSchema,
+  AssignmentStatusSchema,
   AssignmentSubmissionSchema,
   OriginalitySignalSchema,
   PeerReviewSchema,
   SubmissionFeedbackSchema,
   pageSchema,
+  type Assignment,
   type AssignmentSubmission,
 } from "@nexus/contracts";
 import { http } from "msw";
@@ -22,15 +25,28 @@ import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
 import { API_BASE, found, get, list, ok, param } from "./route";
 import { learningSpaceAccess } from "./learningSpaces";
+import { oneOf } from "./m18Filters";
 
 const M = { module: "M32", permission: "m32.assignment.read" } as const;
 const MARK = "m32.submission.mark";
+const MANAGE = "m32.assignment.manage";
+
+/** Work still open first, what is due next on top; then the rest, the latest first. */
+function inOrder(rows: readonly Assignment[]) {
+  const now = Date.now();
+  const due = (row: Assignment) => Date.parse(row.dueAt);
+  const ahead = (row: Assignment) => row.status === "published" && due(row) >= now;
+  return [...rows].sort((a, b) => {
+    if (ahead(a) !== ahead(b)) return ahead(a) ? -1 : 1;
+    return (ahead(a) ? due(a) - due(b) : due(b) - due(a)) || a.id.localeCompare(b.id);
+  });
+}
 
 function assignmentAccess(viewer: Viewer) {
   const { tenantId } = viewer;
-  const { managedIds, spaces, spaceById, readClassRows, learnerIds } = learningSpaceAccess(
+  const { managedIds, spaces, spaceById, readClassRows, learnerIds, teaches } = learningSpaceAccess(
     viewer,
-    "m32.assignment.manage",
+    MANAGE,
   );
   const spaceIds = new Set(spaces.map((space) => space.id));
   const assignments = ofTenant(mockDb.assignments, tenantId).filter(
@@ -59,6 +75,7 @@ function assignmentAccess(viewer: Viewer) {
     assignments,
     assignmentById,
     spaceById,
+    teaches,
     learnerIds,
     isAuthor,
     canReadClass,
@@ -177,13 +194,25 @@ export const m32Handlers = [
     saveSubmission(request, params["id"]),
   ),
   get("/assignments", M, (ctx) => {
-    const { assignments, spaceById } = assignmentAccess(ctx.viewer);
+    const { assignments, spaceById, teaches } = assignmentAccess(ctx.viewer);
     const courseSpaceId = param(ctx.url, "courseSpaceId");
     if (courseSpaceId !== null) spaceById(courseSpaceId);
+    const status = oneOf(ctx.url, "status", AssignmentStatusSchema.options);
+    const mine = param(ctx.url, "mine") === "true";
     const rows = assignments.filter(
-      (row) => courseSpaceId === null || row.courseSpaceId === courseSpaceId,
+      (row) =>
+        (courseSpaceId === null || row.courseSpaceId === courseSpaceId) &&
+        (status === null || row.status === status) &&
+        (!mine || teaches(spaceById(row.courseSpaceId))),
     );
-    return list(ctx, rows, pageSchema(AssignmentSchema));
+    return list(ctx, inOrder(rows), pageSchema(AssignmentSchema));
+  }),
+  get("/assignment-courses", M, (ctx) => {
+    const { spaces, teaches } = learningSpaceAccess(ctx.viewer, MANAGE);
+    const courses = spaces
+      .map((row) => ({ id: row.id, title: row.title, taught: teaches(row) }))
+      .sort((a, b) => a.title.localeCompare(b.title) || a.id.localeCompare(b.id));
+    return list(ctx, courses, pageSchema(AssignmentCourseSchema));
   }),
   get("/assignments/:id", M, (ctx) =>
     ok(AssignmentSchema, assignmentAccess(ctx.viewer).assignmentById(ctx.params["id"])),

@@ -189,7 +189,7 @@ def test_room_letters() -> None:
 
 def test_reads_and_family_scope(client: TestClient, kc: FakeKeycloak, exams: Engine) -> None:
     sign_in(client, kc, **TEACHER)
-    assert mine(client.get(API + "exams")) == ["m21-ex", "m21-closed"]
+    assert mine(client.get(API + "exams")) == ["m21-closed", "m21-ex"]  # the newest first
     assert mine(client.get(API + "exams/m21-ex/papers")) == ["m21-p1", "m21-p3", "m21-p4"]
     assert client.get(API + "exams/nope/papers").status_code == 404
     assert client.get(API + "exam-papers/nope/seats").status_code == 404
@@ -201,7 +201,9 @@ def test_reads_and_family_scope(client: TestClient, kc: FakeKeycloak, exams: Eng
     assert mine(client.get(API + "hall-tickets")) == ["m21-t1"]
     assert client.get(API + "hall-tickets", params={"learnerId": "m21-b"}).status_code == 404
     assert mine(client.get(API + "revaluation-requests")) == ["m21-rv1"]
-    assert client.get(API + "exams").status_code == 403
+    # A family reads the exams its own learners have a ticket for, never the papers or the seats.
+    assert mine(client.get(API + "exams")) == ["m21-ex"]
+    assert client.get(API + "exams/m21-ex/papers").status_code == 403
     with exams.connect() as conn:
         reads = conn.scalar(
             text("SELECT count(*) FROM audit_events WHERE action = 'm21.revaluationRequest.sensitiveRead'")

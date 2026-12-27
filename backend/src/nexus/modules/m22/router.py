@@ -68,8 +68,9 @@ async def report_cards(
     cipher: Cipher,
     learner_id: LearnerId = None,
     class_group_id: Annotated[str | None, Query(alias="classGroupId")] = None,
+    card_id: Annotated[str | None, Query(alias="cardId")] = None,
 ) -> Page[ReportCardOut]:
-    return await card_page(auth, page, _param(learner_id), _param(class_group_id), cipher)
+    return await card_page(auth, page, _param(learner_id), _param(class_group_id), cipher, _param(card_id))
 
 
 @router.post(

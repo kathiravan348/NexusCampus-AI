@@ -7,9 +7,10 @@ from fastapi import APIRouter, Depends, Query, Request
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
-from nexus.modules.m32 import service
+from nexus.modules.m32 import lists, service
 from nexus.modules.m32.schemas import (
     AiMarkingSuggestionOut,
+    AssignmentCourseOut,
     AssignmentOut,
     AssignmentSubmissionOut,
     OriginalitySignalOut,
@@ -17,8 +18,10 @@ from nexus.modules.m32.schemas import (
     SubmissionFeedbackOut,
     SubmissionIn,
 )
+from nexus.modules.m56.service import filter_value
 from nexus.modules.m83.keys import cipher_of
 
+STATUSES = ("draft", "published", "closed", "archived")
 router = APIRouter(prefix="/api/v1", tags=["m32 assignments"])
 Reader = Annotated[Authorized, Depends(require(service.READ, "M32"), scope="function")]
 StaffReader = Annotated[Authorized, Depends(require(service.READ, "M32", people_only=True), scope="function")]
@@ -34,9 +37,18 @@ SUBMISSION_BODY = {
 
 @router.get("/assignments")
 async def assignments(
-    auth: Reader, page: Paging, course_space_id: Annotated[str | None, Query(alias="courseSpaceId")] = None
+    auth: Reader,
+    page: Paging,
+    course_space_id: Annotated[str | None, Query(alias="courseSpaceId")] = None,
+    status: str | None = None,
+    mine: bool = False,
 ) -> Page[AssignmentOut]:
-    return await service.assignments(auth, page, course_space_id)
+    return await lists.assignment_page(auth, page, course_space_id, filter_value(status, "status", STATUSES), mine)
+
+
+@router.get("/assignment-courses")
+async def assignment_courses(auth: Reader, page: Paging) -> Page[AssignmentCourseOut]:
+    return await lists.course_page(auth, page)
 
 
 @router.get("/assignments/{assignment_id}")

@@ -13,6 +13,7 @@ import { useState } from "react";
 import { useSearchParams } from "react-router";
 import { ClassField, useClassChoices } from "../../app/ClassField";
 import { LastSynced } from "../../app/LastSynced";
+import { Pager, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { Forbidden } from "../../pages/Forbidden";
 import { AssistPanel } from "../m11/AssistPanel";
@@ -46,10 +47,23 @@ export function ReportCardsPage() {
   const choices = useClassChoices(groupId);
   // Without a class the server looks for the cards of the chosen learner, who may stand far down the list.
   const wholeSchool = staff && groupId === "";
-  const cards = useReportCards(wholeSchool ? learnerId || null : null, (staff && groupId) || null);
+  const paging = usePageState();
+  const cards = useReportCards({
+    ...(wholeSchool ? { page: paging.page, pageSize: paging.pageSize } : {}),
+    ...(wholeSchool && learnerId ? { learnerId } : {}),
+    ...(staff && groupId ? { classGroupId: groupId } : {}),
+  });
+  const listed = cards.data?.items.find((card) => card.id === cardId);
+  // A link can name a card that is not on the page that is shown.
+  const linked = useReportCards(
+    cardId === null ? {} : { cardId },
+    cardId !== null && cards.data !== undefined && !cards.isPlaceholderData && !listed,
+  );
+  const opened = listed ?? (cardId === null ? undefined : linked.data?.items[0]);
   const family = useFirstLearners(undefined, me.data !== undefined && !staff);
   const { names } = useNamesOfLearners([
     ...(cards.data?.items ?? []).map((card) => card.learnerId),
+    ...(opened ? [opened.learnerId] : []),
     ...(staff ? [] : family.rows.map((row) => row.id)),
   ]);
   const forbidden = (error: unknown) => error instanceof ApiRequestError && error.status === 403;
@@ -68,8 +82,8 @@ export function ReportCardsPage() {
       ...items.map((card) => card.learnerId),
     ]),
   ];
-  // A deep link can only select a card returned by the viewer-scoped report query.
-  const selected = items.find((card) => card.id === cardId);
+  // A deep link can only select a card that the server returned for this viewer.
+  const selected = opened && (staff || opened.status === "published") ? opened : undefined;
   const showAssist = canAsk && ai.data?.enabled;
   const shown = items.filter((card) => !learnerId || card.learnerId === learnerId);
   return (
@@ -105,6 +119,7 @@ export function ReportCardsPage() {
                 onChange={(id) => {
                   setGroupId(id);
                   setLearnerId("");
+                  paging.setPage(1);
                 }}
               />
             </div>
@@ -115,7 +130,10 @@ export function ReportCardsPage() {
               noneLabel={t("m22.filter.allLearners")}
               className="min-h-11"
               value={learnerId}
-              onChange={(id) => setLearnerId(id)}
+              onChange={(id) => {
+                setLearnerId(id);
+                paging.setPage(1);
+              }}
             />
           )}
           {!wholeSchool && (staff || learners.length > 1) && (
@@ -169,6 +187,8 @@ export function ReportCardsPage() {
               canPublish={canPublish}
               canPrint={canPrint}
             />
+          ) : linked.isFetching ? (
+            <p role="status">{t("common.loading")}</p>
           ) : (
             <EmptyState title={t("m22.view.unavailable")} />
           )}
@@ -185,6 +205,7 @@ export function ReportCardsPage() {
           ) : (
             <ReportCardList cards={shown} names={names} onOpen={changeCard} />
           )}
+          {wholeSchool && <Pager state={paging} data={cards.data} loading={cards.isFetching} />}
         </div>
       )}
       {making && groups.data && (

@@ -9,6 +9,9 @@ import {
   useRevokeHallTicket,
 } from "@nexus/services";
 import { Badge, Button, Card } from "@nexus/ui-core";
+import { useState } from "react";
+import { Pager, usePageState } from "../../app/Pager";
+import { LearnerField } from "../../app/PersonField";
 import { useOnline } from "../../app/RouteGuard";
 import { FormAlert } from "../m15/structureForm";
 import { readState, useExamFormats } from "./ScheduleTab";
@@ -31,7 +34,13 @@ export function TicketsTab({
   const t = useText();
   const online = useOnline();
   const revoke = useRevokeHallTicket();
-  const tickets = useHallTickets();
+  const paging = usePageState();
+  const [learnerId, setLearnerId] = useState("");
+  const tickets = useHallTickets({
+    page: paging.page,
+    pageSize: paging.pageSize,
+    ...(learnerId ? { learnerId } : {}),
+  });
   const requests = useRevaluationRequests();
   const { names: learnerNames } = useNamesOfLearners(
     [tickets, requests].flatMap((q) => (q.data?.items ?? []).map((row) => row.learnerId)),
@@ -46,6 +55,18 @@ export function TicketsTab({
   return (
     <div className="min-w-0 space-y-4 break-words">
       <Card title={t("m21.tickets.heading")}>
+        {staff && (
+          <LearnerField
+            label={t("m22.filter.learner")}
+            noneLabel={t("m22.filter.allLearners")}
+            containerClassName="mb-3 w-full sm:max-w-xs"
+            value={learnerId}
+            onChange={(id) => {
+              paging.setPage(1);
+              setLearnerId(id);
+            }}
+          />
+        )}
         {revoke.isError && <FormAlert messageKey="m15.write.saveFailed" />}
         {ticketState || !tickets.data?.items.length ? (
           <p role="status">{t(ticketState ?? "m21.tickets.empty")}</p>
@@ -85,6 +106,7 @@ export function TicketsTab({
             ))}
           </ul>
         )}
+        <Pager state={paging} data={tickets.data} loading={tickets.isFetching} />
       </Card>
       <Card title={t("m21.revaluation.heading")}>
         {requestState || !requests.data?.items.length ? (

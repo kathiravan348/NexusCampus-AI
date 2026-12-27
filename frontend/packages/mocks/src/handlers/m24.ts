@@ -6,6 +6,7 @@ import {
   ThreadMessageInputSchema,
   ThreadMessageSchema,
   pageSchema,
+  type MeetingBooking,
 } from "@nexus/contracts";
 import { HttpResponse, http } from "msw";
 import {
@@ -15,6 +16,7 @@ import {
   familyOf,
   ofTenant,
   readViewer,
+  tenantDate,
   type Viewer,
 } from "../context";
 import { mockDb } from "../db";
@@ -95,6 +97,20 @@ export function viewerNotices(viewer: Viewer, now: Date) {
       case "people":
         return audience.ids.includes(personId);
     }
+  });
+}
+
+/** Meetings to come, the next one first, then those that were, the last one first. */
+function inOrder(bookings: readonly MeetingBooking[], today: string) {
+  const slots = new Map(mockDb.meetingSlots.map((row) => [row.id, row]));
+  const when = (row: MeetingBooking) => {
+    const slot = slots.get(row.slotId);
+    return slot ? `${slot.date} ${slot.start}` : "";
+  };
+  return [...bookings].sort((a, b) => {
+    const [x, y] = [when(a), when(b)];
+    if (x >= today !== y >= today) return x >= today ? -1 : 1;
+    return (x >= today ? x.localeCompare(y) : y.localeCompare(x)) || a.id.localeCompare(b.id);
   });
 }
 
@@ -180,14 +196,17 @@ export const m24Handlers = [
         ),
       );
     }
+    const slotIds = param(ctx.url, "slotIds")?.split(",");
     const slots = ofTenant(mockDb.meetingSlots, tenantId).filter(
-      (row) => staffProfileId === null || row.staffProfileId === staffProfileId,
+      (row) =>
+        (staffProfileId === null || row.staffProfileId === staffProfileId) &&
+        (slotIds === undefined || slotIds.includes(row.id)),
     );
     return list(ctx, slots, pageSchema(MeetingSlotSchema));
   }),
   get("/meeting-bookings", { ...M, permission: MEETINGS_READ }, (ctx) => {
     const { tenantId, personId, permissions } = ctx.viewer;
-    const bookings = ofTenant(mockDb.meetingBookings, tenantId);
+    const bookings = inOrder(ofTenant(mockDb.meetingBookings, tenantId), tenantDate(tenantId));
     if (permissions.has(MEETINGS_MANAGE)) {
       return list(ctx, bookings, pageSchema(MeetingBookingSchema));
     }

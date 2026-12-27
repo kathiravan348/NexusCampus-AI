@@ -26,7 +26,7 @@ it("shows family tickets and request status without private text or staff lookup
   });
   const staffLookup = vi.fn(() => HttpResponse.error());
   server.use(
-    ...["exams", "exams/:id/papers", "subjects", "subject-offerings"].map((url) =>
+    ...["exams/:id/papers", "subjects", "subject-offerings"].map((url) =>
       http.get(`*/api/v1/${url}`, staffLookup),
     ),
   );
@@ -34,6 +34,8 @@ it("shows family tickets and request status without private text or staff lookup
 
   expect(await screen.findByText(`Ticket number: ${ticket.ticketNumber}`)).toBeVisible();
   expect(await screen.findByText("Revoked")).toBeVisible();
+  const exam = mockDb.exams.find((row) => row.id === ticket.examId)!;
+  expect((await screen.findAllByRole("heading", { name: exam.name }))[0]).toBeVisible();
   const revised = await screen.findAllByText(`Revised marks: ${request.newMarks}`);
   const row = within(revised[0]!.closest("li")!);
   expect(row.getByText("Marks changed")).toBeVisible();

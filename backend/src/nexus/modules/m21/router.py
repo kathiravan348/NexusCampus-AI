@@ -30,7 +30,7 @@ from nexus.modules.m21.schemas import (
     exam_problems,
     paper_problems,
 )
-from nexus.modules.m21.service import MANAGE, READ, found, generate_seat_plan, revaluation_page, ticket_page
+from nexus.modules.m21.service import MANAGE, READ, exam_page, found, generate_seat_plan, revaluation_page, ticket_page
 from nexus.modules.m83.keys import cipher_of
 
 router = APIRouter(prefix="/api/v1", tags=["m21 exams"])
@@ -42,8 +42,8 @@ Cipher = Annotated[FieldCipher, Depends(cipher_of)]
 
 
 @router.get("/exams")
-async def exams(auth: Reader, page: Paging) -> Page[ExamOut]:
-    return await read_page(auth.ctx.db, select(Exam).order_by(Exam.list_order, Exam.id), ExamOut, page)
+async def exams(auth: Member, page: Paging) -> Page[ExamOut]:
+    return await exam_page(auth, page)
 
 
 @router.get("/exams/{exam_id}/papers")

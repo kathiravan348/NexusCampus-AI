@@ -26,6 +26,8 @@ describe("MeetingsTab", () => {
       status: "attended",
       note: "Confidential staff note",
     });
+    // Both are still to come, so the earlier one stands first.
+    for (const slot of mockDb.meetingSlots) slot.date = "2099-05-04";
 
     renderApp("/messages", { as: persona(TENANT.riverside, "admin"), modules: MODULES });
     await openMeetingsTab();

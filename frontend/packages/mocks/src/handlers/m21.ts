@@ -133,9 +133,23 @@ export const m21Handlers = [
       throw error;
     }
   }),
-  get("/exams", staff, (ctx) =>
-    list(ctx, ofTenant(mockDb.exams, ctx.viewer.tenantId), pageSchema(ExamSchema)),
-  ),
+  get("/exams", M, (ctx) => {
+    const { viewer } = ctx;
+    const exams = ofTenant(mockDb.exams, viewer.tenantId);
+    // A family reads the exams its own learners have a hall ticket for, not their papers.
+    const family = viewer.permissions.has(READ) ? null : familyLearnerIds(viewer);
+    const own = new Set(
+      ofTenant(mockDb.hallTickets, viewer.tenantId)
+        .filter((row) => family?.has(row.learnerId))
+        .map((row) => row.examId),
+    );
+    const rows = exams.filter((row) => family === null || own.has(row.id));
+    return list(
+      ctx,
+      rows.reverse().sort((a, b) => b.startsOn.localeCompare(a.startsOn)),
+      pageSchema(ExamSchema),
+    );
+  }),
   get("/exams/:id/papers", staff, (ctx) => {
     const { tenantId } = ctx.viewer;
     const exam = found(ofTenant(mockDb.exams, tenantId).find((row) => row.id === ctx.params["id"]));
@@ -161,6 +175,7 @@ export const m21Handlers = [
     const tickets = ofTenant(mockDb.hallTickets, viewer.tenantId).filter(
       (row) => reach.has(row.learnerId) && (learnerId === null || row.learnerId === learnerId),
     );
+    tickets.sort((a, b) => Date.parse(b.issuedAt) - Date.parse(a.issuedAt));
     return list(ctx, tickets, pageSchema(HallTicketSchema));
   }),
   get("/revaluation-requests", M, (ctx) => {
@@ -170,6 +185,7 @@ export const m21Handlers = [
     const requests = ofTenant(mockDb.revaluationRequests, viewer.tenantId).filter((row) =>
       reach.has(row.learnerId),
     );
+    requests.reverse().sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
     return list(ctx, requests, pageSchema(RevaluationRequestSchema));
   }),
 ];

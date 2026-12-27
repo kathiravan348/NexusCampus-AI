@@ -152,6 +152,11 @@
   {
     "module": "M32",
     "method": "GET",
+    "path": "/assignment-courses"
+  },
+  {
+    "module": "M32",
+    "method": "GET",
     "path": "/assignments"
   },
   {

@@ -13,6 +13,7 @@ import { useMutation, useQueries, useQueryClient } from "@tanstack/react-query";
 import type { ApiClient } from "../client";
 import { queryKeys } from "../keys";
 import { idempotencyHeaders } from "../mutation";
+import type { PageAsked } from "../pages";
 import { useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
@@ -39,7 +40,7 @@ function loadPapers(client: ApiClient, examId: string, signal: AbortSignal) {
 // Re-evaluation requests reference papers directly. Share the schedule cache when
 // resolving them for staff and subscribe only once per exam.
 export function useExamTicketNames(staff: boolean, hasRequests: boolean) {
-  const exams = useExams(staff);
+  const exams = useExams();
   const resolvePapers = staff && hasRequests;
   const subjects = useScopedQuery(
     queryKeys.m15.subjects,
@@ -51,7 +52,7 @@ export function useExamTicketNames(staff: boolean, hasRequests: boolean) {
     (c, signal) => c.get("/subject-offerings", OfferingPage, all, { signal }),
     resolvePapers,
   );
-  const examRows = staff && !exams.isError ? (exams.data?.items ?? []) : [];
+  const examRows = !exams.isError ? (exams.data?.items ?? []) : [];
   const examIds = resolvePapers ? examRows.map((exam) => exam.id) : [];
 
   const { client, scope } = useServices();
@@ -102,10 +103,18 @@ export function useExamSeats(paperId: string | null) {
   );
 }
 
-export function useHallTickets(learnerId: string | null = null) {
+export interface HallTicketFilter extends PageAsked {
+  readonly learnerId?: string;
+}
+
+/** Hall tickets, the newest first, a page at a time. */
+export function useHallTickets(filter: HallTicketFilter) {
   return useScopedQuery(
-    (s) => queryKeys.m21.hallTickets(s, learnerId),
-    (c, signal) => c.get("/hall-tickets", HallTicketPage, { ...all, learnerId }, { signal }),
+    (s) => queryKeys.m21.hallTickets(s, filter),
+    (c, signal) => c.get("/hall-tickets", HallTicketPage, { ...filter }, { signal }),
+    true,
+    undefined,
+    { keepPrevious: true },
   );
 }
 

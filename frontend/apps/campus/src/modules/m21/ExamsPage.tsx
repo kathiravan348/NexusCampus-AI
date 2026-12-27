@@ -13,7 +13,8 @@ export function ExamsPage() {
   const t = useText();
   const { locale } = useRuntime();
   const me = useMe();
-  const tickets = useHallTickets();
+  // The same first page as the tickets tab, so it is asked for once.
+  const tickets = useHallTickets({ page: 1, pageSize: 25 });
   const state = readState(tickets) ?? readState(me);
   if (state === "common.shell.forbiddenTitle") return <Forbidden />;
   if (state) return <p role="status">{t(state)}</p>;

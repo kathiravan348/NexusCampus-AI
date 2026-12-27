@@ -109,6 +109,21 @@ describe("CoursesPage (M30)", () => {
     expect(screen.queryByText("Hidden")).not.toBeInTheDocument();
   });
 
+  it("finds one of many courses by its title", async () => {
+    const seed = mockDb.courseSpaces.find((row) => row.tenantId === TENANT.riverside)!;
+    for (let n = 1; n <= 30; n += 1) {
+      mockDb.courseSpaces.push({ ...seed, id: `space-${n}`, title: `Course number ${n}.` });
+    }
+    openCourses(persona(TENANT.riverside, "admin"));
+    const list = await screen.findByRole("list", { name: "Course spaces" });
+    expect(list.children).toHaveLength(25);
+    fireEvent.change(screen.getByLabelText("Search"), { target: { value: "number 27." } });
+    expect(list.children).toHaveLength(1);
+    expect(screen.getByText("Course number 27.")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Search"), { target: { value: "nothing like it" } });
+    expect(screen.getByText("No course matches your search")).toBeInTheDocument();
+  });
+
   it("hides the Courses nav entry and blocks access for a Riverside guardian", async () => {
     openCourses(persona(TENANT.riverside, "guardian"));
 

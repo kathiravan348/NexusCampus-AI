@@ -21,9 +21,9 @@ describe("M24 hooks", () => {
       () => ({
         threads: useMessageThreads(),
         messages: useThreadMessages(threadId),
-        notices: useNotices(),
-        slots: useMeetingSlots(),
-        bookings: useMeetingBookings(),
+        notices: useNotices({ page: 1, pageSize: 25 }),
+        slots: useMeetingSlots(mockDb.meetingSlots.map((row) => row.id)),
+        bookings: useMeetingBookings({ page: 1, pageSize: 25 }),
       }),
       { wrapper: wrapper({ db: freshDb() }) },
     );
