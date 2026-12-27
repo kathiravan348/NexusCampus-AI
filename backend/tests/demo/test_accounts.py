@@ -119,10 +119,13 @@ def test_users_are_unique_and_only_one_owner_exists(made: tuple[list[accounts.Ac
 
 
 def test_the_schools_own_roles_hold_known_rights_and_no_sensitive_ones() -> None:
-    for _, codes in roles.OWN_ROLES.values():
+    # Health is for the nurse alone, and talks and protection of learners for the counsellor alone (NEX-911).
+    private = {"nurse": "m61", "counsellor": "m62"}
+    for role, (_, codes) in roles.OWN_ROLES.items():
         assert set(codes) <= CODES
         assert list(codes) == sorted(set(codes))
-        assert not any(code.endswith("read_restricted") or code[:3] in ("m61", "m62", "m83") for code in codes)
+        assert not any(code.endswith("read_restricted") or code[:3] == "m83" for code in codes)
+        assert {code[:3] for code in codes} & {"m61", "m62"} <= {private.get(role)}
 
 
 def test_the_realm_is_a_copy_with_the_demos_addresses() -> None:

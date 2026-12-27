@@ -58,7 +58,7 @@ def test_a_post_that_changed_hands_is_never_held_twice(community: Community) -> 
 def test_records_of_those_who_left_are_closed(community: Community) -> None:
     rows = dict(tables(MATRIC, YEARS, community, TODAY))
     states = Counter(row["status"] for row in rows["staff_employments"])
-    assert states == {"active": 104, "left": 12, "on_notice": 1}
+    assert states == {"active": 109, "left": 12, "on_notice": 1}
     assert {row["code"] for row in rows["positions"] if row["status"] == "open"} == {"OFFICE", "PGT"}
     closed = {row["id"] for row in rows["role_profiles"] if row["kind"] == "staff" and row["status"] == "inactive"}
     assert closed == {one.id for one in community.former}

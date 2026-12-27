@@ -34,7 +34,7 @@ def test_the_school_has_the_promised_size(community: Community) -> None:
     assert len(here) == MATRIC.learners == 1600
     assert abs(len(homes) - 1400) <= 28
     assert abs(guardians - 2800) <= 56
-    assert (len(community.staff), sum(s.job.teaching for s in community.staff)) == (105, 75)
+    assert (len(community.staff), sum(s.job.teaching for s in community.staff)) == (110, 75)
     assert sum(len(level.sections) for level in MATRIC.levels) == 44
 
 

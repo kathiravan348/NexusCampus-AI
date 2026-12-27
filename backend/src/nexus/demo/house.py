@@ -1,5 +1,6 @@
 """Things and money of one institution, worked out in the order in which each needs the other (NEX-919)."""
 
+from collections.abc import Mapping
 from datetime import date
 
 from sqlalchemy import Connection, text
@@ -28,6 +29,7 @@ class House:
         fees: Fees,
         payroll: Payroll,
         today: date,
+        takings: Mapping[date, Mapping[str, int]] | None = None,
     ) -> None:
         plan, duty = school.house, Duty(years, community, today)
         self.purchasing = Purchasing(school, plan, duty, since(years, today))
@@ -44,6 +46,7 @@ class House:
             payroll=payroll,
             bought=self.purchasing.bills,
             things=self.things,
+            takings=takings or {},
         )
 
     def tables(self) -> Tables:

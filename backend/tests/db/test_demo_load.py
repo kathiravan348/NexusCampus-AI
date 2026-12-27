@@ -71,6 +71,12 @@ def test_matric_is_written_replaced_and_removed(test_db: DbUrls) -> None:
                 ("revaluation_requests", "reason"),
                 ("meeting_bookings", "note"),
                 ("staff_observations", "comments"),
+                ("clinic_visits", "complaint"),
+                ("allergies", "allergen"),
+                ("behaviour_incidents", "narrative"),
+                ("counselling_sessions", "notes"),
+                ("safeguarding_chronology_entries", "text"),
+                ("crisis_log_entries", "text"),
             ):
                 plain = f"SELECT count(*) FILTER (WHERE {column} NOT LIKE 'v1:%') FROM {table} WHERE tenant_id = :t"  # noqa: S608
                 assert counts[table] and conn.scalar(text(plain), T) == 0
@@ -84,6 +90,10 @@ def test_matric_is_written_replaced_and_removed(test_db: DbUrls) -> None:
                 "staff_clock_events",
                 "offers",
                 "staff_certifications",
+                "loans",
+                "wallet_entries",
+                "visitor_passes",
+                "trip_consents",
             ):
                 assert counts[table], table
             closed = "SELECT count(*) FROM financial_years WHERE tenant_id = :t AND status = 'closed'"
