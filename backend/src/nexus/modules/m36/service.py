@@ -1,8 +1,9 @@
 """M36 reads, scheduling and summary publishing as `m36.ts` (NEX-287). The provider is always `demo`: no provider,
 meeting link or model is called here; starting sessions, joins, recording jobs and summary generation come later.
 
-Visibility is the mock's `liveAccess` over M30 course membership (`m30.service.access` with `m36.live.host` as the
-manage permission): hosts see every space's sessions, others the published spaces they teach or are enrolled in;
+Visibility is the mock's `liveAccess` over M30 course membership (`m30.access` with `m36.live.host` as the manage
+permission): hosts see the sessions of spaces at the places of their right and those they lead; others the published
+spaces they teach or are enrolled in;
 institution-wide sessions (`courseSpaceId: null`) only for host administrators (`m36.live.host` and
 `m30.course.manage`). Session staff (that administrator, a teacher of the space or a listed host) read every join,
 recording and draft summary; everyone else reads their own joins, ready learner-visible recordings and the published
@@ -26,8 +27,9 @@ from nexus.core.vault import key_name
 from nexus.modules.m01.models import Institution
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m11.pipeline import readable_modules, settings_row
+from nexus.modules.m30.access import Access, access
 from nexus.modules.m30.models import CourseSpace
-from nexus.modules.m30.service import Access, access, not_found, page_of, space_by_id
+from nexus.modules.m30.service import not_found, page_of, space_by_id
 from nexus.modules.m34.service import require_key
 from nexus.modules.m36.models import LiveJoin, LiveRecording, LiveSession, LiveSummary
 from nexus.modules.m36.schemas import (
@@ -81,33 +83,43 @@ class LiveAccess:
     """The mock's `liveAccess` for one caller."""
 
     view: Access
+    #: The places where the caller manages courses.
+    courses: Access
+    #: Manages courses and live classes of a whole institution.
     admin: bool
     own_profile_ids: list[str]
 
     def sessions(self) -> ColumnElement[bool]:
         spaces = select(CourseSpace.id).where(self.view.visible())
         wide = LiveSession.course_space_id.is_(None) if self.admin else false()
-        return or_(wide, LiveSession.course_space_id.in_(spaces))
+        # A listed host sees the class they lead, also of a course they do not teach.
+        hosts = LiveSession.host_staff_profile_ids.overlap(self.view.staff_ids) if self.view.staff_ids else false()
+        of_course = and_(LiveSession.course_space_id.is_not(None), hosts)
+        return or_(wide, of_course, LiveSession.course_space_id.in_(spaces))
 
     def is_staff(self, session: LiveSession, space: CourseSpace | None, profile_id: str) -> bool:
         return (
-            self.admin
-            or (space is not None and profile_id in space.staff_profile_ids)
-            or profile_id in session.host_staff_profile_ids
-        )
+            space is not None and profile_id in space.staff_profile_ids
+        ) or profile_id in session.host_staff_profile_ids
+
+    async def leads(self, auth: Authorized, space: CourseSpace | None) -> bool:
+        """Manages both the courses and the live classes at the place of this session."""
+        return await self.view.manages(auth, space) and await self.courses.manages(auth, space)
 
 
 @dataclass(frozen=True)
 class SessionView:
     session: LiveSession
     space: CourseSpace | None
+    leads: bool
     staff: bool
 
 
 async def live_access(auth: Authorized) -> LiveAccess:
     view = await access(auth, HOST)
     own = await auth.ctx.db.scalars(select(RoleProfile.id).where(RoleProfile.person_id == auth.ctx.person_id))
-    return LiveAccess(view, view.manage and auth.grants.has(COURSE_MANAGE), list(own))
+    courses = await access(auth, COURSE_MANAGE)
+    return LiveAccess(view, courses, view.wide and courses.wide, list(own))
 
 
 async def _session(auth: Authorized, live: LiveAccess, session_id: str) -> SessionView:
@@ -118,8 +130,9 @@ async def _session(auth: Authorized, live: LiveAccess, session_id: str) -> Sessi
     space = None
     if found.course_space_id is not None:
         space = await auth.ctx.db.scalar(select(CourseSpace).where(CourseSpace.id == found.course_space_id))
-    staff = live.admin or any(live.is_staff(found, space, profile) for profile in live.view.staff_ids)
-    return SessionView(found, space, staff)
+    leads = await live.leads(auth, space)
+    staff = leads or any(live.is_staff(found, space, profile) for profile in live.view.staff_ids)
+    return SessionView(found, space, leads, staff)
 
 
 async def sessions(auth: Authorized, page: PageQuery, space_id: str | None) -> Page[LiveSessionOut]:
@@ -215,7 +228,7 @@ async def _check_space(auth: Authorized, view: Access, space_id: str | None, own
     courses; only a course manager may schedule an institution-wide session (`403`)."""
     space = None if space_id is None else await space_by_id(auth, view, space_id)
     teaches = space is not None and any(profile in space.staff_profile_ids for profile in own_staff)
-    if not auth.grants.has(COURSE_MANAGE) and not teaches:
+    if not teaches and not await (await access(auth, COURSE_MANAGE)).manages(auth, space):
         raise _forbidden()
 
 
@@ -303,7 +316,7 @@ async def publish(
     live = await live_access(auth)
     found = await _session(auth, live, session_id)
     own_staff = await _active_staff(auth, own=True)
-    publisher = next((p for p in own_staff if live.is_staff(found.session, found.space, p)), None)
+    publisher = next((p for p in own_staff if found.leads or live.is_staff(found.session, found.space, p)), None)
     if publisher is None:
         raise _forbidden()
     db = auth.ctx.db

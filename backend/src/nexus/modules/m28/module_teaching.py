@@ -3,16 +3,15 @@
 from datetime import timedelta
 from typing import Any
 
-from sqlalchemy import ColumnElement, and_, any_, func, null, or_, select
+from sqlalchemy import ColumnElement, and_, func, select
 
 from nexus.modules.m01.places import in_places
-from nexus.modules.m15.models import ClassGroup
-from nexus.modules.m15.places import classes_at, learners_at
+from nexus.modules.m15.places import learners_at
 from nexus.modules.m28.home_parts import Dashboard, Figure, Found
 from nexus.modules.m28.module_core import count
 from nexus.modules.m28.viewer import Viewer
+from nexus.modules.m30.access import managed_spaces
 from nexus.modules.m30.models import CourseSpace, DiscussionThread
-from nexus.modules.m30.service import access
 from nexus.modules.m32.models import Assignment, AssignmentSubmission, SubmissionFeedback
 from nexus.modules.m33.models import OnlineTest, TestAttempt
 from nexus.modules.m37.models import DaySummary, DiaryEntry
@@ -26,17 +25,9 @@ DESK, DIARY = "m39.circulation.manage", "m37.diary.record"
 
 async def spaces(v: Viewer, manage: str) -> ColumnElement[bool]:
     """Course spaces this person teaches, and with `manage` those at a place of that right (rule of M30)."""
-    view = await access(v.auth, manage)
-    if not view.manage:
+    if not v.auth.grants.has(manage):
         return and_(CourseSpace.status == "published", CourseSpace.staff_profile_ids.overlap(v.staff_ids))
-    classes = select(ClassGroup.id).where(
-        ClassGroup.id == any_(CourseSpace.class_group_ids), ClassGroup.id.in_(classes_at(v.auth, manage))
-    )
-    whole = and_(
-        func.cardinality(CourseSpace.class_group_ids) == 0,
-        in_places(v.auth, manage, CourseSpace.institution_id, null()),
-    )
-    return or_(CourseSpace.staff_profile_ids.overlap(v.staff_ids), classes.exists(), whole)
+    return managed_spaces(v.auth, manage, v.staff_ids)
 
 
 async def _ids(v: Viewer, manage: str) -> Any:

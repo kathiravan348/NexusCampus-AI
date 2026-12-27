@@ -19,9 +19,10 @@ from nexus.core.schemas import Contract
 from nexus.core.vault import KeyDestroyed, key_name
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m13.models import Enrolment, Learner
+from nexus.modules.m30.access import Access
+from nexus.modules.m30.access import access as space_access
 from nexus.modules.m30.models import CourseSpace
-from nexus.modules.m30.service import Access, not_found, page_of, space_by_id
-from nexus.modules.m30.service import access as space_access
+from nexus.modules.m30.service import not_found, page_of, space_by_id
 from nexus.modules.m32.models import (
     AiMarkingSuggestion,
     Assignment,
@@ -49,7 +50,7 @@ PEER_COMMENT = "peer_reviews.comment"
 
 
 def _visible_assignment(view: Access) -> ColumnElement[bool]:
-    status_ok = true() if view.manage else Assignment.status.in_(("published", "closed"))
+    status_ok = or_(view.managed, Assignment.status.in_(("published", "closed")))
     return and_(view.visible(), status_ok)
 
 
@@ -128,7 +129,7 @@ async def _submission_access(auth: Authorized, submission_id: str) -> tuple[Assi
     if row is None:
         raise not_found()
     submission, space = row[0], row[1]
-    staff = view.reads_class(space)
+    staff = await view.reads_class(auth, space)
     author = _is_author(submission, view.learner_ids)
     if not staff and not author:
         raise not_found()
@@ -160,7 +161,7 @@ async def submissions(
 ) -> Page[AssignmentSubmissionOut]:
     view = await space_access(auth, MANAGE)
     found, space = await _assignment(auth, view, assignment_id)
-    staff = view.reads_class(space)
+    staff = await view.reads_class(auth, space)
     stmt = (
         select(AssignmentSubmission)
         .where(AssignmentSubmission.assignment_id == found.id)

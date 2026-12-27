@@ -21,6 +21,7 @@ import {
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
 import { API_BASE, found, get, list, ok } from "./route";
+import { learningSpaceAccess } from "./learningSpaces";
 
 const M = { module: "M30", permission: "m30.course.read" } as const;
 const MANAGE = "m30.course.manage";
@@ -43,38 +44,7 @@ function authorProfile(viewer: Viewer, space: CourseSpace) {
   return fallback;
 }
 
-function courseAccess(viewer: Viewer) {
-  const { tenantId, personId, permissions } = viewer;
-  const manage = permissions.has(MANAGE);
-  const staffIds = new Set(
-    ofTenant(mockDb.roleProfiles, tenantId)
-      .filter((row) => row.kind === "staff" && row.personId === personId)
-      .map((row) => row.id),
-  );
-  const learnerIds = new Set(
-    ofTenant(mockDb.learners, tenantId)
-      .filter((row) => row.personId === personId)
-      .map((row) => row.id),
-  );
-  const enrolments = ofTenant(mockDb.enrolments, tenantId).filter((row) =>
-    learnerIds.has(row.learnerId),
-  );
-  const teaches = (space: CourseSpace) => space.staffProfileIds.some((id) => staffIds.has(id));
-  const spaces = ofTenant(mockDb.courseSpaces, tenantId).filter(
-    (space) =>
-      manage ||
-      (space.status === "published" &&
-        (teaches(space) ||
-          enrolments.some(
-            (row) =>
-              row.classGroupId !== null &&
-              space.classGroupIds.includes(row.classGroupId) &&
-              (space.academicYearId === null || row.academicYearId === space.academicYearId),
-          ))),
-  );
-  const spaceById = (id: string | undefined) => found(spaces.find((space) => space.id === id));
-  return { spaces, spaceById, teaches, learnerIds, manage };
-}
+const courseAccess = (viewer: Viewer) => learningSpaceAccess(viewer, MANAGE);
 
 function modulesOf(space: CourseSpace) {
   return ofTenant(mockDb.courseModules, space.tenantId).filter(
@@ -101,12 +71,14 @@ export const m30Handlers = [
     return list(ctx, modulesOf(space), pageSchema(CourseModuleSchema));
   }),
   get("/course-spaces/:id/items", M, (ctx) => {
-    const { spaceById, manage } = courseAccess(ctx.viewer);
-    return list(ctx, itemsOf(spaceById(ctx.params["id"]), manage), pageSchema(CourseItemSchema));
+    const { spaceById, manages } = courseAccess(ctx.viewer);
+    const space = spaceById(ctx.params["id"]);
+    return list(ctx, itemsOf(space, manages(space)), pageSchema(CourseItemSchema));
   }),
   get("/course-spaces/:id/progress", M, (ctx) => {
-    const { spaceById, manage, teaches, learnerIds } = courseAccess(ctx.viewer);
+    const { spaceById, manages, teaches, learnerIds } = courseAccess(ctx.viewer);
     const space = spaceById(ctx.params["id"]);
+    const manage = manages(space);
     const allLearners = manage || teaches(space);
     const rows = ofTenant(mockDb.courseProgress, space.tenantId).filter(
       (row) => row.courseSpaceId === space.id && (allLearners || learnerIds.has(row.learnerId)),

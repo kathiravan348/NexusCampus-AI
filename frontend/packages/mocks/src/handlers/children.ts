@@ -9,7 +9,7 @@ import { entitled, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { latestMarks } from "./latest-marks";
 import { daysBefore, rows } from "./figures-parts";
-import { learningSpaceAccess } from "./m32";
+import { learningSpaceAccess } from "./learningSpaces";
 import { maySign } from "./m66";
 import { mockConsentStates } from "./m66-consents-store";
 import { ATTENDED, familyLearners } from "./m28";

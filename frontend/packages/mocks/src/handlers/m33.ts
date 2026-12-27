@@ -19,7 +19,7 @@ import {
 } from "../context";
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
-import { learningSpaceAccess } from "./m32";
+import { learningSpaceAccess } from "./learningSpaces";
 import {
   getDelivery,
   learnerAttempt,
@@ -45,15 +45,16 @@ function banksFor(viewer: Viewer) {
 
 function testAccess(viewer: Viewer) {
   const { tenantId } = viewer;
-  const { manage, spaces, spaceById, readClassRows, learnerIds } = learningSpaceAccess(
+  const { wide, managedIds, spaces, spaceById, readClassRows, learnerIds } = learningSpaceAccess(
     viewer,
     MANAGE,
   );
   const spaceIds = new Set(spaces.map((space) => space.id));
-  const tests = ofTenant(mockDb.onlineTests, tenantId).filter(
-    (row) =>
-      (row.courseSpaceId === null ? manage : spaceIds.has(row.courseSpaceId)) &&
-      (manage || row.status !== "draft"),
+  const tests = ofTenant(mockDb.onlineTests, tenantId).filter((row) =>
+    row.courseSpaceId === null
+      ? wide
+      : managedIds.has(row.courseSpaceId) ||
+        (spaceIds.has(row.courseSpaceId) && row.status !== "draft"),
   );
   const testById = (id: string | undefined) => found(tests.find((row) => row.id === id));
   const canReadClass = (test: OnlineTest) =>

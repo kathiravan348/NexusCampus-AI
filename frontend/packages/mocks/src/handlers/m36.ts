@@ -20,35 +20,46 @@ import {
   type Viewer,
 } from "../context";
 import { mockDb } from "../db";
-import { learningSpaceAccess } from "./m32";
+import { learningSpaceAccess } from "./learningSpaces";
 import { applyScenario, readScenario } from "../scenarios";
 import { API_BASE, found, get, list, ok, param } from "./route";
 
 const M = { module: "M36", permission: "m36.live.read" } as const;
 const HOST = "m36.live.host";
+const COURSE_MANAGE = "m30.course.manage";
 
 function liveAccess(viewer: Viewer) {
-  const { tenantId, personId, permissions } = viewer;
-  const { spaces, spaceById, manage } = learningSpaceAccess(viewer, HOST);
-  const isAdmin = manage && permissions.has("m30.course.manage");
+  const { tenantId, personId } = viewer;
+  const { spaces, spaceById, wide, manages } = learningSpaceAccess(viewer, HOST);
+  const courses = learningSpaceAccess(viewer, COURSE_MANAGE);
+  const isAdmin = wide && courses.wide;
   const spaceIds = new Set(spaces.map((space) => space.id));
   const ownProfiles = ofTenant(mockDb.roleProfiles, tenantId).filter(
     (row) => row.personId === personId,
   );
   const ownProfileIds = new Set(ownProfiles.map((row) => row.id));
   const staffIds = new Set(ownProfiles.filter((r) => r.kind === "staff").map((r) => r.id));
+  // A listed host sees the class they lead, also of a course they do not teach.
   const sessions = ofTenant(mockDb.liveSessions, tenantId).filter((row) =>
-    row.courseSpaceId === null ? isAdmin : spaceIds.has(row.courseSpaceId),
+    row.courseSpaceId === null
+      ? isAdmin
+      : spaceIds.has(row.courseSpaceId) || row.hostStaffProfileIds.some((id) => staffIds.has(id)),
   );
 
   function sessionAccess(id: string | undefined) {
     const session = found(sessions.find((row) => row.id === id));
-    const space = session.courseSpaceId === null ? null : spaceById(session.courseSpaceId);
+    const space =
+      session.courseSpaceId === null
+        ? null
+        : found(
+            ofTenant(mockDb.courseSpaces, tenantId).find((row) => row.id === session.courseSpaceId),
+          );
+    const leads = manages(space) && courses.manages(space);
     const isStaff = (profileId: string) =>
-      isAdmin ||
+      leads ||
       space?.staffProfileIds.includes(profileId) === true ||
       session.hostStaffProfileIds.includes(profileId);
-    const staff = isAdmin || [...staffIds].some(isStaff);
+    const staff = leads || [...staffIds].some(isStaff);
     return { session, staff, ownProfileIds, isStaff };
   }
 
@@ -107,7 +118,7 @@ function checkSchedulingSpace(
   const space =
     courseSpaceId === null ? null : learningSpaceAccess(viewer, HOST).spaceById(courseSpaceId);
   if (
-    !viewer.permissions.has("m30.course.manage") &&
+    !learningSpaceAccess(viewer, COURSE_MANAGE).manages(space) &&
     !ownStaffIds.some((id) => space?.staffProfileIds.includes(id))
   ) {
     throw new ApiFailure("forbidden");
