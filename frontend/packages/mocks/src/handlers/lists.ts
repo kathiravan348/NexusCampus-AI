@@ -1,10 +1,14 @@
 import {
   LearnerFilterSchema,
   PersonFilterSchema,
+  UserFilterSchema,
+  type Household,
   type Learner,
   type LearnerFilter,
   type Person,
   type PersonFilter,
+  type User,
+  type UserFilter,
 } from "@nexus/contracts";
 import type { z } from "zod";
 import { ApiFailure, familyOf, ofTenant, tenantDate, type Viewer } from "../context";
@@ -45,6 +49,8 @@ export const learnerFilter = (url: URL) =>
   ]);
 export const personFilter = (url: URL) =>
   filterOf(url, PersonFilterSchema, ["kind", "ids", "sort"]);
+
+export const userFilter = (url: URL) => filterOf(url, UserFilterSchema, ["status", "ids", "sort"]);
 
 /** People whose name the viewer may read; without `m02.user.read` only the own family. */
 export const readablePeople = (viewer: Viewer): ReadonlySet<string> =>
@@ -149,4 +155,49 @@ export function narrowLearners(
     const person = people.get(row.personId);
     return person && shownName(person);
   });
+}
+
+/** `rows` holds only accounts of people whose name the viewer may read. */
+export function narrowUsers(
+  viewer: Viewer,
+  rows: readonly User[],
+  wanted: UserFilter & { search?: string },
+): readonly User[] {
+  const { status, ids, sort, search } = wanted;
+  const people = new Map(ofTenant(mockDb.people, viewer.tenantId).map((row) => [row.id, row]));
+  let found = rows;
+  if (status !== undefined) found = found.filter((row) => row.status === status);
+  if (ids !== undefined) found = found.filter((row) => ids.includes(row.id));
+  if (search !== undefined) {
+    found = found.filter((row) => {
+      const person = people.get(row.personId);
+      return hasWords(search, [person?.legalName, person?.preferredName, row.email]);
+    });
+  }
+  if (sort === undefined) return found;
+  return ordered(found, sort, (row) => {
+    if (sort.endsWith("lastSignIn")) return row.lastSignInAt ?? undefined;
+    const person = people.get(row.personId);
+    return person && shownName(person);
+  });
+}
+
+/** Families whose name, or that of a member the viewer may read, holds every word; in the order of their name. */
+export function findHouseholds(
+  viewer: Viewer,
+  rows: readonly Household[],
+  search: string,
+): readonly Household[] {
+  const readable = readablePeople(viewer);
+  const named = new Set(
+    ofTenant(mockDb.people, viewer.tenantId)
+      .filter((row) => readable.has(row.id) && hasWords(search, [row.legalName, row.preferredName]))
+      .map((row) => row.id),
+  );
+  const found = rows.filter(
+    (row) =>
+      hasWords(search, [row.name]) ||
+      [...row.learnerPersonIds, ...row.guardianPersonIds].some((id) => named.has(id)),
+  );
+  return ordered(found, "name", (row) => row.name);
 }

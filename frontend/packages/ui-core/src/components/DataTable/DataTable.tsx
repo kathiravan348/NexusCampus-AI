@@ -22,7 +22,10 @@ export interface DataTableProps<TData, TValue = unknown> {
   caption: string;
   getRowId?: (row: TData) => string;
   initialSort?: SortingState;
-  /** Client-side page size (ignored when controlled `pagination` is provided). */
+  /**
+   * Client-side page size (ignored when controlled `pagination` is provided). Without it a table of more than
+   * `WHOLE_TABLE_MAX` rows still turns pages, because a browser draws thousands of rows too slowly (NEX-893).
+   */
   pageSize?: number;
   /** Controlled 1-based offset pagination (`{ page, pageSize, total }` per D15). */
   pagination?: DataTablePaginationState;
@@ -35,13 +38,16 @@ export interface DataTableProps<TData, TValue = unknown> {
   className?: string;
 }
 
+const WHOLE_TABLE_MAX = 100;
+const LONG_TABLE_PAGE = 50;
+
 export function DataTable<TData, TValue = unknown>({
   columns,
   data,
   caption,
   getRowId,
   initialSort,
-  pageSize,
+  pageSize: wantedPageSize,
   pagination: controlledPagination,
   onPageChange,
   onPageSizeChange,
@@ -53,6 +59,7 @@ export function DataTable<TData, TValue = unknown>({
 }: DataTableProps<TData, TValue>): React.ReactElement {
   const t = useText();
   const isControlledPagination = controlledPagination !== undefined;
+  const pageSize = wantedPageSize ?? (data.length > WHOLE_TABLE_MAX ? LONG_TABLE_PAGE : undefined);
   const [sorting, setSorting] = React.useState<SortingState>(initialSort ?? []);
   const [localPagination, setLocalPagination] = React.useState({
     pageIndex: 0,
@@ -69,8 +76,13 @@ export function DataTable<TData, TValue = unknown>({
     }
   }, [pageSize]);
 
+  // The table remembers the value of a cell for as long as its row object lives. New columns, e.g. once names have
+  // arrived, must be asked again, so they get fresh rows.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const freshRows = React.useMemo(() => [...data], [data, columns]);
+
   const table = useReactTable({
-    data,
+    data: freshRows,
     columns,
     state: {
       sorting,

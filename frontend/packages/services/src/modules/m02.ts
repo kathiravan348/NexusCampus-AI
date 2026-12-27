@@ -112,14 +112,6 @@ export function useMe() {
   );
 }
 
-export function useUsers(enabled = true) {
-  return useScopedQuery(
-    queryKeys.m02.users,
-    (c, signal) => c.get("/users", UserPage, all, { signal }),
-    enabled,
-  );
-}
-
 /** Accounts with a role that staff hold and no staff profile: they cannot record anything yet. */
 export function useUsersWithoutStaffProfile(enabled = true) {
   return useScopedQuery(
@@ -145,11 +137,16 @@ export function usePermissions(enabled = true) {
   );
 }
 
-export function useRoleAssignments(enabled = true) {
+/** Roles of the accounts on the screen, at most `LIST_IDS_MAX`. */
+export function useRoleAssignments(userIds: readonly string[], enabled = true) {
+  const wanted = [...userIds].sort();
   return useScopedQuery(
-    queryKeys.m02.assignments,
-    (c, signal) => c.get("/role-assignments", AssignmentPage, all, { signal }),
-    enabled,
+    (s) => queryKeys.m02.assignments(s, wanted),
+    (c, signal) =>
+      c.get("/role-assignments", AssignmentPage, { ...all, userIds: wanted.join(",") }, { signal }),
+    enabled && wanted.length > 0,
+    undefined,
+    { keepPrevious: true },
   );
 }
 

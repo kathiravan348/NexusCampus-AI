@@ -17,7 +17,7 @@ function renderTab(now: Date) {
       createClient={() => createNexusQueryClient({ defaultOptions: { queries: { retry: false } } })}
     >
       <MemoryRouter>
-        <DataRequestsTab canSeeUsers now={now} />
+        <DataRequestsTab now={now} />
       </MemoryRouter>
     </AppProviders>,
   );

@@ -1,5 +1,5 @@
 import { HOUSEHOLD, TENANT, USER, mockDb } from "@nexus/mocks";
-import { act, screen, within } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { MODULES } from "../../app/modules";
 import { LOCALE_STORAGE_KEY } from "../../app/TenantRuntime";
@@ -82,6 +82,29 @@ describe("FamiliesPage (M14)", () => {
     openFamilies("admin");
 
     expect(await screen.findByRole("heading", { name: "No households yet" })).toBeInTheDocument();
+  });
+
+  it("shows one page of many families and finds one by the name of a member", async () => {
+    const base = mockDb.households.find((row) => row.id === HOUSEHOLD.rvBennett)!;
+    const others = Array.from({ length: 30 }, (_, n) => ({
+      ...base,
+      id: `hh-many-${n}`,
+      name: `Many ${n}`,
+    }));
+    mockDb.households.unshift(...others);
+    openFamilies("admin");
+
+    const list = await screen.findByRole("list", { name: "Households" });
+    expect(within(list).getAllByRole("heading", { level: 2 })).toHaveLength(10);
+    const type = (value: string) =>
+      fireEvent.change(screen.getByRole("searchbox", { name: "Search families" }), {
+        target: { value },
+      });
+    type("shah");
+    expect(await screen.findByRole("heading", { level: 2, name: "Shah household" })).toBeVisible();
+    await waitFor(() => expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(1));
+    type("shah nobody");
+    expect(await screen.findByRole("heading", { name: "No families match" })).toBeInTheDocument();
   });
 
   it("keeps cached households with last synced while offline", async () => {

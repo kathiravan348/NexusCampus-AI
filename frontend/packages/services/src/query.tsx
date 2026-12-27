@@ -35,6 +35,7 @@ import { ApiClient, ApiRequestError } from "./client";
 import { serverDeviceId } from "./device";
 import { DATA_MODE, type DataMode } from "./config";
 import { queryKeys, type KeyScope } from "./keys";
+import { cutList, type CutList } from "./pages";
 import { getMockScenario, useSession, type SessionIdentity, type SignOutGuard } from "./session";
 
 /** Cache key of the whole persisted query client inside the user's encrypted L1 store. */
@@ -268,6 +269,28 @@ export function useScopedQuery<T>(
       : {}),
     ...(options.gcTime === undefined ? {} : { gcTime: options.gcTime }),
   });
+}
+
+/** The longest list on the screen that could not be loaded whole, or `null`; the app says so (NEX-893). */
+export function useCutList(): CutList | null {
+  const queryClient = useQueryClient();
+  const subscribe = useCallback(
+    (notify: () => void) => queryClient.getQueryCache().subscribe(notify),
+    [queryClient],
+  );
+  const text = useSyncExternalStore(subscribe, () => {
+    let longest: CutList | null = null;
+    for (const query of queryClient.getQueryCache().findAll({ type: "active" })) {
+      const cut = cutList(query.state.data);
+      if (cut && cut.total > (longest?.total ?? 0)) longest = cut;
+    }
+    return longest ? `${longest.shown}/${longest.total}` : "";
+  });
+  return useMemo(() => {
+    if (text === "") return null;
+    const [shown = 0, total = 0] = text.split("/").map(Number);
+    return { shown, total };
+  }, [text]);
 }
 
 /** When this query's data last came from the server (UTC ISO), for the "last synced" label; `null` = never. */

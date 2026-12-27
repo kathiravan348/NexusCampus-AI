@@ -2,14 +2,17 @@ import {
   AuthorisedPickupSchema,
   GuardianRelationshipViewSchema,
   HouseholdSchema,
+  HouseholdSearchSchema,
   pageSchema,
 } from "@nexus/contracts";
 import { ApiFailure, familyOf, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
+import { findHouseholds } from "./lists";
 import { learnersAt } from "./places";
-import { found, get, list, param, type RouteContext } from "./route";
+import { found, get, list, param, searched, type RouteContext } from "./route";
 
 import { m14WriteHandlers } from "./m14Writes";
+import { readBody, writeRoute } from "./write";
 
 const M = { module: "M14" } as const;
 const READ = "m14.family.read";
@@ -40,22 +43,27 @@ function matchesLearner(ctx: RouteContext) {
     (learnerPersonId === null || row.learnerPersonId === learnerPersonId);
 }
 
+/** A brother or sister out of reach is not named. */
+function readableHouseholds(viewer: Viewer) {
+  const people = familyScope(viewer);
+  return ofTenant(mockDb.households, viewer.tenantId)
+    .map((row) => ({
+      ...row,
+      learnerPersonIds: row.learnerPersonIds.filter((id) => people.has(id)),
+    }))
+    .filter((row) => row.learnerPersonIds.length > 0);
+}
+
 export const m14Handlers = [
   ...m14WriteHandlers,
-  get("/households", M, (ctx) => {
-    const people = familyScope(ctx.viewer);
-    const households = ofTenant(mockDb.households, ctx.viewer.tenantId);
-    return list(
-      ctx,
-      // A brother or sister out of reach is not named.
-      households
-        .map((row) => ({
-          ...row,
-          learnerPersonIds: row.learnerPersonIds.filter((id) => people.has(id)),
-        }))
-        .filter((row) => row.learnerPersonIds.length > 0),
-      pageSchema(HouseholdSchema),
-    );
+  get("/households", M, (ctx) =>
+    list(ctx, readableHouseholds(ctx.viewer), pageSchema(HouseholdSchema)),
+  ),
+  writeRoute("post", "/households/search", { ...M, permission: null }, async (ctx) => {
+    const households = readableHouseholds(ctx.viewer);
+    const wanted = await readBody(ctx.request, HouseholdSearchSchema);
+    const rows = findHouseholds(ctx.viewer, households, wanted.search);
+    return searched(ctx, rows, wanted, (row) => row, pageSchema(HouseholdSchema));
   }),
   get("/guardian-relationships", M, (ctx) => {
     const matches = matchesLearner(ctx);

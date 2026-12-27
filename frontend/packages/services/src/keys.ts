@@ -39,10 +39,13 @@ export const queryKeys = {
     peoplePage: (s: KeyScope, wanted: unknown) => scoped(s, "m02", "people", "page", wanted),
     peopleByIds: (s: KeyScope, ids: readonly string[]) => scoped(s, "m02", "people", "by-ids", ids),
     users: (s: KeyScope) => scoped(s, "m02", "users"),
+    userPage: (s: KeyScope, wanted: unknown) => scoped(s, "m02", "users", "page", wanted),
+    usersByIds: (s: KeyScope, ids: readonly string[]) => scoped(s, "m02", "users", "by-ids", ids),
     usersWithoutStaffProfile: (s: KeyScope) => scoped(s, "m02", "users-without-staff-profile"),
     roles: (s: KeyScope) => scoped(s, "m02", "roles"),
     permissions: (s: KeyScope) => scoped(s, "m02", "permissions"),
-    assignments: (s: KeyScope) => scoped(s, "m02", "assignments"),
+    assignments: (s: KeyScope, userIds: readonly string[]) =>
+      scoped(s, "m02", "assignments", userIds),
     sessions: (s: KeyScope) => scoped(s, "m02", "sessions"),
     ssoProviders: (s: KeyScope) => scoped(s, "m02", "sso-providers"),
   },
@@ -60,7 +63,7 @@ export const queryKeys = {
     all: (s: KeyScope) => scoped(s, "m06"),
     audit: (s: KeyScope, filters: unknown, page: number, pageSize: number) =>
       scoped(s, "m06", "audit", filters, page, pageSize),
-    consents: (s: KeyScope) => scoped(s, "m06", "consents"),
+    consents: (s: KeyScope, wanted: unknown) => scoped(s, "m06", "consents", wanted),
     dataRequests: (s: KeyScope) => scoped(s, "m06", "data-requests"),
     compliancePacks: (s: KeyScope) => scoped(s, "m06", "compliance-packs"),
   },
@@ -107,7 +110,7 @@ export const queryKeys = {
       scoped(s, "m13", "learners", learnerId, "documents"),
   },
   m14: {
-    households: (s: KeyScope) => scoped(s, "m14", "households"),
+    households: (s: KeyScope, wanted: unknown) => scoped(s, "m14", "households", wanted),
     guardianRelationships: (s: KeyScope, learnerPersonId: string | null) =>
       scoped(s, "m14", "guardian-relationships", learnerPersonId),
     authorisedPickups: (s: KeyScope, learnerPersonId: string | null) =>

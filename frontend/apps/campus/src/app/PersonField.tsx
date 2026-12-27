@@ -6,6 +6,8 @@ import {
   useNamesOfLearners,
   usePeopleByIds,
   usePeoplePage,
+  useNamesOfUsers,
+  useUserPage,
 } from "@nexus/services";
 import { Combobox, Select, type ComboboxOption } from "@nexus/ui-core";
 import { useState, type ReactNode } from "react";
@@ -229,6 +231,38 @@ export function PersonField({ onChange, filter, omit, accept, hint, ...field }: 
         onSearch: setText,
       }}
       onChange={(id) => onChange(id, rows.find((row) => row.id === id) ?? null)}
+    />
+  );
+}
+
+/** Finds one account by the name or email of its person; `value` is the user id. */
+export function UserField({ onChange, ...field }: FieldProps & { onChange: (id: string) => void }) {
+  const [text, setText] = useState("");
+  const search = useSettled(text.trim());
+  const enabled = !field.disabled;
+  const wanted = { sort: "name", page: 1, pageSize: PLAIN_LIST_MAX } as const;
+  const everyone = useUserPage(wanted, enabled);
+  const typed = useUserPage({ ...wanted, search }, enabled && search !== "");
+  const page = search !== "" && (typed.data || typed.isError) ? typed : everyone;
+  const rows = page.data?.items ?? [];
+  const names = usePeopleByIds(rows.map((row) => row.personId));
+  const chosen = useNamesOfUsers([field.value]);
+  return (
+    <FindField
+      {...field}
+      lookup={{
+        options: rows.map((row) => {
+          const person = names.byId.get(row.personId);
+          return { value: row.id, label: person ? personName(person) : row.email, hint: row.email };
+        }),
+        all: everyone.data?.total ?? 0,
+        total: page.data?.total ?? 0,
+        loading: everyone.isFetching || typed.isFetching || search !== text.trim(),
+        failed: page.isError,
+        valueLabel: chosen.get(field.value) ?? "",
+        onSearch: setText,
+      }}
+      onChange={onChange}
     />
   );
 }

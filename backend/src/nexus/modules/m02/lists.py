@@ -1,4 +1,6 @@
-"""Filters, words and order of the list of people (NEX-890). They narrow what a reader may see and never widen it."""
+"""Filters, words and order of the lists of people (NEX-890) and accounts (NEX-893).
+
+They narrow what a reader may see and never widen it."""
 
 from typing import Annotated, Literal
 
@@ -9,7 +11,7 @@ from nexus.core.bodies import parse_body
 from nexus.core.permissions import Authorized
 from nexus.core.schemas import Contract
 from nexus.core.search import Ids, SearchPage, every_word, given
-from nexus.modules.m02.models import Person, RoleProfile
+from nexus.modules.m02.models import Person, RoleProfile, User
 from nexus.modules.m02.reach import people_at
 
 READ = "m02.user.read"
@@ -26,6 +28,20 @@ class PersonFilter(Contract):
 
 class PersonSearchIn(PersonFilter, SearchPage):
     pass
+
+
+class UserFilter(Contract):
+    status: Literal["invited", "active", "suspended", "locked"] | None = None
+    ids: Ids | None = None
+    sort: Literal["name", "-name", "lastSignIn", "-lastSignIn"] | None = None
+
+
+class UserSearchIn(UserFilter, SearchPage):
+    pass
+
+
+def user_filter(status: Text = None, ids: Text = None, sort: Text = None) -> UserFilter:
+    return parse_body(UserFilter, given({"status": status, "ids": ids, "sort": sort}, lists=("ids",)))
 
 
 def person_filter(kind: Text = None, ids: Text = None, sort: Text = None) -> PersonFilter:
@@ -50,3 +66,18 @@ def narrowed[T: tuple[object, ...]](query: Select[T], wanted: PersonFilter) -> S
     if wanted.sort is None:
         return query.order_by(Person.created_at, Person.id)
     return query.order_by(shown_name.desc() if wanted.sort.startswith("-") else shown_name, Person.id)
+
+
+def narrowed_users[T: tuple[object, ...]](query: Select[T], wanted: UserFilter) -> Select[T]:
+    """`query` holds only accounts of people whose name the reader may read, so words and order may use the name."""
+    query = query.join(Person, Person.id == User.person_id)
+    if wanted.status is not None:
+        query = query.where(User.status == wanted.status)
+    if wanted.ids is not None:
+        query = query.where(User.id.in_(wanted.ids))
+    if isinstance(wanted, UserSearchIn):
+        query = query.where(every_word(wanted.search, Person.legal_name, Person.preferred_name, User.email))
+    if wanted.sort is None:
+        return query.order_by(User.created_at, User.id)
+    column = shown_name if wanted.sort.endswith("name") else User.last_sign_in_at
+    return query.order_by((column.desc() if wanted.sort.startswith("-") else column.asc()).nulls_last(), User.id)

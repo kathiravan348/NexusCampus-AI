@@ -18,38 +18,42 @@ const PURPOSES = Object.keys(PURPOSE_KEY) as ConsentPurpose[];
 const STATUSES = Object.keys(CONSENT_STATUS_KEY) as ConsentStatus[];
 
 /** Consent records per person and purpose, filterable by purpose and status (G-6). */
-export function ConsentsTab({ canSeeUsers }: { readonly canSeeUsers: boolean }) {
+export function ConsentsTab() {
   const t = useText();
   const { locale, timeZone } = useRuntime();
-  const consents = useConsents();
-  const names = useNames(
-    canSeeUsers,
-    (consents.data?.items ?? []).flatMap((c) => [c.personId, c.givenByPersonId]),
-  );
   const [purpose, setPurpose] = useState<ConsentPurpose | "">("");
   const [status, setStatus] = useState<ConsentStatus | "">("");
-
-  const rows = (consents.data?.items ?? []).filter(
-    (c) => (purpose === "" || c.purpose === purpose) && (status === "" || c.status === status),
-  );
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(25);
+  const consents = useConsents({
+    ...(purpose ? { purpose } : {}),
+    ...(status ? { status } : {}),
+    page,
+    pageSize,
+  });
+  const rows = consents.data?.items ?? [];
+  const nameOf = useNames(rows.flatMap((c) => [c.personId, c.givenByPersonId]));
 
   const columns = useMemo<DataTableProps<Consent>["columns"]>(
     () => [
       {
         id: "person",
-        accessorFn: (c) => names.person.get(c.personId) ?? c.personId,
+        accessorFn: (c) => nameOf(c.personId),
+        enableSorting: false,
         header: t("m06.consents.colPerson"),
         meta: { primary: true },
       },
       {
         id: "purpose",
         accessorFn: (c) => c.purpose,
+        enableSorting: false,
         header: t("m06.consents.colPurpose"),
         cell: ({ row }) => t(PURPOSE_KEY[row.original.purpose]),
       },
       {
         id: "status",
         accessorFn: (c) => c.status,
+        enableSorting: false,
         header: t("m06.consents.colStatus"),
         cell: ({ row }) => (
           <Badge tone={CONSENT_TONE[row.original.status]}>
@@ -63,7 +67,7 @@ export function ConsentsTab({ canSeeUsers }: { readonly canSeeUsers: boolean }) 
         enableSorting: false,
         cell: ({ row }) => {
           const by = row.original.givenByPersonId;
-          return by ? (names.person.get(by) ?? by) : t("m06.consents.self");
+          return by ? nameOf(by) : t("m06.consents.self");
         },
       },
       {
@@ -75,6 +79,7 @@ export function ConsentsTab({ canSeeUsers }: { readonly canSeeUsers: boolean }) 
       {
         id: "recorded",
         accessorFn: (c) => c.recordedAt,
+        enableSorting: false,
         header: t("m06.consents.colRecorded"),
         cell: ({ row }) => (
           <span className="font-mono text-number-sm tabular-nums">
@@ -84,7 +89,7 @@ export function ConsentsTab({ canSeeUsers }: { readonly canSeeUsers: boolean }) 
         ),
       },
     ],
-    [t, names, locale, timeZone],
+    [t, nameOf, locale, timeZone],
   );
 
   return (
@@ -97,7 +102,10 @@ export function ConsentsTab({ canSeeUsers }: { readonly canSeeUsers: boolean }) 
             ...PURPOSES.map((p) => ({ value: p, label: t(PURPOSE_KEY[p]) })),
           ]}
           value={purpose}
-          onChange={(e) => setPurpose(e.target.value as ConsentPurpose | "")}
+          onChange={(e) => {
+            setPurpose(e.target.value as ConsentPurpose | "");
+            setPage(1);
+          }}
           containerClassName="w-full sm:w-56"
         />
         <Select
@@ -107,7 +115,10 @@ export function ConsentsTab({ canSeeUsers }: { readonly canSeeUsers: boolean }) 
             ...STATUSES.map((s) => ({ value: s, label: t(CONSENT_STATUS_KEY[s]) })),
           ]}
           value={status}
-          onChange={(e) => setStatus(e.target.value as ConsentStatus | "")}
+          onChange={(e) => {
+            setStatus(e.target.value as ConsentStatus | "");
+            setPage(1);
+          }}
           containerClassName="w-full sm:w-48"
         />
       </div>
@@ -117,6 +128,13 @@ export function ConsentsTab({ canSeeUsers }: { readonly canSeeUsers: boolean }) 
         data={rows}
         getRowId={(c) => c.id}
         loading={consents.isPending}
+        pagination={{ page, pageSize, total: consents.data?.total ?? 0 }}
+        onPageChange={setPage}
+        onPageSizeChange={(size) => {
+          setPageSize(size);
+          setPage(1);
+        }}
+        pageSizes={[25, 50, 100]}
         error={
           consents.isError ? (
             <EmptyState

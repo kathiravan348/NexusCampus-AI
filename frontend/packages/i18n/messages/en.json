@@ -167,6 +167,14 @@
     "message": "Demo data. Nothing on this screen is real.",
     "description": "Banner notice shown on screens displaying mock prototype data."
   },
+  "common.cutList.title": {
+    "message": "This list is very long",
+    "description": "Title of the notice shown when a list is too long to be loaded whole."
+  },
+  "common.cutList.body": {
+    "message": "You see {shown, number} of {total, number} entries. Use a filter or a search to find the others.",
+    "description": "Says how many entries of a very long list are shown. {shown} and {total} are numbers."
+  },
   "common.tenantFrozen.title": {
     "message": "This institution is frozen",
     "description": "Warning banner title shown across the app when the institution is frozen for offboarding or a move."
@@ -486,6 +494,22 @@
   "m02.users.statusFilter": {
     "message": "Status",
     "description": "Label of the status filter above the users table."
+  },
+  "m02.users.sortLabel": {
+    "message": "Order",
+    "description": "Label of the choice of order above the users table."
+  },
+  "m02.users.sort.name": {
+    "message": "Name",
+    "description": "Order of the users table: by name."
+  },
+  "m02.users.sort.newest": {
+    "message": "Latest sign-in first",
+    "description": "Order of the users table: those who signed in most recently come first."
+  },
+  "m02.users.sort.oldest": {
+    "message": "Longest without sign-in first",
+    "description": "Order of the users table: those whose last sign-in is longest ago come first."
   },
   "m02.users.statusAll": {
     "message": "All statuses",
@@ -4970,6 +4994,26 @@
   "m14.families.intro": {
     "message": "View households, family members, guardian pickup rights and authorised pickups.",
     "description": "Intro text under the families page title."
+  },
+  "m14.families.searchLabel": {
+    "message": "Search families",
+    "description": "Label of the search box above the families."
+  },
+  "m14.families.searchPlaceholder": {
+    "message": "Name of the family or a member",
+    "description": "Hint inside the search box above the families."
+  },
+  "m14.families.noMatches": {
+    "message": "No families match",
+    "description": "Empty state title when a search finds no family."
+  },
+  "m14.families.noMatchesBody": {
+    "message": "Try another part of the name.",
+    "description": "Empty state description when a search finds no family."
+  },
+  "m14.families.needsInternet": {
+    "message": "This page or search needs the internet",
+    "description": "Shown offline for a page of families that was not opened before, or for a search."
   },
   "m14.families.listLabel": {
     "message": "Households",

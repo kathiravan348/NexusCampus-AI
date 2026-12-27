@@ -13,6 +13,7 @@ from sqlalchemy.exc import IntegrityError
 
 from nexus.agent.tenant_export import ENCRYPTED_COLUMNS, _FieldDecryptor
 from nexus.core.fieldcrypto import FieldCipher
+from nexus.core.sessions import CSRF_COOKIE, CSRF_HEADER
 from nexus.core.vault import Vault, key_name
 from nexus.modules.m14.models import AuthorisedPickup, GuardianRelationship, Household
 from nexus.modules.m14.schemas import HouseholdOut
@@ -199,6 +200,43 @@ def test_guardian_scope_and_mask(
     assert row["courtOrderNote"] is None and row["pickupRight"] == "court_restricted"
     decrypt.assert_not_awaited()
     assert event_count(families) == before
+
+
+def _search(client: TestClient, words: str) -> list[str]:
+    token = {CSRF_HEADER: client.cookies[CSRF_COOKIE]}
+    answer = client.post(BASE + "households/search", json={"search": words}, headers=token)
+    assert answer.status_code == 200, answer.text
+    assert answer.json()["total"] == len(answer.json()["items"])
+    return [row["id"] for row in answer.json()["items"]]
+
+
+def test_families_are_found_only_by_names_the_reader_may_read(
+    client: TestClient, kc: FakeKeycloak, families: Engine
+) -> None:
+    """NEX-893: a brother or sister out of reach is neither shown nor found."""
+    with families.begin() as conn:
+        name = text(
+            "UPDATE people SET legal_name = :n, preferred_name = NULL "
+            "WHERE id = (SELECT person_id FROM learners WHERE id = :l) RETURNING id"
+        )
+        conn.execute(name, {"n": "Zoya Findable", "l": "m13-a"})
+        hidden = conn.execute(name, {"n": "Quill Hidden", "l": "m13-b"}).scalar_one()
+        conn.execute(
+            text(
+                "UPDATE households SET learner_person_ids = learner_person_ids || CAST(:h AS varchar) WHERE id='m13-a'"
+            ),
+            {"h": hidden},
+        )
+    m13.guardian(client, kc, families)
+    assert _search(client, "findable ZOYA") == ["m13-a"]
+    assert _search(client, "household") == ["m13-a"]
+    assert _search(client, "quill") == []
+    assert _search(client, "zoya quill") == []
+    client.cookies.clear()
+    sign_in(client, kc)
+    assert _search(client, "quill") == ["m13-a", "m13-b"]
+    assert _search(client, "%") == []
+    assert client.post(BASE + "households/search", json={"search": "quill"}).status_code == 403
 
 
 def test_no_family_is_forbidden(client: TestClient, kc: FakeKeycloak, test_db: DbUrls) -> None:

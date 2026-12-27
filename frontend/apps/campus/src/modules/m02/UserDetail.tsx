@@ -42,7 +42,7 @@ export function UserDetail({ row, online, isSelf, needsStaffProfile, onClose }: 
   const toast = useToast();
   const tenant = useTenant();
   const roles = useRoles();
-  const assignments = useRoleAssignments();
+  const assignments = useRoleAssignments([row.user.id]);
   const assign = useAssignRole();
   const remove = useRemoveAssignment();
   const setStatus = useSetUserStatus();

@@ -25,3 +25,8 @@ def test_guardian_sees_own_family_only(client: TestClient, kc: FakeKeycloak) -> 
 def test_teacher_guardian_with_user_read_sees_all(client: TestClient, kc: FakeKeycloak) -> None:
     sign_in(client, kc, **ARJUN)
     assert client.get("/api/v1/consents").json()["total"] == 5
+    everyone = client.get("/api/v1/consents").json()["items"]
+    for wanted in ("granted", "withdrawn"):
+        found = client.get("/api/v1/consents", params={"status": wanted, "purpose": "media_sharing"}).json()
+        ids = [row["id"] for row in everyone if row["status"] == wanted and row["purpose"] == "media_sharing"]
+        assert [row["id"] for row in found["items"]] == ids and found["total"] == len(ids)

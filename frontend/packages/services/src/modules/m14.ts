@@ -6,11 +6,14 @@ import {
   FamilyPaperSchema,
   type FamilyPaperInput,
   type FamilyWrite,
+  type Household,
+  type Page,
   PAGE_SIZE_MAX,
   pageSchema,
 } from "@nexus/contracts";
 import { queryKeys } from "../keys";
-import { useScopedQuery, useServices } from "../query";
+import { NO_PERSIST, useScopedQuery, useServices } from "../query";
+import { SEARCH, readList, type Paged } from "./find";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "../session";
 
@@ -43,7 +46,7 @@ export function useFamilyWrite() {
     onSuccess: async () => {
       if (!session) return;
       await Promise.all([
-        qc.invalidateQueries({ queryKey: queryKeys.m14.households(session).slice(0, -1) }),
+        qc.invalidateQueries({ queryKey: queryKeys.m14.households(session, null).slice(0, -2) }),
         qc.invalidateQueries({ queryKey: queryKeys.m02.people(session) }),
       ]);
     },
@@ -55,9 +58,15 @@ const HouseholdPage = pageSchema(HouseholdSchema);
 const GuardianRelationshipViewPage = pageSchema(GuardianRelationshipViewSchema);
 const AuthorisedPickupPage = pageSchema(AuthorisedPickupSchema);
 
-export function useHouseholds() {
-  return useScopedQuery(queryKeys.m14.households, (c, signal) =>
-    c.get("/households", HouseholdPage, all, { signal }),
+/** Families one page at a time; typed words are names, so they travel in a body and are not kept (NEX-893). */
+export function useHouseholdPage(wanted: Paged) {
+  const typed = Boolean(wanted.search?.trim());
+  return useScopedQuery<Page<Household>>(
+    (s) => queryKeys.m14.households(s, wanted),
+    (c, signal) => readList(c, "/households", HouseholdPage, wanted, signal),
+    true,
+    typed ? NO_PERSIST : undefined,
+    typed ? SEARCH : { keepPrevious: true },
   );
 }
 

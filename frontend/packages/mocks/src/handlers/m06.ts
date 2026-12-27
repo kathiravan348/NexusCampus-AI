@@ -126,7 +126,12 @@ export const m06Handlers = [
     const visible = ctx.viewer.permissions.has("m02.user.read")
       ? consents
       : consents.filter((c) => family.has(c.personId));
-    return list(ctx, visible, pageSchema(ConsentSchema));
+    const purpose = param(ctx.url, "purpose");
+    const status = param(ctx.url, "status");
+    const rows = visible.filter(
+      (c) => (!purpose || c.purpose === purpose) && (!status || c.status === status),
+    );
+    return list(ctx, rows, pageSchema(ConsentSchema));
   }),
 
   get("/data-requests", { module: M, permission: "m06.request.manage" }, (ctx) =>

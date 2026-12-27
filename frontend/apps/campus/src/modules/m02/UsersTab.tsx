@@ -1,10 +1,16 @@
-import type { Person, User, UserStatus } from "@nexus/contracts";
-import { useText } from "@nexus/i18n";
+import {
+  LIST_IDS_MAX,
+  type Person,
+  type User,
+  type UserSort,
+  type UserStatus,
+} from "@nexus/contracts";
+import { useText, type MessageKey } from "@nexus/i18n";
 import {
   usePeopleByIds,
   useRoleAssignments,
   useRoles,
-  useUsers,
+  useUserPage,
   useUsersWithoutStaffProfile,
 } from "@nexus/services";
 import {
@@ -20,6 +26,7 @@ import {
 import { Search, UserPlus, Users } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
+import { useSettled } from "../../app/useSettled";
 import { formatWhen, STATUS_KEY, STATUS_TONE } from "./accessShared";
 import { InviteUserModal } from "./InviteUserModal";
 import { UserDetail } from "./UserDetail";
@@ -39,26 +46,47 @@ export interface UsersTabProps {
 }
 
 const STATUSES: UserStatus[] = ["invited", "active", "suspended", "locked"];
+const SORTS: readonly (readonly [UserSort, MessageKey])[] = [
+  ["name", "m02.users.sort.name"],
+  ["-lastSignIn", "m02.users.sort.newest"],
+  ["lastSignIn", "m02.users.sort.oldest"],
+];
+/** What the tab asks for when it opens. */
+export const FIRST_USERS = { sort: "name", page: 1, pageSize: 25 } as const;
 
-/** Users list: search, status filter, minors' contact masked per role (G-6), invite and detail. */
+/** Users list, one page at a time from the server (NEX-893): search, status filter, minors' contact masked per role (G-6), invite and detail. */
 export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: UsersTabProps) {
   const t = useText();
   const { locale, timeZone } = useRuntime();
-  const users = useUsers();
-  const roles = useRoles(canManageRoles);
-  const assignments = useRoleAssignments(canManageRoles);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<UserStatus | "">("");
+  const [sort, setSort] = useState<UserSort>(FIRST_USERS.sort);
+  const [page, setPage] = useState<number>(FIRST_USERS.page);
+  const [pageSize, setPageSize] = useState<number>(FIRST_USERS.pageSize);
   const missing = useUsersWithoutStaffProfile(canInvite);
   const [onlyMissing, setOnlyMissing] = useState(false);
   const [inviteOpen, setInviteOpen] = useState(false);
   const [openUserId, setOpenUserId] = useState<string | null>(null);
 
+  const search = useSettled(query.trim());
+  const users = useUserPage({
+    sort,
+    ...(status ? { status } : {}),
+    ...(search ? { search } : {}),
+    page,
+    pageSize,
+  });
   const listed = onlyMissing ? missing : users;
-  const people = usePeopleByIds((listed.data?.items ?? []).map((user) => user.personId));
+  const shown = useMemo(() => listed.data?.items ?? [], [listed.data]);
+  const people = usePeopleByIds(shown.map((user) => user.personId));
+  const roles = useRoles(canManageRoles);
+  const assignments = useRoleAssignments(
+    shown.slice(0, LIST_IDS_MAX).map((user) => user.id),
+    canManageRoles,
+  );
   const rows = useMemo<UserRow[]>(() => {
     const roleName = new Map(roles.data?.items.map((r) => [r.id, r.name]));
-    return (listed.data?.items ?? []).map((user) => {
+    return shown.map((user) => {
       const person = people.byId.get(user.personId);
       const roleNames = (assignments.data?.items ?? [])
         .filter((a) => a.userId === user.id)
@@ -70,9 +98,11 @@ export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: User
         roleNames: [...new Set(roleNames)],
       };
     });
-  }, [listed.data, people.byId, roles.data, assignments.data]);
+  }, [shown, people.byId, roles.data, assignments.data]);
 
+  // The short list of accounts without a staff profile is here as a whole; the server has narrowed the long one.
   const visible = rows.filter((row) => {
+    if (!onlyMissing) return true;
     const q = query.trim().toLowerCase();
     const matches =
       !q || row.name.toLowerCase().includes(q) || row.user.email.toLowerCase().includes(q);
@@ -84,6 +114,7 @@ export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: User
       {
         id: "name",
         accessorFn: (row) => row.name,
+        enableSorting: onlyMissing,
         header: t("m02.users.colName"),
         meta: { primary: true },
         cell: ({ row }) =>
@@ -124,6 +155,7 @@ export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: User
       {
         id: "status",
         accessorFn: (row) => row.user.status,
+        enableSorting: onlyMissing,
         header: t("m02.users.colStatus"),
         cell: ({ row }) => (
           <Badge tone={STATUS_TONE[row.original.user.status]}>
@@ -134,6 +166,7 @@ export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: User
       {
         id: "lastSignIn",
         accessorFn: (row) => row.user.lastSignInAt ?? "",
+        enableSorting: onlyMissing,
         header: t("m02.users.colLastSignIn"),
         cell: ({ row }) =>
           row.original.user.lastSignInAt ? (
@@ -145,7 +178,7 @@ export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: User
           ),
       },
     ],
-    [t, canManageRoles, locale, timeZone],
+    [t, canManageRoles, locale, timeZone, onlyMissing],
   );
 
   const failed = listed.isError || people.isError;
@@ -159,7 +192,12 @@ export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: User
           label={t("common.search")}
           leading={<Search className="h-4 w-4" aria-hidden="true" />}
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          maxLength={100}
+          autoComplete="off"
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setPage(1);
+          }}
           containerClassName="w-full sm:w-72"
         />
         <Select
@@ -169,9 +207,24 @@ export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: User
             ...STATUSES.map((s) => ({ value: s, label: t(STATUS_KEY[s]) })),
           ]}
           value={status}
-          onChange={(e) => setStatus(e.target.value as UserStatus | "")}
+          onChange={(e) => {
+            setStatus(e.target.value as UserStatus | "");
+            setPage(1);
+          }}
           containerClassName="w-full sm:w-48"
         />
+        {!onlyMissing && (
+          <Select
+            label={t("m02.users.sortLabel")}
+            options={SORTS.map(([value, key]) => ({ value, label: t(key) }))}
+            value={sort}
+            onChange={(e) => {
+              setSort(e.target.value as UserSort);
+              setPage(1);
+            }}
+            containerClassName="w-full sm:w-48"
+          />
+        )}
         {canInvite && (
           <Checkbox
             label={t("m02.staff.filter")}
@@ -196,6 +249,17 @@ export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: User
         data={visible}
         getRowId={(row) => row.user.id}
         loading={listed.isPending || people.isLoading}
+        {...(onlyMissing
+          ? {}
+          : {
+              pagination: { page, pageSize, total: users.data?.total ?? 0 },
+              onPageChange: setPage,
+              onPageSizeChange: (size: number) => {
+                setPageSize(size);
+                setPage(1);
+              },
+              pageSizes: [25, 50, 100],
+            })}
         error={
           failed ? (
             <EmptyState

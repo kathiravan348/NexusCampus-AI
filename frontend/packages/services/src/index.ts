@@ -40,6 +40,7 @@ export {
   createOfflinePersister,
   shouldPersistQuery,
   shouldRetry,
+  useCutList,
   useLastSynced,
   useScopedQuery,
   useServices,

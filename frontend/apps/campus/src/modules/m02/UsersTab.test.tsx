@@ -1,5 +1,5 @@
 import { TENANT } from "@nexus/mocks";
-import { fireEvent, screen, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { MODULES } from "../../app/modules";
 import { persona, renderApp } from "../../test/renderApp";
@@ -20,9 +20,13 @@ describe("UsersTab", () => {
     expect(within(row).getByText(/oliver\.bennett@/)).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText("Search"), { target: { value: "helen" } });
-    expect(within(table).queryByText("Oliver Bennett")).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(within(table).queryByText("Oliver Bennett")).not.toBeInTheDocument(),
+    );
+    expect(within(table).getAllByRole("row")).toHaveLength(2);
     fireEvent.change(screen.getByLabelText("Search"), { target: { value: "" } });
     fireEvent.change(screen.getByLabelText("Status"), { target: { value: "locked" } });
+    await waitFor(() => expect(within(table).getAllByText("Locked")).toHaveLength(1));
     expect(within(table).getAllByRole("row")).toHaveLength(2);
   });
 });

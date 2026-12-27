@@ -16104,6 +16104,10 @@
     "valid": true
   },
   {
+    "text": "Latest sign-in first",
+    "valid": true
+  },
+  {
     "text": "Latest syncs",
     "valid": true
   },
@@ -16865,6 +16869,10 @@
   },
   {
     "text": "Longest drive without a break (minutes)",
+    "valid": true
+  },
+  {
+    "text": "Longest without sign-in first",
     "valid": true
   },
   {
@@ -18464,6 +18472,10 @@
     "valid": true
   },
   {
+    "text": "Name of the family or a member",
+    "valid": true
+  },
+  {
     "text": "Name of the program",
     "valid": true
   },
@@ -19629,6 +19641,10 @@
   },
   {
     "text": "No fairness rules configured",
+    "valid": true
+  },
+  {
+    "text": "No families match",
     "valid": true
   },
   {
@@ -27652,6 +27668,10 @@
     "valid": true
   },
   {
+    "text": "Search families",
+    "valid": true
+  },
+  {
     "text": "Search interface texts, customise wording per language, review history, and import or export overrides.",
     "valid": true
   },
@@ -31996,6 +32016,10 @@
     "valid": true
   },
   {
+    "text": "This list is very long",
+    "valid": true
+  },
+  {
     "text": "This loan changed. Refresh and try again.",
     "valid": true
   },
@@ -32041,6 +32065,10 @@
   },
   {
     "text": "This page does not exist, or it is not online right now.",
+    "valid": true
+  },
+  {
+    "text": "This page or search needs the internet",
     "valid": true
   },
   {
@@ -32853,6 +32881,10 @@
   },
   {
     "text": "Try another name or learner number.",
+    "valid": true
+  },
+  {
+    "text": "Try another part of the name.",
     "valid": true
   },
   {
@@ -35505,6 +35537,10 @@
   },
   {
     "text": "You see only reports on data that you may read.",
+    "valid": true
+  },
+  {
+    "text": "You see {shown, number} of {total, number} entries. Use a filter or a search to find the others.",
     "valid": true
   },
   {
@@ -40496,6 +40532,10 @@
     "valid": true
   },
   {
+    "text": "{total, number} பதிவுகளில் {shown, number} மட்டும் காட்டப்படுகின்றன. மற்றவற்றைக் காண வடிகட்டி அல்லது தேடலைப் பயன்படுத்துங்கள்.",
+    "valid": true
+  },
+  {
     "text": "{total, plural, one {# सत्र} other {# सत्रों}} में से {used, number} उपयोग हुए",
     "valid": true
   },
@@ -43944,6 +43984,10 @@
     "valid": true
   },
   {
+    "text": "आप {total, number} में से {shown, number} प्रविष्टियाँ देख रहे हैं। बाकी खोजने के लिए फ़िल्टर या खोज का उपयोग करें।",
+    "valid": true
+  },
+  {
     "text": "आप अपनी अंतिम व्यवस्थापक भूमिका नहीं हटा सकते।",
     "valid": true
   },
@@ -45609,6 +45653,10 @@
   },
   {
     "text": "इस पृष्ठ को खोज इंजनों से छिपाएँ",
+    "valid": true
+  },
+  {
+    "text": "इस पेज या खोज के लिए इंटरनेट चाहिए",
     "valid": true
   },
   {
@@ -50429,6 +50477,10 @@
   },
   {
     "text": "कोई पद निर्धारित नहीं",
+    "valid": true
+  },
+  {
+    "text": "कोई परिवार नहीं मिला",
     "valid": true
   },
   {
@@ -55892,6 +55944,10 @@
     "valid": true
   },
   {
+    "text": "नाम का कोई दूसरा भाग लिखकर देखें।",
+    "valid": true
+  },
+  {
     "text": "नाम दोनों ओर बदला गया",
     "valid": true
   },
@@ -57136,6 +57192,10 @@
     "valid": true
   },
   {
+    "text": "परिवार खोजें",
+    "valid": true
+  },
+  {
     "text": "परिवार जोड़ें",
     "valid": true
   },
@@ -57149,6 +57209,10 @@
   },
   {
     "text": "परिवार पृष्ठ लोड नहीं हो सका।",
+    "valid": true
+  },
+  {
+    "text": "परिवार या किसी सदस्य का नाम",
     "valid": true
   },
   {
@@ -64736,6 +64800,10 @@
     "valid": true
   },
   {
+    "text": "यह सूची बहुत लंबी है",
+    "valid": true
+  },
+  {
     "text": "यह स्लॉट किसी मौजूदा समय-सारणी स्लॉट से टकराता है।",
     "valid": true
   },
@@ -69796,6 +69864,14 @@
     "valid": true
   },
   {
+    "text": "सबसे पुराना साइन-इन पहले",
+    "valid": true
+  },
+  {
+    "text": "सबसे हालिया साइन-इन पहले",
+    "valid": true
+  },
+  {
     "text": "सभा स्थल पर किसी को दर्ज किया गया",
     "valid": true
   },
@@ -74053,6 +74129,10 @@
   },
   {
     "text": "அண்மை ஒத்திசைவுகள்",
+    "valid": true
+  },
+  {
+    "text": "அண்மையில் உள்நுழைந்தவர் முதலில்",
     "valid": true
   },
   {
@@ -78904,6 +78984,10 @@
     "valid": true
   },
   {
+    "text": "இந்தப் பக்கம் அல்லது தேடலுக்கு இணையம் தேவை",
+    "valid": true
+  },
+  {
     "text": "இந்தப் பக்கம் ஆன்லைனில் மட்டுமே இயங்கும். இணையத்துடன் இணைத்து மீண்டும் முயலவும்.",
     "valid": true
   },
@@ -78949,6 +79033,10 @@
   },
   {
     "text": "இந்தப் பட்டியல் இந்தச் சாதனத்தில் சேமிக்கப்படவில்லை. இதைப் பார்க்க இணையத்துடன் இணையவும்.",
+    "valid": true
+  },
+  {
+    "text": "இந்தப் பட்டியல் மிக நீளமானது",
     "valid": true
   },
   {
@@ -86256,6 +86344,10 @@
     "valid": true
   },
   {
+    "text": "குடும்பங்களைத் தேடுங்கள்",
+    "valid": true
+  },
+  {
     "text": "குடும்பங்கள்",
     "valid": true
   },
@@ -86329,6 +86421,10 @@
   },
   {
     "text": "குடும்பம்",
+    "valid": true
+  },
+  {
+    "text": "குடும்பம் அல்லது உறுப்பினரின் பெயர்",
     "valid": true
   },
   {
@@ -94400,6 +94496,10 @@
     "valid": true
   },
   {
+    "text": "நீண்ட காலம் உள்நுழையாதவர் முதலில்",
+    "valid": true
+  },
+  {
     "text": "நீண்ட பயணங்கள் மற்றும் வாடகை பேருந்துகள்",
     "valid": true
   },
@@ -98632,6 +98732,10 @@
     "valid": true
   },
   {
+    "text": "பெயரின் வேறு பகுதியை முயலுங்கள்.",
+    "valid": true
+  },
+  {
     "text": "பெயரில்லா",
     "valid": true
   },
@@ -99125,6 +99229,10 @@
   },
   {
     "text": "பொருந்தும் கற்பவர்கள் இல்லை",
+    "valid": true
+  },
+  {
+    "text": "பொருந்தும் குடும்பம் இல்லை",
     "valid": true
   },
   {

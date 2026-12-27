@@ -114,12 +114,24 @@ async def verify_audit_chain(auth: AuditReader, request: Request) -> AuditVerifi
 
 
 @router.get("/consents", response_model=Page[ConsentOut])
-async def consents(auth: ConsentReader, page: Paging) -> Page[ConsentOut]:
+async def consents(
+    auth: ConsentReader,
+    page: Paging,
+    purpose: Annotated[str | None, Query()] = None,
+    status: Annotated[str | None, Query()] = None,
+) -> Page[ConsentOut]:
     """Staff with `m02.user.read` see all consents; a guardian only their own family's."""
     db = auth.ctx.db
-    where, params = "", {}
+    conditions: list[str] = []
+    params: dict[str, Any] = {}
     if not auth.grants.has("m02.user.read"):
-        where, params = " WHERE person_id = ANY(:family)", {"family": sorted(await family_of(db, auth.ctx.person_id))}
+        conditions.append("person_id = ANY(:family)")
+        params["family"] = sorted(await family_of(db, auth.ctx.person_id))
+    for column, value in (("purpose", purpose), ("status", status)):
+        if value:
+            conditions.append(f"{column} = :{column}")
+            params[column] = value
+    where = " WHERE " + " AND ".join(conditions) if conditions else ""
     total = (await db.execute(text("SELECT count(*) FROM consents" + where), params)).scalar_one()  # noqa: S608
     rows = (
         (

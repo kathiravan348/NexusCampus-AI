@@ -1,6 +1,7 @@
-import { ApiErrorSchema, type ApiError } from "@nexus/contracts";
+import { ApiErrorSchema, PAGE_SIZE_MAX, type ApiError } from "@nexus/contracts";
 import { API_BASE, type DataMode } from "./config";
 import { noteEdge } from "./edge";
+import { gatherPages } from "./pages";
 
 /** Any schema with `parse` — a Zod schema from `@nexus/contracts` or a response schema built from them. */
 export interface Parser<T> {
@@ -54,6 +55,8 @@ export type QueryParams = Readonly<Record<string, string | number | boolean | nu
 export interface RequestOptions {
   readonly signal?: AbortSignal;
   readonly headers?: Readonly<Record<string, string>>;
+  /** No limit on the rows of a whole list: only where a missing row is a danger, e.g. an emergency roll. */
+  readonly everyRow?: boolean;
 }
 
 export type WriteMethod = "POST" | "PUT" | "PATCH" | "DELETE";
@@ -100,8 +103,15 @@ export class ApiClient {
     this.options = options;
   }
 
+  /**
+   * Reads one answer. A list asked for with `PAGE_SIZE_MAX` and no page number is wanted as a whole: the other pages
+   * follow, up to `LIST_ROWS_MAX` rows; a list that is longer still comes back marked (`cutList`).
+   */
   get<T>(path: string, schema: Parser<T>, query?: QueryParams, init?: RequestOptions): Promise<T> {
-    return this.request("GET", path, undefined, schema, query, init);
+    const read = (page?: number) =>
+      this.request("GET", path, undefined, schema, page ? { ...query, page } : query, init);
+    const wantsAll = query?.["pageSize"] === PAGE_SIZE_MAX && query["page"] === undefined;
+    return wantsAll ? gatherPages(read, init?.everyRow) : read();
   }
 
   send<T>(

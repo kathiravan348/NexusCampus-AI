@@ -168,6 +168,46 @@ def test_a_name_that_may_not_be_read_is_not_found(school: Engine, client: TestCl
                 )
 
 
+USERS = "/api/v1/users"
+
+
+@pytest.fixture
+def accounts(school: Engine) -> Iterator[Engine]:
+    with school.begin() as conn:
+        conn.execute(
+            text(
+                "INSERT INTO users (id, tenant_id, person_id, email, status, mfa_enabled, passkey_count, sso_only, "
+                "last_sign_in_at) VALUES "
+                "('s890-a', 'ten-ls', 's890-a', 'first@s890.test', 'active', false, 0, false, '2026-05-01T00:00:00Z'), "
+                "('s890-b', 'ten-ls', 's890-b', 'second@s890.test', 'invited', false, 0, false, NULL), "
+                "('s890-c', 'ten-ls', 's890-c', 'third@s890.test', 'active', false, 0, false, '2026-06-01T00:00:00Z')"
+            )
+        )
+    yield school
+    with school.begin() as conn:
+        conn.execute(text("DELETE FROM users WHERE id LIKE 's890-%'"))
+
+
+def test_accounts_by_words_filters_and_order(accounts: Engine, client: TestClient, kc: FakeKeycloak) -> None:
+    """NEX-893"""
+    sign_in(client, kc)
+    assert _find(client, USERS, search="searchtest", sort="name") == ["s890-b", "s890-c", "s890-a"]
+    assert _find(client, USERS, search="searchtest", sort="-lastSignIn") == ["s890-c", "s890-a", "s890-b"]
+    assert _find(client, USERS, search="searchtest", sort="lastSignIn") == ["s890-a", "s890-c", "s890-b"]
+    assert _find(client, USERS, search="second@s890") == ["s890-b"]
+    assert _find(client, USERS, search="searchtest", status="invited") == ["s890-b"]
+    by_id = client.get(USERS, params={"ids": "s890-c,nobody", "sort": "name"}).json()
+    assert [row["id"] for row in by_id["items"]] == ["s890-c"]
+    for wrong in ("status=gone", "sort=email", "ids=,"):
+        assert client.get(f"{USERS}?{wrong}").status_code == 400
+    everyone = client.get("/api/v1/role-assignments").json()
+    somebody = everyone["items"][0]["userId"]
+    only = client.get("/api/v1/role-assignments", params={"userIds": f"{somebody},nobody"}).json()
+    assert only["total"] == sum(row["userId"] == somebody for row in everyone["items"])
+    assert {row["userId"] for row in only["items"]} == {somebody}
+    assert client.get("/api/v1/role-assignments?userIds=,").status_code == 400
+
+
 def test_searching_needs_the_token_and_works_while_frozen(
     school: Engine, client: TestClient, kc: FakeKeycloak, caplog: pytest.LogCaptureFixture
 ) -> None:
