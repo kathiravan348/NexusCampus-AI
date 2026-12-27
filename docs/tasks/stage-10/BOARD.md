@@ -4,9 +4,9 @@
 > `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5). **SP** = security pass (D168).
 > Ideas are in [`ENHANCEMENTS.md`](../../ENHANCEMENTS.md), without the `ENH-` prefix here. Rules: [`STANDARDS.md`](../../STANDARDS.md).
 
-**Step:** in build since 2026-12-26 (D340). List and order approved by the Owner on 2026-12-24 (D310).
+**Step:** built; waits for the release approval of the Owner (D340). List and order approved by the Owner on 2026-12-24 (D310).
 **Goal:** each person opens the product and sees what needs doing, and the people chosen by the admin can view cameras safely.
-**Builder:** Claude, one task at a time (D340); both full checks on `main` once per 5 to 10 tasks (last: 2026-12-27 after NEX-870: both green) · **Tasks:** 27 (NEX-851–873, 883–886), checked again when the stage opens
+**Builder:** Claude, one task at a time (D340); both full checks on `main` once per 5 to 10 tasks (last: 2026-12-27 with NEX-873: both green) · **Tasks:** 27 (NEX-851–873, 883–886), checked again when the stage opens
 
 ## How this stage works
 - Dashboards come first; cameras do not depend on them and can move earlier if the Owner wants.
@@ -68,7 +68,7 @@
 |---|---|---|---|---|---|
 | NEX-871 | Camera privacy and security check, with a real camera and recorder — **SP** (part 1 without equipment is done; part 2 waits for the devices, [steps](../../review/STAGE-10-DEVICE-TEST.md)) | in-progress | Claude | 867, 870 | CAM-001, CAM-002, CAM-003 |
 | NEX-872 | Owner review build: [walkthrough](../../review/STAGE-10-WALKTHROUGH.md) (feedback of the Owner stays on the checklist) | done | Claude | 851–871 | — |
-| NEX-873 | Harden and release: offline, languages, accessibility, security, install, upgrade, guides — **SP** | draft | — | 872 | — |
+| NEX-873 | Harden and release: offline, languages, accessibility, security, install, upgrade, guides — **SP** ([report](../../review/STAGE-10-RELEASE.md)) | done | Claude | 872 | — |
 
 ## Moved from Stage 9
 

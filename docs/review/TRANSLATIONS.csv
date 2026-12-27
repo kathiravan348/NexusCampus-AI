@@ -2629,6 +2629,7 @@ app,m25.child.sectionLabel,Children and quick links,Accessible label for the chi
 app,m25.child.label,Child,Label for the child selector when a guardian has more than one child.,बच्चा,குழந்தை,to check
 app,m25.child.fallback,Child,Fallback display name when a child's name and learner number are unavailable.,बच्चा,குழந்தை,to check
 app,m25.child.linksLabel,Child pages,Accessible label for the list of module links under the child switcher.,बच्चे के पृष्ठ,குழந்தை பக்கங்கள்,to check
+app,m25.child.figures,At a glance,Heading of the first figures of one child in the family or learner portal.,एक नज़र में,ஒரு பார்வையில்,to check
 app,m25.cards.listLabel,Summary cards,Accessible label for the list of family portal summary cards.,सारांश कार्ड,சுருக்க அட்டைகள்,to check
 app,m25.cards.allChildrenNote,Totals for all your children,"Note shown once above summary cards when a guardian has two or more children, explaining that counts combine all children.",आपके सभी बच्चों का कुल योग,உங்கள் அனைத்து குழந்தைகளுக்குமான மொத்த எண்ணிக்கை,to check
 app,m25.severity.info,Info,Text badge label for an informational summary card severity.,जानकारी,தகவல்,to check
@@ -2675,6 +2676,146 @@ app,m28.unit.days,"{value, plural, one {# day} other {# days}}",Duration of a me
 app,m28.trend.up,Increasing,Text for an upward trend.,बढ़ रहा है,அதிகரிக்கிறது,to check
 app,m28.trend.down,Decreasing,Text for a downward trend.,घट रहा है,குறைகிறது,to check
 app,m28.trend.flat,No change,Text for a flat trend.,कोई बदलाव नहीं,மாற்றமில்லை,to check
+app,m28.attention.title,Needs your attention,Heading of the list of work that waits for the signed-in staff member.,आपके ध्यान की ज़रूरत,உங்கள் கவனம் தேவை,to check
+app,m28.attention.empty,Nothing is waiting for you.,Shown when no work waits.,आपके लिए कुछ भी लंबित नहीं है।,உங்களுக்காக எதுவும் காத்திருக்கவில்லை.,to check
+app,m28.attention.failed,This list could not be updated.,Warning when the list of waiting work could not be loaded or refreshed.,यह सूची अपडेट नहीं हो सकी।,இந்தப் பட்டியலைப் புதுப்பிக்க முடியவில்லை.,to check
+app,m28.attention.due,Earliest date: {date},Why an item is on the list: the earliest date among the waiting items.,सबसे पहली तारीख: {date},முதல் தேதி: {date},to check
+app,m28.attention.late,"{late, plural, one {# is late} other {# are late}}. Earliest date: {date}","Why an item is on the list: how many passed their date, and the earliest date.","{late, plural, one {# में देरी हो चुकी है} other {# में देरी हो चुकी है}}। सबसे पहली तारीख: {date}","{late, plural, one {# தாமதமாகியுள்ளது} other {# தாமதமாகியுள்ளன}}. முதல் தேதி: {date}",to check
+app,m28.attention.undated,Waiting for you,Why an item is on the list when it has no date.,आपकी प्रतीक्षा में,உங்களுக்காகக் காத்திருக்கிறது,to check
+app,m28.attention.urgency.critical,Urgent,Badge: a legal date has passed or a child is not back in time.,अत्यावश्यक,அவசரம்,to check
+app,m28.attention.urgency.warning,Late,Badge: some of this work has passed its date.,देर,தாமதம்,to check
+app,m28.attention.urgency.info,To do,Badge: work that waits and is not late.,करना है,செய்ய வேண்டியது,to check
+app,m28.attention.kind.boardersLate,Boarders not back in time,Item: hostel out-passes whose return time has passed.,समय पर नहीं लौटे छात्रावासी,நேரத்திற்குத் திரும்பாத விடுதி மாணவர்கள்,to check
+app,m28.attention.kind.dataRequests,Requests about personal data,"Item: open requests of people to see, correct or delete their data.",व्यक्तिगत डेटा से जुड़े अनुरोध,தனிப்பட்ட தரவு குறித்த கோரிக்கைகள்,to check
+app,m28.attention.kind.registers,Attendance registers to finish,Item: attendance registers of the last 14 days that are still open.,पूरे करने वाले उपस्थिति रजिस्टर,முடிக்க வேண்டிய வருகைப் பதிவேடுகள்,to check
+app,m28.attention.kind.learnerLeave,Leave requests of learners,Item: leave requests of learners that wait for a decision.,शिक्षार्थियों के छुट्टी के अनुरोध,கற்பவர்களின் விடுப்புக் கோரிக்கைகள்,to check
+app,m28.attention.kind.marks,Marks to enter,Item: assessments whose date has passed and whose marks are not finished.,दर्ज किए जाने वाले अंक,பதிவு செய்ய வேண்டிய மதிப்பெண்கள்,to check
+app,m28.attention.kind.reportCards,Report cards to publish,Item: approved report cards that are not published yet.,प्रकाशित किए जाने वाले रिपोर्ट कार्ड,வெளியிட வேண்டிய மதிப்பெண் அறிக்கைகள்,to check
+app,m28.attention.kind.lessonPlans,Lesson plans to review,Item: lesson plans of colleagues that wait for a review.,समीक्षा के लिए पाठ योजनाएँ,மதிப்பாய்வுக்கான பாடத் திட்டங்கள்,to check
+app,m28.attention.kind.applications,Admission applications to decide,Item: submitted admission applications without a decision.,निर्णय के लिए प्रवेश आवेदन,முடிவு செய்ய வேண்டிய சேர்க்கை விண்ணப்பங்கள்,to check
+app,m28.attention.kind.overdueFees,Fee invoices past their date,Item: unpaid or part-paid fee invoices whose due date has passed.,देय तिथि पार कर चुके शुल्क बिल,கெடு தாண்டிய கட்டண விலைப்பட்டியல்கள்,to check
+app,m28.attention.kind.refunds,Fee refunds to decide,Item: fee refund requests that wait for a decision.,निर्णय के लिए शुल्क वापसी,முடிவு செய்ய வேண்டிய கட்டணத் திருப்பிச் செலுத்தல்கள்,to check
+app,m28.attention.kind.staffLeave,Leave requests of staff,Item: leave requests of colleagues that wait for a decision.,कर्मचारियों के छुट्टी के अनुरोध,பணியாளர்களின் விடுப்புக் கோரிக்கைகள்,to check
+app,m28.attention.kind.outPasses,Hostel out-passes to decide,Item: hostel out-pass requests that wait for a decision.,निर्णय के लिए छात्रावास आउट-पास,முடிவு செய்ய வேண்டிய விடுதி வெளிச்செல்லும் அனுமதிகள்,to check
+app,m28.attention.kind.purchases,Purchase requests to decide,Item: submitted purchase requests that wait for a decision.,निर्णय के लिए खरीद अनुरोध,முடிவு செய்ய வேண்டிய கொள்முதல் கோரிக்கைகள்,to check
+app,m28.attention.kind.repairs,Repairs nobody has taken,Item: open repair tickets that are not assigned yet.,मरम्मत के टिकट जिन्हें किसी ने नहीं लिया,யாரும் எடுக்காத பழுதுபார்ப்புகள்,to check
+app,m28.attention.kind.serviceRequests,Service desk requests,Item: open service desk requests.,सेवा डेस्क के अनुरोध,சேவை மையக் கோரிக்கைகள்,to check
+app,m28.figures.home.leader,Your institution at a glance,Heading of the first figures on a principal's or administrator's home.,आपका संस्थान एक नज़र में,உங்கள் நிறுவனம் ஒரு பார்வையில்,to check
+app,m28.figures.failed,These figures could not be updated.,Warning on figures when the last request failed and older ones are shown.,ये आँकड़े अपडेट नहीं हो सके।,இந்த எண்களைப் புதுப்பிக்க முடியவில்லை.,to check
+app,m28.figures.day,For {date},The day a figure is about; date is already formatted.,{date} के लिए,{date} க்கு,to check
+app,m28.figures.missing,"{count, plural, one {# register of this day is} other {# registers of this day are}} not handed in yet.",Warning that an attendance figure is incomplete.,"इस दिन के {count, plural, one {# रजिस्टर} other {# रजिस्टर}} अभी जमा नहीं हुए हैं।","இந்த நாளின் {count, plural, one {# பதிவேடு} other {# பதிவேடுகள்}} இன்னும் ஒப்படைக்கப்படவில்லை.",to check
+app,m28.figures.name.attendance,Attendance on the last school day,Label of the share of learners who attended on the last day with registers.,पिछले स्कूल दिन की उपस्थिति,கடைசி பள்ளி நாளின் வருகை,to check
+app,m28.figures.name.feesMonth,Fees received this month,Label of the sum of payments since the first day of this month.,इस महीने मिली फ़ीस,இந்த மாதம் பெற்ற கட்டணம்,to check
+app,m28.figures.name.feesOverdue,Overdue fees,Label of the sum still owed on invoices past their due date.,"बकाया फ़ीस, तारीख बीत चुकी",காலக்கெடு கடந்த கட்டணம்,to check
+app,m28.figures.name.applications,Open applications,Label of the number of admission applications without a final outcome.,खुले आवेदन,முடிவாகாத விண்ணப்பங்கள்,to check
+app,m28.figures.before.day,"{direction, select, up {Up from {value} on the school day before} down {Down from {value} on the school day before} other {Same as on the school day before}}",Change of a daily figure; value is already formatted.,"{direction, select, up {उससे पहले के स्कूल दिन के {value} से ज़्यादा} down {उससे पहले के स्कूल दिन के {value} से कम} other {उससे पहले के स्कूल दिन जितना}}","{direction, select, up {முந்தைய பள்ளி நாளின் {value} ஐ விட அதிகம்} down {முந்தைய பள்ளி நாளின் {value} ஐ விட குறைவு} other {முந்தைய பள்ளி நாளைப் போலவே}}",to check
+app,m28.figures.before.month,"{direction, select, up {Up from {value} by this day last month} down {Down from {value} by this day last month} other {Same as by this day last month}}",Change of a monthly figure against the same days of last month; value is already formatted.,"{direction, select, up {पिछले महीने इसी दिन तक के {value} से ज़्यादा} down {पिछले महीने इसी दिन तक के {value} से कम} other {पिछले महीने इसी दिन तक जितना}}","{direction, select, up {கடந்த மாதம் இதே நாள் வரையான {value} ஐ விட அதிகம்} down {கடந்த மாதம் இதே நாள் வரையான {value} ஐ விட குறைவு} other {கடந்த மாதம் இதே நாள் வரை இருந்ததைப் போலவே}}",to check
+app,m28.figures.series.attendanceDays,Attendance on the last school days,Title of the attendance trend.,पिछले स्कूल दिनों की उपस्थिति,கடந்த பள்ளி நாட்களின் வருகை,to check
+app,m28.figures.series.feesMonths,Fees received in the last six months,Title of the monthly fees trend; the current month is not finished.,पिछले छह महीनों में मिली फ़ीस,கடந்த ஆறு மாதங்களில் பெற்ற கட்டணம்,to check
+app,m28.figures.table,Show the numbers,Control that opens the table behind a chart.,संख्याएँ दिखाएँ,எண்களைக் காட்டு,to check
+app,m28.figures.column.day,Day,Column heading of a table with one row per day.,दिन,நாள்,to check
+app,m28.figures.column.month,Month,Column heading of a table with one row per month.,महीना,மாதம்,to check
+app,m28.figures.column.value,Figure,Column heading of the numbers behind a chart.,आँकड़ा,எண்,to check
+app,m28.page.totals,Totals so far,Heading above the older dashboard totals.,अब तक के कुल आँकड़े,இதுவரை மொத்தம்,to check
+app,m28.figures.home.teacher,Your teaching at a glance,Heading of the first figures on a teacher's home.,आपका शिक्षण एक नज़र में,உங்கள் கற்பித்தல் ஒரு பார்வையில்,to check
+app,m28.figures.name.lessonsToday,Lessons today,Label of the number of the teacher's own lessons today.,आज के पाठ,இன்றைய பாடவேளைகள்,to check
+app,m28.figures.name.ownAttendance,Attendance of your classes,Label of the share of learners who attended the teacher's own classes on the last school day.,आपकी कक्षाओं की उपस्थिति,உங்கள் வகுப்புகளின் வருகை,to check
+app,m28.figures.name.toMark,Work to mark,Label of the number of submissions without feedback in the teacher's own courses.,जाँचने के लिए काम,திருத்த வேண்டியவை,to check
+app,m28.figures.name.assessmentsWeek,Assessments due in the next 7 days,Label of the number of the teacher's own assessments due soon.,अगले 7 दिनों में होने वाले मूल्यांकन,அடுத்த 7 நாட்களில் உள்ள மதிப்பீடுகள்,to check
+app,m28.figures.home.accounts,Fees at a glance,Heading of the first figures for people who manage fees.,फ़ीस एक नज़र में,கட்டணங்கள் ஒரு பார்வையில்,to check
+app,m28.figures.name.feesToday,Fees received today,Label of the sum of payments received today.,आज मिली फ़ीस,இன்று பெற்ற கட்டணம்,to check
+app,m28.figures.name.feesWeek,Fees due in the next 7 days,Label of the sum still to be paid on invoices due from today to seven days ahead.,अगले 7 दिनों में देय फ़ीस,அடுத்த 7 நாட்களில் செலுத்த வேண்டிய கட்டணம்,to check
+app,m28.figures.home.transport,Transport at a glance,Heading of the first figures for people who manage transport.,परिवहन एक नज़र में,போக்குவரத்து ஒரு பார்வையில்,to check
+app,m28.figures.home.gate,The gate at a glance,Heading of the first figures for people who work at the gate.,गेट एक नज़र में,நுழைவாயில் ஒரு பார்வையில்,to check
+app,m28.figures.name.tripsToday,Bus trips today,Label of the number of trips of today that are not cancelled.,आज की बस यात्राएँ,இன்றைய பேருந்துப் பயணங்கள்,to check
+app,m28.figures.name.tripsRunning,Trips on the road,Label of the number of trips running now.,अभी चल रही यात्राएँ,இப்போது நடைபெறும் பயணங்கள்,to check
+app,m28.figures.name.tripsDelayed,Trips running late,Label of the number of running trips with a reported delay.,देर से चल रही यात्राएँ,தாமதமாகச் செல்லும் பயணங்கள்,to check
+app,m28.figures.name.tripsNoTaker,Trips without someone for attendance,Label of the number of trips of today with nobody chosen to take bus attendance.,बिना हाज़िरी लेने वाले की यात्राएँ,வருகை எடுப்பவர் இல்லாத பயணங்கள்,to check
+app,m28.figures.name.visitorsInside,Visitors inside,Label of the number of visitors who checked in and have not left.,अंदर मौजूद आगंतुक,உள்ளே உள்ள பார்வையாளர்கள்,to check
+app,m28.figures.name.visitorsExpected,Visitors expected today,Label of the number of announced visitors who have not arrived yet.,आज आने वाले आगंतुक,இன்று எதிர்பார்க்கப்படும் பார்வையாளர்கள்,to check
+app,m28.figures.name.visitorsLate,Visitors past their time,Label of the number of visitors still inside after the end of their visit.,समय के बाद भी अंदर मौजूद आगंतुक,நேரம் கடந்தும் உள்ளே உள்ள பார்வையாளர்கள்,to check
+app,m28.figures.name.childrenCollected,Children collected today,Label of the number of children handed over to a guardian today.,आज सौंपे गए बच्चे,இன்று ஒப்படைக்கப்பட்ட குழந்தைகள்,to check
+app,m28.attention.kind.tripsNoTaker,Bus trips without someone for attendance,Kind of waiting work: trips of today with nobody chosen to take bus attendance.,बिना हाज़िरी लेने वाले की बस यात्राएँ,வருகை எடுப்பவர் இல்லாத பேருந்துப் பயணங்கள்,to check
+app,m28.attention.kind.visitorsLate,Visitors still inside after their time,Kind of waiting work: visitors who should have left.,समय के बाद भी अंदर मौजूद आगंतुक,நேரம் கடந்தும் உள்ளே உள்ள பார்வையாளர்கள்,to check
+app,m28.attention.kind.feesDue,Fees to pay,Kind of waiting work for a family: open invoices of one child.,देने के लिए शुल्क,செலுத்த வேண்டிய கட்டணம்,to check
+app,m28.attention.kind.tripConsents,Trips waiting for your answer,Kind of waiting work for a family: trips or events of one child without a consent decision.,आपके जवाब का इंतज़ार कर रही यात्राएँ,உங்கள் பதிலுக்காகக் காத்திருக்கும் பயணங்கள்,to check
+app,m28.attention.kind.assignmentsDue,Work to hand in,Kind of waiting work for a learner: assignments not handed in yet.,जमा करने का काम,ஒப்படைக்க வேண்டிய பணிகள்,to check
+app,m28.attention.kind.leaveWaiting,Leave waiting for a decision,Kind of waiting work for a family: leave requests that staff have not decided.,निर्णय का इंतज़ार कर रही छुट्टी,முடிவுக்காகக் காத்திருக்கும் விடுப்பு,to check
+app,m28.figures.name.childAttendance,Attendance in the last 30 days,Label of the share of sessions one learner attended.,पिछले 30 दिनों की उपस्थिति,கடந்த 30 நாட்களின் வருகை,to check
+app,m28.figures.name.feesOpen,Fees still to pay,Label of the amount one learner's family still owes.,बाकी शुल्क,இன்னும் செலுத்த வேண்டிய கட்டணம்,to check
+app,m28.figures.module,At a glance,Heading of the figures at the top of a module's page.,एक नज़र में,ஒரே பார்வையில்,to check
+app,m28.figures.overTime,Show over time,Opens the charts under the figures of a module.,समय के साथ दिखाएँ,காலப்போக்கில் காட்டு,to check
+app,m28.numbers.title,My numbers,Heading above the figures a person chose for their own home.,मेरे आँकड़े,என் எண்கள்,to check
+app,m28.numbers.choose,Choose my numbers,Button that opens the list of figures to put on the own home.,मेरे आँकड़े चुनें,என் எண்களைத் தேர்ந்தெடு,to check
+app,m28.numbers.chooseHelp,"Pick up to {max, number} numbers for your home. You only see numbers your role may open.",Explains the list of figures.,"अपने होम के लिए अधिकतम {max, number} आँकड़े चुनें। आपको केवल वही आँकड़े दिखते हैं जिन्हें आपकी भूमिका खोल सकती है।","உங்கள் முகப்புக்கு அதிகபட்சம் {max, number} எண்களைத் தேர்ந்தெடுக்கவும். உங்கள் பொறுப்பு திறக்கக்கூடிய எண்கள் மட்டுமே தெரியும்.",to check
+app,m28.numbers.count,"{count, number} of {max, number} chosen",How many figures are ticked in the list.,"{max, number} में से {count, number} चुने गए","{max, number} இல் {count, number} தேர்ந்தெடுக்கப்பட்டன",to check
+app,m28.numbers.other,Other,Heading of figures whose module has no page in the menu.,अन्य,மற்றவை,to check
+app,m28.numbers.weekly,Weekly summary,Switch for a summary of the chosen numbers every Monday.,साप्ताहिक सारांश,வாராந்திரச் சுருக்கம்,to check
+app,m28.numbers.weeklyHelp,Every Monday you get a message when your summary is ready. The message shows no numbers.,Explains the weekly summary switch.,हर सोमवार सारांश तैयार होने पर आपको संदेश मिलता है। संदेश में कोई आँकड़ा नहीं होता।,ஒவ்வொரு திங்கட்கிழமையும் சுருக்கம் தயாரானதும் செய்தி வரும். செய்தியில் எண்கள் இருக்காது.,to check
+app,m28.numbers.saved,Your numbers were saved.,Confirmation after saving the chosen figures.,आपके आँकड़े सहेजे गए।,உங்கள் எண்கள் சேமிக்கப்பட்டன.,to check
+app,m28.numbers.week,Your week,Heading of the weekly summary.,आपका सप्ताह,உங்கள் வாரம்,to check
+app,m28.numbers.weekOf,"Counted on Monday, {date}",The day of the weekly summary; date is already formatted.,"सोमवार, {date} को गिना गया","திங்கள், {date} அன்று எண்ணப்பட்டது",to check
+app,m28.numbers.change,"{direction, select, up {{value}, up from {before} a week before} down {{value}, down from {before} a week before} same {{value}, the same as a week before} other {{value}}}",One line of the weekly summary; value and before are already formatted.,"{direction, select, up {{value}, एक सप्ताह पहले के {before} से अधिक} down {{value}, एक सप्ताह पहले के {before} से कम} same {{value}, एक सप्ताह पहले जितना ही} other {{value}}}","{direction, select, up {{value}, ஒரு வாரத்திற்கு முன் இருந்த {before} ஐ விட அதிகம்} down {{value}, ஒரு வாரத்திற்கு முன் இருந்த {before} ஐ விடக் குறைவு} same {{value}, ஒரு வாரத்திற்கு முன் இருந்த அதே அளவு} other {{value}}}",to check
+app,m28.figures.name.enquiriesOpen,Open enquiries,Figure: enquiries that did not become an application and are not lost.,खुली पूछताछ,திறந்த விசாரணைகள்,to check
+app,m28.figures.name.offersOpen,Offers without an answer,Figure: admission offers the family has not answered yet.,बिना जवाब के प्रस्ताव,பதில் வராத சேர்க்கை அழைப்புகள்,to check
+app,m28.figures.name.learnersEnrolled,Learners,Figure: learners who are enrolled or on leave.,शिक्षार्थी,கற்பவர்கள்,to check
+app,m28.figures.name.learnersNew,New this month,Figure: learners who joined this month.,इस महीने नए,இந்த மாதம் புதியவர்கள்,to check
+app,m28.figures.name.learnersNoClass,Without a class,Figure: learners who are in no class now.,बिना कक्षा के,வகுப்பு இல்லாதவர்கள்,to check
+app,m28.figures.name.registersOpen,"Registers still open, last 14 days",Figure: attendance registers that were not handed in.,"अब भी खुले रजिस्टर, पिछले 14 दिन","இன்னும் திறந்துள்ள பதிவேடுகள், கடந்த 14 நாட்கள்",to check
+app,m28.figures.name.assessmentsDue,Assessments in the next 7 days,Figure: assessments due soon.,अगले 7 दिनों के मूल्यांकन,அடுத்த 7 நாட்களின் மதிப்பீடுகள்,to check
+app,m28.figures.name.marksWaiting,Past assessments not closed,Figure: assessments whose day has passed and that are still open or being marked.,बीत चुके मूल्यांकन जो बंद नहीं हुए,முடிக்கப்படாத கடந்த மதிப்பீடுகள்,to check
+app,m28.figures.name.papersSoon,Exam papers in the next 14 days,Figure: exam papers that are held soon.,अगले 14 दिनों के प्रश्नपत्र,அடுத்த 14 நாட்களின் தேர்வுத் தாள்கள்,to check
+app,m28.figures.name.papersNoSeats,"Of these, without seats",Figure: exam papers held soon for which no seat is given yet.,इनमें से बिना सीट के,இவற்றில் இருக்கை ஒதுக்கப்படாதவை,to check
+app,m28.figures.name.coursesPublished,Published courses,Figure: course spaces learners can open.,प्रकाशित पाठ्यक्रम,வெளியிடப்பட்ட பாடங்கள்,to check
+app,m28.figures.name.coursesDraft,Courses in draft,Figure: course spaces that are not published yet.,मसौदा पाठ्यक्रम,வரைவில் உள்ள பாடங்கள்,to check
+app,m28.figures.name.discussionsWeek,"Active discussions, last 7 days",Figure: discussions with a new post in the last seven days.,"सक्रिय चर्चाएँ, पिछले 7 दिन","செயலில் உள்ள விவாதங்கள், கடந்த 7 நாட்கள்",to check
+app,m28.figures.name.homeworkOpen,Open homework,Figure: homework learners can hand in now.,खुला गृहकार्य,திறந்த வீட்டுப்பாடம்,to check
+app,m28.figures.name.homeworkDue,Homework due in the next 7 days,Figure: homework with a due date soon.,अगले 7 दिनों में देय गृहकार्य,அடுத்த 7 நாட்களில் முடிக்க வேண்டிய வீட்டுப்பாடம்,to check
+app,m28.figures.name.homeworkToMark,"Handed in, without feedback",Figure: homework handed in that nobody has marked yet.,"जमा, बिना फ़ीडबैक के","சமர்ப்பித்தவை, கருத்து இல்லாதவை",to check
+app,m28.figures.name.testsOpen,Tests open now,Figure: online tests learners can take now.,अभी खुले टेस्ट,இப்போது திறந்துள்ள தேர்வுகள்,to check
+app,m28.figures.name.testsSoon,Tests opening in the next 7 days,Figure: online tests that open soon.,अगले 7 दिनों में खुलने वाले टेस्ट,அடுத்த 7 நாட்களில் திறக்கும் தேர்வுகள்,to check
+app,m28.figures.name.testsToMark,Attempts waiting for marks,Figure: finished test attempts that are not marked yet.,अंकों की प्रतीक्षा में प्रयास,மதிப்பெண்ணுக்குக் காத்திருக்கும் முயற்சிகள்,to check
+app,m28.figures.name.loansOut,Items on loan,Figure: library items that are lent out.,उधार दी गई सामग्री,கடனில் உள்ள பொருட்கள்,to check
+app,m28.figures.name.loansOverdue,Overdue loans,Figure: library loans past their due date.,देर से लौटने वाले उधार,தாமதமான கடன்கள்,to check
+app,m28.figures.name.holdsReady,Holds ready to collect,Figure: reserved library items that wait for their reader.,लेने के लिए तैयार आरक्षण,எடுத்துச் செல்லத் தயாரான முன்பதிவுகள்,to check
+app,m28.figures.name.diaryToday,Children with a diary entry today,Figure: children for whom something was written today.,आज डायरी में दर्ज बच्चे,இன்று நாட்குறிப்பில் பதிவான குழந்தைகள்,to check
+app,m28.figures.name.summariesDraft,Day summaries not sent today,Figure: today's summaries for families that are still drafts.,आज न भेजे गए दिन के सारांश,இன்று அனுப்பப்படாத நாள் சுருக்கங்கள்,to check
+app,m28.figures.name.staffActive,Staff at work here,"Figure: people with a current employment, also those who gave notice.",यहाँ कार्यरत कर्मचारी,இங்கு பணிபுரியும் பணியாளர்கள்,to check
+app,m28.figures.name.positionsOpen,Positions to fill,Figure: open positions with fewer people than planned.,भरे जाने वाले पद,நிரப்ப வேண்டிய பணியிடங்கள்,to check
+app,m28.figures.name.joiningTasks,Open joining tasks,Figure: tasks for new staff that are not done yet.,शेष कार्यग्रहण कार्य,முடியாத சேர்க்கைப் பணிகள்,to check
+app,m28.figures.name.contractsEnding,Contracts ending in 30 days,Figure: employments with an end date soon.,30 दिनों में समाप्त होने वाले अनुबंध,30 நாட்களில் முடியும் ஒப்பந்தங்கள்,to check
+app,m28.figures.name.payRunsOpen,Pay runs in preparation,"Figure: pay runs that are a draft or calculated, not approved.",तैयारी में वेतन प्रक्रियाएँ,தயாரிப்பில் உள்ள ஊதியச் சுற்றுகள்,to check
+app,m28.figures.name.payRunsToPay,"Pay runs approved, not paid",Figure: approved pay runs that wait for payment.,"स्वीकृत, पर भुगतान बाकी वेतन प्रक्रियाएँ","ஒப்புதல் பெற்று, செலுத்தப்படாத ஊதியச் சுற்றுகள்",to check
+app,m28.figures.name.leaveToDecide,Leave requests to decide,Figure: leave requests of staff that wait for an answer.,निर्णय की प्रतीक्षा में छुट्टी के अनुरोध,முடிவுக்குக் காத்திருக்கும் விடுப்புக் கோரிக்கைகள்,to check
+app,m28.figures.name.staffOnLeave,Staff on leave today,Figure: staff with approved leave today.,आज छुट्टी पर कर्मचारी,இன்று விடுப்பில் உள்ள பணியாளர்கள்,to check
+app,m28.figures.name.staffAbsent,Staff absent today,Figure: staff marked absent today.,आज अनुपस्थित कर्मचारी,இன்று வராத பணியாளர்கள்,to check
+app,m28.figures.name.stockLow,Items below their reorder level,Figure: stock items in a store with less than the reorder level.,पुनः ऑर्डर स्तर से कम सामग्री,மறு ஆர்டர் அளவுக்குக் கீழ் உள்ள பொருட்கள்,to check
+app,m28.figures.name.stockOut,Items that ran out,Figure: stock items in a store with nothing left.,समाप्त सामग्री,தீர்ந்துபோன பொருட்கள்,to check
+app,m28.figures.name.assetsRepair,Assets under repair,Figure: assets that are being repaired.,मरम्मत में परिसंपत्तियाँ,பழுதுபார்ப்பில் உள்ள சொத்துகள்,to check
+app,m28.figures.name.requestsToDecide,Purchase requests to decide,Figure: purchase requests that wait for an answer.,निर्णय की प्रतीक्षा में खरीद अनुरोध,முடிவுக்குக் காத்திருக்கும் கொள்முதல் கோரிக்கைகள்,to check
+app,m28.figures.name.ordersWaiting,Orders waiting for goods,Figure: purchase orders whose goods have not all arrived.,सामान की प्रतीक्षा में ऑर्डर,பொருட்களுக்குக் காத்திருக்கும் ஆர்டர்கள்,to check
+app,m28.figures.name.invoicesToCheck,Supplier invoices to check,Figure: supplier invoices that are new or do not match the order.,जाँच के लिए आपूर्तिकर्ता बिल,சரிபார்க்க வேண்டிய சப்ளையர் விலைப்பட்டியல்கள்,to check
+app,m28.figures.name.invoicesToPay,Supplier invoices due in 7 days,Figure: checked supplier invoices to pay soon or already late.,7 दिनों में देय आपूर्तिकर्ता बिल,7 நாட்களில் செலுத்த வேண்டிய சப்ளையர் விலைப்பட்டியல்கள்,to check
+app,m28.figures.name.ticketsOpen,Open requests,Figure: service desk requests that are not solved yet.,खुले अनुरोध,திறந்த கோரிக்கைகள்,to check
+app,m28.figures.name.ticketsLate,Requests past their due time,Figure: open service desk requests that should have been solved.,समय सीमा पार अनुरोध,காலக்கெடு கடந்த கோரிக்கைகள்,to check
+app,m28.figures.name.ticketsNoOwner,Requests without a person,Figure: open service desk requests nobody is working on.,बिना ज़िम्मेदार व्यक्ति के अनुरोध,பொறுப்பாளர் இல்லாத கோரிக்கைகள்,to check
+app,m28.figures.name.bedsInUse,Beds in use,Figure: hostel beds given to a learner.,उपयोग में बिस्तर,பயன்பாட்டில் உள்ள படுக்கைகள்,to check
+app,m28.figures.name.bedsFree,Free beds,Figure: hostel beds nobody has.,खाली बिस्तर,காலியான படுக்கைகள்,to check
+app,m28.figures.name.outPassesToDecide,Out-passes to decide,Figure: requests of boarders to leave the hostel that wait for an answer.,निर्णय की प्रतीक्षा में आउट-पास,முடிவுக்குக் காத்திருக்கும் வெளியேறும் அனுமதிகள்,to check
+app,m28.figures.name.boardersLate,Boarders not back in time,Figure: boarders who are out after the time they had to be back.,समय पर न लौटे छात्रावासी,நேரத்தில் திரும்பாத விடுதி மாணவர்கள்,to check
+app,m28.figures.name.mealsOrdered,Pre-orders for today,Figure: meals ordered ahead for today that were not collected yet.,आज के पूर्व-ऑर्डर,இன்றைய முன் ஆர்டர்கள்,to check
+app,m28.figures.name.canteenSales,Canteen sales today,"Figure: how many sales the canteen made today, not the money.",आज कैंटीन की बिक्री,இன்றைய உணவக விற்பனைகள்,to check
+app,m28.figures.name.mealPlansActive,Meal plans in use,Figure: meal plans of learners that run today.,चालू भोजन योजनाएँ,நடப்பில் உள்ள உணவுத் திட்டங்கள்,to check
+app,m28.figures.name.shopToPrepare,Orders to prepare,Figure: paid orders of the campus store that are not ready.,तैयार किए जाने वाले ऑर्डर,தயார் செய்ய வேண்டிய ஆர்டர்கள்,to check
+app,m28.figures.name.shopToCollect,Orders ready to collect,Figure: orders of the campus store that wait for the buyer.,लेने के लिए तैयार ऑर्डर,எடுத்துச் செல்லத் தயாரான ஆர்டர்கள்,to check
+app,m28.figures.name.shopSales,Store sales today,"Figure: how many sales the campus store made today, not the money.",आज स्टोर की बिक्री,இன்றைய கடை விற்பனைகள்,to check
+app,m28.figures.name.eventsSoon,Events in the next 7 days,Figure: published events that start soon.,अगले 7 दिनों के कार्यक्रम,அடுத்த 7 நாட்களின் நிகழ்வுகள்,to check
+app,m28.figures.name.eventsDraft,Events in draft,Figure: events that are not published yet.,मसौदा कार्यक्रम,வரைவில் உள்ள நிகழ்வுகள்,to check
+app,m28.figures.name.eventRegistrations,Registrations for coming events,Figure: people registered for events that have not started.,आगामी कार्यक्रमों के पंजीकरण,வரவிருக்கும் நிகழ்வுகளுக்கான பதிவுகள்,to check
+app,m28.figures.name.outingsNow,Trips on the way now,Figure: school trips and outings that have left and are not back.,अभी चल रही यात्राएँ,இப்போது நடைபெறும் பயணங்கள்,to check
+app,m28.figures.name.outingsSoon,Trips leaving in 14 days,Figure: school trips and outings that leave soon.,14 दिनों में निकलने वाली यात्राएँ,14 நாட்களில் புறப்படும் பயணங்கள்,to check
+app,m28.figures.name.consentsOpen,Consents still open,Figure: learners on open trips whose family has not answered.,शेष सहमतियाँ,பதில் வராத ஒப்புதல்கள்,to check
+app,m28.figures.series.ownAttendanceDays,Attendance of your classes on the last school days,Title of the attendance trend of the teacher's own classes.,पिछले स्कूल दिनों में आपकी कक्षाओं की उपस्थिति,கடந்த பள்ளி நாட்களில் உங்கள் வகுப்புகளின் வருகை,to check
 app,m86.nav.title,Year-end rollover,Navigation label for reviewing year-end rollover.,वर्षांत कक्षा परिवर्तन,ஆண்டு இறுதி வகுப்பு மாற்றம்,to check
 app,m86.nav.summary,Review rollover runs and learner promotion decisions.,Summary on the rollover home tile.,वर्षांत कक्षा परिवर्तन और विद्यार्थियों की पदोन्नति के निर्णय देखें।,ஆண்டு இறுதி வகுப்பு மாற்றங்களையும் மாணவர்களின் தேர்ச்சி முடிவுகளையும் பார்க்கலாம்.,to check
 app,m86.page.intro,Select a run to review its totals and the decision for each learner.,Introduces the read-only rollover screen.,कुल संख्या और प्रत्येक विद्यार्थी का निर्णय देखने के लिए एक प्रक्रिया चुनें।,மொத்த எண்ணிக்கையையும் ஒவ்வொரு மாணவருக்கான முடிவையும் பார்க்க ஒரு செயலாக்கத்தைத் தேர்ந்தெடுக்கவும்.,to check
@@ -10243,6 +10384,37 @@ app,m74.field.capacity,Capacity,Report field.,क्षमता,கொள்ள
 app,m74.field.department,Department,Report field.,विभाग,துறை,to check
 app,m74.field.staffCount,Staff,Report field: number of staff.,कर्मचारी,பணியாளர்கள்,to check
 app,m74.field.feesOutstandingMinor,Amount still owed,Report field: part of the invoices that is not paid yet. Only for people who manage fees.,बकाया राशि,நிலுவைத் தொகை,to check
+app,m74.field.subject,Subject,Report field.,विषय,பாடம்,to check
+app,m74.field.markedCount,Marks entered,Report field: number of these.,दर्ज अंक,பதிவான மதிப்பெண்கள்,to check
+app,m74.field.missedCount,Absent,Report field: number of these.,अनुपस्थित,வராதவர்கள்,to check
+app,m74.field.markPercent,Mark in percent,Report field: a mark as a percentage of the highest possible mark.,अंक प्रतिशत में,மதிப்பெண் சதவீதம்,to check
+app,m74.field.exam,Exam,Report field.,परीक्षा,தேர்வு,to check
+app,m74.field.seatCount,Seats given,Report field: number of exam seats given to learners.,दी गई सीटें,ஒதுக்கிய இருக்கைகள்,to check
+app,m74.field.program,Program,Report field.,कार्यक्रम,பாடத்திட்டம்,to check
+app,m74.field.applicationCount,Applications,Report field: number of these.,आवेदन,விண்ணப்பங்கள்,to check
+app,m74.field.offeredCount,Offered a place,Report field: number of applications that were offered a place.,प्रवेश प्रस्ताव मिले,இடம் வழங்கப்பட்டவை,to check
+app,m74.field.enrolledCount,Enrolled,Report field: number of these.,नामांकित,சேர்ந்தவர்கள்,to check
+app,m74.field.rejectedCount,Not accepted,Report field: number of applications that were not accepted.,स्वीकार नहीं हुए,ஏற்கப்படாதவை,to check
+app,m74.field.withdrawnCount,Withdrawn,Report field: number of these.,वापस लिए गए,திரும்பப் பெற்றவை,to check
+app,m74.field.route,Route,Report field.,मार्ग,வழித்தடம்,to check
+app,m74.field.tripCount,Trips,Report field: number of these.,यात्राएँ,பயணங்கள்,to check
+app,m74.field.completedCount,Completed,Report field: number of these.,पूरी हुईं,முடிந்தவை,to check
+app,m74.field.cancelledCount,Cancelled,Report field: number of these.,रद्द,ரத்தானவை,to check
+app,m74.field.lateCount,Late trips,Report field: number of these.,देर से चली यात्राएँ,தாமதமான பயணங்கள்,to check
+app,m74.field.delayMinutes,Minutes late,Report field: how many minutes a transport trip was late.,देरी के मिनट,தாமத நிமிடங்கள்,to check
+app,m74.field.campus,Campus,Report field.,परिसर,வளாகம்,to check
+app,m74.field.loanCount,Loans,Report field: number of library loans.,उधार दी गई सामग्री,கடன் வழங்கல்கள்,to check
+app,m74.field.returnedCount,Returned,Report field: number of these.,लौटाई गई,திருப்பித் தந்தவை,to check
+app,m74.field.overdueCount,Overdue,Report field: number of these.,लौटाने की तारीख बीती,தவணை கடந்தவை,to check
+app,m74.source.attendanceDaily,Daily attendance,Name of a data source that reports can use.,दैनिक उपस्थिति,தினசரி வருகை,to check
+app,m74.source.feeCollections,Fee collections,Name of a data source that reports can use.,शुल्क वसूली,கட்டண வசூல்,to check
+app,m74.source.enrolmentSummary,Enrolment summary,Name of a data source that reports can use.,नामांकन सारांश,சேர்க்கை சுருக்கம்,to check
+app,m74.source.staffAttendance,Staff attendance,Name of a data source that reports can use.,कर्मचारी उपस्थिति,பணியாளர் வருகை,to check
+app,m74.source.assessmentMarks,Marks,Name of a data source that reports can use.,अंक,மதிப்பெண்கள்,to check
+app,m74.source.examSeats,Exam seats,Name of a data source that reports can use.,परीक्षा की सीटें,தேர்வு இருக்கைகள்,to check
+app,m74.source.admissions,Admissions,Name of a data source that reports can use.,प्रवेश,மாணவர் சேர்க்கை விண்ணப்பங்கள்,to check
+app,m74.source.transportTrips,Transport trips,Name of a data source that reports can use.,परिवहन यात्राएँ,போக்குவரத்துப் பயணங்கள்,to check
+app,m74.source.libraryLoans,Library loans,Name of a data source that reports can use.,पुस्तकालय से उधार,நூலகக் கடன்கள்,to check
 app,m74.value.minorUnits,{value} (smallest currency unit),An amount in minor units whose currency is not known.,{value} (मुद्रा की सबसे छोटी इकाई),{value} (நாணயத்தின் மிகச்சிறிய அலகு),to check
 app,m74.fn.count,Count of {field},Aggregate of a field.,{field} की गिनती,{field} எண்ணிக்கை,to check
 app,m74.fn.sum,Sum of {field},Aggregate of a field.,{field} का जोड़,{field} கூட்டுத்தொகை,to check
@@ -10328,6 +10500,23 @@ app,m74.result.empty,Nothing matches this report.,Shown when a report has no row
 app,m74.result.of,Results: {name},Name of the table with the rows of a report.,परिणाम: {name},முடிவுகள்: {name},to check
 app,m74.result.yes,Yes,A true value in a report.,हाँ,ஆம்,to check
 app,m74.result.no,No,A false value in a report.,नहीं,இல்லை,to check
+app,m74.view.by,Put dates together,Choice of how the dates of a report are put together.,तारीखें इस तरह जोड़ें,தேதிகளைச் சேர்க்கும் விதம்,to check
+app,m74.view.day,Each day,Choice: one line for each day.,हर दिन,ஒவ்வொரு நாளும்,to check
+app,m74.view.week,Each week,Choice: one line for each week.,हर सप्ताह,ஒவ்வொரு வாரமும்,to check
+app,m74.view.month,Each month,Choice: one line for each month.,हर महीना,ஒவ்வொரு மாதமும்,to check
+app,m74.view.compare,Compare with the days before,Checkbox that shows the figures of the same number of days just before.,पिछले दिनों से तुलना करें,முந்தைய நாட்களுடன் ஒப்பிடு,to check
+app,m74.view.compared,"Before: {from} to {to}, the same number of days.",Says which days the figures are compared with.,"पहले: {from} से {to} तक, उतने ही दिन।","முன்பு: {from} முதல் {to} வரை, அதே எண்ணிக்கையிலான நாட்கள்.",to check
+app,m74.view.before,"{field}, before",Column with the figure of the days before.,"{field}, पहले","{field}, முன்பு",to check
+app,m74.view.change,"{field}, change",Column with the difference from the days before.,"{field}, बदलाव","{field}, மாற்றம்",to check
+app,m74.view.weekOf,Week from {date},"Name of a week in a report, by its first day.",{date} से शुरू सप्ताह,{date} முதல் வாரம்,to check
+app,m74.view.incomplete,Not complete,Mark on a period that is not over or only partly in the report.,अधूरा,முழுமையடையவில்லை,to check
+app,m74.view.unfinished,"This report runs up to today or later, so its last figures can still change.",Note under a report whose days are not over.,"यह रिपोर्ट आज या उसके बाद तक की है, इसलिए इसके आख़िरी आँकड़े अभी बदल सकते हैं।","இந்த அறிக்கை இன்று அல்லது அதற்குப் பிறகு வரை உள்ளது, எனவே கடைசி எண்கள் இன்னும் மாறலாம்.",to check
+app,m74.view.tooLong,There are too many lines to compare. Add a filter and try again.,Shown when a comparison would miss lines.,तुलना के लिए पंक्तियाँ बहुत ज़्यादा हैं। फ़िल्टर जोड़कर फिर कोशिश करें।,ஒப்பிட வரிகள் அதிகமாக உள்ளன. வடிகட்டியைச் சேர்த்து மீண்டும் முயலவும்.,to check
+app,m74.rows.open,{value}: open the rows behind it,Name of the button on a number in a report.,{value}: इसके पीछे की पंक्तियाँ खोलें,{value}: இதன் பின்னுள்ள வரிகளைத் திற,to check
+app,m74.rows.hint,Choose a number to see the rows behind it.,Hint above a report.,पीछे की पंक्तियाँ देखने के लिए कोई संख्या चुनें।,பின்னுள்ள வரிகளைப் பார்க்க ஓர் எண்ணைத் தேர்ந்தெடுக்கவும்.,to check
+app,m74.rows.title,Rows behind {line},Heading of the rows that one line of a report was made of.,{line} के पीछे की पंक्तियाँ,{line} பின்னுள்ள வரிகள்,to check
+app,m74.rows.all,all,Stands for the whole report where it has a single line.,पूरी रिपोर्ट,முழு அறிக்கை,to check
+app,m74.rows.close,Close the rows,Button that closes the rows behind a number.,पंक्तियाँ बंद करें,வரிகளை மூடு,to check
 app,m74.runStatus.queued,Waiting,Status of a run.,प्रतीक्षा में,காத்திருக்கிறது,to check
 app,m74.runStatus.running,Running,Status of a run.,चल रहा है,இயங்குகிறது,to check
 app,m74.runStatus.succeeded,Done,Status of a run.,पूरा हुआ,முடிந்தது,to check
@@ -11203,6 +11392,199 @@ app,m81.per.kg,kg CO₂e per kg,Field for an emission factor per kg.,प्र�
 app,m81.per.km,kg CO₂e per km,Field for an emission factor per km.,प्रति किमी किग्रा CO₂e,ஒரு கிமீ-க்கு கிகி CO₂e,to check
 app,m82.permission.trustRead,View trust centre,Permission description: View trust centre.,विश्वास केंद्र देखें,நம்பிக்கை மையத்தைப் பார்க்க,to check
 app,m82.permission.residencyRead,View data residency,Permission description: View data residency.,डेटा निवास देखें,தரவு இருப்பிடத்தைப் பார்க்க,to check
+app,m92.permission.camerasRead,View the camera list,"Permission description: View the camera list, without any video.",कैमरों की सूची देखना,கேமராக்களின் பட்டியலைப் பார்த்தல்,to check
+app,m92.permission.camerasManage,Manage cameras and recorders,Permission description: Add and change cameras and recorders.,कैमरे और रिकॉर्डर प्रबंधित करना,கேமராக்களையும் பதிவுக் கருவிகளையும் நிர்வகித்தல்,to check
+app,m92.permission.viewersManage,Choose who may watch cameras,"Permission description: Choose the people, cameras and hours, and end the access.","कैमरे कौन देख सकता है, यह चुनना",கேமராக்களை யார் பார்க்கலாம் என்பதைத் தேர்ந்தெடுத்தல்,to check
+app,m92.permission.viewingsRead,Read the camera viewing log,"Permission description: Read who watched which camera, and when.",कैमरा देखे जाने का लॉग पढ़ना,கேமரா பார்வைப் பதிவைப் படித்தல்,to check
+app,m92.nav.title,Cameras,Menu entry and page title of the cameras screen.,कैमरे,கேமராக்கள்,to check
+app,m92.nav.summary,Recorders and cameras by place,Home tile text of the cameras screen.,जगह के अनुसार रिकॉर्डर और कैमरे,இடம் வாரியாகப் பதிவுக் கருவிகளும் கேமராக்களும்,to check
+app,m92.page.intro,Video stays on your school's own recorder. This page never shows a picture.,Text under the title of the cameras screen.,वीडियो आपके स्कूल के अपने रिकॉर्डर पर ही रहता है। यह पृष्ठ कभी कोई तस्वीर नहीं दिखाता।,காணொளி உங்கள் பள்ளியின் சொந்தப் பதிவுக் கருவியிலேயே இருக்கும். இந்தப் பக்கம் எந்தப் படத்தையும் காட்டாது.,to check
+app,m92.page.private,"Cameras are never allowed in toilets, changing areas, sick rooms or counselling rooms.",Rule shown on the cameras screen and in the form for a new camera.,"शौचालय, कपड़े बदलने की जगह, बीमार कक्ष या परामर्श कक्ष में कैमरे कभी अनुमत नहीं हैं।","கழிப்பறை, உடை மாற்றும் இடம், நோயாளர் அறை, ஆலோசனை அறை ஆகியவற்றில் கேமராக்களுக்கு ஒருபோதும் அனுமதி இல்லை.",to check
+app,m92.recorder.list,Recorders,Heading of the list of recorders.,रिकॉर्डर,பதிவுக் கருவிகள்,to check
+app,m92.recorder.empty,No recorders yet,Shown when there is no recorder.,अभी कोई रिकॉर्डर नहीं,இன்னும் பதிவுக் கருவி இல்லை,to check
+app,m92.recorder.add,Add a recorder,Button and dialog title: add a recorder.,रिकॉर्डर जोड़ें,பதிவுக் கருவியைச் சேர்,to check
+app,m92.recorder.addBody,You find the address and the sign-in in the settings of the recorder. Use an account that can only view.,Help in the dialog that adds a recorder.,पता और साइन-इन रिकॉर्डर की सेटिंग में मिलते हैं। ऐसा खाता चुनें जो केवल देख सकता है।,முகவரியும் உள்நுழைவு விவரமும் பதிவுக் கருவியின் அமைப்புகளில் உள்ளன. பார்க்க மட்டும் முடியும் கணக்கைப் பயன்படுத்துங்கள்.,to check
+app,m92.recorder.added,The recorder was added.,Message after a recorder was added.,रिकॉर्डर जोड़ दिया गया।,பதிவுக் கருவி சேர்க்கப்பட்டது.,to check
+app,m92.recorder.change,Change recorder,Button: change a recorder.,रिकॉर्डर बदलें,பதிவுக் கருவியை மாற்று,to check
+app,m92.recorder.changeTitle,Change {name},Dialog title: change the named recorder or camera.,{name} बदलें,{name} ஐ மாற்று,to check
+app,m92.recorder.changeBody,The saved address and sign-in are never shown. Enter new ones only to replace them.,Help in the dialog that changes a recorder.,सहेजा गया पता और साइन-इन कभी नहीं दिखाए जाते। केवल बदलने के लिए नए दर्ज करें।,சேமித்த முகவரியும் உள்நுழைவு விவரமும் ஒருபோதும் காட்டப்படாது. மாற்ற மட்டும் புதியவற்றை உள்ளிடுங்கள்.,to check
+app,m92.recorder.replace,Replace the address and sign-in,Switch in the dialog that changes a recorder.,पता और साइन-इन बदलें,முகவரியையும் உள்நுழைவு விவரத்தையும் மாற்று,to check
+app,m92.recorder.campus,Campus,Field label: campus of a recorder.,परिसर,வளாகம்,to check
+app,m92.recorder.chooseCampus,Choose a campus,First choice of the campus field.,परिसर चुनें,வளாகத்தைத் தேர்ந்தெடுக்கவும்,to check
+app,m92.recorder.protocol,Connection,Field label: how the recorder is connected.,कनेक्शन,இணைப்பு,to check
+app,m92.recorder.address,Address on the school network,Field label: private network address of a recorder.,स्कूल नेटवर्क पर पता,பள்ளி நெட்வொர்க்கில் முகவரி,to check
+app,m92.recorder.addressHelp,For example 192.168.10.20. Internet addresses are not accepted.,Help of the address field.,उदाहरण: 192.168.10.20। इंटरनेट के पते स्वीकार नहीं किए जाते।,எடுத்துக்காட்டு: 192.168.10.20. இணைய முகவரிகள் ஏற்கப்படாது.,to check
+app,m92.recorder.port,Port,Field label: network port of a recorder.,पोर्ट,போர்ட்,to check
+app,m92.recorder.username,User name of the recorder,Field label: user name for the recorder.,रिकॉर्डर का उपयोगकर्ता नाम,பதிவுக் கருவியின் பயனர் பெயர்,to check
+app,m92.recorder.password,Password of the recorder,Field label: password for the recorder.,रिकॉर्डर का पासवर्ड,பதிவுக் கருவியின் கடவுச்சொல்,to check
+app,m92.recorder.videoPath,Path of the live picture,Field label: path of the live stream on a recorder that is connected by RTSP.,लाइव तस्वीर का पाथ,நேரடிப் படத்தின் பாதை,to check
+app,m92.recorder.videoPathHelp,"From the manual of the recorder, for example {example}. {mark} stands for the number of the camera. Without it nobody can watch.",Hint under the field for the path of the live stream. {example} is a path. {mark} is the word that the person types for the number of the camera.,"रिकॉर्डर की पुस्तिका से, जैसे {example}। {mark} की जगह कैमरे का नंबर आता है। इसके बिना कोई नहीं देख सकता।","ரெக்கார்டரின் கையேட்டிலிருந்து, எடுத்துக்காட்டாக {example}. {mark} என்பது கேமராவின் எண்ணைக் குறிக்கும். இது இல்லாமல் யாராலும் பார்க்க முடியாது.",to check
+app,m92.recorder.missing,Address and sign-in are missing,Shown on a recorder that nobody can reach yet.,पता और साइन-इन नहीं हैं,முகவரியும் உள்நுழைவு விவரமும் இல்லை,to check
+app,m92.list.name,Name,Field label: name of a recorder or camera.,नाम,பெயர்,to check
+app,m92.list.inUse,In use,Switch and state: the recorder or camera is in use.,उपयोग में,பயன்பாட்டில்,to check
+app,m92.list.off,Switched off,State: the recorder or camera is switched off.,बंद,அணைக்கப்பட்டது,to check
+app,m92.list.changed,The change was saved.,Message after a recorder or camera was changed.,बदलाव सहेजा गया।,மாற்றம் சேமிக்கப்பட்டது.,to check
+app,m92.camera.empty,No cameras on this recorder yet,Shown when a recorder has no camera.,इस रिकॉर्डर पर अभी कोई कैमरा नहीं,இந்தப் பதிவுக் கருவியில் இன்னும் கேமரா இல்லை,to check
+app,m92.camera.listOf,Cameras of {name},Accessible name of the camera list of a recorder.,{name} के कैमरे,{name} இன் கேமராக்கள்,to check
+app,m92.camera.add,Add a camera,Button: add a camera.,कैमरा जोड़ें,கேமராவைச் சேர்,to check
+app,m92.camera.addTitle,Add a camera to {name},Dialog title: add a camera to the named recorder.,{name} में कैमरा जोड़ें,{name} இல் கேமராவைச் சேர்,to check
+app,m92.camera.added,The camera was added.,Message after a camera was added.,कैमरा जोड़ दिया गया।,கேமரா சேர்க்கப்பட்டது.,to check
+app,m92.camera.change,Change camera,Button: change a camera.,कैमरा बदलें,கேமராவை மாற்று,to check
+app,m92.camera.changeBody,"The place cannot be changed. If the camera moves, switch it off here and add it again.",Help in the dialog that changes a camera.,जगह बदली नहीं जा सकती। कैमरा हटाया जाए तो उसे यहाँ बंद करें और फिर से जोड़ें।,"இடத்தை மாற்ற முடியாது. கேமரா இடம் மாறினால் இங்கே அணைத்து, மீண்டும் சேருங்கள்.",to check
+app,m92.camera.channel,Channel on the recorder,Field label: number of the camera on its recorder.,रिकॉर्डर पर चैनल,பதிவுக் கருவியில் சேனல்,to check
+app,m92.camera.channelNumber,Channel {number},Channel of a camera in the list.,चैनल {number},சேனல் {number},to check
+app,m92.camera.place,Place,Field label: kind of place of a camera.,जगह,இடம்,to check
+app,m92.camera.room,Room,Field label: room of a classroom camera.,कमरा,அறை,to check
+app,m92.camera.vehicle,Vehicle,Field label: vehicle of a bus camera.,वाहन,வாகனம்,to check
+app,m92.camera.choose,Choose one,First choice of the room and vehicle fields.,एक चुनें,ஒன்றைத் தேர்ந்தெடுக்கவும்,to check
+app,m92.camera.noPrivate,"I checked the picture: it shows no toilet, changing area, sick room or counselling room",Box that must be ticked before a camera is added.,"मैंने तस्वीर जाँची: इसमें कोई शौचालय, कपड़े बदलने की जगह, बीमार कक्ष या परामर्श कक्ष नहीं दिखता","நான் படத்தைச் சரிபார்த்தேன்: அதில் கழிப்பறை, உடை மாற்றும் இடம், நோயாளர் அறை, ஆலோசனை அறை எதுவும் தெரியவில்லை",to check
+app,m92.place.entrance,Gate or entrance,Kind of place of a camera.,गेट या प्रवेश द्वार,வாயில் அல்லது நுழைவாயில்,to check
+app,m92.place.corridor,Corridor or stairs,Kind of place of a camera.,गलियारा या सीढ़ियाँ,நடைபாதை அல்லது படிக்கட்டு,to check
+app,m92.place.outdoor,"Yard, field or parking",Kind of place of a camera.,"आँगन, मैदान या पार्किंग","முற்றம், மைதானம் அல்லது வாகன நிறுத்துமிடம்",to check
+app,m92.place.hall,"Hall, library or canteen",Kind of place of a camera.,"हॉल, पुस्तकालय या कैंटीन","அரங்கம், நூலகம் அல்லது உணவகம்",to check
+app,m92.place.classroom,Classroom or lab,Kind of place of a camera.,कक्षा या प्रयोगशाला,வகுப்பறை அல்லது ஆய்வகம்,to check
+app,m92.place.vehicle,Bus or other vehicle,Kind of place of a camera.,बस या अन्य वाहन,பேருந்து அல்லது வேறு வாகனம்,to check
+app,m92.health.ok,It answers. Last check: {time},State of a recorder that answers.,यह जवाब देता है। पिछली जाँच: {time},இது பதிலளிக்கிறது. கடைசிச் சோதனை: {time},to check
+app,m92.health.unreachable,It does not answer. Last check: {time},State of a recorder that does not answer.,यह जवाब नहीं देता। पिछली जाँच: {time},இது பதிலளிக்கவில்லை. கடைசிச் சோதனை: {time},to check
+app,m92.health.signIn,It refuses the sign-in. Last check: {time},State of a recorder that refuses the saved user name or password.,यह साइन-इन स्वीकार नहीं करता। पिछली जाँच: {time},இது உள்நுழைவை ஏற்கவில்லை. கடைசிச் சோதனை: {time},to check
+app,m92.health.notChecked,"Not checked yet. If this stays, ask the person who runs your NexusCampus server to allow the network of the recorders.",State of a recorder that was never checked.,अभी जाँच नहीं हुई। ऐसा ही रहे तो अपना NexusCampus सर्वर चलाने वाले व्यक्ति से रिकॉर्डर के नेटवर्क की अनुमति देने को कहें।,"இன்னும் சோதிக்கப்படவில்லை. இப்படியே இருந்தால், உங்கள் NexusCampus சேவையகத்தை நடத்துபவரிடம் பதிவுக் கருவிகளின் நெட்வொர்க்கை அனுமதிக்கச் சொல்லுங்கள்.",to check
+app,m92.health.ahead,Its clock is {minutes} min ahead,Clock of a recorder is ahead.,इसकी घड़ी {minutes} मिनट आगे है,இதன் கடிகாரம் {minutes} நிமிடம் முன்னே உள்ளது,to check
+app,m92.health.behind,Its clock is {minutes} min behind,Clock of a recorder is behind.,इसकी घड़ी {minutes} मिनट पीछे है,இதன் கடிகாரம் {minutes} நிமிடம் பின்னே உள்ளது,to check
+app,m92.health.silent,This recorder does not report: {list},Lists what the recorder cannot tell.,यह रिकॉर्डर इनकी जानकारी नहीं देता: {list},இந்தப் பதிவுக் கருவி இவற்றைத் தெரிவிப்பதில்லை: {list},to check
+app,m92.health.report.clock,its clock,Item in the list of what a recorder does not report.,इसकी घड़ी,அதன் கடிகாரம்,to check
+app,m92.health.report.signal,cameras that are offline,Item in the list of what a recorder does not report.,बंद पड़े कैमरे,இணைப்பில்லாத கேமராக்கள்,to check
+app,m92.health.report.picture,covered cameras,Item in the list of what a recorder does not report.,ढके हुए कैमरे,மறைக்கப்பட்ட கேமராக்கள்,to check
+app,m92.health.report.recording,gaps in recording,Item in the list of what a recorder does not report.,रिकॉर्डिंग में अंतराल,பதிவில் இடைவெளிகள்,to check
+app,m92.problem.now,Problems now,Heading of the list of current camera problems.,अभी की समस्याएँ,இப்போதுள்ள சிக்கல்கள்,to check
+app,m92.problem.none,No known problems,Shown when no camera problem is known.,कोई ज्ञात समस्या नहीं,தெரிந்த சிக்கல்கள் இல்லை,to check
+app,m92.problem.earlier,Earlier problems,Heading of the list of ended camera problems.,पहले की समस्याएँ,முந்தைய சிக்கல்கள்,to check
+app,m92.problem.since,Since {time},Start of a problem that is not over.,{time} से,{time} முதல்,to check
+app,m92.problem.period,{from} to {to},Start and end of a problem that is over.,{from} से {to} तक,{from} முதல் {to} வரை,to check
+app,m92.problem.recorderOffline,Recorder does not answer,Kind of camera problem.,रिकॉर्डर जवाब नहीं देता,பதிவுக் கருவி பதிலளிக்கவில்லை,to check
+app,m92.problem.signIn,Recorder refuses the sign-in,Kind of camera problem.,रिकॉर्डर साइन-इन स्वीकार नहीं करता,பதிவுக் கருவி உள்நுழைவை ஏற்கவில்லை,to check
+app,m92.problem.clock,Recorder shows the wrong time,Kind of camera problem.,रिकॉर्डर का समय गलत है,பதிவுக் கருவி தவறான நேரத்தைக் காட்டுகிறது,to check
+app,m92.problem.offline,Camera is offline,Kind of camera problem.,कैमरा बंद पड़ा है,கேமரா இணைப்பில் இல்லை,to check
+app,m92.problem.covered,"Camera is covered, moved or too dark",Kind of camera problem.,"कैमरा ढका, हिला या बहुत अँधेरे में है","கேமரா மறைக்கப்பட்டுள்ளது, நகர்ந்துள்ளது அல்லது மிக இருட்டாக உள்ளது",to check
+app,m92.problem.gap,Nothing recorded for a day,Kind of camera problem.,एक दिन से कुछ रिकॉर्ड नहीं हुआ,ஒரு நாளாக எதுவும் பதிவாகவில்லை,to check
+app,m92.tab.cameras,Cameras,Tab with the recorders and cameras.,कैमरे,கேமராக்கள்,to check
+app,m92.viewer.title,Who may watch,Tab and heading: the people chosen to watch cameras.,कौन देख सकता है,யார் பார்க்கலாம்,to check
+app,m92.viewer.intro,Nobody can watch a camera until you choose them here by name. Parents and learners can never be chosen.,Text above the list of people who may watch cameras.,"जब तक आप यहाँ नाम से किसी को नहीं चुनते, कोई कैमरा नहीं देख सकता। माता-पिता और विद्यार्थी कभी नहीं चुने जा सकते।",நீங்கள் இங்கே பெயரைத் தேர்ந்தெடுக்கும் வரை யாராலும் கேமராவைப் பார்க்க முடியாது. பெற்றோரையும் மாணவர்களையும் ஒருபோதும் தேர்ந்தெடுக்க முடியாது.,to check
+app,m92.viewer.empty,Nobody may watch,Shown when nobody is chosen to watch cameras.,कोई नहीं देख सकता,யாரும் பார்க்க முடியாது,to check
+app,m92.viewer.earlier,Ended choices,Opens the list of people whose access to cameras was ended.,समाप्त किए गए चयन,முடிக்கப்பட்ட தேர்வுகள்,to check
+app,m92.viewer.state.active,May watch,State of a person who may watch cameras in the chosen hours.,देख सकते हैं,பார்க்கலாம்,to check
+app,m92.viewer.state.later,Starts later,State of a person whose first day to watch cameras is still to come.,बाद में शुरू,பின்னர் தொடங்கும்,to check
+app,m92.viewer.state.over,Last day has passed,State of a person whose last day to watch cameras has passed.,अंतिम दिन बीत गया,கடைசி நாள் முடிந்தது,to check
+app,m92.viewer.state.ended,Ended,State of a person whose access to cameras was ended.,समाप्त,முடிக்கப்பட்டது,to check
+app,m92.viewer.state.stopped,Cannot watch now,State of a chosen person whose role no longer allows watching.,अभी नहीं देख सकते,இப்போது பார்க்க முடியாது,to check
+app,m92.viewer.stoppedBody,"The role of this person no longer allows it, or they now drive a school bus. End this choice if it stays so.",Explains why a chosen person cannot watch cameras at the moment.,"इस व्यक्ति की भूमिका अब इसकी अनुमति नहीं देती, या वे अब स्कूल बस चलाते हैं। यदि ऐसा ही रहे तो यह चयन समाप्त करें।","இவரின் பொறுப்பு இப்போது இதை அனுமதிக்கவில்லை, அல்லது இவர் இப்போது பள்ளிப் பேருந்து ஓட்டுகிறார். இதே நிலை தொடர்ந்தால் இந்தத் தேர்வை முடிக்கவும்.",to check
+app,m92.viewer.days,From {from} to {to},First and last day on which a person may watch cameras. {from} and {to} are dates.,{from} से {to} तक,{from} முதல் {to} வரை,to check
+app,m92.viewer.chosenBy,"Chosen by {name}, {time}","Who chose the person, and when. {name} is a person, {time} a date and time.","{name} ने चुना, {time}","{name} தேர்ந்தெடுத்தார், {time}",to check
+app,m92.viewer.endedAt,Ended {time},When the access was ended. {time} is a date and time.,{time} को समाप्त,{time} அன்று முடிக்கப்பட்டது,to check
+app,m92.viewer.end,End access,Button that ends the access of a person to cameras.,पहुँच समाप्त करें,அணுகலை முடிக்கவும்,to check
+app,m92.viewer.endTitle,End access of {name}?,Title of the dialog that ends the access of a person. {name} is a person.,{name} की पहुँच समाप्त करें?,{name} அவர்களின் அணுகலை முடிக்கவா?,to check
+app,m92.viewer.endBody,"The person can no longer watch these cameras, from this moment on. You can choose them again later.",Explains what ending the access of a person does.,इसी क्षण से यह व्यक्ति ये कैमरे नहीं देख सकेगा। आप उन्हें बाद में फिर चुन सकते हैं।,இந்த நொடி முதல் இவரால் இந்தக் கேமராக்களைப் பார்க்க முடியாது. பின்னர் மீண்டும் தேர்ந்தெடுக்கலாம்.,to check
+app,m92.viewer.endDone,The access was ended.,Shown after the access of a person to cameras was ended.,पहुँच समाप्त कर दी गई।,அணுகல் முடிக்கப்பட்டது.,to check
+app,m92.viewer.choose,Choose a person,Button and dialog title: choose a person who may watch cameras.,व्यक्ति चुनें,ஒருவரைத் தேர்ந்தெடுக்கவும்,to check
+app,m92.viewer.chooseBody,"Choose only the cameras, days and hours that this person needs for their work.",Text of the dialog that chooses a person to watch cameras.,"केवल वे कैमरे, दिन और समय चुनें जिनकी इस व्यक्ति को अपने काम के लिए आवश्यकता है।","இவரின் வேலைக்குத் தேவையான கேமராக்கள், நாட்கள், நேரங்களை மட்டும் தேர்ந்தெடுக்கவும்.",to check
+app,m92.viewer.chooseDone,The person was chosen.,Shown after a person was chosen to watch cameras.,व्यक्ति को चुन लिया गया।,நபர் தேர்ந்தெடுக்கப்பட்டார்.,to check
+app,m92.viewer.person,Person,Field: the person who may watch cameras.,व्यक्ति,நபர்,to check
+app,m92.viewer.personHint,"Teachers, administrators and gate staff of this campus. You cannot choose yourself.",Hint under the field for the person who may watch cameras.,"इस परिसर के शिक्षक, प्रशासक और गेट कर्मचारी। आप स्वयं को नहीं चुन सकते।","இந்த வளாகத்தின் ஆசிரியர்கள், நிர்வாகிகள், வாயில் பணியாளர்கள். உங்களை நீங்களே தேர்ந்தெடுக்க முடியாது.",to check
+app,m92.viewer.cameras,Cameras,"Heading of the cameras that a person may watch, in the form.",कैमरे,கேமராக்கள்,to check
+app,m92.viewer.noCameras,There is no camera here that this person may watch.,Shown in the form when no camera can be chosen for the person.,यहाँ ऐसा कोई कैमरा नहीं है जिसे यह व्यक्ति देख सके।,இவர் பார்க்கக்கூடிய கேமரா இங்கே இல்லை.,to check
+app,m92.viewer.notForRooms,"Classroom cameras are for teachers and administrators only, and never for somebody who drives a school bus.",Shown in the form when the person cannot be chosen for classroom cameras.,"कक्षा के कैमरे केवल शिक्षकों और प्रशासकों के लिए हैं, और स्कूल बस चलाने वाले के लिए कभी नहीं।",வகுப்பறைக் கேமராக்கள் ஆசிரியர்களுக்கும் நிர்வாகிகளுக்கும் மட்டுமே; பள்ளிப் பேருந்து ஓட்டுபவருக்கு ஒருபோதும் இல்லை.,to check
+app,m92.viewer.weekdays,Days of the week,Heading of the weekdays on which a person may watch cameras.,सप्ताह के दिन,வாரத்தின் நாட்கள்,to check
+app,m92.viewer.startTime,From this time,Field: time of the day from which a person may watch cameras.,इस समय से,இந்த நேரத்திலிருந்து,to check
+app,m92.viewer.endTime,Until this time,Field: time of the day until which a person may watch cameras.,इस समय तक,இந்த நேரம் வரை,to check
+app,m92.viewer.from,First day,Field: first date on which a person may watch cameras.,पहला दिन,முதல் நாள்,to check
+app,m92.viewer.to,Last day,Field: last date on which a person may watch cameras.,अंतिम दिन,கடைசி நாள்,to check
+app,m92.viewer.toHint,At most a year after the first day.,Hint under the field for the last day.,पहले दिन से अधिक से अधिक एक वर्ष बाद।,முதல் நாளிலிருந்து அதிகபட்சம் ஓராண்டு.,to check
+app,m92.classroom.title,Classroom cameras,Heading above the lock on watching classrooms.,कक्षा के कैमरे,வகுப்பறைக் கேமராக்கள்,to check
+app,m92.classroom.locked,Locked,State: nobody can be chosen to watch classrooms.,बंद,பூட்டப்பட்டுள்ளது,to check
+app,m92.classroom.open,Allowed,State: people can be chosen to watch classrooms.,अनुमति है,அனுமதிக்கப்பட்டுள்ளது,to check
+app,m92.classroom.lockedBody,Nobody can watch a classroom until your school confirms that its local rules allow it.,Explains why classroom cameras are locked.,"जब तक आपका स्कूल यह पुष्टि नहीं करता कि स्थानीय नियम इसकी अनुमति देते हैं, कोई कक्षा नहीं देख सकता।",உள்ளூர் விதிகள் அனுமதிக்கின்றன என்று உங்கள் பள்ளி உறுதிசெய்யும் வரை யாரும் வகுப்பறையைப் பார்க்க முடியாது.,to check
+app,m92.classroom.confirmedBy,"Confirmed by {name}, {time}","Who confirmed the local rules, and when. {name} is a person, {time} a date and time.","{name} ने पुष्टि की, {time}","{name} உறுதிசெய்தார், {time}",to check
+app,m92.classroom.wholeSchool,Only somebody who chooses viewers for the whole school can change this.,Shown to a person whose right covers one campus only.,इसे केवल वही बदल सकता है जो पूरे स्कूल के लिए दर्शक चुनता है।,முழுப் பள்ளிக்கும் பார்வையாளர்களைத் தேர்ந்தெடுப்பவர் மட்டுமே இதை மாற்ற முடியும்.,to check
+app,m92.classroom.unlock,Confirm the local rules,Button that allows choosing people for classroom cameras.,स्थानीय नियमों की पुष्टि करें,உள்ளூர் விதிகளை உறுதிசெய்யவும்,to check
+app,m92.classroom.unlockTitle,Allow classroom viewing at {name}?,Title of the dialog that opens classroom cameras. {name} is a school.,{name} में कक्षा देखने की अनुमति दें?,{name} பள்ளியில் வகுப்பறையைப் பார்க்க அனுமதிக்கவா?,to check
+app,m92.classroom.unlockBody,"NexusCampus does not know the law where you are. Your school decides, and your name is kept with this confirmation.",Text of the dialog that opens classroom cameras.,"NexusCampus आपके यहाँ का कानून नहीं जानता। निर्णय आपका स्कूल लेता है, और इस पुष्टि के साथ आपका नाम रखा जाता है।",உங்கள் பகுதியின் சட்டம் NexusCampus-க்குத் தெரியாது. முடிவு உங்கள் பள்ளியுடையது; இந்த உறுதியுடன் உங்கள் பெயர் சேமிக்கப்படும்.,to check
+app,m92.classroom.unlockDone,You can now choose people for classroom cameras.,Shown after the local rules were confirmed.,अब आप कक्षा के कैमरों के लिए लोगों को चुन सकते हैं।,இப்போது வகுப்பறைக் கேமராக்களுக்கு நபர்களைத் தேர்ந்தெடுக்கலாம்.,to check
+app,m92.classroom.basis,What was checked,"Field: in the school's own words, which rules were checked.",क्या जाँचा गया,எது சரிபார்க்கப்பட்டது,to check
+app,m92.classroom.basisHint,"Which rules, with whom and when. Do not write about a single learner.",Hint under the field about the checked rules.,"कौन से नियम, किसके साथ और कब। किसी एक विद्यार्थी के बारे में न लिखें।","எந்த விதிகள், யாருடன், எப்போது. தனிப்பட்ட மாணவரைப் பற்றி எழுத வேண்டாம்.",to check
+app,m92.classroom.rulesChecked,Our local rules allow chosen staff to watch classrooms,Checkbox: the local rules were checked.,हमारे स्थानीय नियम चुने हुए कर्मचारियों को कक्षाएँ देखने की अनुमति देते हैं,எங்கள் உள்ளூர் விதிகள் தேர்ந்தெடுக்கப்பட்ட பணியாளர்கள் வகுப்பறையைப் பார்க்க அனுமதிக்கின்றன,to check
+app,m92.classroom.peopleTold,"Staff, families and learners were told about the classroom cameras",Checkbox: the people at the school were told.,"कर्मचारियों, परिवारों और विद्यार्थियों को कक्षा के कैमरों के बारे में बताया गया है","பணியாளர்கள், குடும்பங்கள், மாணவர்களுக்கு வகுப்பறைக் கேமராக்கள் பற்றித் தெரிவிக்கப்பட்டது",to check
+app,m92.classroom.lock,Lock classrooms,Button that locks classroom cameras again.,कक्षाएँ बंद करें,வகுப்பறைகளைப் பூட்டவும்,to check
+app,m92.classroom.lockTitle,Lock classroom viewing at {name}?,Title of the dialog that locks classroom cameras. {name} is a school.,{name} में कक्षा देखना बंद करें?,{name} பள்ளியில் வகுப்பறைப் பார்வையைப் பூட்டவா?,to check
+app,m92.classroom.lockBody,"Every choice that has a classroom camera ends at once, also for its other cameras. If you allow it again later, you have to choose the people again.",Explains what locking classrooms does.,"जिस भी चयन में कक्षा का कैमरा है, वह तुरंत समाप्त हो जाता है, उसके अन्य कैमरों के लिए भी। बाद में फिर अनुमति देने पर लोगों को दोबारा चुनना होगा।",வகுப்பறைக் கேமரா உள்ள ஒவ்வொரு தேர்வும் உடனே முடியும்; அதிலுள்ள மற்ற கேமராக்களுக்கும் சேர்த்து. பின்னர் மீண்டும் அனுமதித்தால் நபர்களை மறுபடியும் தேர்ந்தெடுக்க வேண்டும்.,to check
+app,m92.classroom.lockDone,Classrooms are locked.,Shown after classroom cameras were locked.,कक्षाएँ बंद हैं।,வகுப்பறைகள் பூட்டப்பட்டன.,to check
+app,m92.notice.title,Cameras are in use,Heading of the notice about cameras on the home page of everybody.,कैमरे उपयोग में हैं,கேமராக்கள் பயன்பாட்டில் உள்ளன,to check
+app,m92.notice.body,"Only staff whom the school has chosen by name may watch. Cameras are not allowed in toilets, changing areas, sick rooms or counselling rooms. Ask the school office if you have questions.",Text of the notice about cameras.,"केवल वही कर्मचारी देख सकते हैं जिन्हें स्कूल ने नाम से चुना है। शौचालय, कपड़े बदलने की जगह, बीमार कक्ष या परामर्श कक्ष में कैमरे की अनुमति नहीं है। प्रश्न हों तो स्कूल कार्यालय से पूछें।","பள்ளி பெயர் குறிப்பிட்டுத் தேர்ந்தெடுத்த பணியாளர்கள் மட்டுமே பார்க்கலாம். கழிப்பறை, உடை மாற்றும் இடம், நோயாளர் அறை, ஆலோசனை அறை ஆகியவற்றில் கேமராவுக்கு அனுமதி இல்லை. கேள்விகள் இருந்தால் பள்ளி அலுவலகத்தைக் கேளுங்கள்.",to check
+app,m92.notice.entrance,entrances,Kind of place in the notice about cameras.,प्रवेश द्वार,நுழைவாயில்கள்,to check
+app,m92.notice.corridor,corridors,Kind of place in the notice about cameras.,गलियारे,நடைபாதைகள்,to check
+app,m92.notice.outdoor,outdoor areas,Kind of place in the notice about cameras.,बाहरी क्षेत्र,வெளிப்புறப் பகுதிகள்,to check
+app,m92.notice.hall,halls,Kind of place in the notice about cameras.,हॉल,அரங்குகள்,to check
+app,m92.notice.classroom,classrooms,Kind of place in the notice about cameras.,कक्षाएँ,வகுப்பறைகள்,to check
+app,m92.notice.vehicle,school buses,Kind of place in the notice about cameras.,स्कूल बसें,பள்ளிப் பேருந்துகள்,to check
+app,m92.watch.title,Watch cameras,Menu name and title of the page where a chosen person watches cameras.,कैमरे देखें,கேமராக்களைப் பார்,to check
+app,m92.watch.summary,The cameras you were chosen for,Text under the name of the page where a chosen person watches cameras.,वे कैमरे जिनके लिए आपको चुना गया है,நீங்கள் தேர்ந்தெடுக்கப்பட்ட கேமராக்கள்,to check
+app,m92.watch.intro,"Watch only for your work. The school sees which camera you watched, and when. Do not take photos or recordings of the picture.",Text at the top of the page for watching cameras.,केवल अपने काम के लिए देखें। स्कूल को दिखता है कि आपने कौन सा कैमरा कब देखा। तस्वीर की फ़ोटो या रिकॉर्डिंग न लें।,உங்கள் வேலைக்காக மட்டும் பாருங்கள். நீங்கள் எந்தக் கேமராவை எப்போது பார்த்தீர்கள் என்பது பள்ளிக்குத் தெரியும். படத்தைப் புகைப்படமோ பதிவோ எடுக்க வேண்டாம்.,to check
+app,m92.watch.network,The picture works on the school network only.,Tells that live pictures can be seen only on the network of the school.,तस्वीर केवल स्कूल के नेटवर्क पर दिखती है।,பள்ளியின் நெட்வொர்க்கில் மட்டுமே படம் தெரியும்.,to check
+app,m92.watch.none,You were not chosen to watch a camera,Shown when the person may not watch any camera.,आपको कोई कैमरा देखने के लिए नहीं चुना गया है,எந்தக் கேமராவையும் பார்க்க நீங்கள் தேர்ந்தெடுக்கப்படவில்லை,to check
+app,m92.watch.noneBody,Ask the administrator of your school if you need it for your work.,Shown under the text that the person may not watch any camera.,काम के लिए ज़रूरी हो तो अपने स्कूल के प्रशासक से पूछें।,உங்கள் வேலைக்குத் தேவைப்பட்டால் உங்கள் பள்ளியின் நிர்வாகியிடம் கேளுங்கள்.,to check
+app,m92.watch.notReady,Live pictures are not set up at this school yet.,Shown when the school has no video server.,इस स्कूल में लाइव तस्वीर अभी सेट नहीं है।,இந்தப் பள்ளியில் நேரடிப் படம் இன்னும் அமைக்கப்படவில்லை.,to check
+app,m92.watch.unsupported,"This browser cannot show live pictures. Use a current version of Chrome, Edge, Firefox or Safari.",Shown when the browser cannot show live pictures. The names of the browsers stay as they are.,"यह ब्राउज़र लाइव तस्वीर नहीं दिखा सकता। Chrome, Edge, Firefox या Safari का नया संस्करण इस्तेमाल करें।","இந்த உலாவியால் நேரடிப் படத்தைக் காட்ட முடியாது. Chrome, Edge, Firefox அல்லது Safari இன் புதிய பதிப்பைப் பயன்படுத்துங்கள்.",to check
+app,m92.watch.state.now,You may watch now,State of the cameras that a person may watch at this moment.,आप अभी देख सकते हैं,இப்போது பார்க்கலாம்,to check
+app,m92.watch.state.later,Not at this time,State of the cameras outside the chosen days and hours.,इस समय नहीं,இந்த நேரத்தில் இல்லை,to check
+app,m92.watch.state.stopped,Not possible now,State of the cameras when the role of the person or the lock on classrooms does not allow watching.,अभी संभव नहीं,இப்போது இயலாது,to check
+app,m92.watch.stoppedBody,"Your role does not allow it any more, or classrooms are locked. Ask the administrator of your school.",Explains why the person cannot watch the cameras.,"आपकी भूमिका अब इसकी अनुमति नहीं देती, या कक्षाएँ बंद हैं। अपने स्कूल के प्रशासक से पूछें।","உங்கள் பொறுப்பு இனி இதை அனுமதிக்கவில்லை, அல்லது வகுப்பறைகள் பூட்டப்பட்டுள்ளன. உங்கள் பள்ளியின் நிர்வாகியிடம் கேளுங்கள்.",to check
+app,m92.watch.noCameras,None of these cameras is in use.,Shown when all cameras of a choice are switched off.,इनमें से कोई कैमरा चालू नहीं है।,இந்தக் கேமராக்களில் எதுவும் பயன்பாட்டில் இல்லை.,to check
+app,m92.watch.open,Watch {camera},Button that shows the live picture of a camera. {camera} is its name.,{camera} देखें,{camera} கேமராவைப் பார்,to check
+app,m92.watch.stop,Stop watching,Button that ends the live picture.,देखना बंद करें,பார்ப்பதை நிறுத்து,to check
+app,m92.watch.again,Try again,Button that opens the live picture of the same camera again.,फिर कोशिश करें,மீண்டும் முயற்சி செய்,to check
+app,m92.watch.picture,Live picture of {camera},Name of the live picture for screen readers. {camera} is the name of the camera.,{camera} की लाइव तस्वीर,{camera} கேமராவின் நேரடிப் படம்,to check
+app,m92.watch.connecting,The picture is on its way.,Shown while the live picture is being opened.,तस्वीर आ रही है।,படம் வந்துகொண்டிருக்கிறது.,to check
+app,m92.watch.live,Live,Badge on a live picture.,लाइव,நேரலை,to check
+app,m92.watch.end.closed,"This view was closed, because you opened another one.",Shown when the live picture ended because the person watches somewhere else.,"यह तस्वीर बंद हुई, क्योंकि आपने दूसरी खोली।",நீங்கள் வேறொன்றைத் திறந்ததால் இந்தப் படம் மூடப்பட்டது.,to check
+app,m92.watch.end.accessEnded,"The school has ended this access, or the camera was switched off.",Shown when the live picture ended because the person may no longer watch.,"स्कूल ने यह अनुमति खत्म कर दी, या कैमरा बंद किया गया।","பள்ளி இந்த அனுமதியை முடித்துவிட்டது, அல்லது கேமரா அணைக்கப்பட்டது.",to check
+app,m92.watch.end.hoursOver,The hours in which you may watch are over.,Shown when the live picture ended because the chosen hours are over.,"जिस समय में आप देख सकते हैं, वह खत्म हो गया।",நீங்கள் பார்க்கக்கூடிய நேரம் முடிந்துவிட்டது.,to check
+app,m92.watch.end.lost,The connection to the picture was lost. Check that you are on the school network.,Shown when the live picture ended because the connection broke.,तस्वीर से संपर्क टूट गया। देखें कि आप स्कूल के नेटवर्क पर हैं।,படத்துக்கான இணைப்பு துண்டிக்கப்பட்டது. நீங்கள் பள்ளியின் நெட்வொர்க்கில் இருக்கிறீர்களா என்று பாருங்கள்.,to check
+app,m92.watch.end.noPicture,The camera gave no picture. Tell the administrator of your school if this stays so.,Shown when no live picture could be opened.,कैमरे से तस्वीर नहीं मिली। ऐसा ही रहे तो अपने स्कूल के प्रशासक को बताएँ।,கேமராவிலிருந்து படம் வரவில்லை. இது தொடர்ந்தால் உங்கள் பள்ளியின் நிர்வாகியிடம் சொல்லுங்கள்.,to check
+app,m92.watch.end.notSetUp,This camera is not set up for live pictures yet. Tell the administrator of your school.,Shown when the recorder of the camera is not set up for live pictures.,यह कैमरा अभी लाइव तस्वीर के लिए सेट नहीं है। अपने स्कूल के प्रशासक को बताएँ।,இந்தக் கேமரா நேரடிப் படத்துக்கு இன்னும் அமைக்கப்படவில்லை. உங்கள் பள்ளியின் நிர்வாகியிடம் சொல்லுங்கள்.,to check
+app,m92.watch.end.refused,You may not watch this camera now.,Shown when the server refuses to open the live picture.,आप यह कैमरा अभी नहीं देख सकते।,இந்தக் கேமராவை நீங்கள் இப்போது பார்க்க முடியாது.,to check
+app,m92.viewing.title,Who watched,Tab and heading: the log of who watched which camera.,किसने देखा,யார் பார்த்தார்கள்,to check
+app,m92.viewing.intro,Every view of a camera is written down here. Nobody can change or delete an entry.,Text above the log of who watched which camera.,कैमरा देखने का हर मौका यहाँ लिखा जाता है। कोई भी इसे बदल या मिटा नहीं सकता।,கேமராவைப் பார்த்த ஒவ்வொரு முறையும் இங்கே பதிவாகும். எவராலும் ஒரு பதிவை மாற்றவோ நீக்கவோ முடியாது.,to check
+app,m92.viewing.empty,Nobody has watched a camera yet,Shown when the log of views is empty.,अभी तक किसी ने कोई कैमरा नहीं देखा,இதுவரை யாரும் கேமராவைப் பார்க்கவில்லை,to check
+app,m92.viewing.now,Watching now,Badge for a view that is still going on.,अभी देख रहे हैं,இப்போது பார்க்கிறார்,to check
+app,m92.viewing.startedAt,Opened {time},When a view was opened. {time} is a date and time.,{time} को खोला,{time} அன்று திறக்கப்பட்டது,to check
+app,m92.viewing.endedAt,Ended {time},When a view ended. {time} is a date and time.,{time} को बंद हुआ,{time} அன்று முடிந்தது,to check
+app,m92.viewing.noPicture,No picture was shown,Shown in the log when a view was opened but no picture came.,कोई तस्वीर नहीं दिखी,படம் காட்டப்படவில்லை,to check
+app,m92.viewing.end.closed,Closed by the person,Why a view ended: the person closed it.,व्यक्ति ने बंद किया,அவரே மூடினார்,to check
+app,m92.viewing.end.accessEnded,Access ended or camera switched off,Why a view ended: the access was ended or the camera switched off.,अनुमति खत्म हुई या कैमरा बंद हुआ,அனுமதி முடிந்தது அல்லது கேமரா அணைக்கப்பட்டது,to check
+app,m92.viewing.end.hoursOver,The chosen hours were over,Why a view ended: the chosen hours were over.,चुना हुआ समय खत्म हुआ,தேர்ந்தெடுத்த நேரம் முடிந்தது,to check
+app,m92.viewing.end.lost,Connection lost,Why a view ended: the connection was lost.,संपर्क टूटा,இணைப்பு துண்டிக்கப்பட்டது,to check
+app,m92.incident.title,Incidents,Title of the part of the camera page that leads from an incident to the recorder.,घटनाएँ,நிகழ்வுகள்,to check
+app,m92.incident.intro,"An SOS from a bus and a visitor refused at the gate, with the camera and the time to look for. NexusCampus shows no recorded video: look on the recorder itself, and check in the picture that it is the right moment.",Explains the list of incidents and that the person must check the moment themselves.,"बस से आया SOS और गेट पर रोका गया आगंतुक, साथ में कैमरा और देखने का समय। NexusCampus रिकॉर्ड किया हुआ वीडियो नहीं दिखाता: रिकॉर्डर पर ही देखें, और तस्वीर में जाँचें कि यही सही क्षण है।","பேருந்திலிருந்து வந்த SOS மற்றும் வாயிலில் மறுக்கப்பட்ட பார்வையாளர், பார்க்க வேண்டிய கேமரா மற்றும் நேரத்துடன். NexusCampus பதிவு செய்த வீடியோவைக் காட்டாது: ரெக்கார்டரிலேயே பாருங்கள், அது சரியான தருணமா என்பதைப் படத்தில் சரிபாருங்கள்.",to check
+app,m92.incident.soon,Recorders overwrite old recordings. Look as soon as you can.,Reminder that recordings do not last.,रिकॉर्डर पुरानी रिकॉर्डिंग पर नई रिकॉर्डिंग कर देते हैं। जितनी जल्दी हो सके देखें।,ரெக்கார்டர்கள் பழைய பதிவுகளின் மேல் புதியதைப் பதிவு செய்யும். முடிந்தவரை விரைவில் பாருங்கள்.,to check
+app,m92.incident.empty,No incidents,Shown when there is no SOS and no refused visitor.,कोई घटना नहीं,நிகழ்வுகள் இல்லை,to check
+app,m92.incident.kind.busSos,SOS from a bus,Kind of incident: the crew of a bus sent an SOS.,बस से SOS,பேருந்திலிருந்து SOS,to check
+app,m92.incident.kind.gateRefusal,Visitor refused at the gate,Kind of incident: a visitor was not let in.,गेट पर आगंतुक को रोका गया,வாயிலில் பார்வையாளர் மறுக்கப்பட்டார்,to check
+app,m92.incident.at,Happened at {time},"When the incident happened, by the clock of NexusCampus; {time} is date and time with seconds.",घटना का समय: {time},நடந்த நேரம்: {time},to check
+app,m92.incident.phoneTime,This time comes from the phone of the crew.,Says where the time of an SOS comes from; the phone may be wrong.,यह समय बस कर्मचारी के फ़ोन से आया है।,இந்த நேரம் பேருந்து பணியாளரின் தொலைபேசியிலிருந்து வந்தது.,to check
+app,m92.incident.noCamera,No camera is listed for this place.,Shown when no camera of the list shows the place of the incident.,इस स्थान के लिए कोई कैमरा सूची में नहीं है।,இந்த இடத்திற்கு எந்தக் கேமராவும் பட்டியலில் இல்லை.,to check
+app,m92.incident.lookAt,"On the recorder, look at {time}.",The moment on the clock of the recorder; {time} is date and time with seconds.,रिकॉर्डर पर {time} देखें।,ரெக்கார்டரில் {time} பாருங்கள்.,to check
+app,m92.incident.around,"On the recorder, look well before and after {time}.",Used when the clock of the recorder at that moment is not certain; {time} is the time of NexusCampus.,रिकॉर्डर पर {time} से काफ़ी पहले और बाद तक देखें।,ரெக்கார்டரில் {time} க்கு நன்கு முன்பும் பின்பும் பாருங்கள்.,to check
+app,m92.incident.clock.ahead,Its clock is {minutes} min {seconds} s ahead; that is counted in.,The difference of the recorder's clock is already part of the time shown above.,इसकी घड़ी {minutes} मिनट {seconds} सेकंड आगे है; यह जोड़ दिया गया है।,இதன் கடிகாரம் {minutes} நி {seconds} வி முன்னால் உள்ளது; அது கணக்கில் சேர்க்கப்பட்டுள்ளது.,to check
+app,m92.incident.clock.behind,Its clock is {minutes} min {seconds} s behind; that is counted in.,The difference of the recorder's clock is already part of the time shown above.,इसकी घड़ी {minutes} मिनट {seconds} सेकंड पीछे है; यह घटा दिया गया है।,இதன் கடிகாரம் {minutes} நி {seconds} வி பின்னால் உள்ளது; அது கணக்கில் சேர்க்கப்பட்டுள்ளது.,to check
+app,m92.incident.clock.changed,Its clock was wrong or was corrected since then. Nobody knows how it stood at that moment.,Warning that the recorder's clock moved after the incident.,"तब से इसकी घड़ी ग़लत रही है या ठीक की गई है। उस क्षण घड़ी में क्या समय था, यह ज्ञात नहीं है।",அதன் பிறகு இதன் கடிகாரம் தவறாக இருந்தது அல்லது சரிசெய்யப்பட்டது. அந்தத் தருணத்தில் அது காட்டிய நேரம் தெரியவில்லை.,to check
+app,m92.incident.clock.unknown,This recorder does not tell its clock. Compare its clock with the right time first.,Warning that the recorder's clock is not known.,यह रिकॉर्डर अपनी घड़ी का समय नहीं बताता। पहले इसकी घड़ी को सही समय से मिलाएँ।,இந்த ரெக்கார்டர் தன் கடிகார நேரத்தைத் தெரிவிப்பதில்லை. முதலில் அதை சரியான நேரத்துடன் ஒப்பிடுங்கள்.,to check
+app,m92.incident.wrong,At that moment: {list},What was wrong with the camera when it happened; {list} holds texts such as Camera is offline.,उस समय: {list},அந்தத் தருணத்தில்: {list},to check
+app,m92.incident.found,Found,Button: the person found the incident on the recorder.,मिला,கிடைத்தது,to check
+app,m92.incident.notFound,Not found,Button: the person did not find the incident on the recorder.,नहीं मिला,கிடைக்கவில்லை,to check
+app,m92.incident.foundOn,Found on {camera},Name of the button for screen readers; {camera} is the name of the camera.,{camera} पर मिला,{camera} இல் கிடைத்தது,to check
+app,m92.incident.notFoundOn,Not found on {camera},Name of the button for screen readers; {camera} is the name of the camera.,{camera} पर नहीं मिला,{camera} இல் கிடைக்கவில்லை,to check
+app,m92.incident.wasFound,"Found by {name}, {time}","Who found the incident on the recorder, and when they said so.","{name} को मिला, {time}","{name} கண்டறிந்தார், {time}",to check
+app,m92.incident.wasNotFound,"Not found by {name}, {time}","Who looked on the recorder without finding the incident, and when they said so.","{name} को नहीं मिला, {time}","{name} பார்த்தபோது கிடைக்கவில்லை, {time}",to check
+app,m92.incident.saved,Your check was saved.,Shown after somebody said whether the incident was found.,आपकी जाँच सहेजी गई।,உங்கள் சரிபார்ப்பு சேமிக்கப்பட்டது.,to check
+app,m92.incident.open,Find on the recorder,Link from an SOS or a refused visitor to the list of incidents.,रिकॉर्डर पर खोजें,ரெக்கார்டரில் தேடுங்கள்,to check
 app,m82.nav.title,Trust centre,Menu entry and page title of the trust centre.,विश्वास केंद्र,நம்பிக்கை மையம்,to check
 app,m82.nav.summary,"Service status, certifications and where data is kept",Home tile summary.,"सेवा की स्थिति, प्रमाणपत्र और डेटा कहाँ रखा है","சேவை நிலை, சான்றிதழ்கள், தரவு எங்கே உள்ளது",to check
 app,m82.page.intro,"How the service is running, which standards it meets and who processes data.",Page introduction.,"सेवा कैसी चल रही है, किन मानकों को पूरा करती है और डेटा कौन संसाधित करता है।","சேவை எப்படி இயங்குகிறது, எந்தத் தரநிலைகளைப் பூர்த்தி செய்கிறது, தரவை யார் கையாளுகிறார்கள்.",to check
@@ -11346,6 +11728,34 @@ app,m66.messages.countedAt,Counted at {time},Family view of a trip (NEX-837): ti
 app,m17.daysAway.review,Check days away,Button on class attendance roll call to check learners away on a school trip.,बाहर रहने के दिन जाँचें,வெளியே உள்ள நாட்களைச் சரிபார்,to check
 app,m17.daysAway.none,No days-away suggestions for this session.,Status message when no learners in the class roster are away on a covering trip.,इस सत्र के लिए बाहर रहने के कोई सुझाव नहीं हैं।,இந்த அமர்வுக்கு வெளியே உள்ள நாட்கள் பரிந்துரைகள் இல்லை.,to check
 app,m17.daysAway.hint,Away with the school — suggested: Excused,Read-only hint shown to a teacher for a learner confirmed away on a school trip.,स्कूल के साथ बाहर — सुझाव: क्षमाप्राप्त,பள்ளியுடன் வெளியே — பரிந்துரை: அனுமதிக்கப்பட்டது,to check
+app,m17.leave.title,Learner leave,Heading of the learner leave requests staff decide.,शिक्षार्थियों की छुट्टी,கற்பவர் விடுப்பு,to check
+app,m17.leave.show,Show leave requests,Button that opens the leave requests.,छुट्टी के अनुरोध दिखाएँ,விடுப்புக் கோரிக்கைகளைக் காட்டு,to check
+app,m17.leave.hide,Hide leave requests,Button that closes the leave requests.,छुट्टी के अनुरोध छिपाएँ,விடுப்புக் கோரிக்கைகளை மறை,to check
+app,m17.leave.waiting,Waiting for a decision,Heading of undecided leave requests.,निर्णय की प्रतीक्षा में,முடிவுக்காகக் காத்திருப்பவை,to check
+app,m17.leave.answered,Answered or withdrawn,Heading of leave requests that are no longer waiting.,उत्तर दिए गए या वापस लिए गए,பதிலளிக்கப்பட்டவை அல்லது திரும்பப் பெறப்பட்டவை,to check
+app,m17.leave.nothingWaiting,No request is waiting.,Empty list of undecided leave requests.,कोई अनुरोध प्रतीक्षा में नहीं है।,காத்திருக்கும் கோரிக்கை இல்லை.,to check
+app,m17.leave.none,No leave requests yet.,Empty list of leave requests.,अभी तक छुट्टी का कोई अनुरोध नहीं है।,இதுவரை விடுப்புக் கோரிக்கை இல்லை.,to check
+app,m17.leave.days,{from} to {to},First and last day of a leave; both are already formatted.,{from} से {to} तक,{from} முதல் {to} வரை,to check
+app,m17.leave.reason,Reason,Label of the reason of a leave request.,कारण,காரணம்,to check
+app,m17.leave.approve,Approve,Button to approve a leave request.,स्वीकृत करें,அனுமதி,to check
+app,m17.leave.reject,Reject,Button to reject a leave request.,अस्वीकार करें,நிராகரி,to check
+app,m17.leave.decideHelp,The family gets a message. The decision cannot be changed afterwards.,Explains a leave decision before it is made.,परिवार को संदेश मिलेगा। बाद में निर्णय बदला नहीं जा सकता।,குடும்பத்திற்குச் செய்தி செல்லும். பின்னர் முடிவை மாற்ற முடியாது.,to check
+app,m17.leave.decided,The decision was saved.,Confirmation after deciding a leave request.,निर्णय सहेजा गया।,முடிவு சேமிக்கப்பட்டது.,to check
+app,m17.leave.status.pending,Waiting,State of a leave request.,प्रतीक्षा में,காத்திருக்கிறது,to check
+app,m17.leave.status.approved,Approved,State of a leave request.,स्वीकृत,அனுமதிக்கப்பட்டது,to check
+app,m17.leave.status.rejected,Rejected,State of a leave request.,अस्वीकृत,நிராகரிக்கப்பட்டது,to check
+app,m17.leave.status.cancelled,Withdrawn,State of a leave request.,वापस लिया गया,திரும்பப் பெறப்பட்டது,to check
+app,m17.leave.ask,Ask for leave,Button and heading of the form for a leave request.,छुट्टी माँगें,விடுப்பு கேள்,to check
+app,m17.leave.askHelp,"The school decides about your request. A leave can last {max, number} days at most.",Explains the form for a leave request.,"आपके अनुरोध पर निर्णय स्कूल करता है। छुट्टी अधिकतम {max, number} दिन की हो सकती है।","உங்கள் கோரிக்கையைப் பள்ளி முடிவு செய்யும். விடுப்பு அதிகபட்சம் {max, number} நாட்கள்.",to check
+app,m17.leave.from,First day,Label of the first day of a leave.,पहला दिन,முதல் நாள்,to check
+app,m17.leave.to,Last day,Label of the last day of a leave.,अंतिम दिन,கடைசி நாள்,to check
+app,m17.leave.reasonHelp,Write only what the school needs to know.,Hint below the reason of a leave request.,केवल वही लिखें जो स्कूल को जानना ज़रूरी है।,பள்ளிக்குத் தெரிய வேண்டியதை மட்டும் எழுதவும்.,to check
+app,m17.leave.send,Send request,Button that sends a leave request.,अनुरोध भेजें,கோரிக்கையை அனுப்பு,to check
+app,m17.leave.sent,Your request was sent.,Confirmation after asking for leave.,आपका अनुरोध भेजा गया।,உங்கள் கோரிக்கை அனுப்பப்பட்டது.,to check
+app,m17.leave.withdraw,Withdraw,Button to take a waiting leave request back.,वापस लें,திரும்பப் பெறு,to check
+app,m17.leave.withdrawHelp,The school will no longer decide about this request. You can send a new one.,Explains taking a leave request back.,स्कूल अब इस अनुरोध पर निर्णय नहीं करेगा। आप नया अनुरोध भेज सकते हैं।,இந்தக் கோரிக்கையைப் பள்ளி இனி முடிவு செய்யாது. புதிய கோரிக்கை அனுப்பலாம்.,to check
+app,m17.leave.withdrawn,Your request was withdrawn.,Confirmation after taking a leave request back.,आपका अनुरोध वापस लिया गया।,உங்கள் கோரிக்கை திரும்பப் பெறப்பட்டது.,to check
+app,m17.daysAway.leaveHint,On approved leave — suggested: On leave,Hint in the roll call for a learner whose leave was approved.,छुट्टी स्वीकृत है — सुझाव: अवकाश पर,விடுப்பு அனுமதிக்கப்பட்டது — பரிந்துரை: விடுப்பில்,to check
 app,m80.duty.title,Reader duty,Attendance reader responsibility and review — title,रीडर की ज़िम्मेदारी,கருவிப் பொறுப்பு,to check
 app,m80.duty.empty,No attendance readers are assigned here yet.,Attendance reader responsibility and review — empty,अभी कोई उपस्थिति रीडर नहीं सौंपा गया है।,இங்கு வருகைக் கருவிகள் ஏதும் இன்னும் ஒதுக்கப்படவில்லை.,to check
 app,m80.duty.holder,Person in charge,Attendance reader responsibility and review — holder,प्रभारी,பொறுப்பாளர்,to check
