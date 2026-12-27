@@ -34,7 +34,7 @@ export function PackPurchaseForm() {
   const [invoiceId, setInvoiceId] = useState("");
   const [error, setError] = useState<MessageKey | null>(null);
   const [saved, setSaved] = useState(false);
-  const invoices = useFeeInvoices(learnerId || null);
+  const invoices = useFeeInvoices(learnerId ? { learnerId } : {}, learnerId !== "");
 
   const pack = packs.data?.items.find((row) => row.id === packId);
   const paid = (pack?.price ?? 0) > 0;

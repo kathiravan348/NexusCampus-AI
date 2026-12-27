@@ -197,6 +197,12 @@ describe("M52 read handlers", () => {
     expect(await readIds(get(`/stop-assignments?${learner}`), StopPage)).toEqual([
       STOP_ASSIGNMENT.first.rv,
     ]);
+    const former = mockDb.stopAssignments.find((row) => row.id === STOP_ASSIGNMENT.first.rv)!;
+    mockDb.stopAssignments.unshift({ ...former, id: "a-former", validTo: "2026-06-30" });
+    expect(await readIds(get(`/stop-assignments?${learner}`), StopPage)).toEqual([
+      STOP_ASSIGNMENT.first.rv,
+      "a-former",
+    ]);
     const otherRoute = get(`/stop-assignments?routeId=${otherTrip.routeId}`);
     expect(await readIds(otherRoute, StopPage)).toEqual([]);
     expect(await readIds(get("/boarding-scans"), ScanPage)).toEqual(["m52bs-rv-unlinked", scan.id]);

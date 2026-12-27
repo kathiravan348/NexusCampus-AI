@@ -168,11 +168,22 @@ def test_staff_lists_and_filters(client: TestClient, kc: FakeKeycloak, fees: Eng
     assert concession["reason"] == REASON and reads(fees, "m18.concession.sensitiveRead") == before + 1
     refund = next(r for r in client.get(API + "fee-refunds").json()["items"] if r["id"] == "m18-ref")
     assert refund["reason"] == REASON and reads(fees, "m18.feeRefund.sensitiveRead") >= 1
-    assert ids(client.get(API + "fee-invoices", params={"learnerId": "m18-a"})) == ["m18-inv1", "m18-inv2", "m18-inv4"]
+    assert ids(client.get(API + "fee-invoices", params={"learnerId": "m18-a"})) == ["m18-inv4", "m18-inv2", "m18-inv1"]
     assert ids(client.get(API + "fee-invoices", params={"status": "issued", "pageSize": 100})) == [
-        "m18-inv1",
         "m18-inv3",
+        "m18-inv1",
     ]
+    due = {"learnerId": "m18-a", "due": "open"}
+    assert ids(client.get(API + "fee-invoices", params=due)) == ["m18-inv2", "m18-inv1"]
+    with fees.begin() as conn:
+        conn.execute(text("UPDATE fee_invoices SET due_on = '2099-01-01' WHERE id = 'm18-inv1'"))
+    assert ids(client.get(API + "fee-invoices", params={**due, "due": "overdue"})) == ["m18-inv2"]
+    assert client.get(API + "fee-invoices", params={"due": "late"}).status_code == 422
+    assert ids(client.get(API + "fee-payments", params={"refunds": "true"})) == ["m18-pay-old"]
+    with fees.begin() as conn:
+        conn.execute(text("DELETE FROM fee_refunds WHERE id = 'm18-ref'"))
+    assert ids(client.get(API + "fee-payments", params={"refunds": "true"})) == []
+    assert client.get(API + "fee-payments", params={"refunds": "yes"}).status_code == 422
     assert client.get(API + "fee-invoices", params={"learnerId": "m18-nope"}).status_code == 404
     assert ids(client.get(API + "fee-payments", params={"invoiceId": "m18-inv3"})) == ["m18-pay-old"]
     assert client.get(API + "fee-payments", params={"invoiceId": "m18-nope"}).status_code == 404
@@ -183,7 +194,7 @@ def test_family_scope_and_staff_without_read(client: TestClient, kc: FakeKeycloa
     for path in ("fee-invoices", "fee-payments", "fee-heads"):
         assert client.get(API + path).status_code == 403, path
     guardian(client, kc, fees)
-    assert ids(client.get(API + "fee-invoices")) == ["m18-inv1", "m18-inv2", "m18-inv4"]
+    assert ids(client.get(API + "fee-invoices")) == ["m18-inv4", "m18-inv2", "m18-inv1"]
     assert client.get(API + "fee-invoices", params={"learnerId": "m18-b"}).status_code == 404
     assert ids(client.get(API + "fee-payments")) == []  # m18-pay-old covers another family's invoice
     assert client.get(API + "fee-payments", params={"invoiceId": "m18-inv3"}).status_code == 404

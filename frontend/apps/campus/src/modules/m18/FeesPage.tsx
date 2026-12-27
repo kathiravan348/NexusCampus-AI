@@ -1,6 +1,7 @@
 import { getDirection, useText } from "@nexus/i18n";
 import {
   ApiRequestError,
+  cutList,
   useAiSettings,
   useEntitlements,
   useFeeInvoices,
@@ -35,7 +36,10 @@ export function FeesPage() {
   const online = useOnline();
   const me = useMe();
   const entitlements = useEntitlements();
-  const invoices = useFeeInvoices(null, null);
+  // The same first page as the invoices tab, so it is asked for once.
+  const invoices = useFeeInvoices({ page: 1, pageSize: 25 });
+  const mayRecord = me.data?.permissions.includes("m18.fees.manage") ?? false;
+  const open = useFeeInvoices({ due: "open" }, mayRecord);
   const recordPayment = useRecordFeePayment();
   const [assistOpen, setAssistOpen] = useState(false);
   const [recordOpen, setRecordOpen] = useState(false);
@@ -86,7 +90,13 @@ export function FeesPage() {
     {
       value: "invoices",
       label: t("m18.page.tabInvoices"),
-      content: <InvoicesTab pendingInvoiceIds={pendingInvoiceIds} canManage={canManage} />,
+      content: (
+        <InvoicesTab
+          pendingInvoiceIds={pendingInvoiceIds}
+          canManage={canManage}
+          canFind={canReadPlans}
+        />
+      ),
     },
     {
       value: "payments",
@@ -156,7 +166,8 @@ export function FeesPage() {
           open={recordOpen}
           onOpenChange={setRecordOpen}
           online={online}
-          invoices={invoices.data?.items ?? []}
+          invoices={open.data?.items ?? []}
+          cut={cutList(open.data) !== null}
           recordPayment={recordPayment}
         />
       )}

@@ -11,6 +11,7 @@ from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m15.service import read_page
 from nexus.modules.m18 import billing, refunds, setup
+from nexus.modules.m18.lists import invoice_page, payment_page
 from nexus.modules.m18.models import Concession, FeeHead, FeePlan, FeeRefund
 from nexus.modules.m18.schemas import (
     ConcessionEndIn,
@@ -39,12 +40,11 @@ from nexus.modules.m18.service import (
     MANAGE,
     READ,
     active_staff,
-    invoice_page,
     parse_payment,
-    payment_page,
     reason_page,
     record_payment,
 )
+from nexus.modules.m56.service import filter_value
 from nexus.modules.m83.keys import cipher_of
 
 router = APIRouter(prefix="/api/v1", tags=["m18 fees"])
@@ -85,15 +85,21 @@ async def fee_invoices(
     page: Paging,
     learner_id: Annotated[str | None, Query(alias="learnerId")] = None,
     status: str | None = None,
+    due: str | None = None,
 ) -> Page[FeeInvoiceOut]:
-    return await invoice_page(auth, page, _param(learner_id), _param(status))
+    wanted = filter_value(due, "due", ("open", "overdue"))
+    return await invoice_page(auth, page, _param(learner_id), _param(status), wanted)
 
 
 @router.get("/fee-payments")
 async def fee_payments(
-    auth: Member, page: Paging, invoice_id: Annotated[str | None, Query(alias="invoiceId")] = None
+    auth: Member,
+    page: Paging,
+    invoice_id: Annotated[str | None, Query(alias="invoiceId")] = None,
+    refunds: str | None = None,
 ) -> Page[FeePaymentOut]:
-    return await payment_page(auth, page, _param(invoice_id))
+    wanted = filter_value(refunds, "refunds", ("true",))
+    return await payment_page(auth, page, _param(invoice_id), refunds=wanted is not None)
 
 
 @router.post(

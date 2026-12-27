@@ -10,7 +10,7 @@ import {
 import { useNamesOfLearners } from "@nexus/services";
 import { Badge, Button, Card } from "@nexus/ui-core";
 import { Plus } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { ConcessionDialog } from "./ConcessionDialog";
@@ -20,6 +20,8 @@ import { defaultReceivedAtLocal } from "./PaymentsTab";
 
 export interface ConcessionsCardProps {
   readonly concessions: readonly Concession[];
+  /** Page buttons below the list. */
+  readonly pager?: ReactNode;
   readonly plans: readonly FeePlan[];
   readonly fallbackCurrency: string | null;
   /** The viewer may give and end concessions. */
@@ -29,6 +31,7 @@ export interface ConcessionsCardProps {
 /** Concessions of learners. The personal reason is never shown here (V-7). */
 export function ConcessionsCard({
   concessions,
+  pager,
   plans,
   fallbackCurrency,
   canManage,
@@ -121,6 +124,7 @@ export function ConcessionsCard({
             })}
           </ul>
         )}
+        {pager}
       </div>
       {giving && (
         <ConcessionDialog plans={plans} online={online} onClose={() => setGiving(false)} />

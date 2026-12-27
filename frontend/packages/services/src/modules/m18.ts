@@ -43,27 +43,53 @@ export function useFeePlans() {
   );
 }
 
-export function useConcessions() {
-  return useScopedQuery(queryKeys.m18.concessions, (c, signal) =>
-    c.get("/concessions", ConcessionPage, all, { signal }),
+/** Concessions, the newest first; all of them unless a page is named. */
+export function useConcessions(page?: { readonly page: number; readonly pageSize: number }) {
+  return useScopedQuery(
+    (s) => queryKeys.m18.concessions(s, page?.page, page?.pageSize),
+    (c, signal) => c.get("/concessions", ConcessionPage, { ...all, ...page }, { signal }),
+    true,
+    undefined,
+    { keepPrevious: page !== undefined },
   );
 }
 
-export function useFeeInvoices(
-  learnerId: string | null = null,
-  status: FeeInvoiceStatus | null = null,
-) {
+/** `due`: `open` for all invoices that wait for money, `overdue` for those past their day. */
+export interface FeeInvoiceFilter {
+  readonly page?: number;
+  readonly pageSize?: number;
+  readonly learnerId?: string;
+  readonly status?: FeeInvoiceStatus;
+  readonly due?: "open" | "overdue";
+}
+
+export interface FeePaymentFilter {
+  readonly invoiceId?: string;
+  readonly page?: number;
+  readonly pageSize?: number;
+  /** Only payments that someone wants back. */
+  readonly refunds?: true;
+}
+
+/** Fee invoices, the newest first; all of them unless a page is named. */
+export function useFeeInvoices(filter: FeeInvoiceFilter = {}, enabled = true) {
   return useScopedQuery(
-    (s) => queryKeys.m18.feeInvoices(s, learnerId, status),
-    (c, signal) =>
-      c.get("/fee-invoices", FeeInvoicePage, { ...all, learnerId, status }, { signal }),
+    (s) => queryKeys.m18.feeInvoices(s, filter),
+    (c, signal) => c.get("/fee-invoices", FeeInvoicePage, { ...all, ...filter }, { signal }),
+    enabled,
+    undefined,
+    { keepPrevious: filter.page !== undefined },
   );
 }
 
-export function useFeePayments(invoiceId: string | null = null) {
+/** Fee payments, the newest first; all of them unless a page is named. */
+export function useFeePayments(filter: FeePaymentFilter = {}) {
   return useScopedQuery(
-    (s) => queryKeys.m18.feePayments(s, invoiceId),
-    (c, signal) => c.get("/fee-payments", FeePaymentPage, { ...all, invoiceId }, { signal }),
+    (s) => queryKeys.m18.feePayments(s, filter),
+    (c, signal) => c.get("/fee-payments", FeePaymentPage, { ...all, ...filter }, { signal }),
+    true,
+    undefined,
+    { keepPrevious: filter.page !== undefined },
   );
 }
 

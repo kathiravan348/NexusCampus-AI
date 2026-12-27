@@ -6,8 +6,10 @@ import {
   useTransportRoutes,
   useVehicles,
 } from "@nexus/services";
-import { Badge, EmptyState } from "@nexus/ui-core";
+import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { Pager, usePageState } from "../../app/Pager";
+import { LearnerField } from "../../app/PersonField";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { useCalendarDate } from "../m38/SupportPlanList";
@@ -28,7 +30,15 @@ export function StopAssignmentsList({
   const online = useOnline();
   const canManage = useM52Permission("m52.transport.manage");
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const assignments = useStopAssignments();
+  const [routeId, setRouteId] = useState("");
+  const [learnerId, setLearnerId] = useState("");
+  const paging = usePageState();
+  const assignments = useStopAssignments({
+    page: paging.page,
+    pageSize: paging.pageSize,
+    ...(routeId ? { routeId } : {}),
+    ...(learnerId ? { learnerId } : {}),
+  });
   const routes = useTransportRoutes();
 
   const { routeLabels, stopNames } = useMemo(() => {
@@ -37,7 +47,8 @@ export function StopAssignmentsList({
     for (const route of routes.data?.items ?? []) {
       rMap.set(route.id, `${route.code} — ${route.name}`);
       for (const stop of route.stops) {
-        sMap.set(stop.id, stop.name);
+        // Two routes may use the same id for different stops.
+        sMap.set(`${route.id}/${stop.id}`, stop.name);
       }
     }
     return { routeLabels: rMap, stopNames: sMap };
@@ -63,6 +74,33 @@ export function StopAssignmentsList({
           </p>
         )}
       </div>
+      {canManage && (
+        <div className="flex flex-wrap items-end gap-3">
+          <Select
+            label={t("m52.stopAssignment.route")}
+            containerClassName="w-full sm:w-72"
+            value={routeId}
+            options={[
+              { value: "", label: t("m52.filter.allRoutes") },
+              ...[...routeLabels].map(([value, label]) => ({ value, label })),
+            ]}
+            onChange={(event) => {
+              setRouteId(event.target.value);
+              paging.setPage(1);
+            }}
+          />
+          <LearnerField
+            label={t("m22.filter.learner")}
+            noneLabel={t("m22.filter.allLearners")}
+            containerClassName="w-full sm:w-64"
+            value={learnerId}
+            onChange={(id) => {
+              setLearnerId(id);
+              paging.setPage(1);
+            }}
+          />
+        </div>
+      )}
       {!assignments.data ? (
         <TimeQueryState query={assignments} />
       ) : assignments.data.items.length === 0 ? (
@@ -74,12 +112,13 @@ export function StopAssignmentsList({
               key={row.id}
               assignment={row}
               routeLabel={routeLabels.get(row.routeId) ?? t("m52.route.unknown")}
-              stopName={stopNames.get(row.stopId) ?? t("m52.stop.unknown")}
+              stopName={stopNames.get(`${row.routeId}/${row.stopId}`) ?? t("m52.stop.unknown")}
               onNotice={setNotice}
             />
           ))}
         </ul>
       )}
+      <Pager state={paging} data={assignments.data} loading={assignments.isFetching} />
     </section>
   );
 }

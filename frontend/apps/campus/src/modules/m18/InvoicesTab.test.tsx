@@ -1,4 +1,4 @@
-import { FEE_INVOICE, TENANT } from "@nexus/mocks";
+import { FEE_INVOICE, mockDb, TENANT } from "@nexus/mocks";
 import { server } from "@nexus/mocks/node";
 import { createNexusQueryClient } from "@nexus/services";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
@@ -8,14 +8,14 @@ import { AppProviders } from "../../App";
 import { freshDb, persona, signInAs } from "../../test/renderApp";
 import { InvoicesTab } from "./InvoicesTab";
 
-function renderInvoices(pendingInvoiceIds?: ReadonlySet<string>) {
+function renderInvoices(pendingInvoiceIds?: ReadonlySet<string>, canFind = false) {
   signInAs(persona(TENANT.riverside, "admin"));
   return render(
     <AppProviders
       db={freshDb()}
       createClient={() => createNexusQueryClient({ defaultOptions: { queries: { retry: false } } })}
     >
-      <InvoicesTab pendingInvoiceIds={pendingInvoiceIds} />
+      <InvoicesTab pendingInvoiceIds={pendingInvoiceIds} canFind={canFind} />
     </AppProviders>,
   );
 }
@@ -44,6 +44,25 @@ describe("InvoicesTab (M18)", () => {
       expect(screen.queryByText("RV-INV-2026-0002")).not.toBeInTheDocument();
       expect(screen.getByText("RV-INV-2026-0001")).toBeInTheDocument();
     });
+  });
+
+  it("finds the invoices of one learner and those still to pay", async () => {
+    renderInvoices(undefined, true);
+    expect(await screen.findByText("RV-INV-2026-0001")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Filter by status"), { target: { value: "open" } });
+    await waitFor(() => expect(screen.queryByText("RV-INV-2026-0001")).not.toBeInTheDocument());
+    expect(screen.getByText("RV-INV-2026-0002")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Filter by status"), { target: { value: "" } });
+    const rows = mockDb.feeInvoices.filter((row) => row.tenantId === TENANT.riverside);
+    const chosen = rows[0]!.learnerId;
+    const field = screen.getByLabelText("Learner");
+    await waitFor(() => expect(within(field).getAllByRole("option").length).toBeGreaterThan(1));
+    fireEvent.change(field, { target: { value: chosen } });
+    const other = rows.find((row) => row.learnerId !== chosen)!;
+    await waitFor(() => expect(screen.queryByText(other.invoiceNumber)).not.toBeInTheDocument());
+    expect(screen.getByText(rows[0]!.invoiceNumber)).toBeInTheDocument();
   });
 
   it("shows invoice numbers only when directory names are unavailable", async () => {

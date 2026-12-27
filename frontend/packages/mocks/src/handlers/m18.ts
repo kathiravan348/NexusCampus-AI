@@ -17,12 +17,14 @@ import {
   familyOf,
   ofTenant,
   readViewer,
+  tenantDate,
   type Viewer,
 } from "../context";
 import { mockDb } from "../db";
 import { applyScenario, readScenario } from "../scenarios";
 import { hiddenFrom } from "./live";
 import { m18BillingHandlers } from "./m18Billing";
+import { isOpen, oneOf } from "./m18Filters";
 import { m18RefundHandlers, paymentSplits, receiptHandler } from "./m18Refunds";
 import { activeStaffId, m18SetupHandlers } from "./m18Setup";
 import { learnersAt } from "./places";
@@ -110,7 +112,7 @@ export const m18Handlers = [
     const rows = ofTenant(mockDb.concessions, ctx.viewer.tenantId);
     return list(
       ctx,
-      rows.filter((row) => reach.has(row.learnerId)),
+      rows.filter((row) => reach.has(row.learnerId)).reverse(),
       pageSchema(ConcessionSchema),
     );
   }),
@@ -119,21 +121,36 @@ export const m18Handlers = [
     const reach = reachOf(viewer);
     const learnerId = readLearnerFilter(ctx, reach);
     const status = param(ctx.url, "status");
+    const due = oneOf(ctx.url, "due", ["open", "overdue"]);
+    const today = tenantDate(viewer.tenantId);
     const invoices = ofTenant(mockDb.feeInvoices, viewer.tenantId).filter(
       (row) =>
         reach.has(row.learnerId) &&
         (learnerId === null || row.learnerId === learnerId) &&
-        (status === null || row.status === status),
+        (status === null || row.status === status) &&
+        (due === null || isOpen(row)) &&
+        (due !== "overdue" || row.dueOn < today),
     );
-    return list(ctx, invoices, pageSchema(FeeInvoiceSchema));
+    return list(
+      ctx,
+      invoices.reverse().sort((a, b) => b.issuedOn.localeCompare(a.issuedOn)),
+      pageSchema(FeeInvoiceSchema),
+    );
   }),
   get("/fee-payments", M, (ctx) => {
     const { invoices, payments } = paymentsWithin(ctx.viewer);
     const invoiceId = param(ctx.url, "invoiceId");
     if (invoiceId !== null) found(invoices.has(invoiceId) ? invoiceId : undefined);
+    const refunds = oneOf(ctx.url, "refunds", ["true"]);
+    const asked = new Set(mockDb.feeRefunds.map((row) => row.paymentId));
+    const rows = payments.filter(
+      (row) =>
+        (invoiceId === null || row.invoiceIds.includes(invoiceId)) &&
+        (refunds === null || asked.has(row.id)),
+    );
     return list(
       ctx,
-      payments.filter((row) => invoiceId === null || row.invoiceIds.includes(invoiceId)),
+      rows.reverse().sort((a, b) => Date.parse(b.receivedAt) - Date.parse(a.receivedAt)),
       pageSchema(FeePaymentSchema),
     );
   }),
@@ -142,7 +159,7 @@ export const m18Handlers = [
     const refunds = ofTenant(mockDb.feeRefunds, ctx.viewer.tenantId);
     return list(
       ctx,
-      refunds.filter((row) => payments.has(row.paymentId)),
+      refunds.filter((row) => payments.has(row.paymentId)).reverse(),
       pageSchema(FeeRefundSchema),
     );
   }),

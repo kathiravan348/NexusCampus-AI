@@ -9,6 +9,7 @@ import {
   RouteSuggestionKindSchema,
   RouteSuggestionSchema,
   StopAssignmentSchema,
+  type StopAssignment,
   TransportRouteSchema,
   TransportTripSchema,
   TransportTripStatusSchema,
@@ -169,6 +170,9 @@ export const m52Handlers = [
         (learnerId === null || row.learnerId === learnerId) &&
         (routeId === null || row.routeId === routeId),
     );
+    // Those who ride today come before those who left.
+    const last = (row: StopAssignment) => row.validTo ?? "9999";
+    rows.sort((a, b) => last(b).localeCompare(last(a)) || (a.id < b.id ? -1 : 1));
     return list(ctx, rows, pageSchema(StopAssignmentSchema));
   }),
   get("/boarding-scans", READ, (ctx) => {

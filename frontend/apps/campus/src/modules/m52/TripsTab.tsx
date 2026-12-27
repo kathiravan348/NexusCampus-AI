@@ -13,6 +13,7 @@ import {
 } from "@nexus/services";
 import { Badge, Button, EmptyState, Input, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { Pager, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -49,7 +50,10 @@ export function TripsTab() {
   const [selectedTripId, setSelectedTripId] = useState<string | null>(null);
   const [notice, setNotice] = useState<TripNotice | null>(null);
 
+  const paging = usePageState();
   const trips = useTransportTrips({
+    page: paging.page,
+    pageSize: paging.pageSize,
     ...(date === "" ? {} : { date }),
     ...(status === "" ? {} : { status }),
   });
@@ -104,6 +108,7 @@ export function TripsTab() {
             className="min-h-11"
             onChange={(event) => {
               setDate(event.target.value);
+              paging.setPage(1);
               setSelectedTripId(null);
             }}
           />
@@ -115,6 +120,7 @@ export function TripsTab() {
             value={status}
             onChange={(event) => {
               setStatus(event.target.value as TransportTripStatus | "");
+              paging.setPage(1);
               setSelectedTripId(null);
             }}
           />
@@ -142,6 +148,7 @@ export function TripsTab() {
           })}
         </ul>
       )}
+      <Pager state={paging} data={trips.data} loading={trips.isFetching} />
     </section>
   );
 }

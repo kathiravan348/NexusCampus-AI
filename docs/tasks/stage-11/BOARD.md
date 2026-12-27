@@ -50,7 +50,8 @@
 | NEX-895 | Matric 2: timetable, attendance, leave and cover | done | Claude | 894 |
 | NEX-914 | Class pickers open on the running year; Timetable and Attendance load only what they show | done | Claude | 895 |
 | NEX-896 | Matric 3: fees, payments and buses | done | Claude | 894 |
-| NEX-915 | Fees and Transport show the newest first, a page at a time | in-progress | Claude | 896 |
+| NEX-915 | Fees and Transport show the newest first, a page at a time | done | Claude | 896 |
+| NEX-916 | Staff names by profile: bus drivers, tutors and other staff show by name instead of "Staff member" — **SP** | draft | — | 915 |
 | NEX-897 | Matric 4: exams, marks, report cards, homework and notices | draft | — | 895 |
 | NEX-910 | Matric 5: staff year: HR, payroll, staff attendance, appraisal, accounts, stock, purchasing, repairs | draft | — | 896 |
 | NEX-911 | Matric 6: campus year: library, canteen, store, gate, health, wellbeing, events, sports, trips, drills — **SP** | draft | — | 895 |
