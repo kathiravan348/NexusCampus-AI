@@ -24,7 +24,7 @@
 | Development database of this PC | Still at `0207`; `nexus-compose-up` moves it |
 | Speed | The attendance report of a month takes about 6 seconds at the university |
 | Long lists | Lesson plans and syllabus with "all classes" show the notice "This list is very long" at the university; a class shortens it |
-| Door tap | Offers the first 2,000 cards only (NEX-923) |
+| Shop till | Offers the first 2,000 wallets only (NEX-924); door tap and canteen find every card since NEX-923 |
 | Installer | NEX-913 waits for the OK of the Owner |
 
 ## 3. For the Owner

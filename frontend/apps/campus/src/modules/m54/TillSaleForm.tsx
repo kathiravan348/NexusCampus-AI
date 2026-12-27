@@ -19,6 +19,7 @@ import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { isAllergyCheckConflict, saleErrorKey, useM54Permission } from "./actionError";
+import { CardDigitsInput, NamedCardOption, useCardDigits } from "../m56/CardDigits";
 import { DialogFooter } from "./MenusTab";
 import { PreOrderPicker } from "./PreOrderPicker";
 
@@ -74,7 +75,7 @@ function TillSaleFields({
 
   const [cards, setCards] = useState<readonly CampusCard[]>([]);
   const [campusId, setCampusId] = useState("");
-  const [buyerChoice, setBuyerChoice] = useState("guest");
+  const [buyerChoice, setBuyerChoice] = useState("");
   const [preOrderId, setPreOrderId] = useState("");
   const [payment, setPayment] = useState<PosPayment>("cash");
   const [lines, setLines] = useState<DraftLine[]>([{ key: 1, itemId: "", quantity: "1" }]);
@@ -89,8 +90,9 @@ function TillSaleFields({
   const attempt = useRef({ sale: "", clientId: "" });
 
   const effectiveCampusId = campusId || campuses[0]?.id || "";
+  const search = useCardDigits(cards, "active");
   const selectedCard =
-    buyerChoice === "guest" ? null : (cards.find((c) => c.id === buyerChoice) ?? null);
+    buyerChoice === "" ? search.only : (search.cards.find((c) => c.id === buyerChoice) ?? null);
   const mayReadPreOrders = [
     useM54Permission("m54.preorder.create"),
     useM54Permission("m54.menu.manage"),
@@ -109,7 +111,7 @@ function TillSaleFields({
   const campusOptions = campuses.map((c) => ({ value: c.id, label: c.name }));
   const buyerOptions = [
     { value: "guest", label: t("m54.sale.buyer.guest") },
-    ...cards.map((c) => ({
+    ...(search.named ? [] : search.cards).map((c) => ({
       value: c.id,
       label: t(
         c.holderKind === "staff" ? "m54.sale.record.cardStaff" : "m54.sale.record.cardLearner",
@@ -219,7 +221,7 @@ function TillSaleFields({
         <Select
           label={t("m54.sale.record.buyer")}
           options={buyerOptions}
-          value={buyerChoice}
+          value={selectedCard?.id ?? "guest"}
           className="min-h-11"
           onChange={(e) => {
             const next = e.target.value;
@@ -227,8 +229,19 @@ function TillSaleFields({
             if (next === "guest") setPayment("cash");
             clearConfirmation();
           }}
-        />
+        >
+          {search.named && search.cards.map((c) => <NamedCardOption key={c.id} card={c} />)}
+        </Select>
       </div>
+      {canReadWallet && (
+        <CardDigitsInput
+          search={search}
+          onChange={() => {
+            setBuyerChoice("");
+            clearConfirmation();
+          }}
+        />
+      )}
       {online && mayReadPreOrders && selectedCard?.holderKind === "learner" && (
         <PreOrderPicker
           key={`${selectedCard.id}:${effectiveCampusId}`}

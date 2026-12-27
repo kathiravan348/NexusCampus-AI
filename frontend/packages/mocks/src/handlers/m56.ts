@@ -1,6 +1,7 @@
 import {
   AccessTapSchema,
   CampusCardSchema,
+  CampusCardSearchSchema,
   CardHolderKindSchema,
   IdSchema,
   SpendingLimitSchema,
@@ -15,7 +16,19 @@ import {
 import { ApiFailure, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
-import { found, get, list, ok, type RouteContext, sorted, newest, namedIn, param } from "./route";
+import {
+  found,
+  get,
+  list,
+  ok,
+  type RouteContext,
+  searched,
+  sorted,
+  newest,
+  namedIn,
+  param,
+} from "./route";
+import { readBody, writeRoute } from "./write";
 
 const MANAGE = { module: "M56", permission: "m56.wallet.manage" } as const;
 const READ = { module: "M56", permission: "m56.wallet.read" } as const;
@@ -93,6 +106,16 @@ export const m56Handlers = [
       ),
       pageSchema(CampusCardSchema),
     );
+  }),
+  writeRoute("post", "/campus-cards/search", READ, async (ctx) => {
+    const wanted = await readBody(ctx.request, CampusCardSearchSchema);
+    const rows = heldInScope(mockDb.campusCards, ctx.viewer).filter(
+      (row) =>
+        row.cardNumberLast4 === wanted.cardNumberLast4 &&
+        (wanted.status === undefined || row.status === wanted.status),
+    );
+    const order = newest<(typeof rows)[number]>((row) => row.issuedOn);
+    return searched(ctx, sorted(rows, order), wanted, (row) => row, pageSchema(CampusCardSchema));
   }),
   get("/wallets", READ, (ctx) => {
     const holderKind = filterValue(ctx.url, "holderKind", CardHolderKindSchema);

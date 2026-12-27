@@ -7582,6 +7582,11 @@ app,m56.limit.category.store,Store,Blocked spending category badge: store.,स�
 app,m56.limit.category.trips,Trips,Blocked spending category badge: trips.,यात्राएँ,பயணங்கள்,to check
 app,m56.limit.category.events,Events,Blocked spending category badge: events.,कार्यक्रम,நிகழ்வுகள்,to check
 app,m56.limit.category.other,Other,Blocked spending category badge: other.,अन्य,மற்றவை,to check
+app,m56.card.find.label,Last 4 digits of the card,Search field that finds a campus card by the last 4 digits printed on it.,कार्ड के अंतिम 4 अंक,அட்டையின் கடைசி 4 இலக்கங்கள்,to check
+app,m56.card.find.help,Type all 4 digits to search every card.,"Help text under the search field for a campus card, with a connection.",सभी कार्डों में खोजने के लिए चारों अंक लिखें।,எல்லா அட்டைகளிலும் தேட 4 இலக்கங்களையும் தட்டச்சு செய்க.,to check
+app,m56.card.find.offline,"Without a connection, only the cards saved on this device are searched.","Help text under the search field for a campus card, without a connection.",बिना कनेक्शन के केवल इस डिवाइस पर सहेजे गए कार्ड खोजे जाते हैं।,இணைப்பு இல்லாதபோது இந்தச் சாதனத்தில் சேமித்த அட்டைகளில் மட்டுமே தேடப்படும்.,to check
+app,m56.card.find.none,No card ends in these digits.,Shown when no campus card has the typed last 4 digits.,इन अंकों पर समाप्त होने वाला कोई कार्ड नहीं है।,இந்த இலக்கங்களில் முடியும் அட்டை எதுவும் இல்லை.,to check
+app,m56.card.find.option,Card ending {last4} · {name},A found campus card in a drop-down; {name} is the person who holds it.,{last4} से समाप्त होने वाला कार्ड · {name},{last4} என முடியும் அட்டை · {name},to check
 app,m56.card.ending,Card ending {last4},Masked campus card label showing only the last 4 digits.,{last4} से समाप्त होने वाला कार्ड,{last4} என முடியும் அட்டை,to check
 app,m56.card.form.physical,Physical,Campus card form badge: physical.,भौतिक,நேரடி அட்டை,to check
 app,m56.card.form.virtual,Virtual,Campus card form badge: virtual.,वर्चुअल,மெய்நிகர் அட்டை,to check

@@ -6,6 +6,7 @@ import {
   MinorUnitsSchema,
   UtcDateTimeSchema,
 } from "./common";
+import { PageQuerySchema } from "./page";
 
 /**
  * M56 campus card & wallet contracts (NEX-499, D192 rule 3): cards, one wallet per holder and currency, an append-only
@@ -50,6 +51,14 @@ export const CampusCardSchema = z
     checkTimestamps(ctx, card);
   });
 export type CampusCard = z.infer<typeof CampusCardSchema>;
+
+/** Body of `POST /campus-cards/search`: the digits travel in a body and never in an address (NEX-923). */
+export const CampusCardSearchSchema = z.strictObject({
+  ...PageQuerySchema.shape,
+  cardNumberLast4: CampusCardSchema.shape.cardNumberLast4,
+  status: CampusCardSchema.shape.status.optional(),
+});
+export type CampusCardSearch = z.input<typeof CampusCardSearchSchema>;
 
 export const CampusCardReplaceInputSchema = z.strictObject({
   cardNumberLast4: CampusCardSchema.shape.cardNumberLast4.length(4),

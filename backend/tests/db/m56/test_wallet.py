@@ -97,6 +97,24 @@ def test_reads(client: TestClient, kc: FakeKeycloak, wallet_db: Engine) -> None:
     assert client.get(API + "wallets").status_code == 403
 
 
+def test_card_search(client: TestClient, kc: FakeKeycloak, wallet_db: Engine) -> None:
+    with wallet_db.begin() as conn:
+        last4 = conn.scalar(text("SELECT card_number_last4 FROM campus_cards WHERE id = 'm56-ten-nb-learner'"))
+        wanted = "SELECT id FROM campus_cards WHERE tenant_id = 'ten-nb' AND card_number_last4 = :d"
+        expected = set(conn.scalars(text(wanted), {"d": last4}))
+    sign_in(client, kc, **MANAGER)
+    path = API + "campus-cards/search"
+    assert client.post(path, json={"cardNumberLast4": last4}).status_code == 403  # no CSRF token
+    client.headers[CSRF_HEADER] = client.cookies[CSRF_COOKIE]
+    answer = client.post(path, json={"cardNumberLast4": last4})
+    assert answer.status_code == 200, answer.text
+    assert {row["id"] for row in answer.json()["items"]} == expected  # never one of the other tenant
+    lost = client.post(path, json={"cardNumberLast4": last4, "status": "expired"})
+    assert lost.status_code == 200 and lost.json()["items"] == []
+    for body in ({}, {"cardNumberLast4": "12"}, {"cardNumberLast4": "١٢٣٤"}, {"cardNumberLast4": last4, "x": 1}):
+        assert client.post(path, json=body).status_code == 400, body
+
+
 def test_guardian_scope_and_disabled_module(client: TestClient, kc: FakeKeycloak, wallet_db: Engine) -> None:
     with wallet_db.begin() as conn:
         conn.execute(
@@ -168,6 +186,11 @@ def test_staff_holder_scope(client: TestClient, kc: FakeKeycloak, wallet_db: Eng
             response = client.get(API + path)
             assert response.status_code == 200, response.text
             assert [row["id"] for row in response.json()["items"]] == ["m56-ten-nb-staff"]
+        # Digits find only what the list shows: the learner's card has the same ones.
+        client.headers[CSRF_HEADER] = client.cookies[CSRF_COOKIE]
+        for card in client.get(API + "campus-cards").json()["items"]:
+            answer = client.post(API + "campus-cards/search", json={"cardNumberLast4": card["cardNumberLast4"]})
+            assert [row["id"] for row in answer.json()["items"]] == ["m56-ten-nb-staff"]
         assert client.get(API + "wallets/m56-ten-nb-learner").status_code == 404
         with wallet_db.begin() as conn:
             original_status = conn.scalar(text("SELECT status FROM role_profiles WHERE id = :id"), {"id": staff_id})

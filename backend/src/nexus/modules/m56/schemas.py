@@ -1,9 +1,12 @@
 """M56 response contracts."""
 
 from datetime import date, datetime
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
 
+from pydantic import Field
+
+from nexus.core.pagination import PAGE_SIZE_DEFAULT, PAGE_SIZE_MAX, PageQuery
 from nexus.core.schemas import Contract
 
 
@@ -19,6 +22,17 @@ class CampusCardOut(Contract):
     expires_on: date | None
     created_at: datetime
     updated_at: datetime
+
+
+class CampusCardSearchIn(Contract):
+    card_number_last4: Annotated[str, Field(pattern=r"^[0-9]{4}$", max_length=4)]
+    status: Literal["active", "lost", "blocked", "expired"] | None = None
+    page: Annotated[int, Field(ge=1, strict=True)] = 1
+    page_size: Annotated[int, Field(ge=1, le=PAGE_SIZE_MAX, strict=True)] = PAGE_SIZE_DEFAULT
+
+    @property
+    def paging(self) -> PageQuery:
+        return PageQuery(page=self.page, page_size=self.page_size)
 
 
 class WalletOut(Contract):

@@ -1842,6 +1842,11 @@
   {
     "module": "M56",
     "method": "POST",
+    "path": "/campus-cards/search"
+  },
+  {
+    "module": "M56",
+    "method": "POST",
     "path": "/wallets"
   },
   {
