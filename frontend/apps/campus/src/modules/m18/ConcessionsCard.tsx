@@ -7,6 +7,7 @@ import {
   SOURCE_LOCALE,
   useText,
 } from "@nexus/i18n";
+import { useNamesOfLearners } from "@nexus/services";
 import { Badge, Button, Card } from "@nexus/ui-core";
 import { Plus } from "lucide-react";
 import { useState } from "react";
@@ -15,7 +16,6 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { ConcessionDialog } from "./ConcessionDialog";
 import { CONCESSION_KIND_KEY, CONCESSION_MODE_KEY } from "./concessionKinds";
 import { EndConcessionDialog } from "./EndConcessionDialog";
-import { useLearnerNames } from "./InvoicesTab";
 import { defaultReceivedAtLocal } from "./PaymentsTab";
 
 export interface ConcessionsCardProps {
@@ -37,7 +37,7 @@ export function ConcessionsCard({
   const online = useOnline();
   const { locale } = useRuntime();
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
-  const names = useLearnerNames(true);
+  const names = useNamesOfLearners(concessions.map((row) => row.learnerId)).names;
   const [giving, setGiving] = useState(false);
   const [ending, setEnding] = useState<Concession | null>(null);
   const today = defaultReceivedAtLocal().slice(0, 10);

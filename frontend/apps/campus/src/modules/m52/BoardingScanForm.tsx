@@ -7,8 +7,7 @@ import {
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
 import {
-  useLearners,
-  usePeople,
+  useNamesOfLearners,
   useRecordBoardingScan,
   useStopAssignments,
   useThisDeviceId,
@@ -19,6 +18,26 @@ import { camel } from "../m38/SupportPlanList";
 import { m52ErrorKey, useM52Permission } from "./actionError";
 
 type RecordBoardingScanMutation = ReturnType<typeof useRecordBoardingScan>;
+
+/** The stop of everyone who rides on this trip, and their names. */
+function useRiders(trip: TransportTrip, enabled = true) {
+  const canReadLearners = useM52Permission("m13.learner.read");
+  const assignments = useStopAssignments({ routeId: trip.routeId });
+
+  const validAssignments = useMemo(() => {
+    const seen = new Map<string, string>();
+    for (const row of assignments.data?.items ?? []) {
+      if (row.routeId !== trip.routeId) continue;
+      if (row.validFrom > trip.date) continue;
+      if (row.validTo !== null && row.validTo < trip.date) continue;
+      if (!seen.has(row.learnerId)) seen.set(row.learnerId, row.stopId);
+    }
+    return seen;
+  }, [assignments.data, trip.routeId, trip.date]);
+
+  const { names } = useNamesOfLearners([...validAssignments.keys()], enabled && canReadLearners);
+  return { stopOf: validAssignments, names };
+}
 
 function BoardingScanFields({
   trip,
@@ -36,33 +55,13 @@ function BoardingScanFields({
   readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
-  const canReadLearners = useM52Permission("m13.learner.read");
-  const assignments = useStopAssignments({ routeId: trip.routeId });
-  const learners = useLearners();
-  const people = usePeople();
-
-  const validAssignments = useMemo(() => {
-    const seen = new Map<string, string>();
-    for (const row of assignments.data?.items ?? []) {
-      if (row.routeId !== trip.routeId) continue;
-      if (row.validFrom > trip.date) continue;
-      if (row.validTo !== null && row.validTo < trip.date) continue;
-      if (!seen.has(row.learnerId)) seen.set(row.learnerId, row.stopId);
-    }
-    return seen;
-  }, [assignments.data, trip.routeId, trip.date]);
-
+  const { stopOf: validAssignments, names } = useRiders(trip);
   const learnerOptions = useMemo(() => {
-    const byPerson = new Map(
-      (people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]),
-    );
-    const learnerById = new Map((learners.data?.items ?? []).map((l) => [l.id, l]));
-    return [...validAssignments.keys()].map((id) => {
-      const learner = canReadLearners ? learnerById.get(id) : undefined;
-      const name = learner ? byPerson.get(learner.personId) : undefined;
-      return { value: id, label: name ?? t("m52.learner.fallback") };
-    });
-  }, [validAssignments, canReadLearners, learners.data, people.data, t]);
+    return [...validAssignments.keys()].map((id) => ({
+      value: id,
+      label: names.get(id) ?? t("m52.learner.fallback"),
+    }));
+  }, [validAssignments, names, t]);
 
   const stopOptions = useMemo(
     () =>
@@ -204,8 +203,11 @@ export function BoardingScanForm({
   const deviceId = useThisDeviceId();
   const recordScan = useRecordBoardingScan();
   const [open, setOpen] = useState(false);
+  const allowed = (canRecord || canManage) && trip.status === "running";
+  // The names must be there before the bus is out of reach of the network.
+  useRiders(trip, allowed);
 
-  if ((!canRecord && !canManage) || trip.status !== "running") return null;
+  if (!allowed) return null;
 
   return (
     <div className="flex flex-wrap items-center gap-2">

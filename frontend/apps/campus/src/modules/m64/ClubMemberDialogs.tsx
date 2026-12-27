@@ -6,9 +6,9 @@ import {
   type ClubRole,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { useAddClubMember, useLearners, useLeaveClub, usePeople } from "@nexus/services";
+import { useAddClubMember, useLeaveClub } from "@nexus/services";
 import { Button, Modal, Select } from "@nexus/ui-core";
-import { useMemo, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { camel } from "../m38/SupportPlanList";
 import {
@@ -17,6 +17,7 @@ import {
   useM64Permission,
   useOwnStaffProfileId,
 } from "./actionError";
+import { LearnerField, useStartLearner } from "../../app/PersonField";
 
 function AddMemberForm({
   clubId,
@@ -29,26 +30,14 @@ function AddMemberForm({
 }) {
   const t = useText();
   const online = useOnline();
-  const learners = useLearners();
-  const people = usePeople();
   const addMember = useAddClubMember();
-
-  const learnerOptions = useMemo(() => {
-    const names = new Map(
-      (people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]),
-    );
-    return (learners.data?.items ?? []).map((l) => ({
-      value: l.id,
-      label: names.get(l.personId) ?? t("m64.club.member.form.learner"),
-    }));
-  }, [learners.data, people.data, t]);
 
   const [learnerId, setLearnerId] = useState("");
   const [role, setRole] = useState<ClubRole>("member");
   const [learnerError, setLearnerError] = useState<MessageKey | null>(null);
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
-  const effectiveLearnerId = learnerId || learnerOptions[0]?.value || "";
+  const effectiveLearnerId = useStartLearner(learnerId);
   const roleOptions = ClubRoleSchema.options.map((value) => ({
     value,
     label: t(`m64.club.role.${camel(value)}`),
@@ -81,17 +70,12 @@ function AddMemberForm({
 
   return (
     <form noValidate onSubmit={(e) => void handleSubmit(e)} className="space-y-3">
-      <Select
+      <LearnerField
         label={t("m64.club.member.form.learner")}
-        options={learnerOptions}
         value={effectiveLearnerId}
         required
         className="min-h-11"
-        onChange={(e) => (
-          setLearnerId(e.target.value),
-          setLearnerError(null),
-          setSubmitError(null)
-        )}
+        onChange={(id) => (setLearnerId(id), setLearnerError(null), setSubmitError(null))}
         {...(learnerError ? { error: t(learnerError) } : {})}
       />
       <Select
@@ -120,7 +104,7 @@ function AddMemberForm({
           type="submit"
           variant="primary"
           className="min-h-11"
-          disabled={!online || addMember.isPending || learnerOptions.length === 0}
+          disabled={!online || addMember.isPending}
         >
           {addMember.isPending ? t("m64.action.saving") : t("m64.club.member.form.save")}
         </Button>

@@ -1,15 +1,11 @@
-import {
-  HouseholdInputSchema,
-  type Household,
-  type FamilyWrite,
-  type Person,
-} from "@nexus/contracts";
+import { HouseholdInputSchema, type Household, type FamilyWrite } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { useFamilyWrite, useLearners, useMe } from "@nexus/services";
+import { useFamilyWrite, useMe } from "@nexus/services";
 import { Button, Input, Modal } from "@nexus/ui-core";
 import { useId, useState, type ReactNode } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { FormAlert, FormFooter, refusedPath } from "../m15/structureForm";
+import { PersonChecks } from "../../app/PeopleChecks";
 
 export function useFamilyForm() {
   const t = useText();
@@ -97,17 +93,28 @@ export function useFamilyForm() {
 }
 export const value = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 
-export function HouseholdDialog({
-  row,
-  people,
-}: {
-  row?: Household;
-  people: ReadonlyMap<string, Person>;
-}) {
+/** One of the two groups of a household; its ids travel with the form. */
+function Members({ kind, chosen }: { kind: "learners" | "guardians"; chosen: readonly string[] }) {
+  const t = useText();
+  const [ids, setIds] = useState(chosen);
+  return (
+    <>
+      <PersonChecks
+        legend={t(kind === "learners" ? "term.learner" : "term.guardian")}
+        value={ids}
+        onChange={setIds}
+        {...(kind === "learners" ? { filter: { kind: "learner" } } : { accept: (p) => !p.isMinor })}
+      />
+      {ids.map((id) => (
+        <input key={id} type="hidden" name={kind} value={id} />
+      ))}
+    </>
+  );
+}
+
+export function HouseholdDialog({ row }: { row?: Household }) {
   const t = useText();
   const { dialog, open } = useFamilyForm();
-  const learners = useLearners();
-  const ids = new Set(learners.data?.items.map((r) => r.personId));
   const address = ["line1", "line2", "city", "region", "postalCode", "countryCode"] as const;
   const selected = (data: FormData, key: string) => data.getAll(key).map(String);
   return dialog(
@@ -140,37 +147,8 @@ export function HouseholdDialog({
           label={t("m14.write.language")}
           defaultValue={row?.primaryLanguage ?? ""}
         />
-        {(["learners", "guardians"] as const).map((kind) => {
-          const chosen = kind === "learners" ? row?.learnerPersonIds : row?.guardianPersonIds;
-          const options = Array.from(people.values()).filter((p) =>
-            kind === "learners" ? ids.has(p.id) : !p.isMinor,
-          );
-          return (
-            <fieldset key={kind} className="space-y-2">
-              <legend className="font-semibold">
-                {t(kind === "learners" ? "term.learner" : "term.guardian")}
-              </legend>
-              <div className="max-h-40 space-y-2 overflow-y-auto">
-                {options.map((p) => (
-                  <label key={p.id} className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      name={kind}
-                      value={p.id}
-                      defaultChecked={chosen?.includes(p.id)}
-                    />
-                    {p.legalName}
-                  </label>
-                ))}
-                {chosen
-                  ?.filter((id) => !options.some((p) => p.id === id))
-                  .map((id) => (
-                    <input key={id} type="hidden" name={kind} value={id} />
-                  ))}
-              </div>
-            </fieldset>
-          );
-        })}
+        <Members kind="learners" chosen={row?.learnerPersonIds ?? []} />
+        <Members kind="guardians" chosen={row?.guardianPersonIds ?? []} />
         <div className="grid gap-3 sm:grid-cols-2">
           {address.map((k) => (
             <Input

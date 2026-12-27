@@ -42,7 +42,7 @@ it("filters issued documents by learner and kind for staff", async () => {
   expect(list().getAllByRole("button")).toHaveLength(3);
 
   fireEvent.change(screen.getByLabelText("Learner"), { target: { value: secondLearner.id } });
-  expect(list().getAllByRole("button")).toHaveLength(1);
+  await waitFor(() => expect(list().getAllByRole("button")).toHaveLength(1));
   fireEvent.click(list().getAllByRole("button")[0]!);
   expect(await screen.findByRole("button", { name: "Back to issued documents" })).toBeVisible();
 });

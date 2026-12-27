@@ -5,6 +5,7 @@ import {
   useCheckReportCards,
   useGradingSchemes,
   useMakeReportCards,
+  useNamesOfLearners,
 } from "@nexus/services";
 import { Button, Modal, Select, useToast } from "@nexus/ui-core";
 import { useState } from "react";
@@ -19,7 +20,6 @@ const REFUSED: Readonly<Record<string, MessageKey>> = {
 
 export interface MakeCardsDialogProps {
   readonly groups: readonly ClassGroup[];
-  readonly names: ReadonlyMap<string, string>;
   readonly online: boolean;
   /** Called with the class of the new cards. */
   readonly onMade: (groupId: string) => void;
@@ -27,7 +27,7 @@ export interface MakeCardsDialogProps {
 }
 
 /** Shows what making the report cards of a class changes, then makes the chosen ones (NEX-813). */
-export function MakeCardsDialog({ groups, names, online, onMade, onClose }: MakeCardsDialogProps) {
+export function MakeCardsDialog({ groups, online, onMade, onClose }: MakeCardsDialogProps) {
   const t = useText();
   const toast = useToast();
   const { locale } = useRuntime();
@@ -44,6 +44,7 @@ export function MakeCardsDialog({ groups, names, online, onMade, onClose }: Make
   const [term, setTerm] = useState<string | null>(null);
   const [scheme, setScheme] = useState("");
   const [seen, setSeen] = useState<{ check: ReportCardCheck; input: ReportCardsInput }>();
+  const { names } = useNamesOfLearners((seen?.check.rows ?? []).map((row) => row.learnerId));
   const [left, setLeft] = useState<ReadonlySet<string>>(new Set());
   const [alert, setAlert] = useState<MessageKey | null>(null);
   const termId = term ?? year?.periods[0]?.id ?? "";

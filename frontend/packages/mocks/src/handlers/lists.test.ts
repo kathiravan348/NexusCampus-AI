@@ -53,6 +53,10 @@ describe("search, filters and order (NEX-890)", () => {
     expect(inClass.items.map((row) => row.id)).toContain(LEARNER.lsKavya);
     const two = await learnersOf(await get(`/learners?ids=${LEARNER.lsKavya},nobody`));
     expect(two.items.map((row) => row.id)).toEqual([LEARNER.lsKavya]);
+    const { roleProfileId, institutionId } = learner(LEARNER.lsKavya);
+    const byProfile = `/learners?roleProfileIds=${roleProfileId},nobody&institutionId=`;
+    expect((await learnersOf(await get(byProfile + institutionId))).items).toHaveLength(1);
+    expect((await learnersOf(await get(`${byProfile}elsewhere`))).total).toBe(0);
   });
 
   it("orders by name and turns the order round", async () => {

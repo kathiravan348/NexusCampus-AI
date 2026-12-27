@@ -7,7 +7,8 @@ import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { m65ErrorKey, serverFieldPaths, todayIsoDate, useM65Permission } from "./actionError";
-import { DialogFooter, FormStatus, useLearnerOptions } from "./TeamsTab";
+import { DialogFooter, FormStatus } from "./TeamsTab";
+import { LearnerField, useStartLearner } from "../../app/PersonField";
 
 type FitnessField = "learnerId" | "testName" | "value" | "testedOn";
 
@@ -22,7 +23,6 @@ function FitnessRecordForm({
   const online = useOnline();
   const { timeZone } = useRuntime();
   const addFitness = useAddFitnessRecord();
-  const learnerOptions = useLearnerOptions();
   const unitOptions = FitnessUnitSchema.options.map((value) => ({
     value,
     label: t(`m65.fitness.unit.${camel(value)}`),
@@ -37,9 +37,7 @@ function FitnessRecordForm({
   const [errors, setErrors] = useState<Partial<Record<FitnessField, MessageKey>>>({});
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
-  const effectiveLearnerId = learnerOptions.some((o) => o.value === learnerId)
-    ? learnerId
-    : (learnerOptions[0]?.value ?? "");
+  const effectiveLearnerId = useStartLearner(learnerId);
   const clear = (f: FitnessField) => (
     setErrors((p) => ({ ...p, [f]: undefined })),
     setSubmitError(null)
@@ -88,13 +86,12 @@ function FitnessRecordForm({
 
   return (
     <form noValidate onSubmit={(e) => void handleSubmit(e)} className="space-y-3">
-      <Select
+      <LearnerField
         label={t("m65.fitness.field.learner")}
-        options={learnerOptions}
         value={effectiveLearnerId}
         required
         className="min-h-11"
-        onChange={(e) => (setLearnerId(e.target.value), clear("learnerId"))}
+        onChange={(id) => (setLearnerId(id), clear("learnerId"))}
         {...(errors.learnerId ? { error: t(errors.learnerId) } : {})}
       />
       <Input
@@ -145,7 +142,7 @@ function FitnessRecordForm({
       <FormStatus online={online} error={submitError} />
       <DialogFooter
         busy={addFitness.isPending}
-        disabled={!online || learnerOptions.length === 0}
+        disabled={!online}
         cancelLabel={t("common.cancel")}
         submitLabel={addFitness.isPending ? t("m65.action.saving") : t("m65.fitness.save")}
         onCancel={onClose}

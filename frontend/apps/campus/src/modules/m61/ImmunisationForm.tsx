@@ -10,10 +10,11 @@ import { Input, Select } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
-import { m61ErrorKey, m61FieldPaths, useLearnerPickerData } from "./actionError";
+import { m61ErrorKey, m61FieldPaths } from "./actionError";
 import { M61FormFooter, OnlineCareModal } from "./FormParts";
 import { HealthFileField } from "./HealthFileField";
 import { localDateInZone, type ValidationResult } from "./validation";
+import { LearnerField } from "../../app/PersonField";
 
 type Notice = (key: MessageKey) => void;
 type ImmunisationFieldError = "learnerId" | "vaccine" | "doseNumber" | "givenOn" | "evidenceFileId";
@@ -62,7 +63,6 @@ function ImmunisationFields({
 }) {
   const t = useText();
   const { timeZone } = useRuntime();
-  const { byId: learners } = useLearnerPickerData();
   const add = useAddImmunisation();
   const today = localDateInZone(timeZone);
   const [f, setF] = useState({
@@ -99,15 +99,14 @@ function ImmunisationFields({
 
   return (
     <form noValidate onSubmit={(e) => void onSubmit(e)} className="space-y-3">
-      <Select
+      <LearnerField
         label={t("m61.allergy.learner")}
         placeholder={t("m61.allergy.learnerPlaceholder")}
-        options={learners}
         value={f.learnerId}
         required
         className="min-h-11"
-        onChange={(e) => {
-          setF((p) => ({ ...p, learnerId: e.target.value, evidenceFileId: null }));
+        onChange={(id) => {
+          setF((p) => ({ ...p, learnerId: id, evidenceFileId: null }));
           setErrors((p) => ({ ...p, learnerId: undefined, evidenceFileId: undefined }));
         }}
         {...(errors.learnerId ? { error: t(errors.learnerId) } : {})}

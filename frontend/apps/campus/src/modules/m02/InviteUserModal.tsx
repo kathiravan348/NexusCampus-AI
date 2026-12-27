@@ -1,6 +1,6 @@
 import type { ScopeKind } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import { ApiRequestError, useInviteUser, usePeople, useRoles, useTenant } from "@nexus/services";
+import { ApiRequestError, useInviteUser, useRoles, useTenant } from "@nexus/services";
 import { Button, Checkbox, Input, Modal, Select, useToast } from "@nexus/ui-core";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -21,6 +21,7 @@ import {
   startPlace,
   type StaffPlace,
 } from "./StaffPlaceFields";
+import { PersonField } from "../../app/PersonField";
 
 interface FormValues {
   legalName: string;
@@ -47,7 +48,6 @@ export function InviteUserModal({ open, onOpenChange, online }: InviteUserModalP
   const roles = useRoles();
   const tenant = useTenant();
   const invite = useInviteUser();
-  const people = usePeople();
   const [selected, setSelected] = useState("");
   const { timeZone } = useRuntime();
   const [isStaff, setIsStaff] = useState(true);
@@ -66,9 +66,7 @@ export function InviteUserModal({ open, onOpenChange, online }: InviteUserModalP
 
   const role = roles.data?.items.find((r) => r.id === watch("roleId"));
   const family = role?.system && ["guardian", "learner"].includes(role.name.toLowerCase());
-  const choices = (people.data?.items ?? []).filter(
-    (p) => p.email && p.retentionState === "active" && (!p.isMinor || role?.name === "Learner"),
-  );
+  const kindOfPerson = role?.name.toLowerCase() === "learner" ? "learner" : "guardian";
   const kinds = role ? pickableKinds(role.allowedScopeKinds, tenant.data) : [];
   const kind = watch("scopeKind") as ScopeKind | "";
   const targets = kind ? scopeTargets(kind, tenant.data) : [];
@@ -146,15 +144,19 @@ export function InviteUserModal({ open, onOpenChange, online }: InviteUserModalP
       <form id="invite-form" onSubmit={(e) => void onSubmit(e)} noValidate className="space-y-4">
         {family && (
           <>
-            <Select
+            <PersonField
               required
               label={t("m02.invite.record")}
               placeholder={t("m02.invite.pick")}
-              options={choices.map((p) => ({ value: p.id, label: p.legalName + " · " + p.email }))}
+              filter={{ kind: kindOfPerson }}
+              accept={(p) =>
+                Boolean(p.email) &&
+                p.retentionState === "active" &&
+                (!p.isMinor || kindOfPerson === "learner")
+              }
               value={selected}
-              onChange={(e) => {
-                const p = choices.find((r) => r.id === e.target.value);
-                setSelected(p?.id ?? "");
+              onChange={(id, p) => {
+                setSelected(id);
                 setValue("legalName", p?.legalName ?? "", { shouldValidate: true });
                 setValue("email", p?.email ?? "", { shouldValidate: true });
               }}

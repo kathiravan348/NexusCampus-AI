@@ -7,17 +7,15 @@ import {
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
 import {
-  useAuthorisedPickups,
-  useGuardianRelationships,
-  useLearners,
+  personName,
   useMusterEntries,
-  usePeople,
+  useNamesOfLearners,
   type useRecordReunification,
 } from "@nexus/services";
 import { Select } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
-import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
+import { CollectorSelect } from "./CollectorSelect";
 import { ActionModal, DialogFooter, serverFieldPaths } from "./EventActions";
 import { m85ErrorKey, useM85Permission } from "./EventsTab";
 
@@ -26,65 +24,11 @@ export type ReunificationRecordMutation = ReturnType<typeof useRecordReunificati
 type FieldName = "learnerId" | "collectorRefId";
 type FieldErrors = Partial<Record<FieldName, MessageKey>>;
 
-function CollectorSelect({
-  learnerPersonId,
-  collectorKind,
-  value,
-  error,
-  peopleNames,
-  onChange,
-}: {
-  readonly learnerPersonId: string;
-  readonly collectorKind: "guardian" | "authorised_person";
-  readonly value: string;
-  readonly error: MessageKey | undefined;
-  readonly peopleNames: ReadonlyMap<string, string>;
-  readonly onChange: (next: string) => void;
-}) {
-  const t = useText();
-  const { timeZone } = useRuntime();
-  const today = new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date());
-  const guardians = useGuardianRelationships(learnerPersonId);
-  const pickups = useAuthorisedPickups(learnerPersonId);
-
-  const options =
-    collectorKind === "guardian"
-      ? (guardians.data?.items ?? [])
-          .filter(
-            (row) =>
-              row.learnerPersonId === learnerPersonId &&
-              row.pickupRight === "allowed" &&
-              row.effectiveFrom <= today &&
-              (row.effectiveTo === null || row.effectiveTo >= today),
-          )
-          .map((row) => ({
-            value: row.guardianPersonId,
-            label: peopleNames.get(row.guardianPersonId) ?? row.guardianPersonId,
-          }))
-      : (pickups.data?.items ?? [])
-          .filter(
-            (row) =>
-              row.learnerPersonId === learnerPersonId &&
-              row.validFrom <= today &&
-              (row.validTo === null || row.validTo >= today),
-          )
-          .map((row) => ({
-            value: row.id,
-            label: `${row.name} (${row.relationshipLabel})`,
-          }));
-
-  return (
-    <Select
-      label={t("m85.reunification.release.collector")}
-      placeholder={t("m85.reunification.release.collectorPlaceholder")}
-      options={options}
-      value={value}
-      required
-      className="min-h-11"
-      onChange={(e) => onChange(e.target.value)}
-      {...(error ? { error: t(error) } : {})}
-    />
-  );
+/** Learners on the roll of this event; asked for before the dialog opens, so that they are there without a network. */
+function useRollLearners(eventId: string, enabled = true) {
+  const muster = useMusterEntries({ eventId, personKind: "learner", latest: true });
+  const profiles = (muster.data?.items ?? []).map((entry) => entry.personRefId);
+  return useNamesOfLearners(profiles, enabled, "roleProfileIds");
 }
 
 function ReleaseFields({
@@ -99,9 +43,7 @@ function ReleaseFields({
   readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
-  const muster = useMusterEntries({ eventId, personKind: "learner", latest: true });
-  const learners = useLearners();
-  const people = usePeople();
+  const { learners, people } = useRollLearners(eventId);
   const [learnerId, setLearnerId] = useState("");
   const [collectorKind, setCollectorKind] = useState<CollectorKind>("guardian");
   const [collectorRefId, setCollectorRefId] = useState("");
@@ -109,22 +51,18 @@ function ReleaseFields({
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
-  const peopleNames = new Map(
-    (people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]),
-  );
-  const musterProfiles = new Set((muster.data?.items ?? []).map((entry) => entry.personRefId));
-  const rollLearners = (learners.data?.items ?? []).filter((l) =>
-    musterProfiles.has(l.roleProfileId),
-  );
-  const selectedLearner = rollLearners.find((l) => l.id === learnerId);
+  const selectedLearner = learners.get(learnerId);
   const needsCollector = collectorKind === "guardian" || collectorKind === "authorised_person";
 
-  const learnerOptions = rollLearners.map((l) => ({
-    value: l.id,
-    label: peopleNames.get(l.personId)
-      ? `${peopleNames.get(l.personId)} (${l.learnerNumber})`
-      : l.learnerNumber,
-  }));
+  const learnerOptions = [...learners.values()]
+    .map((l) => {
+      const person = people.get(l.personId);
+      return {
+        value: l.id,
+        label: person ? `${personName(person)} (${l.learnerNumber})` : l.learnerNumber,
+      };
+    })
+    .sort((a, b) => a.label.localeCompare(b.label));
   const collectorKindOptions = CollectorKindSchema.options.map((v) => ({
     value: v,
     label: t(`m85.reunification.collector.${camel(v)}`),
@@ -221,7 +159,6 @@ function ReleaseFields({
           collectorKind={collectorKind}
           value={collectorRefId}
           error={fieldErrors.collectorRefId}
-          peopleNames={peopleNames}
           onChange={(next) => {
             setCollectorRefId(next);
             setFieldErrors((prev) => ({ ...prev, collectorRefId: undefined }));
@@ -271,6 +208,7 @@ export function ReleaseDialog({
   const t = useText();
   const canRecord = useM85Permission("m85.muster.record");
   const [open, setOpen] = useState(false);
+  useRollLearners(eventId, canRecord);
 
   if (!canRecord) return null;
 

@@ -56,7 +56,7 @@ function Transcript({ id }: { id: string }) {
 
 export function TutorSessions({ spaceId }: { spaceId: string }) {
   const query = useTutorSessions(spaceId);
-  const name = useLearnerName();
+  const name = useLearnerName((query.data?.items ?? []).map((row) => row.learnerId));
   const t = useText();
   const runtime = useRuntime();
   const locale = isPseudoLocale(runtime.locale) ? SOURCE_LOCALE : runtime.locale;

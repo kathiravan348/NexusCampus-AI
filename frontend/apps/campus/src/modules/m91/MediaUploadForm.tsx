@@ -6,11 +6,12 @@ import {
   type MediaVisibility,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { ApiRequestError, useLearners, useUploadMediaItem } from "@nexus/services";
+import { ApiRequestError, useUploadMediaItem } from "@nexus/services";
 import { Button, Field, getDescribedBy, Input, Select, Textarea } from "@nexus/ui-core";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
-import { camel, usePlanLearnerName } from "../m38/SupportPlanList";
+import { camel } from "../m38/SupportPlanList";
+import { LearnerChecks } from "../../app/PeopleChecks";
 
 const ACCEPT = Object.values(MEDIA_UPLOAD_TYPES).flat().join(",");
 const MAX_TAGS = 30;
@@ -36,12 +37,9 @@ function checkFile(file: File) {
 export function MediaUploadForm() {
   const t = useText();
   const online = useOnline();
-  const learners = useLearners();
-  const learnerName = usePlanLearnerName();
   const upload = useUploadMediaItem();
   const titleId = useId();
   const fileId = useId();
-  const learnersId = useId();
   const fileInput = useRef<HTMLInputElement>(null);
   const [fileError, setFileError] = useState<MessageKey | null>(null);
   const [tagError, setTagError] = useState<MessageKey | null>(null);
@@ -199,44 +197,17 @@ export function MediaUploadForm() {
           value={caption}
           onChange={(event) => setCaption(event.target.value)}
         />
-        <Field
-          label={t("m91.upload.learners")}
-          htmlFor={learnersId}
-          description={t("m91.upload.learnerHint")}
-          error={tagError ? t(tagError) : undefined}
-          required={visibility !== "staff_only"}
-        >
-          <select
-            id={learnersId}
-            multiple
-            required={visibility !== "staff_only"}
-            value={taggedLearnerIds}
-            aria-invalid={tagError ? true : undefined}
-            aria-describedby={getDescribedBy(learnersId, true, Boolean(tagError))}
-            className={nativeInput}
-            onChange={(event) => {
-              setTaggedLearnerIds(
-                Array.from(event.target.selectedOptions, (option) => option.value),
-              );
-              setTagError(null);
-            }}
-          >
-            {learners.data?.items.map((learner, index) => (
-              <option key={learner.id} value={learner.id}>
-                {t("m91.upload.learnerOption", {
-                  name: learnerName(learner.id, index),
-                  number: learner.learnerNumber,
-                })}
-              </option>
-            ))}
-          </select>
-        </Field>
-        {learners.isPending && <p role="status">{t("common.loading")}</p>}
-        {learners.isError && !learners.data && (
-          <p role="alert" className="text-body-sm text-danger-text">
-            {t("m91.upload.learnersUnavailable")}
-          </p>
-        )}
+        <LearnerChecks
+          legend={t("m91.upload.learners")}
+          value={taggedLearnerIds}
+          max={MAX_TAGS}
+          {...(tagError ? { error: t(tagError) } : {})}
+          onChange={(ids) => {
+            setTaggedLearnerIds(ids);
+            setTagError(null);
+          }}
+        />
+        <p className="text-body-sm text-text-secondary">{t("m91.upload.learnerHint")}</p>
         <Button type="submit" loading={upload.isPending} disabled={!online}>
           {t("m91.upload.submit")}
         </Button>

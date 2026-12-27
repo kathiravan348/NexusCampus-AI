@@ -1,8 +1,6 @@
 import { GUARDIAN_RELATIONSHIP, PERSON, TENANT, mockDb } from "@nexus/mocks";
-import { usePeople } from "@nexus/services";
 import { screen } from "@testing-library/react";
 import { Users } from "lucide-react";
-import { useMemo } from "react";
 import { describe, expect, it } from "vitest";
 import type { ModuleEntry } from "../../app/modules";
 import { persona, renderApp } from "../../test/renderApp";
@@ -14,18 +12,7 @@ function renderGuardianList(
 ) {
   const { role = "admin", showPickups = true } = options;
   function Harness() {
-    const people = usePeople();
-    const peopleById = useMemo(
-      () => new Map((people.data?.items ?? []).map((p) => [p.id, p])),
-      [people.data],
-    );
-    return (
-      <GuardianList
-        learnerPersonId={learnerPersonId}
-        peopleById={peopleById}
-        showPickups={showPickups}
-      />
-    );
+    return <GuardianList learnerPersonId={learnerPersonId} showPickups={showPickups} />;
   }
   const modules: readonly ModuleEntry[] = [
     {

@@ -1,6 +1,13 @@
 import type { DeviceSync } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import { usePeople, useRevokeDevice, useDevices, useThisDeviceId, useUsers } from "@nexus/services";
+import {
+  personName,
+  useDevices,
+  usePeopleByIds,
+  useRevokeDevice,
+  useThisDeviceId,
+  useUsers,
+} from "@nexus/services";
 import {
   Badge,
   Button,
@@ -24,16 +31,19 @@ export function DevicesTab({ canWipe }: { readonly canWipe: boolean }) {
   const online = useOnline();
   const devices = useDevices();
   const users = useUsers();
-  const people = usePeople();
+  const { byId: person } = usePeopleByIds((users.data?.items ?? []).map((u) => u.personId));
   const revoke = useRevokeDevice();
   const [target, setTarget] = useState<DeviceSync | null>(null);
   const [confirmedOwn, setConfirmedOwn] = useState(false);
   const thisDeviceId = useThisDeviceId();
 
   const userName = useMemo(() => {
-    const person = new Map(people.data?.items.map((p) => [p.id, p.preferredName ?? p.legalName]));
-    return new Map(users.data?.items.map((u) => [u.id, person.get(u.personId) ?? u.email]));
-  }, [users.data, people.data]);
+    const shown = (u: { personId: string; email: string }) => {
+      const found = person.get(u.personId);
+      return found ? personName(found) : u.email;
+    };
+    return new Map(users.data?.items.map((u) => [u.id, shown(u)]));
+  }, [users.data, person]);
 
   const columns = useMemo<DataTableProps<DeviceSync>["columns"]>(
     () => [

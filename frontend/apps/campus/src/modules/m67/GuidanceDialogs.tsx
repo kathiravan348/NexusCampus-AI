@@ -4,14 +4,9 @@ import {
   type GuidanceSession,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import {
-  useAddGuidanceSession,
-  useLearners,
-  usePeople,
-  useUpdateGuidanceSession,
-} from "@nexus/services";
-import { Button, Input, Modal, Select } from "@nexus/ui-core";
-import { useMemo, useState, type FormEvent } from "react";
+import { useAddGuidanceSession, useUpdateGuidanceSession } from "@nexus/services";
+import { Button, Input, Modal } from "@nexus/ui-core";
+import { useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import {
   m67ErrorKey,
@@ -22,6 +17,7 @@ import {
   useOwnStaffProfileId,
 } from "./actionError";
 import { ActionFooter } from "./ActionFooter";
+import { LearnerField, useStartLearner } from "../../app/PersonField";
 
 const NOTES_CLASS =
   "min-h-20 w-full rounded-md border border-border-default bg-bg-surface px-3 py-2 text-body-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary";
@@ -64,19 +60,7 @@ function AddGuidanceForm({
 }) {
   const t = useText();
   const online = useOnline();
-  const learners = useLearners();
-  const people = usePeople();
   const addSession = useAddGuidanceSession();
-
-  const learnerOptions = useMemo(() => {
-    const byPerson = new Map(
-      (people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]),
-    );
-    return (learners.data?.items ?? []).map((l) => ({
-      value: l.id,
-      label: byPerson.get(l.personId) ?? t("m61.patient.learner"),
-    }));
-  }, [learners.data, people.data, t]);
 
   const [learnerId, setLearnerId] = useState("");
   const [at, setAt] = useState(() => toLocalDateTimeInput(0));
@@ -86,7 +70,7 @@ function AddGuidanceForm({
   const [fieldErrors, setFieldErrors] = useState<AddErrors>({});
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
-  const effectiveLearnerId = learnerId || learnerOptions[0]?.value || "";
+  const effectiveLearnerId = useStartLearner(learnerId);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -128,13 +112,12 @@ function AddGuidanceForm({
 
   return (
     <form noValidate onSubmit={(event) => void handleSubmit(event)} className="space-y-3">
-      <Select
+      <LearnerField
         label={t("m67.guidance.form.learner")}
-        options={learnerOptions}
         value={effectiveLearnerId}
         required
         className="min-h-11"
-        onChange={(e) => setLearnerId(e.target.value)}
+        onChange={(id) => setLearnerId(id)}
         {...(fieldErrors.learnerId ? { error: t(fieldErrors.learnerId) } : {})}
       />
       <Input

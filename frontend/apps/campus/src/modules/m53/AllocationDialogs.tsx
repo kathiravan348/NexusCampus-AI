@@ -1,12 +1,13 @@
 import { BedAllocationInputSchema, type HostelBlock, type HostelRoom } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { useAllocateBed, useLearners, usePeople } from "@nexus/services";
+import { useAllocateBed } from "@nexus/services";
 import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useMemo, useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { dayIn } from "../m41/SessionSchedule";
 import { m53ErrorKey, serverFieldPaths, useM53Permission } from "./actionError";
+import { LearnerField, useStartLearner } from "../../app/PersonField";
 
 type AllocField = "roomId" | "bedNumber" | "learnerId" | "fromDate" | "toDate";
 
@@ -25,8 +26,6 @@ function AllocateBedForm({
   const online = useOnline();
   const { timeZone } = useRuntime();
   const today = dayIn(timeZone, new Date());
-  const learners = useLearners();
-  const people = usePeople();
   const allocate = useAllocateBed();
 
   const roomOptions = useMemo(() => {
@@ -40,16 +39,6 @@ function AllocateBedForm({
         label: `${activeBlockNames.get(r.blockId) ?? t("m53.block.unknown")} — ${t("m53.room.number", { number: r.number })}`,
       }));
   }, [blocks, rooms, t]);
-
-  const learnerOptions = useMemo(() => {
-    const byPerson = new Map(
-      (people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]),
-    );
-    return (learners.data?.items ?? []).map((l) => ({
-      value: l.id,
-      label: byPerson.get(l.personId) ?? t("m61.patient.learner"),
-    }));
-  }, [learners.data, people.data, t]);
 
   const [roomId, setRoomId] = useState("");
   const [bedNumber, setBedNumber] = useState("1");
@@ -67,7 +56,7 @@ function AllocateBedForm({
     label: t("m53.allocation.bed", { number: i + 1 }),
   }));
   const effectiveBed = Number(bedNumber) >= 1 && Number(bedNumber) <= maxBeds ? bedNumber : "1";
-  const effectiveLearnerId = learnerId || learnerOptions[0]?.value || "";
+  const effectiveLearnerId = useStartLearner(learnerId);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -131,13 +120,12 @@ function AllocateBedForm({
         onChange={(e) => setBedNumber(e.target.value)}
         {...(fieldErrors.bedNumber ? { error: t(fieldErrors.bedNumber) } : {})}
       />
-      <Select
+      <LearnerField
         label={t("m53.allocation.form.learner")}
-        options={learnerOptions}
         value={effectiveLearnerId}
         required
         className="min-h-11"
-        onChange={(e) => setLearnerId(e.target.value)}
+        onChange={(id) => setLearnerId(id)}
         {...(fieldErrors.learnerId ? { error: t(fieldErrors.learnerId) } : {})}
       />
       <div className="grid gap-3 sm:grid-cols-2">

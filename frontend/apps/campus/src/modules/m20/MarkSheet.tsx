@@ -4,8 +4,7 @@ import {
   ApiRequestError,
   useAssessmentMarks,
   useAssessmentRoster,
-  useLearners,
-  usePeople,
+  useNamesOfLearners,
   type useSaveMarkEntry,
 } from "@nexus/services";
 import { Badge, Button, Checkbox, EmptyState, Input, Select } from "@nexus/ui-core";
@@ -94,8 +93,7 @@ export function MarkSheet({ assessment, rubric, canEnter, writer }: MarkSheetPro
   const { locale } = useRuntime();
   const roster = useAssessmentRoster(assessment.id);
   const marks = useAssessmentMarks(assessment.id);
-  const learners = useLearners();
-  const people = usePeople();
+  const { names } = useNamesOfLearners((roster.data?.items ?? []).map((row) => row.learnerId));
   const [drafts, setDrafts] = useState<Record<string, RowDraft>>({});
   const [errors, setErrors] = useState<Record<string, ErrCode>>({});
   const [savingId, setSavingId] = useState<string | null>(null);
@@ -106,10 +104,6 @@ export function MarkSheet({ assessment, rubric, canEnter, writer }: MarkSheetPro
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const maxLabel = formatNumber(assessment.maxMarks, safeLocale);
   const editable = canEnter && (assessment.status === "open" || assessment.status === "marking");
-  const persons = !people.isError && people.data ? people.data.items : [];
-  const byPerson = new Map(persons.map((r) => [r.id, r.preferredName || r.legalName] as const));
-  const learnerRows = !learners.isError && learners.data ? learners.data.items : [];
-  const names = new Map(learnerRows.map((r) => [r.id, byPerson.get(r.personId)] as const));
   const savedMap = new Map(marks.data.items.map((r) => [r.learnerId, r] as const));
   const pendingMap = new Map(writer.pendingEntries.map((r) => [r.learnerId, r.input] as const));
   const pct = (m: number | null) => {

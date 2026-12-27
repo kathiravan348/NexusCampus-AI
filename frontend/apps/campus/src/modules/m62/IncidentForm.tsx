@@ -9,54 +9,11 @@ import { Input, Select, Textarea } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
 import { camel } from "../m38/SupportPlanList";
 import { localInputNow, localInputToUtcIso } from "../m61/validation";
-import { m62ErrorKey, m62FieldPaths, useM62LearnerOptions, useM62Permission } from "./actionError";
+import { m62ErrorKey, m62FieldPaths, useM62Permission } from "./actionError";
 import { M62FormFooter, OnlineActionModal } from "./PointForm";
+import { LearnerChecks } from "../../app/PeopleChecks";
 
 type IncidentField = "learnerIds" | "occurredAt" | "place" | "narrative" | "guardianNotifiedAt";
-
-function LearnersCheckboxPicker({
-  selected,
-  error,
-  onToggle,
-}: {
-  readonly selected: readonly string[];
-  readonly error: MessageKey | undefined;
-  readonly onToggle: (id: string) => void;
-}) {
-  const t = useText();
-  const options = useM62LearnerOptions();
-  return (
-    <fieldset className="space-y-1.5">
-      <legend className="text-body-sm font-medium text-text-primary">
-        {t("m62.incident.learnersLabel")}
-      </legend>
-      <div className="grid max-h-40 grid-cols-1 gap-1 overflow-y-auto rounded-md border border-border-default p-2 sm:grid-cols-2">
-        {options.map((opt) => {
-          const checked = selected.includes(opt.value);
-          return (
-            <label
-              key={opt.value}
-              className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-2 text-body-sm text-text-primary hover:bg-bg-raised"
-            >
-              <input
-                type="checkbox"
-                checked={checked}
-                onChange={() => onToggle(opt.value)}
-                disabled={!checked && selected.length >= 20}
-              />
-              <span>{opt.label}</span>
-            </label>
-          );
-        })}
-      </div>
-      {error && (
-        <p role="alert" className="text-body-sm text-danger-text">
-          {t(error)}
-        </p>
-      )}
-    </fieldset>
-  );
-}
 
 function IncidentFields({
   onClose,
@@ -80,13 +37,6 @@ function IncidentFields({
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
   const clear = (k: IncidentField) => setErrors((p) => ({ ...p, [k]: undefined }));
-
-  function toggleLearner(id: string) {
-    setLearnerIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    );
-    clear("learnerIds");
-  }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -150,10 +100,15 @@ function IncidentFields({
   return (
     <form noValidate onSubmit={(e) => void onSubmit(e)} className="space-y-3">
       {canReadLearners ? (
-        <LearnersCheckboxPicker
-          selected={learnerIds}
-          error={errors.learnerIds}
-          onToggle={toggleLearner}
+        <LearnerChecks
+          legend={t("m62.incident.learnersLabel")}
+          value={learnerIds}
+          max={20}
+          {...(errors.learnerIds ? { error: t(errors.learnerIds) } : {})}
+          onChange={(ids) => {
+            setLearnerIds(ids);
+            clear("learnerIds");
+          }}
         />
       ) : (
         <Input

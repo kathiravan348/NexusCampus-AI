@@ -1,12 +1,19 @@
-import { AlumnusInputSchema, AlumnusPatchSchema, type Alumnus } from "@nexus/contracts";
+import {
+  AlumnusInputSchema,
+  AlumnusPatchSchema,
+  type Alumnus,
+  type Learner,
+} from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
 import {
+  personName,
   useAddAlumnus,
-  useUpdateAlumnus,
-  useLearners,
-  usePeople,
+  usePeopleByIds,
   usePrograms,
+  useUpdateAlumnus,
 } from "@nexus/services";
+import { useState } from "react";
+import { LearnerField } from "../../app/PersonField";
 import { WriteDialog, WriteForm, type Field } from "./DialogFooter";
 
 export function AlumnusDialog({ alumnus }: { alumnus?: Alumnus }) {
@@ -24,29 +31,31 @@ function AlumnusForm({ alumnus, close }: { alumnus?: Alumnus; close: (saved?: bo
   const t = useText();
   const add = useAddAlumnus();
   const update = useUpdateAlumnus();
-  const learners = useLearners();
-  const people = usePeople();
+  const [learner, setLearner] = useState<Learner | null>(null);
+  const { byId: people } = usePeopleByIds([learner?.personId]);
   const programs = usePrograms();
   const none = { value: "", label: t("m70.common.none") };
-  const names = new Map(
-    people.data?.items.map((person) => [person.id, person.preferredName ?? person.legalName]),
-  );
 
   const fields: Field[] = [
     ...(!alumnus
-      ? [
+      ? ([
           {
             name: "learnerId",
-            label: "m70.field.learner" as const,
-            options: [
-              none,
-              ...(learners.data?.items ?? []).map((learner) => ({
-                value: learner.id,
-                label: names.get(learner.personId) ?? t("m70.field.learner"),
-              })),
-            ],
+            label: "m70.field.learner",
+            render: ({ value, onChange }) => (
+              <LearnerField
+                className="min-h-11"
+                label={t("m70.field.learner")}
+                noneLabel={t("m70.common.none")}
+                value={value}
+                onChange={(id, row) => {
+                  setLearner(row);
+                  onChange(id);
+                }}
+              />
+            ),
           },
-        ]
+        ] satisfies Field[])
       : []),
     { name: "name", label: "m70.field.name", initial: alumnus?.name },
     {
@@ -82,9 +91,9 @@ function AlumnusForm({ alumnus, close }: { alumnus?: Alumnus; close: (saved?: bo
       close={close}
       conflict={alumnus ? undefined : "m70.action.duplicate"}
       parse={(values) => {
-        const learner = learners.data?.items.find((l) => l.id === values["learnerId"]);
+        const person = people.get(learner?.personId ?? "");
         return AlumnusInputSchema.safeParse({
-          name: values["name"]?.trim() || (learner && names.get(learner.personId)) || "",
+          name: values["name"]?.trim() || (person ? personName(person) : ""),
           graduationYear: Number(values["graduationYear"]),
           programmeId: values["programmeId"] || null,
           city: values["city"]?.trim() || null,

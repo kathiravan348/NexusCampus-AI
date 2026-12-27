@@ -33,8 +33,8 @@ export function BookSessionForm({ session }: { session: ClassSession }) {
   const prefix = useId();
   const { locale, timeZone } = useRuntime();
   const safe = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
-  const name = usePlanLearnerName();
   const purchases = usePackPurchases();
+  const name = usePlanLearnerName((purchases.data?.items ?? []).map((row) => row.learnerId));
   const packs = useSessionPacks();
   const bookings = useSessionBookings();
   const sessions = useClassSessions();

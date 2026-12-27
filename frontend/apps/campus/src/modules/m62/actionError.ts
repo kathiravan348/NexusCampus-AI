@@ -1,6 +1,5 @@
 import { useText, type MessageKey } from "@nexus/i18n";
-import { ApiRequestError, useLearners, useMe, usePeople, useSession } from "@nexus/services";
-import { useMemo } from "react";
+import { ApiRequestError, useMe, useSession } from "@nexus/services";
 
 /** Whether the signed-in viewer holds `permission` (deny by default). */
 export function useM62Permission(permission: string): boolean {
@@ -74,19 +73,4 @@ export function m62FieldPaths(error: unknown): ReadonlySet<string> {
     return new Set();
   }
   return new Set((error.error.details ?? []).map((detail) => detail.path));
-}
-
-/** Learner options (by `learner.id`) fetched only when the caller holds `m13.learner.read`. */
-export function useM62LearnerOptions(): { value: string; label: string }[] {
-  const t = useText();
-  const learners = useLearners();
-  const people = usePeople();
-  return useMemo(() => {
-    const byPerson = new Map<string, string>();
-    for (const p of people.data?.items ?? []) byPerson.set(p.id, p.preferredName ?? p.legalName);
-    return (learners.data?.items ?? []).map((l) => ({
-      value: l.id,
-      label: byPerson.get(l.personId) ?? t("m62.point.learnerLabel"),
-    }));
-  }, [learners.data, people.data, t]);
 }

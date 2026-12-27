@@ -1,7 +1,7 @@
 import type { Person, User, UserStatus } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
 import {
-  usePeople,
+  usePeopleByIds,
   useRoleAssignments,
   useRoles,
   useUsers,
@@ -45,7 +45,6 @@ export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: User
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const users = useUsers();
-  const people = usePeople();
   const roles = useRoles(canManageRoles);
   const assignments = useRoleAssignments(canManageRoles);
   const [query, setQuery] = useState("");
@@ -56,11 +55,11 @@ export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: User
   const [openUserId, setOpenUserId] = useState<string | null>(null);
 
   const listed = onlyMissing ? missing : users;
+  const people = usePeopleByIds((listed.data?.items ?? []).map((user) => user.personId));
   const rows = useMemo<UserRow[]>(() => {
-    const byPerson = new Map(people.data?.items.map((p) => [p.id, p]));
     const roleName = new Map(roles.data?.items.map((r) => [r.id, r.name]));
     return (listed.data?.items ?? []).map((user) => {
-      const person = byPerson.get(user.personId);
+      const person = people.byId.get(user.personId);
       const roleNames = (assignments.data?.items ?? [])
         .filter((a) => a.userId === user.id)
         .map((a) => roleName.get(a.roleId) ?? a.roleId);
@@ -71,7 +70,7 @@ export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: User
         roleNames: [...new Set(roleNames)],
       };
     });
-  }, [listed.data, people.data, roles.data, assignments.data]);
+  }, [listed.data, people.byId, roles.data, assignments.data]);
 
   const visible = rows.filter((row) => {
     const q = query.trim().toLowerCase();
@@ -196,7 +195,7 @@ export function UsersTab({ canInvite, canManageRoles, online, selfUserId }: User
         columns={columns}
         data={visible}
         getRowId={(row) => row.user.id}
-        loading={listed.isPending || people.isPending}
+        loading={listed.isPending || people.isLoading}
         error={
           failed ? (
             <EmptyState

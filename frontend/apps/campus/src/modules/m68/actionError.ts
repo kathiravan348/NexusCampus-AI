@@ -1,6 +1,6 @@
 import { EmailSchema, type Internship, type InternshipKind } from "@nexus/contracts";
-import { useText, type MessageKey } from "@nexus/i18n";
-import { ApiRequestError, useLearners, useMe, usePeople } from "@nexus/services";
+import { type MessageKey } from "@nexus/i18n";
+import { ApiRequestError, useMe } from "@nexus/services";
 import { useMemo } from "react";
 import { useM49StaffName } from "../m49/StaffPicker";
 
@@ -132,22 +132,6 @@ export function validateInternshipForm(v: InternshipFormValues, editing: boolean
     else currency = currTrim;
   }
   return { next, hrs, credNum, stipendMonthly, currency };
-}
-
-export function useM68LearnerOptions() {
-  const t = useText();
-  const canRead = useM68Permission("m13.learner.read");
-  const learners = useLearners();
-  const people = usePeople();
-  return useMemo(() => {
-    const byPerson = new Map(
-      (people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]),
-    );
-    return (learners.data?.items ?? []).map((l) => ({
-      value: l.id,
-      label: (canRead ? byPerson.get(l.personId) : undefined) ?? t("m68.learner.fallback"),
-    }));
-  }, [canRead, learners.data, people.data, t]);
 }
 
 export function useM68MentorOptions(internships: readonly Internship[]) {

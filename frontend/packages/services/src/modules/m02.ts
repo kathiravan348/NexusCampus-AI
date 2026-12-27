@@ -29,7 +29,6 @@ import {
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 import { queryKeys } from "../keys";
-import { collectPages } from "../pages";
 import { useScopedQuery, useServices } from "../query";
 import { useSession } from "../session";
 
@@ -99,7 +98,6 @@ export const SsoProviderInputSchema = z.strictObject({
 export type SsoProviderInput = z.infer<typeof SsoProviderInputSchema>;
 
 const all = { pageSize: PAGE_SIZE_MAX };
-const PeoplePage = pageSchema(PersonSchema);
 const UserPage = pageSchema(UserSchema);
 const RolePage = pageSchema(RoleSchema);
 const PermissionPage = pageSchema(PermissionSchema);
@@ -111,12 +109,6 @@ const enc = encodeURIComponent;
 export function useMe() {
   return useScopedQuery(queryKeys.m02.me, (client, signal) =>
     client.get("/me", MeResponseSchema, undefined, { signal }),
-  );
-}
-
-export function usePeople() {
-  return useScopedQuery(queryKeys.m02.people, (c, signal) =>
-    collectPages((page) => c.get("/people", PeoplePage, { ...all, page }, { signal })),
   );
 }
 

@@ -7,9 +7,10 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import type { useAwardBehaviourPoint } from "@nexus/services";
 import { Button, Input, Modal, Select, Textarea } from "@nexus/ui-core";
 import { useState, type FormEvent, type ReactNode } from "react";
+import { LearnerField as FindLearner, useLearnersReady } from "../../app/PersonField";
 import { useOnline } from "../../app/RouteGuard";
 import { camel } from "../m38/SupportPlanList";
-import { m62ErrorKey, m62FieldPaths, useM62LearnerOptions, useM62Permission } from "./actionError";
+import { m62ErrorKey, m62FieldPaths, useM62Permission } from "./actionError";
 
 export type AwardPointMutation = ReturnType<typeof useAwardBehaviourPoint>;
 
@@ -21,16 +22,14 @@ interface LearnerFieldProps {
 
 function LearnerSelectLoaded({ value, error, onChange }: LearnerFieldProps) {
   const t = useText();
-  const options = useM62LearnerOptions();
   return (
-    <Select
+    <FindLearner
       label={t("m62.point.learnerLabel")}
       placeholder={t("m62.point.learnerPlaceholder")}
-      options={options}
       value={value}
       required
       className="min-h-11"
-      onChange={(e) => onChange(e.target.value)}
+      onChange={(id) => onChange(id)}
       {...(error ? { error: t(error) } : {})}
     />
   );
@@ -276,6 +275,8 @@ export function PointForm({
 }) {
   const t = useText();
   const canRecord = useM62Permission("m62.behaviour.record");
+  const canReadLearners = useM62Permission("m13.learner.read");
+  useLearnersReady(canRecord && canReadLearners);
   const [open, setOpen] = useState(false);
   if (!canRecord) return null;
 

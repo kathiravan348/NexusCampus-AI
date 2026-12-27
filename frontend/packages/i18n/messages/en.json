@@ -39,6 +39,10 @@
     "message": "The search did not work. Check your connection and try again.",
     "description": "Shown in a find field when the search failed."
   },
+  "common.find.remove": {
+    "message": "Remove {name}",
+    "description": "Takes a chosen person off the list; {name} is that person."
+  },
   "common.loading": {
     "message": "Loading…",
     "description": "Shown while data is loading."

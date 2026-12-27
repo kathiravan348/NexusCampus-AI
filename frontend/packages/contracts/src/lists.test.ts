@@ -21,6 +21,8 @@ describe("list filters (NEX-890)", () => {
     const ids = Array.from({ length: LIST_IDS_MAX + 1 }, (_, i) => `lrn-${i}`);
     expect(LearnerFilterSchema.safeParse({ ids }).success).toBe(false);
     expect(LearnerFilterSchema.safeParse({ ids: ids.slice(1) }).success).toBe(true);
+    expect(LearnerFilterSchema.safeParse({ roleProfileIds: ids }).success).toBe(false);
+    expect(LearnerFilterSchema.safeParse({ institutionId: "ins-1" }).success).toBe(true);
     expect(LearnerFilterSchema.safeParse({ sort: "email" }).success).toBe(false);
   });
 });

@@ -1,6 +1,6 @@
 import type { MeetingBookingStatus, MeetingMode } from "@nexus/contracts";
 import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
-import { useLearners, useMeetingBookings, useMeetingSlots, usePeople } from "@nexus/services";
+import { useMeetingBookings, useMeetingSlots, useNamesOfLearners } from "@nexus/services";
 import { Badge, Button, EmptyState, type BadgeProps } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
 
@@ -25,8 +25,9 @@ export function MeetingsTab() {
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const bookings = useMeetingBookings();
   const slots = useMeetingSlots();
-  const learners = useLearners();
-  const people = usePeople();
+  const { names: learnerLabels } = useNamesOfLearners(
+    (bookings.data?.items ?? []).map((row) => row.learnerId),
+  );
 
   if (bookings.isError && !bookings.data) {
     return (
@@ -48,18 +49,6 @@ export function MeetingsTab() {
   const slotById = new Map(
     (slots.isError ? [] : slots.data?.items)?.map((slot) => [slot.id, slot]),
   );
-  const personNames = new Map(
-    (people.isError ? [] : people.data?.items)?.map((person) => [
-      person.id,
-      person.preferredName || person.legalName,
-    ]),
-  );
-  const learnerLabels = new Map<string, string>();
-  if (!learners.isError) {
-    for (const learner of learners.data?.items ?? []) {
-      learnerLabels.set(learner.id, personNames.get(learner.personId) || learner.learnerNumber);
-    }
-  }
 
   const sorted = [...bookings.data.items].sort((a, b) => {
     const slotA = slotById.get(a.slotId);

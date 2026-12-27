@@ -14,7 +14,7 @@ import {
   SOURCE_LOCALE,
   type MessageKey,
 } from "@nexus/i18n";
-import { usePeople, useUsers } from "@nexus/services";
+import { usePeopleByIds, useUsers } from "@nexus/services";
 import { useMemo } from "react";
 
 export const PURPOSE_KEY: Readonly<Record<ConsentPurpose, MessageKey>> = {
@@ -87,16 +87,19 @@ export function day(value: string, locale: string, timeZone: string): string {
 }
 
 /** Person and user display names (people come masked per G-6; names are not restricted). */
-export function useNames(withUsers: boolean) {
-  const people = usePeople();
+export function useNames(withUsers: boolean, personIds: readonly (string | null)[] = []) {
   const users = useUsers(withUsers);
+  const { byId } = usePeopleByIds([
+    ...personIds,
+    ...(users.data?.items ?? []).map((u) => u.personId),
+  ]);
   return useMemo(() => {
     const person = new Map<string, string>();
-    for (const p of people.data?.items ?? []) person.set(p.id, p.preferredName ?? p.legalName);
+    for (const p of byId.values()) person.set(p.id, p.preferredName ?? p.legalName);
     const user = new Map<string, string>();
     for (const u of users.data?.items ?? []) user.set(u.id, person.get(u.personId) ?? u.email);
     return { person, user };
-  }, [people.data, users.data]);
+  }, [byId, users.data]);
 }
 
 /**

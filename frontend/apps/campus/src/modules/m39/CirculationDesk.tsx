@@ -19,10 +19,15 @@ export function CirculationDesk() {
   const { locale } = useRuntime();
   const safe = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const day = useCalendarDate();
-  const { name } = useBorrowerName();
   const { ofCopy } = useTitles();
   const loans = useLoans();
   const fines = useLibraryFines();
+  const { name } = useBorrowerName([
+    ...(loans.data?.items ?? [])
+      .filter((row) => row.status !== "returned")
+      .map((row) => row.borrowerProfileId),
+    ...(fines.data?.items ?? []).map((row) => row.borrowerProfileId),
+  ]);
   const giveBack = useReturnLoan();
   const renew = useRenewLoan();
 

@@ -5,6 +5,7 @@ import {
   useClassGroups,
   useEntitlements,
   useMe,
+  useNamesOfLearners,
   useReportCards,
 } from "@nexus/services";
 import { Button, EmptyState, Select, Skeleton } from "@nexus/ui-core";
@@ -14,11 +15,11 @@ import { LastSynced } from "../../app/LastSynced";
 import { useOnline } from "../../app/RouteGuard";
 import { Forbidden } from "../../pages/Forbidden";
 import { AssistPanel } from "../m11/AssistPanel";
-import { useLearnerNames } from "../m18/InvoicesTab";
 import { ClassSteps } from "./ClassSteps";
 import { MakeCardsDialog } from "./MakeCardsDialog";
 import { ReportCardList } from "./ReportCardList";
 import { ReportCardView } from "./ReportCardView";
+import { LearnerField, useFirstLearners } from "../../app/PersonField";
 
 export function ReportCardsPage() {
   const t = useText();
@@ -41,8 +42,14 @@ export function ReportCardsPage() {
   // Staff also need the right to read learners; a family prints its own published cards.
   const canPrint = !staff || !!me.data?.permissions.includes("m13.learner.read");
   const groups = useClassGroups();
-  const names = useLearnerNames(true);
-  const cards = useReportCards(null, (staff && groupId) || null);
+  // Without a class the server looks for the cards of the chosen learner, who may stand far down the list.
+  const wholeSchool = staff && groupId === "";
+  const cards = useReportCards(wholeSchool ? learnerId || null : null, (staff && groupId) || null);
+  const family = useFirstLearners(undefined, me.data !== undefined && !staff);
+  const { names } = useNamesOfLearners([
+    ...(cards.data?.items ?? []).map((card) => card.learnerId),
+    ...(staff ? [] : family.rows.map((row) => row.id)),
+  ]);
   const forbidden = (error: unknown) => error instanceof ApiRequestError && error.status === 403;
   if (forbidden(cards.error) || forbidden(me.error)) return <Forbidden />;
 
@@ -53,10 +60,12 @@ export function ReportCardsPage() {
     setParams(next);
   };
   const items = (cards.data?.items ?? []).filter((card) => staff || card.status === "published");
-  const learners =
-    groupId && staff
-      ? [...new Set(items.map((card) => card.learnerId))]
-      : [...new Set([...names.keys(), ...items.map((card) => card.learnerId)])];
+  const learners = [
+    ...new Set([
+      ...(staff ? [] : family.rows.map((row) => row.id)),
+      ...items.map((card) => card.learnerId),
+    ]),
+  ];
   // A deep link can only select a card returned by the viewer-scoped report query.
   const selected = items.find((card) => card.id === cardId);
   const showAssist = canAsk && ai.data?.enabled;
@@ -97,7 +106,16 @@ export function ReportCardsPage() {
               }}
             />
           )}
-          {(staff || learners.length > 1) && (
+          {wholeSchool && (
+            <LearnerField
+              label={t("m22.filter.learner")}
+              noneLabel={t("m22.filter.allLearners")}
+              className="min-h-11"
+              value={learnerId}
+              onChange={(id) => setLearnerId(id)}
+            />
+          )}
+          {!wholeSchool && (staff || learners.length > 1) && (
             <Select
               label={t("m22.filter.learner")}
               className="min-h-11"
@@ -157,13 +175,18 @@ export function ReportCardsPage() {
           {staff && groupId !== "" && (
             <ClassSteps cards={shown} canPublish={canPublish} canPrint={canPrint} />
           )}
-          <ReportCardList cards={shown} names={names} onOpen={changeCard} />
+          {cards.isPlaceholderData ? (
+            <div role="status" aria-label={t("common.loading")}>
+              <Skeleton className="h-24 w-full" />
+            </div>
+          ) : (
+            <ReportCardList cards={shown} names={names} onOpen={changeCard} />
+          )}
         </div>
       )}
       {making && groups.data && (
         <MakeCardsDialog
           groups={groups.data.items}
-          names={names}
           online={online}
           onClose={() => setMaking(false)}
           onMade={(id) => {

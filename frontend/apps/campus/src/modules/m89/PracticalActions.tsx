@@ -5,13 +5,11 @@ import {
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
 import {
-  useLearners,
-  usePeople,
+  type useAssets,
+  type usePracticalCompetencies,
   useRecordPracticalEntry,
   useRejectPracticalEntry,
   useSignOffPracticalEntry,
-  type useAssets,
-  type usePracticalCompetencies,
 } from "@nexus/services";
 import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useRef, useState, type ReactNode } from "react";
@@ -20,6 +18,7 @@ import { useRuntime } from "../../app/TenantRuntime";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { m89ErrorKey } from "./actionError";
 import { PracticalTab, practicalTimeAsUtc, usePendingPracticalWrites } from "./PracticalTab";
+import { LearnerField, useFirstLearners } from "../../app/PersonField";
 
 type Dialog = { kind: "record"; clientId: string } | { kind: "reject"; entry: PracticalLogEntry };
 
@@ -39,8 +38,7 @@ export function PracticalActions({
   const t = useText();
   const { timeZone } = useRuntime();
   const online = useOnline();
-  const learners = useLearners();
-  const people = usePeople();
+  const { query: learners } = useFirstLearners();
   const recordEntry = useRecordPracticalEntry();
   const signOffEntry = useSignOffPracticalEntry();
   const rejectEntry = useRejectPracticalEntry();
@@ -55,15 +53,6 @@ export function PracticalActions({
   const flight = useRef(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const fallbackRef = useRef<HTMLHeadingElement | null>(null);
-  const names = new Map(
-    people.data?.items.map((person) => [person.id, person.preferredName || person.legalName]),
-  );
-  const learnerOptions =
-    learners.data?.items.flatMap((learner) => {
-      const name = names.get(learner.personId);
-      return name ? [{ value: learner.id, label: name }] : [];
-    }) ?? [];
-  const activeLearner = learnerOptions.some((o) => o.value === learnerId) ? learnerId : "";
   const canDecide = (entry: PracticalLogEntry) =>
     staffProfileId !== null &&
     entry.status === "submitted" &&
@@ -105,7 +94,7 @@ export function PracticalActions({
   }
 
   function submit(data: FormData) {
-    if (!dialog || !staffProfileId || !activeLearner || flight.current) return;
+    if (!dialog || !staffProfileId || !learnerId || flight.current) return;
     const field = (key: string) => String(data.get(key) ?? "").trim();
     const note = field("note");
     if (dialog.kind === "reject") {
@@ -127,7 +116,7 @@ export function PracticalActions({
     } else {
       const parsed = PracticalLogEntryInputSchema.safeParse({
         clientId: dialog.clientId,
-        learnerId: activeLearner,
+        learnerId,
         competencyId: field("competency"),
         startedAt: practicalTimeAsUtc(field("start"), timeZone),
         endedAt: practicalTimeAsUtc(field("end"), timeZone),
@@ -153,25 +142,25 @@ export function PracticalActions({
 
   const practical = (
     <div className="space-y-4">
-      {!learners.data || !people.data ? (
-        <TimeQueryState query={!learners.data ? learners : people} />
+      {!learners.data ? (
+        <TimeQueryState query={learners} />
       ) : (
-        <Select
+        <LearnerField
           label={t("m89.practical.learner")}
-          value={activeLearner}
-          onChange={(event) => {
-            setLearnerId(event.target.value);
+          value={learnerId}
+          onChange={(id) => {
+            setLearnerId(id);
             setStatus(null);
             setError(null);
           }}
-          options={[{ value: "", label: t("m89.practical.chooseLearner") }, ...learnerOptions]}
+          noneLabel={t("m89.practical.chooseLearner")}
           className="min-h-11"
           containerClassName="max-w-sm"
         />
       )}
-      {activeLearner && (
+      {learnerId && (
         <PracticalTab
-          learnerId={activeLearner}
+          learnerId={learnerId}
           competencies={competencies}
           canRecord={staffProfileId !== null}
           busy={busy}

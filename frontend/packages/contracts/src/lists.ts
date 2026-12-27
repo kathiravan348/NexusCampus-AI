@@ -26,9 +26,11 @@ export type LearnerSort = z.infer<typeof LearnerSortSchema>;
 /** Filters of `GET /learners`; `classGroupId` finds the learners who are in that class now. */
 export const LearnerFilterSchema = z.strictObject({
   status: LearnerStatusSchema.optional(),
+  institutionId: IdSchema.optional(),
   classGroupId: IdSchema.optional(),
   ids: IdsSchema.optional(),
   personIds: IdsSchema.optional(),
+  roleProfileIds: IdsSchema.optional(),
   sort: LearnerSortSchema.optional(),
 });
 export type LearnerFilter = z.infer<typeof LearnerFilterSchema>;

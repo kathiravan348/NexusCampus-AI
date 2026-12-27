@@ -6,15 +6,9 @@ import {
   type MealService,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import {
-  useAddMealPlan,
-  useLearners,
-  useLocaleSettings,
-  usePeople,
-  useSetMealPlanStatus,
-} from "@nexus/services";
+import { useAddMealPlan, useLocaleSettings, useSetMealPlanStatus } from "@nexus/services";
 import { Button, Checkbox, Input, Modal, Select } from "@nexus/ui-core";
-import { useMemo, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { camel } from "../m38/SupportPlanList";
 import {
@@ -25,6 +19,7 @@ import {
   useM54Permission,
 } from "./actionError";
 import { DialogFooter, FormStatus } from "./MenusTab";
+import { LearnerField, useStartLearner } from "../../app/PersonField";
 
 type FieldName = "learnerId" | "name" | "services" | "startsOn" | "endsOn" | "price";
 type FieldErrors = Partial<Record<FieldName, MessageKey>>;
@@ -58,8 +53,6 @@ function MealPlanForm({
   const online = useOnline();
   const localeSettings = useLocaleSettings();
   const canReadLearners = useM54Permission("m13.learner.read");
-  const learners = useLearners();
-  const people = usePeople();
   const addPlan = useAddMealPlan();
   const currency = localeSettings.data?.currency ?? "USD";
 
@@ -72,18 +65,7 @@ function MealPlanForm({
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
-  const learnerOptions = useMemo(() => {
-    if (!canReadLearners) return [];
-    const byPerson = new Map(
-      (people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]),
-    );
-    return (learners.data?.items ?? []).map((l) => ({
-      value: l.id,
-      label: byPerson.get(l.personId) ?? t("m61.patient.learner"),
-    }));
-  }, [canReadLearners, learners.data, people.data, t]);
-
-  const effectiveLearnerId = learnerId || learnerOptions[0]?.value || "";
+  const effectiveLearnerId = useStartLearner(learnerId, undefined, canReadLearners);
   const clear = (field: FieldName) => (
     setFieldErrors((p) => ({ ...p, [field]: undefined })),
     setSubmitError(null)
@@ -140,14 +122,13 @@ function MealPlanForm({
 
   return (
     <form noValidate onSubmit={(event) => void handleSubmit(event)} className="space-y-3">
-      <Select
+      <LearnerField
         label={t("m54.mealPlan.learner")}
         placeholder={t("m54.mealPlan.learnerPlaceholder")}
-        options={learnerOptions}
         value={effectiveLearnerId}
         required
         className="min-h-11"
-        onChange={(e) => (setLearnerId(e.target.value), clear("learnerId"))}
+        onChange={(id) => (setLearnerId(id), clear("learnerId"))}
         {...errProp("learnerId")}
       />
       <Input

@@ -3,14 +3,14 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import {
   useExamTicketNames,
   useHallTickets,
-  useLearners,
+  useLearnerPage,
+  useNamesOfLearners,
   useRevaluationRequests,
   useRevokeHallTicket,
 } from "@nexus/services";
 import { Badge, Button, Card } from "@nexus/ui-core";
 import { useOnline } from "../../app/RouteGuard";
 import { FormAlert } from "../m15/structureForm";
-import { useLearnerNames } from "../m18/InvoicesTab";
 import { readState, useExamFormats } from "./ScheduleTab";
 
 const statusKeys: Record<RevaluationRequestStatus, MessageKey> = {
@@ -33,10 +33,13 @@ export function TicketsTab({
   const revoke = useRevokeHallTicket();
   const tickets = useHallTickets();
   const requests = useRevaluationRequests();
-  const learnerNames = useLearnerNames();
-  const learners = useLearners();
+  const { names: learnerNames } = useNamesOfLearners(
+    [tickets, requests].flatMap((q) => (q.data?.items ?? []).map((row) => row.learnerId)),
+  );
+  // A family with one child needs no name on every ticket.
+  const children = useLearnerPage({ page: 1, pageSize: 1 }, !staff);
   const { examNames, paperNames } = useExamTicketNames(staff, Boolean(requests.data?.items.length));
-  const showNames = staff || (learners.data?.items.length ?? 0) > 1;
+  const showNames = staff || (children.data?.total ?? 0) > 1;
   const { issued, number } = useExamFormats();
   const ticketState = readState(tickets);
   const requestState = readState(requests);

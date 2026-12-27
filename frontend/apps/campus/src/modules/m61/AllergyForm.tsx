@@ -14,10 +14,11 @@ import { useAddAllergy, useUpdateAllergy } from "@nexus/services";
 import { Checkbox, Input, Select, Textarea } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
 import { camel } from "../m38/SupportPlanList";
-import { m61ErrorKey, m61FieldPaths, useLearnerPickerData } from "./actionError";
+import { m61ErrorKey, m61FieldPaths } from "./actionError";
 import { M61FormFooter, OnlineCareModal } from "./FormParts";
 import { HealthFileField } from "./HealthFileField";
 import type { ValidationResult } from "./validation";
+import { LearnerField } from "../../app/PersonField";
 
 type Notice = (key: MessageKey) => void;
 type AllergyFieldError = "learnerId" | "allergen" | "emergencyPlanFileId";
@@ -65,7 +66,6 @@ function AllergyFields({
   readonly onNotice: Notice;
 }) {
   const t = useText();
-  const { byId: learners } = useLearnerPickerData();
   const add = useAddAllergy();
   const update = useUpdateAllergy();
   const [f, setF] = useState({
@@ -117,15 +117,14 @@ function AllergyFields({
   return (
     <form noValidate onSubmit={(e) => void onSubmit(e)} className="space-y-3">
       {!isEdit && (
-        <Select
+        <LearnerField
           label={t("m61.allergy.learner")}
           placeholder={t("m61.allergy.learnerPlaceholder")}
-          options={learners}
           value={f.learnerId}
           required
           className="min-h-11"
-          onChange={(e) => {
-            setF((p) => ({ ...p, learnerId: e.target.value, emergencyPlanFileId: null }));
+          onChange={(id) => {
+            setF((p) => ({ ...p, learnerId: id, emergencyPlanFileId: null }));
             setErrors((p) => ({ ...p, learnerId: undefined, emergencyPlanFileId: undefined }));
           }}
           {...(errors.learnerId ? { error: t(errors.learnerId) } : {})}

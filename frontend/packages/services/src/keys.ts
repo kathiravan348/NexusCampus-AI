@@ -98,8 +98,8 @@ export const queryKeys = {
   m13: {
     learners: (s: KeyScope) => scoped(s, "m13", "learners"),
     learnerPage: (s: KeyScope, wanted: unknown) => scoped(s, "m13", "learners", "page", wanted),
-    learnersByIds: (s: KeyScope, ids: readonly string[]) =>
-      scoped(s, "m13", "learners", "by-ids", ids),
+    learnersByIds: (s: KeyScope, by: string, ids: readonly string[]) =>
+      scoped(s, "m13", "learners", "by-ids", by, ids),
     learner: (s: KeyScope, learnerId: string | null) => scoped(s, "m13", "learners", learnerId),
     learnerEnrolments: (s: KeyScope, learnerId: string | null) =>
       scoped(s, "m13", "learners", learnerId, "enrolments"),

@@ -1,6 +1,5 @@
-import { useText, type MessageKey } from "@nexus/i18n";
-import { ApiRequestError, useLearners, useMe, usePeople, useTenant } from "@nexus/services";
-import { useMemo } from "react";
+import { type MessageKey } from "@nexus/i18n";
+import { ApiRequestError, useMe, useTenant } from "@nexus/services";
 
 /** Whether the signed-in viewer holds `permission` (deny by default). */
 export function useM61Permission(permission: string): boolean {
@@ -67,29 +66,6 @@ export function m61FieldPaths(error: unknown): ReadonlySet<string> {
     return new Set();
   }
   return new Set((error.error.details ?? []).map((detail) => detail.path));
-}
-
-/** Learner options (by `learner.id` and `learner.roleProfileId`) for M61 write modals. */
-export function useLearnerPickerData() {
-  const t = useText();
-  const learners = useLearners();
-  const people = usePeople();
-  return useMemo(() => {
-    const byPerson = new Map<string, string>();
-    for (const p of people.data?.items ?? []) byPerson.set(p.id, p.preferredName ?? p.legalName);
-    const items = learners.data?.items ?? [];
-    return {
-      byId: items.map((l) => ({
-        value: l.id,
-        label: byPerson.get(l.personId) ?? t("m61.patient.learner"),
-      })),
-      byProfile: items.map((l) => ({
-        value: l.roleProfileId,
-        label: byPerson.get(l.personId) ?? t("m61.patient.learner"),
-      })),
-      roleProfileById: new Map(items.map((l) => [l.id, l.roleProfileId])),
-    };
-  }, [learners.data, people.data, t]);
 }
 
 /** Campus options from the signed-in tenant for M61 write modals. */

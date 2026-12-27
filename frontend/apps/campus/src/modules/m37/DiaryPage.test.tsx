@@ -123,7 +123,7 @@ describe("DiaryPage", () => {
     renderApp(route, { as: persona(tenant, "guardian"), modules: MODULES });
     const child = await screen.findByLabelText("Child");
     expect(screen.queryByRole("option", { name: "Kavya Mehta" })).not.toBeInTheDocument();
-    expect(screen.getByRole("option", { name: "Ishaan Rao" })).toBeInTheDocument();
+    expect(await screen.findByRole("option", { name: "Ishaan Rao" })).toBeInTheDocument();
     fireEvent.change(child, { target: { value: LEARNER.lsIshaan } });
     fireEvent.change(screen.getByLabelText("Day"), { target: { value: drink.date } });
     expect(await screen.findByText("Drink")).toBeInTheDocument();

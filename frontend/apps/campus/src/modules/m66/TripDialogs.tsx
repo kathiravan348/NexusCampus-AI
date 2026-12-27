@@ -7,7 +7,7 @@ import {
   type TripOccasionPrefill,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import { useCreateTrip, useLearners, usePeople, useTenant, useUpdateTrip } from "@nexus/services";
+import { useCreateTrip, useTenant, useUpdateTrip } from "@nexus/services";
 import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useCallback, useMemo, useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
@@ -24,6 +24,8 @@ import {
 import { isLinkedOccasion, OccasionPicker } from "./OccasionPicker";
 import { RiskFooter as Footer } from "./RiskDialogs";
 import { VersionFields } from "./VersionDialogs";
+import { LearnerChecks } from "../../app/PeopleChecks";
+import { useStartLearner } from "../../app/PersonField";
 
 export type StaffOption = { readonly id: string; readonly label: string };
 type TripField = "campusId" | "title" | "leaderStaffProfileId" | "learnerIds" | "sourceRefId";
@@ -78,22 +80,11 @@ function TripForm({
   const t = useText();
   const online = useOnline();
   const tenant = useTenant();
-  const learners = useLearners();
-  const people = usePeople();
   const createTrip = useCreateTrip();
   const updateTrip = useUpdateTrip();
   const pending = createTrip.isPending || updateTrip.isPending;
 
   const campuses = useMemo(() => tenant.data?.campuses ?? [], [tenant.data]);
-  const learnerOptions = useMemo(() => {
-    const names = new Map(
-      (people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]),
-    );
-    return (learners.data?.items ?? []).map((l) => ({
-      id: l.id,
-      label: names.get(l.personId) ?? t("m61.patient.learner"),
-    }));
-  }, [learners.data, people.data, t]);
 
   const [campusId, setCampusId] = useState(trip?.campusId ?? "");
   const [title, setTitle] = useState(trip?.title ?? "");
@@ -129,11 +120,12 @@ function TripForm({
 
   const effCampus = campusId || campuses[0]?.id || "";
   const effLeader = leaderId || staffOptions[0]?.id || "";
+  const firstLearnerId = useStartLearner("");
   const effLearners =
     selected.length > 0
       ? selected
-      : !trip && occasionKind === "trip" && learnerOptions[0]
-        ? [learnerOptions[0].id]
+      : !trip && occasionKind === "trip" && firstLearnerId
+        ? [firstLearnerId]
         : [];
   const otherStaff = staffOptions.filter((s) => s.id !== effLeader);
   const toggle = (list: readonly string[], id: string, set: (v: readonly string[]) => void) =>
@@ -236,11 +228,10 @@ function TripForm({
           onToggle={(id) => toggle(staffIds, id, setStaffIds)}
         />
       )}
-      <CheckGroup
+      <LearnerChecks
         legend={t("m66.trip.form.learners")}
-        options={learnerOptions}
-        selected={effLearners}
-        onToggle={(id) => toggle(effLearners, id, setSelected)}
+        value={effLearners}
+        onChange={setSelected}
         {...ep(tripErr.learnerIds)}
       />
       {!trip && (

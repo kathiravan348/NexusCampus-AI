@@ -5,7 +5,7 @@ import {
   type AttendanceSession,
 } from "@nexus/contracts";
 import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { useAttendancePaper, useAttendanceRoster, useLearners, usePeople } from "@nexus/services";
+import { useAttendancePaper, useAttendanceRoster, useNamesOfLearners } from "@nexus/services";
 import { Button, Card, Input, Paper, printPaper, Select } from "@nexus/ui-core";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
@@ -47,10 +47,7 @@ export function AttendancePapers({
   const chosenMonth = months.includes(month) ? month : (months[0] ?? "");
   const lastOfMonth = newest.find((s) => s.date.startsWith(chosenMonth + "-"));
   const roster = useAttendanceRoster(kind === "card" ? (lastOfMonth?.id ?? null) : null);
-  const people = new Map(
-    usePeople().data?.items.map((p) => [p.id, p.preferredName ?? p.legalName]),
-  );
-  const names = new Map(useLearners().data?.items.map((l) => [l.id, people.get(l.personId)]));
+  const { names } = useNamesOfLearners((roster.data?.items ?? []).map((row) => row.learnerId));
   const learners = (roster.data?.items ?? []).map(({ learnerId, rollNumber }) => ({
     value: learnerId,
     label: [rollNumber, names.get(learnerId)].filter(Boolean).join(" · ") || learnerId,

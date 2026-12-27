@@ -1,5 +1,10 @@
 import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { useCredentialTemplates, useIssuedCredentials, useLearners, useMe } from "@nexus/services";
+import {
+  useCredentialTemplates,
+  useIssuedCredentials,
+  useLearnersByIds,
+  useMe,
+} from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
 import { LoadState, readFailed } from "../m35/MasteryList";
@@ -28,8 +33,11 @@ export function CredentialList({ issuer, showLearner, canRevoke, canShare }: Cre
   const me = useMe();
   const credentials = useIssuedCredentials();
   const templates = useCredentialTemplates();
-  const learners = useLearners();
-  const learnerName = usePlanLearnerName();
+  const personId = me.data?.person.id;
+  const own = useLearnersByIds([personId], true, "personIds");
+  const learnerName = usePlanLearnerName(
+    showLearner ? (credentials.data?.items ?? []).map((row) => row.learnerId) : [],
+  );
   const templateName = (id: string) =>
     templates.data?.items.find((row) => row.id === id)?.name ?? t("m45.credentials.unknown");
 
@@ -47,12 +55,6 @@ export function CredentialList({ issuer, showLearner, canRevoke, canShare }: Cre
     Boolean(
       me.data && hasActiveProfile(me.data.roleProfiles, me.data.user.tenantId, "learner", timeZone),
     );
-  const personId = me.data?.person.id;
-  const ownLearnerIds = new Set(
-    (learners.data?.items ?? [])
-      .filter((learner) => learner.personId === personId)
-      .map((learner) => learner.id),
-  );
 
   return (
     <section className="space-y-3" aria-labelledby="m45-credentials-title">
@@ -73,7 +75,8 @@ export function CredentialList({ issuer, showLearner, canRevoke, canShare }: Cre
             const name = templateName(row.templateId);
             const headingId = `m45-credential-${row.id}`;
             const isOwn =
-              allowShare && (learners.data ? ownLearnerIds.has(row.learnerId) : !showLearner);
+              allowShare &&
+              (own.isError || own.isLoading ? !showLearner : own.byId.has(row.learnerId));
             return (
               <li
                 key={row.id}

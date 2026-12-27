@@ -12,7 +12,6 @@ export function SeriesRanks({ series }: { series: TestSeries }) {
   const t = useText();
   const { locale } = useRuntime();
   const safe = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
-  const name = usePlanLearnerName();
   const tests = useOnlineTests();
   const ranks = useTestSeriesRanks(series.id);
   const [choice, setChoice] = useState("");
@@ -23,6 +22,7 @@ export function SeriesRanks({ series }: { series: TestSeries }) {
   const rows = (ranks.data?.items ?? [])
     .filter((row) => row.testId === testId)
     .sort((a, b) => a.rank - b.rank);
+  const name = usePlanLearnerName(rows.map((row) => row.learnerId));
 
   return (
     <section className="min-w-0 space-y-4" aria-labelledby="m40-ranks-title">

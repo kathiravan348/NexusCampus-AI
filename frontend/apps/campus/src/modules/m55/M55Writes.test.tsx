@@ -432,6 +432,10 @@ describe("M55 writes (Campus store)", () => {
       () => expect(within(orderDialog).getByRole("button", { name: "Place order" })).toBeEnabled(),
       T,
     );
+    const holder = mockDb.learners.find((row) => row.roleProfileId === wallet.holderRefId)!;
+    fireEvent.change(within(orderDialog).getByLabelText("Learner"), {
+      target: { value: holder.id },
+    });
     fireEvent.click(within(orderDialog).getByRole("button", { name: "Place order" }));
     expect(
       await within(orderDialog).findByText(

@@ -15,6 +15,7 @@ import { param } from "./route";
 /* Filters, words and order of learners and people (NEX-890): the same answers as `m02/lists.py` and `m13/lists.py`. */
 
 const USER_READ = "m02.user.read";
+const ID_LISTS: ReadonlySet<string> = new Set(["ids", "personIds", "roleProfileIds"]);
 const names = new Intl.Collator("en");
 
 /** Filters of a `GET`; ids are divided by commas and a blank value means no filter. */
@@ -22,7 +23,7 @@ function filterOf<T>(url: URL, schema: z.ZodType<T>, keys: readonly string[]): T
   const raw: Record<string, unknown> = {};
   for (const key of keys) {
     const value = param(url, key);
-    if (value !== null) raw[key] = key === "ids" || key === "personIds" ? value.split(",") : value;
+    if (value !== null) raw[key] = ID_LISTS.has(key) ? value.split(",") : value;
   }
   const parsed = schema.safeParse(raw);
   if (parsed.success) return parsed.data;
@@ -33,7 +34,15 @@ function filterOf<T>(url: URL, schema: z.ZodType<T>, keys: readonly string[]): T
 }
 
 export const learnerFilter = (url: URL) =>
-  filterOf(url, LearnerFilterSchema, ["status", "classGroupId", "ids", "personIds", "sort"]);
+  filterOf(url, LearnerFilterSchema, [
+    "status",
+    "institutionId",
+    "classGroupId",
+    "ids",
+    "personIds",
+    "roleProfileIds",
+    "sort",
+  ]);
 export const personFilter = (url: URL) =>
   filterOf(url, PersonFilterSchema, ["kind", "ids", "sort"]);
 
@@ -96,9 +105,13 @@ export function narrowLearners(
   rows: readonly Learner[],
   wanted: LearnerFilter & { search?: string },
 ): readonly Learner[] {
-  const { status, classGroupId, ids, personIds, sort, search } = wanted;
+  const { status, institutionId, classGroupId, ids, personIds, roleProfileIds, sort, search } =
+    wanted;
   let found = rows;
   if (status !== undefined) found = found.filter((row) => row.status === status);
+  if (institutionId !== undefined) {
+    found = found.filter((row) => row.institutionId === institutionId);
+  }
   if (classGroupId !== undefined) {
     const today = tenantDate(viewer.tenantId);
     const nowIn = new Set(
@@ -111,6 +124,9 @@ export function narrowLearners(
   }
   if (ids !== undefined) found = found.filter((row) => ids.includes(row.id));
   if (personIds !== undefined) found = found.filter((row) => personIds.includes(row.personId));
+  if (roleProfileIds !== undefined) {
+    found = found.filter((row) => roleProfileIds.includes(row.roleProfileId));
+  }
   if (search === undefined && sort === undefined) return found;
 
   // A name the viewer may not read is neither found nor used for the order.

@@ -31,7 +31,10 @@ export function DataRequestsTab({ canSeeUsers, now }: DataRequestsTabProps) {
   const { locale, timeZone } = useRuntime();
   const requests = useDataRequests();
   const update = useUpdateDataRequest();
-  const names = useNames(canSeeUsers);
+  const names = useNames(
+    canSeeUsers,
+    (requests.data?.items ?? []).map((r) => r.personId),
+  );
   const [openId, setOpenId] = useState<string | null>(null);
   const [rejecting, setRejecting] = useState(false);
   const [reason, setReason] = useState("");

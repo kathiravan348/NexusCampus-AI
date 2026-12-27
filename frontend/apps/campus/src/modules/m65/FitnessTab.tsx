@@ -7,7 +7,7 @@ import {
   useText,
   type MessageKey,
 } from "@nexus/i18n";
-import { useFitnessRecords, useLearners, usePeople } from "@nexus/services";
+import { useFitnessRecords } from "@nexus/services";
 import { EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
@@ -18,6 +18,7 @@ import { TimeQueryState } from "../m49/StaffPicker";
 import { usePatientName } from "../m61/usePatientName";
 import { FitnessRecordDialog } from "./FitnessRecordDialog";
 import { card } from "./TeamsTab";
+import { LearnerField } from "../../app/PersonField";
 
 /**
  * Restricted fitness records (M65, `m65.fitness.record` only; D192 rule 2, V-7).
@@ -100,29 +101,13 @@ function LearnerFilterSelect({
   readonly onChange: (next: string) => void;
 }) {
   const t = useText();
-  const learners = useLearners();
-  const people = usePeople();
-
-  const options = useMemo(() => {
-    const byPerson = new Map<string, string>();
-    for (const p of people.data?.items ?? []) {
-      byPerson.set(p.id, p.preferredName ?? p.legalName);
-    }
-    const items = (learners.data?.items ?? [])
-      .map((learner) => ({
-        value: learner.id,
-        label: byPerson.get(learner.personId) ?? t("m65.learner.fallback"),
-      }))
-      .sort((a, b) => a.label.localeCompare(b.label));
-    return [{ value: "", label: t("m65.filter.allLearners") }, ...items];
-  }, [learners.data, people.data, t]);
 
   return (
-    <Select
+    <LearnerField
       label={t("m65.filter.learner")}
-      options={options}
+      noneLabel={t("m65.filter.allLearners")}
       value={value}
-      onChange={(event) => onChange(event.target.value)}
+      onChange={(id) => onChange(id)}
     />
   );
 }

@@ -67,7 +67,7 @@ describe("SessionCoursesPage", () => {
       expect(screen.getByText("Merit")).toBeInTheDocument();
       expect(screen.getByText("Expired")).toBeInTheDocument();
       expect(
-        screen.getByRole("option", { name: learnerName(draft.learnerId) }),
+        await screen.findByRole("option", { name: learnerName(draft.learnerId) }),
       ).toBeInTheDocument();
 
       fireEvent.change(picker, { target: { value: shared.learnerId } });

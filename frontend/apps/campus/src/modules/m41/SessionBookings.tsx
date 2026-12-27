@@ -27,8 +27,8 @@ export function useCanBook(): boolean {
  */
 export function SessionBookings({ session, title }: { session: ClassSession; title: string }) {
   const t = useText();
-  const name = usePlanLearnerName();
   const bookings = useSessionBookings(session.id);
+  const name = usePlanLearnerName((bookings.data?.items ?? []).map((row) => row.learnerId));
   const canBook = useCanBook();
   const open = session.status === "scheduled" && Date.parse(session.startsAt) > Date.now();
 

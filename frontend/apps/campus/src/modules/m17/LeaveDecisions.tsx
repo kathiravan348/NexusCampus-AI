@@ -1,6 +1,6 @@
 import type { LearnerLeaveDecision, LeaveRequest } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import { useDecideLearnerLeave, useLeaveRequests } from "@nexus/services";
+import { useDecideLearnerLeave, useLeaveRequests, useNamesOfLearners } from "@nexus/services";
 import { Button, EmptyState } from "@nexus/ui-core";
 import { useState } from "react";
 import {
@@ -9,7 +9,6 @@ import {
   useOnlineAction,
   type OnlineAction,
 } from "../../app/OnlineAction";
-import { useLearnerNames } from "../m18/InvoicesTab";
 import { LeaveList } from "./LeaveList";
 
 const CHOICES = [
@@ -21,7 +20,9 @@ function Requests({ action }: { readonly action: OnlineAction }) {
   const t = useText();
   const waiting = useLeaveRequests(true);
   const answered = useLeaveRequests(false);
-  const names = useLearnerNames(true);
+  const names = useNamesOfLearners(
+    [waiting, answered].flatMap((q) => (q.data?.items ?? []).map((row) => row.learnerId)),
+  ).names;
   const decide = useDecideLearnerLeave();
   const nameOf = (id: string) => names.get(id) ?? t("m25.child.fallback");
 

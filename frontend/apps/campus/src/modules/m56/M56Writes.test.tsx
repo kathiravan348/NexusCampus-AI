@@ -215,7 +215,9 @@ describe("M56 writes (Campus card & wallet)", () => {
       // One learner ticked -> POST /wallets, notice "1 wallet opened", wallet listed.
       fetchSpy.mockClear();
       fireEvent.click(within(dialog).getByLabelText(l1.name));
-      fireEvent.click(within(dialog).getByRole("button", { name: "Open" }));
+      const openOne = within(dialog).getByRole("button", { name: "Open" });
+      await waitFor(() => expect(openOne).toBeEnabled(), T);
+      fireEvent.click(openOne);
       expect(await screen.findByText("1 wallet opened", {}, T)).toBeVisible();
       await waitFor(() => expect(within(walletList).getByText(l1.name)).toBeVisible(), T);
       const created1 = mockDb.wallets.find(
@@ -235,7 +237,9 @@ describe("M56 writes (Campus card & wallet)", () => {
       const bulkDialog = await screen.findByRole("dialog", { name: "Open wallets" }, T);
       fireEvent.click(await within(bulkDialog).findByLabelText(l2.name, {}, T));
       fireEvent.click(within(bulkDialog).getByLabelText(l3.name));
-      fireEvent.click(within(bulkDialog).getByRole("button", { name: "Open" }));
+      const openTwo = within(bulkDialog).getByRole("button", { name: "Open" });
+      await waitFor(() => expect(openTwo).toBeEnabled(), T);
+      fireEvent.click(openTwo);
       expect(await screen.findByText("2 wallets opened", {}, T)).toBeVisible();
       await waitFor(() => {
         expect(within(walletList).getByText(l2.name)).toBeVisible();
@@ -270,7 +274,9 @@ describe("M56 writes (Campus card & wallet)", () => {
       fireEvent.click(screen.getByRole("button", { name: "Open wallets" }));
       const errDialog = await screen.findByRole("dialog", { name: "Open wallets" }, T);
       fireEvent.click(await within(errDialog).findByLabelText(l4.name, {}, T));
-      fireEvent.click(within(errDialog).getByRole("button", { name: "Open" }));
+      const openLast = within(errDialog).getByRole("button", { name: "Open" });
+      await waitFor(() => expect(openLast).toBeEnabled(), T);
+      fireEvent.click(openLast);
       expect(
         await within(errDialog).findByText(
           "Someone chosen is not active any more — refresh and try again",
@@ -302,7 +308,7 @@ describe("M56 writes (Campus card & wallet)", () => {
       renderApp(route, { as: admin, modules: MODULES, db });
       const walletList = await screen.findByRole("list", { name: "Wallets" }, T);
       const jordanName = learnerNameFor(WALLET.nbJordan);
-      fireEvent.click(within(walletList).getByRole("button", { name: jordanName }));
+      fireEvent.click(await within(walletList).findByRole("button", { name: jordanName }, T));
       const ledger = await screen.findByRole("list", { name: "Ledger" }, T);
 
       // Freeze then unfreeze wallet.

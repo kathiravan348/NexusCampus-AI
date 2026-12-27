@@ -2,6 +2,7 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import { Button, Input, Modal, Select, Textarea } from "@nexus/ui-core";
 import {
   createContext,
+  Fragment,
   useContext,
   useState,
   type ChangeEvent,
@@ -17,6 +18,8 @@ export type Field = {
   initial?: string;
   type?: "text" | "email" | "number" | "date" | "datetime-local" | "textarea";
   options?: readonly { value: string; label: string }[];
+  /** Draws the field itself, e.g. to find one of many learners. */
+  render?: (field: { value: string; onChange: (value: string) => void }) => ReactNode;
 };
 
 export type Values = Record<string, string>;
@@ -171,14 +174,18 @@ export function WriteForm<T>({
     <form noValidate onSubmit={(event) => void submit(event)} className="space-y-3">
       {note && <p>{t(note)}</p>}
       {fields.map((field) => {
+        const value = values[field.name] ?? "";
+        const change = (next: string) => setValues((prev) => ({ ...prev, [field.name]: next }));
+        if (field.render)
+          return <Fragment key={field.name}>{field.render({ value, onChange: change })}</Fragment>;
         const props = {
           className: "min-h-11",
           label: t(field.label),
-          value: values[field.name] ?? "",
+          value,
           error: errors.includes(field.name) ? t("m70.action.invalidField") : undefined,
           onChange: (
             event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
-          ) => setValues((prev) => ({ ...prev, [field.name]: event.target.value })),
+          ) => change(event.target.value),
         };
         if (field.options)
           return <Select key={field.name} {...props} options={[...field.options]} />;

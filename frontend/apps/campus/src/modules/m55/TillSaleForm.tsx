@@ -8,8 +8,7 @@ import {
   type MessageKey,
 } from "@nexus/i18n";
 import {
-  useLearners,
-  usePeople,
+  useNamesOfLearners,
   useRecordShopSale,
   useTenant,
   useThisDeviceId,
@@ -44,26 +43,21 @@ function WalletSelect({
 }) {
   const t = useText();
   const wallets = useWallets({ status: "active" });
-  const learners = useLearners();
-  const people = usePeople();
+  const { names } = useNamesOfLearners(
+    (wallets.data?.items ?? []).filter((w) => w.holderKind !== "staff").map((w) => w.holderRefId),
+    true,
+    "roleProfileIds",
+  );
 
   const options = useMemo(() => {
-    const byPerson = new Map(
-      (people.data?.items ?? []).map((p) => [p.id, p.preferredName ?? p.legalName]),
-    );
-    const byProfile = new Map<string, string>();
-    for (const l of learners.data?.items ?? []) {
-      const name = byPerson.get(l.personId);
-      if (name) byProfile.set(l.roleProfileId, name);
-    }
     return (wallets.data?.items ?? []).map((w) => ({
       value: w.id,
       label:
         w.holderKind === "staff"
           ? t("m61.patient.staff")
-          : (byProfile.get(w.holderRefId) ?? t("m61.patient.learner")),
+          : (names.get(w.holderRefId) ?? t("m61.patient.learner")),
     }));
-  }, [wallets.data, learners.data, people.data, t]);
+  }, [wallets.data, names, t]);
 
   return (
     <Select

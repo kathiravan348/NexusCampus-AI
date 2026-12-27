@@ -1,6 +1,6 @@
 import type { ModuleId } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import { useLearners, usePeople } from "@nexus/services";
+import { useNamesOfLearners } from "@nexus/services";
 import { Select } from "@nexus/ui-core";
 import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router";
@@ -42,22 +42,8 @@ export function useSelectedChild(learnerIds: readonly string[]): string | undefi
 export function ChildSwitcher({ learnerIds, visibleModuleIds }: ChildSwitcherProps) {
   const t = useText();
   const [params, setParams] = useSearchParams();
-  const learners = useLearners();
-  const people = usePeople();
+  const { names } = useNamesOfLearners(learnerIds);
   const access = useModuleAccess();
-
-  const names = useMemo(() => {
-    const personNames = new Map<string, string>();
-    for (const person of people.data?.items ?? []) {
-      personNames.set(person.id, person.preferredName || person.legalName);
-    }
-    const map = new Map<string, string>();
-    for (const learner of learners.data?.items ?? []) {
-      const label = personNames.get(learner.personId) ?? learner.learnerNumber;
-      if (label) map.set(learner.id, label);
-    }
-    return map;
-  }, [learners.data, people.data]);
 
   const quickLinks = useMemo(
     () =>

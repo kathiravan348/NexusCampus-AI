@@ -4,7 +4,6 @@ import {
   useCredentialTemplates,
   useEntitlements,
   useIssueCredential,
-  useLearners,
   useMe,
   usePortfolioEntries,
   usePortfolios,
@@ -14,8 +13,8 @@ import { useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { LoadState } from "../m35/MasteryList";
-import { usePlanLearnerName } from "../m38/SupportPlanList";
 import { m45ErrorKey } from "./ShareToggle";
+import { LearnerField } from "../../app/PersonField";
 
 const MAX_EVIDENCE = 10;
 const NOTE = "text-body-sm text-text-secondary";
@@ -106,8 +105,6 @@ function IssueBody({ onClose }: { readonly onClose: () => void }) {
   const me = useMe();
   const entitlements = useEntitlements();
   const templates = useCredentialTemplates();
-  const learners = useLearners();
-  const learnerName = usePlanLearnerName();
   const issue = useIssueCredential();
 
   const [templateId, setTemplateId] = useState("");
@@ -121,10 +118,9 @@ function IssueBody({ onClose }: { readonly onClose: () => void }) {
   const [issued, setIssued] = useState<IssuedCredential | null>(null);
   const retry = () => {
     void templates.refetch();
-    void learners.refetch();
   };
-  if (templates.isError || learners.isError) return <LoadState retry={retry} />;
-  if (templates.isPending || learners.isPending)
+  if (templates.isError) return <LoadState retry={retry} />;
+  if (templates.isPending)
     return (
       <p role="status" className={NOTE}>
         {t("common.loading")}
@@ -208,18 +204,14 @@ function IssueBody({ onClose }: { readonly onClose: () => void }) {
         {...(errors.template ? { error: t(errors.template) } : {})}
       />
       {activeTemplates.length === 0 && <p className={NOTE}>{t("m45.issue.noTemplates")}</p>}
-      <Select
+      <LearnerField
         label={t("m45.issue.learner")}
         placeholder={t("m45.issue.chooseLearner")}
         value={learnerId}
         required
         className="min-h-11"
-        options={(learners.data?.items ?? []).map((row, index) => ({
-          value: row.id,
-          label: learnerName(row.id, index),
-        }))}
-        onChange={(event) => {
-          setLearnerId(event.target.value);
+        onChange={(id) => {
+          setLearnerId(id);
           setEvidenceIds([]);
           setErrors(({ template }) => (template ? { template } : {}));
         }}

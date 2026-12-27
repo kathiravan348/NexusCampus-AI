@@ -57,7 +57,7 @@ function seedEntry(fixture: ReturnType<typeof setup>, id: string, supervisor = f
 async function pickLearner(fixture: ReturnType<typeof setup>) {
   fireEvent.mouseDown(await screen.findByRole("tab", { name: "Practical sign-off" }));
   const picker = await screen.findByRole("combobox", { name: "Learner" });
-  expect(within(picker).getByRole("option", { name: fixture.name })).toBeInTheDocument();
+  expect(await within(picker).findByRole("option", { name: fixture.name })).toBeInTheDocument();
   fireEvent.change(picker, { target: { value: fixture.learner.id } });
 }
 

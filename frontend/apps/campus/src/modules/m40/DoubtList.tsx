@@ -91,8 +91,8 @@ export function DoubtList() {
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const safe = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
-  const name = usePlanLearnerName();
   const doubts = useDoubts();
+  const name = usePlanLearnerName((doubts.data?.items ?? []).map((row) => row.learnerId));
   const [status, setStatus] = useState<DoubtStatus | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
 

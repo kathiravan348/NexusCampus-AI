@@ -1,11 +1,5 @@
 import { useText } from "@nexus/i18n";
-import {
-  useLearners,
-  useMe,
-  useOnlineTests,
-  usePeople,
-  useProctoringSessions,
-} from "@nexus/services";
+import { useMe, useNamesOfLearners, useOnlineTests, useProctoringSessions } from "@nexus/services";
 import { Button, EmptyState } from "@nexus/ui-core";
 import { ArrowLeft } from "lucide-react";
 import { useSyncExternalStore } from "react";
@@ -28,8 +22,6 @@ export function ProctoringReviewPage() {
   const t = useText();
   const sessions = useProctoringSessions();
   const tests = useOnlineTests();
-  const learners = useLearners();
-  const people = usePeople();
   const me = useMe();
   const [params] = useSearchParams();
   const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine);
@@ -37,13 +29,11 @@ export function ProctoringReviewPage() {
   const rows = sessions.data?.items ?? [];
   const selected = rows.find((row) => row.id === selectedId);
   const titles = new Map(tests.data?.items.map((test) => [test.id, test.title]));
-  const names = new Map(people.data?.items.map((person) => [person.id, person.legalName]));
-  const learnerNames = new Map(
-    learners.data?.items.map((learner) => [learner.id, names.get(learner.personId) ?? learner.id]),
-  );
+  const { names: learnerNames } = useNamesOfLearners(rows.map((row) => row.learnerId));
   const staffName = (id: string) => {
-    const profile = me.data?.roleProfiles.find((row) => row.id === id);
-    return (profile && names.get(profile.personId)) ?? id;
+    const self = me.data?.person;
+    const own = me.data?.roleProfiles.some((row) => row.id === id && row.personId === self?.id);
+    return own && self ? self.legalName : id;
   };
 
   return (

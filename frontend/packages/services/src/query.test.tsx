@@ -10,6 +10,7 @@ import {
   PERSIST_CACHE_KEY,
   shouldRetry,
   useLastSynced,
+  useScopedQuery,
   useServices,
   useTenantFrozen,
 } from "./query";
@@ -42,6 +43,28 @@ describe("NexusQueryProvider", () => {
     });
     expect(result.current.services.scope).toBeNull();
     expect(result.current.tenant.fetchStatus).toBe("idle");
+  });
+
+  it("keeps the last answer while the next one loads, but never another user's (O-3)", async () => {
+    signInAs(ADMIN);
+    const { result, rerender } = renderHook(
+      ({ page }: { page: number }) => ({
+        session: useSession(),
+        list: useScopedQuery<string>(
+          (s) => [...queryKeys.scope(s), "kept", page],
+          () => (page === 1 ? Promise.resolve("first") : new Promise(() => undefined)),
+          true,
+          undefined,
+          { keepPrevious: true },
+        ),
+      }),
+      { wrapper: wrapper({ db: freshDb() }), initialProps: { page: 1 } },
+    );
+    await waitFor(() => expect(result.current.list.data).toBe("first"));
+    rerender({ page: 2 });
+    expect(result.current.list.data).toBe("first");
+    act(() => result.current.session.signIn(TEACHER.tenantId, TEACHER.userId));
+    expect(result.current.list.data).toBeUndefined();
   });
 
   it("reports when a query last synced", async () => {

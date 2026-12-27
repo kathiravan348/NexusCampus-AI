@@ -69,7 +69,7 @@ describe("M61 writes (Health centre)", () => {
     const openDialog = await screen.findByRole("dialog", { name: "Open clinic visit" }, T);
     const patientSelect = within(openDialog).getByLabelText<HTMLSelectElement>(/^Patient(?! kind)/);
     await waitFor(() => expect(patientSelect.options.length).toBeGreaterThan(1), T);
-    fireEvent.change(patientSelect, { target: { value: nbLearner.roleProfileId } });
+    fireEvent.change(patientSelect, { target: { value: nbLearner.id } });
     fireEvent.change(within(openDialog).getByLabelText(/Complaint/), {
       target: { value: "Mild headache during math" },
     });
@@ -216,7 +216,7 @@ describe("M61 writes (Health centre)", () => {
       const patientSelect =
         within(openDialog).getByLabelText<HTMLSelectElement>(/^Patient(?! kind)/);
       await waitFor(() => expect(patientSelect.options.length).toBeGreaterThan(1), T);
-      fireEvent.change(patientSelect, { target: { value: nbLearner.roleProfileId } });
+      fireEvent.change(patientSelect, { target: { value: nbLearner.id } });
       fireEvent.change(within(openDialog).getByLabelText(/Complaint/), {
         target: { value: "Twisted ankle on track" },
       });

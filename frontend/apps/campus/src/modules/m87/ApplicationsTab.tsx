@@ -6,8 +6,8 @@ import {
   useAidMeansTests,
   useAidProgrammes,
   useGuardianRelationships,
-  useLearners,
-  usePeople,
+  useLearnersByIds,
+  useNamesOfLearners,
 } from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
 import { useId, useRef, useState } from "react";
@@ -110,25 +110,20 @@ function ApplicationList({
 }: ApplicationListProps) {
   const t = useText();
   const applications = useAidApplications();
-  const learners = useLearners();
-  const people = usePeople();
+  const ownPersonIds = [personId, ...linkedPersonIds];
+  const own = useLearnersByIds(ownPersonIds, true, "personIds");
+  const { names: ownNames } = useNamesOfLearners(ownPersonIds, true, "personIds");
+  const ownKnown = !own.isLoading && !(own.isError && own.byId.size === 0);
+  const { names } = useNamesOfLearners(
+    (applications.data?.items ?? []).map((row) => row.learnerId),
+  );
   const [selected, setSelected] = useState<string | null>(null);
-  const names = new Map(
-    people.data?.items.map((row) => [row.id, row.preferredName || row.legalName]),
-  );
-  const ownPeople = new Set([personId, ...linkedPersonIds]);
-  const ownLearners =
-    learners.data?.items
-      .filter((row) => ownPeople.has(row.personId))
-      .map((row) => ({
-        value: row.id,
-        label: names.get(row.personId) ?? row.learnerNumber,
-        institutionId: row.institutionId,
-      })) ?? [];
+  const ownLearners = [...own.byId.values()].map((row) => ({
+    value: row.id,
+    label: ownNames.get(row.personId) ?? row.learnerNumber,
+    institutionId: row.institutionId,
+  }));
   const ownIds = new Set(ownLearners.map((row) => row.value));
-  const learnerNames = new Map(
-    learners.data?.items.map((row) => [row.id, names.get(row.personId) ?? row.learnerNumber]),
-  );
   const programmeNames = new Map(programmes.map((row) => [row.id, row.name]));
   const title = t(manage ? "m87.applications.all" : "m87.applications.own");
   const visible = applications.data?.items.filter((row) => manage || ownIds.has(row.learnerId));
@@ -139,8 +134,8 @@ function ApplicationList({
       {canApply && (
         <ApplyAction programmes={openProgrammes} learners={ownLearners} online={online} />
       )}
-      {!visible || (!manage && !learners.data) ? (
-        <TimeQueryState query={!visible ? applications : learners} />
+      {!visible || (!manage && !ownKnown) ? (
+        <TimeQueryState query={visible ? { ...own, data: undefined } : applications} />
       ) : visible.length === 0 ? (
         <EmptyState title={t("common.empty")} />
       ) : (
@@ -150,7 +145,7 @@ function ApplicationList({
               key={row.id}
               row={row}
               programmeNames={programmeNames}
-              learnerName={learnerNames.get(row.learnerId) ?? t("m87.apply.learner")}
+              learnerName={names.get(row.learnerId) ?? t("m87.apply.learner")}
               manage={manage}
               canApply={canApply && ownIds.has(row.learnerId)}
               online={online}

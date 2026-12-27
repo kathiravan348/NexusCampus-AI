@@ -1,10 +1,9 @@
 import { formatDateTime, formatNumber, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
 import {
   ApiRequestError,
-  useLearners,
   useMasteryRecords,
+  useNamesOfLearners,
   useOutcomes,
-  usePeople,
 } from "@nexus/services";
 import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { Circle, CircleCheck, CircleDot, CircleDashed, Star } from "lucide-react";
@@ -34,14 +33,11 @@ export function LoadState({ retry }: { retry?: () => unknown }) {
   );
 }
 
-export function useLearnerName() {
-  const learners = useLearners();
-  const people = usePeople();
+export function useLearnerName(learnerIds: readonly string[]) {
+  const { names } = useNamesOfLearners(learnerIds);
   const t = useText();
-  const names = new Map(people.data?.items.map((p) => [p.id, p.legalName]));
-  const byId = new Map(learners.data?.items.map((l) => [l.id, names.get(l.personId)]));
   return (id: string, index: number) =>
-    byId.get(id) ?? t("m35.page.learnerNumber", { number: index + 1 });
+    names.get(id) ?? t("m35.page.learnerNumber", { number: index + 1 });
 }
 
 export function LearnerPicker({
@@ -52,7 +48,7 @@ export function LearnerPicker({
   children: (learnerId: string) => ReactNode;
 }) {
   const t = useText();
-  const name = useLearnerName();
+  const name = useLearnerName(ids);
   const [choice, setChoice] = useState("");
   const selected = ids.includes(choice) ? choice : ids[0];
   if (!selected) return null;

@@ -66,7 +66,10 @@ describe("M69 files: passport and visa scan controls and credit transfer request
       },
     });
     expect(await within(card).findByText("Choose a PDF, JPEG or PNG file", {}, T)).toBeVisible();
-    expect(fetchSpy).not.toHaveBeenCalled();
+    const sent = fetchSpy.mock.calls.filter(
+      ([req, init]) => (req instanceof Request ? req.method : (init?.method ?? "GET")) !== "GET",
+    );
+    expect(sent).toHaveLength(0);
 
     // 2. Upload a PDF passport scan -> profile shows one more scan.
     fireEvent.change(passportInput, {

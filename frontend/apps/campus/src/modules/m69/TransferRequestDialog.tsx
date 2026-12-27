@@ -4,7 +4,7 @@ import { useRequestCreditTransfer, useSubjects, useUploadInternationalFile } fro
 import { Badge, Button, Field, getDescribedBy, Input, Modal, Select } from "@nexus/ui-core";
 import { useId, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
-import { m69ErrorKey, serverFieldPaths, useLearnerOptions, useM69Permission } from "./actionError";
+import { m69ErrorKey, serverFieldPaths, useM69Permission } from "./actionError";
 import { DialogFooter } from "./DialogFooter";
 import {
   checkInternationalFile,
@@ -12,6 +12,7 @@ import {
   M69_FILE_INPUT_CLASS,
   m69FileErrorKey,
 } from "./ScanControls";
+import { LearnerField, useStartLearner } from "../../app/PersonField";
 
 type TransferField =
   "learnerId" | "externalInstitution" | "externalCourse" | "externalCredits" | "evidenceFileIds";
@@ -98,7 +99,6 @@ function TransferRequestForm({
 }) {
   const t = useText();
   const online = useOnline();
-  const learners = useLearnerOptions();
   const subjects = useSubjects();
   const upload = useUploadInternationalFile();
   const requestTransfer = useRequestCreditTransfer();
@@ -111,7 +111,7 @@ function TransferRequestForm({
   const [fields, setFields] = useState<Partial<Record<TransferField, MessageKey>>>({});
   const [error, setError] = useState<MessageKey | null>(null);
 
-  const selectedLearnerId = draft.learnerId || learners[0]?.value || "";
+  const selectedLearnerId = useStartLearner(draft.learnerId);
   const activeLearnerRef = useRef(selectedLearnerId);
   activeLearnerRef.current = selectedLearnerId;
   const courseOptions = [
@@ -199,12 +199,11 @@ function TransferRequestForm({
 
   return (
     <form noValidate onSubmit={(e) => void submit(e)} className="space-y-3">
-      <Select
+      <LearnerField
         label={t("m69.profile.form.learner")}
-        options={learners}
         value={selectedLearnerId}
-        error={fields.learnerId ? t(fields.learnerId) : undefined}
-        onChange={(e) => handleLearnerChange(e.target.value)}
+        {...(fields.learnerId ? { error: t(fields.learnerId) } : {})}
+        onChange={(id) => handleLearnerChange(id)}
       />
       <Input
         label={t("m69.transfer.form.externalInstitution")}

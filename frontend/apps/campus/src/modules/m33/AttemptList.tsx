@@ -7,7 +7,7 @@ import {
   useText,
   type MessageKey,
 } from "@nexus/i18n";
-import { useLearners, usePeople, useTestAttempts } from "@nexus/services";
+import { useNamesOfLearners, useTestAttempts } from "@nexus/services";
 import { Badge, Button, Card, EmptyState, type BadgeProps } from "@nexus/ui-core";
 import { CheckCircle2, ClipboardCheck, Clock, Send, Timer, type LucideIcon } from "lucide-react";
 import { LastSynced } from "../../app/LastSynced";
@@ -128,23 +128,13 @@ function StaffAttemptRows({
   readonly rows: readonly TestAttempt[];
   readonly test: OnlineTest;
 }) {
-  const learners = useLearners();
-  const people = usePeople();
-  const personNameById = new Map(
-    (people.data?.items ?? []).map((person) => [person.id, person.legalName]),
-  );
-  const nameByLearnerId = new Map(
-    (learners.data?.items ?? []).map((learner) => [
-      learner.id,
-      personNameById.get(learner.personId) ?? learner.id,
-    ]),
-  );
+  const { names } = useNamesOfLearners(rows.map((row) => row.learnerId));
   return (
     <AttemptRows
       rows={rows}
       test={test}
       isStaff
-      learnerName={(learnerId) => nameByLearnerId.get(learnerId) ?? learnerId}
+      learnerName={(learnerId) => names.get(learnerId) ?? learnerId}
     />
   );
 }

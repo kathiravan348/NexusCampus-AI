@@ -39,7 +39,8 @@ it("opens family forms and saves a named household", async () => {
       fireEvent.change(modal.getByRole("textbox", { name: /Family name/ }), {
         target: { value: "Test family" },
       });
-      fireEvent.click(modal.getAllByRole("checkbox")[0]!);
+      const learners = within(await modal.findByRole("group", { name: "Pupil" }));
+      fireEvent.click((await learners.findAllByRole("checkbox"))[0]!);
       fireEvent.click(modal.getByRole("button", { name: "Save" }));
       await waitFor(() =>
         expect(mockDb.households.some((r) => r.name === "Test family")).toBe(true),

@@ -1,5 +1,5 @@
 import { MEDIA_UPLOAD_MAX_BYTES, MEDIA_UPLOAD_TYPES } from "@nexus/contracts";
-import { TENANT } from "@nexus/mocks";
+import { LEARNER, TENANT } from "@nexus/mocks";
 import { ApiRequestError, createNexusQueryClient } from "@nexus/services";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -112,8 +112,9 @@ describe("MediaUploadForm", () => {
 
   it("requires a learner for family visibility and submits selected learner IDs", async () => {
     await renderForm();
-    const tags = screen.getByRole<HTMLSelectElement>("listbox", { name: /^Tagged learners/ });
-    const learners = await within(tags).findAllByRole<HTMLOptionElement>("option");
+    const tags = within(await screen.findByRole("group", { name: "Tagged learners" }));
+    const kavya = await tags.findByLabelText("Kavya Mehta");
+    const rohan = tags.getByLabelText("Rohan Rao");
     pickFile(pdf());
     fireEvent.change(screen.getByLabelText("Who can see this"), {
       target: { value: "tagged_families" },
@@ -121,19 +122,16 @@ describe("MediaUploadForm", () => {
     submit();
     expect(screen.getByText("Tag at least one learner to share with families.")).toBeVisible();
     expect(upload.mutate).not.toHaveBeenCalled();
-    const selected = learners.slice(0, 2);
-    selected.forEach((option) => {
-      option.selected = true;
-    });
-    fireEvent.change(tags);
+    fireEvent.click(kavya);
+    fireEvent.click(rohan);
     submit();
     expect(upload.mutate).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({
-        taggedLearnerIds: selected.map((learner) => learner.value),
+        taggedLearnerIds: [LEARNER.lsKavya, LEARNER.lsRohan],
         visibility: "tagged_families",
       }),
     );
-    await waitFor(() => expect(tags.selectedOptions).toHaveLength(0));
+    await waitFor(() => expect(tags.getByLabelText("Kavya Mehta")).not.toBeChecked());
     expect(screen.getByLabelText("Who can see this")).toHaveValue("staff_only");
   });
 

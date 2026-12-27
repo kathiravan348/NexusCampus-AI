@@ -2,6 +2,7 @@ import { getDirection, useText } from "@nexus/i18n";
 import { useMe, usePortfolios } from "@nexus/services";
 import { Tabs, type TabItem } from "@nexus/ui-core";
 import { LastSynced } from "../../app/LastSynced";
+import { useLearnersReady } from "../../app/PersonField";
 import { useRuntime } from "../../app/TenantRuntime";
 import { LoadState, readFailed } from "../m35/MasteryList";
 import { MediaConsentForm } from "./MediaConsentForm";
@@ -14,6 +15,8 @@ export function PortfolioPage() {
   const { locale } = useRuntime();
   const me = useMe();
   const portfolios = usePortfolios();
+
+  useLearnersReady(me.data !== undefined && !me.data.permissions.includes("m91.media.read"));
 
   if (!me.data || readFailed(me)) return <LoadState {...(me.isError && { retry: me.refetch })} />;
   const viewer = me.data;

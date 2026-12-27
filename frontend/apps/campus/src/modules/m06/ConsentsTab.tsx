@@ -22,7 +22,10 @@ export function ConsentsTab({ canSeeUsers }: { readonly canSeeUsers: boolean }) 
   const t = useText();
   const { locale, timeZone } = useRuntime();
   const consents = useConsents();
-  const names = useNames(canSeeUsers);
+  const names = useNames(
+    canSeeUsers,
+    (consents.data?.items ?? []).flatMap((c) => [c.personId, c.givenByPersonId]),
+  );
   const [purpose, setPurpose] = useState<ConsentPurpose | "">("");
   const [status, setStatus] = useState<ConsentStatus | "">("");
 

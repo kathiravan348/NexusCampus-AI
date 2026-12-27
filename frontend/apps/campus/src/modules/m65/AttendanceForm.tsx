@@ -15,6 +15,11 @@ import { DialogFooter, useLearnerOptions } from "./TeamsTab";
 
 type RecordAttendanceMutation = ReturnType<typeof useRecordTrainingAttendance>;
 
+function useSquad(team: SportTeam | undefined) {
+  const ids = useMemo(() => (team?.squad ?? []).map((m) => m.learnerId), [team]);
+  return useLearnerOptions(ids);
+}
+
 function AttendanceFields({
   session,
   team,
@@ -31,8 +36,7 @@ function AttendanceFields({
   readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
-  const squadIds = useMemo(() => (team?.squad ?? []).map((m) => m.learnerId), [team]);
-  const learnerOptions = useLearnerOptions(squadIds);
+  const learnerOptions = useSquad(team);
   const statusOptions = TrainingAttendanceStatusSchema.options.map((value) => ({
     value,
     label: t(`m65.training.status.${camel(value)}`),
@@ -135,6 +139,8 @@ export function AttendanceForm({
   const deviceId = useThisDeviceId();
   const recordAttendance = useRecordTrainingAttendance();
   const [open, setOpen] = useState(false);
+  // The names must be there before the pitch is out of reach of the network.
+  useSquad(canManage ? team : undefined);
 
   if (!canManage) return null;
 

@@ -5,8 +5,7 @@ import {
   useAttendanceRoster,
   useBusArrivals,
   useDaysAway,
-  useLearners,
-  usePeople,
+  useNamesOfLearners,
   type useSaveAttendanceMark,
 } from "@nexus/services";
 import { Badge, Button, EmptyState, Input } from "@nexus/ui-core";
@@ -35,8 +34,7 @@ export function RollCall({ session, canMark, writer }: RollCallProps) {
   const daysAway = useDaysAway(session.id, canMark && awayReviewId === session.id);
   const roster = useAttendanceRoster(session.id);
   const marks = useAttendanceMarks(session.id);
-  const learners = useLearners();
-  const people = usePeople();
+  const { names } = useNamesOfLearners((roster.data?.items ?? []).map((row) => row.learnerId));
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -45,18 +43,6 @@ export function RollCall({ session, canMark, writer }: RollCallProps) {
   if (!roster.data || !marks.data) return <p role="status">{t("common.loading")}</p>;
   const entries = roster.data.items;
   const editable = canMark && session.status === "open";
-  const peopleById = new Map(
-    (people.isError ? [] : people.data?.items)?.map((row) => [
-      row.id,
-      row.preferredName || row.legalName,
-    ]),
-  );
-  const names = new Map(
-    (learners.isError ? [] : learners.data?.items)?.map((row) => [
-      row.id,
-      peopleById.get(row.personId),
-    ]),
-  );
   const labels = rollLabels(entries, names, t);
   const latest = new Map<string, AttendanceMark>();
   for (const mark of marks.data.items) {

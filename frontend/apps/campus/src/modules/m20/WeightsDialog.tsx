@@ -8,8 +8,7 @@ import {
 import { formatNumber, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
 import {
   ApiRequestError,
-  useLearners,
-  usePeople,
+  useNamesOfLearners,
   useSaveWeights,
   useWeightsPreview,
 } from "@nexus/services";
@@ -41,14 +40,13 @@ export function WeightsDialog(props: WeightsDialogProps) {
   const local = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const preview = useWeightsPreview();
   const save = useSaveWeights();
-  const learners = useLearners();
-  const people = usePeople();
   const [offeringId, setOfferingId] = useState(
     startWith ?? assessments[0]?.subjectOfferingId ?? subjects[0]?.id ?? "",
   );
   const [schemeId, setSchemeId] = useState(schemes[0]?.id ?? "");
   const [typed, setTyped] = useState<Readonly<Record<string, string>>>({});
   const [seen, setSeen] = useState<WeightsPreview | null>(null);
+  const { names } = useNamesOfLearners((seen?.rows ?? []).map((row) => row.learnerId));
   const [alert, setAlert] = useState<MessageKey | null>(null);
 
   const rows = assessments.filter((row) => row.subjectOfferingId === offeringId);
@@ -102,15 +100,9 @@ export function WeightsDialog(props: WeightsDialogProps) {
     }
   }
 
-  const nameOf = (learnerId: string, roll: string | null) => {
-    const personId = learners.data?.items.find((row) => row.id === learnerId)?.personId;
-    const person = people.data?.items.find((row) => row.id === personId);
-    return (
-      person?.preferredName ??
-      person?.legalName ??
-      (roll === null ? t("m20.markSheet.unnumbered") : t("m20.markSheet.learner", { roll }))
-    );
-  };
+  const nameOf = (learnerId: string, roll: string | null) =>
+    names.get(learnerId) ??
+    (roll === null ? t("m20.markSheet.unnumbered") : t("m20.markSheet.learner", { roll }));
   const result = ({ percent, grade, incomplete }: SubjectResult) =>
     percent === null
       ? t("m20.markSheet.noPercent")

@@ -1,11 +1,12 @@
 import { SquadInputSchema, type SportTeam } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
 import { useSetSquad } from "@nexus/services";
-import { Button, Input, Modal, Select, Switch } from "@nexus/ui-core";
+import { Button, Input, Modal, Switch } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { m65ErrorKey, serverFieldPaths, useM65Permission } from "./actionError";
-import { DialogFooter, FormStatus, useLearnerOptions } from "./TeamsTab";
+import { DialogFooter, FormStatus } from "./TeamsTab";
+import { LearnerField, useFirstLearners } from "../../app/PersonField";
 
 type SquadDraft = { readonly key: string; learnerId: string; position: string; captain: boolean };
 
@@ -20,7 +21,7 @@ function SquadForm({
 }) {
   const t = useText();
   const online = useOnline();
-  const learnerOptions = useLearnerOptions();
+  const { query, rows: first, many } = useFirstLearners();
   const setSquad = useSetSquad();
   const [rows, setRows] = useState<SquadDraft[]>(() =>
     team.squad.map((m, idx) => ({
@@ -71,20 +72,19 @@ function SquadForm({
 
   return (
     <form noValidate onSubmit={(e) => void handleSubmit(e)} className="space-y-3">
-      {learnerOptions.length === 0 ? (
+      {query.data?.total === 0 || (query.isError && !query.data) ? (
         <p className="text-body-sm text-text-secondary">{t("m65.squad.error.noLearners")}</p>
       ) : (
         <div className="space-y-3">
           {rows.map((row, idx) => (
             <div key={row.key} className="space-y-2 rounded-md border border-border-default p-2.5">
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <Select
+                <LearnerField
                   label={t("m65.squad.learnerIndex", { index: idx + 1 })}
-                  options={learnerOptions}
                   value={row.learnerId}
                   required
                   className="min-h-11"
-                  onChange={(e) => updateRow(idx, { learnerId: e.target.value })}
+                  onChange={(id) => updateRow(idx, { learnerId: id })}
                 />
                 <Input
                   label={t("m65.squad.positionIndex", { index: idx + 1 })}
@@ -123,14 +123,12 @@ function SquadForm({
             className="min-h-11"
             onClick={() => {
               const used = new Set(rows.map((r) => r.learnerId));
-              const nextLearner =
-                learnerOptions.find((o) => !used.has(o.value)) ?? learnerOptions[0];
-              if (!nextLearner) return;
+              const next = many ? undefined : (first.find((o) => !used.has(o.id)) ?? first[0]);
               setRows((prev) => [
                 ...prev,
                 {
                   key: globalThis.crypto.randomUUID(),
-                  learnerId: nextLearner.value,
+                  learnerId: next?.id ?? "",
                   position: "",
                   captain: false,
                 },
