@@ -14,8 +14,8 @@ from nexus.demo.calendar import academic_years
 from nexus.demo.chart import BANK, CASH
 from nexus.demo.institutions import Institution
 from nexus.demo.load import plan_rows, tables_of
-from nexus.demo.run import INSTITUTIONS
 from tests.demo import test_campus, test_exams_and_news, test_house, test_school_life
+from tests.demo.schools import TESTED
 
 SHAPES = {**test_exams_and_news.SHAPES, **test_campus.SHAPES, **test_house.SHAPES, **test_school_life.SHAPES}
 TODAY = date(2026, 12, 28)
@@ -33,9 +33,7 @@ class Case:
             self.rows[table] += content
 
 
-@pytest.fixture(
-    scope="module", params=[one for key, one in INSTITUTIONS.items() if key != "matric"], ids=lambda x: x.key
-)
+@pytest.fixture(scope="module", params=[one for key, one in TESTED.items() if key != "matric"], ids=lambda x: x.key)
 def case(request: pytest.FixtureRequest) -> Case:
     return Case(request.param)
 
@@ -92,6 +90,12 @@ def test_the_books_balance_and_the_bank_is_never_empty(case: Case) -> None:
             held = Counter()
         held.update(entry.sums)
         assert held[CASH] >= 0 and (held[BANK] > 0 or not entry.opens), (entry.day, entry.text, held[BANK])
+
+
+def test_no_post_has_more_people_than_the_product_takes(case: Case) -> None:
+    on = Counter(row["position_id"] for row in case.rows["staff_employments"] if row["status"] != "left")
+    for row in case.rows["positions"]:
+        assert on[row["id"]] == row["filled_count"] <= row["headcount"] <= 500
 
 
 def test_no_words_of_another_institution(case: Case) -> None:

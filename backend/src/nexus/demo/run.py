@@ -26,13 +26,14 @@ from nexus.demo.nursing import NURSING
 from nexus.demo.people import build
 from nexus.demo.polytechnic import POLYTECHNIC
 from nexus.demo.snapshot import fits, restore, save, saved
+from nexus.demo.university import UNIVERSITY
 from nexus.demo.wings import WINGS
 from nexus.devtools.demo_keys import DemoKeysError
 from nexus.devtools.demo_stack import DemoRefused, use_demo
 from nexus.settings import Settings
 
 INSTITUTIONS = {
-    one.key: one for one in (MATRIC, CBSE, WINGS, NURSERY, ENGINEERING, ARTS, POLYTECHNIC, NURSING, ACADEMY)
+    one.key: one for one in (MATRIC, CBSE, WINGS, NURSERY, ENGINEERING, ARTS, POLYTECHNIC, NURSING, ACADEMY, UNIVERSITY)
 }
 
 

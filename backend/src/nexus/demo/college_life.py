@@ -74,12 +74,26 @@ class Interns:
 
 
 @dataclass(frozen=True)
+class Research:
+    """What a university does research on (M71)."""
+
+    #: Department → titles; after `|` stands who takes part: `people` or `children`.
+    topics: Mapping[str, tuple[str, ...]]
+    #: Department → courses whose students help.
+    tracks: Mapping[str, tuple[str, ...]]
+    sponsors: tuple[str, ...]
+    venues: tuple[str, ...]
+    guests: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class CollegeLife:
     hostel: Hostel | None = None
     placing: Placing | None = None
     interns: Interns | None = None
     #: Department → titles of theses.
     theses: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
+    research: Research | None = None
     #: Level of the student who signs in.
     shown: str = ""
 

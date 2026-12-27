@@ -9,11 +9,11 @@ import pytest
 
 from nexus.core.schemas import Contract
 from nexus.demo.load import plan_rows
-from nexus.demo.run import INSTITUTIONS
 from nexus.modules.m42 import schemas as m42
 from nexus.modules.m53 import schemas as m53
 from nexus.modules.m67 import schemas as m67
 from nexus.modules.m68 import schemas as m68
+from tests.demo.schools import TESTED
 
 TODAY = date(2026, 12, 28)
 SHAPES: dict[str, type[Contract]] = {
@@ -57,13 +57,13 @@ LISTS: dict[str, dict[str, list[Any]]] = {
 
 class Case:
     def __init__(self, key: str) -> None:
-        self.school = INSTITUTIONS[key]
+        self.school = TESTED[key]
         self.rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for table, content in plan_rows(self.school, TODAY)[0]:
             self.rows[table] += content
 
 
-@pytest.fixture(scope="module", params=[key for key, one in INSTITUTIONS.items() if one.college])
+@pytest.fixture(scope="module", params=[key for key, one in TESTED.items() if one.college])
 def case(request: pytest.FixtureRequest) -> Case:
     return Case(request.param)
 

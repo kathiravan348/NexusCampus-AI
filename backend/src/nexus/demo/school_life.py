@@ -22,6 +22,7 @@ from nexus.demo.kit import Kit
 from nexus.demo.office_setup import OfficeSetup
 from nexus.demo.online_tests import OnlineTests
 from nexus.demo.placements import Placements
+from nexus.demo.research import ResearchWork
 from nexus.demo.structure import Tables
 from nexus.demo.support import Support
 from nexus.demo.syllabus import Syllabus, courses
@@ -46,6 +47,7 @@ class SchoolLife:
             self.parts += [Life(kit, college.hostel)] if college.hostel else []
             self.parts += [placing] if placing else []
             self.parts += [Internships(kit, college.interns)] if college.interns else []
+            self.parts += [ResearchWork(kit, college.research)] if college.research else []
         self.parts += [self.alumni] if self.alumni else []
         self.parts += [syllabus]
         if kit.has("M30"):

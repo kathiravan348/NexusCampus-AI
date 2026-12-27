@@ -9,7 +9,7 @@ from nexus.demo.calendar import SUNDAY, add_years
 from nexus.demo.institutions import Institution, Job
 from nexus.demo.names import MEN, WOMEN, with_initial
 from nexus.demo.people import Community, Staff, phone
-from nexus.demo.structure import Row, Tables
+from nexus.demo.structure import Row, Tables, position_id
 
 #: Applicants are deleted a year after they applied.
 KEPT_YEARS = 1
@@ -43,14 +43,14 @@ class _Hiring:
         self.random = random.Random(f"{school.key}:hiring")  # noqa: S311
         self.rows: dict[str, list[Row]] = defaultdict(list)
 
-    def post(self, job: Job, title: str, text: str, published: date | None, status: str) -> str:
+    def post(self, job: Job, title: str, text: str, published: date | None, status: str, expert: str = "") -> str:
         id_ = f"job-{self.school.short}-{len(self.rows['job_posts']) + 1:03d}"
         written = at((published or self.today) - timedelta(2), 15, 10)
         self.rows["job_posts"].append(
             {
                 "id": id_,
                 "tenant_id": self.school.tenant_id,
-                "position_id": f"pos-{self.school.short}-{job.code}".lower(),
+                "position_id": position_id(self.school, job, expert),
                 "title": title,
                 "description": text,
                 "closes_on": (published or self.today) + timedelta(35),
@@ -114,14 +114,14 @@ class _Hiring:
             }
         )
 
-    def offer(self, applicant: str, job: Job, starts: date, sent: datetime, status: str) -> None:
+    def offer(self, applicant: str, job: Job, starts: date, sent: datetime, status: str, expert: str = "") -> None:
         answered = sent + timedelta(days=3, hours=4) if status == "accepted" else None
         self.rows["offers"].append(
             {
                 "id": applicant.replace("apl-", "ofr-", 1),
                 "tenant_id": self.school.tenant_id,
                 "applicant_id": applicant,
-                "position_id": f"pos-{self.school.short}-{job.code}".lower(),
+                "position_id": position_id(self.school, job, expert),
                 "start_date": starts,
                 "annual_salary": job.pay[0] * 12 * 100,
                 "currency": "INR",
@@ -137,12 +137,12 @@ class _Hiring:
         """How a post was filled. Of the others only the last year is kept."""
         published = new.started_on - timedelta(63)
         text = f"{new.job.title} at {self.school.name}, from {new.started_on:%B %Y}."
-        post = self.post(new.job, new.job.title, text, published, "closed")
+        post = self.post(new.job, new.job.title, text, published, "closed", new.expert)
         applied = published + timedelta(9)
         if add_years(applied, KEPT_YEARS) > self.today:
             who = self.apply(post, new.adult.shown, new.adult.name.latin.lower(), at(applied, 18, 20), "hired")
             self.interview(who, published + timedelta(30), "hire")
-            self.offer(who, new.job, new.started_on, at(published + timedelta(33), 12, 0), "accepted")
+            self.offer(who, new.job, new.started_on, at(published + timedelta(33), 12, 0), "accepted", new.expert)
             for n in range(self.random.randint(3, 6)):
                 turned_down = "position_filled" if n else "failed_interview"
                 self.stranger(post, published + timedelta(12 + 3 * n), "rejected", turned_down)
@@ -177,7 +177,9 @@ class _Hiring:
         stages = ("offer", "interview", "interview", "screening", "screening", "rejected", "applied")
         for one in self.school.staff_plan.vacancies:
             published = self.today - timedelta(7 * one.weeks) if one.weeks else None
-            post = self.post(jobs[one.job], one.title, one.text, published, "published" if published else "draft")
+            post = self.post(
+                jobs[one.job], one.title, one.text, published, "published" if published else "draft", one.expert
+            )
             for n in range(one.applicants if published else 0):
                 # Interviews begin in the fourth week.
                 stage = stages[min(n, 6)] if one.weeks > 3 else "screening" if n < 2 else "applied"
@@ -186,7 +188,12 @@ class _Hiring:
                 if stage == "offer":
                     self.interview(who, self.today - timedelta(6), "hire")
                     self.offer(
-                        who, jobs[one.job], self.today + timedelta(150), at(self.today - timedelta(3), 12, 0), "sent"
+                        who,
+                        jobs[one.job],
+                        self.today + timedelta(150),
+                        at(self.today - timedelta(3), 12, 0),
+                        "sent",
+                        one.expert,
                     )
                 elif stage == "interview":
                     self.interview(who, self.today + timedelta(2 + n), None)
