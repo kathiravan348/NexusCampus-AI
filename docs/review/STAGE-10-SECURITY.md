@@ -11,7 +11,7 @@
 | **V-1** No standing access | A signed-in person without rights gets `403` on every route of these modules, but for 13 that show the person's own page or own cameras; those are empty, and are listed one by one. A right ends at midnight at the school, not at midnight UTC | `security/test_stage10_route_permissions.py`, `db/test_school_day.py` |
 | **V-2** Keys | The address and sign-in of a recorder and the reason of a leave are sealed | `db/test_sealed_columns.py`, `db/stage7/test_m92.py` |
 | **V-3** Approved access | The camera rights are all sensitive, so no provider grant and no API client can hold one | `db/test_permissions.py::test_camera_rights_never_leave_the_school` |
-| **V-4** Operate without reading | Audits name fields, not values. After a whole camera day the address, user name, password and stream of the recorder are in no table, answer or log line | `db/stage7/test_m92_camera_day.py` |
+| **V-4** Operate without reading | Audits name fields, not values. After a whole camera day the address, user name, password and stream of the recorder are in no table, answer or log line. After the live test of the upgraded install (NEX-873) the logs of the API, worker and agent held no name or e-mail address | `db/stage7/test_m92_camera_day.py` |
 | **V-5** Four eyes | Nobody can choose themselves as a viewer. Whoever chooses does not watch | `db/stage7/test_m92_viewers.py`, `test_m92_viewings.py` |
 | **V-6** Self-hosted | Video goes from the recorder over the school's own server to the browser, on the school network only | `security/test_no_access.py::test_V6_*` (one named UDP port), `deploy/test_helm_chart.py` |
 | **V-7** No open door | No route without a session was added | `security/test_no_access.py::test_V7_*` |
@@ -33,6 +33,7 @@
 - **Rights ended at the wrong hour** (NEX-885, D352). In India a role that ended yesterday worked until 05:30. A test now refuses the
   UTC day in every rule of `core` and `modules`.
 - **A picture could have left the school network** (NEX-869): the browser could name public addresses to the video server.
+- **The incident list failed** at an institution with a gate but no transport (NEX-886). Nothing was shown to the wrong person.
 - **The time of a refused visitor moved** when the photo was removed later (NEX-870).
 
 ## 4. Still open
