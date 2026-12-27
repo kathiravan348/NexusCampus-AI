@@ -69,9 +69,9 @@ describe("M18 read handlers", () => {
         paid,
         status: paid < base.total ? "issued" : "paid",
       });
-    add("inv-new-paid", "2099-01-03", "2000-01-01", base.total);
+    add("inv-new-paid", "2099-01-03", "2099-02-01", base.total);
     add("inv-new-later", "2099-01-02", "2099-02-01", 0);
-    add("inv-new-late", "2099-01-01", "2000-01-01", 0);
+    add("inv-new-late", "2000-01-01", "2000-02-01", 0);
     const invoices = async (query: string) => {
       const body = await (await get(`/fee-invoices?${query}`)).json();
       return pageSchema(FeeInvoiceSchema)
@@ -79,7 +79,11 @@ describe("M18 read handlers", () => {
         .items.map((row) => row.id)
         .filter((id) => id.startsWith("inv-new"));
     };
-    expect(await invoices("pageSize=3")).toEqual(["inv-new-paid", "inv-new-later", "inv-new-late"]);
+    expect(await invoices("pageSize=200")).toEqual([
+      "inv-new-paid",
+      "inv-new-later",
+      "inv-new-late",
+    ]);
     expect(await invoices("due=open")).toEqual(["inv-new-later", "inv-new-late"]);
     expect(await invoices("due=overdue")).toEqual(["inv-new-late"]);
     expect((await get("/fee-invoices?due=late")).status).toBe(400);

@@ -198,7 +198,12 @@ describe("M52 read handlers", () => {
       STOP_ASSIGNMENT.first.rv,
     ]);
     const former = mockDb.stopAssignments.find((row) => row.id === STOP_ASSIGNMENT.first.rv)!;
-    mockDb.stopAssignments.unshift({ ...former, id: "a-former", validTo: "2026-06-30" });
+    mockDb.stopAssignments.unshift({
+      ...former,
+      id: "a-former",
+      validFrom: "2026-06-01",
+      validTo: "2026-06-30",
+    });
     expect(await readIds(get(`/stop-assignments?${learner}`), StopPage)).toEqual([
       STOP_ASSIGNMENT.first.rv,
       "a-former",
