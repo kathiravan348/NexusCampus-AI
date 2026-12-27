@@ -64,8 +64,8 @@
 | NEX-912 | Matric 7: all other modules that fit, two year-ends with results and promotion, leavers and alumni, and a check that no module is empty — **SP** | done | Claude | 897, 911, 919 |
 | NEX-898 | **Owner review of the Matric screens**; findings become UI tasks | draft | — | 891–897, 910–912, 919–921 |
 | NEX-899 | CBSE school | done | Claude | 912 |
-| NEX-900 | Multi-wing school | draft | — | 899 |
-| NEX-901 | Nursery | draft | — | 898 |
+| NEX-900 | Multi-wing school | done | Claude | 899 |
+| NEX-901 | Nursery | done | Claude | 898 |
 
 ## Colleges and academy
 
@@ -83,7 +83,7 @@
 | ID | Title | Status | Owner | Depends on |
 |---|---|---|---|---|
 | NEX-913 | Self-hosted install: the key policy lacks `transit/hmac`, which anonymous surveys (M44) and credentials (M45) call (found in NEX-887) — **SP** | draft, waits for the Owner's OK | — | — |
-| NEX-908 | Speed (the attendance figure of the dashboard counts every mark since the start: 2 s with 875,000) and clarity of the main screens in all ten, phone and desktop, English and Tamil | draft | — | 899–907 |
+| NEX-908 | Speed (the attendance figure of the dashboard counts every mark since the start: 2 s with 875,000 marks; with 3.2 million the figures of the dashboard take 10 s) and clarity of the main screens in all ten, phone and desktop, English and Tamil | draft | — | 899–907 |
 | NEX-909 | Harden and release checks — **SP** | draft | — | 908 |
 
 ## Risks

@@ -26,7 +26,8 @@ class Outings:
         # Those whose family says no stay at school.
         going = [who for who, _ in group if who in kit.focus or rng.random() < 0.82][:200]
         teachers = list(dict.fromkeys(kit.teacher_of(year, place) for _, place in group))[:4]
-        teachers += [s.id for s in kit.duty.by_job[kit.plan.sports] if s.is_here(min(day, kit.today))][:2]
+        teachers += [s.id for s in kit.duty.staff(kit.plan.sports) if s.is_here(min(day, kit.today))][:2]
+        teachers = list(dict.fromkeys(teachers))
         id_ = kit.next_id("trp", "trips")
         made = at(min(day - timedelta(40), kit.today - timedelta(8)), 11, 0)
         approved = made + timedelta(days=3)

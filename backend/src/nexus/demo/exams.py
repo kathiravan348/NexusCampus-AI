@@ -139,6 +139,8 @@ def plan(
 ) -> Exams:
     """`teacher` signs in to the demo and leads the class `open_`: some of the marks of the last test wait for them."""
     subjects, classes = examined(school, community), on_roll(community)
+    if not subjects:
+        return Exams([], [], {})
     all_held = held(school, years, max(map(len, subjects.values())), today)
     done = [one for one in all_held if one.days[-1] < today]
     luck, rng = _Marks(school, rolls), random.Random(f"{school.key}:exams")  # noqa: S311

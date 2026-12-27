@@ -31,7 +31,7 @@ class EarlyYears:
         year = kit.years[-1]
         groups: dict[tuple[str, str], list[tuple[Learner, Place]]] = defaultdict(list)
         for learner, place in kit.here[year.index]:
-            if place.level.age <= SMALL and learner.status == "enrolled":
+            if place.level.age <= (99 if kit.school.type == "ey" else SMALL) and learner.status == "enrolled":
                 groups[place.level.code, place.section].append((learner, place))
         if not groups:
             return

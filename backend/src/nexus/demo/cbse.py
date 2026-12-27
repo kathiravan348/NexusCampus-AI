@@ -20,16 +20,17 @@ SUBJECTS = {
     "POL": Subject("Political Science", "core"),
     "GEO": Subject("Geography", "core"),
 }
-_COMPUTERS = ("CL1", "CL2", "CL3")
+#: Rooms that a school does not have are left out.
+COMPUTERS = tuple(f"CL{n}" for n in range(1, 11))
 ROOMS = {
     **matric.ROOMS,
     "CL3": Room("Computer lab 3", "lab", 40),
     "GR3": Room("Basketball court", "sports", 120),
 }
-_ICT = Lesson("ICT", 2, "expert", "ICT", job="BTT", rooms=_COMPUTERS)
-_SPORT = Lesson("PED", 2, "expert", job="PET", rooms=("GR1", "GR2", "GR3", "IND"))
-_READING = (Lesson("LIB", 1, "leader", rooms=("LIB",)), Lesson("VAL", 1, "leader"))
-_LABS = {"PHY": ("PHL",), "CHE": ("CHL",), "BIO": ("BIL",), "CSC": _COMPUTERS, "INF": _COMPUTERS}
+_ICT = Lesson("ICT", 2, "expert", "ICT", job="BTT", rooms=COMPUTERS)
+_SPORT = Lesson("PED", 2, "expert", job="PET", rooms=("GR1", "GR2", "GR3", "GR4", "GR5", "IND"))
+_READING = (Lesson("LIB", 1, "leader", rooms=("LIB", "LIB2", "LIB3")), Lesson("VAL", 1, "leader"))
+_LABS = {"PHY": ("PHL",), "CHE": ("CHL",), "BIO": ("BIL",), "CSC": COMPUTERS, "INF": COMPUTERS}
 
 PRIMARY = (
     Lesson("ENG", 8, "leader"),
@@ -71,25 +72,33 @@ def _senior(section: str) -> tuple[Lesson, ...]:
     )
 
 
-def _levels() -> tuple[Level, ...]:
+def cbse_levels(
+    wings: tuple[tuple[str, int, int], ...],
+    kinder: tuple[str, int],
+    classes: str,
+    sizes: tuple[int, int, int],
+    groups: str,
+) -> tuple[Level, ...]:
+    """LKG to Class 12. `wings`: programme, first and last class; `kinder`, `classes` and `groups`: names of the
+    sections; `sizes`: learners in a class up to 5, up to 10 and above."""
     small = [
-        Level("KG", code, code, n, ("A", "B", "C"), 30, 3 + n, "KGT", {"": matric.KINDERGARTEN}, week="kindergarten",
-              one_teacher=True)
+        Level("KG", code, code, n, tuple(kinder[0]), kinder[1], 3 + n, "KGT", {"": matric.KINDERGARTEN},
+              week="kindergarten", one_teacher=True)
         for n, code in enumerate(("LKG", "UKG"), 1)
     ]  # fmt: skip
-    classes = [
-        Level(program, str(n), f"Class {n}", n - first + 1, tuple("ABCDE"), 38, n + 5, "PRT" if n <= 5 else "BTT",
-              {"": PRIMARY if n <= 5 else MIDDLE_AND_HIGH}, one_teacher=n <= 5)
-        for program, first, last in (("PRI", 1, 5), ("MID", 6, 8), ("SEC", 9, 10))
+    middle = [
+        Level(program, str(n), f"Class {n}", n - first + 1, tuple(classes), sizes[n > 5], n + 5,
+              "PRT" if n <= 5 else "BTT", {"": PRIMARY if n <= 5 else MIDDLE_AND_HIGH}, one_teacher=n <= 5)
+        for program, first, last in wings
         for n in range(first, last + 1)
     ]  # fmt: skip
-    groups = ("SMA", "SBI", "COM", "HUM")
-    by_group = {section: _senior(section) for section in groups}
-    senior = [Level("SSC", str(n), f"Class {n}", n - 10, groups, 40, n + 5, "PGT", by_group) for n in (11, 12)]
-    return (*small, *classes, *senior)
+    sections = tuple(groups.split())
+    lessons = {section: _senior(section) for section in sections}
+    senior = [Level("SSC", str(n), f"Class {n}", n - 10, sections, sizes[2], n + 5, "PGT", lessons) for n in (11, 12)]
+    return (*small, *middle, *senior)
 
 
-_TOTAL = {
+TOTAL = {
     "LKG": 48_000,
     "UKG": 48_000,
     **{str(n): 54_000 + n * 2_000 for n in range(1, 9)},
@@ -100,7 +109,7 @@ _TOTAL = {
 }
 
 
-def _fees(level: str, total: int) -> dict[str, int]:
+def fees_of(level: str, total: int) -> dict[str, int]:
     lab = 0 if level.endswith("KG") else 1_500 if int(level) < 6 else 3_000 if int(level) < 11 else 7_500
     others = {"TERM": 6_000, "BOOK": 3_000 if level.endswith("KG") else 5_500, **({"LAB": lab} if lab else {})}
     return {"TUI": total - sum(others.values()), **others}
@@ -149,9 +158,11 @@ CBSE = Institution(
     subjects=SUBJECTS,
     weeks=matric.WEEKS,
     rooms=ROOMS,
-    levels=_levels(),
+    levels=cbse_levels(
+        (("PRI", 1, 5), ("MID", 6, 8), ("SEC", 9, 10)), ("ABC", 30), "ABCDE", (38, 38, 40), "SMA SBI COM HUM"
+    ),
     fee_heads=matric.FEE_HEADS,
-    fees={level: _fees(level, total) for level, total in _TOTAL.items()},
+    fees={level: fees_of(level, total) for level, total in TOTAL.items()},
     buses=Buses(
         lines=tuple(BusLine(name, stops, _SCHOOL_PLACE) for name, stops in _WAYS.items()),
         seats=54,
@@ -172,5 +183,6 @@ CBSE = Institution(
     staff_plan=STAFF_PLAN,
     house=HOUSE,
     campus=CAMPUS,
+    colours=("#1F5F3B", "#9FD9B5"),
     without=matric.MATRIC.without,
 )

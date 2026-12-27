@@ -31,7 +31,7 @@ class Sports:
     def team(self, number: int, team: Team) -> None:
         kit = self.kit
         id_ = f"tem-{kit.school.short}-{number:02d}"
-        coach = kit.duty.by_job[kit.plan.sports][number % len(kit.duty.by_job[kit.plan.sports])]
+        coach = kit.duty.staff(kit.plan.sports)[number % len(kit.duty.staff(kit.plan.sports))]
         coach = coach if coach.left_on is None else kit.duty.first(kit.plan.sports, kit.today)
         kit.add(
             "sport_teams",

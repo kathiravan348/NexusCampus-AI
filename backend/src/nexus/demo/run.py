@@ -18,13 +18,15 @@ from nexus.demo.cbse import CBSE
 from nexus.demo.institutions import Institution
 from nexus.demo.load import DemoFailed, create
 from nexus.demo.matric import MATRIC
+from nexus.demo.nursery import NURSERY
 from nexus.demo.people import build
 from nexus.demo.snapshot import fits, restore, save, saved
+from nexus.demo.wings import WINGS
 from nexus.devtools.demo_keys import DemoKeysError
 from nexus.devtools.demo_stack import DemoRefused, use_demo
 from nexus.settings import Settings
 
-INSTITUTIONS = {one.key: one for one in (MATRIC, CBSE)}
+INSTITUTIONS = {one.key: one for one in (MATRIC, CBSE, WINGS, NURSERY)}
 
 
 def _exists(settings: Settings, school: Institution) -> bool:

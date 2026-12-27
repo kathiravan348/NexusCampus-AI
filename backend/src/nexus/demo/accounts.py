@@ -15,6 +15,7 @@ from nexus.demo.people import Adult, Community, Learner
 from nexus.demo.rows import learner_person
 from nexus.demo.structure import Row, Tables, group_id, year_id
 
+LEARNERS_WITH_CLASSES_FROM = 6
 LEARNERS_WITH_ACCOUNT_FROM = 14  # the age reached in Class 9
 
 
@@ -30,10 +31,12 @@ class Account:
 
 def parent_of_two(community: Community) -> tuple[Adult, Learner]:
     """A guardian of exactly two learners who are here, both past kindergarten, and the elder of the two."""
-    for home in community.homes:
-        here = [child for child in home.children if child.status == "enrolled"]
-        if len(here) == len(home.children) == 2 and all(child.places[-1].level.program != "KG" for child in here):
-            return home.guardians[0], max(here, key=lambda child: child.places[-1].level.age)
+    for past_kindergarten in (True, False):
+        for home in community.homes:
+            here = [child for child in home.children if child.status == "enrolled"]
+            small = any(child.places[-1].level.age < LEARNERS_WITH_CLASSES_FROM for child in here)
+            if len(here) == len(home.children) == 2 and not (small and past_kindergarten):
+                return home.guardians[0], max(here, key=lambda child: child.places[-1].level.age)
     raise LookupError("no home with two learners")
 
 
@@ -49,7 +52,7 @@ def choose(school: Institution, years: tuple[AcademicYear, ...], community: Comm
         member = next(s for s in community.staff if s.job.code == job)
         add(label, member.adult.id, member.adult, f"{email}@{school.domain}")
 
-    of_staff("Principal", "HEAD", "principal")
+    of_staff(community.staff[0].job.title, "HEAD", "principal")
     of_staff("Office", "OFFICE", "office")
     of_staff("Accountant", "ACCT", "accounts")
     parent, elder = parent_of_two(community)
@@ -60,8 +63,9 @@ def choose(school: Institution, years: tuple[AcademicYear, ...], community: Comm
     add(label, teacher.adult.id, teacher.adult, f"teacher@{school.domain}")
     add("Parent of two learners", parent.id, parent, f"parent.{school.key}@family.test")
     last = school.levels[-1]
-    learner = next(x for x in community.learners if x.status == "enrolled" and x.places[-1].level is last)
-    add(f"Learner in {last.name}", learner_person(learner), learner, f"learner@student.{school.domain}")
+    if last.age >= LEARNERS_WITH_ACCOUNT_FROM:
+        learner = next(x for x in community.learners if x.status == "enrolled" and x.places[-1].level is last)
+        add(f"Learner in {last.name}", learner_person(learner), learner, f"learner@student.{school.domain}")
     return accounts
 
 

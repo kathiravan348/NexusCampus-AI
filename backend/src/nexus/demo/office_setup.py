@@ -74,7 +74,7 @@ class OfficeSetup:
         news = f"ntp-{short}-7-announcement-published"
         families = [one.home for one, _ in kit.here[kit.years[-1].index] if one.status == "enrolled"]
         for _, day in kit.days[-60::12]:
-            for home in rng.sample(families, 120):
+            for home in rng.sample(families, min(len(families), 120)):
                 adult, channel = home.guardians[0], rng.choice(("email", "in_app"))
                 queued = at(day, 16, rng.randint(0, 20))
                 failed, off = channel == "email" and adult.email is None, rng.random() < 0.02

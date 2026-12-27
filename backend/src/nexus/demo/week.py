@@ -79,7 +79,7 @@ class _Rooms:
     def find(self, one: Taught, weekday: int, period: int, practical: bool) -> str:
         """A special room if the lesson wants one and it is free, else the classroom."""
         for code in one.lesson.rooms if practical else ():
-            if (code, weekday, period) not in self.taken:
+            if code in self.school.rooms and (code, weekday, period) not in self.taken:
                 self.taken.add((code, weekday, period))
                 return code
         return f"{one.level.code}-{one.section}"
