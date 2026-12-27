@@ -30331,6 +30331,26 @@
     "message": "Other",
     "description": "Blocked spending category badge: other."
   },
+  "m56.card.find.label": {
+    "message": "Last 4 digits of the card",
+    "description": "Search field that finds a campus card by the last 4 digits printed on it."
+  },
+  "m56.card.find.help": {
+    "message": "Type all 4 digits to search every card.",
+    "description": "Help text under the search field for a campus card, with a connection."
+  },
+  "m56.card.find.offline": {
+    "message": "Without a connection, only the cards saved on this device are searched.",
+    "description": "Help text under the search field for a campus card, without a connection."
+  },
+  "m56.card.find.none": {
+    "message": "No card ends in these digits.",
+    "description": "Shown when no campus card has the typed last 4 digits."
+  },
+  "m56.card.find.option": {
+    "message": "Card ending {last4} \u00b7 {name}",
+    "description": "A found campus card in a drop-down; {name} is the person who holds it."
+  },
   "m56.card.ending": {
     "message": "Card ending {last4}",
     "description": "Masked campus card label showing only the last 4 digits."

@@ -1,17 +1,26 @@
 """M56 wallet reads."""
 
-from typing import Annotated
+from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Body, Depends, Query
 from sqlalchemy import func, select
 
+from nexus.core.bodies import parse_body
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.core.search import WantedIds
 from nexus.modules.m47.service import not_found, read_page
 from nexus.modules.m56 import service
 from nexus.modules.m56.models import AccessTap, CampusCard, SpendingLimit, TopUp, Wallet, WalletEntry
-from nexus.modules.m56.schemas import AccessTapOut, CampusCardOut, SpendingLimitOut, TopUpOut, WalletEntryOut, WalletOut
+from nexus.modules.m56.schemas import (
+    AccessTapOut,
+    CampusCardOut,
+    CampusCardSearchIn,
+    SpendingLimitOut,
+    TopUpOut,
+    WalletEntryOut,
+    WalletOut,
+)
 
 router = APIRouter(prefix="/api/v1", tags=["m56"])
 Read = Annotated[Authorized, Depends(require(service.READ, "M56"), scope="function")]
@@ -34,6 +43,20 @@ async def campus_cards(
     if status is not None:
         stmt = stmt.where(CampusCard.status == status)
     return await read_page(auth, stmt, CampusCardOut, page)
+
+
+@router.post("/campus-cards/search")
+async def search_cards(auth: Read, body: Annotated[Any, Body()]) -> Page[CampusCardOut]:
+    """Cards by their last 4 digits; a `POST`, so that no digits of a card stand in an address or a log."""
+    wanted = parse_body(CampusCardSearchIn, body)
+    stmt = (
+        service.visible(auth, CampusCard)
+        .where(CampusCard.card_number_last4 == wanted.card_number_last4)
+        .order_by(CampusCard.issued_on.desc(), CampusCard.id)
+    )
+    if wanted.status is not None:
+        stmt = stmt.where(CampusCard.status == wanted.status)
+    return await read_page(auth, stmt, CampusCardOut, wanted.paging)
 
 
 @router.get("/wallets")

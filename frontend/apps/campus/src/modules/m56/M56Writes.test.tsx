@@ -409,6 +409,24 @@ describe("M56 writes (Campus card & wallet)", () => {
       await waitFor(() => expect(recordBtn).toBeEnabled(), T);
       fireEvent.click(recordBtn);
       const tapDialog = await screen.findByRole("dialog", { name: "Record access tap" }, T);
+      // Nobody is chosen beforehand; the digits find the card and choose it when it is the only one.
+      expect(within(tapDialog).getByRole("combobox", { name: /^Card/ })).toHaveValue("");
+      const digits = within(tapDialog).getByLabelText(/Last 4 digits/);
+      fireEvent.change(digits, { target: { value: "0000" } });
+      expect(
+        await within(tapDialog).findByText("No card ends in these digits.", {}, T),
+      ).toBeVisible();
+      fireEvent.change(digits, { target: { value: "1301" } });
+      expect(
+        await within(tapDialog).findByRole(
+          "option",
+          { name: `Card ending 1301 · ${jordanName}`, selected: true },
+          T,
+        ),
+      ).toBeInTheDocument();
+      expect(fetchSpy.mock.calls.map(([req]) => String((req as Request).url ?? req))).not.toEqual(
+        expect.arrayContaining([expect.stringContaining("1301")]),
+      );
       fireEvent.change(within(tapDialog).getByLabelText(/Reader ID/), {
         target: { value: "rdr-nb-gate1" },
       });
@@ -425,6 +443,14 @@ describe("M56 writes (Campus card & wallet)", () => {
       setOnline(online, false);
       fireEvent.click(screen.getByRole("button", { name: "Record tap" }));
       const offDialog = await screen.findByRole("dialog", { name: "Record access tap" }, T);
+      // Without a connection the digits narrow the cards on this device.
+      fireEvent.change(within(offDialog).getByLabelText(/Last 4 digits/), {
+        target: { value: "1301" },
+      });
+      const offCard = within(offDialog).getByRole<HTMLSelectElement>("combobox", { name: /^Card/ });
+      expect(offCard).toHaveValue("");
+      expect(offCard.options).toHaveLength(2);
+      fireEvent.change(offCard, { target: { value: offCard.options[1]!.value } });
       fireEvent.change(within(offDialog).getByLabelText(/Reader ID/), {
         target: { value: "rdr-nb-offline" },
       });

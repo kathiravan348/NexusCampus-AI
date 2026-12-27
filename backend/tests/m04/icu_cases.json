@@ -5836,6 +5836,10 @@
     "valid": true
   },
   {
+    "text": "Card ending {last4} · {name}",
+    "valid": true
+  },
+  {
     "text": "Card gateway",
     "valid": true
   },
@@ -16000,6 +16004,10 @@
     "valid": true
   },
   {
+    "text": "Last 4 digits of the card",
+    "valid": true
+  },
+  {
     "text": "Last 4 digits of the card number",
     "valid": true
   },
@@ -19305,6 +19313,10 @@
   },
   {
     "text": "No carbon reports.",
+    "valid": true
+  },
+  {
+    "text": "No card ends in these digits.",
     "valid": true
   },
   {
@@ -33052,6 +33064,10 @@
     "valid": true
   },
   {
+    "text": "Type all 4 digits to search every card.",
+    "valid": true
+  },
+  {
     "text": "Type here…",
     "valid": true
   },
@@ -35149,6 +35165,10 @@
   },
   {
     "text": "Without a class",
+    "valid": true
+  },
+  {
+    "text": "Without a connection, only the cards saved on this device are searched.",
     "valid": true
   },
   {
@@ -38764,6 +38784,10 @@
     "valid": true
   },
   {
+    "text": "{last4} से समाप्त होने वाला कार्ड · {name}",
+    "valid": true
+  },
+  {
     "text": "{last4} இல் முடியும் அட்டை (பணியாளர்)",
     "valid": true
   },
@@ -38781,6 +38805,10 @@
   },
   {
     "text": "{last4} என முடியும் அட்டை",
+    "valid": true
+  },
+  {
+    "text": "{last4} என முடியும் அட்டை · {name}",
     "valid": true
   },
   {
@@ -45236,6 +45264,10 @@
     "valid": true
   },
   {
+    "text": "इन अंकों पर समाप्त होने वाला कोई कार्ड नहीं है।",
+    "valid": true
+  },
+  {
     "text": "इन तारीखों पर प्रभारी और कर्मचारी सक्रिय",
     "valid": true
   },
@@ -49109,6 +49141,10 @@
   },
   {
     "text": "कार्ड का प्रकार",
+    "valid": true
+  },
+  {
+    "text": "कार्ड के अंतिम 4 अंक",
     "valid": true
   },
   {
@@ -61676,6 +61712,10 @@
     "valid": true
   },
   {
+    "text": "बिना कनेक्शन के केवल इस डिवाइस पर सहेजे गए कार्ड खोजे जाते हैं।",
+    "valid": true
+  },
+  {
     "text": "बिना गेट इतिहास वाला सक्रिय रीडर चुनें। पहला लिंक इसे केवल उपस्थिति के लिए आरक्षित करता है। मशीन कोड दें, बायोमेट्रिक टेम्पलेट नहीं।",
     "valid": true
   },
@@ -70064,6 +70104,10 @@
     "valid": true
   },
   {
+    "text": "सभी कार्डों में खोजने के लिए चारों अंक लिखें।",
+    "valid": true
+  },
+  {
     "text": "सभी कार्यक्रम",
     "valid": true
   },
@@ -74116,6 +74160,10 @@
     "valid": true
   },
   {
+    "text": "அட்டையின் கடைசி 4 இலக்கங்கள்",
+    "valid": true
+  },
+  {
     "text": "அட்டையை மாற்று",
     "valid": true
   },
@@ -76948,6 +76996,10 @@
     "valid": true
   },
   {
+    "text": "இணைப்பு இல்லாதபோது இந்தச் சாதனத்தில் சேமித்த அட்டைகளில் மட்டுமே தேடப்படும்.",
+    "valid": true
+  },
+  {
     "text": "இணைப்பு காலாவதியாகிவிட்டது — மீண்டும் முயற்சிக்கவும்",
     "valid": true
   },
@@ -77717,6 +77769,10 @@
   },
   {
     "text": "இந்த இறக்குமதிப் பணி இல்லை அல்லது வேறொரு நிறுவனத்தைச் சேர்ந்தது.",
+    "valid": true
+  },
+  {
+    "text": "இந்த இலக்கங்களில் முடியும் அட்டை எதுவும் இல்லை.",
     "valid": true
   },
   {
@@ -82817,6 +82873,10 @@
   },
   {
     "text": "எரிவாயு",
+    "valid": true
+  },
+  {
+    "text": "எல்லா அட்டைகளிலும் தேட 4 இலக்கங்களையும் தட்டச்சு செய்க.",
     "valid": true
   },
   {

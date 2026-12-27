@@ -16,7 +16,8 @@ import {
 } from "@nexus/contracts";
 import { keepWhilePaging, type PageAsked } from "../pages";
 import { queryKeys } from "../keys";
-import { useScopedQuery } from "../query";
+import { NO_PERSIST, useScopedQuery } from "../query";
+import { SEARCH } from "./find";
 
 const all = { pageSize: PAGE_SIZE_MAX };
 const CardPage = pageSchema(CampusCardSchema);
@@ -59,6 +60,24 @@ export function useCampusCards(filters: CampusCardFilters & Partial<PageAsked> =
     true,
     undefined,
     keepWhilePaging(filters),
+  );
+}
+
+const DIGITS = /^\d{4}$/;
+
+/** Cards that end in these four digits. They go in a body and are never written to the device. */
+export function useCampusCardsEnding(
+  last4: string,
+  status: CampusCard["status"] | undefined,
+  enabled = true,
+) {
+  const wanted = { cardNumberLast4: last4, ...(status ? { status } : {}) };
+  return useScopedQuery(
+    (s) => queryKeys.m56.campusCards(s, { ending: wanted }),
+    (c, signal) => c.send("POST", "/campus-cards/search", wanted, CardPage, { signal }),
+    enabled && DIGITS.test(last4),
+    NO_PERSIST,
+    { gcTime: SEARCH.gcTime },
   );
 }
 

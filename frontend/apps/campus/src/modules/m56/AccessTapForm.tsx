@@ -11,6 +11,7 @@ import { useRecordAccessTap, useThisDeviceId, useCampusCards } from "@nexus/serv
 import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
 import { camel } from "../m38/SupportPlanList";
+import { CardDigitsInput, NamedCardOption, useCardDigits } from "./CardDigits";
 import { m56ErrorKey, serverFieldPaths, useM56Permission } from "./actionError";
 
 type TapResult = AccessTap["result"];
@@ -32,17 +33,21 @@ function AccessTapFields({
 }) {
   const t = useText();
   const [chosenCard, setCardId] = useState<string | null>(null);
-  const cardId = chosenCard ?? cards[0]?.id ?? "";
+  const search = useCardDigits(cards);
+  // Nobody is chosen beforehand, so that no tap is recorded for a stranger.
+  const cardId = chosenCard ?? search.only?.id ?? "";
   const [readerId, setReaderId] = useState("");
   const [result, setResult] = useState<TapResult>("granted");
   const [deniedReason, setDeniedReason] = useState<AccessDeniedReason>("card_blocked");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [submitError, setSubmitError] = useState<MessageKey | null>(null);
 
-  const cardOptions = cards.map((item) => ({
-    value: item.id,
-    label: t("m56.card.ending", { last4: item.cardNumberLast4 }),
-  }));
+  const cardOptions = search.named
+    ? []
+    : search.cards.map((item) => ({
+        value: item.id,
+        label: t("m56.card.ending", { last4: item.cardNumberLast4 }),
+      }));
 
   const resultOptions = AccessTapSchema.shape.result.options.map((value) => ({
     value,
@@ -111,6 +116,7 @@ function AccessTapFields({
 
   return (
     <form noValidate onSubmit={(event) => void handleSubmit(event)} className="space-y-3">
+      <CardDigitsInput search={search} onChange={() => setCardId(null)} />
       <Select
         label={t("m56.tap.record.card")}
         placeholder={t("m56.tap.record.cardPlaceholder")}
@@ -124,7 +130,9 @@ function AccessTapFields({
           setSubmitError(null);
         }}
         {...(fieldErrors.cardId ? { error: t(fieldErrors.cardId) } : {})}
-      />
+      >
+        {search.named && search.cards.map((item) => <NamedCardOption key={item.id} card={item} />)}
+      </Select>
       <Input
         type="text"
         label={t("m56.tap.record.reader")}
