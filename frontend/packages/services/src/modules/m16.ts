@@ -40,6 +40,7 @@ export function useBellSchedules() {
 export function useTimetableSlots(
   classGroupId: string | null = null,
   staffProfileId: string | null = null,
+  enabled = true,
 ) {
   return useScopedQuery(
     (s) => queryKeys.m16.timetableSlots(s, classGroupId, staffProfileId),
@@ -50,13 +51,15 @@ export function useTimetableSlots(
         { ...all, classGroupId, staffProfileId },
         { signal },
       ),
+    enabled,
   );
 }
 
-export function useTeacherLoad(academicYearId: string | null = null) {
+export function useTeacherLoad(academicYearId: string | null = null, enabled = true) {
   return useScopedQuery(
     (s) => queryKeys.m16.teacherLoad(s, academicYearId),
     (c, signal) => c.get("/teacher-load", TeacherLoadPage, { ...all, academicYearId }, { signal }),
+    enabled,
   );
 }
 

@@ -46,6 +46,7 @@ Developers: start Compose, migrate and seed, run `uv run --project backend nexus
 ## Long lists
 - A table with more than 100 rows turns pages by itself.
 - If a list has more than 2,000 entries, a notice says **This list is very long** and how many you see. Use a filter or a search to find the others.
+- Fields for a class show the classes of this year. If your institution has classes of other years too, choose one under **Academic year** first. This works on Timetable (also for **Teacher load**), Attendance, Gradebook, Report cards, and the syllabus and lesson plans of Curriculum.
 - The list for releasing children in an emergency always holds everybody.
 
 ## Switching user, institution, language, or appearance
@@ -263,7 +264,7 @@ Available from **Timetable** in the menu to administrators, teachers, parents/gu
 
 While online, choose a **Class group** and **New session**. Pick a **Session date** with enrolled learners and leave the daily option or choose a published period for that day. Save once per class, date and period.
 
-1. Open **Attendance**, choose a **Class group**, then select a date under **Attendance sessions**. The newest sessions appear first.
+1. Open **Attendance**, choose a **Class group**, then select a date under **Attendance sessions**. The newest 18 sessions appear first; **Show older sessions** shows more.
 2. In an **Open** session, choose **Present**, **Absent**, **Late**, or **Excused** beside a learner. For **Late**, enter **Minutes late** (1–600). Add a **Note (optional)** if needed, then select **Save**. To record everyone as present, choose **Mark all present**.
 3. To correct a mark, choose the new status and select **Save**. The roll call shows the most recent mark for each learner.
 4. Sync every device and check that everyone has a mark. Choose **Submit roll call** to stop edits, then **Lock session** to finalise. Both steps need a connection. Marks still queued on other devices will be rejected after submission.

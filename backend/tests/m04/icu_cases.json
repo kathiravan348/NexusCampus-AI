@@ -28692,6 +28692,10 @@
     "valid": true
   },
   {
+    "text": "Show older sessions",
+    "valid": true
+  },
+  {
     "text": "Show over time",
     "valid": true
   },
@@ -32357,6 +32361,10 @@
   },
   {
     "text": "This was changed in the meantime. Check it and try again.",
+    "valid": true
+  },
+  {
+    "text": "This year",
     "valid": true
   },
   {
@@ -45956,6 +45964,10 @@
     "valid": true
   },
   {
+    "text": "इस वर्ष",
+    "valid": true
+  },
+  {
     "text": "इस वर्ष के पाठ्यक्रम जिन्हें संग्रहित करना है",
     "valid": true
   },
@@ -58333,6 +58345,10 @@
   },
   {
     "text": "पुराने योग (CSV, वैकल्पिक)",
+    "valid": true
+  },
+  {
+    "text": "पुराने सत्र दिखाएँ",
     "valid": true
   },
   {
@@ -77485,6 +77501,10 @@
   },
   {
     "text": "இந்த ஆண்டில் வகுப்புக் குழுக்கள் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த ஆண்டு",
     "valid": true
   },
   {
@@ -97377,6 +97397,10 @@
   },
   {
     "text": "பழுதுபார்ப்பில் உள்ள சொத்துகள்",
+    "valid": true
+  },
+  {
+    "text": "பழைய அமர்வுகளைக் காட்டு",
     "valid": true
   },
   {

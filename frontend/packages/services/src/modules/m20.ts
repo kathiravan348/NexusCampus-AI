@@ -31,13 +31,14 @@ export function useGradingSchemes() {
   );
 }
 
-export function useAssessments(classGroupId: string | null = null) {
+export function useAssessments(classGroupId: string | null = null, enabled = true) {
   return useScopedQuery(
     (s) => queryKeys.m20.assessments(s, classGroupId),
     (c, signal) =>
       collectPages((page) =>
         c.get("/assessments", AssessmentPage, { ...all, page, classGroupId }, { signal }),
       ),
+    enabled,
   );
 }
 

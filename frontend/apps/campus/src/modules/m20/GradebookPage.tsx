@@ -3,7 +3,6 @@ import { useText } from "@nexus/i18n";
 import {
   ApiRequestError,
   useAssessments,
-  useClassGroups,
   useGradingSchemes,
   useMe,
   useRubrics,
@@ -11,9 +10,10 @@ import {
   useSubjectOfferings,
   useSubjects,
 } from "@nexus/services";
-import { Button, EmptyState, Select } from "@nexus/ui-core";
+import { Button, EmptyState } from "@nexus/ui-core";
 import { useState } from "react";
 import { useSearchParams } from "react-router";
+import { ClassField, useClassChoices } from "../../app/ClassField";
 import { ModuleFigures } from "../../app/ModuleFigures";
 import { LastSynced } from "../../app/LastSynced";
 import { useOnline } from "../../app/RouteGuard";
@@ -30,8 +30,6 @@ export function GradebookPage() {
   const t = useText();
   const [params, setParams] = useSearchParams();
   const me = useMe();
-  const groups = useClassGroups();
-  const offerings = useSubjectOfferings();
   const rubrics = useRubrics();
   const subjects = useSubjects();
   const schemes = useGradingSchemes();
@@ -39,16 +37,22 @@ export function GradebookPage() {
   const [editing, setEditing] = useState<Assessment | "new" | null>(null);
   const [weighing, setWeighing] = useState(false);
   const groupParam = params.get("group");
-  const assessments = useAssessments(groupParam);
+  const assessments = useAssessments(
+    groupParam,
+    groupParam !== null || params.get("assessment") !== null,
+  );
+  // A link may name only the assessment; then its class is looked up in all subjects.
+  const offerings = useSubjectOfferings(null, groupParam);
   const selected = assessments.data?.items.find((row) => row.id === params.get("assessment"));
   const selectedGroupId = selected
     ? offerings.data?.items.find((row) => row.id === selected.subjectOfferingId)?.classGroupId
     : undefined;
   const groupId = groupParam ?? selectedGroupId ?? "";
+  const choices = useClassChoices(groupId);
   const writer = useSaveMarkEntry(selected?.id ?? null);
 
   if (
-    [assessments.error, groups.error, me.error, rubrics.error].some(
+    [assessments.error, choices.error, me.error, rubrics.error].some(
       (error) => error instanceof ApiRequestError && error.status === 403,
     )
   ) {
@@ -57,7 +61,7 @@ export function GradebookPage() {
 
   const failed =
     (assessments.isError && !assessments.data) ||
-    (groups.isError && !groups.data) ||
+    choices.failed ||
     (me.isError && !me.data) ||
     (selected?.rubricId != null && rubrics.isError && !rubrics.data);
 
@@ -76,8 +80,8 @@ export function GradebookPage() {
   const permissions = me.data?.permissions ?? [];
   const canEnter = permissions.includes("m20.marks.enter");
   const isHead = permissions.includes("m15.structure.manage");
-  const institutionId = groups.data?.items.find((row) => row.id === groupId)?.institutionId;
-  const choices = (offerings.data?.items ?? [])
+  const institutionId = choices.rows.find((row) => row.id === groupId)?.institutionId;
+  const taught = (offerings.data?.items ?? [])
     .filter((row) => row.classGroupId === groupId)
     .map((row) => ({
       id: row.id,
@@ -99,19 +103,25 @@ export function GradebookPage() {
       <ModuleFigures moduleId="M20" />
       {failed ? (
         <EmptyState tone="error" title={t("common.error")} />
-      ) : !groups.data || !assessments.data || !me.data || needsRubric ? (
+      ) : choices.loading ||
+        (assessments.isLoading && !assessments.data) ||
+        !me.data ||
+        needsRubric ? (
         <p role="status">{t("common.loading")}</p>
       ) : (
         <>
-          <Select
-            className="min-h-11"
-            label={t("m20.page.classGroup")}
-            placeholder={t("common.selectOption")}
-            value={groupId}
-            options={groups.data.items.map((row) => ({ value: row.id, label: row.name }))}
-            onChange={(event) => setParams(event.target.value ? { group: event.target.value } : {})}
-          />
-          {groupId && canEnter && choices.length > 0 && (
+          <div className="flex flex-wrap items-end gap-3">
+            <ClassField
+              choices={choices}
+              className="min-h-11"
+              containerClassName="w-full sm:flex-1"
+              label={t("m20.page.classGroup")}
+              placeholder={t("common.selectOption")}
+              value={groupId}
+              onChange={(id) => setParams(id ? { group: id } : {})}
+            />
+          </div>
+          {groupId && canEnter && taught.length > 0 && (
             <div className="flex flex-wrap gap-2">
               <Button disabled={!online} onClick={() => setEditing("new")}>
                 {t("m20.setup.add")}
@@ -150,7 +160,7 @@ export function GradebookPage() {
             <GradebookPapers
               key={groupId}
               group={groupId}
-              subjects={choices}
+              subjects={taught}
               assessments={visibleAssessments}
               schemes={ownSchemes}
             />
@@ -159,7 +169,7 @@ export function GradebookPage() {
           {editing !== null && (
             <AssessmentDialog
               assessment={editing === "new" ? null : editing}
-              subjects={choices}
+              subjects={taught}
               rubrics={rubrics.data?.items ?? []}
               online={online}
               onClose={() => setEditing(null)}
@@ -171,7 +181,7 @@ export function GradebookPage() {
           )}
           {weighing && (
             <WeightsDialog
-              subjects={choices}
+              subjects={taught}
               startWith={selected?.subjectOfferingId}
               assessments={visibleAssessments}
               schemes={ownSchemes}

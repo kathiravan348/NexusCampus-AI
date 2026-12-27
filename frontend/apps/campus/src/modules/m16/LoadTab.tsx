@@ -4,6 +4,8 @@ import { ApiRequestError, useMe, usePeopleByIds, useTeacherLoad } from "@nexus/s
 import { Badge, Button, Card, EmptyState, Skeleton } from "@nexus/ui-core";
 import { ShieldX, Users } from "lucide-react";
 import { useMemo } from "react";
+import { useClassChoices, YearField } from "../../app/ClassField";
+import { LastSynced } from "../../app/LastSynced";
 import { useRuntime } from "../../app/TenantRuntime";
 
 const STAFF_PROFILE_PREFIX = /^rp-(.+)-staff$/;
@@ -71,7 +73,8 @@ export function buildStaffOptions(
 export function useStaffOptions(offerings: readonly SubjectOffering[]) {
   const t = useText();
   const me = useMe();
-  const load = useTeacherLoad();
+  const years = new Set(offerings.map((row) => row.academicYearId));
+  const load = useTeacherLoad(years.size === 1 ? [...years][0]! : null);
   const { byId: people } = usePeopleByIds(
     personIdsOf(
       [
@@ -100,7 +103,8 @@ export function LoadTab() {
   const t = useText();
   const { locale } = useRuntime();
   const me = useMe();
-  const load = useTeacherLoad();
+  const choices = useClassChoices();
+  const load = useTeacherLoad(choices.yearId, !choices.loading);
   const { byId: people } = usePeopleByIds(
     personIdsOf(
       (load.data?.items ?? []).map((row) => row.staffProfileId),
@@ -151,46 +155,50 @@ export function LoadTab() {
   const ownProfiles = me.data?.roleProfiles ?? [];
 
   return (
-    <Card title={t("m16.load.title")}>
-      {rows.length === 0 ? (
-        <EmptyState icon={<Users className="h-6 w-6" />} title={t("m16.load.empty")} />
-      ) : (
-        <ul className="space-y-3">
-          {rows.map((row, index) => {
-            const label =
-              resolveStaffName(row.staffProfileId, peopleById, ownProfiles) ??
-              t("m16.load.staff", { number: index + 1 });
-            return (
-              <li
-                key={`${row.staffProfileId}-${row.academicYearId}-${row.periodId ?? "all"}`}
-                className="flex flex-col gap-2 rounded-md border border-border-default bg-bg-raised p-3 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="min-w-0 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <p className="break-words text-body font-medium text-text-primary">{label}</p>
-                    {row.overloaded && <Badge tone="danger">{t("m16.load.overloaded")}</Badge>}
+    <div className="space-y-4">
+      <LastSynced updatedAt={load.dataUpdatedAt} />
+      <YearField choices={choices} />
+      <Card title={t("m16.load.title")}>
+        {rows.length === 0 ? (
+          <EmptyState icon={<Users className="h-6 w-6" />} title={t("m16.load.empty")} />
+        ) : (
+          <ul className="space-y-3">
+            {rows.map((row, index) => {
+              const label =
+                resolveStaffName(row.staffProfileId, peopleById, ownProfiles) ??
+                t("m16.load.staff", { number: index + 1 });
+              return (
+                <li
+                  key={`${row.staffProfileId}-${row.academicYearId}-${row.periodId ?? "all"}`}
+                  className="flex flex-col gap-2 rounded-md border border-border-default bg-bg-raised p-3 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="break-words text-body font-medium text-text-primary">{label}</p>
+                      {row.overloaded && <Badge tone="danger">{t("m16.load.overloaded")}</Badge>}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-number-sm text-text-secondary tabular-nums">
+                      <span>{t("m16.load.periods", { count: row.weeklyPeriods })}</span>
+                      <span>
+                        {t("m16.load.minutes", {
+                          count: formatNumber(row.weeklyMinutes, safeLocale),
+                        })}
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-number-sm text-text-secondary tabular-nums">
-                    <span>{t("m16.load.periods", { count: row.weeklyPeriods })}</span>
-                    <span>
-                      {t("m16.load.minutes", {
-                        count: formatNumber(row.weeklyMinutes, safeLocale),
-                      })}
-                    </span>
+                  <div className="shrink-0 text-body-sm text-text-secondary">
+                    {row.maxWeeklyPeriods !== null
+                      ? t("m16.load.maxPeriods", {
+                          max: formatNumber(row.maxWeeklyPeriods, safeLocale),
+                        })
+                      : t("m16.load.noLimit")}
                   </div>
-                </div>
-                <div className="shrink-0 text-body-sm text-text-secondary">
-                  {row.maxWeeklyPeriods !== null
-                    ? t("m16.load.maxPeriods", {
-                        max: formatNumber(row.maxWeeklyPeriods, safeLocale),
-                      })
-                    : t("m16.load.noLimit")}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </Card>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Card>
+    </div>
   );
 }

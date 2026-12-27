@@ -37,7 +37,8 @@ export function Publication({
   const pending = slots.filter((s) => ids.includes(s.id));
   const groups = useClassGroups().data?.items ?? [];
   const rooms = useRooms().data?.items ?? [];
-  const offers = useSubjectOfferings().data?.items ?? [];
+  const year = groups.find((g) => g.id === group)?.academicYearId ?? null;
+  const offers = useSubjectOfferings(year, null, year !== null).data?.items ?? [];
   const subjects = useSubjects().data?.items ?? [];
   const staff = useStaffOptions(offers);
   const [kind, setKind] = useState<TimetablePrint["kind"]>("class");
