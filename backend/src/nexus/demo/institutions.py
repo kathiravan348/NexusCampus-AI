@@ -101,6 +101,27 @@ class Job:
 
 
 @dataclass(frozen=True)
+class BusLine:
+    """One bus and its way: name, latitude and longitude of each stop, the farthest first, and of the school."""
+
+    name: str
+    stops: tuple[tuple[str, float, float], ...]
+    school: tuple[float, float]
+
+
+@dataclass(frozen=True)
+class Buses:
+    lines: tuple[BusLine, ...]
+    seats: int
+    #: Rupees a year.
+    fee: int
+    #: Share of the homes that take the bus.
+    share: float
+    #: Programs whose hours fit the buses.
+    programs: frozenset[str]
+
+
+@dataclass(frozen=True)
 class Institution:
     key: str
     tenant_id: str
@@ -119,6 +140,11 @@ class Institution:
     #: Special rooms by code; every class also has a classroom of its own.
     rooms: dict[str, Room]
     levels: tuple[Level, ...]
+    #: Code of each kind of fee and its name; `BUS` is the one of the buses.
+    fee_heads: dict[str, str]
+    #: Level → kind of fee → rupees a year.
+    fees: Mapping[str, Mapping[str, int]]
+    buses: Buses
     jobs: tuple[Job, ...]
     #: Modules of the plan that do not fit this institution (`docs/MODULES.md`); all others are switched on.
     without: frozenset[str]

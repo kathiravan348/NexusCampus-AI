@@ -4,7 +4,7 @@ A week has 44 periods: eight from Monday to Friday, four on Saturday. The kinder
 goes home after the fifth period.
 """
 
-from nexus.demo.institutions import Bell, Institution, Job, Lesson, Level, Room, Subject, Week
+from nexus.demo.institutions import Bell, Buses, BusLine, Institution, Job, Lesson, Level, Room, Subject, Week
 
 SUBJECTS = {
     "KTAM": Subject("Tamil letters and stories", "language"),
@@ -154,6 +154,82 @@ def _levels() -> tuple[Level, ...]:
     return (*kindergarten, *classes, *senior)
 
 
+FEE_HEADS = {
+    "TUI": "Tuition fee",
+    "TERM": "Term fee",
+    "BOOK": "Books and materials",
+    "LAB": "Laboratory and computer fee",
+    "BUS": "Bus fee",
+}
+#: All fees of a year together, in rupees; what the other kinds do not take is tuition.
+_TOTAL = {
+    "LKG": 20_000,
+    "UKG": 20_000,
+    **{str(n): 21_000 + n * 1_000 for n in range(1, 6)},
+    **{str(n): 22_000 + n * 1_000 for n in range(6, 9)},
+    "9": 34_000,
+    "10": 36_000,
+    "11": 43_000,
+    "12": 45_000,
+}
+
+
+def _fees(level: str, total: int) -> dict[str, int]:
+    lab = 0 if level.endswith("KG") else 500 if int(level) < 6 else 1_500 if int(level) < 11 else 4_000
+    others = {"TERM": 3_000, "BOOK": 1_500 if level.endswith("KG") else 2_500, **({"LAB": lab} if lab else {})}
+    return {"TUI": total - sum(others.values()), **others}
+
+
+_SCHOOL_PLACE = (9.9400, 78.1100)
+#: Real parts of the town and roughly where they are; the school itself stands nowhere.
+_WAYS = {
+    "Thirunagar": (
+        ("Thirunagar", 9.874, 78.053),
+        ("Thirupparankundram", 9.881, 78.071),
+        ("Pasumalai", 9.895, 78.082),
+        ("Palanganatham", 9.905, 78.101),
+        ("Ellis Nagar", 9.916, 78.106),
+    ),
+    "Avaniyapuram": (
+        ("Avaniyapuram", 9.884, 78.113),
+        ("Villapuram", 9.893, 78.124),
+        ("Jaihindpuram", 9.906, 78.109),
+        ("Teppakulam", 9.911, 78.148),
+        ("Anna Nagar", 9.918, 78.145),
+    ),
+    "Othakadai": (
+        ("Othakadai", 9.966, 78.184),
+        ("Mattuthavani", 9.944, 78.157),
+        ("K K Nagar", 9.935, 78.148),
+        ("Goripalayam", 9.929, 78.128),
+    ),
+    "Samayanallur": (
+        ("Samayanallur", 9.975, 78.038),
+        ("Paravai", 9.959, 78.068),
+        ("Vilangudi", 9.951, 78.093),
+        ("Sellur", 9.934, 78.113),
+    ),
+    "Nagamalai": (
+        ("Nagamalai Pudukottai", 9.941, 78.045),
+        ("Kochadai", 9.930, 78.085),
+        ("Kalavasal", 9.926, 78.094),
+        ("Arapalayam", 9.930, 78.101),
+    ),
+    "Iyer Bungalow": (
+        ("Iyer Bungalow", 9.966, 78.140),
+        ("Bibikulam", 9.941, 78.130),
+        ("Tallakulam", 9.934, 78.131),
+        ("Narimedu", 9.936, 78.121),
+    ),
+}
+BUSES = Buses(
+    lines=tuple(BusLine(name, stops, _SCHOOL_PLACE) for name, stops in _WAYS.items()),
+    seats=54,
+    fee=9_000,
+    share=0.185,
+    programs=frozenset({"PRI", "MID", "HIGH", "HSC"}),
+)
+
 MATRIC = Institution(
     key="matric",
     tenant_id="ten-tn-matric",
@@ -174,6 +250,9 @@ MATRIC = Institution(
     weeks=WEEKS,
     rooms=ROOMS,
     levels=_levels(),
+    fee_heads=FEE_HEADS,
+    fees={level: _fees(level, total) for level, total in _TOTAL.items()},
+    buses=BUSES,
     jobs=(
         Job("HEAD", "Principal", "Leadership", 1, teaching=True, role="owner"),
         Job("VHEAD", "Vice principal", "Leadership", 1, teaching=True, role="admin"),
