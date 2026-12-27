@@ -60,6 +60,16 @@ def test_matric_is_written_replaced_and_removed(test_db: DbUrls) -> None:
             assert 0.03 < (away or 0) / counts["attendance_marks"] < 0.12
             reasons = conn.scalars(text("SELECT reason FROM leave_requests WHERE tenant_id = :t"), T).all()
             assert reasons and all(reason.startswith("v1:") for reason in reasons)
+            for table, column in (
+                ("thread_messages", "body"),
+                ("report_cards", "overall_remark"),
+                ("assignment_submissions", "text"),
+                ("submission_feedback", "comment"),
+                ("revaluation_requests", "reason"),
+                ("meeting_bookings", "note"),
+            ):
+                plain = f"SELECT count(*) FILTER (WHERE {column} NOT LIKE 'v1:%') FROM {table} WHERE tenant_id = :t"  # noqa: S608
+                assert counts[table] and conn.scalar(text(plain), T) == 0
             assert {"M13", "M17", "M18"} <= (modules := set(on.all())) and not modules & MATRIC.without
             conn.execute(text("UPDATE people SET legal_name = 'Changed' WHERE id = 'per-mat-00001'"))
         create(settings, MATRIC, TODAY, url=test_db.owner_url, vault=vault)

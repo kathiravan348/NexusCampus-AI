@@ -6,7 +6,7 @@
 
 **Step:** in build; approved by the Owner on 2026-12-27 (D355).
 **Goal:** ten fictional Tamil Nadu institutions of realistic size run on the Owner's PC, and every main screen is clear and quick with that data.
-**Builder:** Claude, one task at a time (as D340) · **Tasks:** 27 (NEX-887–913)
+**Builder:** Claude, one task at a time (as D340) · **Tasks:** 31 (NEX-887–917)
 
 ## How this stage works
 - The demo has its own database, `nexus_demo` (D356). Development, tests and the five small demo institutions do not change.
@@ -52,7 +52,8 @@
 | NEX-896 | Matric 3: fees, payments and buses | done | Claude | 894 |
 | NEX-915 | Fees and Transport show the newest first, a page at a time | done | Claude | 896 |
 | NEX-916 | Staff names by profile: bus drivers, tutors and other staff show by name instead of "Staff member" — **SP** | draft | — | 915 |
-| NEX-897 | Matric 4: exams, marks, report cards, homework and notices | draft | — | 895 |
+| NEX-897 | Matric 4: exams, marks, report cards, homework and notices | done | Claude | 895 |
+| NEX-917 | Exams, report cards, homework, notices and meetings show what matters first, a page at a time | draft | — | 897 |
 | NEX-910 | Matric 5: staff year: HR, payroll, staff attendance, appraisal, accounts, stock, purchasing, repairs | draft | — | 896 |
 | NEX-911 | Matric 6: campus year: library, canteen, store, gate, health, wellbeing, events, sports, trips, drills — **SP** | draft | — | 895 |
 | NEX-912 | Matric 7: all other modules that fit, two year-ends with results and promotion, leavers and alumni, and a check that no module is empty | draft | — | 897, 910, 911 |

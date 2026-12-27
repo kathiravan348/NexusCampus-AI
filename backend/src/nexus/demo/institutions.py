@@ -3,7 +3,7 @@
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Literal
+from typing import Any, Literal
 
 
 @dataclass(frozen=True)
@@ -122,6 +122,51 @@ class Buses:
 
 
 @dataclass(frozen=True)
+class Exam:
+    """A test or an exam that comes back every year, in the term number `term`, counted from 0."""
+
+    code: str
+    name: str
+    term: int
+    marks: int
+    #: Share of the result of the year, in percent.
+    weight: int
+    start: str
+    end: str
+    #: It begins after so many weeks of the term; 0: it ends the term.
+    week: int = 0
+    #: With hall tickets, seats and a timetable of its own; the others stand in the gradebook only.
+    official: bool = False
+    #: Who passes it moves up.
+    promotes: bool = False
+
+
+@dataclass(frozen=True)
+class News:
+    """A notice for the nth day of every school year."""
+
+    day: int
+    title: str
+    text: str
+    #: Empty: everyone; `guardian` or `teacher`: these; else codes of programs or class levels.
+    to: str = ""
+    acknowledge: bool = False
+
+
+@dataclass(frozen=True)
+class Talk:
+    subject: str
+    #: In turns; `{child}` is the name of the learner.
+    lines: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Task:
+    title: str
+    text: str
+
+
+@dataclass(frozen=True)
 class Institution:
     key: str
     tenant_id: str
@@ -145,6 +190,18 @@ class Institution:
     #: Level → kind of fee → rupees a year.
     fees: Mapping[str, Mapping[str, int]]
     buses: Buses
+    #: Programs whose learners sit exams.
+    examined: frozenset[str]
+    exams: tuple[Exam, ...]
+    #: Grades as M20 stores them, the best first.
+    bands: tuple[Mapping[str, Any], ...]
+    notices: tuple[News, ...]
+    talks: tuple[Talk, ...]
+    #: "Program:subject", or the subject alone → its homework.
+    homework: Mapping[str, tuple[Task, ...]]
+    answers: tuple[str, ...]
+    #: Lowest marks out of ten → what the teacher may write, the best first.
+    comments: tuple[tuple[int, tuple[str, ...]], ...]
     jobs: tuple[Job, ...]
     #: Modules of the plan that do not fit this institution (`docs/MODULES.md`); all others are switched on.
     without: frozenset[str]

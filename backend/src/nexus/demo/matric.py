@@ -5,6 +5,8 @@ goes home after the fifth period.
 """
 
 from nexus.demo.institutions import Bell, Buses, BusLine, Institution, Job, Lesson, Level, Room, Subject, Week
+from nexus.demo.matric_homework import ANSWERS, COMMENTS, HOMEWORK
+from nexus.demo.matric_year import BANDS, EXAMS, NOTICES, TALKS
 
 SUBJECTS = {
     "KTAM": Subject("Tamil letters and stories", "language"),
@@ -253,6 +255,14 @@ MATRIC = Institution(
     fee_heads=FEE_HEADS,
     fees={level: _fees(level, total) for level, total in _TOTAL.items()},
     buses=BUSES,
+    examined=frozenset({"PRI", "MID", "HIGH", "HSC"}),
+    exams=EXAMS,
+    bands=BANDS,
+    notices=NOTICES,
+    talks=TALKS,
+    homework=HOMEWORK,
+    answers=ANSWERS,
+    comments=COMMENTS,
     jobs=(
         Job("HEAD", "Principal", "Leadership", 1, teaching=True, role="owner"),
         Job("VHEAD", "Vice principal", "Leadership", 1, teaching=True, role="admin"),
