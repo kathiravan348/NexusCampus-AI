@@ -17,12 +17,17 @@ class Duty:
             self.by_job.setdefault(member.job.code, []).append(member)
         self.head = community.staff[0]
 
+    def staff(self, job: str) -> list[Staff]:
+        """Those with a job; in a small place without it, whoever does it: the office, or the head."""
+        return self.by_job.get(job) or self.by_job.get("OFFICE") or [self.head]
+
     def first(self, job: str, day: date) -> Staff:
         """The one who does the paper work of a job: whoever is here and stands first in the list."""
-        return next((one for one in self.by_job[job] if one.is_here(day)), self.by_job[job][0])
+        people = self.staff(job)
+        return next((one for one in people if one.is_here(day)), people[0])
 
     def one(self, jobs: tuple[str, ...], day: date, rng: random.Random) -> Staff:
-        return rng.choice([one for job in jobs for one in self.by_job[job] if one.is_here(day)])
+        return rng.choice([one for job in jobs for one in self.staff(job) if one.is_here(day)])
 
     def workday(self, day: date) -> date:
         while day.weekday() == SUNDAY or day in self.holidays:

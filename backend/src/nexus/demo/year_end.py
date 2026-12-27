@@ -90,7 +90,7 @@ class YearEnd:
         for year in kit.years:
             days = [day for one, day in kit.days if one is year]
             here = kit.here[year.index]
-            wanted = [rng.choice(here) for _ in range(A_YEAR * len(days) // 220)]
+            wanted = [rng.choice(here) for _ in range(kit.school.sized(A_YEAR * len(days) / 220))]
             if year is kit.years[-1]:
                 wanted += [(one, one.places[-1]) for one in unique(kit.focus) if one.places[-1].year == year.index]
             for learner, place in wanted:

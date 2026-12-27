@@ -26,7 +26,7 @@ class Library:
             self.returns(day)
             readers = kit.of_age(year, self.plan.borrow_from)
             count = round(self.random.gauss(self.plan.loans_a_day, self.plan.loans_a_day / 5))
-            chosen = [learner_profile(one) for one in self.random.sample(readers, max(0, count))]
+            chosen = [learner_profile(one) for one in self.random.sample(readers, min(len(readers), max(0, count)))]
             chosen += [learner_profile(one) for one in kit.focus if one in readers and self.random.random() < 0.06]
             for profile in dict.fromkeys(chosen):
                 self.lend(day, profile, "learner")
@@ -65,7 +65,7 @@ class Library:
                 updated_at=written,
             )
             price = rng.randint(9, 45) * 10 * RUPEE
-            for _ in range(rng.choice((1, 2, 2, 3, 3, 4, 6))):
+            for _ in range(kit.school.sized(rng.choice((1, 2, 2, 3, 3, 4, 6)))):
                 number = len(self.copies) + 1
                 self.copies.append(
                     {
@@ -152,7 +152,7 @@ class Library:
             if row["status"] == "active":
                 row["status"] = "overdue" if row["due_on"] < self.kit.today else "active"
                 self.copies[number]["status"] = "on_loan"
-        for number in self.random.sample(self.free, 14):
+        for number in self.random.sample(self.free, self.kit.school.sized(14)):
             self.copies[number]["status"] = "withdrawn" if number % 2 else "in_repair"
 
     def holds(self) -> None:

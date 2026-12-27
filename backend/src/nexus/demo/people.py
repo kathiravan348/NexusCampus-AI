@@ -172,7 +172,8 @@ class _Builder:
 
     def _joined_before(self, level: Level, year: AcademicYear) -> date:
         """Learners of the first year shown came at the start of some earlier one."""
-        school_years = self.school.levels.index(level)
+        before = self.school.levels[: self.school.levels.index(level)]
+        school_years = sum(one.track == level.track for one in before)
         return add_years(year.starts_on, -self.random.randint(0, school_years))
 
     def _move_up(self, last: AcademicYear, year: AcademicYear) -> dict[tuple[str, str], int]:
@@ -183,14 +184,14 @@ class _Builder:
                 continue
             place = learner.places[-1]
             place.status = "completed"
-            nth = levels.index(place.level) + 1
-            if nth == len(levels) or self.random.random() < MOVES_AWAY:
-                learner.status = "graduated" if nth == len(levels) else "transferred_out"
+            above = levels[levels.index(place.level) + 1 :]
+            level = next((one for one in above if one.track == place.level.track), None)
+            free = [s for s in level.sections if taken[level.code, s] < level.size] if level else []
+            if not level or not free or self.random.random() < MOVES_AWAY:
+                learner.status = "transferred_out" if level else "graduated"
                 learner.left_on = last.ends_on
                 continue
-            level = levels[nth]
             same = place.section in level.sections
-            free = [s for s in level.sections if taken[level.code, s] < level.size]
             section = place.section if same and place.section in free else self.random.choice(free)
             taken[level.code, section] += 1
             learner.places.append(Place(year.index, level, section))

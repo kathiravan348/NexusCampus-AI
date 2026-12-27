@@ -92,6 +92,13 @@ a device or a camera. **Empty until used:** M10 devices, M11 AI requests, M28 ow
 **Without files:** minutes, policy texts, sent returns, archive, uploaded papers, photos and recordings have no file, so those lists stay empty.
 **Placeholders no expert has checked:** the quality framework, yearly returns, emission factors, questions, risk scores ("demo-1"), support plans.
 
+## The other institutions in short
+Each is told with the same generators: what is not named here is as in the Matric school, in the size of the institution.
+
+| Institution | What is its own |
+|---|---|
+| **Siruvani Kuyil Senior Secondary School** (`cbse`) | LKG, UKG 3 × 30 · Classes 1–10 5 × 38 · Classes 11–12 4 × 40 (maths, biology, commerce, humanities) = 2,400 · Hindi, Informatics, History, Political Science, Geography · two periodic tests (10% each), Term 1 (25%), Term 2 (20%), annual (35%), A1 to E, pass 33% · INR 48,000 to 96,000 a year · 8 buses — **placeholders** |
+
 **Accounts:** principal, office, accountant, class teacher, a parent of two learners, a Class 12 learner.
 
 **Screens to review with the Owner (NEX-898):** home of each account · learner list and profile · roll call on a phone ·

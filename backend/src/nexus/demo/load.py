@@ -169,11 +169,8 @@ def _shared(conn: Connection, sealer: Sealer) -> None:
         write(conn, sealer, table, [row for row in rows if row["id"] not in known])
 
 
-def create(
-    settings: Settings, school: Institution, today: date, *, url: str | None = None, vault: Vault | None = None
-) -> dict[str, int]:
-    """Removes what the institution has and writes it anew. Returns rows by table."""
-    owner_url = url or settings.migrate_database_url.get_secret_value()
+def plan_rows(school: Institution, today: date) -> tuple[list[tuple[str, list[Row]]], attendance.Rolls, House]:
+    """All tables of an institution in the order to write them, without a database."""
     years = academic_years(today)
     community = build(school, years)
     chosen = accounts.choose(school, years, community)
@@ -194,27 +191,40 @@ def create(
     )
     life = SchoolLife(campus.kit, money)
     house = House(school, years, community, money, payroll, today, together(campus.takings(), life.takings()))
-    rows = [
-        *tables(school, years, community, today),
-        *accounts.tables(school, years, community, chosen, today),
-        *timetable.tables(school, years, plan),
-        *attendance.tables(rolls),
-        *office.tables(),
-        *cover.tables(school, years, community, plan, office, today),
-        *money.tables(),
-        *transport.tables(school, years, community, riders, rolls, office, today),
-        *exam_rows.tables(school, community, tests, today),
-        *report_cards.tables(school, years, community, tests, today),
-        *homework.tables(school, years[-1], community, today),
-        *news.tables(school, years, community, tests.held, today),
-        *hiring.tables(school, community, today),
-        *clock.tables(),
-        *payroll.tables(),
-        *appraisal.tables(school, years, community, today),
-        *house.tables(),
-        *campus.tables(),
-        *life.tables(),
-    ]
+    return (
+        [
+            *tables(school, years, community, today),
+            *accounts.tables(school, years, community, chosen, today),
+            *timetable.tables(school, years, plan),
+            *attendance.tables(rolls),
+            *office.tables(),
+            *cover.tables(school, years, community, plan, office, today),
+            *money.tables(),
+            *transport.tables(school, years, community, riders, rolls, office, today),
+            *exam_rows.tables(school, community, tests, today),
+            *report_cards.tables(school, years, community, tests, today),
+            *homework.tables(school, years[-1], community, today),
+            *news.tables(school, years, community, tests.held, today),
+            *hiring.tables(school, community, today),
+            *clock.tables(),
+            *payroll.tables(),
+            *appraisal.tables(school, years, community, today),
+            *house.tables(),
+            *campus.tables(),
+            *life.tables(),
+        ],
+        rolls,
+        house,
+    )
+
+
+def create(
+    settings: Settings, school: Institution, today: date, *, url: str | None = None, vault: Vault | None = None
+) -> dict[str, int]:
+    """Removes what the institution has and writes it anew. Returns rows by table."""
+    owner_url = url or settings.migrate_database_url.get_secret_value()
+    rows, rolls, house = plan_rows(school, today)
+    opened = academic_years(today)[0].starts_on
     engine = create_engine(owner_url)
     counts: dict[str, int] = {}
     try:
@@ -225,7 +235,7 @@ def create(
         try:
             with engine.begin() as conn:
                 _scope(conn, school.tenant_id)
-                _finish_institution(conn, school, years[0].starts_on)
+                _finish_institution(conn, school, opened)
                 _shared(conn, sealer)
                 for table, content in rows:
                     counts[table] = counts.get(table, 0) + write(conn, sealer, table, content)

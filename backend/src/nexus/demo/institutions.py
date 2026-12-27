@@ -3,11 +3,15 @@
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
+from functools import cached_property
+from random import Random
 from typing import Any, Literal
 
 from nexus.demo.campus_plan import CampusPlan
 from nexus.demo.house_plan import HousePlan
 from nexus.demo.staff_plan import StaffPlan
+
+USUAL_SIZE = 1_600
 
 
 @dataclass(frozen=True)
@@ -76,6 +80,8 @@ class Level:
     teachers: str
     #: Section → its lessons; the entry "" serves every section without one of its own.
     lessons: Mapping[str, tuple[Lesson, ...]]
+    #: The course it belongs to, where several run side by side: learners move up inside it only.
+    track: str = ""
     #: Which of the institution's weeks these classes have.
     week: str = "school"
     #: The class teacher gives most lessons, as with small children.
@@ -226,6 +232,20 @@ class Institution:
     def campus_id(self) -> str:
         return f"cmp-{self.short}"
 
-    @property
+    @cached_property
     def learners(self) -> int:
         return sum(len(level.sections) * level.size for level in self.levels)
+
+    @cached_property
+    def finals(self) -> tuple[Level, ...]:
+        """The last class of each course."""
+        return tuple({level.track: level for level in self.levels}.values())
+
+    def sized(self, usual: float) -> int:
+        """A number that is usual in a school with 1,600 learners, for the size of this one; at least 1."""
+        return max(1, round(usual * self.learners / USUAL_SIZE))
+
+    def times(self, usual: float, rng: Random) -> int:
+        """How often something happens today that happens `usual` times a day in a school with 1,600 learners."""
+        mean = usual * self.learners / USUAL_SIZE
+        return int(mean) + (rng.random() < mean % 1)

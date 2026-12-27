@@ -61,10 +61,10 @@ class Shop:
         found: list[tuple[date, Learner, str]] = []
         for year in kit.years:
             here = [(one, place.level.code) for one, place in kit.here[year.index]]
-            for one, level in rng.sample(here, min(len(here), AT_THE_START)):
+            for one, level in rng.sample(here, min(len(here), kit.school.sized(AT_THE_START))):
                 found.append((year.starts_on - timedelta(rng.randint(-10, 14)), one, level))
             weeks = (min(year.ends_on, kit.today) - year.starts_on).days // 7
-            for one, level in rng.sample(here, min(len(here), A_WEEK * weeks)):
+            for one, level in rng.sample(here, min(len(here), kit.school.sized(A_WEEK * weeks))):
                 found.append((year.starts_on + timedelta(rng.randint(0, weeks * 7)), one, level))
             found += [(kit.today - timedelta(n), one, kit.place(one, year).level.code)  # type: ignore[union-attr]
                       for n, one in enumerate(kit.focus, 1) if year is kit.years[-1]]  # fmt: skip

@@ -70,7 +70,7 @@ class Clinic:
 
     def medicines(self) -> None:
         kit, rng = self.kit, self.random
-        for number, one in enumerate(rng.sample(self.active, 14)):
+        for number, one in enumerate(rng.sample(self.active, min(len(self.active), kit.school.sized(14)))):
             what = kit.plan.medicines[number % len(kit.plan.medicines)]
             # A course of a few days that is over, or something the learner takes all year.
             first = kit.today - timedelta(rng.randint(20, 80))
@@ -114,7 +114,7 @@ class Clinic:
         kit, rng = self.kit, self.random
         weights = [one.share for one in kit.plan.complaints]
         for year, day in kit.days:
-            for _ in range(rng.choice((0, 1, 2, 2, 3, 3, 4, 5))):
+            for _ in range(kit.school.times(rng.choice((0, 1, 2, 2, 3, 3, 4, 5)), rng)):
                 one = rng.choice(kit.focus) if rng.random() < 0.02 else rng.choice(kit.here[year.index])[0]
                 if not kit.place(one, year) or one.joined_on > day:
                     continue
@@ -122,7 +122,7 @@ class Clinic:
                 self.visit(
                     one, at(day, rng.randint(9, 14), rng.randint(0, 59)), what.text, what.assessment, what.outcome
                 )
-            if rng.random() < 0.09:
+            for _ in range(kit.school.times(0.09, rng)):
                 self.accident(
                     rng.choice(kit.here[year.index])[0], at(day, rng.choice((10, 12, 15)), rng.randint(0, 40))
                 )

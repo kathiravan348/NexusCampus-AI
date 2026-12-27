@@ -63,7 +63,7 @@
 | NEX-922 | Canteen, gate, events, training and other campus screens show the newest first, a page at a time, with names | draft | — | 911 |
 | NEX-912 | Matric 7: all other modules that fit, two year-ends with results and promotion, leavers and alumni, and a check that no module is empty — **SP** | done | Claude | 897, 911, 919 |
 | NEX-898 | **Owner review of the Matric screens**; findings become UI tasks | draft | — | 891–897, 910–912, 919–921 |
-| NEX-899 | CBSE school | draft | — | 898 |
+| NEX-899 | CBSE school | done | Claude | 912 |
 | NEX-900 | Multi-wing school | draft | — | 899 |
 | NEX-901 | Nursery | draft | — | 898 |
 

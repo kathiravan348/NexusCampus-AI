@@ -90,7 +90,7 @@ ASKED = (
         "The list is made in turns from now on.",
     ),
 )
-REQUESTS = 160
+REQUESTS = 120
 
 
 class Voices:
@@ -180,11 +180,12 @@ class Voices:
                 created_at=begun,
                 updated_at=begun,
             )
-        days = sorted(rng.choices([day for _, day in kit.days], k=REQUESTS))
+        many = 40 + kit.school.sized(REQUESTS)
+        days = sorted(rng.choices([day for _, day in kit.days], k=many))
         families = [one for one, _ in kit.here[kit.years[-1].index]]
         for number, day in enumerate(days, 1):
             wanted, kind, who, subject, body, answer = rng.choice(ASKED)
-            waits = number > REQUESTS - 9
+            waits = number > many - 9
             made = at(day, rng.randint(9, 15), rng.randint(0, 59))
             person = (
                 rng.choice(kit.community.staff).adult.id

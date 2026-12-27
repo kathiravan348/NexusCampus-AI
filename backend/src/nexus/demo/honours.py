@@ -72,7 +72,7 @@ class Honours:
                 if not kit.start <= day < kit.today:
                     continue
                 pool = [one for one, place in kit.here[year.index] if place.level.age >= 8]
-                for one in unique(kit.focus[:1] if code == "READER" else [], rng.sample(pool, 18)):
+                for one in unique(kit.focus[:1] if code == "READER" else [], rng.sample(pool, min(len(pool), 18))):
                     id_ = kit.next_id("icr", "issued_credentials")
                     seal = hashlib.sha256(id_.encode()).hexdigest()
                     kit.add(
