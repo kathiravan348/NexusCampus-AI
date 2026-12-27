@@ -31,6 +31,7 @@ from nexus.demo import (
     transport,
 )
 from nexus.demo.calendar import academic_years
+from nexus.demo.campus import Campus
 from nexus.demo.house import House
 from nexus.demo.institutions import Institution
 from nexus.demo.payroll import RULE_PACK, Payroll
@@ -191,7 +192,11 @@ def create(
     tests = exams.plan(school, years, community, rolls, today, teacher, place)
     money = fees.plan(school, years, community, riders, today, child.home)
     payroll = Payroll(school, years, community, clock, today)
-    house = House(school, years, community, money, payroll, today)
+    learner = next(x for x in community.learners if x.email == chosen[-1].email)
+    campus = Campus(
+        school, years, community, today, (child, *(x for x in child.home.children if x is not child), learner)
+    )
+    house = House(school, years, community, money, payroll, today, campus.takings())
     rows = [
         *tables(school, years, community, today),
         *accounts.tables(school, years, community, chosen, today),
@@ -210,6 +215,7 @@ def create(
         *payroll.tables(),
         *appraisal.tables(school, years, community, today),
         *house.tables(),
+        *campus.tables(),
     ]
     engine = create_engine(owner_url)
     counts: dict[str, int] = {}

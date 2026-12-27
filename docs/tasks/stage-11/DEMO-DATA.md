@@ -8,7 +8,7 @@ checked so that they match no real institution. Numbers are targets; a generated
 | # | Institution, town | Type | Learners | Guardians | Teaching / support | Sections |
 |---|---|---|---|---|---|---|
 | 1 | Nursery, Erode | EY | 110 | 200 | 7 / 5 | 5 |
-| 2 | Matric school, Madurai | K12 | 1,600 | 2,800 | 75 / 30 | 44 |
+| 2 | Matric school, Madurai | K12 | 1,600 | 2,800 | 75 / 35 | 44 |
 | 3 | CBSE school, Coimbatore | K12 | 2,400 | 4,200 | 110 / 45 | 64 |
 | 4 | Multi-wing school, Chennai | K12 | 5,800 | 10,000 | 250 / 90 | 145 |
 | 5 | Polytechnic, Hosur | HE | 850 | 850 | 50 / 25 | 22 |
@@ -17,7 +17,7 @@ checked so that they match no real institution. Numbers are targets; a generated
 | 8 | Nursing & allied health college, Salem | HE | 650 | 650 | 75 / 50 | 18 |
 | 9 | NEET / JEE / TNPSC academy, Chennai | TP | 2,000 | 2,000 | 80 / 50 | 50 |
 | 10 | University, Chennai (one campus, four faculties) | HE | 12,000 | 12,000 | 750 / 400 | 300 |
-| | **Together** | | **32,010** | **39,300** | **1,777 / 835** | **813** |
+| | **Together** | | **32,010** | **39,300** | **1,777 / 840** | **813** |
 
 Nursing is listed under VOC in `REQUIREMENTS.md` §3; here it is a degree college, so HE (planner's choice, checked in NEX-905).
 
@@ -73,7 +73,7 @@ Every institution: learners, guardians, staff, timetable, attendance, leave, fee
 | Exams | Three unit tests (50 marks, 10% each), quarterly and half-yearly (20% each), annual (30%); grades A1 to E, pass mark 35%; none in the kindergarten |
 | Fees | Three terms, INR 20,000 to 45,000 a year by class, bus fee apart — **placeholder amounts** |
 | Buses | 6 buses, about 270 learners |
-| Support staff (30) | Office 6, accounts 3, labs and library 4, transport 12, housekeeping and security 5 |
+| Support staff (35) | Office 6, accounts 3, labs and library 4, transport 12, housekeeping and security 5, nurse 1, counsellor 1, canteen 3 |
 | Staff changes | 12 posts change hands in 24 months: 8 teachers at a year-end, 4 others also at the start of a term; one teacher is on notice, two posts are open |
 | Pay | By job, INR 11,000 to 72,000 a month, 6% more each year — **placeholder amounts**; provident fund, state insurance and professional tax by example rules that no expert has checked |
 | Stores | 5 stores, 35 items, about 2,500 movements; a count at the end of each term; every delivery belongs to an order |
@@ -81,6 +81,7 @@ Every institution: learners, guardians, staff, timetable, attendance, leave, fee
 | Equipment | 200 things from the building to the microscope, with yearly wear and a yearly walk to check them |
 | Repairs and rooms | About 190 repairs, 15 regular services, about 390 rooms booked after lessons |
 | Accounts | 35 accounts, about 1,200 entries from fees, pay, purchases and bills; financial years April to March, two of them closed; an income of about INR 4 crore a year — **an example, not checked by an accountant** |
+| Campus | 370 books in 1,100 copies and 12,700 loans, 65,000 canteen sales by card, 2,200 visitors, 1,500 visits to the sick room, 9 clubs, 6 teams, 13 events and 7 trips a year, 4 drills a year — **placeholder prices, invented texts** |
 | Rough size, 24 months | 875,000 attendance marks, 9,600 school and 1,600 bus invoices, 6,600 bus trips, 117,000 marks, 13,300 report cards, 28,600 pieces of homework, about 400 leavers |
 
 **Accounts:** principal, office, accountant, class teacher, a parent of two learners, a Class 12 learner.

@@ -3,6 +3,7 @@
 CASH, BANK, OWED, LAND, WEAR = "1010", "1020", "1100", "1510", "1590"
 TO_PAY, WITHHELD, LOAN, FUND, RESULT = "2010", "2020", "2500", "3010", "3020"
 SALARIES, SCHOOL_SHARE, INTEREST, WORN, GIVEN_BACK = "5010", "5020", "5180", "5190", "5200"
+ON_CARDS, COUNTER, TRIPS = "2030", "4500", "4510"
 EQUIPMENT = "1500"
 
 #: Code, name, kind and the account above.
@@ -16,10 +17,13 @@ CHART = (
     (WEAR, "Wear of buildings and equipment", "asset", ""),
     (TO_PAY, "Bills to pay", "liability", ""),
     (WITHHELD, "Taken from salaries, to hand over", "liability", ""),
+    (ON_CARDS, "Money of families on campus cards", "liability", ""),
     (LOAN, "Bank loan for the new block", "liability", ""),
     (FUND, "School fund", "equity", ""),
     (RESULT, "Results of earlier years", "equity", ""),
     ("4000", "Fees", "income", ""),
+    (COUNTER, "Canteen and school shop", "income", ""),
+    (TRIPS, "Trips, paid by families", "income", ""),
     ("5000", "Running costs", "expense", ""),
     (SALARIES, "Salaries", "expense", ""),
     (SCHOOL_SHARE, "Provident fund and insurance, share of the school", "expense", ""),
@@ -36,5 +40,8 @@ CHART = (
     (INTEREST, "Interest on the loan", "expense", "5000"),
     (WORN, "Wear of the year", "expense", ""),
     (GIVEN_BACK, "Fees paid back", "expense", ""),
+    ("5220", "Canteen: food and gas", "expense", "5000"),
+    ("5230", "School shop: goods", "expense", "5000"),
+    ("5240", "Trips: tickets and fuel", "expense", "5000"),
     ("5210", "Bank charges", "expense", "5000"),
 )

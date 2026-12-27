@@ -1,10 +1,10 @@
 """The accounts (M19, NEX-919): each entry comes from fees, pay, purchases or bills of the demo, so all figures agree.
-
 The financial year runs from April to March, as in India. The first one starts when the school began with NexusCampus.
 """
 
 import random
 from collections import defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 
@@ -41,8 +41,7 @@ from nexus.demo.vendor_bills import PAISE, VendorBills
 INTEREST_A_YEAR = 0.095
 #: The office brings the cash to the bank when it holds more than this, in rupees, and keeps a small rest.
 FULL, KEPT = 40_000, 5_000
-#: A year is closed two months after its end.
-CLOSED_AFTER = 60
+CLOSED_AFTER = 60  # days after its end
 
 
 @dataclass(frozen=True)
@@ -50,9 +49,9 @@ class Entry:
     day: date
     text: str
     source: str
-    #: Account → paise; above 0 on the debit side, below 0 on the credit side.
+    #: Account → paise; above 0 is debit, below 0 is credit.
     sums: dict[str, int]
-    #: For opening balances: the year they open, and when they were made.
+    #: Of opening balances only.
     opens: str | None = None
     made: datetime | None = None
 
@@ -70,6 +69,7 @@ class Books:
         payroll: Payroll,
         bought: VendorBills,
         things: Things,
+        takings: Mapping[date, Mapping[str, int]],
     ) -> None:
         self.school, self.plan, self.years, self.duty, self.today = school, plan, years, duty, today
         self.fees, self.payroll, self.bought, self.things = fees, payroll, bought, things
@@ -82,6 +82,8 @@ class Books:
         self.fee_money()
         self.pay()
         self.bills()
+        for day, taken in takings.items():
+            self.add(day, "Campus cards, canteen, shop and trips", "manual", {**taken})
         self.others()
         self.balances = self.close_years()
 

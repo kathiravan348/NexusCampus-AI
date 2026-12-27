@@ -29,7 +29,16 @@ JOBS = (
         shift="teach",
         experts={"TAM": 2, "ENG": 2, "MAT": 3, "PHY": 2, "CHE": 2, "BIO": 2, "CSC": 2, "COM": 2},
     ),
-    Job("PET", "Physical education teacher", "Sports", 3, teaching=True, pay=(18_000, 22_000), shift="teach"),
+    Job(
+        "PET",
+        "Physical education teacher",
+        "Sports",
+        3,
+        teaching=True,
+        role="sports",
+        pay=(18_000, 22_000),
+        shift="teach",
+    ),
     Job("OFFICE", "Office assistant", "Office", 6, role="office", pay=(14_000, 20_000)),
     Job("ACCT", "Accountant", "Accounts", 3, role="accounts", pay=(20_000, 28_000)),
     Job("LAB", "Laboratory assistant", "Laboratories", 3, role="lab", pay=(14_000, 17_000), shift="teach"),
@@ -37,6 +46,9 @@ JOBS = (
     Job("DRIVER", "Bus driver", "Transport", 6, role="transport", pay=(17_000, 21_000), shift="bus"),
     Job("ATT", "Bus attendant", "Transport", 6, role="transport", pay=(11_000, 13_000), shift="bus"),
     Job("CARE", "Housekeeping and security", "Campus care", 5, role="gate", pay=(11_000, 13_000), shift="care"),
+    Job("NURSE", "School nurse", "Health", 1, role="nurse", pay=(18_000, 22_000), shift="teach"),
+    Job("COUNSEL", "Counsellor", "Health", 1, role="counsellor", pay=(24_000, 28_000), shift="teach"),
+    Job("CANTEEN", "Canteen assistant", "Canteen", 3, role="canteen", pay=(11_000, 13_000), shift="care"),
 )
 _TEACHERS = ("KGT", "PRT", "BTT", "PGT", "PET")
 
