@@ -27,6 +27,7 @@ dependencies = [
 
 [project.scripts]
 nexus-dev = "nexus.devtools.dev:main"
+nexus-demo-up = "nexus.devtools.demo_stack:main"
 nexus-compose-up = "nexus.devtools.compose:main"
 backend-check = "nexus.devtools.check:main"
 nexus-seed = "nexus.seed.demo:main"

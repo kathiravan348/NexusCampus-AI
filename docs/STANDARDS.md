@@ -145,6 +145,7 @@
 - Five fictional tenants with consistent ids and no real personal data (D16). Demo-only access and data stay in the mocks until a stage's freeze, then join the export and seed (D75, D196).
 - Fixture dates never move; when windows near their end, add new rows (D135, D138). Next due: surveys 14 May and 21 July 2027, risk scores 14 May to 21 July 2027, Harmony session 31 July 2027.
 - The seed only adds missing rows; demo secrets are random and known to nobody (D306).
+- The large local demo lives in its own database `nexus_demo` (D356). Every command that writes to it calls `demo_stack.guard` first; its unseal key and its key volume stay together.
 
 ## 13. Checks
 - Per task: format, lint, types and the tests of the touched modules. On `main`, after 5 to 10 tasks and before a push or release: the full `review:check` and `backend-check`; a red result blocks the next batch (D313). Frontend and backend checks do not run at the same time on one machine (D194).

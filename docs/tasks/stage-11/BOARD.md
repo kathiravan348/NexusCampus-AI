@@ -6,7 +6,7 @@
 
 **Step:** in build; approved by the Owner on 2026-12-27 (D355).
 **Goal:** ten fictional Tamil Nadu institutions of realistic size run on the Owner's PC, and every main screen is clear and quick with that data.
-**Builder:** Claude, one task at a time (as D340) · **Tasks:** 26 (NEX-887–912)
+**Builder:** Claude, one task at a time (as D340) · **Tasks:** 27 (NEX-887–913)
 
 ## How this stage works
 - The demo has its own database, `nexus_demo` (D356). Development, tests and the five small demo institutions do not change.
@@ -29,7 +29,7 @@
 
 | ID | Title | Status | Owner | Depends on |
 |---|---|---|---|---|
-| NEX-887 | Demo stack: database `nexus_demo`, keys that survive a restart, own start command — **SP** | in-progress | Claude | — |
+| NEX-887 | Demo stack: database `nexus_demo`, keys that survive a restart, own start command — **SP** | done | Claude | — |
 | NEX-888 | Generator: people, homes, dates that move with today; create, reset, save and restore — **SP** | planned | — | 887 |
 | NEX-889 | Demo accounts and sign-in: about six per institution — **SP** | draft | — | 888 |
 
@@ -73,6 +73,7 @@
 
 | ID | Title | Status | Owner | Depends on |
 |---|---|---|---|---|
+| NEX-913 | Self-hosted install: the key policy lacks `transit/hmac`, which anonymous surveys (M44) and credentials (M45) call (found in NEX-887) — **SP** | draft, waits for the Owner's OK | — | — |
 | NEX-908 | Speed and clarity of the main screens in all ten, phone and desktop, English and Tamil | draft | — | 899–907 |
 | NEX-909 | Harden and release checks — **SP** | draft | — | 908 |
 

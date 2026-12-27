@@ -52,3 +52,7 @@ docs/manual/.parts/
 
 # Map data of an installation (NEX-875)
 *.pmtiles
+
+# Local demo (NEX-887): unseal key and app token of its key store, and saved copies of its database
+backend/.secrets-demo/
+backend/.demo-dumps/
