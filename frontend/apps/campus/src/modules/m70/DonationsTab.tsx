@@ -3,6 +3,7 @@ import { formatDate, formatMoney, isPseudoLocale, SOURCE_LOCALE, useText } from 
 import { useAlumni, useCampaigns, useDonations, useEndowmentFunds } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -31,10 +32,12 @@ export function DonationsTab() {
   const campaigns = useCampaigns();
   const funds = useEndowmentFunds();
   const alumni = useAlumni();
-  const donations = useDonations({
+  const donationsFilter = {
     ...(campaignId === "" ? {} : { campaignId }),
     ...(method === "" ? {} : { method }),
-  });
+  };
+  const paging = usePageState(JSON.stringify(donationsFilter));
+  const donations = useDonations({ ...donationsFilter, ...pageOf(paging) });
 
   const alumnusNames = useMemo(
     () => new Map((alumni.data?.items ?? []).map((row) => [row.id, row.name])),
@@ -124,6 +127,7 @@ export function DonationsTab() {
             })}
           </ul>
         )}
+        <Pager state={paging} data={donations.data} loading={donations.isPlaceholderData} />
       </section>
     </WriteNotice>
   );

@@ -7,9 +7,10 @@ import {
   useText,
   type MessageKey,
 } from "@nexus/i18n";
-import { useEmployerReviews, useInternships } from "@nexus/services";
+import { useEmployerReviews, useInternships, useInternshipsByIds } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
@@ -36,13 +37,17 @@ export function ReviewsTab() {
   const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const internships = useInternships();
-  const reviews = useEmployerReviews(internshipId === "" ? {} : { internshipId });
+  const reviewsFilter = internshipId === "" ? {} : { internshipId };
+  const paging = usePageState(JSON.stringify(reviewsFilter));
+  const reviews = useEmployerReviews({ ...reviewsFilter, ...pageOf(paging) });
 
-  const internshipLabels = useMemo(
-    () => new Map((internships.data?.items ?? []).map((row) => [row.id, internshipLabel(row)])),
-    [internships.data],
+  const shownInternships = useInternshipsByIds(
+    (reviews.data?.items ?? []).map((row) => row.internshipId),
   );
-
+  const labelOf = (id: string) => {
+    const row = shownInternships.get(id);
+    return row ? internshipLabel(row) : t("m68.common.unknownInternship");
+  };
   const internshipOptions = [
     { value: "", label: t("m68.filter.allInternships") },
     ...(internships.data?.items ?? []).map((row) => ({
@@ -95,13 +100,12 @@ export function ReviewsTab() {
             <EmployerReviewCard
               key={review.id}
               review={review}
-              internshipText={
-                internshipLabels.get(review.internshipId) ?? t("m68.common.unknownInternship")
-              }
+              internshipText={labelOf(review.internshipId)}
             />
           ))}
         </ul>
       )}
+      <Pager state={paging} data={reviews.data} loading={reviews.isPlaceholderData} />
     </section>
   );
 }

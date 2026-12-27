@@ -19,6 +19,7 @@ import {
 import { useCampusEvents, useEventRegistrations } from "@nexus/services";
 import { Badge, EmptyState, Input, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
@@ -68,12 +69,14 @@ export function EventsTab({ canManage }: { readonly canManage: boolean }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [notice, setNotice] = useState<MessageKey | null>(null);
 
-  const events = useCampusEvents({
+  const eventsFilter = {
     ...(kind === "" ? {} : { kind }),
     ...(canManage && status !== "" ? { status } : {}),
     ...(from === "" ? {} : { from }),
     ...(to === "" ? {} : { to }),
-  });
+  };
+  const eventsPaging = usePageState(JSON.stringify(eventsFilter));
+  const events = useCampusEvents({ ...eventsFilter, ...pageOf(eventsPaging) });
 
   const kindOptions = [
     { value: "", label: t("m64.filter.allKinds") },
@@ -163,6 +166,7 @@ export function EventsTab({ canManage }: { readonly canManage: boolean }) {
           })}
         </ul>
       )}
+      <Pager state={eventsPaging} data={events.data} loading={events.isPlaceholderData} />
     </section>
   );
 }
@@ -245,7 +249,9 @@ function EventRegistrationsList({
   readonly onNotice: (key: MessageKey) => void;
 }) {
   const t = useText();
-  const registrations = useEventRegistrations({ eventId });
+  const registrationsFilter = { eventId };
+  const paging = usePageState(JSON.stringify(registrationsFilter));
+  const registrations = useEventRegistrations({ ...registrationsFilter, ...pageOf(paging) });
   const staffName = useStaffName();
 
   return (
@@ -267,6 +273,7 @@ function EventRegistrationsList({
           ))}
         </ul>
       )}
+      <Pager state={paging} data={registrations.data} loading={registrations.isPlaceholderData} />
     </div>
   );
 }

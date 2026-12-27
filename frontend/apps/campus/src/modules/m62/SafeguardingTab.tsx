@@ -6,6 +6,7 @@ import {
   type SafeguardingLevel,
   type SafeguardingStatus,
 } from "@nexus/contracts";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import {
   formatDateTime,
   isPseudoLocale,
@@ -54,7 +55,9 @@ export function SafeguardingTab() {
   const [status, setStatus] = useState<SafeguardingStatus | "">("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const cases = useSafeguardingCases(status === "" ? {} : { status });
+  const casesFilter = status === "" ? {} : { status };
+  const paging = usePageState(JSON.stringify(casesFilter));
+  const cases = useSafeguardingCases({ ...casesFilter, ...pageOf(paging) });
   const items = useMemo(() => cases.data?.items ?? [], [cases.data?.items]);
   const ownStaffId = useOwnStaffProfileId();
   const staffName = useM62StaffName();
@@ -115,6 +118,7 @@ export function SafeguardingTab() {
               />
             ))}
           </ul>
+          <Pager state={paging} data={cases.data} loading={cases.isPlaceholderData} />
           {selectedCase !== null && <ChronologyList item={selectedCase} onNotice={setNotice} />}
         </div>
       )}

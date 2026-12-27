@@ -17,7 +17,7 @@ import {
 import { ApiFailure, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
-import { found, get, list } from "./route";
+import { found, get, list, sorted, newest } from "./route";
 
 const READ = { module: "M53", permission: "m53.hostel.read" } as const;
 const MANAGE = { module: "M53", permission: "m53.hostel.manage" } as const;
@@ -211,7 +211,14 @@ export const m53Handlers = [
         (blockId === null || row.blockId === blockId) &&
         (learnerId === null || row.learnerId === learnerId),
     );
-    return list(ctx, rows, pageSchema(MessSubscriptionSchema));
+    return list(
+      ctx,
+      sorted(
+        rows,
+        newest((row) => row.fromDate),
+      ),
+      pageSchema(MessSubscriptionSchema),
+    );
   }),
   get("/allocation-suggestions", MANAGE, (ctx) => {
     const blockId = filterValue(ctx.url, "blockId", IdSchema);

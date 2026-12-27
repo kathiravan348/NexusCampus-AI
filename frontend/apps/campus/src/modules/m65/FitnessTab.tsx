@@ -10,6 +10,7 @@ import {
 import { useFitnessRecords } from "@nexus/services";
 import { EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
@@ -30,7 +31,9 @@ export function FitnessTab({ canReadLearners }: { readonly canReadLearners: bool
   const online = useOnline();
   const [learnerId, setLearnerId] = useState("");
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const records = useFitnessRecords(learnerId === "" ? {} : { learnerId });
+  const recordsFilter = learnerId === "" ? {} : { learnerId };
+  const paging = usePageState(JSON.stringify(recordsFilter));
+  const records = useFitnessRecords({ ...recordsFilter, ...pageOf(paging) });
   const staffName = useStaffName();
 
   const sorted = useMemo(
@@ -89,6 +92,7 @@ export function FitnessTab({ canReadLearners }: { readonly canReadLearners: bool
           ))}
         </ul>
       )}
+      <Pager state={paging} data={records.data} loading={records.isPlaceholderData} />
     </section>
   );
 }

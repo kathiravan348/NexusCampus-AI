@@ -10,6 +10,7 @@ import {
 import { useShopSales } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -34,7 +35,11 @@ export function SalesTab() {
   const t = useText();
   const [kind, setKind] = useState<ShopSale["kind"] | "">("");
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const sales = useShopSales(kind === "" ? {} : { kind });
+  const salesFilter = kind === "" ? {} : { kind };
+  const paging = usePageState(JSON.stringify(salesFilter));
+  const sales = useShopSales({ ...salesFilter, ...pageOf(paging) });
+  // The till works without a network: the sales that a customer may bring back are kept ready.
+  const returnable = useShopSales({ kind: "sale", page: 1, pageSize: 100 });
 
   const options = [
     { value: "", label: t("m55.filter.allKinds") },
@@ -48,7 +53,7 @@ export function SalesTab() {
     <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-section-title font-semibold">{t("m55.tab.sales")}</h2>
-        <TillSaleForm sales={sales.data?.items ?? []} onNotice={setNotice} />
+        <TillSaleForm sales={returnable.data?.items ?? []} onNotice={setNotice} />
       </div>
       <div aria-live="polite" aria-atomic="true">
         {notice && (
@@ -76,6 +81,7 @@ export function SalesTab() {
           ))}
         </ul>
       )}
+      <Pager state={paging} data={sales.data} loading={sales.isPlaceholderData} />
     </section>
   );
 }

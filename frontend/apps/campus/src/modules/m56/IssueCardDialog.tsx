@@ -5,12 +5,7 @@ import {
   type CardHolderKind,
 } from "@nexus/contracts";
 import { useText, type MessageKey } from "@nexus/i18n";
-import {
-  useCampusCards,
-  useIssueCampusCard,
-  useReplaceCampusCard,
-  useWallets,
-} from "@nexus/services";
+import { useIssueCampusCard, useReplaceCampusCard, useWallets } from "@nexus/services";
 import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useState, type FormEvent } from "react";
 import { useOnline } from "../../app/RouteGuard";
@@ -56,28 +51,21 @@ function IssueCardFormWithHolders({
   readonly onNotice: (key: MessageKey) => void;
   readonly onClose: () => void;
 }) {
-  const wallets = useWallets();
-  const cards = useCampusCards();
-  const active = new Set(
-    (cards.data?.items ?? [])
-      .filter((c) => c.status === "active")
-      .map((c) => `${c.holderKind}:${c.holderRefId}`),
-  );
+  const wallets = useWallets({ withoutCard: "true" });
   const seen = new Set<string>();
   const holders: Holder[] = [];
   for (const w of wallets.data?.items ?? []) {
     const key = `${w.holderKind}:${w.holderRefId}`;
-    if (!active.has(key) && !seen.has(key)) {
+    if (!seen.has(key)) {
       seen.add(key);
       holders.push({ key, holderKind: w.holderKind, holderRefId: w.holderRefId });
     }
   }
-  const ready = Boolean(wallets.data && cards.data);
   return (
     <CardForm
       mode="issue"
       holders={holders}
-      noHolders={ready && holders.length === 0}
+      noHolders={wallets.data !== undefined && holders.length === 0}
       onNotice={onNotice}
       onClose={onClose}
     />

@@ -5,11 +5,14 @@ from typing import Annotated, Any
 from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, Query, Request, Response
-from sqlalchemy import Select, func, or_, select, text
+from sqlalchemy import ColumnElement, Select, case, func, or_, select, text
 
+from nexus.core.errors import ApiError, ApiErrorDetail
+from nexus.core.ordering import ranked
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.core.schemas import Contract
+from nexus.core.search import WantedIds
 from nexus.modules.m01.models import Institution
 from nexus.modules.m02.models import RoleProfile
 from nexus.modules.m30.service import not_found
@@ -107,9 +110,11 @@ async def record(auth: Reader, record_id: str) -> CatalogueRecordOut:
 
 @router.get("/library-copies")
 async def copies(
-    auth: Reader, page: Paging, record_id: Annotated[str | None, Query(alias="recordId")] = None
+    auth: Reader, page: Paging, ids: WantedIds, record_id: Annotated[str | None, Query(alias="recordId")] = None
 ) -> Page[LibraryCopyOut]:
     stmt = select(LibraryCopy).order_by(LibraryCopy.id)
+    if ids is not None:
+        stmt = stmt.where(LibraryCopy.id.in_(ids))
     if record_id is not None:
         if await auth.ctx.db.get(CatalogueRecord, record_id) is None:
             raise not_found()
@@ -117,24 +122,43 @@ async def copies(
     return await _page(auth, stmt, page, LibraryCopyOut)
 
 
+CURRENT = ("active", "overdue")
+Open = Annotated[str | None, Query(alias="open")]
+
+
+def _order(model: type[Loan | Hold | LibraryFine | ReadingRecommendation]) -> tuple[ColumnElement[Any], ...]:
+    """What is still out or still to pay comes first, what is due soonest on top; then the newest."""
+    if model is Loan:
+        current = Loan.status.in_(CURRENT)
+        return ranked(Loan.status, ("overdue",), ("active",)), case((current, Loan.due_on)), Loan.issued_at.desc()
+    if model is LibraryFine:
+        return (ranked(LibraryFine.status, ("open",)),)
+    return ()
+
+
 async def _private[R: (Loan, Hold, LibraryFine, ReadingRecommendation), O: Contract](
-    auth: Authorized, page: PageQuery, borrower: str | None, model: type[R], out: type[O]
+    auth: Authorized, page: PageQuery, borrower: str | None, model: type[R], out: type[O], to_do: str | None = None
 ) -> Page[O]:
+    if to_do not in (None, "true", "false"):
+        detail = ApiErrorDetail(path="open", message="Must be true or false")
+        raise ApiError(422, "invalid_request", "The request is not valid.", [detail])
     view = await scope(auth)
     allowed = view.history | view.children if model in (Loan, LibraryFine) else view.history
     if borrower is not None and borrower not in allowed:
         raise not_found()
-    stmt = select(model).where(model.borrower_profile_id.in_(allowed)).order_by(model.id)
+    stmt = select(model).where(model.borrower_profile_id.in_(allowed)).order_by(*_order(model), model.id)
+    if to_do == "true":
+        stmt = stmt.where(Loan.status.in_(CURRENT) if model is Loan else LibraryFine.status == "open")
     if model is Loan:
-        stmt = stmt.where(or_(Loan.borrower_profile_id.in_(view.history), Loan.status.in_(("active", "overdue"))))
+        stmt = stmt.where(or_(Loan.borrower_profile_id.in_(view.history), Loan.status.in_(CURRENT)))
     if borrower is not None:
         stmt = stmt.where(model.borrower_profile_id == borrower)
     return await _page(auth, stmt, page, out)
 
 
 @router.get("/loans")
-async def loans(auth: Reader, page: Paging, borrower: Borrower = None) -> Page[LoanOut]:
-    return await _private(auth, page, borrower, Loan, LoanOut)
+async def loans(auth: Reader, page: Paging, borrower: Borrower = None, to_do: Open = None) -> Page[LoanOut]:
+    return await _private(auth, page, borrower, Loan, LoanOut, to_do)
 
 
 @router.get("/holds")
@@ -143,8 +167,8 @@ async def holds(auth: Reader, page: Paging, borrower: Borrower = None) -> Page[H
 
 
 @router.get("/library-fines")
-async def fines(auth: Reader, page: Paging, borrower: Borrower = None) -> Page[LibraryFineOut]:
-    return await _private(auth, page, borrower, LibraryFine, LibraryFineOut)
+async def fines(auth: Reader, page: Paging, borrower: Borrower = None, to_do: Open = None) -> Page[LibraryFineOut]:
+    return await _private(auth, page, borrower, LibraryFine, LibraryFineOut, to_do)
 
 
 @router.get("/reading-recommendations")

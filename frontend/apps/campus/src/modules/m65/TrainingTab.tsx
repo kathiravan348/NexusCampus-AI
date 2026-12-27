@@ -14,6 +14,7 @@ import {
 import { useSportTeams, useTrainingAttendance, useTrainingSessions } from "@nexus/services";
 import { Badge, Button, EmptyState, Input, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
@@ -47,11 +48,13 @@ export function TrainingTab({ canManage }: { readonly canManage: boolean }) {
   const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const teams = useSportTeams(canManage ? {} : { active: true });
-  const sessions = useTrainingSessions({
+  const sessionsFilter = {
     ...(teamId === "" ? {} : { teamId }),
     ...(from === "" ? {} : { from }),
     ...(to === "" ? {} : { to }),
-  });
+  };
+  const paging = usePageState(JSON.stringify(sessionsFilter));
+  const sessions = useTrainingSessions({ ...sessionsFilter, ...pageOf(paging) });
   const staffName = useStaffName();
 
   const teamById = useMemo(
@@ -67,13 +70,7 @@ export function TrainingTab({ canManage }: { readonly canManage: boolean }) {
     ];
   }, [teams.data, t]);
 
-  const sortedSessions = useMemo(
-    () =>
-      sessions.data
-        ? [...sessions.data.items].sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt))
-        : null,
-    [sessions.data],
-  );
+  const sortedSessions = sessions.data?.items ?? null;
 
   return (
     <section className="space-y-4">
@@ -154,6 +151,7 @@ export function TrainingTab({ canManage }: { readonly canManage: boolean }) {
           })}
         </ul>
       )}
+      <Pager state={paging} data={sessions.data} loading={sessions.isPlaceholderData} />
     </section>
   );
 }

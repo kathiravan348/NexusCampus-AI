@@ -9,6 +9,7 @@ import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } f
 import { useDailyMenus, useMenuItems, usePreOrders } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -28,7 +29,9 @@ export function PreOrdersTab() {
   const t = useText();
   const [status, setStatus] = useState<PreOrderStatus | "">("");
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const orders = usePreOrders(status === "" ? {} : { status });
+  const ordersFilter = status === "" ? {} : { status };
+  const paging = usePageState(JSON.stringify(ordersFilter));
+  const orders = usePreOrders({ ...ordersFilter, ...pageOf(paging) });
   const menus = useDailyMenus();
   const menuItems = useMenuItems();
 
@@ -112,6 +115,7 @@ export function PreOrdersTab() {
           ))}
         </ul>
       )}
+      <Pager state={paging} data={orders.data} loading={orders.isPlaceholderData} />
     </section>
   );
 }

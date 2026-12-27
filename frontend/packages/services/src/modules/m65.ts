@@ -9,6 +9,7 @@ import {
   pageSchema,
   type FixtureStatus,
 } from "@nexus/contracts";
+import { keepWhilePaging, type PageAsked } from "../pages";
 import { queryKeys } from "../keys";
 import { useScopedQuery } from "../query";
 
@@ -53,10 +54,13 @@ export function useSportTeams(filters: SportTeamFilters = {}) {
   );
 }
 
-export function useSportFixtures(filters: SportFixtureFilters = {}) {
+export function useSportFixtures(filters: SportFixtureFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m65.sportFixtures(s, filters),
     (c, signal) => c.get("/sport-fixtures", FixturePage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
@@ -68,11 +72,14 @@ export function useMatchContributions(filters: MatchContributionFilters = {}) {
   );
 }
 
-export function useTrainingSessions(filters: TrainingSessionFilters = {}) {
+export function useTrainingSessions(filters: TrainingSessionFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m65.trainingSessions(s, filters),
     (c, signal) =>
       c.get("/training-sessions", TrainingSessionPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
@@ -84,9 +91,12 @@ export function useTrainingAttendance(filters: TrainingAttendanceFilters) {
   );
 }
 
-export function useFitnessRecords(filters: FitnessRecordFilters = {}) {
+export function useFitnessRecords(filters: FitnessRecordFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m65.fitnessRecords(s, filters),
     (c, signal) => c.get("/fitness-records", FitnessRecordPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }

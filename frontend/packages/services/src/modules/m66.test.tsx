@@ -37,8 +37,8 @@ describe("M66 hooks", () => {
         expect(hooks.versions.data?.items.map((row) => row.id)).toEqual(["trpv-rv-museum"]);
         expect(hooks.risks.data?.items.map((row) => row.id)).toEqual(["trra-rv-museum"]);
         expect(hooks.consents.data?.items.map((row) => row.id)).toEqual([
-          "trcn-rv-museum-oliver",
           "trcn-rv-museum-leo",
+          "trcn-rv-museum-oliver",
         ]);
         expect(hooks.payments.data?.items.map((row) => row.id)).toEqual([
           "trpy-rv-museum-oliver",

@@ -10,7 +10,7 @@ import {
 import { ApiFailure, ofTenant, type Viewer, tenantDate } from "../context";
 import { mockDb } from "../db";
 import { campusesWithin, learnersWithin } from "./m61Places";
-import { found, get, list, ok, param } from "./route";
+import { found, get, list, ok, param, sorted, newest, namedIn } from "./route";
 
 /**
  * M60 visitors & gate read handlers (NEX-515, D192 rules 1 and 5). The gate log holds learners' movements, so it
@@ -110,7 +110,14 @@ export const m60Handlers = [
         (campusId === null || row.campusId === campusId) &&
         inWindow(row.expectedFrom, span),
     );
-    return list(ctx, rows, pageSchema(VisitorPassSchema));
+    return list(
+      ctx,
+      sorted(
+        rows.filter(namedIn(ctx.url)),
+        newest((row) => row.expectedFrom),
+      ),
+      pageSchema(VisitorPassSchema),
+    );
   }),
   get("/visitor-passes/:id", VISITOR, (ctx) => {
     const row = found(passesOf(ctx.viewer).find((r) => r.id === ctx.params["id"]));
@@ -130,7 +137,7 @@ export const m60Handlers = [
           (subjectKind === null || row.subjectKind === subjectKind) &&
           inWindow(row.at, span),
       )
-      .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+      .sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
     return list(ctx, rows, pageSchema(GateLogEntrySchema));
   }),
   get("/gate-log/:id", GATE, (ctx) => {
@@ -150,7 +157,14 @@ export const m60Handlers = [
         (learnerId === null || row.learnerId === learnerId) &&
         (!active || row.activeTo === null || row.activeTo >= today),
     );
-    return list(ctx, rows, pageSchema(GateRestrictionSchema));
+    return list(
+      ctx,
+      sorted(
+        rows,
+        newest((row) => row.activeFrom),
+      ),
+      pageSchema(GateRestrictionSchema),
+    );
   }),
   get("/gate-restrictions/:id", RESTRICTION, (ctx) => {
     const row = found(restrictionsOf(ctx.viewer).find((r) => r.id === ctx.params["id"]));

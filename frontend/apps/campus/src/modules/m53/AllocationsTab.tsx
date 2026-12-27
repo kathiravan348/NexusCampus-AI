@@ -3,6 +3,7 @@ import { useText, type MessageKey } from "@nexus/i18n";
 import { useBedAllocations, useHostelBlocks, useHostelRooms } from "@nexus/services";
 import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -26,7 +27,9 @@ export function AllocationsTab() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [notice, setNotice] = useState<MessageKey | null>(null);
 
-  const allocations = useBedAllocations(status === "" ? {} : { status });
+  const allocationsFilter = status === "" ? {} : { status };
+  const paging = usePageState(JSON.stringify(allocationsFilter));
+  const allocations = useBedAllocations({ ...allocationsFilter, ...pageOf(paging) });
   const blocks = useHostelBlocks();
   const rooms = useHostelRooms();
 
@@ -114,6 +117,7 @@ export function AllocationsTab() {
           })}
         </ul>
       )}
+      <Pager state={paging} data={allocations.data} loading={allocations.isPlaceholderData} />
     </section>
   );
 }

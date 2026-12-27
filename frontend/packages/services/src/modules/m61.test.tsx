@@ -48,7 +48,7 @@ describe("M61 hooks", () => {
         staffVisits: useClinicVisits({ patientKind: "staff" }),
         visit: useClinicVisit(CLINIC_VISIT.rvOliverStorm),
         allergies: useAllergies({ severity: "anaphylaxis" }),
-        immunisations: useImmunisations(LEARNER.rvOliver),
+        immunisations: useImmunisations({ learnerId: LEARNER.rvOliver }),
         incidents: useHealthIncidents({ emergencyEventId: EMERGENCY_EVENT.rvStorm }),
         incident: useHealthIncident(HEALTH_INCIDENT.rvOliverStorm),
         orders: useMedicationOrders({ active: true }),
@@ -189,7 +189,7 @@ describe("M61 hooks", () => {
     const { result } = renderHook(
       () => ({
         allergies: useAllergies({ learnerId: LEARNER.rvOliver }),
-        immunisations: useImmunisations(LEARNER.rvOliver),
+        immunisations: useImmunisations({ learnerId: LEARNER.rvOliver }),
         incidents: useHealthIncidents({ learnerId: LEARNER.rvOliver }),
         addAllergy: useAddAllergy(),
         updateAllergy: useUpdateAllergy(),

@@ -11,6 +11,7 @@ import {
   type LogbookEntryStatus,
   type LogbookSummaryDecision,
 } from "@nexus/contracts";
+import { keepWhilePaging, type PageAsked } from "../pages";
 import { queryKeys } from "../keys";
 import { useScopedQuery } from "../query";
 
@@ -37,10 +38,13 @@ export interface LogbookSummaryFilters extends InternshipFiltersById {
   readonly decision?: LogbookSummaryDecision;
 }
 
-export function useInternships(filters: InternshipFilters = {}) {
+export function useInternships(filters: InternshipFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m68.internships(s, filters),
     (c, signal) => c.get("/internships", InternshipPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
@@ -57,25 +61,34 @@ export function useInternshipHours(internshipId: string) {
   );
 }
 
-export function useLogbookEntries(filters: LogbookEntryFilters = {}) {
+export function useLogbookEntries(filters: LogbookEntryFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m68.logbookEntries(s, filters),
     (c, signal) => c.get("/logbook-entries", LogbookEntryPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
-export function useEmployerReviews(filters: InternshipFiltersById = {}) {
+export function useEmployerReviews(filters: InternshipFiltersById & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m68.employerReviews(s, filters),
     (c, signal) =>
       c.get("/employer-reviews", EmployerReviewPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
-export function useLogbookSummaries(filters: LogbookSummaryFilters = {}) {
+export function useLogbookSummaries(filters: LogbookSummaryFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m68.logbookSummaries(s, filters),
     (c, signal) =>
       c.get("/logbook-summaries", LogbookSummaryPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }

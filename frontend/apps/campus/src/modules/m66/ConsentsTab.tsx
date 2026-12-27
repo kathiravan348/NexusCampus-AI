@@ -9,6 +9,7 @@ import {
 import { useTripConsents, useTrips } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
@@ -41,7 +42,9 @@ export function ConsentsTab() {
   const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const trips = useTrips();
-  const consents = useTripConsents(tripId === "" ? {} : { tripId });
+  const consentsFilter = tripId === "" ? {} : { tripId };
+  const paging = usePageState(JSON.stringify(consentsFilter));
+  const consents = useTripConsents({ ...consentsFilter, ...pageOf(paging) });
 
   const tripById = useMemo(
     () => new Map((trips.data?.items ?? []).map((trip) => [trip.id, trip])),
@@ -56,7 +59,7 @@ export function ConsentsTab() {
   ];
 
   const sorted = consents.data
-    ? [...consents.data.items].sort((a, b) => Date.parse(a.at) - Date.parse(b.at))
+    ? [...consents.data.items].sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
     : null;
 
   return (
@@ -108,6 +111,7 @@ export function ConsentsTab() {
           })}
         </ul>
       )}
+      <Pager state={paging} data={consents.data} loading={consents.isPlaceholderData} />
     </section>
   );
 }

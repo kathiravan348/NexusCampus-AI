@@ -10,6 +10,7 @@ import {
 import { useTripPayments, useTripRefunds, useTrips } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
@@ -41,7 +42,9 @@ export function PaymentsTab() {
   const onNotice = (key: MessageKey) => setNotice(t(key));
 
   const trips = useTrips();
-  const payments = useTripPayments(tripId === "" ? {} : { tripId });
+  const paymentsFilter = tripId === "" ? {} : { tripId };
+  const paging = usePageState(JSON.stringify(paymentsFilter));
+  const payments = useTripPayments({ ...paymentsFilter, ...pageOf(paging) });
   const refunds = useTripRefunds(tripId === "" ? {} : { tripId });
   const refundedPaymentIds = useMemo(
     () => new Set((refunds.data?.items ?? []).map((row) => row.tripPaymentId)),
@@ -113,6 +116,7 @@ export function PaymentsTab() {
           ))}
         </ul>
       )}
+      <Pager state={paging} data={payments.data} loading={payments.isPlaceholderData} />
     </section>
   );
 }

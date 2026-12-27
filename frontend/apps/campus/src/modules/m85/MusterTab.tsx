@@ -5,6 +5,7 @@ import {
   type MusterPersonKind,
   type MusterStatus,
 } from "@nexus/contracts";
+import { Pager, usePageState } from "../../app/Pager";
 import {
   formatDateTime,
   isPseudoLocale,
@@ -16,7 +17,7 @@ import {
   useEmergencyEvents,
   useMusterEntries,
   useRecordMusterEntry,
-  useVisitorPasses,
+  useVisitorPassesByIds,
 } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
@@ -25,8 +26,6 @@ import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
 import { card, defaultEventId } from "./EventsTab";
 import { MusterMarkForm, type MusterRecordMutation } from "./MusterMarkForm";
-
-const EMPTY_NAMES = new Map<string, string>();
 
 const STATUS_TONE: Readonly<
   Record<MusterStatus, "success" | "danger" | "warning" | "neutral" | "info">
@@ -96,68 +95,31 @@ export function MusterTab({ canReadVisitors }: { readonly canReadVisitors: boole
               onChange={(event) => setPersonKind(event.target.value as MusterPersonKind | "")}
             />
           </div>
-          {canReadVisitors ? (
-            <MusterWithVisitors
-              eventId={effectiveEventId}
-              personKind={personKind}
-              canMark={canMark}
-              record={record}
-              onNotice={setNotice}
-            />
-          ) : (
-            <MusterRollList
-              eventId={effectiveEventId}
-              personKind={personKind}
-              visitorNames={EMPTY_NAMES}
-              canMark={canMark}
-              record={record}
-              onNotice={setNotice}
-            />
-          )}
+          <MusterRollList
+            eventId={effectiveEventId}
+            personKind={personKind}
+            visitorRead={canReadVisitors}
+            canMark={canMark}
+            record={record}
+            onNotice={setNotice}
+          />
         </>
       )}
     </section>
   );
 }
 
-function MusterWithVisitors({
-  eventId,
-  personKind,
-  canMark,
-  record,
-  onNotice,
-}: {
-  readonly eventId: string;
-  readonly personKind: MusterPersonKind | "";
-  readonly canMark: boolean;
-  readonly record: MusterRecordMutation;
-  readonly onNotice: (key: MessageKey) => void;
-}) {
-  const passes = useVisitorPasses();
-  const visitorNames = new Map(passes.data?.items.map((pass) => [pass.id, pass.visitorName]));
-  return (
-    <MusterRollList
-      eventId={eventId}
-      personKind={personKind}
-      visitorNames={visitorNames}
-      canMark={canMark}
-      record={record}
-      onNotice={onNotice}
-    />
-  );
-}
-
 function MusterRollList({
   eventId,
   personKind,
-  visitorNames,
+  visitorRead,
   canMark,
   record,
   onNotice,
 }: {
   readonly eventId: string;
   readonly personKind: MusterPersonKind | "";
-  readonly visitorNames: ReadonlyMap<string, string>;
+  readonly visitorRead: boolean;
   readonly canMark: boolean;
   readonly record: MusterRecordMutation;
   readonly onNotice: (key: MessageKey) => void;
@@ -168,6 +130,13 @@ function MusterRollList({
     ...(personKind === "" ? {} : { personKind }),
     latest: true,
   });
+  const paging = usePageState(`${eventId} ${personKind}`);
+  const from = (paging.page - 1) * paging.pageSize;
+  const shown = (entries.data?.items ?? []).slice(from, from + paging.pageSize);
+  const visitors = useVisitorPassesByIds(
+    shown.map((row) => (row.personKind === "visitor" ? row.personRefId : null)),
+    visitorRead,
+  );
 
   if (!entries.data) return <TimeQueryState query={entries} />;
   if (entries.data.items.length === 0) return <EmptyState title={t("common.empty")} />;
@@ -190,12 +159,14 @@ function MusterRollList({
         ))}
       </div>
       <ul aria-label={t("m85.tab.muster")} className="space-y-2">
-        {entries.data.items.map((entry) => (
+        {shown.map((entry) => (
           <MusterRow
             key={entry.id}
             entry={entry}
             visitorName={
-              entry.personKind === "visitor" ? visitorNames.get(entry.personRefId) : undefined
+              entry.personKind === "visitor"
+                ? visitors.get(entry.personRefId)?.visitorName
+                : undefined
             }
             canMark={canMark}
             record={record}
@@ -203,6 +174,7 @@ function MusterRollList({
           />
         ))}
       </ul>
+      <Pager state={paging} data={{ total: entries.data.items.length }} loading={false} />
     </div>
   );
 }

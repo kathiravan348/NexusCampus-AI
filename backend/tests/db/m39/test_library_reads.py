@@ -121,7 +121,13 @@ def test_manager_reads_wire_shapes_filters_and_paging(
         data = rows(client.get(API + path))
         assert data and all(set(row) == keys and row["tenantId"] == "ten-ls" for row in data), path
         if "id" in keys:
-            assert [row["id"] for row in data] == sorted(row["id"] for row in data), path
+            ids = [row["id"] for row in data]
+            if path == "/loans":  # what is out comes first, overdue on top
+                states = [row["status"] for row in data]
+                place = {"overdue": 0, "active": 1}
+                assert states == sorted(states, key=lambda state: place.get(state, 2)), states
+            else:
+                assert ids == sorted(ids), path
         assert client.get(API + path, params={"page": "0"}).status_code == 400, path
 
     page = client.get(API + "/catalogue-records", params={"page": "2", "pageSize": "1"}).json()
@@ -134,6 +140,13 @@ def test_manager_reads_wire_shapes_filters_and_paging(
     assert [row["id"] for row in rows(client.get(API + "/library-copies", params={"recordId": DESK}))] == [
         "m39-copy-desk"
     ]
+    named = rows(client.get(API + "/library-copies", params={"ids": "m39-copy-desk,missing"}))
+    assert [row["id"] for row in named] == ["m39-copy-desk"]
+    out = rows(client.get(API + "/loans", params={"open": "true"}))
+    assert out and {row["status"] for row in out} <= {"active", "overdue"}
+    assert {row["status"] for row in rows(client.get(API + "/library-fines", params={"open": "true"}))} <= {"open"}
+    for path in ("/loans", "/library-fines"):
+        assert client.get(API + path, params={"open": "yes"}).status_code == 422, path
     for record in (FOREIGN_RECORD, "missing"):
         assert client.get(f"{API}/catalogue-records/{record}").status_code == 404
         assert client.get(API + "/library-copies", params={"recordId": record}).status_code == 404
@@ -158,7 +171,7 @@ def test_staff_reads_only_their_own_history(client: TestClient, kc: FakeKeycloak
 def test_guardian_has_current_minor_loans_and_fines_only(client: TestClient, kc: FakeKeycloak, m39: Engine) -> None:
     as_user(client, kc, SUNITA)
     query = {"borrowerProfileId": CHILD}
-    assert [row["status"] for row in rows(client.get(API + "/loans", params=query))] == ["active", "overdue"]
+    assert [row["status"] for row in rows(client.get(API + "/loans", params=query))] == ["overdue", "active"]
     assert [row["id"] for row in rows(client.get(API + "/library-fines", params=query))] == [
         "m39-fine-child",
         "m39-fine-overdue",

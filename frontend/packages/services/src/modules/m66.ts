@@ -12,6 +12,7 @@ import {
   type TripAiDecision,
   type TripStatus,
 } from "@nexus/contracts";
+import { keepWhilePaging, type PageAsked } from "../pages";
 import { queryKeys } from "../keys";
 import { useScopedQuery } from "../query";
 
@@ -67,17 +68,23 @@ export function useRiskAssessments(filters: RequiredTripFilters) {
   );
 }
 
-export function useTripConsents(filters: TripConsentFilters = {}) {
+export function useTripConsents(filters: TripConsentFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m66.tripConsents(s, filters),
     (c, signal) => c.get("/trip-consents", TripConsentPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
-export function useTripPayments(filters: TripFiltersById = {}) {
+export function useTripPayments(filters: TripFiltersById & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m66.tripPayments(s, filters),
     (c, signal) => c.get("/trip-payments", TripPaymentPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 

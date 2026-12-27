@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 from fastapi import APIRouter, Depends, Query, Request
 from sqlalchemy import Select, func, or_, select
 
+from nexus.core.ordering import next_first
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m01.models import Institution
@@ -48,7 +49,7 @@ async def timed[Row: (SportFixture, TrainingSession)](
 ) -> Select[Row]:
     team_id = filter_value(team_id, "teamId")
     start, end = day_filter(from_date, "from"), day_filter(to_date, "to")
-    stmt = select(model).order_by(model.starts_at, model.id)
+    stmt = select(model).order_by(*next_first(model.starts_at), model.id)
     if team_id is not None:
         stmt = stmt.where(model.team_id == team_id)
     if start is not None or end is not None:

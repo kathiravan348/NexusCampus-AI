@@ -149,7 +149,6 @@ describe("M54 read handlers", () => {
     const tenantRows = <T extends { tenantId: string }>(rows: readonly T[]) =>
       rows.filter((row) => row.tenantId === tenantId);
 
-    mockDb.dailyMenus.reverse();
     const items = await parse(await read("/menu-items"), MenuItemPage);
     const menus = await parse(await read("/daily-menus"), DailyMenuPage);
     const plans = await parse(await read("/meal-plans"), MealPlanPage);
@@ -158,8 +157,12 @@ describe("M54 read handlers", () => {
     const forecasts = await parse(await read("/demand-forecasts"), ForecastPage);
 
     expect(items.items).toEqual(tenantRows(mockDb.menuItems));
-    expect(plans.items).toEqual(tenantRows(mockDb.mealPlans));
-    expect(menus.items).toEqual(tenantRows(mockDb.dailyMenus).reverse());
+    expect(plans.items).toEqual(
+      tenantRows(mockDb.mealPlans).sort((a, b) => b.startsOn.localeCompare(a.startsOn)),
+    );
+    expect(menus.items).toEqual(
+      tenantRows(mockDb.dailyMenus).sort((a, b) => b.date.localeCompare(a.date)),
+    );
     expect(orders.items).toEqual(tenantRows(mockDb.preOrders));
     expect(forecasts.items).toEqual(tenantRows(mockDb.demandForecasts));
     expect(ids(sales).sort()).toEqual(
@@ -235,7 +238,7 @@ describe("M54 read handlers", () => {
         M.rvJacketPotato,
       ]);
       const menus = await parse(await read("/daily-menus"), DailyMenuPage);
-      expect(ids(menus)).toEqual([D.rvLunch, D.rvSnack]);
+      expect(ids(menus)).toEqual([D.rvSnack, D.rvLunch]);
       await expectError(await read("/pos-sales"), 403, "forbidden");
       await expectError(await read("/demand-forecasts"), 403, "forbidden");
     },

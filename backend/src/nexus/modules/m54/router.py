@@ -54,7 +54,7 @@ async def daily_menus(
 ) -> Page[DailyMenuOut]:
     service_filter = filter_value(service_filter, "service", ("breakfast", "lunch", "snack", "dinner"))
     from_date = filter_value(from_date, "from")
-    stmt = select(DailyMenu).order_by(DailyMenu.date, DailyMenu.id)
+    stmt = select(DailyMenu).order_by(DailyMenu.date.desc(), DailyMenu.id)
     if service_filter is not None:
         stmt = stmt.where(DailyMenu.service == service_filter)
     if from_date is not None:
@@ -76,7 +76,7 @@ async def daily_menu(auth: Read, row_id: str) -> DailyMenuOut:
 @router.get("/meal-plans")
 async def meal_plans(auth: Read, page: Paging, status: str | None = None) -> Page[MealPlanOut]:
     status = filter_value(status, "status", ("active", "paused", "ended"))
-    stmt = select(MealPlan).order_by(MealPlan.id)
+    stmt = select(MealPlan).order_by(MealPlan.starts_on.desc(), MealPlan.id)
     if not auth.grants.has(service.MANAGE):
         stmt = stmt.where(MealPlan.learner_id.in_(service.own_learners(auth)))
     if status is not None:

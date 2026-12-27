@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy import select
 
 from nexus.core.fieldcrypto import FieldCipher
+from nexus.core.ordering import ranked
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m47.service import read_page
@@ -37,7 +38,11 @@ async def catalogue(auth: Read, page: Paging) -> Page[ServiceCatalogueItemOut]:
 
 @router.get("/service-requests")
 async def requests(auth: Read, page: Paging, cipher: Cipher) -> Page[ServiceRequestOut]:
-    statement = service.visible_requests(auth).order_by(ServiceRequest.id)
+    statement = service.visible_requests(auth).order_by(
+        ranked(ServiceRequest.status, ("open", "in_progress", "waiting")),
+        ServiceRequest.created_at.desc(),
+        ServiceRequest.id,
+    )
     return await sealed_page(auth, statement, page, cipher, service.request_out)
 
 

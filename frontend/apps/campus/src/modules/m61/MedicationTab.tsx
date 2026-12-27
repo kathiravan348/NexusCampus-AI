@@ -3,6 +3,7 @@ import type {
   MedicationAdministration,
   MedicationOrder,
 } from "@nexus/contracts";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import {
   formatDateTime,
   isPseudoLocale,
@@ -38,7 +39,9 @@ export function MedicationTab() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [notice, setNotice] = useState<MessageKey | null>(null);
   const recordDose = useRecordDose();
-  const orders = useMedicationOrders(activeOnly ? { active: true } : {});
+  const ordersFilter = activeOnly ? { active: true } : {};
+  const paging = usePageState(JSON.stringify(ordersFilter));
+  const orders = useMedicationOrders({ ...ordersFilter, ...pageOf(paging) });
   const items = orders.data?.items ?? [];
   // No default selection: the dose log is a second audited read, so it loads only on a choice.
   const selectedOrder =
@@ -79,6 +82,7 @@ export function MedicationTab() {
               />
             ))}
           </ul>
+          <Pager state={paging} data={orders.data} loading={orders.isPlaceholderData} />
           {selectedOrder !== null && (
             <DoseList order={selectedOrder} recordDose={recordDose} onNotice={setNotice} />
           )}

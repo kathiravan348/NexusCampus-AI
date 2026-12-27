@@ -38,7 +38,7 @@ WeekFilter = Annotated[str | None, Query(alias="weekStart")]
 @router.get("/cover-requests")
 async def requests(auth: Read, page: Paging, date: str | None = None) -> Page[CoverRequestOut]:
     requested_date = service.date_filter(date)
-    statement = select(CoverRequest).order_by(CoverRequest.id)
+    statement = select(CoverRequest).order_by(CoverRequest.date.desc(), CoverRequest.id)
     if requested_date is not None:
         statement = statement.where(CoverRequest.date == requested_date)
     return await read_page(auth, statement, CoverRequestOut, page)
@@ -51,11 +51,17 @@ async def request(auth: Read, request_id: str) -> CoverRequestOut:
 
 
 @router.get("/cover-assignments")
-async def assignments(auth: Read, page: Paging, request_id: RequestFilter = None) -> Page[CoverAssignmentOut]:
+async def assignments(
+    auth: Read, page: Paging, request_id: RequestFilter = None, date: str | None = None
+) -> Page[CoverAssignmentOut]:
+    day = service.date_filter(date)
     statement = select(CoverAssignment).order_by(CoverAssignment.id)
     if request_id := (request_id or "").strip():
         await service.request_row(auth, request_id)
         statement = statement.where(CoverAssignment.cover_request_id == request_id)
+    if day is not None:
+        of_day = select(CoverRequest.id).where(CoverRequest.date == day)
+        statement = statement.where(CoverAssignment.cover_request_id.in_(of_day))
     return await read_page(auth, statement, CoverAssignmentOut, page)
 
 

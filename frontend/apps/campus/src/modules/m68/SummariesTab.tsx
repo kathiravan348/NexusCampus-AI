@@ -11,9 +11,10 @@ import {
   useText,
   type MessageKey,
 } from "@nexus/i18n";
-import { useInternships, useLogbookSummaries } from "@nexus/services";
+import { useInternships, useLogbookSummaries, useInternshipsByIds } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
@@ -47,17 +48,21 @@ export function SummariesTab() {
   const [notice, setNotice] = useState<MessageKey | null>(null);
 
   const internships = useInternships();
-  const summaries = useLogbookSummaries({
+  const summariesFilter = {
     ...(internshipId === "" ? {} : { internshipId }),
     ...(decision === "" ? {} : { decision }),
-  });
+  };
+  const paging = usePageState(JSON.stringify(summariesFilter));
+  const summaries = useLogbookSummaries({ ...summariesFilter, ...pageOf(paging) });
   const staffName = useStaffName();
 
-  const internshipLabels = useMemo(
-    () => new Map((internships.data?.items ?? []).map((row) => [row.id, internshipLabel(row)])),
-    [internships.data],
+  const shownInternships = useInternshipsByIds(
+    (summaries.data?.items ?? []).map((row) => row.internshipId),
   );
-
+  const labelOf = (id: string) => {
+    const row = shownInternships.get(id);
+    return row ? internshipLabel(row) : t("m68.common.unknownInternship");
+  };
   const internshipOptions = [
     { value: "", label: t("m68.filter.allInternships") },
     ...(internships.data?.items ?? []).map((row) => ({
@@ -119,9 +124,7 @@ export function SummariesTab() {
             <LogbookSummaryCard
               key={summary.id}
               summary={summary}
-              internshipText={
-                internshipLabels.get(summary.internshipId) ?? t("m68.common.unknownInternship")
-              }
+              internshipText={labelOf(summary.internshipId)}
               deciderName={
                 summary.decidedByStaffProfileId !== null
                   ? staffName(summary.decidedByStaffProfileId)
@@ -132,6 +135,7 @@ export function SummariesTab() {
           ))}
         </ul>
       )}
+      <Pager state={paging} data={summaries.data} loading={summaries.isPlaceholderData} />
     </section>
   );
 }

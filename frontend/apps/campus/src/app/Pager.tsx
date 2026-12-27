@@ -34,6 +34,10 @@ export function usePageState(of = ""): PageState {
 /** What a list is asked for: the page without the ways to change it. */
 export const pageOf = ({ page, pageSize }: PageState) => ({ page, pageSize });
 
+/** The rows of the shown page, for a list that is loaded whole. */
+export const onPage = <T,>(rows: readonly T[], { page, pageSize }: PageState): readonly T[] =>
+  rows.slice((page - 1) * pageSize, page * pageSize);
+
 /** The page buttons below a list of cards; nothing while everything fits on one page. */
 export function Pager({
   state,

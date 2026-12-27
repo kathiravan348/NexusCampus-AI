@@ -9,6 +9,7 @@ import {
 import { useAwardBehaviourPoint, useBehaviourPoints } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -28,7 +29,9 @@ export function PointsTab({ ownOnly = false }: { readonly ownOnly?: boolean } = 
   const t = useText();
   const [kind, setKind] = useState<BehaviourKind | "">("");
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const points = useBehaviourPoints(kind === "" ? {} : { kind });
+  const pointsFilter = kind === "" ? {} : { kind };
+  const paging = usePageState(JSON.stringify(pointsFilter));
+  const points = useBehaviourPoints({ ...pointsFilter, ...pageOf(paging) });
   const awardPoint = useAwardBehaviourPoint();
 
   const options = [
@@ -74,6 +77,7 @@ export function PointsTab({ ownOnly = false }: { readonly ownOnly?: boolean } = 
           ))}
         </ul>
       )}
+      <Pager state={paging} data={points.data} loading={points.isPlaceholderData} />
     </section>
   );
 }

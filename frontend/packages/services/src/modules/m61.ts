@@ -20,6 +20,7 @@ import {
   type MedicationOrderInput,
   type PatientKind,
 } from "@nexus/contracts";
+import { keepWhilePaging, type PageAsked } from "../pages";
 import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
 import type { Parser } from "../client";
 import { queryKeys, type KeyScope } from "../keys";
@@ -66,10 +67,13 @@ export interface MedicationOrderFilters {
   readonly active?: boolean;
 }
 
-export function useClinicVisits(filters: ClinicVisitFilters = {}) {
+export function useClinicVisits(filters: ClinicVisitFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m61.clinicVisits(s, filters),
     (c, signal) => c.get("/clinic-visits", VisitPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
@@ -82,25 +86,35 @@ export function useClinicVisit(visitId: string | null) {
   );
 }
 
-export function useAllergies(filters: AllergyFilters = {}) {
+export function useAllergies(filters: AllergyFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m61.allergies(s, filters),
     (c, signal) => c.get("/allergies", AllergyPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
-export function useImmunisations(learnerId: string | null = null) {
-  const query = learnerId === null ? all : { ...all, learnerId };
+export function useImmunisations(
+  filters: { readonly learnerId?: string } & Partial<PageAsked> = {},
+) {
   return useScopedQuery(
-    (s) => queryKeys.m61.immunisations(s, learnerId),
-    (c, signal) => c.get("/immunisations", ImmunisationPage, query, { signal }),
+    (s) => queryKeys.m61.immunisations(s, filters),
+    (c, signal) => c.get("/immunisations", ImmunisationPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
-export function useHealthIncidents(filters: HealthIncidentFilters = {}) {
+export function useHealthIncidents(filters: HealthIncidentFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m61.incidents(s, filters),
     (c, signal) => c.get("/health-incidents", IncidentPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
@@ -113,10 +127,13 @@ export function useHealthIncident(incidentId: string | null) {
   );
 }
 
-export function useMedicationOrders(filters: MedicationOrderFilters = {}) {
+export function useMedicationOrders(filters: MedicationOrderFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m61.medicationOrders(s, filters),
     (c, signal) => c.get("/medication-orders", OrderPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 

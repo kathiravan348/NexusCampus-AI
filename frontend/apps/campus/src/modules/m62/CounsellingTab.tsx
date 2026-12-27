@@ -9,6 +9,7 @@ import {
 import { useCounsellingSessions } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -26,7 +27,8 @@ const MODE_TONE: Readonly<Record<CounsellingMode, "info" | "neutral">> = {
 export function CounsellingTab() {
   const t = useText();
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const sessions = useCounsellingSessions();
+  const paging = usePageState();
+  const sessions = useCounsellingSessions(pageOf(paging));
 
   return (
     <section className="space-y-3">
@@ -50,6 +52,7 @@ export function CounsellingTab() {
           ))}
         </ul>
       )}
+      <Pager state={paging} data={sessions.data} loading={sessions.isPlaceholderData} />
     </section>
   );
 }

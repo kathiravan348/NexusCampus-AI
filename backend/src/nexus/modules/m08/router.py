@@ -17,6 +17,7 @@ from nexus.modules.m15.service import read_page
 router = APIRouter(prefix="/api/v1", tags=["m08 configuration"])
 Reader = Annotated[Authorized, Depends(require("m08.config.read", "M08"), scope="function")]
 Manager = Annotated[Authorized, Depends(require("m08.config.manage", "M08"), scope="function")]
+FormReader = Annotated[Authorized, Depends(require(None, "M08", any_of=("m08.config.read",)), scope="function")]
 Paging = Annotated[PageQuery, Depends(page_query)]
 
 
@@ -31,8 +32,14 @@ async def custom_fields(auth: Reader, page: Paging, entity: str | None = None) -
 
 
 @router.get("/forms")
-async def forms(auth: Reader, page: Paging) -> Page[FormOut]:
-    return await read_page(auth.ctx.db, select(FormDefinition).order_by(FormDefinition.id), FormOut, page)
+async def forms(auth: FormReader, page: Paging) -> Page[FormOut]:
+    """Every form for who reads the settings; whoever takes admissions sees the admission forms only."""
+    query = select(FormDefinition).order_by(FormDefinition.id)
+    if not auth.grants.has("m08.config.read"):
+        if not auth.grants.has("m12.admissions.manage"):
+            raise ApiError(403, "forbidden", "Your role does not allow this.")
+        query = query.where(FormDefinition.entity.in_(("enquiry", "application")))
+    return await read_page(auth.ctx.db, query, FormOut, page)
 
 
 @router.get("/workflows")

@@ -77,7 +77,11 @@ describe("M60 read handlers", () => {
   it("serves every endpoint to the admin of each tenant with contract-valid rows", async () => {
     for (const [tenantId, userId] of ADMINS) {
       const passes = await parse(await get("/visitor-passes", userId, tenantId), PassPage);
-      expect(passes.items).toEqual(mockDb.visitorPasses.filter((r) => r.tenantId === tenantId));
+      expect(passes.items).toEqual(
+        mockDb.visitorPasses
+          .filter((r) => r.tenantId === tenantId)
+          .sort((a, b) => b.expectedFrom.localeCompare(a.expectedFrom)),
+      );
       expect(passes.items.length, tenantId).toBeGreaterThan(0);
       const onePass = await parse(
         await get(`/visitor-passes/${passes.items[0]!.id}`, userId, tenantId),
@@ -90,7 +94,7 @@ describe("M60 read handlers", () => {
         mockDb.gateLogEntries.filter((r) => r.tenantId === tenantId).length,
       );
       const times = gate.items.map((r) => Date.parse(r.at));
-      expect(times).toEqual([...times].sort((a, b) => a - b));
+      expect(times).toEqual([...times].sort((a, b) => b - a));
       const oneEntry = await parse(
         await get(`/gate-log/${gate.items[0]!.id}`, userId, tenantId),
         GateLogEntrySchema,
@@ -139,7 +143,7 @@ describe("M60 read handlers", () => {
     const learners = await parse(await get("/gate-log?subjectKind=learner"), GatePage);
     expect(learners.items.map((r) => r.id)).toEqual([GATE_LOG.rvLearnerOut]);
     const allGate = await parse(await get("/gate-log"), GatePage);
-    const firstAt = allGate.items[0]!.at;
+    const firstAt = allGate.items.at(-1)!.at;
     const upTo = await parse(await get(`/gate-log?to=${encodeURIComponent(firstAt)}`), GatePage);
     expect(upTo.items.every((r) => r.at <= firstAt)).toBe(true);
     expect(upTo.items.length).toBeLessThan(allGate.items.length);

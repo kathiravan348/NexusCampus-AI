@@ -14,7 +14,7 @@ import {
 import { ApiFailure, ofTenant, tenantDate, type Viewer } from "../context";
 import { mockDb } from "../db";
 import { ownLearnerIds } from "./m37";
-import { found, get, list } from "./route";
+import { found, get, list, sorted, newest, namedIn } from "./route";
 import { json } from "./write";
 
 const READ = { module: "M68", permission: "m68.internship.read" } as const;
@@ -92,7 +92,14 @@ export const m68Handlers = [
           (manage || mentored.has(row.id) || own.has(row.id)),
       )
       .sort((a, b) => b.startsOn.localeCompare(a.startsOn));
-    return list(ctx, rows, pageSchema(InternshipSchema));
+    return list(
+      ctx,
+      sorted(
+        rows.filter(namedIn(ctx.url)),
+        newest((row) => row.startsOn),
+      ),
+      pageSchema(InternshipSchema),
+    );
   }),
   get("/internships/:id/hours", READ, (ctx) => {
     const row = scopedInternship(ctx.viewer, ctx.params["id"] ?? "");
@@ -117,16 +124,21 @@ export const m68Handlers = [
     const manage = canManage(viewer);
     const mentored = mentoredIds(viewer);
     const own = ownIds(viewer);
-    const rows = ofTenant(mockDb.logbookEntries, viewer.tenantId)
-      .filter(
-        (row) =>
-          (internshipId === null || row.internshipId === internshipId) &&
-          (status === null || row.status === status) &&
-          (own.has(row.internshipId) ||
-            (row.status !== "draft" && (manage || mentored.has(row.internshipId)))),
-      )
-      .sort((a, b) => a.weekStarting.localeCompare(b.weekStarting));
-    return list(ctx, rows, pageSchema(LogbookEntrySchema));
+    const rows = ofTenant(mockDb.logbookEntries, viewer.tenantId).filter(
+      (row) =>
+        (internshipId === null || row.internshipId === internshipId) &&
+        (status === null || row.status === status) &&
+        (own.has(row.internshipId) ||
+          (row.status !== "draft" && (manage || mentored.has(row.internshipId)))),
+    );
+    return list(
+      ctx,
+      sorted(
+        rows,
+        newest((row) => row.weekStarting),
+      ),
+      pageSchema(LogbookEntrySchema),
+    );
   }),
   get("/employer-reviews", READ, (ctx) => {
     const { viewer } = ctx;

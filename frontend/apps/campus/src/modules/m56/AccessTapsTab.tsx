@@ -6,9 +6,10 @@ import {
   useText,
   type MessageKey,
 } from "@nexus/i18n";
-import { useAccessTaps, useCampusCards } from "@nexus/services";
+import { useAccessTaps, useCampusCardsByIds } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
 import { TimeQueryState } from "../m49/StaffPicker";
@@ -27,16 +28,10 @@ export function AccessTapsTab() {
   const t = useText();
   const [result, setResult] = useState<TapResult | "">("");
   const [notice, setNotice] = useState<MessageKey | null>(null);
-  const taps = useAccessTaps(result === "" ? {} : { result });
-  const cards = useCampusCards();
-
-  const last4ByCardId = useMemo(() => {
-    const map = new Map<string, string>();
-    for (const item of cards.data?.items ?? []) {
-      map.set(item.id, item.cardNumberLast4);
-    }
-    return map;
-  }, [cards.data]);
+  const tapsFilter = result === "" ? {} : { result };
+  const paging = usePageState(JSON.stringify(tapsFilter));
+  const taps = useAccessTaps({ ...tapsFilter, ...pageOf(paging) });
+  const shownCards = useCampusCardsByIds((taps.data?.items ?? []).map((tap) => tap.cardId));
 
   const options = [
     { value: "", label: t("m56.filter.allResults") },
@@ -50,7 +45,7 @@ export function AccessTapsTab() {
     <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-section-title font-semibold">{t("m56.tab.accessTaps")}</h2>
-        <AccessTapForm cards={cards.data?.items ?? []} onNotice={setNotice} />
+        <AccessTapForm onNotice={setNotice} />
       </div>
       <div aria-live="polite" aria-atomic="true">
         {notice && (
@@ -74,10 +69,15 @@ export function AccessTapsTab() {
       ) : (
         <ul aria-label={t("m56.tab.accessTaps")} className="grid gap-2 sm:grid-cols-2">
           {taps.data.items.map((tap) => (
-            <AccessTapRow key={tap.id} tap={tap} last4={last4ByCardId.get(tap.cardId) ?? null} />
+            <AccessTapRow
+              key={tap.id}
+              tap={tap}
+              last4={shownCards.get(tap.cardId)?.cardNumberLast4 ?? null}
+            />
           ))}
         </ul>
       )}
+      <Pager state={paging} data={taps.data} loading={taps.isPlaceholderData} />
     </section>
   );
 }

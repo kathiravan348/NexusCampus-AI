@@ -1,6 +1,6 @@
 """Database-backed tests for M08 wire contracts, authorization, audit and isolation."""
 
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from datetime import datetime
 
 import pytest
@@ -282,3 +282,31 @@ def test_models_policies_and_privileges(test_db: DbUrls) -> None:
                 )
                 assert granted == (privilege == "SELECT" or (privilege == "INSERT" and model is CustomFieldDefinition))
     engine.dispose()
+
+
+def test_who_takes_admissions_reads_the_admission_forms_only(
+    client: TestClient, kc: FakeKeycloak, config_db: Engine
+) -> None:
+    form = {"tenant_id": "ten-ls", "name": "Apply", "field_keys": [FIELD["key"]], "public": False, "published": True}
+    table = Base.metadata.tables["form_definitions"]
+    revoke = "DELETE FROM role_permissions WHERE tenant_id = 'ten-ls' AND permission_code = :c RETURNING role_id"
+    grant = "INSERT INTO role_permissions (role_id, permission_code, tenant_id) VALUES (:r, :c, 'ten-ls')"
+    read, manage = {"c": "m08.config.read"}, {"c": "m12.admissions.manage"}
+    with config_db.begin() as conn:
+        conn.execute(table.insert(), {**form, "id": "m08-ls-two", "entity": "application"})
+        readers = conn.execute(text(revoke), read).scalars().all()
+    managers: Sequence[str] = ()
+    try:
+        sign_in(client, kc)
+        rows = client.get(API + "forms").json()["items"]
+        assert [row["id"] for row in rows] == ["m08-ls-two"]  # the learner form stays with the settings
+        assert client.get(FIELDS).status_code == 403
+        with config_db.begin() as conn:
+            managers = conn.execute(text(revoke), manage).scalars().all()
+        assert client.get(API + "forms").status_code == 403
+    finally:
+        with config_db.begin() as conn:
+            for role in readers:
+                conn.execute(text(grant), {"r": role, **read})
+            for role in managers:
+                conn.execute(text(grant), {"r": role, **manage})

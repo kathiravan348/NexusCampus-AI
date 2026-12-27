@@ -11,7 +11,7 @@ import { ownLearnerIds } from "./m37";
 import { input, tenantRow } from "./m53-writes";
 import { familyTripIds, managedTripIds, scopedTrip } from "./m66";
 import { MANAGE, writeM66, type Context, type RunResult } from "./m66-writes";
-import { get, list } from "./route";
+import { get, list, newest, sorted } from "./route";
 import { appendWalletEntry, prepareWalletEntry } from "./wallet-ledger";
 import { newId } from "./write";
 
@@ -104,6 +104,13 @@ export const m66RefundHandlers = [
         (tripId === null || row.tripId === tripId) &&
         (managed.has(row.tripId) || (family.has(row.tripId) && own.has(row.learnerId))),
     );
-    return list(ctx, rows, pageSchema(TripRefundSchema));
+    return list(
+      ctx,
+      sorted(
+        rows,
+        newest((row) => row.at),
+      ),
+      pageSchema(TripRefundSchema),
+    );
   }),
 ];

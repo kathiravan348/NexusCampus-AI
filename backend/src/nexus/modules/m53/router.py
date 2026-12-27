@@ -171,7 +171,7 @@ async def mess(
     permit(auth, service.READ, service.REQUEST, service.APPROVE)
     block_id = filter_value(block_id, "blockId")
     learner_id = filter_value(learner_id, "learnerId")
-    stmt = select(MessSubscription).order_by(MessSubscription.id)
+    stmt = select(MessSubscription).order_by(MessSubscription.from_date.desc(), MessSubscription.id)
     if not auth.grants.has(service.MANAGE):
         blocks = await service.warden_blocks(auth)
         stmt = stmt.where(

@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 from fastapi import APIRouter, Depends, Query, Request
 from sqlalchemy import func, or_, select
 
+from nexus.core.ordering import next_first
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m01.models import Institution
@@ -68,7 +69,7 @@ async def events(
     kind = filter_value(kind, "kind", ("academic", "cultural", "sports", "community", "open_day", "other"))
     status = filter_value(status, "status", ("draft", "published", "cancelled", "completed"))
     start, end = day_filter(from_date, "from"), day_filter(to_date, "to")
-    stmt = select(CampusEvent).order_by(CampusEvent.starts_at, CampusEvent.id)
+    stmt = select(CampusEvent).order_by(*next_first(CampusEvent.starts_at), CampusEvent.id)
     if not auth.grants.has(service.MANAGE):
         stmt = stmt.where(CampusEvent.status != "draft")
     if kind is not None:

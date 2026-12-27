@@ -8,6 +8,7 @@ from sqlalchemy import func, select
 from nexus.core.fieldcrypto import FieldCipher
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
+from nexus.core.search import WantedIds
 from nexus.modules.m47.service import forbidden, not_found
 from nexus.modules.m60 import pickup, places, service, write_router, writes
 from nexus.modules.m60.models import GateLogEntry, GateRestriction, VisitorPass
@@ -45,6 +46,7 @@ async def list_visitor_passes(
     auth: VisitorRead,
     page: Paging,
     cipher: Cipher,
+    ids: WantedIds,
     status: str | None = None,
     campus_id: Annotated[str | None, Query(alias="campusId")] = None,
     from_at: Annotated[str | None, Query(alias="from")] = None,
@@ -56,7 +58,9 @@ async def list_visitor_passes(
     start, end = service.parse_window(from_at, to_at)
 
     statement = select(VisitorPass).where(places.reaches(auth, VisitorPass, service.VISITOR_READ))
-    statement = statement.order_by(VisitorPass.id)
+    statement = statement.order_by(VisitorPass.expected_from.desc(), VisitorPass.id)
+    if ids is not None:
+        statement = statement.where(VisitorPass.id.in_(ids))
     if parsed_status is not None:
         statement = statement.where(VisitorPass.status == parsed_status)
     if matched_campus is not None:
@@ -95,7 +99,7 @@ async def list_gate_log(
     start, end = service.parse_window(from_at, to_at)
 
     statement = select(GateLogEntry).where(places.reaches(auth, GateLogEntry, service.GATE_RECORD))
-    statement = statement.order_by(GateLogEntry.at, GateLogEntry.id)
+    statement = statement.order_by(GateLogEntry.at.desc(), GateLogEntry.id)
     if matched_campus is not None:
         statement = statement.where(GateLogEntry.campus_id == matched_campus)
     if matched_gate is not None:
@@ -138,7 +142,7 @@ async def list_gate_restrictions(
     active_only = service.parse_active(active)
 
     statement = select(GateRestriction).where(places.reaches(auth, GateRestriction, *RESTRICTION_RIGHTS))
-    statement = statement.order_by(GateRestriction.id)
+    statement = statement.order_by(GateRestriction.active_from.desc(), GateRestriction.id)
     if matched_learner is not None:
         statement = statement.where(GateRestriction.learner_id == matched_learner)
     if active_only:

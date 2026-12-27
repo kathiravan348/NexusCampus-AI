@@ -79,7 +79,7 @@ describe("M68 read handlers", () => {
     expect(await read(get("/logbook-entries"), EntryPage)).toEqual(
       ofTenant(mockDb.logbookEntries, nb)
         .filter((row) => row.status !== "draft")
-        .sort((a, b) => a.weekStarting.localeCompare(b.weekStarting)),
+        .sort((a, b) => b.weekStarting.localeCompare(a.weekStarting)),
     );
     expect(await read(get("/employer-reviews"), ReviewPage)).toEqual(
       ofTenant(mockDb.employerReviews, nb).sort(
@@ -112,7 +112,9 @@ describe("M68 read handlers", () => {
     }
     expect(await read(get("/internships", user), InternshipPage)).toEqual([internship]);
     expect(await read(get("/logbook-entries", user), EntryPage)).toEqual(
-      mockDb.logbookEntries.filter((row) => row.internshipId === sofia && row.status !== "draft"),
+      mockDb.logbookEntries
+        .filter((row) => row.internshipId === sofia && row.status !== "draft")
+        .sort((a, b) => b.weekStarting.localeCompare(a.weekStarting)),
     );
     expect(await read(get("/employer-reviews", user), ReviewPage)).toEqual(
       mockDb.employerReviews.filter((row) => row.internshipId === sofia),
@@ -146,7 +148,9 @@ describe("M68 read handlers", () => {
       mockDb.internships.filter((row) => row.id === sofia),
     );
     expect(await read(get("/logbook-entries", user), EntryPage)).toEqual(
-      mockDb.logbookEntries.filter((row) => row.internshipId === sofia),
+      mockDb.logbookEntries
+        .filter((row) => row.internshipId === sofia)
+        .sort((a, b) => b.weekStarting.localeCompare(a.weekStarting)),
     );
     expect(await read(get("/employer-reviews", user), ReviewPage)).toEqual(
       mockDb.employerReviews.filter((row) => row.internshipId === sofia),

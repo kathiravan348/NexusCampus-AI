@@ -17,6 +17,7 @@ import { LEARNER, TENANT, USER, roleId } from "../fixtures";
 import { CAMPUS_EVENT, CLUB, EVENT_REGISTRATION, HOUSE } from "../fixtures/ids-stage6-activities";
 import { server } from "../node";
 import type { Parser } from "./route";
+import { nextFirst } from "./route";
 
 const rv = TENANT.riverside;
 const EventPage = pageSchema(CampusEventSchema);
@@ -70,7 +71,7 @@ describe("M64 read handlers", () => {
     mockDb.housePoints.reverse();
     mockDb.eventRegistrations.reverse();
     expect(await load("/campus-events", EventPage)).toEqual(
-      rows(mockDb.campusEvents).sort((a, b) => a.startsAt.localeCompare(b.startsAt)),
+      rows(mockDb.campusEvents).sort(nextFirst((row) => row.startsAt)),
     );
     expect(await load("/clubs", ClubPage)).toEqual(
       rows(mockDb.clubs).sort((a, b) => a.name.localeCompare(b.name)),

@@ -14,6 +14,7 @@ import {
   type OutPassStatus,
   type RollCallKind,
 } from "@nexus/contracts";
+import { keepWhilePaging, type PageAsked } from "../pages";
 import { queryKeys } from "../keys";
 import { useScopedQuery } from "../query";
 
@@ -78,10 +79,13 @@ export function useHostelRooms(filters: HostelRoomFilters = {}) {
   );
 }
 
-export function useBedAllocations(filters: BedAllocationFilters = {}) {
+export function useBedAllocations(filters: BedAllocationFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m53.bedAllocations(s, filters),
     (c, signal) => c.get("/bed-allocations", BedAllocationPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
@@ -103,18 +107,24 @@ export function useRollCallMarks(rollCallId: string | null) {
   );
 }
 
-export function useOutPasses(filters: OutPassFilters = {}) {
+export function useOutPasses(filters: OutPassFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m53.outPasses(s, filters),
     (c, signal) => c.get("/out-passes", OutPassPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 
-export function useMessSubscriptions(filters: MessSubscriptionFilters = {}) {
+export function useMessSubscriptions(filters: MessSubscriptionFilters & Partial<PageAsked> = {}) {
   return useScopedQuery(
     (s) => queryKeys.m53.messSubscriptions(s, filters),
     (c, signal) =>
       c.get("/mess-subscriptions", MessSubscriptionPage, { ...all, ...filters }, { signal }),
+    true,
+    undefined,
+    keepWhilePaging(filters),
   );
 }
 

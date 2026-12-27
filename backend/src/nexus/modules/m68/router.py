@@ -9,6 +9,7 @@ from sqlalchemy import ColumnElement, func, or_, select
 from nexus.core.errors import ApiError, ApiErrorDetail
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
+from nexus.core.search import WantedIds
 from nexus.modules.m53.service import filter_value
 from nexus.modules.m54.service import mapped_page
 from nexus.modules.m68 import service
@@ -40,11 +41,13 @@ def checked_filter(value: str | None, key: str, allowed: tuple[str, ...] | None 
 
 @router.get("/internships")
 async def internships(
-    auth: Read, request: Request, page: Paging, status: str | None = None, kind: str | None = None
+    auth: Read, request: Request, page: Paging, ids: WantedIds, status: str | None = None, kind: str | None = None
 ) -> Page[InternshipOut]:
     status = checked_filter(status, "status", ("planned", "active", "completed", "terminated"))
     kind = checked_filter(kind, "kind", ("internship", "apprenticeship", "industrial_training"))
     stmt = select(Internship).order_by(Internship.starts_on.desc(), Internship.id)
+    if ids is not None:
+        stmt = stmt.where(Internship.id.in_(ids))
     if status is not None:
         stmt = stmt.where(Internship.status == status)
     if kind is not None:
@@ -89,7 +92,7 @@ async def entries(
 ) -> Page[LogbookEntryOut]:
     internship_id = checked_filter(internship_id, "internshipId")
     status = checked_filter(status, "status", ("draft", "submitted", "approved", "returned"))
-    stmt = select(LogbookEntry).order_by(LogbookEntry.week_starting, LogbookEntry.id)
+    stmt = select(LogbookEntry).order_by(LogbookEntry.week_starting.desc(), LogbookEntry.id)
     if internship_id is not None:
         await service.scoped(auth, internship_id)
         stmt = stmt.where(LogbookEntry.internship_id == internship_id)

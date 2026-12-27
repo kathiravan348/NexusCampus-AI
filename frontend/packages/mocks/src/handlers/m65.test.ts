@@ -15,6 +15,7 @@ import { LEARNER, TENANT, USER, roleId } from "../fixtures";
 import { SPORT_FIXTURE, SPORT_TEAM, TRAINING_SESSION } from "../fixtures/ids-stage6-sports";
 import { server } from "../node";
 import type { Parser } from "./route";
+import { nextFirst } from "./route";
 
 const rv = TENANT.riverside;
 const TeamPage = pageSchema(SportTeamSchema);
@@ -78,13 +79,13 @@ describe("M65 read handlers", () => {
         rows(mockDb.sportTeams).sort((a, b) => a.name.localeCompare(b.name)),
       );
       expect(await load("/sport-fixtures", FixturePage)).toEqual(
-        rows(mockDb.sportFixtures).sort((a, b) => a.startsAt.localeCompare(b.startsAt)),
+        rows(mockDb.sportFixtures).sort(nextFirst((row) => row.startsAt)),
       );
       expect(await load("/match-contributions", ContributionPage)).toEqual(
         rows(mockDb.matchContributions),
       );
       expect(await load("/training-sessions", SessionPage)).toEqual(
-        rows(mockDb.trainingSessions).sort((a, b) => a.startsAt.localeCompare(b.startsAt)),
+        rows(mockDb.trainingSessions).sort(nextFirst((row) => row.startsAt)),
       );
       expect(await load(`/training-attendance?sessionId=${session.id}`, AttendancePage)).toEqual(
         rows(mockDb.trainingAttendance).sort((a, b) => a.at.localeCompare(b.at)),

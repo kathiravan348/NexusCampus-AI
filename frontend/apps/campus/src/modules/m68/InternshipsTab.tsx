@@ -17,6 +17,7 @@ import {
 import { useInternships } from "@nexus/services";
 import { Badge, Button, EmptyState, Select } from "@nexus/ui-core";
 import { useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { camel } from "../m38/SupportPlanList";
@@ -61,10 +62,12 @@ export function InternshipsTab() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [notice, setNotice] = useState<MessageKey | null>(null);
 
-  const internships = useInternships({
+  const internshipsFilter = {
     ...(status === "" ? {} : { status }),
     ...(kind === "" ? {} : { kind }),
-  });
+  };
+  const paging = usePageState(JSON.stringify(internshipsFilter));
+  const internships = useInternships({ ...internshipsFilter, ...pageOf(paging) });
   const staffName = useStaffName();
 
   const statusOptions = [
@@ -151,6 +154,7 @@ export function InternshipsTab() {
           })}
         </ul>
       )}
+      <Pager state={paging} data={internships.data} loading={internships.isPlaceholderData} />
     </section>
   );
 }

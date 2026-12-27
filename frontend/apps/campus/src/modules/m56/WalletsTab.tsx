@@ -1,4 +1,5 @@
 import { WalletSchema, type Wallet } from "@nexus/contracts";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { formatMoney, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
 import { useWallets } from "@nexus/services";
 import { Badge, EmptyState, Select } from "@nexus/ui-core";
@@ -26,7 +27,9 @@ export function WalletsTab() {
   const [status, setStatus] = useState<WalletStatus | "">("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [notice, setNotice] = useState<OpenWalletNotice | null>(null);
-  const wallets = useWallets(status === "" ? {} : { status });
+  const walletsFilter = status === "" ? {} : { status };
+  const paging = usePageState(JSON.stringify(walletsFilter));
+  const wallets = useWallets({ ...walletsFilter, ...pageOf(paging) });
   const items = wallets.data?.items ?? [];
   const selectedWallet =
     selectedId !== null ? (items.find((item) => item.id === selectedId) ?? null) : null;
@@ -77,6 +80,7 @@ export function WalletsTab() {
               />
             ))}
           </ul>
+          <Pager state={paging} data={wallets.data} loading={wallets.isPlaceholderData} />
           {selectedWallet !== null && (
             <WalletDetail key={selectedWallet.id} wallet={selectedWallet} />
           )}
