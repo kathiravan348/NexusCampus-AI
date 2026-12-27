@@ -64,7 +64,7 @@ if [ "$app_ok" = "0" ] || [ -n "$root_token" ]; then
   [ -n "$root_token" ] || { echo "OpenBao app token expired and root token was revoked: regenerate one with 'bao operator generate-root' and pass NEXUS_VAULT_ROOT_TOKEN." >&2; exit 1; }
   rvault() { dc exec -T -e BAO_TOKEN="$root_token" vault bao "$@"; }
   rvault secrets list | grep -q '^transit/' || rvault secrets enable transit > /dev/null
-  # Key custody (NEX-110, V-2): deny transit/export/* explicitly; allow only what encryption, signing, backup,
+  # Key custody (NEX-110, V-2): deny transit/export/* explicitly; allow only what encryption, keyed hashes, signing, backup,
   # import/export wrapping, and crypto-shred need.
   printf '%s\n' \
     'path "transit/export/*" { capabilities = ["deny"] }' \
@@ -72,6 +72,7 @@ if [ "$app_ok" = "0" ] || [ -n "$root_token" ]; then
     'path "transit/datakey/plaintext/*" { capabilities = ["update"] }' \
     'path "transit/encrypt/*" { capabilities = ["update"] }' \
     'path "transit/decrypt/*" { capabilities = ["update"] }' \
+    'path "transit/hmac/*" { capabilities = ["update"] }' \
     'path "transit/sign/*" { capabilities = ["update"] }' \
     'path "transit/verify/*" { capabilities = ["update"] }' \
     'path "auth/token/renew-self" { capabilities = ["update"] }' \
@@ -85,6 +86,12 @@ if [ "$app_ok" = "0" ] || [ -n "$root_token" ]; then
   rvault token revoke -self > /dev/null 2>&1 || true
   printf '{"unseal_keys_b64":["%s"]}\n' "$unseal_key" > .secrets/vault-init.json.new
   chmod 600 .secrets/vault-init.json.new && mv .secrets/vault-init.json.new .secrets/vault-init.json
+fi
+# An install made before NEX-913 keeps its old policy: only a root token may change it. The probe key does not exist.
+if dc exec -T -e BAO_TOKEN="$NEXUS_VAULT_TOKEN" vault sh -c 'bao write transit/hmac/nexus-probe input=eA== 2>&1 || true' |
+  grep -q 'permission denied'; then
+  echo "NOTE: the app's key rights are from an older release: anonymous surveys and credentials will not work." >&2
+  echo "      Run this script once with NEXUS_VAULT_ROOT_TOKEN (README, 'Installs made before NEX-913')." >&2
 fi
 
 # 5. Forward-only migrations, then nexus-sync-roles and nexus-storage-init in migrate; demo data when asked.

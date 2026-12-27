@@ -91,6 +91,14 @@ cannot read it; it held only sign-in sessions and caches, so people sign in agai
 in `.secrets/vault-init.json` stay the same. Running it again does nothing. Keep the backup until the app has run
 for a while, then store it with your other backups.
 
+### Installs made before NEX-913 (anonymous surveys and credentials)
+
+Anonymous surveys and digital credentials need one more right of the app at the key vault: keyed hashes (`transit/hmac/*`).
+New installs have it. An older install keeps its old rights, because only a root token may change them; the install
+script then prints a note. Create a temporary root token as described above, run the install script once with
+`NEXUS_VAULT_ROOT_TOKEN=<token>`, and it adds the right and revokes the token. No key and no data changes, and keys can still
+never be exported.
+
 ### The install agent and your licence
 
 The install agent (service `agent`, `nexus-agent loop`) checks your licence on this server — no internet needed —

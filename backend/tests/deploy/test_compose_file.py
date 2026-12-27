@@ -1,8 +1,12 @@
 """The Compose install runs the install agent its README describes (NEX-785, M84, D60)."""
 
+import inspect
 import re
 
 from tests.deploy.test_helm_chart import COMPOSE, REPO
+
+from nexus.core import vault
+from nexus.devtools.demo_keys import POLICY_RULES
 
 FILE = COMPOSE.read_text(encoding="utf-8")
 DOCKERFILE = (REPO / "backend" / "Dockerfile").read_text(encoding="utf-8")
@@ -37,6 +41,19 @@ def test_both_install_scripts_start_the_agent() -> None:
     for name in ("install.sh", "install.ps1"):
         script = (COMPOSE.parent / "scripts" / name).read_text(encoding="utf-8")
         assert re.search(r"up -d --wait .*\bagent\b", script), name
+
+
+def test_both_install_scripts_give_the_app_the_same_key_rights() -> None:
+    """Every key call of the app has its right, and no key can be exported (NEX-913, V-2)."""
+    rules = set(POLICY_RULES.splitlines())
+    for name in ("install.sh", "install.ps1"):
+        script = (COMPOSE.parent / "scripts" / name).read_text(encoding="utf-8")
+        assert set(re.findall(r"""'(path "[^']+)'""", script)) == rules, name
+    calls = set(re.findall(r"\{self\._base\}/([a-z]+)/", inspect.getsource(vault.HttpVault)))
+    assert {"hmac", "keys", "datakey", "decrypt", "sign", "verify"} <= calls
+    for call in calls:
+        assert any(rule.startswith(f'path "transit/{call}/') and '"update"' in rule for rule in rules), call
+    assert 'path "transit/export/*" { capabilities = ["deny"] }' in rules
 
 
 def test_the_api_knows_how_many_proxies_stand_in_front() -> None:

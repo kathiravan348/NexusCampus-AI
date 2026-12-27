@@ -32,7 +32,7 @@
 
 ## 4. Still open
 
-- **Installer (NEX-913):** the key policy of a self-hosted install lacks one permission that anonymous surveys and credentials need.
+- **Installer (NEX-913, done 2026-12-28):** new installs have the right to keyed hashes that anonymous surveys and credentials need. An older install gets it by one run of the script with a temporary root token; until then the script prints a note.
   It waits for the OK of the Owner.
 - The points in part 4 of [Stage 10](STAGE-10-SECURITY.md) stay open: real camera, law, figures for the whole customer.
 - No outside penetration test was done.
