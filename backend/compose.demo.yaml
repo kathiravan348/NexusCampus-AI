@@ -1,0 +1,27 @@
+# Key store of the local demo (NEX-887, D356). DEV ONLY. A project of its own: starting or stopping it never touches the
+# containers of `backend/compose.yaml`, whose PostgreSQL, Valkey and file store the demo shares under other names.
+# Start: uv run --project backend nexus-demo-up   ·   Stop: docker compose -f backend/compose.demo.yaml stop
+# Never remove the volume `demo-keys`: without it the sealed fields of `nexus_demo` cannot be read again.
+name: nexuscampus-demo
+
+services:
+  keys:
+    image: openbao/openbao:2.7.2@sha256:5046911075e137e154ce49ab051502f4ec7cf367d484ae4a4dce665d9b90561f
+    command: ["server"]
+    environment:
+      BAO_ADDR: http://127.0.0.1:8200
+    ports:
+      - "127.0.0.1:${NEXUS_DEMO_KEYS_PORT:-57421}:8200"
+    volumes:
+      - ./openbao/demo.hcl:/openbao/config/demo.hcl:ro
+      - demo-keys:/openbao/file
+    mem_limit: 256m
+    healthcheck:
+      # Healthy once it answers at all (sealed is fine): the start command initialises and unseals it.
+      test: ["CMD-SHELL", "bao status >/dev/null 2>&1; [ $$? -ne 1 ]"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  demo-keys:

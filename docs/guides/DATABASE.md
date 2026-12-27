@@ -11,6 +11,7 @@ Migrations: product `0155_first_calendar`, Nexus Control `c0022_public_trust`.
 |---|---|---|
 | — | Audit and events | [audit-events.md](database/platform/audit-events.md) |
 | — | Demo data | [demo-data.md](database/platform/demo-data.md) |
+| — | Local demo of Tamil Nadu institutions | [local-demo.md](database/platform/local-demo.md) |
 | M73–M82 | Stage 7 access | [stage7-access.md](database/platform/stage7-access.md) |
 | M01 | Tables / Tenant freeze | [m01.md](database/platform/m01.md) |
 | M02 | Identity | [m02.md](database/platform/m02.md) |
