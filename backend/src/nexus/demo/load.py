@@ -207,7 +207,12 @@ def plan_rows(school: Institution, today: date) -> tuple[list[tuple[str, list[Ro
     payroll = Payroll(school, years, community, clock, today)
     signs_in = [one for one in community.learners if one.email == chosen[-1].email]
     campus = Campus(
-        school, years, community, today, (child, *(x for x in child.home.children if x is not child), *signs_in)
+        school,
+        years,
+        community,
+        today,
+        (child, *(x for x in child.home.children if x is not child), *signs_in),
+        tests.averages(),
     )
     life = SchoolLife(campus.kit, money)
     house = House(school, years, community, money, payroll, today, together(campus.takings(), life.takings()))

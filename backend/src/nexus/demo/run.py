@@ -15,6 +15,7 @@ from nexus.core.timing import utf8_console
 from nexus.demo import accounts, sign_in
 from nexus.demo.calendar import SUNDAY, academic_years, india_today
 from nexus.demo.cbse import CBSE
+from nexus.demo.engineering import ENGINEERING
 from nexus.demo.institutions import Institution
 from nexus.demo.load import DemoFailed, create
 from nexus.demo.matric import MATRIC
@@ -26,7 +27,7 @@ from nexus.devtools.demo_keys import DemoKeysError
 from nexus.devtools.demo_stack import DemoRefused, use_demo
 from nexus.settings import Settings
 
-INSTITUTIONS = {one.key: one for one in (MATRIC, CBSE, WINGS, NURSERY)}
+INSTITUTIONS = {one.key: one for one in (MATRIC, CBSE, WINGS, NURSERY, ENGINEERING)}
 
 
 def _exists(settings: Settings, school: Institution) -> bool:

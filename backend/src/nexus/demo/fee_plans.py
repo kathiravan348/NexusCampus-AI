@@ -7,6 +7,7 @@ from typing import Any
 
 from nexus.demo.attendance import at
 from nexus.demo.calendar import AcademicYear
+from nexus.demo.college_life import HOSTEL
 from nexus.demo.institutions import Institution
 from nexus.demo.people import Community
 from nexus.demo.structure import Row, Tables, program_id, year_id
@@ -62,7 +63,7 @@ class FeePlans:
                 "code": code,
                 "name": head.name,
                 "tax_rate_basis_points": 0,
-                "refundable": code == BUS,
+                "refundable": code in (BUS, HOSTEL),
                 "active": True,
             }
             for code, head in self.heads.items()
@@ -75,6 +76,10 @@ class FeePlans:
                 self._plan(year, level.code, f"{level.name}, {year.label}", amounts, opened, level.program)
             if self.school.buses.lines:
                 self._plan(year, BUS, f"School bus, {year.label}", {BUS: self.school.buses.fee}, opened)
+            if self.school.college and self.school.college.hostel:
+                self._plan(
+                    year, HOSTEL, f"Hostel and food, {year.label}", {HOSTEL: self.school.college.hostel.fee}, opened
+                )
 
     def _plan(
         self,

@@ -12,6 +12,7 @@ from typing import Any
 
 from nexus.demo.attendance import at, since
 from nexus.demo.calendar import AcademicYear
+from nexus.demo.college_life import HOSTEL, lives_in
 from nexus.demo.fee_plans import BUS, DAYS_TO_PAY, PAISE, SHARES, FeePlans
 from nexus.demo.institutions import Institution
 from nexus.demo.people import Community, Home, Learner
@@ -65,6 +66,7 @@ class _Office:
         self.random = random.Random(f"{school.key}:fees")  # noqa: S311
         self.riders = {(ride.learner.id, year) for ride in rides for year in ride.years}
         self.head = community.staff[0].id
+        self.hostel = school.college.hostel if school.college else None
         self.base = {"tenant_id": school.tenant_id}
         self.plans = FeePlans(school, years, community)
         self.fees = Fees(self.plans)
@@ -82,6 +84,7 @@ class _Office:
                         if place is None:
                             continue
                         codes = [place.level.code] + ([BUS] if (learner.id, year.index) in self.riders else [])
+                        codes += [HOSTEL] if self.hostel and lives_in(self.hostel, learner) else []
                         for code in codes:
                             self.invoice(
                                 learner, self.plans.plans[year.index, code], term, begin, begin + share, issued, due

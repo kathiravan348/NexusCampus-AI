@@ -8,6 +8,7 @@ from random import Random
 from typing import Any, Literal
 
 from nexus.demo.campus_plan import CampusPlan
+from nexus.demo.college_life import CollegeLife
 from nexus.demo.house_plan import HousePlan
 from nexus.demo.staff_plan import StaffPlan
 
@@ -230,6 +231,8 @@ class Institution:
     #: Share of the homes with one guardian on record, and of new learners who have a brother or sister here.
     one_guardian: float = 0.02
     siblings: float = 0.14
+    #: What only a college has.
+    college: CollegeLife | None = None
 
     @property
     def institution_id(self) -> str:

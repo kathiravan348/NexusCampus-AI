@@ -10,13 +10,17 @@ from nexus.demo.alumni import Alumni
 from nexus.demo.building import Building
 from nexus.demo.campus import Part
 from nexus.demo.course_content import CourseContent
+from nexus.demo.credits import Credits
 from nexus.demo.early_years import EarlyYears
 from nexus.demo.fees import Fees
 from nexus.demo.governance import Governance
 from nexus.demo.honours import Honours
+from nexus.demo.hostel import Life
+from nexus.demo.internships import Internships
 from nexus.demo.kit import Kit
 from nexus.demo.office_setup import OfficeSetup
 from nexus.demo.online_tests import OnlineTests
+from nexus.demo.placements import Placements
 from nexus.demo.structure import Tables
 from nexus.demo.support import Support
 from nexus.demo.syllabus import Syllabus, courses
@@ -29,9 +33,17 @@ class SchoolLife:
     def __init__(self, kit: Kit, fees: Fees) -> None:
         all_ = courses(kit)
         syllabus = Syllabus(kit, all_)
-        self.alumni = Alumni(kit) if kit.has("M70") else None
+        college = kit.school.college
+        placing = Placements(kit, college.placing) if college and college.placing else None
+        self.alumni = Alumni(kit, placing.hired if placing else {}) if kit.has("M70") else None
+        self.parts: list[Part] = []
         # Parts that name rows of another one come after it.
-        self.parts: list[Part] = [Admissions(kit), YearEnd(kit, fees)]
+        self.parts += [Admissions(kit), YearEnd(kit, fees)]
+        if college:
+            self.parts += [Credits(kit)] if kit.has("M42") else []
+            self.parts += [Life(kit, college.hostel)] if college.hostel else []
+            self.parts += [placing] if placing else []
+            self.parts += [Internships(kit, college.interns)] if college.interns else []
         self.parts += [self.alumni] if self.alumni else []
         self.parts += [syllabus]
         if kit.has("M30"):

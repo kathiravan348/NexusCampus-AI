@@ -27,7 +27,9 @@ def told[T](value: T, words: Mapping[str, str], codes: Mapping[str, str] | None 
         if is_dataclass(one) and not isinstance(one, type):
             return replace(one, **{part.name: turn(getattr(one, part.name)) for part in fields(one)})
         if isinstance(one, tuple):
-            return tuple(turn(part) for part in one)
+            made = tuple(turn(part) for part in one)
+            # Two jobs may have become one.
+            return tuple(dict.fromkeys(made)) if codes and any(x in codes for x in one if isinstance(x, str)) else made
         if isinstance(one, frozenset):
             return frozenset(turn(part) for part in one)
         if isinstance(one, dict):

@@ -9,17 +9,16 @@ from uuid import NAMESPACE_URL, uuid5
 
 from nexus.demo.attendance import Rolls, at, since
 from nexus.demo.calendar import AcademicYear
+from nexus.demo.college_life import lives_in
 from nexus.demo.institutions import BusLine, Institution
 from nexus.demo.people import Community, Learner, Staff
 from nexus.demo.staff_leave import StaffLeave
 from nexus.demo.structure import Row, Tables
 
 #: Boardings of so many school days; the trips themselves go back 24 months.
-DAYS_OF_BOARDING = 20
-MINUTES_BETWEEN = 7
+DAYS_OF_BOARDING, MINUTES_BETWEEN = 20, 7
 ARRIVES, LEAVES, LEAVES_SATURDAY = (8, 50), (16, 10), (12, 25)
-SCHOOL_STOP = "School gate"
-DELAYED = 0.03
+SCHOOL_STOP, DELAYED = "School gate", 0.03
 REASONS = ("of heavy traffic", "of a road closed for a festival", "of a flat tyre", "of heavy rain")
 
 
@@ -47,7 +46,8 @@ def rides(school: Institution, community: Community) -> list[Ride]:
             Ride(child, line, stop, tuple(p.year for p in child.places if p.level.program in buses.programs))
             for child in home.children
         ]
-        family = [ride for ride in family if ride.years]
+        hostel = school.college.hostel if school.college else None
+        family = [ride for ride in family if ride.years and not (hostel and lives_in(hostel, ride.learner))]
         more = Counter((line, year) for ride in family for year in ride.years)
         if all(full[key] + count <= buses.seats for key, count in more.items()):
             full += more
