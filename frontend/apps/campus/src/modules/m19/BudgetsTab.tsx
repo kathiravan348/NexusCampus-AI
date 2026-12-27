@@ -1,11 +1,19 @@
 import type { Budget, LedgerAccount } from "@nexus/contracts";
 import { formatMoney, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
+import { useCalendars } from "@nexus/services";
 import { Badge, Card, EmptyState } from "@nexus/ui-core";
 import { useRuntime } from "../../app/TenantRuntime";
 
 interface Props {
   readonly budgets: readonly Budget[];
   readonly accounts: ReadonlyMap<string, LedgerAccount>;
+}
+
+/** The academic year of a budget; nothing while it is not known. */
+function BudgetYear({ budget }: { readonly budget: Budget }) {
+  const years = useCalendars(budget.institutionId);
+  const year = years.data?.items.find((row) => row.id === budget.academicYearId);
+  return year ? <> · {year.academicYear}</> : null;
 }
 
 export function BudgetsTab({ budgets, accounts }: Props) {
@@ -20,7 +28,10 @@ export function BudgetsTab({ budgets, accounts }: Props) {
           key={budget.id}
           title={
             <span className="flex flex-wrap items-center gap-2">
-              {t("m19.budgets.title")} · {budget.currency}
+              <span>
+                {t("m19.budgets.title")} · {budget.currency}
+                <BudgetYear budget={budget} />
+              </span>
               <Badge tone="neutral">{t(`m19.status.${budget.status}`)}</Badge>
             </span>
           }

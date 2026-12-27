@@ -10,10 +10,11 @@ import {
   type MaintenanceTicketInput,
   type MaintenanceTicketStatus,
   type MaintenanceTicketStatusInput,
+  type FacilityBooking,
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
-import { found, get, list, ok, param } from "./route";
+import { byText, found, get, list, newest, ok, param, ranked, sorted } from "./route";
 
 const BOOKING_READ = { module: "M59", permission: "m59.booking.read" } as const;
 const TICKET_READ = {
@@ -173,20 +174,53 @@ export function requireFreeFacilityRoom(
   }
 }
 
+const OPEN = ["open", "assigned", "in_progress", "on_hold"];
+
+/** What is still to come, the next one first, then what is over, the latest first. */
+function nextFirst(now: string) {
+  return (a: FacilityBooking, b: FacilityBooking) => {
+    const [aheadA, aheadB] = [a.endsAt >= now, b.endsAt >= now];
+    if (aheadA !== aheadB) return aheadA ? -1 : 1;
+    return aheadA ? a.startsAt.localeCompare(b.startsAt) : b.startsAt.localeCompare(a.startsAt);
+  };
+}
+
 export const m59Handlers = [
   get("/facility-bookings", BOOKING_READ, (ctx) => {
     const tenantRows = ofTenant(mockDb.facilityBookings, ctx.viewer.tenantId);
     const rows = canManage(ctx.viewer)
       ? tenantRows
       : tenantRows.filter((row) => row.bookedByPersonId === ctx.viewer.personId);
-    return list(ctx, rows, pageSchema(FacilityBookingSchema));
+    return list(
+      ctx,
+      sorted(
+        rows,
+        ranked((row) => row.status, ["requested"]),
+        nextFirst(new Date().toISOString()),
+      ),
+      pageSchema(FacilityBookingSchema),
+    );
   }),
   get("/maintenance-tickets", TICKET_READ, (ctx) => {
     const tenantRows = ofTenant(mockDb.maintenanceTickets, ctx.viewer.tenantId);
     const rows = canManage(ctx.viewer)
       ? tenantRows
       : tenantRows.filter((row) => row.reportedByPersonId === ctx.viewer.personId);
-    return list(ctx, rows, pageSchema(MaintenanceTicketSchema));
+    return list(
+      ctx,
+      sorted(
+        rows,
+        ranked(
+          (row) => (OPEN.includes(row.status) ? row.priority : "done"),
+          ["urgent"],
+          ["high"],
+          ["normal"],
+          ["low"],
+        ),
+        newest((row) => row.reportedAt),
+      ),
+      pageSchema(MaintenanceTicketSchema),
+    );
   }),
   get("/maintenance-tickets/:id", TICKET_READ, (ctx) => {
     const row = found(
@@ -202,7 +236,11 @@ export const m59Handlers = [
   get("/maintenance-plans", MANAGE, (ctx) =>
     list(
       ctx,
-      ofTenant(mockDb.maintenancePlans, ctx.viewer.tenantId),
+      sorted(
+        ofTenant(mockDb.maintenancePlans, ctx.viewer.tenantId),
+        (a, b) => Number(b.active) - Number(a.active),
+        byText((plan) => plan.nextDueOn),
+      ),
       pageSchema(MaintenancePlanSchema),
     ),
   ),

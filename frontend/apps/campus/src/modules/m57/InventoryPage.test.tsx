@@ -85,10 +85,8 @@ describe("InventoryPage (M57)", () => {
       fireEvent.mouseDown(screen.getByRole("tab", { name: "Assets" }));
       const assetsList = await screen.findByRole("list", { name: "Asset register" });
       expect(within(assetsList).getByText(projector.name)).toBeInTheDocument();
-      const firstViewButton = within(assetsList).getAllByRole("button", {
-        name: "View details",
-      })[0]!;
-      fireEvent.click(firstViewButton);
+      const projectorCard = within(assetsList).getByText(projector.name).closest("li")!;
+      fireEvent.click(within(projectorCard).getByRole("button", { name: "View details" }));
       expect(await screen.findByText("Straight line")).toBeInTheDocument();
       expect(screen.queryByRole("heading", { name: "Depreciation" })).not.toBeInTheDocument();
 

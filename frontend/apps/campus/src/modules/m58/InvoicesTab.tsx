@@ -3,6 +3,7 @@ import { formatMoney, formatNumber, isPseudoLocale, SOURCE_LOCALE, useText } fro
 import { usePurchaseThreeWayMatches, useVendorInvoices } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
 import { useId } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
@@ -129,7 +130,8 @@ export function InvoicesTab({ vendorsById, canManage, canDecide }: InvoicesTabPr
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const calendarDate = useCalendarDate();
   const headingId = useId();
-  const invoices = useVendorInvoices();
+  const paging = usePageState();
+  const invoices = useVendorInvoices(null, pageOf(paging));
   const matches = usePurchaseThreeWayMatches();
 
   const matchesByInvoiceId = new Map(
@@ -212,6 +214,7 @@ export function InvoicesTab({ vendorsById, canManage, canDecide }: InvoicesTabPr
           })}
         </ul>
       )}
+      <Pager state={paging} data={invoices.data} loading={invoices.isFetching} />
     </section>
   );
 }

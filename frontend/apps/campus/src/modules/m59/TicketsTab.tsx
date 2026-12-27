@@ -7,6 +7,7 @@ import {
 } from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
 import { useId, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel } from "../m38/SupportPlanList";
@@ -118,7 +119,8 @@ export function TicketsTab({
   const headingId = useId();
   const detailId = useId();
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const tickets = useMaintenanceTickets();
+  const paging = usePageState();
+  const tickets = useMaintenanceTickets(pageOf(paging));
   const rows = readFailed(tickets) ? [] : (tickets.data?.items ?? []);
   const activeId = rows.some((ticket) => ticket.id === selectedId) ? selectedId : null;
   const detail = useMaintenanceTicket(activeId);
@@ -203,6 +205,7 @@ export function TicketsTab({
           })}
         </ul>
       )}
+      <Pager state={paging} data={tickets.data} loading={tickets.isFetching} />
     </section>
   );
 }

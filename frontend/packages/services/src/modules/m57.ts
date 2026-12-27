@@ -12,6 +12,8 @@ import {
   StockMovementSchema,
   StockReorderSuggestionSchema,
   pageSchema,
+  type AssetCategory,
+  type AssetStatus,
   type AssetStatusInput,
   type StockCountInput,
   type StockCountLine,
@@ -25,6 +27,7 @@ import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-quer
 import type { z } from "zod";
 import { queryKeys, type KeyScope } from "../keys";
 import { idempotencyHeaders, useOutboxMutation } from "../mutation";
+import type { PageAsked } from "../pages";
 import { useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
@@ -57,30 +60,46 @@ export function useStockItems() {
 export function useStockMovements(
   storeId: string | null = null,
   stockItemId: string | null = null,
+  page?: PageAsked,
 ) {
   const query = {
-    ...all,
+    ...(page ?? all),
     ...(storeId !== null ? { storeId } : {}),
     ...(stockItemId !== null ? { stockItemId } : {}),
   };
   return useScopedQuery(
-    (s) => queryKeys.m57.stockMovements(s, storeId, stockItemId),
+    (s) => queryKeys.m57.stockMovements(s, storeId, stockItemId, page),
     (c, signal) => c.get("/stock-movements", StockMovementPage, query, { signal }),
+    true,
+    undefined,
+    { keepPrevious: page !== undefined },
   );
 }
 
-export function useStockLevels(storeId: string | null = null) {
-  const query = storeId === null ? all : { ...all, storeId };
+export function useStockLevels(storeId: string | null = null, page?: PageAsked) {
+  const query = { ...(page ?? all), ...(storeId === null ? {} : { storeId }) };
   return useScopedQuery(
-    (s) => queryKeys.m57.stockLevels(s, storeId),
+    (s) => queryKeys.m57.stockLevels(s, storeId, page),
     (c, signal) => c.get("/stock-levels", StockLevelPage, query, { signal }),
+    true,
+    undefined,
+    { keepPrevious: page !== undefined },
   );
 }
 
-export function useAssets() {
+/** One page of the asset register, if wanted of one kind or in one state only. */
+export interface AssetsAsked extends PageAsked {
+  readonly category?: AssetCategory;
+  readonly status?: AssetStatus;
+}
+
+export function useAssets(page?: AssetsAsked) {
   return useScopedQuery(
-    (s) => queryKeys.m57.assets(s),
-    (c, signal) => c.get("/assets", AssetPage, all, { signal }),
+    (s) => queryKeys.m57.assets(s, page),
+    (c, signal) => c.get("/assets", AssetPage, { ...(page ?? all) }, { signal }),
+    true,
+    undefined,
+    { keepPrevious: page !== undefined },
   );
 }
 
@@ -132,12 +151,15 @@ export function useAssetAuditLines(assetAuditId: string | null = null) {
   );
 }
 
-export function useStockReorderSuggestions(storeId: string | null = null) {
-  const query = storeId === null ? all : { ...all, storeId };
+export function useStockReorderSuggestions(storeId: string | null = null, page?: PageAsked) {
+  const query = { ...(page ?? all), ...(storeId === null ? {} : { storeId }) };
   return useScopedQuery(
-    (s) => queryKeys.m57.stockReorderSuggestions(s, storeId),
+    (s) => queryKeys.m57.stockReorderSuggestions(s, storeId, page),
     (c, signal) =>
       c.get("/stock-reorder-suggestions", StockReorderSuggestionPage, query, { signal }),
+    true,
+    undefined,
+    { keepPrevious: page !== undefined },
   );
 }
 

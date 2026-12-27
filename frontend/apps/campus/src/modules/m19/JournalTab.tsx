@@ -1,7 +1,7 @@
 import type { JournalEntry, LedgerAccount } from "@nexus/contracts";
 import { formatDate, formatMoney, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
 import { Button, EmptyState } from "@nexus/ui-core";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
 import { PostJournalDialog } from "./PostJournalDialog";
 
@@ -10,16 +10,14 @@ interface Props {
   readonly accounts: ReadonlyMap<string, LedgerAccount>;
   readonly canManage: boolean;
   readonly online: boolean;
+  readonly pager?: ReactNode;
 }
 
-export function JournalTab({ entries, accounts, canManage, online }: Props) {
+export function JournalTab({ entries, accounts, canManage, online, pager }: Props) {
   const t = useText();
   const { locale } = useRuntime();
   const currencyLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const [show, setShow] = useState(false);
-  const ordered = [...entries].sort(
-    (a, b) => b.postedOn.localeCompare(a.postedOn) || b.createdAt.localeCompare(a.createdAt),
-  );
   return (
     <div className="space-y-3">
       {canManage && (
@@ -34,8 +32,8 @@ export function JournalTab({ entries, accounts, canManage, online }: Props) {
           </Button>
         </div>
       )}
-      {ordered.length === 0 && <EmptyState title={t("m19.journal.empty")} />}
-      {ordered.map((entry) => (
+      {entries.length === 0 && <EmptyState title={t("m19.journal.empty")} />}
+      {entries.map((entry) => (
         <details
           key={entry.id}
           className="rounded-md border border-border-default bg-bg-raised p-3"
@@ -80,6 +78,7 @@ export function JournalTab({ entries, accounts, canManage, online }: Props) {
           </ul>
         </details>
       ))}
+      {pager}
       {canManage && show && (
         <PostJournalDialog
           accounts={Array.from(accounts.values())}

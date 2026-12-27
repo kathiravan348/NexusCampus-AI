@@ -10,7 +10,7 @@ describe("M19 hooks", () => {
     const { result } = renderHook(
       () => ({
         accounts: useLedgerAccounts(),
-        entries: useJournalEntries(),
+        entries: useJournalEntries({ page: 1, pageSize: 100 }),
         budgets: useBudgets(),
       }),
       { wrapper: wrapper({ db: freshDb() }) },
@@ -28,7 +28,7 @@ it("refreshes the tenant's journal after an entitlement-protected write", async 
   signInAs(ADMIN);
   const { result } = renderHook(
     () => ({
-      entries: useJournalEntries(),
+      entries: useJournalEntries({ page: 1, pageSize: 100 }),
       accounts: useLedgerAccounts(),
       create: useCreateJournalEntry(),
     }),

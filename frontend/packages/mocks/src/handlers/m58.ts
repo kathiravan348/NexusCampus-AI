@@ -11,7 +11,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
-import { found, get, list, ok, param } from "./route";
+import { byText, found, get, list, newest, ok, param, ranked, sorted } from "./route";
 
 const READ = { module: "M58", permission: "m58.procurement.read" } as const;
 const MANAGE = { module: "M58", permission: "m58.procurement.manage" } as const;
@@ -47,10 +47,21 @@ function tenantFilter(
 
 export const m58Handlers = [
   get("/vendors", READ, (ctx) =>
-    list(ctx, ofTenant(mockDb.vendors, ctx.viewer.tenantId), pageSchema(VendorSchema)),
+    list(
+      ctx,
+      sorted(
+        ofTenant(mockDb.vendors, ctx.viewer.tenantId),
+        byText((row) => row.name),
+      ),
+      pageSchema(VendorSchema),
+    ),
   ),
   get("/purchase-requisitions", READ, (ctx) => {
-    const tenantRows = ofTenant(mockDb.purchaseRequisitions, ctx.viewer.tenantId);
+    const tenantRows = sorted(
+      ofTenant(mockDb.purchaseRequisitions, ctx.viewer.tenantId),
+      ranked((row) => row.status, ["submitted"], ["draft"]),
+      newest((row) => row.submittedAt ?? ""),
+    );
     if (canManage(ctx.viewer)) {
       return list(ctx, tenantRows, pageSchema(PurchaseRequisitionSchema));
     }
@@ -102,7 +113,11 @@ export const m58Handlers = [
   get("/purchase-orders", MANAGE, (ctx) =>
     list(
       ctx,
-      ofTenant(mockDb.purchaseOrders, ctx.viewer.tenantId),
+      sorted(
+        ofTenant(mockDb.purchaseOrders, ctx.viewer.tenantId),
+        ranked((row) => row.status, ["draft", "issued", "partially_received"]),
+        newest((row) => row.issuedAt ?? ""),
+      ),
       pageSchema(PurchaseOrderSchema),
     ),
   ),
@@ -125,7 +140,14 @@ export const m58Handlers = [
     const rows = ofTenant(mockDb.goodsReceipts, tenantId).filter(
       (row) => purchaseOrderId === null || row.purchaseOrderId === purchaseOrderId,
     );
-    return list(ctx, rows, pageSchema(GoodsReceiptSchema));
+    return list(
+      ctx,
+      sorted(
+        rows,
+        newest((row) => row.receivedAt),
+      ),
+      pageSchema(GoodsReceiptSchema),
+    );
   }),
   get("/vendor-invoices", INVOICE, (ctx) => {
     const tenantId = ctx.viewer.tenantId;
@@ -138,7 +160,15 @@ export const m58Handlers = [
     const rows = ofTenant(mockDb.vendorInvoices, tenantId).filter(
       (row) => purchaseOrderId === null || row.purchaseOrderId === purchaseOrderId,
     );
-    return list(ctx, rows, pageSchema(VendorInvoiceSchema));
+    return list(
+      ctx,
+      sorted(
+        rows,
+        ranked((row) => row.status, ["received", "matched", "mismatch"], ["approved"]),
+        newest((row) => row.dueDate),
+      ),
+      pageSchema(VendorInvoiceSchema),
+    );
   }),
   get("/purchase-three-way-matches", INVOICE, (ctx) => {
     const tenantId = ctx.viewer.tenantId;
@@ -154,6 +184,13 @@ export const m58Handlers = [
         tenantOrderIds.has(row.purchaseOrderId) &&
         (purchaseOrderId === null || row.purchaseOrderId === purchaseOrderId),
     );
-    return list(ctx, rows, pageSchema(PurchaseThreeWayMatchSchema));
+    return list(
+      ctx,
+      sorted(
+        rows,
+        newest((row) => row.computedAt),
+      ),
+      pageSchema(PurchaseThreeWayMatchSchema),
+    );
   }),
 ];

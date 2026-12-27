@@ -64,7 +64,7 @@ describe("TicketsTab (M59)", () => {
   it("shows all Riverside tickets and ticket-specific AI suggestions to an admin", async () => {
     const tickets = mockDb.maintenanceTickets.filter((ticket) => ticket.tenantId === tenant);
     const triage = mockDb.maintenanceAiTriages.find((item) => item.tenantId === tenant)!;
-    const index = tickets.findIndex((ticket) => ticket.id === triage.ticketId);
+    const ticket = tickets.find(({ id }) => id === triage.ticketId)!;
 
     renderApp(route, { as: persona(tenant, "admin"), modules: MODULES });
     fireEvent.mouseDown(await screen.findByRole("tab", { name: "Maintenance" }));
@@ -73,9 +73,10 @@ describe("TicketsTab (M59)", () => {
     expect(cards).toHaveLength(tickets.length);
     expect(screen.queryByText(aiLabel)).not.toBeInTheDocument();
 
-    const card = within(cards[index]!);
+    expect(ticket.category).toBe("plumbing");
+    const card = within(within(list).getByText("Plumbing").closest("li")!);
     fireEvent.click(card.getByRole("button", { name: "View details" }));
-    expect(await card.findByText(tickets[index]!.description)).toBeInTheDocument();
+    expect(await card.findByText(ticket.description)).toBeInTheDocument();
     const suggestions = await card.findByRole("list", { name: "AI triage" });
     expect(within(suggestions).getByText(aiLabel)).toBeInTheDocument();
     expect(within(suggestions).getByText(/^Suggested category:/)).toBeInTheDocument();

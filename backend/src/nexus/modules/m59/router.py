@@ -3,8 +3,9 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import select
+from sqlalchemy import case, func, select
 
+from nexus.core.ordering import ranked
 from nexus.core.pagination import Page, PageQuery, page_query
 from nexus.core.permissions import Authorized, require
 from nexus.modules.m47.service import forbidden, read_page
@@ -36,12 +37,26 @@ TicketRead = Annotated[Authorized, Depends(_ticket_reader)]
 
 @router.get("/facility-bookings")
 async def bookings(auth: BookingRead, page: Paging) -> Page[FacilityBookingOut]:
-    return await read_page(auth, service.bookings(auth).order_by(FacilityBooking.id), FacilityBookingOut, page)
+    """Requests first, then what is next, then what is over, the latest first."""
+    model, ahead = FacilityBooking, FacilityBooking.ends_at >= func.now()
+    statement = service.bookings(auth).order_by(
+        ranked(model.status, ("requested",)),
+        ahead.desc(),
+        case((ahead, model.starts_at)).asc(),
+        model.starts_at.desc(),
+        model.id,
+    )
+    return await read_page(auth, statement, FacilityBookingOut, page)
 
 
 @router.get("/maintenance-tickets")
 async def tickets(auth: TicketRead, page: Paging) -> Page[MaintenanceTicketOut]:
-    return await read_page(auth, service.tickets(auth).order_by(MaintenanceTicket.id), MaintenanceTicketOut, page)
+    """Open ones first, by how urgent they are, then the newest."""
+    model = MaintenanceTicket
+    done = ranked(model.status, ("open", "assigned", "in_progress", "on_hold"))
+    urgent = case((done == 0, ranked(model.priority, ("urgent",), ("high",), ("normal",))), else_=0)
+    statement = service.tickets(auth).order_by(done, urgent, model.reported_at.desc(), model.id)
+    return await read_page(auth, statement, MaintenanceTicketOut, page)
 
 
 @router.get("/maintenance-tickets/{ticket_id}")
@@ -51,7 +66,9 @@ async def ticket(auth: TicketRead, ticket_id: str) -> MaintenanceTicketOut:
 
 @router.get("/maintenance-plans")
 async def plans(auth: Manage, page: Paging) -> Page[MaintenancePlanOut]:
-    return await read_page(auth, select(MaintenancePlan).order_by(MaintenancePlan.id), MaintenancePlanOut, page)
+    """What is due next comes first; plans that have stopped come last."""
+    order = MaintenancePlan.active.desc(), MaintenancePlan.next_due_on, MaintenancePlan.id
+    return await read_page(auth, select(MaintenancePlan).order_by(*order), MaintenancePlanOut, page)
 
 
 @router.get("/maintenance-ai-triages")

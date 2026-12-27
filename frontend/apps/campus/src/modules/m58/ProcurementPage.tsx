@@ -135,7 +135,6 @@ export function ProcurementPage() {
             label: t("m58.tab.requisitions"),
             content: (
               <div className="min-w-0 space-y-6">
-                <VendorsSection vendors={vendors} />
                 <RequisitionsTab
                   key={viewer}
                   canManage={canManage}
@@ -150,6 +149,7 @@ export function ProcurementPage() {
                     setTab("orders");
                   }}
                 />
+                <VendorsSection vendors={vendors} />
               </div>
             ),
           },

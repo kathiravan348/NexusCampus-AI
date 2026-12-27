@@ -21,6 +21,9 @@ const scoped = (s: KeyScope, ...rest: readonly unknown[]): QueryKey => [
 ];
 
 /** One factory for every query key; screens never write keys by hand. */
+/** Ends the key of one page; without a page the key also stands for every page when it is refreshed. */
+const part = (page: PageAsked | undefined) => (page ? [page] : []);
+
 export const queryKeys = {
   /** Prefix of everything one user may see; invalidate it to refetch all. */
   scope: (s: KeyScope): QueryKey => scoped(s),
@@ -172,7 +175,8 @@ export const queryKeys = {
   },
   m19: {
     ledgerAccounts: (s: KeyScope) => scoped(s, "m19", "ledger-accounts"),
-    journalEntries: (s: KeyScope) => scoped(s, "m19", "journal-entries"),
+    journalEntries: (s: KeyScope, page?: PageAsked) =>
+      scoped(s, "m19", "journal-entries", ...part(page)),
     budgets: (s: KeyScope) => scoped(s, "m19", "budgets"),
     financialYears: (s: KeyScope) => scoped(s, "m19", "financial-years"),
   },
@@ -542,10 +546,15 @@ export const queryKeys = {
   m57: {
     inventoryStores: (s: KeyScope) => scoped(s, "m57", "inventory-stores"),
     stockItems: (s: KeyScope) => scoped(s, "m57", "stock-items"),
-    stockMovements: (s: KeyScope, storeId: string | null, stockItemId: string | null) =>
-      scoped(s, "m57", "stock-movements", storeId, stockItemId),
-    stockLevels: (s: KeyScope, storeId: string | null) => scoped(s, "m57", "stock-levels", storeId),
-    assets: (s: KeyScope) => scoped(s, "m57", "assets", "list"),
+    stockMovements: (
+      s: KeyScope,
+      storeId: string | null,
+      stockItemId: string | null,
+      page?: PageAsked,
+    ) => scoped(s, "m57", "stock-movements", storeId, stockItemId, ...part(page)),
+    stockLevels: (s: KeyScope, storeId: string | null, page?: PageAsked) =>
+      scoped(s, "m57", "stock-levels", storeId, ...part(page)),
+    assets: (s: KeyScope, asked?: PageAsked) => scoped(s, "m57", "assets", "list", ...part(asked)),
     asset: (s: KeyScope, assetId: string | null) => scoped(s, "m57", "assets", "detail", assetId),
     assetDepreciations: (s: KeyScope, assetId: string | null) =>
       scoped(s, "m57", "asset-depreciations", assetId),
@@ -555,31 +564,35 @@ export const queryKeys = {
     assetAudits: (s: KeyScope) => scoped(s, "m57", "asset-audits"),
     assetAuditLines: (s: KeyScope, assetAuditId: string | null) =>
       scoped(s, "m57", "asset-audit-lines", assetAuditId),
-    stockReorderSuggestions: (s: KeyScope, storeId: string | null) =>
-      scoped(s, "m57", "stock-reorder-suggestions", storeId),
+    stockReorderSuggestions: (s: KeyScope, storeId: string | null, page?: PageAsked) =>
+      scoped(s, "m57", "stock-reorder-suggestions", storeId, ...part(page)),
   },
   m58: {
     vendors: (s: KeyScope) => scoped(s, "m58", "vendors"),
-    purchaseRequisitions: (s: KeyScope) => scoped(s, "m58", "purchase-requisitions", "list"),
+    purchaseRequisitions: (s: KeyScope, page?: PageAsked) =>
+      scoped(s, "m58", "purchase-requisitions", "list", ...part(page)),
     purchaseRequisition: (s: KeyScope, requisitionId: string | null) =>
       scoped(s, "m58", "purchase-requisitions", "detail", requisitionId),
     vendorQuotes: (s: KeyScope, requisitionId: string | null) =>
       scoped(s, "m58", "vendor-quotes", requisitionId),
     procurementQuoteComparisons: (s: KeyScope, requisitionId: string | null) =>
       scoped(s, "m58", "procurement-quote-comparisons", requisitionId),
-    purchaseOrders: (s: KeyScope) => scoped(s, "m58", "purchase-orders", "list"),
+    purchaseOrders: (s: KeyScope, page?: PageAsked) =>
+      scoped(s, "m58", "purchase-orders", "list", ...part(page)),
     purchaseOrder: (s: KeyScope, purchaseOrderId: string | null) =>
       scoped(s, "m58", "purchase-orders", "detail", purchaseOrderId),
     goodsReceipts: (s: KeyScope, purchaseOrderId: string | null) =>
       scoped(s, "m58", "goods-receipts", purchaseOrderId),
-    vendorInvoices: (s: KeyScope, purchaseOrderId: string | null) =>
-      scoped(s, "m58", "vendor-invoices", purchaseOrderId),
+    vendorInvoices: (s: KeyScope, purchaseOrderId: string | null, page?: PageAsked) =>
+      scoped(s, "m58", "vendor-invoices", purchaseOrderId, ...part(page)),
     purchaseThreeWayMatches: (s: KeyScope, purchaseOrderId: string | null) =>
       scoped(s, "m58", "purchase-three-way-matches", purchaseOrderId),
   },
   m59: {
-    facilityBookings: (s: KeyScope) => scoped(s, "m59", "facility-bookings"),
-    maintenanceTickets: (s: KeyScope) => scoped(s, "m59", "maintenance-tickets", "list"),
+    facilityBookings: (s: KeyScope, page?: PageAsked) =>
+      scoped(s, "m59", "facility-bookings", ...part(page)),
+    maintenanceTickets: (s: KeyScope, page?: PageAsked) =>
+      scoped(s, "m59", "maintenance-tickets", "list", ...part(page)),
     maintenanceTicket: (s: KeyScope, ticketId: string | null) =>
       scoped(s, "m59", "maintenance-tickets", "detail", ticketId),
     maintenancePlans: (s: KeyScope) => scoped(s, "m59", "maintenance-plans"),

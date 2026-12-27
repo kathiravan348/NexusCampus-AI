@@ -59,10 +59,10 @@ def orders(test_db: DbUrls) -> Iterator[Engine]:
 @pytest.mark.usefixtures("orders")
 def test_order_routes(client: TestClient, kc: FakeKeycloak) -> None:
     sign_in(client, kc)
-    response = client.get(API + "purchase-orders", params={"page": 1, "pageSize": 1})
+    response = client.get(API + "purchase-orders", params={"page": 2, "pageSize": 1})
     assert response.status_code == 200
     page = response.json()
-    assert (page["page"], page["pageSize"], page["total"]) == (1, 1, 2)
+    assert (page["page"], page["pageSize"], page["total"]) == (2, 1, 2)
     [order] = page["items"]
     assert order["id"] == ORDER_A and order["tenantId"] == "ten-ls"
     assert order["totalAmount"] == 1300 and order["issuedAt"] == "2026-12-10T09:00:00Z"

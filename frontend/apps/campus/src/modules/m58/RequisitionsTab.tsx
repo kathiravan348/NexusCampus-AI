@@ -3,6 +3,7 @@ import { formatMoney, formatNumber, useText } from "@nexus/i18n";
 import { usePurchaseRequisition, usePurchaseRequisitions } from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
 import { useId, useState } from "react";
+import { Pager, pageOf, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { readFailed } from "../m35/MasteryList";
 import { camel } from "../m38/SupportPlanList";
@@ -126,7 +127,8 @@ export function RequisitionsTab(props: RequisitionsTabProps) {
   const detailId = useId();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [created, setCreated] = useState<PurchaseRequisition | null>(null);
-  const requisitions = usePurchaseRequisitions();
+  const paging = usePageState();
+  const requisitions = usePurchaseRequisitions(pageOf(paging));
   const detail = usePurchaseRequisition(selectedId);
   const listUnavailable = !requisitions.data || readFailed(requisitions);
   const listed = listUnavailable ? [] : requisitions.data.items;
@@ -205,6 +207,7 @@ export function RequisitionsTab(props: RequisitionsTabProps) {
           })}
         </ul>
       )}
+      <Pager state={paging} data={requisitions.data} loading={requisitions.isFetching} />
     </section>
   );
 }

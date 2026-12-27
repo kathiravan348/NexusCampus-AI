@@ -24,6 +24,7 @@ import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-quer
 import type { z } from "zod";
 import { queryKeys, type KeyScope } from "../keys";
 import { idempotencyHeaders } from "../mutation";
+import type { PageAsked } from "../pages";
 import { useScopedQuery, useServices } from "../query";
 
 const all = { pageSize: PAGE_SIZE_MAX };
@@ -36,6 +37,24 @@ const GoodsReceiptPage = pageSchema(GoodsReceiptSchema);
 const VendorInvoicePage = pageSchema(VendorInvoiceSchema);
 const PurchaseThreeWayMatchPage = pageSchema(PurchaseThreeWayMatchSchema);
 
+/** A list: every row, or one page of them, which stays on the screen while the next one loads. */
+function useList<T>(
+  key: (s: KeyScope) => QueryKey,
+  path: string,
+  schema: z.ZodType<T>,
+  page?: PageAsked,
+  filter: Readonly<Record<string, string | undefined>> = {},
+) {
+  const query = { ...(page ?? all), ...filter };
+  return useScopedQuery(
+    key,
+    (c, signal) => c.get(path, schema, query, { signal }),
+    true,
+    undefined,
+    { keepPrevious: page !== undefined },
+  );
+}
+
 export function useVendors() {
   return useScopedQuery(
     (s) => queryKeys.m58.vendors(s),
@@ -43,11 +62,9 @@ export function useVendors() {
   );
 }
 
-export function usePurchaseRequisitions() {
-  return useScopedQuery(
-    (s) => queryKeys.m58.purchaseRequisitions(s),
-    (c, signal) => c.get("/purchase-requisitions", PurchaseRequisitionPage, all, { signal }),
-  );
+export function usePurchaseRequisitions(page?: PageAsked) {
+  const key = (s: KeyScope) => queryKeys.m58.purchaseRequisitions(s, page);
+  return useList(key, "/purchase-requisitions", PurchaseRequisitionPage, page);
 }
 
 export function usePurchaseRequisition(requisitionId: string | null) {
@@ -60,11 +77,9 @@ export function usePurchaseRequisition(requisitionId: string | null) {
 }
 
 export function useVendorQuotes(requisitionId: string | null = null) {
-  const query = requisitionId === null ? all : { ...all, requisitionId };
-  return useScopedQuery(
-    (s) => queryKeys.m58.vendorQuotes(s, requisitionId),
-    (c, signal) => c.get("/vendor-quotes", VendorQuotePage, query, { signal }),
-  );
+  const key = (s: KeyScope) => queryKeys.m58.vendorQuotes(s, requisitionId);
+  const filter = requisitionId === null ? {} : { requisitionId };
+  return useList(key, "/vendor-quotes", VendorQuotePage, undefined, filter);
 }
 
 export function useProcurementQuoteComparisons(requisitionId: string | null = null) {
@@ -76,11 +91,9 @@ export function useProcurementQuoteComparisons(requisitionId: string | null = nu
   );
 }
 
-export function usePurchaseOrders() {
-  return useScopedQuery(
-    (s) => queryKeys.m58.purchaseOrders(s),
-    (c, signal) => c.get("/purchase-orders", PurchaseOrderPage, all, { signal }),
-  );
+export function usePurchaseOrders(page?: PageAsked) {
+  const key = (s: KeyScope) => queryKeys.m58.purchaseOrders(s, page);
+  return useList(key, "/purchase-orders", PurchaseOrderPage, page);
 }
 
 export function usePurchaseOrder(purchaseOrderId: string | null) {
@@ -93,19 +106,15 @@ export function usePurchaseOrder(purchaseOrderId: string | null) {
 }
 
 export function useGoodsReceipts(purchaseOrderId: string | null = null) {
-  const query = purchaseOrderId === null ? all : { ...all, purchaseOrderId };
-  return useScopedQuery(
-    (s) => queryKeys.m58.goodsReceipts(s, purchaseOrderId),
-    (c, signal) => c.get("/goods-receipts", GoodsReceiptPage, query, { signal }),
-  );
+  const key = (s: KeyScope) => queryKeys.m58.goodsReceipts(s, purchaseOrderId);
+  const filter = purchaseOrderId === null ? {} : { purchaseOrderId };
+  return useList(key, "/goods-receipts", GoodsReceiptPage, undefined, filter);
 }
 
-export function useVendorInvoices(purchaseOrderId: string | null = null) {
-  const query = purchaseOrderId === null ? all : { ...all, purchaseOrderId };
-  return useScopedQuery(
-    (s) => queryKeys.m58.vendorInvoices(s, purchaseOrderId),
-    (c, signal) => c.get("/vendor-invoices", VendorInvoicePage, query, { signal }),
-  );
+export function useVendorInvoices(purchaseOrderId: string | null = null, page?: PageAsked) {
+  const key = (s: KeyScope) => queryKeys.m58.vendorInvoices(s, purchaseOrderId, page);
+  const filter = purchaseOrderId === null ? {} : { purchaseOrderId };
+  return useList(key, "/vendor-invoices", VendorInvoicePage, page, filter);
 }
 
 export function usePurchaseThreeWayMatches(purchaseOrderId: string | null = null) {
