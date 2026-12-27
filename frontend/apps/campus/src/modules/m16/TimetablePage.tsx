@@ -1,9 +1,8 @@
 import { getDirection, useText } from "@nexus/i18n";
-import { useAiSettings, useEntitlements, useMe, useTimetableSlots } from "@nexus/services";
+import { useAiSettings, useEntitlements, useMe } from "@nexus/services";
 import { Button, EmptyState, Skeleton, Tabs, type TabItem } from "@nexus/ui-core";
 import { Sparkles } from "lucide-react";
 import { useState } from "react";
-import { LastSynced } from "../../app/LastSynced";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
 import { AssistPanel } from "../m11/AssistPanel";
@@ -22,7 +21,6 @@ export function TimetablePage() {
   const online = useOnline();
   const me = useMe();
   const entitlements = useEntitlements();
-  const slots = useTimetableSlots();
   const [assistOpen, setAssistOpen] = useState(false);
 
   const m11Entitled =
@@ -87,7 +85,6 @@ export function TimetablePage() {
             {t("m16.nav.title")}
           </h1>
           <p className="text-body text-text-secondary">{t("m16.page.intro")}</p>
-          <LastSynced updatedAt={slots.dataUpdatedAt} />
         </div>
         {showAssist && (
           <Button variant="secondary" size="sm" onClick={() => setAssistOpen(true)}>

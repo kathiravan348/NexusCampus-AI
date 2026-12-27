@@ -11,6 +11,7 @@ import {
 import { Button, EmptyState, Select, Skeleton } from "@nexus/ui-core";
 import { useState } from "react";
 import { useSearchParams } from "react-router";
+import { ClassField, useClassChoices } from "../../app/ClassField";
 import { LastSynced } from "../../app/LastSynced";
 import { useOnline } from "../../app/RouteGuard";
 import { Forbidden } from "../../pages/Forbidden";
@@ -42,6 +43,7 @@ export function ReportCardsPage() {
   // Staff also need the right to read learners; a family prints its own published cards.
   const canPrint = !staff || !!me.data?.permissions.includes("m13.learner.read");
   const groups = useClassGroups();
+  const choices = useClassChoices(groupId);
   // Without a class the server looks for the cards of the chosen learner, who may stand far down the list.
   const wholeSchool = staff && groupId === "";
   const cards = useReportCards(wholeSchool ? learnerId || null : null, (staff && groupId) || null);
@@ -92,19 +94,20 @@ export function ReportCardsPage() {
       {cardId === null && me.data && (
         <div className="grid gap-3 sm:grid-cols-2">
           {staff && (
-            <Select
-              label={t("m22.filter.group")}
-              className="min-h-11"
-              value={groupId}
-              options={[
-                { value: "", label: t("m22.filter.allGroups") },
-                ...(groups.data?.items ?? []).map((g) => ({ value: g.id, label: g.name })),
-              ]}
-              onChange={(event) => {
-                setGroupId(event.target.value);
-                setLearnerId("");
-              }}
-            />
+            <div className="flex flex-wrap items-end gap-3">
+              <ClassField
+                choices={choices}
+                label={t("m22.filter.group")}
+                allLabel={t("m22.filter.allGroups")}
+                className="min-h-11"
+                containerClassName="w-full sm:flex-1"
+                value={groupId}
+                onChange={(id) => {
+                  setGroupId(id);
+                  setLearnerId("");
+                }}
+              />
+            </div>
           )}
           {wholeSchool && (
             <LearnerField

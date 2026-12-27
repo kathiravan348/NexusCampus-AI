@@ -17,6 +17,7 @@ import {
 import { Badge, Button, Card, EmptyState, Meter, Select, Skeleton } from "@nexus/ui-core";
 import { BookOpen, CheckCircle2, Circle, Clock } from "lucide-react";
 import { useMemo, useState } from "react";
+import { ClassField, offeringsOf, useClassChoices } from "../../app/ClassField";
 import { useRuntime } from "../../app/TenantRuntime";
 
 const COVERAGE_META: Readonly<
@@ -40,13 +41,18 @@ const COVERAGE_THRESHOLDS = { warning: 2, danger: 2 };
 export function SyllabusTab() {
   const t = useText();
   const { locale } = useRuntime();
-  const offerings = useSubjectOfferings();
   const subjects = useSubjects();
   const classGroups = useClassGroups();
+  const [chosenGroupId, setChosenGroupId] = useState("");
   const [selectedOfferingId, setSelectedOfferingId] = useState("");
+  const choices = useClassChoices(chosenGroupId);
+  const offerings = useSubjectOfferings(choices.yearId, null, !choices.loading);
 
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
-  const offeringList = useMemo(() => offerings.data?.items ?? [], [offerings.data?.items]);
+  const offeringList = useMemo(
+    () => offeringsOf(offerings.data?.items, choices.rows, chosenGroupId),
+    [offerings.data?.items, choices.rows, chosenGroupId],
+  );
   const subjectById = useMemo(
     () => new Map((subjects.data?.items ?? []).map((row) => [row.id, row])),
     [subjects.data?.items],
@@ -155,13 +161,23 @@ export function SyllabusTab() {
 
   return (
     <div className="space-y-4">
-      <Select
-        label={t("m29.syllabus.offering")}
-        options={offeringOptions}
-        value={activeOffering.id}
-        onChange={(e) => setSelectedOfferingId(e.target.value)}
-        containerClassName="w-full sm:w-80"
-      />
+      <div className="flex flex-wrap items-end gap-3">
+        <ClassField
+          choices={choices}
+          label={t("m16.week.classGroup")}
+          allLabel={t("m22.filter.allGroups")}
+          value={chosenGroupId}
+          onChange={setChosenGroupId}
+          containerClassName="w-full sm:w-56"
+        />
+        <Select
+          label={t("m29.syllabus.offering")}
+          options={offeringOptions}
+          value={activeOffering.id}
+          onChange={(e) => setSelectedOfferingId(e.target.value)}
+          containerClassName="w-full sm:w-80"
+        />
+      </div>
 
       {syllabusLoading ? (
         <div className="space-y-4" role="status" aria-label={t("common.loading")}>

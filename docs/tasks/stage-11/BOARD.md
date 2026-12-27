@@ -48,7 +48,7 @@
 |---|---|---|---|---|
 | NEX-894 | Matric 1: classes, subjects, staff, learners and families — **SP** | done | Claude | 889 |
 | NEX-895 | Matric 2: timetable, attendance, leave and cover | done | Claude | 894 |
-| NEX-914 | Class pickers open on the running year; Timetable and Attendance load only what they show | in-progress | Claude | 895 |
+| NEX-914 | Class pickers open on the running year; Timetable and Attendance load only what they show | done | Claude | 895 |
 | NEX-896 | Matric 3: fees, payments and buses | draft | — | 894 |
 | NEX-897 | Matric 4: exams, marks, report cards, homework and notices | draft | — | 895 |
 | NEX-910 | Matric 5: staff year: HR, payroll, staff attendance, appraisal, accounts, stock, purchasing, repairs | draft | — | 896 |

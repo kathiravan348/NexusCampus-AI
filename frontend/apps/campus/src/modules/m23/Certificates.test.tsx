@@ -49,5 +49,5 @@ it("prints the ID cards of a class", async () => {
   await waitFor(() => expect(dialog.getByLabelText("A class group")).not.toHaveValue(""));
   fireEvent.click(dialog.getByRole("button", { name: "Print or save as PDF" }));
   expect(await dialog.findByText("The document is ready.")).toBeVisible();
-  expect(papers[0]).toMatch(/Kavya.*Valid until/);
+  expect(papers[0]).toMatch(/Rohan Rao.*Valid until/);
 });

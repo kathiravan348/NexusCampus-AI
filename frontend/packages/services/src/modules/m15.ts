@@ -60,12 +60,14 @@ export function useSubjects() {
 export function useSubjectOfferings(
   academicYearId: string | null = null,
   classGroupId: string | null = null,
+  enabled = true,
 ) {
   const filter = classGroupId === null ? { academicYearId } : { academicYearId, classGroupId };
   return useScopedQuery(
     (s) => queryKeys.m15.subjectOfferings(s, academicYearId, classGroupId),
     (c, signal) =>
       c.get("/subject-offerings", SubjectOfferingPage, { ...all, ...filter }, { signal }),
+    enabled,
   );
 }
 

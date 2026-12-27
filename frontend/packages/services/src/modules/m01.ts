@@ -20,7 +20,13 @@ import {
   type LaunchStepKey,
   type LocaleSettings,
 } from "@nexus/contracts";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQueries,
+  useQuery,
+  useQueryClient,
+  type UseQueryResult,
+} from "@tanstack/react-query";
 import { z } from "zod";
 import { queryKeys } from "../keys";
 import { useScopedQuery, useServices } from "../query";
@@ -95,6 +101,37 @@ export function useCalendars(institutionId: string | null) {
       ),
     institutionId !== null,
   );
+}
+
+/** The calendars of all institutions of the tenant together; one that cannot be read is left out. */
+export function useAllCalendars() {
+  const { client, scope } = useServices();
+  const tenant = useTenant();
+  const ids = tenant.data?.institutions.map((row) => row.id) ?? [];
+  const pages = useQueries({
+    queries: scope
+      ? ids.map((id) => ({
+          queryKey: queryKeys.m01.calendars(scope, id),
+          queryFn: ({ signal }: { signal: AbortSignal }) =>
+            client.get(
+              institutionPath(id, "calendars"),
+              CalendarPageSchema,
+              { pageSize: PAGE_SIZE_MAX },
+              { signal },
+            ),
+        }))
+      : [],
+    combine: joinCalendars,
+  });
+  return { rows: pages.rows, loading: (tenant.isPending && !tenant.data) || pages.loading };
+}
+
+/** Stands outside the hook, so its result stays the same object until a page changes. */
+function joinCalendars(pages: readonly UseQueryResult<{ items: AcademicCalendar[] }>[]) {
+  return {
+    rows: pages.flatMap((page) => page.data?.items ?? []),
+    loading: pages.some((page) => page.isPending && !page.data),
+  };
 }
 
 /** Locale settings of one institution, or of the tenant's first institution when `null`. */

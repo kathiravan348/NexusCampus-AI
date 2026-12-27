@@ -1,9 +1,10 @@
 import type { IdCardPrint, IdCardPrintInput } from "@nexus/contracts";
 import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { useClassGroups, useIdCardPrint, useStaffMembers } from "@nexus/services";
+import { useIdCardPrint, useStaffMembers } from "@nexus/services";
 import { Button, Modal, Paper, printPaper, Select } from "@nexus/ui-core";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { useClassChoices } from "../../app/ClassField";
 import { ActionResult, useOnlineAction } from "../../app/OnlineAction";
 import { useRuntime } from "../../app/TenantRuntime";
 import "./papers.css";
@@ -28,7 +29,8 @@ export function IdCardsDialog(props: IdCardsDialogProps) {
   const locale = isPseudoLocale(runtime.locale) ? SOURCE_LOCALE : runtime.locale;
   const action = useOnlineAction();
   const prepare = useIdCardPrint();
-  const groups = useClassGroups().data?.items ?? [];
+  // Cards are for the learners of today, so the classes of earlier years are not offered.
+  const groups = useClassChoices().rows;
   const staff = (useStaffMembers(canStaff).data?.items ?? []).filter(
     (row) => row.status === "active",
   );

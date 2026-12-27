@@ -24,6 +24,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useMemo, useState } from "react";
+import { ClassField, offeringsOf, useClassChoices } from "../../app/ClassField";
 import { useRuntime } from "../../app/TenantRuntime";
 import { LessonPlanActions } from "./LessonPlanActions";
 import { LessonPlanReviewDialog } from "./LessonPlanReviewDialog";
@@ -55,11 +56,13 @@ export interface LessonPlansTabProps {
 export function LessonPlansTab({ canWrite, ownStaffProfileId }: LessonPlansTabProps) {
   const t = useText();
   const { locale } = useRuntime();
-  const offerings = useSubjectOfferings();
   const subjects = useSubjects();
   const classGroups = useClassGroups();
   const allUnits = useSyllabusUnits();
+  const [chosenGroupId, setChosenGroupId] = useState("");
   const [selectedOfferingId, setSelectedOfferingId] = useState("");
+  const choices = useClassChoices(chosenGroupId);
+  const offerings = useSubjectOfferings(choices.yearId, null, !choices.loading);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingPlan, setEditingPlan] = useState<LessonPlan | null>(null);
 
@@ -92,7 +95,10 @@ export function LessonPlansTab({ canWrite, ownStaffProfileId }: LessonPlansTabPr
   const plans = useLessonPlans(selectedOfferingId === "" ? null : selectedOfferingId);
   const safeLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
 
-  const offeringList = useMemo(() => offerings.data?.items ?? [], [offerings.data?.items]);
+  const offeringList = useMemo(
+    () => offeringsOf(offerings.data?.items, choices.rows, chosenGroupId),
+    [offerings.data?.items, choices.rows, chosenGroupId],
+  );
   const classGroupList = useMemo(() => classGroups.data?.items ?? [], [classGroups.data?.items]);
   const subjectById = useMemo(
     () => new Map((subjects.data?.items ?? []).map((row) => [row.id, row])),
@@ -153,19 +159,34 @@ export function LessonPlansTab({ canWrite, ownStaffProfileId }: LessonPlansTabPr
     setDialogOpen(true);
   };
 
-  const planList = plans.data?.items ?? [];
+  const planList = (plans.data?.items ?? []).filter((row) =>
+    offeringLabels.has(row.subjectOfferingId),
+  );
   const canAuthor = canWrite && ownStaffProfileId !== null;
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <Select
-          label={t("m29.plans.offering")}
-          options={offeringOptions}
-          value={selectedOfferingId}
-          onChange={(e) => setSelectedOfferingId(e.target.value)}
-          containerClassName="w-full sm:w-80"
-        />
+        <div className="flex w-full flex-wrap items-end gap-3 sm:w-auto">
+          <ClassField
+            choices={choices}
+            label={t("m16.week.classGroup")}
+            allLabel={t("m22.filter.allGroups")}
+            value={chosenGroupId}
+            onChange={(id) => {
+              setChosenGroupId(id);
+              setSelectedOfferingId("");
+            }}
+            containerClassName="w-full sm:w-56"
+          />
+          <Select
+            label={t("m29.plans.offering")}
+            options={offeringOptions}
+            value={selectedOfferingId}
+            onChange={(e) => setSelectedOfferingId(e.target.value)}
+            containerClassName="w-full sm:w-80"
+          />
+        </div>
         {canAuthor && (
           <Button onClick={() => openEditor(null)} disabled={offeringList.length === 0}>
             <Plus className="h-4 w-4" aria-hidden="true" />

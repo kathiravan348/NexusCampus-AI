@@ -1,7 +1,11 @@
 import type { AttendanceSession } from "@nexus/contracts";
 import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText } from "@nexus/i18n";
-import { Badge, EmptyState } from "@nexus/ui-core";
+import { Badge, Button, EmptyState } from "@nexus/ui-core";
+import { useState } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
+
+/** Three weeks of school days; older ones come with a press. */
+const STEP = 18;
 
 interface SessionListProps {
   sessions: readonly AttendanceSession[];
@@ -12,6 +16,7 @@ interface SessionListProps {
 export function SessionList({ sessions, selectedId, onSelect }: SessionListProps) {
   const t = useText();
   const { locale } = useRuntime();
+  const [limit, setLimit] = useState(STEP);
   const dateLocale = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const sorted = [...sessions].sort(
     (a, b) =>
@@ -19,6 +24,10 @@ export function SessionList({ sessions, selectedId, onSelect }: SessionListProps
       Date.parse(b.createdAt) - Date.parse(a.createdAt) ||
       a.id.localeCompare(b.id),
   );
+  const shown = sorted.slice(0, limit);
+  // The chosen one stays in sight, also when it is an old one that a link opened.
+  const chosen = sorted.find((row) => row.id === selectedId);
+  if (chosen && !shown.includes(chosen)) shown.push(chosen);
   return (
     <section className="space-y-2">
       <h2 className="text-section-title font-semibold">{t("m17.sessions.title")}</h2>
@@ -26,7 +35,7 @@ export function SessionList({ sessions, selectedId, onSelect }: SessionListProps
         <EmptyState title={t("m17.sessions.empty")} />
       ) : (
         <ul className="space-y-2">
-          {sorted.map((row) => (
+          {shown.map((row) => (
             <li key={row.id}>
               <button
                 type="button"
@@ -44,6 +53,11 @@ export function SessionList({ sessions, selectedId, onSelect }: SessionListProps
             </li>
           ))}
         </ul>
+      )}
+      {sorted.length > limit && (
+        <Button variant="secondary" onClick={() => setLimit(limit + STEP)}>
+          {t("m17.sessions.older")}
+        </Button>
       )}
     </section>
   );

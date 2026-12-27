@@ -30,13 +30,14 @@ const LeaveRequestPage = pageSchema(LeaveRequestSchema);
 
 const RosterPage = pageSchema(AttendanceRosterEntrySchema);
 
-export function useAttendanceSessions(classGroupId: string | null = null) {
+export function useAttendanceSessions(classGroupId: string | null = null, enabled = true) {
   return useScopedQuery(
     (s) => queryKeys.m17.attendanceSessions(s, classGroupId),
     (c, signal) =>
       collectPages((page) =>
         c.get("/attendance-sessions", SessionPage, { ...all, page, classGroupId }, { signal }),
       ),
+    enabled,
   );
 }
 

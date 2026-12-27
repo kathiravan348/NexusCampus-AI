@@ -167,6 +167,10 @@
     "message": "Demo data. Nothing on this screen is real.",
     "description": "Banner notice shown on screens displaying mock prototype data."
   },
+  "common.classField.thisYear": {
+    "message": "This year",
+    "description": "Choice in the list of academic years beside a class field: the classes of the running year."
+  },
   "common.cutList.title": {
     "message": "This list is very long",
     "description": "Title of the notice shown when a list is too long to be loaded whole."
@@ -7294,6 +7298,10 @@
   "m17.sessions.empty": {
     "message": "No attendance sessions for this class group",
     "description": "Shown when the selected group has no sessions."
+  },
+  "m17.sessions.older": {
+    "message": "Show older sessions",
+    "description": "Button below the roll calls of a class that shows more of its past sessions."
   },
   "m17.mode.daily": {
     "message": "Daily",

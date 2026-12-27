@@ -7,9 +7,11 @@ import {
   useSubjects,
   useTimetableSlots,
 } from "@nexus/services";
-import { Badge, Button, Card, EmptyState, Select, Skeleton } from "@nexus/ui-core";
+import { Badge, Button, Card, EmptyState, Skeleton } from "@nexus/ui-core";
 import { CalendarClock, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
+import { ClassField, useClassChoices } from "../../app/ClassField";
+import { LastSynced } from "../../app/LastSynced";
 import { useRuntime } from "../../app/TenantRuntime";
 import { Publication } from "./Publication";
 import { AddSlotDialog } from "./AddSlotDialog";
@@ -36,11 +38,21 @@ export function WeekTab({ canManage, online, isStaff }: WeekTabProps) {
   const t = useText();
   const { locale } = useRuntime();
   const classGroups = useClassGroups();
-  const offerings = useSubjectOfferings();
   const subjects = useSubjects();
   const rooms = useRooms();
-  const allSlots = useTimetableSlots();
+  // Families and learners choose only among the classes that their own lessons name.
+  const ownSlots = useTimetableSlots(null, null, !isStaff);
+  const allOfferings = useSubjectOfferings(null, null, !isStaff);
   const [chosenGroupId, setChosenGroupId] = useState("");
+  const ownGroups = useMemo(() => {
+    if (isStaff) return undefined;
+    const classOf = new Map(allOfferings.data?.items.map((row) => [row.id, row.classGroupId]));
+    return new Set(
+      (ownSlots.data?.items ?? []).flatMap((slot) => classOf.get(slot.subjectOfferingId) ?? []),
+    );
+  }, [isStaff, allOfferings.data?.items, ownSlots.data?.items]);
+  const choices = useClassChoices(chosenGroupId, ownGroups);
+  const offerings = useSubjectOfferings(choices.yearId, null, !choices.loading);
   const [addOpen, setAddOpen] = useState(false);
   const maps = useMemo(
     () => ({
@@ -51,25 +63,16 @@ export function WeekTab({ canManage, online, isStaff }: WeekTabProps) {
     }),
     [offerings.data?.items, subjects.data?.items, rooms.data?.items, classGroups.data?.items],
   );
-  const visibleGroups = useMemo(() => {
-    const groups = classGroups.data?.items ?? [];
-    if (isStaff) return groups;
-    const allowedIds = new Set<string>();
-    for (const slot of allSlots.data?.items ?? []) {
-      const offering = maps.offerings.get(slot.subjectOfferingId);
-      if (offering) allowedIds.add(offering.classGroupId);
-    }
-    return groups.filter((group) => allowedIds.has(group.id));
-  }, [classGroups.data?.items, isStaff, allSlots.data?.items, maps.offerings]);
+  const visibleGroups = choices.rows;
   const effectiveGroupId = visibleGroups.some((group) => group.id === chosenGroupId)
     ? chosenGroupId
     : (visibleGroups[0]?.id ?? null);
-  const slots = useTimetableSlots(effectiveGroupId);
+  const slots = useTimetableSlots(effectiveGroupId, null, effectiveGroupId !== null);
   const loading =
-    (classGroups.isPending && !classGroups.data) ||
+    choices.loading ||
     (offerings.isPending && !offerings.data) ||
     (subjects.isPending && !subjects.data) ||
-    (!isStaff && allSlots.isPending && !allSlots.data);
+    (!isStaff && ownSlots.isPending && !ownSlots.data);
   const failed =
     (classGroups.isError && !classGroups.data) ||
     (offerings.isError && !offerings.data) ||
@@ -137,15 +140,18 @@ export function WeekTab({ canManage, online, isStaff }: WeekTabProps) {
   }
   return (
     <div className="space-y-4">
+      <LastSynced updatedAt={slots.dataUpdatedAt} />
       <div className="flex flex-wrap items-end justify-between gap-3">
-        {visibleGroups.length > 0 && (
-          <Select
-            label={t("m16.week.classGroup")}
-            options={visibleGroups.map((g) => ({ value: g.id, label: `${g.name} (${g.code})` }))}
-            value={effectiveGroupId ?? ""}
-            onChange={(event) => setChosenGroupId(event.target.value)}
-            containerClassName="w-full sm:w-64"
-          />
+        {(visibleGroups.length > 0 || choices.otherYears.length > 0) && (
+          <div className="flex w-full flex-wrap items-end gap-3 sm:w-auto">
+            <ClassField
+              choices={choices}
+              label={t("m16.week.classGroup")}
+              value={effectiveGroupId ?? ""}
+              onChange={setChosenGroupId}
+              containerClassName="w-full sm:w-64"
+            />
+          </div>
         )}
         {canManage && (
           <div className="flex flex-wrap items-center gap-3">

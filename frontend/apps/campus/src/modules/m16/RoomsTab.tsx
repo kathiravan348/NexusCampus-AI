@@ -3,6 +3,7 @@ import { formatNumber, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey }
 import { useMe, useTenant, useBellSchedules, useRooms } from "@nexus/services";
 import { Badge, Button, Card, EmptyState, Skeleton } from "@nexus/ui-core";
 import { Clock, DoorOpen } from "lucide-react";
+import { LastSynced } from "../../app/LastSynced";
 import { useRuntime } from "../../app/TenantRuntime";
 
 import { RoomSetup } from "./RoomSetup";
@@ -68,6 +69,7 @@ export function RoomsTab() {
 
   return (
     <div className="space-y-6">
+      <LastSynced updatedAt={rooms.dataUpdatedAt} />
       {manage && id && (
         <div key={id} className="space-y-3">
           <Select
