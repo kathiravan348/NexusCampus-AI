@@ -21,4 +21,9 @@ the sealed fields cannot be read again, and the start command stops with a messa
 The app token lives for a year and is renewed at each start.
 
 The demo refuses any database but `nexus_demo` on this machine and any environment but `dev`. It uses the `fake` AI provider and sends
-no health report. Accounts come with NEX-889.
+no health report.
+
+**Data** (NEX-888): `uv run --project backend nexus-demo reset matric` removes everything of the school and writes it anew; `create` does the
+same but stops when it exists. The people are the same each time; the dates move, so today is always in the second term. On a Sunday the
+school is closed. `save` keeps a copy of the whole demo in `backend/.demo-dumps/` (git-ignored) and `restore` brings it back; both ask first
+(`--yes` skips the question). A copy opens only with the key store that made it. Reset and restore need the database owner of the dev stack.
