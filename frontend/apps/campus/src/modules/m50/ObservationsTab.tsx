@@ -83,16 +83,13 @@ export function ObservationsTab({
   const [notice, setNotice] = useState<MessageKey | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const detailId = useId();
-  const observations = useStaffObservations();
-  const rows =
-    observations.data?.items.filter(
-      (row) => row.observedStaffProfileId === profileId && (manager || row.status !== "draft"),
-    ) ?? [];
+  const observations = useStaffObservations(profileId);
+  const rows = observations.data?.items.filter((row) => manager || row.status !== "draft") ?? [];
   const detail = useStaffObservation(
     rows.some((row) => row.id === selectedId) && !readFailed(observations) ? selectedId : null,
   );
 
-  if (!observations.data || readFailed(observations))
+  if (profileId !== null && (!observations.data || readFailed(observations)))
     return <TimeQueryState query={observations} />;
   return (
     <div className="space-y-3">

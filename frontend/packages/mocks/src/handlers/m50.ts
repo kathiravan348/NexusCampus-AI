@@ -11,7 +11,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
-import { found, get, list, ok, param, type RouteContext } from "./route";
+import { found, get, list, newest, ok, param, type RouteContext } from "./route";
 
 const APPRAISAL = { module: "M50", permission: "m50.appraisal.read" } as const;
 const PD = { module: "M50", permission: "m50.pd.read" } as const;
@@ -84,17 +84,26 @@ export const m50Handlers = [
   get("/appraisal-cycles", APPRAISAL, (ctx) =>
     list(
       ctx,
-      ofTenant(mockDb.appraisalCycles, ctx.viewer.tenantId),
+      [...ofTenant(mockDb.appraisalCycles, ctx.viewer.tenantId)].sort(
+        newest((row) => row.startsOn),
+      ),
       pageSchema(AppraisalCycleSchema),
     ),
   ),
   get("/staff-goals", APPRAISAL, (ctx) =>
-    list(ctx, filterByEmploymentScope(mockDb.staffGoals, ctx), pageSchema(StaffGoalSchema)),
+    list(
+      ctx,
+      // Goals without a date stand on top.
+      [...filterByEmploymentScope(mockDb.staffGoals, ctx)].sort(newest((row) => row.dueOn ?? "9")),
+      pageSchema(StaffGoalSchema),
+    ),
   ),
   get("/staff-observations", APPRAISAL, (ctx) => {
-    const rows = ofTenant(mockDb.staffObservations, ctx.viewer.tenantId).filter((row) =>
-      canSeeObservation(row, ctx.viewer),
-    );
+    const staff = param(ctx.url, "staffProfileId");
+    const rows = ofTenant(mockDb.staffObservations, ctx.viewer.tenantId)
+      .filter((row) => canSeeObservation(row, ctx.viewer))
+      .filter((row) => staff === null || row.observedStaffProfileId === staff)
+      .sort(newest((row) => row.observedAt));
     return list(ctx, rows, pageSchema(StaffObservationSchema));
   }),
   get("/staff-observations/:id", APPRAISAL, (ctx) => {
@@ -113,7 +122,9 @@ export const m50Handlers = [
       ctx.url,
       "appraisalCycleId",
     );
-    const scoped = filterByEmploymentScope(mockDb.appraisalReviews, ctx);
+    const scoped = [...filterByEmploymentScope(mockDb.appraisalReviews, ctx)].sort(
+      newest((row) => row.createdAt),
+    );
     const rows =
       appraisalCycleId === null
         ? scoped
@@ -135,11 +146,19 @@ export const m50Handlers = [
     return ok(AppraisalReviewSchema, row);
   }),
   get("/pd-courses", PD, (ctx) =>
-    list(ctx, ofTenant(mockDb.pdCourses, ctx.viewer.tenantId), pageSchema(PdCourseSchema)),
+    list(
+      ctx,
+      [...ofTenant(mockDb.pdCourses, ctx.viewer.tenantId)].sort(
+        newest((row) => row.startsOn ?? ""),
+      ),
+      pageSchema(PdCourseSchema),
+    ),
   ),
   get("/staff-certifications", APPRAISAL, (ctx) => {
     const tenantId = ctx.viewer.tenantId;
-    const tenantRows = ofTenant(mockDb.staffCertifications, tenantId);
+    const tenantRows = [...ofTenant(mockDb.staffCertifications, tenantId)].sort(
+      newest((row) => row.issuedOn),
+    );
     const requested = param(ctx.url, "staffProfileId");
     if (canManage(ctx.viewer)) {
       if (requested === null) return list(ctx, tenantRows, pageSchema(StaffCertificationSchema));

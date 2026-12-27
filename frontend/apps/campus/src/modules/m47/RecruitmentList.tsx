@@ -1,3 +1,4 @@
+import type { JobPost } from "@nexus/contracts";
 import { formatDate, isPseudoLocale, SOURCE_LOCALE, useText, type MessageKey } from "@nexus/i18n";
 import { useApplicants, useJobPosts } from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
@@ -11,6 +12,14 @@ import { JobPostActions } from "./JobPostActions";
 import { HrQueryState } from "./StaffList";
 
 const JOB_TONE = { draft: "neutral", published: "success", closed: "warning" } as const;
+
+const RANK = { published: 0, draft: 1, closed: 2 } as const;
+
+/** Posts that are open now first, then drafts, then the closed ones; the latest of each on top. */
+const inOrder = (rows: readonly JobPost[]) =>
+  [...rows].sort(
+    (a, b) => RANK[a.status] - RANK[b.status] || b.createdAt.localeCompare(a.createdAt),
+  );
 
 function JobApplicants({
   jobPostId,
@@ -125,7 +134,7 @@ export function RecruitmentList({
           <EmptyState title={t("m47.jobs.empty")} />
         ) : (
           <ul aria-label={t("m47.jobs.label")} className="space-y-3">
-            {jobs.data.items.map((job) => {
+            {inOrder(jobs.data.items).map((job) => {
               const selected = selectedJobPostId === job.id;
               const headingId = `m47-job-${job.id}`;
               return (

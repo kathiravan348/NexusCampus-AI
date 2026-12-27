@@ -6,11 +6,12 @@ import {
   useStaffClockEvents,
 } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
+import { Pager, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { ClockControl } from "./ClockControl";
-import { scopeToStaff, TimeQueryState, useM49StaffName } from "./StaffPicker";
+import { TimeQueryState, useM49StaffName } from "./StaffPicker";
 
 const WEEKDAY_KEY = {
   1: "m01.weekday.mon",
@@ -54,6 +55,7 @@ function formatWorked(minutes: number, safeLocale: string, t: ReturnType<typeof 
 }
 
 export interface AttendanceTabProps {
+  /** Whose records are shown; give each person a `key`, so nobody sees rows under another name. */
   readonly staffProfileId: string | null;
   readonly ownStaffProfileId: string | null;
 }
@@ -68,45 +70,39 @@ export function AttendanceTab({ staffProfileId, ownStaffProfileId }: AttendanceT
   const staffName = useM49StaffName();
 
   const shifts = useShifts();
-  const assignments = useShiftAssignments(staffProfileId);
-  const days = useStaffAttendanceDays(staffProfileId);
-  const events = useStaffClockEvents(staffProfileId);
+  const known = staffProfileId !== null;
+  const dayPages = usePageState();
+  const clockPages = usePageState();
+  const assignments = useShiftAssignments(staffProfileId, known);
+  const days = useStaffAttendanceDays(staffProfileId, {
+    page: dayPages.page,
+    pageSize: dayPages.pageSize,
+  });
+  const events = useStaffClockEvents(staffProfileId, {
+    page: clockPages.page,
+    pageSize: clockPages.pageSize,
+  });
+  // The button to clock in or out goes by the last event, whichever page is on the screen.
+  const latest = useStaffClockEvents(staffProfileId, { page: 1, pageSize: clockPages.pageSize });
 
   const shiftLoading = !shifts.data || readFailed(shifts);
-  const assignmentsLoading = !assignments.data || readFailed(assignments);
+  const assignmentsLoading = known && (!assignments.data || readFailed(assignments));
 
-  const scopedAssignments = assignments.data
-    ? [...scopeToStaff(assignments.data.items, staffProfileId, ownStaffProfileId)].sort(
-        (a, b) =>
-          (a.effectiveTo === null ? 0 : 1) - (b.effectiveTo === null ? 0 : 1) ||
-          b.effectiveFrom.localeCompare(a.effectiveFrom),
-      )
-    : [];
-  const currentShift =
-    scopedAssignments[0] && shifts.data
-      ? (shifts.data.items.find((row) => row.id === scopedAssignments[0]?.shiftId) ?? null)
-      : null;
-
-  const sortedDays = days.data
-    ? [...scopeToStaff(days.data.items, staffProfileId, ownStaffProfileId)].sort((a, b) =>
-        b.date.localeCompare(a.date),
-      )
-    : [];
-
-  const sortedEvents = events.data
-    ? [...scopeToStaff(events.data.items, staffProfileId, ownStaffProfileId)].sort((a, b) =>
-        b.at.localeCompare(a.at),
-      )
-    : [];
-  const isOwn = staffProfileId === null || staffProfileId === ownStaffProfileId;
+  const current = [...(assignments.data?.items ?? [])].sort(
+    (a, b) =>
+      (a.effectiveTo === null ? 0 : 1) - (b.effectiveTo === null ? 0 : 1) ||
+      b.effectiveFrom.localeCompare(a.effectiveFrom),
+  )[0];
+  const currentShift = shifts.data?.items.find((row) => row.id === current?.shiftId) ?? null;
+  const isOwn = staffProfileId === ownStaffProfileId;
 
   return (
     <div className="min-w-0 space-y-6">
       <ClockControl
-        events={sortedEvents}
+        events={latest.data?.items ?? []}
         isOwn={isOwn}
         ownStaffProfileId={ownStaffProfileId}
-        loading={!events.data && !readFailed(events)}
+        loading={known && !latest.data && !readFailed(latest)}
       />
       <section className="space-y-3" aria-labelledby="m49-shift-title">
         <h2 id="m49-shift-title" className="text-section-title font-semibold text-text-primary">
@@ -141,13 +137,13 @@ export function AttendanceTab({ staffProfileId, ownStaffProfileId }: AttendanceT
         <h2 id="m49-days-title" className="text-section-title font-semibold text-text-primary">
           {t("m49.attendance.title")}
         </h2>
-        {!days.data || readFailed(days) ? (
+        {known && (!days.data || readFailed(days)) ? (
           <TimeQueryState query={days} />
-        ) : sortedDays.length === 0 ? (
+        ) : !days.data?.items.length ? (
           <EmptyState title={t("m49.attendance.empty")} />
         ) : (
           <ul aria-label={t("m49.attendance.label")} className="space-y-3">
-            {sortedDays.map((day) => (
+            {days.data.items.map((day) => (
               <li
                 key={`${day.staffProfileId}-${day.date}`}
                 className="min-w-0 space-y-1 rounded-lg border border-border-default bg-bg-surface p-4"
@@ -181,19 +177,20 @@ export function AttendanceTab({ staffProfileId, ownStaffProfileId }: AttendanceT
             ))}
           </ul>
         )}
+        <Pager state={dayPages} data={days.data} loading={days.isFetching} />
       </section>
 
       <section className="space-y-3" aria-labelledby="m49-clock-title">
         <h2 id="m49-clock-title" className="text-section-title font-semibold text-text-primary">
           {t("m49.clock.title")}
         </h2>
-        {!events.data || readFailed(events) ? (
+        {known && (!events.data || readFailed(events)) ? (
           <TimeQueryState query={events} />
-        ) : sortedEvents.length === 0 ? (
+        ) : !events.data?.items.length ? (
           <EmptyState title={t("m49.clock.empty")} />
         ) : (
           <ul aria-label={t("m49.clock.label")} className="space-y-3">
-            {sortedEvents.map((event) => (
+            {events.data.items.map((event) => (
               <li
                 key={event.id}
                 className="min-w-0 space-y-1 rounded-lg border border-border-default bg-bg-surface p-4"
@@ -217,6 +214,7 @@ export function AttendanceTab({ staffProfileId, ownStaffProfileId }: AttendanceT
             ))}
           </ul>
         )}
+        <Pager state={clockPages} data={events.data} loading={events.isFetching} />
       </section>
     </div>
   );

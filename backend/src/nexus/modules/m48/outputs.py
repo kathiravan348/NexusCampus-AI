@@ -73,12 +73,13 @@ async def reveal(row: PayrollAnomalyFlag, cipher: FieldCipher) -> PayrollAnomaly
 async def filing_page(auth: Authorized, page: PageQuery) -> Page[StatutoryFilingOut]:
     if not (auth.grants.has(PAYROLL) or auth.grants.has(FILING)):
         raise forbidden()
-    return await read_page(auth, select(StatutoryFiling).order_by(StatutoryFiling.id), StatutoryFilingOut, page)
+    newest = select(StatutoryFiling).order_by(StatutoryFiling.period_end.desc(), StatutoryFiling.id)
+    return await read_page(auth, newest, StatutoryFilingOut, page)
 
 
 async def bank_file_page(auth: Authorized, page: PageQuery, pay_run_id: str | None) -> Page[BankPaymentFileOut]:
     await exists(auth, PayRun, pay_run_id)
-    statement = select(BankPaymentFile).order_by(BankPaymentFile.id)
+    statement = select(BankPaymentFile).order_by(BankPaymentFile.created_at.desc(), BankPaymentFile.id)
     if pay_run_id is not None:
         statement = statement.where(BankPaymentFile.pay_run_id == pay_run_id)
     return await read_page(auth, statement, BankPaymentFileOut, page)

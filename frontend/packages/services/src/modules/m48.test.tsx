@@ -48,6 +48,8 @@ const rvTomEmployment = STAFF_EMPLOYMENT.rvTom;
 const rvTomSlip = STAFF_PAY_IDS[rvTomEmployment].slip;
 const T = { timeout: 5000 };
 
+const PAGE = { page: 1, pageSize: 100 };
+
 describe("M48 hooks", () => {
   it("loads all M48 payroll endpoints for Riverside admin", async () => {
     signInAs({ ...ADMIN, tenantId: TENANT.riverside, userId: USER.rvHelen });
@@ -65,9 +67,8 @@ describe("M48 hooks", () => {
         payslipsBoth: usePayslips(rvPaidRun, rvTomProfile),
         payslip: usePayslip(rvTomSlip),
         noPayslip: usePayslip(null),
-        filings: useStatutoryFilings(),
-        bankFiles: useBankPaymentFiles(),
-        bankFilesByRun: useBankPaymentFiles(rvPaidRun),
+        filings: useStatutoryFilings(PAGE),
+        bankFiles: useBankPaymentFiles(PAGE),
         anomalyFlags: usePayrollAnomalyFlags(),
         anomalyFlagsByRun: usePayrollAnomalyFlags(rvPaidRun),
       }),
@@ -91,7 +92,6 @@ describe("M48 hooks", () => {
         expect(r.noPayslip.fetchStatus).toBe("idle");
         expect(r.filings.data?.total).toBe(1);
         expect(r.bankFiles.data?.total).toBe(1);
-        expect(r.bankFilesByRun.data?.items).toHaveLength(1);
         expect(r.anomalyFlags.data?.total).toBe(1);
         expect(r.anomalyFlagsByRun.data?.items).toHaveLength(1);
       },
@@ -135,8 +135,8 @@ describe("M48 hooks", () => {
         payRun: usePayRun(rvPaidRun),
         payslips: usePayslips(),
         payslip: usePayslip(rvTomSlip),
-        filings: useStatutoryFilings(),
-        bankFiles: useBankPaymentFiles(),
+        filings: useStatutoryFilings(PAGE),
+        bankFiles: useBankPaymentFiles(PAGE),
         anomalyFlags: usePayrollAnomalyFlags(),
       }),
       { wrapper: wrapper({ db, persistThrottleMs: 0 }) },

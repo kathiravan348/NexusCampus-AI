@@ -55,7 +55,12 @@ ReviewFilter = Annotated[str | None, Query(alias="appraisalReviewId")]
 
 @router.get("/appraisal-cycles")
 async def cycles(auth: Appraisal, page: Paging) -> Page[AppraisalCycleOut]:
-    return await read_page(auth, select(AppraisalCycle).order_by(AppraisalCycle.id), AppraisalCycleOut, page)
+    return await read_page(
+        auth,
+        select(AppraisalCycle).order_by(AppraisalCycle.starts_on.desc(), AppraisalCycle.id),
+        AppraisalCycleOut,
+        page,
+    )
 
 
 @router.get("/staff-goals")
@@ -63,13 +68,20 @@ async def goals(auth: Appraisal, page: Paging, employment: EmploymentFilter = No
     scope = await service.staff_scope(
         auth, StaffGoal.staff_employment_id, (employment or "").strip() or None, employment=True
     )
-    return await read_page(auth, select(StaffGoal).where(scope).order_by(StaffGoal.id), StaffGoalOut, page)
+    newest = select(StaffGoal).where(scope).order_by(StaffGoal.due_on.desc().nulls_first(), StaffGoal.id)
+    return await read_page(auth, newest, StaffGoalOut, page)
 
 
 @router.get("/staff-observations")
-async def observations(auth: Appraisal, page: Paging, cipher: Cipher) -> Page[StaffObservationOut]:
+async def observations(
+    auth: Appraisal, page: Paging, cipher: Cipher, staff: ProfileFilter = None
+) -> Page[StaffObservationOut]:
+    """`staffProfileId` narrows the list to the visits to one person's lessons, never beyond what the viewer may see."""
     scope = await service.observation_scope(auth)
-    statement = select(StaffObservation).where(scope).order_by(StaffObservation.id)
+    statement = select(StaffObservation).where(scope)
+    if staff is not None and staff.strip():
+        statement = statement.where(StaffObservation.observed_staff_profile_id == staff.strip())
+    statement = statement.order_by(StaffObservation.observed_at.desc(), StaffObservation.id)
     return await service.sealed_page(auth, statement, page, cipher, service.observation_out)
 
 
@@ -91,7 +103,7 @@ async def reviews(
     scope = await service.staff_scope(
         auth, AppraisalReview.staff_employment_id, (employment or "").strip() or None, employment=True
     )
-    statement = select(AppraisalReview).where(scope).order_by(AppraisalReview.id)
+    statement = select(AppraisalReview).where(scope).order_by(AppraisalReview.created_at.desc(), AppraisalReview.id)
     if cycle is not None:
         statement = statement.where(AppraisalReview.appraisal_cycle_id == cycle)
     return await service.sealed_page(auth, statement, page, cipher, service.review_out)
@@ -108,13 +120,17 @@ async def review(auth: Appraisal, review_id: str, cipher: Cipher) -> AppraisalRe
 
 @router.get("/pd-courses")
 async def courses(auth: PdRead, page: Paging) -> Page[PdCourseOut]:
-    return await read_page(auth, select(PdCourse).order_by(PdCourse.id), PdCourseOut, page)
+    return await read_page(
+        auth, select(PdCourse).order_by(PdCourse.starts_on.desc().nulls_last(), PdCourse.id), PdCourseOut, page
+    )
 
 
 @router.get("/staff-certifications")
 async def certifications(auth: Appraisal, page: Paging, staff: ProfileFilter = None) -> Page[StaffCertificationOut]:
     scope = await service.staff_scope(auth, StaffCertification.staff_profile_id, (staff or "").strip() or None)
-    statement = select(StaffCertification).where(scope).order_by(StaffCertification.id)
+    statement = (
+        select(StaffCertification).where(scope).order_by(StaffCertification.issued_on.desc(), StaffCertification.id)
+    )
     return await read_page(auth, statement, StaffCertificationOut, page)
 
 

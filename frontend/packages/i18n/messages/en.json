@@ -18359,6 +18359,22 @@
     "message": "Staff employment records",
     "description": "Accessible label of the staff records list."
   },
+  "m47.staff.search": {
+    "message": "Search by name or employee number",
+    "description": "Label of the search field above the staff records."
+  },
+  "m47.staff.statusFilter": {
+    "message": "Status",
+    "description": "Label of the status filter above the staff records."
+  },
+  "m47.staff.allStatuses": {
+    "message": "All statuses",
+    "description": "Option of the staff status filter that shows everyone."
+  },
+  "m47.staff.noMatches": {
+    "message": "No staff match",
+    "description": "Empty state title when a search or filter matches no staff records."
+  },
   "m47.staff.empty": {
     "message": "No staff records yet",
     "description": "Empty state when there are no staff employment records."
@@ -19547,6 +19563,30 @@
     "message": "Demo withholding",
     "description": "Pay component name for component code DEMO_WITHHOLDING."
   },
+  "m48.component.da": {
+    "message": "Dearness allowance",
+    "description": "Name of a pay component on a payslip in India."
+  },
+  "m48.component.hra": {
+    "message": "House rent allowance",
+    "description": "Name of a pay component on a payslip in India."
+  },
+  "m48.component.travel": {
+    "message": "Travel allowance",
+    "description": "Name of a pay component on a payslip in India."
+  },
+  "m48.component.pf": {
+    "message": "Provident fund",
+    "description": "Name of a pay component on a payslip in India."
+  },
+  "m48.component.esi": {
+    "message": "State insurance (ESI)",
+    "description": "Name of a pay component on a payslip in India."
+  },
+  "m48.component.ptax": {
+    "message": "Professional tax",
+    "description": "Name of a pay component on a payslip in India."
+  },
   "m48.runs.title": {
     "message": "Pay runs",
     "description": "Section heading for the list of institution pay runs."
@@ -19738,6 +19778,14 @@
   "m48.filingKind.monthlyWithholding": {
     "message": "Monthly withholding",
     "description": "Statutory filing kind: monthly payroll withholding return."
+  },
+  "m48.filingKind.providentFund": {
+    "message": "Provident fund",
+    "description": "Kind of statutory payroll filing in India."
+  },
+  "m48.filingKind.stateInsurance": {
+    "message": "State insurance (ESI)",
+    "description": "Kind of statutory payroll filing in India."
   },
   "m48.filingStatus.draft": {
     "message": "Draft",
@@ -20226,6 +20274,14 @@
   "m49.leave.unknownType": {
     "message": "Leave",
     "description": "Fallback leave type name when the leave type record cannot be found."
+  },
+  "m49.toDecide.title": {
+    "message": "Leave waiting for a decision",
+    "description": "Heading and list label of the leave requests of all staff that an approver still has to decide."
+  },
+  "m49.toDecide.empty": {
+    "message": "No leave is waiting for a decision",
+    "description": "Empty state when no leave request of any staff member is pending."
   },
   "m49.requests.title": {
     "message": "Leave requests",

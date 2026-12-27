@@ -1,6 +1,6 @@
 """M49 read endpoints (shapes, scoping and errors as `m49.ts`, NEX-441)."""
 
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Query, Request, Response
 from sqlalchemy import select
@@ -40,6 +40,7 @@ Cipher = Annotated[FieldCipher, Depends(cipher_of)]
 Clock = Annotated[Authorized, Depends(require(writes.CLOCK, "M49"), scope="function")]
 Approve = Annotated[Authorized, Depends(require(service.APPROVE, "M49"), scope="function")]
 StaffFilter = Annotated[str | None, Query(alias="staffProfileId")]
+LeaveStatusFilter = Literal["pending", "approved", "rejected", "cancelled"] | None
 
 
 @router.get("/shifts")
@@ -56,7 +57,7 @@ async def shift_assignments(auth: Attendance, page: Paging, staff: StaffFilter =
 
 @router.get("/staff-clock-events")
 async def clock_events(auth: Attendance, page: Paging, staff: StaffFilter = None) -> Page[StaffClockEventOut]:
-    statement = select(StaffClockEvent).order_by(StaffClockEvent.id)
+    statement = select(StaffClockEvent).order_by(StaffClockEvent.at.desc(), StaffClockEvent.id)
     all_rows = auth.grants.has(service.MANAGE)
     return await service.scoped_page(auth, page, statement, StaffClockEvent, StaffClockEventOut, staff, all_rows)
 
@@ -64,7 +65,7 @@ async def clock_events(auth: Attendance, page: Paging, staff: StaffFilter = None
 @router.get("/staff-attendance-days")
 async def attendance_days(auth: Attendance, page: Paging, staff: StaffFilter = None) -> Page[StaffAttendanceDayOut]:
     model = StaffAttendanceDay
-    statement = select(model).order_by(model.date, model.staff_profile_id)
+    statement = select(model).order_by(model.date.desc(), model.staff_profile_id)
     all_rows = auth.grants.has(service.MANAGE)
     return await service.scoped_page(auth, page, statement, model, StaffAttendanceDayOut, staff, all_rows)
 
@@ -89,9 +90,9 @@ async def leave_balances(auth: Leave, page: Paging, staff: StaffFilter = None) -
 
 @router.get("/staff-leave-requests")
 async def leave_requests(
-    auth: Leave, page: Paging, cipher: Cipher, staff: StaffFilter = None
+    auth: Leave, page: Paging, cipher: Cipher, staff: StaffFilter = None, status: LeaveStatusFilter = None
 ) -> Page[StaffLeaveRequestOut]:
-    return await service.leave_page(auth, page, staff, cipher)
+    return await service.leave_page(auth, page, staff, cipher, status)
 
 
 @router.get("/staff-leave-requests/{request_id}")

@@ -9268,6 +9268,10 @@
     "valid": true
   },
   {
+    "text": "Dearness allowance",
+    "valid": true
+  },
+  {
     "text": "Debit",
     "valid": true
   },
@@ -14596,6 +14600,10 @@
     "valid": true
   },
   {
+    "text": "House rent allowance",
+    "valid": true
+  },
+  {
     "text": "House standings",
     "valid": true
   },
@@ -19920,6 +19928,10 @@
     "valid": true
   },
   {
+    "text": "No leave is waiting for a decision",
+    "valid": true
+  },
+  {
     "text": "No leave requests yet",
     "valid": true
   },
@@ -20509,6 +20521,10 @@
   },
   {
     "text": "No squad members yet",
+    "valid": true
+  },
+  {
+    "text": "No staff match",
     "valid": true
   },
   {
@@ -23940,6 +23956,10 @@
     "valid": true
   },
   {
+    "text": "Professional tax",
+    "valid": true
+  },
+  {
     "text": "Profile",
     "valid": true
   },
@@ -24085,6 +24105,10 @@
   },
   {
     "text": "Protocol",
+    "valid": true
+  },
+  {
+    "text": "Provident fund",
     "valid": true
   },
   {
@@ -27676,6 +27700,10 @@
     "valid": true
   },
   {
+    "text": "Search by name or employee number",
+    "valid": true
+  },
+  {
     "text": "Search by name or learner number…",
     "valid": true
   },
@@ -29541,6 +29569,10 @@
   },
   {
     "text": "Starts: {time}",
+    "valid": true
+  },
+  {
+    "text": "State insurance (ESI)",
     "valid": true
   },
   {
@@ -32769,6 +32801,10 @@
   },
   {
     "text": "Travel",
+    "valid": true
+  },
+  {
+    "text": "Travel allowance",
     "valid": true
   },
   {
@@ -50368,6 +50404,10 @@
     "valid": true
   },
   {
+    "text": "कोई कर्मचारी मेल नहीं खाता",
+    "valid": true
+  },
+  {
     "text": "कोई कार्बन रिपोर्ट नहीं।",
     "valid": true
   },
@@ -50421,6 +50461,10 @@
   },
   {
     "text": "कोई छवि कॉन्फ़िगर नहीं",
+    "valid": true
+  },
+  {
+    "text": "कोई छुट्टी अनुरोध निर्णय की प्रतीक्षा में नहीं है",
     "valid": true
   },
   {
@@ -56000,6 +56044,10 @@
     "valid": true
   },
   {
+    "text": "नाम या कर्मचारी संख्या से खोजें",
+    "valid": true
+  },
+  {
     "text": "नाम या नंबर लिखें…",
     "valid": true
   },
@@ -56349,6 +56397,10 @@
   },
   {
     "text": "निर्णय की प्रतीक्षा में खरीद अनुरोध",
+    "valid": true
+  },
+  {
+    "text": "निर्णय की प्रतीक्षा में छुट्टी अनुरोध",
     "valid": true
   },
   {
@@ -62156,6 +62208,10 @@
     "valid": true
   },
   {
+    "text": "भविष्य निधि",
+    "valid": true
+  },
+  {
     "text": "भविष्य से पहले की मान्य तिथि और समय दर्ज करें",
     "valid": true
   },
@@ -62588,6 +62644,10 @@
     "valid": true
   },
   {
+    "text": "मकान किराया भत्ता",
+    "valid": true
+  },
+  {
     "text": "मछली",
     "valid": true
   },
@@ -62749,6 +62809,10 @@
   },
   {
     "text": "मस्टर रोल से एक शिक्षार्थी चुनें।",
+    "valid": true
+  },
+  {
+    "text": "महँगाई भत्ता",
     "valid": true
   },
   {
@@ -65040,6 +65104,10 @@
     "valid": true
   },
   {
+    "text": "यात्रा भत्ता",
+    "valid": true
+  },
+  {
     "text": "यात्रा भुगतान माफ़ करें",
     "valid": true
   },
@@ -65497,6 +65565,10 @@
   },
   {
     "text": "राउंड: {rounds}",
+    "valid": true
+  },
+  {
+    "text": "राज्य बीमा (ESI)",
     "valid": true
   },
   {
@@ -68005,6 +68077,10 @@
   },
   {
     "text": "व्यय",
+    "valid": true
+  },
+  {
+    "text": "व्यवसाय कर",
     "valid": true
   },
   {
@@ -73573,6 +73649,10 @@
   },
   {
     "text": "அகற்று",
+    "valid": true
+  },
+  {
+    "text": "அகவிலைப்படி",
     "valid": true
   },
   {
@@ -82613,6 +82693,10 @@
   },
   {
     "text": "எந்த வழியும்",
+    "valid": true
+  },
+  {
+    "text": "எந்த விடுப்பும் முடிவுக்காகக் காத்திருக்கவில்லை",
     "valid": true
   },
   {
@@ -92768,6 +92852,10 @@
     "valid": true
   },
   {
+    "text": "தொழில் வரி",
+    "valid": true
+  },
+  {
     "text": "தொழில்துறை பயிற்சி",
     "valid": true
   },
@@ -96816,6 +96904,10 @@
     "valid": true
   },
   {
+    "text": "பயணப்படி",
+    "valid": true
+  },
+  {
     "text": "பயணம்",
     "valid": true
   },
@@ -98864,6 +98956,10 @@
     "valid": true
   },
   {
+    "text": "பெயர் அல்லது பணியாளர் எண்ணால் தேடு",
+    "valid": true
+  },
+  {
     "text": "பெயர் இரு பக்கமும் மாற்றப்பட்டது",
     "valid": true
   },
@@ -99341,6 +99437,10 @@
   },
   {
     "text": "பொருந்தும் நிகழ்வுகள்",
+    "valid": true
+  },
+  {
+    "text": "பொருந்தும் பணியாளர்கள் இல்லை",
     "valid": true
   },
   {
@@ -100560,6 +100660,10 @@
     "valid": true
   },
   {
+    "text": "மாநிலக் காப்பீடு (ESI)",
+    "valid": true
+  },
+  {
     "text": "மாநிலம் அல்லது பகுதி",
     "valid": true
   },
@@ -101541,6 +101645,10 @@
   },
   {
     "text": "முடிவுக்காகக் காத்திருக்கும் விடுப்பு",
+    "valid": true
+  },
+  {
+    "text": "முடிவுக்காகக் காத்திருக்கும் விடுப்புகள்",
     "valid": true
   },
   {
@@ -103856,6 +103964,10 @@
     "valid": true
   },
   {
+    "text": "வருங்கால வைப்பு நிதி",
+    "valid": true
+  },
+  {
     "text": "வருமானம்",
     "valid": true
   },
@@ -105941,6 +106053,10 @@
   },
   {
     "text": "வீட்டு முகவரி",
+    "valid": true
+  },
+  {
+    "text": "வீட்டு வாடகைப்படி",
     "valid": true
   },
   {

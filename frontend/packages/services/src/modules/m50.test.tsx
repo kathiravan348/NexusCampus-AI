@@ -48,7 +48,7 @@ describe("M50 hooks", () => {
         cycles: useAppraisalCycles(),
         goals: useStaffGoals(),
         goalsByEmp: useStaffGoals(STAFF_EMPLOYMENT.rvTom),
-        observations: useStaffObservations(),
+        observations: useStaffObservations(rvTomProfile),
         observation: useStaffObservation(rvIds.observation),
         noObservation: useStaffObservation(null),
         reviews: useAppraisalReviews(),
@@ -118,7 +118,7 @@ describe("M50 hooks", () => {
       () => ({
         cycles: useAppraisalCycles(),
         goals: useStaffGoals(),
-        observations: useStaffObservations(),
+        observations: useStaffObservations(rvTomProfile),
         observation: useStaffObservation(rvIds.observation),
         reviews: useAppraisalReviews(),
         review: useAppraisalReview(rvIds.review),

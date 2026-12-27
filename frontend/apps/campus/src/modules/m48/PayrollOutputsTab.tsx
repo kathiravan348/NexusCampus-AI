@@ -10,6 +10,7 @@ import {
 } from "@nexus/i18n";
 import { useBankPaymentFiles, usePayRuns, useStatutoryFilings } from "@nexus/services";
 import { Badge, EmptyState } from "@nexus/ui-core";
+import { Pager, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
@@ -42,13 +43,12 @@ function BankFilesSection() {
   const calendarDate = useCalendarDate();
   const dateTime = (instant: string) => formatDateTime(instant, { locale: safe, timeZone });
 
-  const bankFiles = useBankPaymentFiles();
+  const paging = usePageState();
+  const bankFiles = useBankPaymentFiles({ page: paging.page, pageSize: paging.pageSize });
   const payRuns = usePayRuns();
   const runsById = new Map((payRuns.data?.items ?? []).map((run) => [run.id, run]));
 
-  const sorted = bankFiles.data
-    ? [...bankFiles.data.items].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-    : [];
+  const rows = bankFiles.data?.items ?? [];
 
   return (
     <section className="space-y-3" aria-labelledby="m48-bank-files-title">
@@ -57,11 +57,11 @@ function BankFilesSection() {
       </h2>
       {!bankFiles.data || readFailed(bankFiles) ? (
         <PayrollQueryState query={bankFiles} />
-      ) : sorted.length === 0 ? (
+      ) : rows.length === 0 ? (
         <EmptyState title={t("m48.bankFiles.empty")} />
       ) : (
         <ul aria-label={t("m48.bankFiles.label")} className="space-y-3">
-          {sorted.map((file) => {
+          {rows.map((file) => {
             const run = runsById.get(file.payRunId);
             const heading = run
               ? t("m48.period.range", {
@@ -101,6 +101,7 @@ function BankFilesSection() {
           })}
         </ul>
       )}
+      <Pager state={paging} data={bankFiles.data} loading={bankFiles.isFetching} />
     </section>
   );
 }
@@ -117,12 +118,9 @@ export function PayrollOutputsTab({ canReadPayroll }: PayrollOutputsTabProps) {
   const calendarDate = useCalendarDate();
   const dateTime = (instant: string) => formatDateTime(instant, { locale: safe, timeZone });
 
-  const filings = useStatutoryFilings();
-  const sortedFilings = filings.data
-    ? [...filings.data.items].sort(
-        (a, b) => b.periodEnd.localeCompare(a.periodEnd) || b.createdAt.localeCompare(a.createdAt),
-      )
-    : [];
+  const paging = usePageState();
+  const filings = useStatutoryFilings({ page: paging.page, pageSize: paging.pageSize });
+  const rows = filings.data?.items ?? [];
 
   return (
     <div className="min-w-0 space-y-6">
@@ -132,11 +130,11 @@ export function PayrollOutputsTab({ canReadPayroll }: PayrollOutputsTabProps) {
         </h2>
         {!filings.data || readFailed(filings) ? (
           <PayrollQueryState query={filings} />
-        ) : sortedFilings.length === 0 ? (
+        ) : rows.length === 0 ? (
           <EmptyState title={t("m48.filings.empty")} />
         ) : (
           <ul aria-label={t("m48.filings.label")} className="space-y-3">
-            {sortedFilings.map((filing) => (
+            {rows.map((filing) => (
               <li
                 key={filing.id}
                 className="min-w-0 space-y-1.5 rounded-lg border border-border-default bg-bg-surface p-4"
@@ -180,6 +178,7 @@ export function PayrollOutputsTab({ canReadPayroll }: PayrollOutputsTabProps) {
             ))}
           </ul>
         )}
+        <Pager state={paging} data={filings.data} loading={filings.isFetching} />
       </section>
       {canReadPayroll && <BankFilesSection />}
     </div>

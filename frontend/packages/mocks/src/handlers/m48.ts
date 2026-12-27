@@ -11,7 +11,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
-import { found, get, list, ok, param } from "./route";
+import { found, get, list, newest, ok, param } from "./route";
 
 const PAYROLL = { module: "M48", permission: "m48.payroll.read" } as const;
 const FILING = { module: "M48", permission: ["m48.payroll.read", "m48.filing.manage"] } as const;
@@ -67,7 +67,11 @@ export const m48Handlers = [
     return list(ctx, rows, pageSchema(SalaryStructureSchema));
   }),
   get("/pay-runs", PAYROLL, (ctx) =>
-    list(ctx, ofTenant(mockDb.payRuns, ctx.viewer.tenantId), pageSchema(PayRunSchema)),
+    list(
+      ctx,
+      [...ofTenant(mockDb.payRuns, ctx.viewer.tenantId)].sort(newest((row) => row.payDate)),
+      pageSchema(PayRunSchema),
+    ),
   ),
   get("/pay-runs/:id", PAYROLL, (ctx) => {
     const row = found(
@@ -79,9 +83,10 @@ export const m48Handlers = [
     const tenantId = ctx.viewer.tenantId;
     const payRunId = tenantFilter(mockDb.payRuns, tenantId, ctx.url, "payRunId");
     const requestedStaff = param(ctx.url, "staffProfileId");
-    const tenantRows = ofTenant(mockDb.payslips, tenantId).filter(
-      (row) => payRunId === null || row.payRunId === payRunId,
-    );
+    const payDates = new Map(mockDb.payRuns.map((run) => [run.id, run.payDate]));
+    const tenantRows = ofTenant(mockDb.payslips, tenantId)
+      .filter((row) => payRunId === null || row.payRunId === payRunId)
+      .sort(newest((row) => payDates.get(row.payRunId) ?? ""));
 
     if (canReadAllPayroll(ctx.viewer)) {
       if (requestedStaff === null) return list(ctx, tenantRows, pageSchema(PayslipSchema));
@@ -122,15 +127,17 @@ export const m48Handlers = [
   get("/statutory-filings", FILING, (ctx) =>
     list(
       ctx,
-      ofTenant(mockDb.statutoryFilings, ctx.viewer.tenantId),
+      [...ofTenant(mockDb.statutoryFilings, ctx.viewer.tenantId)].sort(
+        newest((row) => row.periodEnd),
+      ),
       pageSchema(StatutoryFilingSchema),
     ),
   ),
   get("/bank-payment-files", PAYROLL, (ctx) => {
     const payRunId = tenantFilter(mockDb.payRuns, ctx.viewer.tenantId, ctx.url, "payRunId");
-    const rows = ofTenant(mockDb.bankPaymentFiles, ctx.viewer.tenantId).filter(
-      (row) => payRunId === null || row.payRunId === payRunId,
-    );
+    const rows = ofTenant(mockDb.bankPaymentFiles, ctx.viewer.tenantId)
+      .filter((row) => payRunId === null || row.payRunId === payRunId)
+      .sort(newest((row) => row.createdAt));
     return list(ctx, rows, pageSchema(BankPaymentFileSchema));
   }),
   get("/payroll-anomaly-flags", PAYROLL, (ctx) => {

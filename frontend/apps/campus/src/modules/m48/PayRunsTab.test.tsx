@@ -46,7 +46,7 @@ describe("PayRunsTab & PayrollOutputsTab (M48)", () => {
     const runSlips = await screen.findByRole("list", { name: "Pay run payslips" });
     const slipItems = within(runSlips).getAllByRole("listitem");
     expect(slipItems).toHaveLength(3);
-    expect(within(runSlips).getByText("Staff member 2")).toBeInTheDocument();
+    expect(within(runSlips).getByText("Thomas Walsh")).toBeInTheDocument();
 
     // Lines and bank digits hidden until one payslip is opened
     expect(screen.queryByText("Basic pay")).not.toBeInTheDocument();

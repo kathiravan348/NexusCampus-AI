@@ -15,6 +15,7 @@ import { WifiOff } from "lucide-react";
 import { useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
+import { useStaffNames } from "../../app/useStaffNames";
 import { LoadState, readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { useStaffName } from "../m41/SessionSchedule";
@@ -48,13 +49,16 @@ export function PayrollQueryState({ query }: PayrollQueryStateProps) {
   return <LoadState />;
 }
 
-/** Staff display name via `useStaffName`, with a numbered fallback when another name is unavailable. */
+/** Staff display name from the staff list where the viewer may read it, else via `useStaffName`, with a numbered fallback when another name is unavailable. */
 export function useM48StaffName() {
   const t = useText();
   const me = useMe();
+  const names = useStaffNames();
   const staffName = useStaffName();
   const fallback = t("m41.sessions.staff");
   return (staffProfileId: string, index?: number) => {
+    const listed = names.get(staffProfileId);
+    if (listed !== undefined) return listed;
     const resolved = staffName(staffProfileId);
     if (resolved !== fallback) return resolved;
     if (

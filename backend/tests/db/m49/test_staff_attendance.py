@@ -183,6 +183,36 @@ def test_staff_see_only_their_own(client: TestClient, kc: FakeKeycloak) -> None:
     assert client.get(API + "leave-types").status_code == 403
 
 
+def test_lists_start_with_the_newest_and_leave_to_decide_with_the_next(
+    client: TestClient, kc: FakeKeycloak, attendance: Engine
+) -> None:
+    with attendance.begin() as conn:
+        for table, id_, changes in (
+            (
+                "staff_clock_events",
+                "m49-ce-a",
+                "id = 'm49-ce-0', client_id = gen_random_uuid(), at = at - '1 day'::interval",
+            ),
+            ("staff_leave_requests", "m49-lr-a", "id = 'm49-lr-0', \"from\" = '2026-12-10', \"to\" = '2026-12-10'"),
+            (
+                "staff_leave_requests",
+                "m49-lr-a",
+                "id = 'm49-lr-1', \"from\" = '2026-11-10', \"to\" = '2026-11-10', status = 'cancelled'",
+            ),
+        ):
+            conn.execute(text(f"CREATE TEMP TABLE copy ON COMMIT DROP AS SELECT * FROM {table} WHERE id = '{id_}'"))  # noqa: S608
+            conn.execute(text(f"UPDATE copy SET {changes}"))  # noqa: S608
+            conn.execute(text(f"INSERT INTO {table} SELECT * FROM copy"))  # noqa: S608
+            conn.execute(text("DROP TABLE copy"))
+    sign_in(client, kc)
+    assert _ids(client, "staff-clock-events", staffProfileId=ARJUN) == ["m49-ce-a", "m49-ce-0"]
+    assert _ids(client, "staff-leave-requests", staffProfileId=ARJUN) == ["m49-lr-a", "m49-lr-0", "m49-lr-1"]
+    assert _ids(client, "staff-leave-requests", status="pending") == ["m49-lr-0", "m49-lr", "m49-lr-a"]
+    assert client.get(API + "staff-leave-requests", params={"status": "maybe"}).status_code == 400
+    sign_in(client, kc, **TEACHER)
+    assert _ids(client, "staff-leave-requests", status="pending") == ["m49-lr-0", "m49-lr-a"]
+
+
 @pytest.mark.usefixtures("attendance")
 def test_manager_without_approve_gets_redacted_leave(client: TestClient, kc: FakeKeycloak, attendance: Engine) -> None:
     with attendance.begin() as conn:

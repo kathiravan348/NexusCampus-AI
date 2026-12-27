@@ -1,16 +1,12 @@
+import type { StaffMember } from "@nexus/contracts";
 import { useText } from "@nexus/i18n";
-import {
-  useLeaveBalances,
-  useMe,
-  useShiftAssignments,
-  useStaffAttendanceDays,
-  useStaffClockEvents,
-  useStaffLeaveRequests,
-} from "@nexus/services";
+import { useLeaveBalances, useMe, useShiftAssignments, useStaffMembers } from "@nexus/services";
 import { EmptyState, Select } from "@nexus/ui-core";
 import { useOnline } from "../../app/RouteGuard";
+import { useRuntime } from "../../app/TenantRuntime";
+import { useStaffNames } from "../../app/useStaffNames";
 import { LoadState, readFailed } from "../m35/MasteryList";
-import { useStaffName } from "../m41/SessionSchedule";
+import { dayIn, useStaffName } from "../m41/SessionSchedule";
 
 export interface TimeQueryStateProps {
   readonly query: {
@@ -30,24 +26,16 @@ export function TimeQueryState({ query }: TimeQueryStateProps) {
   return <LoadState />;
 }
 
-/** Filters unfiltered tenant rows to the viewer's own profile when no staff member is selected. */
-export function scopeToStaff<T extends { readonly staffProfileId: string }>(
-  items: readonly T[],
-  staffProfileId: string | null,
-  ownStaffProfileId: string | null,
-): readonly T[] {
-  if (staffProfileId !== null) return items;
-  if (ownStaffProfileId === null) return [];
-  return items.filter((row) => row.staffProfileId === ownStaffProfileId);
-}
-
-/** Staff display name via `useStaffName`, with a numbered fallback when another name is unavailable. */
+/** Staff display name from the staff list where the viewer may read it, else via `useStaffName`, with a numbered fallback when another name is unavailable. */
 export function useM49StaffName() {
   const t = useText();
   const me = useMe();
+  const names = useStaffNames();
   const staffName = useStaffName();
   const fallback = t("m41.sessions.staff");
   return (staffProfileId: string, index?: number) => {
+    const listed = names.get(staffProfileId);
+    if (listed !== undefined) return listed;
     const resolved = staffName(staffProfileId);
     if (resolved !== fallback) return resolved;
     if (
@@ -63,89 +51,6 @@ export function useM49StaffName() {
   };
 }
 
-function uniqueOtherIds(
-  groups: readonly (readonly { readonly staffProfileId: string }[] | undefined)[],
-  ownStaffProfileId: string | null,
-  selected: string | null,
-): string[] {
-  const ids = new Set<string>();
-  for (const rows of groups) {
-    if (!rows) continue;
-    for (const row of rows) {
-      if (row.staffProfileId !== ownStaffProfileId) ids.add(row.staffProfileId);
-    }
-  }
-  if (selected !== null && selected !== ownStaffProfileId) ids.add(selected);
-  return [...ids].sort((a, b) => a.localeCompare(b));
-}
-
-function StaffSelect({
-  value,
-  onChange,
-  otherIds,
-}: {
-  readonly value: string | null;
-  readonly onChange: (staffProfileId: string | null) => void;
-  readonly otherIds: readonly string[];
-}) {
-  const t = useText();
-  const staffName = useM49StaffName();
-  const options = [
-    { value: "", label: t("m49.picker.mine") },
-    ...otherIds.map((id, index) => ({ value: id, label: staffName(id, index) })),
-  ];
-  return (
-    <Select
-      label={t("m49.picker.label")}
-      value={value ?? ""}
-      onChange={(event) => onChange(event.target.value || null)}
-      options={options}
-      className="min-h-11"
-      containerClassName="max-w-sm"
-    />
-  );
-}
-
-function StaffPickerAttendanceOnly({
-  value,
-  onChange,
-  ownStaffProfileId,
-}: Omit<StaffPickerProps, "canReadAllLeave">) {
-  const assignments = useShiftAssignments(null);
-  const days = useStaffAttendanceDays(null);
-  const events = useStaffClockEvents(null);
-  const otherIds = uniqueOtherIds(
-    [assignments.data?.items, days.data?.items, events.data?.items],
-    ownStaffProfileId,
-    value,
-  );
-  return <StaffSelect value={value} onChange={onChange} otherIds={otherIds} />;
-}
-
-function StaffPickerWithLeave({
-  value,
-  onChange,
-  ownStaffProfileId,
-}: Omit<StaffPickerProps, "canReadAllLeave">) {
-  const assignments = useShiftAssignments(null);
-  const days = useStaffAttendanceDays(null);
-  const events = useStaffClockEvents(null);
-  const balances = useLeaveBalances(null);
-  const requests = useStaffLeaveRequests(null);
-  const otherIds = uniqueOtherIds(
-    [
-      assignments.data?.items,
-      days.data?.items,
-      events.data?.items,
-      balances.data?.items,
-      requests.data?.items,
-    ],
-    ownStaffProfileId,
-    value,
-  );
-  return <StaffSelect value={value} onChange={onChange} otherIds={otherIds} />;
-}
-
 export interface StaffPickerProps {
   readonly value: string | null;
   readonly onChange: (staffProfileId: string | null) => void;
@@ -153,20 +58,43 @@ export interface StaffPickerProps {
   readonly canReadAllLeave: boolean;
 }
 
-/** Staff member selector for admins (`m49.policy.manage`) and approvers (`m49.leave.approve`). */
+/**
+ * Staff member selector for admins (`m49.policy.manage`) and approvers (`m49.leave.approve`): the staff
+ * list by name, those who left at the end. Without the right to read it, everyone with a shift or leave.
+ */
 export function StaffPicker({
   value,
   onChange,
   ownStaffProfileId,
   canReadAllLeave,
 }: StaffPickerProps) {
-  return canReadAllLeave ? (
-    <StaffPickerWithLeave value={value} onChange={onChange} ownStaffProfileId={ownStaffProfileId} />
-  ) : (
-    <StaffPickerAttendanceOnly
-      value={value}
-      onChange={onChange}
-      ownStaffProfileId={ownStaffProfileId}
+  const t = useText();
+  const { timeZone } = useRuntime();
+  const staffName = useM49StaffName();
+  const readsStaff = useMe().data?.permissions.includes("m47.staff.read") ?? false;
+  const members = useStaffMembers(readsStaff);
+  const assignments = useShiftAssignments(null, !readsStaff);
+  const balances = useLeaveBalances(null, !readsStaff && canReadAllLeave);
+  const today = dayIn(timeZone, new Date());
+  const left = (row: StaffMember) => Number(row.effectiveTo !== null && row.effectiveTo < today);
+  const listed = readsStaff
+    ? [...(members.data?.items ?? [])].sort((a, b) => left(a) - left(b))
+    : [...(assignments.data?.items ?? []), ...(balances.data?.items ?? [])].sort((a, b) =>
+        a.staffProfileId.localeCompare(b.staffProfileId),
+      );
+  const others = new Set([...listed.map((row) => row.staffProfileId), ...(value ? [value] : [])]);
+  if (ownStaffProfileId !== null) others.delete(ownStaffProfileId);
+  return (
+    <Select
+      label={t("m49.picker.label")}
+      value={value ?? ""}
+      onChange={(event) => onChange(event.target.value || null)}
+      options={[
+        { value: "", label: t("m49.picker.mine") },
+        ...[...others].map((id, index) => ({ value: id, label: staffName(id, index) })),
+      ]}
+      className="min-h-11"
+      containerClassName="max-w-sm"
     />
   );
 }

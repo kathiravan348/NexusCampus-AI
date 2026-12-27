@@ -53,8 +53,14 @@ function StaffSelect({
 
 function DirectoryStaffPicker(props: StaffPickerProps) {
   const employments = useStaffEmployments();
+  const staffName = useM49StaffName();
   if (!employments.data || readFailed(employments)) return <TimeQueryState query={employments} />;
-  return <StaffSelect {...props} staff={employments.data.items} />;
+  const left = (row: { readonly status: string }) => Number(row.status === "left");
+  const name = (row: { readonly staffProfileId: string }) => staffName(row.staffProfileId);
+  const staff = [...employments.data.items].sort(
+    (a, b) => left(a) - left(b) || name(a).localeCompare(name(b)),
+  );
+  return <StaffSelect {...props} staff={staff} />;
 }
 
 function AppraisalStaffPicker(props: StaffPickerProps) {

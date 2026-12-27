@@ -128,7 +128,10 @@ describe("M49 read handlers", () => {
       ],
     ];
     for (const [route, schema, expected] of cases) {
-      expect((await parse(await get(route), schema)).items).toEqual(expected);
+      const { items } = await parse(await get(route), schema);
+      // Lists come newest first; the rows themselves stand in the order they were written.
+      expect(items).toHaveLength(expected.length);
+      expect(items).toEqual(expect.arrayContaining([...expected]));
     }
 
     const oneLeave = await parse(
@@ -293,5 +296,22 @@ describe("M49 read handlers", () => {
       expect(res.status).toBe(403);
       expect(await res.json()).toMatchObject({ error: { code: "module_disabled" } });
     }
+  });
+
+  it("keeps to one status of leave and starts with the next to begin among those that wait", async () => {
+    const row = mockDb.staffLeaveRequests.find((r) => r.id === rvLeaveId)!;
+    const waiting = { status: "pending", decidedByStaffProfileId: null, decidedAt: null } as const;
+    mockDb.staffLeaveRequests.push(
+      { ...row, ...waiting, id: "slr-late", from: "2027-03-02", to: "2027-03-02" },
+      { ...row, ...waiting, id: "slr-soon", from: "2027-01-05", to: "2027-01-05" },
+    );
+    const ids = async (route: string, user?: string) =>
+      (await parse(await get(route, user), pageSchema(StaffLeaveRequestSchema))).items.map(
+        (item) => item.id,
+      );
+    expect(await ids("/staff-leave-requests")).toEqual(["slr-late", "slr-soon", rvLeaveId]);
+    expect(await ids("/staff-leave-requests?status=pending")).toEqual(["slr-soon", "slr-late"]);
+    expect(await ids("/staff-leave-requests?status=pending", USER.rvAmira)).toEqual([]);
+    expect((await get("/staff-leave-requests?status=maybe")).status).toBe(400);
   });
 });
