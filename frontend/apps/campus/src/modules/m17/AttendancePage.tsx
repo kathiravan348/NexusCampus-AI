@@ -6,8 +6,10 @@ import {
   useSaveAttendanceMark,
 } from "@nexus/services";
 import { EmptyState } from "@nexus/ui-core";
+import { useEffect } from "react";
 import { useSearchParams } from "react-router";
 import { ClassField, useClassChoices } from "../../app/ClassField";
+import { useMyClass } from "../../app/useMyClass";
 import { ModuleFigures } from "../../app/ModuleFigures";
 import { LastSynced } from "../../app/LastSynced";
 import { Forbidden } from "../../pages/Forbidden";
@@ -30,6 +32,12 @@ export function AttendancePage() {
   const selected = sessions.data?.items.find((row) => row.id === params.get("session"));
   const groupId = groupParam ?? selected?.classGroupId ?? "";
   const choices = useClassChoices(groupId);
+  const myClass = useMyClass(choices.rows);
+  const nothingAsked = groupParam === null && params.get("session") === null;
+  // A class teacher starts with their own class: the roll call is one step nearer.
+  useEffect(() => {
+    if (nothingAsked && myClass) setParams({ group: myClass }, { replace: true });
+  }, [nothingAsked, myClass, setParams]);
   const writer = useSaveAttendanceMark(selected?.id ?? null);
 
   if (

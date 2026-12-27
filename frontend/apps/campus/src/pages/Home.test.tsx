@@ -1,6 +1,7 @@
 import { TENANT } from "@nexus/mocks";
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { MODULES } from "../app/modules";
 import { persona, renderApp } from "../test/renderApp";
 
 describe("Home", () => {
@@ -23,6 +24,12 @@ describe("Home", () => {
     expect(
       within(tile).getByText("Invite people, give them roles and see who is signed in."),
     ).toBeInTheDocument();
+  });
+
+  it("puts the page of a family before all others", async () => {
+    renderApp("/", { as: persona(TENANT.riverside, "guardian"), modules: MODULES });
+    const list = await screen.findByRole("region", { name: "Your modules" });
+    expect(within(list).getAllByRole("link")[0]).toHaveAttribute("href", "/family");
   });
 
   it("renders an empty state when no modules are visible for the user", async () => {

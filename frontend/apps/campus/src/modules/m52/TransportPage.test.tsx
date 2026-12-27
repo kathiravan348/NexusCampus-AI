@@ -182,6 +182,7 @@ describe("TransportPage (M52)", () => {
       for (const tab of ["Routes", "Trips", "My children's stops", "Vehicles"]) {
         expect(await screen.findByRole("tab", { name: tab }, T)).toBeVisible();
       }
+      expect(screen.getByRole("tab", { selected: true })).toHaveTextContent("My children's stops");
       expect(screen.queryByRole("tab", { name: "Assignments" })).not.toBeInTheDocument();
       expect(screen.queryByRole("tab", { name: "Route suggestions" })).not.toBeInTheDocument();
 

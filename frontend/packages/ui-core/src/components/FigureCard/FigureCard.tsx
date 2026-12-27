@@ -63,7 +63,9 @@ export const FigureCard = React.forwardRef<HTMLDivElement, FigureCardProps>(
         {...props}
       >
         <div className="space-y-2">
-          <Heading className="break-words text-body font-medium text-text-primary">{label}</Heading>
+          <Heading className="break-words text-body-sm font-medium text-text-primary sm:text-body">
+            {label}
+          </Heading>
           {loading ? (
             <>
               <Skeleton className="h-7 w-36" />
