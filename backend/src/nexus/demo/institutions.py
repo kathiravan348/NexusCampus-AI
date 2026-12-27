@@ -207,6 +207,8 @@ class Institution:
     #: "Program:subject", or the subject alone → its homework.
     homework: Mapping[str, tuple[Task, ...]]
     answers: tuple[str, ...]
+    #: Subject → questions as "text|right answer|wrong|wrong|wrong".
+    questions: Mapping[str, tuple[str, ...]]
     #: Lowest marks out of ten → what the teacher may write, the best first.
     comments: tuple[tuple[int, tuple[str, ...]], ...]
     jobs: tuple[Job, ...]

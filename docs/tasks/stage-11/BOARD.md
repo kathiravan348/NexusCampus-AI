@@ -61,7 +61,7 @@
 | NEX-921 | Accounts, stock, purchasing and repairs show the newest first and what waits for a decision, a page at a time | done | Claude | 919 |
 | NEX-911 | Matric 6: campus year: library, canteen, store, gate, health, wellbeing, events, sports, trips, drills — **SP** | done | Claude | 895 |
 | NEX-922 | Canteen, gate, events, training and other campus screens show the newest first, a page at a time, with names | draft | — | 911 |
-| NEX-912 | Matric 7: all other modules that fit, two year-ends with results and promotion, leavers and alumni, and a check that no module is empty | draft | — | 897, 911, 919 |
+| NEX-912 | Matric 7: all other modules that fit, two year-ends with results and promotion, leavers and alumni, and a check that no module is empty — **SP** | done | Claude | 897, 911, 919 |
 | NEX-898 | **Owner review of the Matric screens**; findings become UI tasks | draft | — | 891–897, 910–912, 919–921 |
 | NEX-899 | CBSE school | draft | — | 898 |
 | NEX-900 | Multi-wing school | draft | — | 899 |
@@ -83,7 +83,7 @@
 | ID | Title | Status | Owner | Depends on |
 |---|---|---|---|---|
 | NEX-913 | Self-hosted install: the key policy lacks `transit/hmac`, which anonymous surveys (M44) and credentials (M45) call (found in NEX-887) — **SP** | draft, waits for the Owner's OK | — | — |
-| NEX-908 | Speed and clarity of the main screens in all ten, phone and desktop, English and Tamil | draft | — | 899–907 |
+| NEX-908 | Speed (the attendance figure of the dashboard counts every mark since the start: 2 s with 875,000) and clarity of the main screens in all ten, phone and desktop, English and Tamil | draft | — | 899–907 |
 | NEX-909 | Harden and release checks — **SP** | draft | — | 908 |
 
 ## Risks

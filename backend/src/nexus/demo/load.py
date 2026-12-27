@@ -34,9 +34,11 @@ from nexus.demo.calendar import academic_years
 from nexus.demo.campus import Campus
 from nexus.demo.house import House
 from nexus.demo.institutions import Institution
-from nexus.demo.payroll import RULE_PACK, Payroll
+from nexus.demo.payroll import Payroll
 from nexus.demo.people import build
 from nexus.demo.rows import tables
+from nexus.demo.school_life import SchoolLife, together
+from nexus.demo.shared import SHARED
 from nexus.demo.staff_clock import StaffClock
 from nexus.demo.staff_leave import StaffLeave
 from nexus.demo.structure import Row
@@ -160,17 +162,11 @@ def _finish_institution(conn: Connection, school: Institution, opened: date) -> 
     )
 
 
-def _shared(conn: Connection) -> None:
-    """Rules of the country, which belong to no institution: written once and kept."""
-    if not conn.scalar(text("SELECT 1 FROM payroll_rule_packs WHERE id = :id"), {"id": RULE_PACK["id"]}):
-        columns = ", ".join(RULE_PACK)
-        conn.execute(
-            text(
-                f"INSERT INTO payroll_rule_packs ({columns}) SELECT {columns} "  # noqa: S608  (own names)
-                "FROM jsonb_populate_record(NULL::payroll_rule_packs, CAST(:row AS jsonb))"
-            ),
-            {"row": json.dumps(RULE_PACK)},
-        )
+def _shared(conn: Connection, sealer: Sealer) -> None:
+    """Rules of the country and lists for all, which belong to no institution: written once and kept."""
+    for table, rows in SHARED:
+        known = set(conn.scalars(text(f"SELECT id FROM {table}")))  # noqa: S608  (own names)
+        write(conn, sealer, table, [row for row in rows if row["id"] not in known])
 
 
 def create(
@@ -196,7 +192,8 @@ def create(
     campus = Campus(
         school, years, community, today, (child, *(x for x in child.home.children if x is not child), learner)
     )
-    house = House(school, years, community, money, payroll, today, campus.takings())
+    life = SchoolLife(campus.kit, money)
+    house = House(school, years, community, money, payroll, today, together(campus.takings(), life.takings()))
     rows = [
         *tables(school, years, community, today),
         *accounts.tables(school, years, community, chosen, today),
@@ -216,6 +213,7 @@ def create(
         *appraisal.tables(school, years, community, today),
         *house.tables(),
         *campus.tables(),
+        *life.tables(),
     ]
     engine = create_engine(owner_url)
     counts: dict[str, int] = {}
@@ -228,7 +226,7 @@ def create(
             with engine.begin() as conn:
                 _scope(conn, school.tenant_id)
                 _finish_institution(conn, school, years[0].starts_on)
-                _shared(conn)
+                _shared(conn, sealer)
                 for table, content in rows:
                     counts[table] = counts.get(table, 0) + write(conn, sealer, table, content)
                 house.close_years(conn)

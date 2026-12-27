@@ -4,7 +4,7 @@ import hashlib
 import random
 from collections import defaultdict
 from collections.abc import Iterable
-from datetime import date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
 from nexus.demo.attendance import at, since
@@ -63,6 +63,10 @@ class Kit:
     def next_id(self, prefix: str, table: str) -> str:
         return f"{prefix}-{self.school.short}-{len(self.rows[table]) + 1:06d}"
 
+    def back(self, count: int) -> date:
+        """The school day so many ago; the first one shown when there are fewer."""
+        return self.days[-min(count, len(self.days))][1]
+
     def nth_day(self, year: AcademicYear, number: int) -> date | None:
         """The nth school day of a year, or None when it lies before the time shown."""
         days = [day for day in year.school_days() if day.isoweekday() < 6]
@@ -77,6 +81,11 @@ class Kit:
 
     def tables(self, *names: str) -> Tables:
         return [(name, self.rows[name]) for name in names if self.rows[name]]
+
+
+def instant(when: datetime) -> str:
+    """A time inside a JSON value, as the modules write it."""
+    return when.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def unique(*groups: Iterable[Learner]) -> list[Learner]:

@@ -2,6 +2,7 @@ import { LEARNER, mockDb, TENANT } from "@nexus/mocks";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { MODULES } from "../../app/modules";
+import { manyLearners } from "../../test/manyLearners";
 import { persona, renderApp } from "../../test/renderApp";
 
 const tenant = TENANT.littleSteps;
@@ -143,5 +144,20 @@ describe("DiaryPage", () => {
     renderApp(route, { as: persona(TENANT.riverside, "learner"), modules: MODULES });
     expect(await screen.findByRole("heading", { name: "No access" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Early years diary" })).not.toBeInTheDocument();
+  });
+
+  it("waits for a child in a school with many learners", async () => {
+    manyLearners();
+    mockDb.entitlements.push({
+      tenantId: TENANT.riverside,
+      moduleId: "M37",
+      enabled: true,
+      source: "plan",
+      expiresAt: null,
+    });
+    renderApp(route, { as: persona(TENANT.riverside, "admin"), modules: MODULES });
+    expect(await screen.findByRole("combobox", { name: "Child" })).toHaveValue("");
+    expect(screen.queryByText("The diary could not be loaded.")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Record an entry" })).not.toBeInTheDocument();
   });
 });

@@ -10,6 +10,7 @@ from nexus.demo.matric_homework import ANSWERS, COMMENTS, HOMEWORK
 from nexus.demo.matric_house import HOUSE
 from nexus.demo.matric_staff import JOBS, STAFF_PLAN
 from nexus.demo.matric_year import BANDS, EXAMS, NOTICES, TALKS
+from nexus.demo.question_texts import SCHOOL_QUESTIONS
 
 SUBJECTS = {
     "KTAM": Subject("Tamil letters and stories", "language"),
@@ -265,10 +266,13 @@ MATRIC = Institution(
     talks=TALKS,
     homework=HOMEWORK,
     answers=ANSWERS,
+    questions=SCHOOL_QUESTIONS,
     comments=COMMENTS,
     jobs=JOBS,
     staff_plan=STAFF_PLAN,
     house=HOUSE,
     campus=CAMPUS,
-    without=frozenset({"M34", "M40", "M41", "M42", "M43", "M68", "M71", "M73"}),
+    # Colleges only, no hostel, or in need of a real device, provider or licence.
+    without=frozenset({"M34", "M40", "M41", "M42", "M43", "M53", "M67", "M68", "M69", "M71", "M73"})
+    | {"M75", "M76", "M77", "M79", "M92"},
 )
