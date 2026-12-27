@@ -22,8 +22,7 @@
 |---|---|
 | The three or four figures each role should see first; until then the planner's choice (D342) | any time |
 | A legal check of classroom viewing and of how long recordings are kept, for each country (until then classrooms stay locked at each school, D349) | NEX-873 |
-| A real camera and recorder to test with | NEX-886 | Camera incidents for a school without transport (found in NEX-873) — **SP** | done | Claude | 870 | CAM-004 |
-| NEX-871 |
+| A real camera and recorder to test with | NEX-871 |
 | A real attendance reader, a bus tracker or GPS company, and a map file | NEX-883 |
 
 ## Dashboards
@@ -61,6 +60,7 @@
 | NEX-868 | Who may watch: the admin chooses people, rooms and hours; people are told about cameras — **SP** | done | Claude | 866 | CAM-003 |
 | NEX-869 | Live view on the school network: every view is logged and access can end at once — **SP** | done | Claude | 868 | CAM-003 |
 | NEX-870 | From a bus or gate incident to the right moment on the recorder — **SP** | done | Claude | 869 | CAM-004 |
+| NEX-886 | Camera incidents for a school without transport (found in NEX-873) — **SP** | done | Claude | 870 | CAM-004 |
 
 ## Finish
 
