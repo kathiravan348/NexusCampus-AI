@@ -51,7 +51,8 @@ async def payslip_page(
 ) -> Page[PayslipOut]:
     reads_all = _readable(auth)
     await exists(auth, PayRun, pay_run_id)
-    statement = select(Payslip).order_by(Payslip.id)
+    pay_date = select(PayRun.pay_date).where(PayRun.id == Payslip.pay_run_id).correlate(Payslip).scalar_subquery()
+    statement = select(Payslip).order_by(pay_date.desc(), Payslip.id)
     if pay_run_id is not None:
         statement = statement.where(Payslip.pay_run_id == pay_run_id)
     if reads_all:

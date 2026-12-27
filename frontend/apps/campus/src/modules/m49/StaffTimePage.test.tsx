@@ -8,6 +8,9 @@ import { freshDb, persona, renderApp } from "../../test/renderApp";
 
 const route = "/people/time";
 
+const tomsProfile = () =>
+  mockDb.staffAttendanceDays.find((row) => row.tenantId === TENANT.riverside)!.staffProfileId;
+
 describe("StaffTimePage (M49)", () => {
   it("shows a Riverside teacher their shift, attendance, clock events, balances and requests without a picker", async () => {
     const { router } = renderApp(route, {
@@ -86,8 +89,8 @@ describe("StaffTimePage (M49)", () => {
       { timeout: 5000 },
     );
 
-    const otherOption = picker.options[1]!;
-    fireEvent.change(picker, { target: { value: otherOption.value } });
+    expect(within(picker).getByRole("option", { name: "Thomas Walsh" })).toBeInTheDocument();
+    fireEvent.change(picker, { target: { value: tomsProfile() } });
 
     expect(await screen.findByText("Day shift")).toBeInTheDocument();
     const daysList = await screen.findByRole("list", { name: "Daily attendance" });
@@ -123,7 +126,7 @@ describe("StaffTimePage (M49)", () => {
       },
       { timeout: 5000 },
     );
-    fireEvent.change(picker, { target: { value: picker.options[1]!.value } });
+    fireEvent.change(picker, { target: { value: tomsProfile() } });
 
     const requests = await screen.findByRole("list", { name: "Leave requests" });
     expect(within(requests).getByText("Annual leave")).toBeInTheDocument();
@@ -230,5 +233,33 @@ describe("StaffTimePage (M49)", () => {
         window.dispatchEvent(new Event("online"));
       });
     }
+  });
+
+  it("asks only for the records of the person on the screen, the newest first, a page at a time", async () => {
+    const day = mockDb.staffAttendanceDays.find((row) => row.tenantId === TENANT.riverside)!;
+    for (let i = 1; i <= 30; i += 1) {
+      const date = `2026-10-${String(i).padStart(2, "0")}`;
+      mockDb.staffAttendanceDays.push({ ...day, date });
+    }
+    const fetched = vi.spyOn(globalThis, "fetch");
+    renderApp(route, { as: persona(TENANT.riverside, "admin"), modules: MODULES });
+    const picker = await screen.findByLabelText<HTMLSelectElement>("Staff member");
+    await waitFor(() => expect(picker.options.length).toBeGreaterThan(1), { timeout: 5000 });
+    fireEvent.change(picker, { target: { value: tomsProfile() } });
+
+    const list = await screen.findByRole("list", { name: "Daily attendance" });
+    const days = within(list).getAllByRole("heading", { level: 3 });
+    expect(days).toHaveLength(25);
+    const shown = days.map((heading) => Date.parse(heading.textContent!));
+    expect(shown).toEqual([...shown].sort((a, b) => b - a));
+    fireEvent.click(screen.getByRole("button", { name: /next/i }));
+    await waitFor(() => expect(within(list).getAllByRole("heading", { level: 3 })).toHaveLength(6));
+
+    const asked = fetched.mock.calls
+      .map(([request]) => (request instanceof Request ? request.url : String(request)))
+      .filter((url) => /staff-(attendance-days|clock-events|leave-requests)/.test(url));
+    expect(asked.length).toBeGreaterThan(0);
+    expect(asked.every((url) => url.includes("staffProfileId="))).toBe(true);
+    fetched.mockRestore();
   });
 });

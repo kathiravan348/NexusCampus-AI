@@ -15,11 +15,12 @@ import {
   type PayrollAnomalyFlag,
   type Payslip,
 } from "@nexus/contracts";
-import { useMutation, useQuery, useQueryClient, type QueryKey } from "@tanstack/react-query";
+import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
 import type { ApiClient, Parser } from "../client";
 import { queryKeys, type KeyScope } from "../keys";
 import { idempotencyHeaders } from "../mutation";
-import { NO_PERSIST, useServices } from "../query";
+import type { PageAsked } from "../pages";
+import { NO_PERSIST, useScopedQuery, useServices } from "../query";
 
 /* M48 payroll — L0: online only, never persisted on the device (V-2, D165). */
 
@@ -37,14 +38,9 @@ function useL0Query<T>(
   key: (s: KeyScope) => QueryKey,
   fetch: (client: ApiClient, signal: AbortSignal) => Promise<T>,
   enabled = true,
+  keepPrevious = false,
 ) {
-  const { client, scope } = useServices();
-  return useQuery({
-    queryKey: scope ? key(scope) : ["signed-out"],
-    queryFn: ({ signal }) => fetch(client, signal),
-    enabled: scope !== null && enabled,
-    meta: NO_PERSIST,
-  });
+  return useScopedQuery(key, fetch, enabled, NO_PERSIST, { keepPrevious });
 }
 
 export function usePayrollRulePacks() {
@@ -78,15 +74,22 @@ export function usePayRun(payRunId: string | null) {
   );
 }
 
-export function usePayslips(payRunId: string | null = null, staffProfileId: string | null = null) {
+/** Payslips of a run or a person, the latest pay date first; one page of them when `page` is given. */
+export function usePayslips(
+  payRunId: string | null = null,
+  staffProfileId: string | null = null,
+  page: PageAsked | null = null,
+) {
   const query = {
-    ...all,
+    ...(page ?? all),
     ...(payRunId !== null ? { payRunId } : {}),
     ...(staffProfileId !== null ? { staffProfileId } : {}),
   };
   return useL0Query(
-    (s) => queryKeys.m48.payslips(s, payRunId, staffProfileId),
+    (s) => queryKeys.m48.payslips(s, payRunId, staffProfileId, page),
     (c, signal) => c.get("/payslips", PayslipPage, query, { signal }),
+    true,
+    page !== null,
   );
 }
 
@@ -99,18 +102,23 @@ export function usePayslip(payslipId: string | null) {
   );
 }
 
-export function useStatutoryFilings() {
+/** Filings, the latest period first, a page at a time. */
+export function useStatutoryFilings(page: PageAsked) {
   return useL0Query(
-    (s) => queryKeys.m48.statutoryFilings(s),
-    (c, signal) => c.get("/statutory-filings", StatutoryFilingPage, all, { signal }),
+    (s) => queryKeys.m48.statutoryFilings(s, page),
+    (c, signal) => c.get("/statutory-filings", StatutoryFilingPage, { ...page }, { signal }),
+    true,
+    true,
   );
 }
 
-export function useBankPaymentFiles(payRunId: string | null = null) {
-  const query = payRunId === null ? all : { ...all, payRunId };
+/** Bank payment files, the newest first, a page at a time. */
+export function useBankPaymentFiles(page: PageAsked) {
   return useL0Query(
-    (s) => queryKeys.m48.bankPaymentFiles(s, payRunId),
-    (c, signal) => c.get("/bank-payment-files", BankPaymentFilePage, query, { signal }),
+    (s) => queryKeys.m48.bankPaymentFiles(s, page),
+    (c, signal) => c.get("/bank-payment-files", BankPaymentFilePage, { ...page }, { signal }),
+    true,
+    true,
   );
 }
 
@@ -130,7 +138,7 @@ const payRunPrefixes = (s: KeyScope): readonly QueryKey[] => [
 ];
 
 const payslipPrefixes = (s: KeyScope): readonly QueryKey[] => [
-  queryKeys.m48.payslips(s, null, null).slice(0, -3),
+  queryKeys.m48.payslips(s, null, null).slice(0, -4),
 ];
 
 const anomalyFlagPrefixes = (s: KeyScope): readonly QueryKey[] => [

@@ -469,13 +469,17 @@ export const queryKeys = {
     payRuns: (s: KeyScope) => scoped(s, "m48", "pay-runs", "list"),
     payRun: (s: KeyScope, payRunId: string | null) =>
       scoped(s, "m48", "pay-runs", "detail", payRunId),
-    payslips: (s: KeyScope, payRunId: string | null, staffProfileId: string | null) =>
-      scoped(s, "m48", "payslips", "list", payRunId, staffProfileId),
+    payslips: (
+      s: KeyScope,
+      payRunId: string | null,
+      staffProfileId: string | null,
+      page: PageAsked | null = null,
+    ) => scoped(s, "m48", "payslips", "list", payRunId, staffProfileId, page),
     payslip: (s: KeyScope, payslipId: string | null) =>
       scoped(s, "m48", "payslips", "detail", payslipId),
-    statutoryFilings: (s: KeyScope) => scoped(s, "m48", "statutory-filings"),
-    bankPaymentFiles: (s: KeyScope, payRunId: string | null) =>
-      scoped(s, "m48", "bank-payment-files", payRunId),
+    statutoryFilings: (s: KeyScope, page: PageAsked) => scoped(s, "m48", "statutory-filings", page),
+    bankPaymentFiles: (s: KeyScope, page: PageAsked) =>
+      scoped(s, "m48", "bank-payment-files", page),
     payrollAnomalyFlags: (s: KeyScope, payRunId: string | null) =>
       scoped(s, "m48", "payroll-anomaly-flags", payRunId),
   },
@@ -483,16 +487,18 @@ export const queryKeys = {
     shifts: (s: KeyScope) => scoped(s, "m49", "shifts"),
     shiftAssignments: (s: KeyScope, staffProfileId: string | null) =>
       scoped(s, "m49", "shift-assignments", staffProfileId),
-    staffClockEvents: (s: KeyScope, staffProfileId: string | null) =>
-      scoped(s, "m49", "staff-clock-events", staffProfileId),
-    staffAttendanceDays: (s: KeyScope, staffProfileId: string | null) =>
-      scoped(s, "m49", "staff-attendance-days", staffProfileId),
+    staffClockEvents: (s: KeyScope, staffProfileId: string | null, page: PageAsked | null) =>
+      scoped(s, "m49", "staff-clock-events", staffProfileId, page),
+    staffAttendanceDays: (s: KeyScope, staffProfileId: string | null, page: PageAsked | null) =>
+      scoped(s, "m49", "staff-attendance-days", staffProfileId, page),
     leaveTypes: (s: KeyScope) => scoped(s, "m49", "leave-types"),
     leavePolicies: (s: KeyScope) => scoped(s, "m49", "leave-policies"),
     leaveBalances: (s: KeyScope, staffProfileId: string | null) =>
       scoped(s, "m49", "leave-balances", staffProfileId),
-    staffLeaveRequests: (s: KeyScope, staffProfileId: string | null) =>
-      scoped(s, "m49", "staff-leave-requests", "list", staffProfileId),
+    staffLeaveRequests: (s: KeyScope, staffProfileId: string | null, page: PageAsked | null) =>
+      scoped(s, "m49", "staff-leave-requests", "list", staffProfileId, page),
+    leaveToDecide: (s: KeyScope, page: PageAsked) =>
+      scoped(s, "m49", "staff-leave-requests", "to-decide", page),
     staffLeaveRequest: (s: KeyScope, leaveRequestId: string | null) =>
       scoped(s, "m49", "staff-leave-requests", "detail", leaveRequestId),
   },
@@ -500,7 +506,8 @@ export const queryKeys = {
     appraisalCycles: (s: KeyScope) => scoped(s, "m50", "appraisal-cycles"),
     staffGoals: (s: KeyScope, staffEmploymentId: string | null) =>
       scoped(s, "m50", "staff-goals", staffEmploymentId),
-    staffObservations: (s: KeyScope) => scoped(s, "m50", "staff-observations", "list"),
+    staffObservations: (s: KeyScope, staffProfileId: string | null) =>
+      scoped(s, "m50", "staff-observations", "list", staffProfileId),
     staffObservation: (s: KeyScope, observationId: string | null) =>
       scoped(s, "m50", "staff-observations", "detail", observationId),
     appraisalReviews: (

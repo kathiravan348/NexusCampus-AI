@@ -97,9 +97,13 @@ async def reveal(
 
 
 async def leave_page(
-    auth: Authorized, page: PageQuery, requested: str | None, cipher: FieldCipher
+    auth: Authorized, page: PageQuery, requested: str | None, cipher: FieldCipher, status: str | None = None
 ) -> Page[StaffLeaveRequestOut]:
-    base = select(StaffLeaveRequest).order_by(StaffLeaveRequest.id)
+    """The latest leave first; of the requests that wait, the one that begins next."""
+    start = StaffLeaveRequest.from_
+    base = select(StaffLeaveRequest).order_by(start if status == "pending" else start.desc(), StaffLeaveRequest.id)
+    if status is not None:
+        base = base.where(StaffLeaveRequest.status == status)
     statement = await scoped(auth, base, StaffLeaveRequest, requested, sees_all_leave(auth))
     if statement is None:
         return Page.of([], 0, page)

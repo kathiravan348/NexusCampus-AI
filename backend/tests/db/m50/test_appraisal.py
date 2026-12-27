@@ -83,6 +83,7 @@ def test_manager_routes(client: TestClient, kc: FakeKeycloak) -> None:
     assert _ids(client, "staff-goals", staffEmploymentId=" m50-emp-priya ") == ["m50-goal-priya"]
     page = _get(client, "staff-observations", page=2, pageSize=1)
     assert (page["page"], page["pageSize"], page["total"], page["items"][0]["id"]) == (2, 1, 2, "m50-obs-draft")
+    assert _ids(client, "staff-observations", staffProfileId=ARJUN) == ["m50-obs-draft"]
     observation = _get(client, "staff-observations/m50-obs-draft")
     assert observation["comments"] == SEALED["staff_observations", "comments"]
     assert observation["ratings"] == [{"criterion": "Preparation", "score": 3}]
@@ -119,6 +120,7 @@ def test_staff_scope_and_sharing(client: TestClient, kc: FakeKeycloak, appraisal
     assert _ids(client, "staff-certifications") == ["m50-cert-arjun"]
     assert _get(client, "appraisal-reviews/m50-review-arjun")["overallRating"] == 4
     assert _ids(client, "staff-observations") == ["m50-obs-authored"]
+    assert _ids(client, "staff-observations", staffProfileId=ARJUN) == []
     for route, params in (
         ("staff-goals", {"staffEmploymentId": "m50-emp-priya"}),
         ("appraisal-reviews", {"staffEmploymentId": "m50-emp-priya"}),

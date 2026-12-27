@@ -15,6 +15,12 @@ import { HrQueryState } from "./StaffList";
 
 const STATUS_TONE = { open: "success", frozen: "warning", closed: "neutral" } as const;
 
+const RANK = { open: 0, frozen: 1, closed: 2 } as const;
+
+/** Positions to fill first. */
+const inOrder = (rows: readonly Position[]) =>
+  [...rows].sort((a, b) => RANK[a.status] - RANK[b.status] || a.title.localeCompare(b.title));
+
 /** Approved institution positions with headcount filled ratio and online-only status controls. */
 export function PositionList() {
   const t = useText();
@@ -63,7 +69,7 @@ export function PositionList() {
         <EmptyState title={t("m47.positions.empty")} />
       ) : (
         <ul aria-label={t("m47.positions.label")} className="space-y-3">
-          {positions.data.items.map((row) => {
+          {inOrder(positions.data.items).map((row) => {
             const headingId = `m47-position-${row.id}`;
             return (
               <li

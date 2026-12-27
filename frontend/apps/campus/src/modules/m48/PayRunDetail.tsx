@@ -15,6 +15,7 @@ import {
 } from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
 import { useState } from "react";
+import { Pager, usePageState } from "../../app/Pager";
 import { useRuntime } from "../../app/TenantRuntime";
 import { readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
@@ -52,7 +53,9 @@ function RunPayslipRows({
   const { locale } = useRuntime();
   const safe = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
   const staffName = useM48StaffName();
-  const payslips = usePayslips(payRunId);
+  const paging = usePageState();
+  const { page, pageSize } = paging;
+  const payslips = usePayslips(payRunId, null, { page, pageSize });
   const [selectedPayslipId, setSelectedPayslipId] = useState<string | null>(null);
 
   if (!payslips.data || readFailed(payslips)) return <PayrollQueryState query={payslips} />;
@@ -63,43 +66,47 @@ function RunPayslipRows({
   if (items.length === 0) return <EmptyState title={t("m48.payslips.empty")} />;
 
   return (
-    <ul aria-label={t("m48.runDetail.payslipsLabel")} className="space-y-3">
-      {items.map((slip, index) => {
-        const staffProfileId = profileByEmploymentId.get(slip.staffEmploymentId);
-        const displayName = staffProfileId
-          ? staffName(staffProfileId, index)
-          : t("m48.staff.numbered", { number: index + 1 });
-        const isOpen = activeId === slip.id;
-        const headingId = `m48-run-slip-${slip.id}`;
-        return (
-          <li
-            key={slip.id}
-            className="min-w-0 rounded-lg border border-border-default bg-bg-surface p-4"
-          >
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-              <div className="min-w-0 space-y-1">
-                <h3 id={headingId} className="break-words font-semibold text-text-primary">
-                  {displayName}
-                </h3>
-                <p className="text-body-sm font-medium tabular-nums text-text-primary">
-                  {t("m48.payslips.net", { amount: formatMoney(slip.net, slip.currency, safe) })}
-                </p>
+    <div className="space-y-3">
+      <ul aria-label={t("m48.runDetail.payslipsLabel")} className="space-y-3">
+        {items.map((slip, row) => {
+          const index = (page - 1) * pageSize + row;
+          const staffProfileId = profileByEmploymentId.get(slip.staffEmploymentId);
+          const displayName = staffProfileId
+            ? staffName(staffProfileId, index)
+            : t("m48.staff.numbered", { number: index + 1 });
+          const isOpen = activeId === slip.id;
+          const headingId = `m48-run-slip-${slip.id}`;
+          return (
+            <li
+              key={slip.id}
+              className="min-w-0 rounded-lg border border-border-default bg-bg-surface p-4"
+            >
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div className="min-w-0 space-y-1">
+                  <h3 id={headingId} className="break-words font-semibold text-text-primary">
+                    {displayName}
+                  </h3>
+                  <p className="text-body-sm font-medium tabular-nums text-text-primary">
+                    {t("m48.payslips.net", { amount: formatMoney(slip.net, slip.currency, safe) })}
+                  </p>
+                </div>
+                <Button
+                  variant={isOpen ? "primary" : "secondary"}
+                  className="min-h-11 shrink-0"
+                  aria-expanded={isOpen}
+                  aria-describedby={headingId}
+                  onClick={() => setSelectedPayslipId(isOpen ? null : slip.id)}
+                >
+                  {t(isOpen ? "m48.payslips.hideDetails" : "m48.payslips.viewDetails")}
+                </Button>
               </div>
-              <Button
-                variant={isOpen ? "primary" : "secondary"}
-                className="min-h-11 shrink-0"
-                aria-expanded={isOpen}
-                aria-describedby={headingId}
-                onClick={() => setSelectedPayslipId(isOpen ? null : slip.id)}
-              >
-                {t(isOpen ? "m48.payslips.hideDetails" : "m48.payslips.viewDetails")}
-              </Button>
-            </div>
-            {isOpen && <PayslipDetail payslipId={slip.id} />}
-          </li>
-        );
-      })}
-    </ul>
+              {isOpen && <PayslipDetail payslipId={slip.id} />}
+            </li>
+          );
+        })}
+      </ul>
+      <Pager state={paging} data={payslips.data} loading={payslips.isFetching} />
+    </div>
   );
 }
 

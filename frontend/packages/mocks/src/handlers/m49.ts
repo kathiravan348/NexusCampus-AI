@@ -1,6 +1,7 @@
 import {
   LeaveBalanceSchema,
   LeavePolicySchema,
+  LeaveRequestStatusSchema,
   LeaveTypeSchema,
   ShiftAssignmentSchema,
   ShiftSchema,
@@ -12,7 +13,7 @@ import {
 } from "@nexus/contracts";
 import { ApiFailure, ofTenant, type Viewer } from "../context";
 import { mockDb } from "../db";
-import { found, get, list, ok, param, type RouteContext } from "./route";
+import { found, get, list, newest, ok, param, type RouteContext } from "./route";
 
 const ATTENDANCE = { module: "M49", permission: "m49.attendance.read" } as const;
 const LEAVE = { module: "M49", permission: "m49.leave.request" } as const;
@@ -74,14 +75,18 @@ export const m49Handlers = [
   get("/staff-clock-events", ATTENDANCE, (ctx) =>
     list(
       ctx,
-      filterByStaffScope(mockDb.staffClockEvents, ctx, canSeeAllAttendance(ctx.viewer)),
+      filterByStaffScope(mockDb.staffClockEvents, ctx, canSeeAllAttendance(ctx.viewer)).sort(
+        newest((row) => row.at),
+      ),
       pageSchema(StaffClockEventSchema),
     ),
   ),
   get("/staff-attendance-days", ATTENDANCE, (ctx) =>
     list(
       ctx,
-      filterByStaffScope(mockDb.staffAttendanceDays, ctx, canSeeAllAttendance(ctx.viewer)),
+      filterByStaffScope(mockDb.staffAttendanceDays, ctx, canSeeAllAttendance(ctx.viewer)).sort(
+        newest((row) => row.date),
+      ),
       pageSchema(StaffAttendanceDaySchema),
     ),
   ),
@@ -99,7 +104,14 @@ export const m49Handlers = [
     ),
   ),
   get("/staff-leave-requests", LEAVE, (ctx) => {
-    const scoped = filterByStaffScope(mockDb.staffLeaveRequests, ctx, canSeeAllLeave(ctx.viewer));
+    const status = param(ctx.url, "status");
+    if (status !== null && !LeaveRequestStatusSchema.safeParse(status).success) {
+      throw new ApiFailure("invalid_request");
+    }
+    const scoped = filterByStaffScope(mockDb.staffLeaveRequests, ctx, canSeeAllLeave(ctx.viewer))
+      .filter((row) => status === null || row.status === status)
+      .sort(newest((row) => row.from));
+    if (status === "pending") scoped.reverse();
     const rows = scoped.map((row) => redactLeaveRequest(row, ctx.viewer));
     return list(ctx, rows, pageSchema(StaffLeaveRequestSchema));
   }),

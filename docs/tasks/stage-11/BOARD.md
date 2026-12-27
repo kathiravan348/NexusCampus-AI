@@ -56,7 +56,7 @@
 | NEX-918 | Courses, homework, tests and live classes follow the place of the right — **SP** | done | Claude | 897 |
 | NEX-917 | Exams, report cards, homework, notices and meetings show what matters first, a page at a time — **SP** | done | Claude | 897, 918 |
 | NEX-910 | Matric 5a: staff year: HR and hiring, payroll, staff attendance, appraisal | done | Claude | 896 |
-| NEX-920 | HR, payroll, staff time and appraisal show the newest first and only what is asked for | draft | — | 910 |
+| NEX-920 | HR, payroll, staff time and appraisal show the newest first and only what is asked for — **SP** | done | Claude | 910 |
 | NEX-919 | Matric 5b: money and things: accounts, stock, assets, purchasing, bookings and repairs | draft | — | 910 |
 | NEX-911 | Matric 6: campus year: library, canteen, store, gate, health, wellbeing, events, sports, trips, drills — **SP** | draft | — | 895 |
 | NEX-912 | Matric 7: all other modules that fit, two year-ends with results and promotion, leavers and alumni, and a check that no module is empty | draft | — | 897, 911, 919 |

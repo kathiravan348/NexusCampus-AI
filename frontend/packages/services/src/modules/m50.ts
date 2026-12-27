@@ -60,10 +60,13 @@ export function useStaffGoals(staffEmploymentId: string | null = null) {
   );
 }
 
-export function useStaffObservations() {
+/** Visits to the lessons of one person, the latest first. */
+export function useStaffObservations(staffProfileId: string | null) {
+  const query = { ...all, staffProfileId };
   return usePrivateAppraisalQuery(
-    (s) => queryKeys.m50.staffObservations(s),
-    (c, signal) => c.get("/staff-observations", StaffObservationPage, all, { signal }),
+    (s) => queryKeys.m50.staffObservations(s, staffProfileId),
+    (c, signal) => c.get("/staff-observations", StaffObservationPage, query, { signal }),
+    staffProfileId !== null,
   );
 }
 
@@ -134,7 +137,7 @@ const enc = encodeURIComponent;
 const noBody = () => undefined;
 const goalKeys = (s: KeyScope) => [queryKeys.m50.staffGoals(s, null).slice(0, -1)];
 const observationKeys = (s: KeyScope, { observationId }: { observationId: string }) => [
-  queryKeys.m50.staffObservations(s),
+  queryKeys.m50.staffObservations(s, null).slice(0, -1),
   queryKeys.m50.staffObservation(s, observationId),
 ];
 const reviewKeys = (s: KeyScope, { appraisalReviewId }: { appraisalReviewId: string }) => [
@@ -198,7 +201,7 @@ export function useRecordObservation() {
     () => "/staff-observations",
     (input: StaffObservationInput) => input,
     StaffObservationSchema,
-    (s) => [queryKeys.m50.staffObservations(s)],
+    (s) => [queryKeys.m50.staffObservations(s, null).slice(0, -1)],
   );
 }
 

@@ -143,4 +143,32 @@ describe("staff records and positions (M47, NEX-790)", () => {
     expect(screen.queryByRole("button", { name: "Add staff record" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Edit" })).not.toBeInTheDocument();
   });
+
+  it("finds staff by name, number and status, and lists those who left last", async () => {
+    Object.assign(recordOf(STAFF_EMPLOYMENT.rvAmira), {
+      status: "left",
+      leftReason: "resigned",
+      endDate: "2026-11-30",
+      probationEndsOn: null,
+    });
+    open();
+    const list = await screen.findByRole("list", { name: "Staff employment records" });
+    await within(list).findByText("Thomas Walsh");
+    const names = () =>
+      within(screen.getByRole("list", { name: "Staff employment records" }))
+        .getAllByRole("heading", { level: 3 })
+        .map((heading) => heading.textContent);
+    const everyone = names();
+    const status = screen.getByRole("combobox", { name: "Status" });
+    type(status, "left");
+    expect(names()).toEqual([everyone.at(-1)]);
+    type(status, "");
+    const search = screen.getByRole("searchbox", { name: "Search by name or employee number" });
+    type(search, "walsh");
+    expect(names()).toEqual(["Thomas Walsh"]);
+    type(search, recordOf(STAFF_EMPLOYMENT.rvTom).employeeNumber.toLowerCase());
+    expect(names()).toEqual(["Thomas Walsh"]);
+    type(search, "nobody");
+    expect(screen.getByText("No staff match")).toBeInTheDocument();
+  });
 });

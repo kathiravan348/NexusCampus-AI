@@ -34,6 +34,8 @@ const rvLeaveId = STAGE5_PAY_IDS[TENANT.riverside].leaveRequest;
 const rvLeaveType = STAGE5_PAY_IDS[TENANT.riverside].leaveType;
 const T = { timeout: 5000 };
 
+const PAGE = { page: 1, pageSize: 100 };
+
 describe("M49 hooks", () => {
   it("loads shifts, attendance and leave endpoints for Riverside admin", async () => {
     signInAs({ ...ADMIN, tenantId: TENANT.riverside, userId: USER.rvHelen });
@@ -42,16 +44,13 @@ describe("M49 hooks", () => {
         shifts: useShifts(),
         assignments: useShiftAssignments(),
         assignmentsByStaff: useShiftAssignments(rvTomProfile),
-        clockEvents: useStaffClockEvents(),
-        clockEventsByStaff: useStaffClockEvents(rvTomProfile),
-        attendanceDays: useStaffAttendanceDays(),
-        attendanceDaysByStaff: useStaffAttendanceDays(rvTomProfile),
+        clockEvents: useStaffClockEvents(rvTomProfile, PAGE),
+        attendanceDays: useStaffAttendanceDays(rvTomProfile, PAGE),
         leaveTypes: useLeaveTypes(),
         leavePolicies: useLeavePolicies(),
         leaveBalances: useLeaveBalances(),
         leaveBalancesByStaff: useLeaveBalances(rvTomProfile),
-        leaveRequests: useStaffLeaveRequests(),
-        leaveRequestsByStaff: useStaffLeaveRequests(rvTomProfile),
+        leaveRequests: useStaffLeaveRequests(rvTomProfile, PAGE),
         leaveRequest: useStaffLeaveRequest(rvLeaveId),
         noLeaveRequest: useStaffLeaveRequest(null),
       }),
@@ -65,15 +64,12 @@ describe("M49 hooks", () => {
         expect(r.assignments.data?.total).toBe(1);
         expect(r.assignmentsByStaff.data?.items).toHaveLength(1);
         expect(r.clockEvents.data?.total).toBe(2);
-        expect(r.clockEventsByStaff.data?.items).toHaveLength(2);
         expect(r.attendanceDays.data?.total).toBe(1);
-        expect(r.attendanceDaysByStaff.data?.items).toHaveLength(1);
         expect(r.leaveTypes.data?.total).toBe(1);
         expect(r.leavePolicies.data?.total).toBe(1);
         expect(r.leaveBalances.data?.total).toBe(1);
         expect(r.leaveBalancesByStaff.data?.items).toHaveLength(1);
         expect(r.leaveRequests.data?.total).toBe(1);
-        expect(r.leaveRequestsByStaff.data?.items).toHaveLength(1);
         expect(r.leaveRequest.data?.id).toBe(rvLeaveId);
         expect(r.noLeaveRequest.fetchStatus).toBe("idle");
       },
@@ -85,8 +81,8 @@ describe("M49 hooks", () => {
     signInAs({ ...ADMIN, tenantId: TENANT.riverside, userId: USER.rvTom });
     const { result } = renderHook(
       () => ({
-        clockEvents: useStaffClockEvents(),
-        attendanceDays: useStaffAttendanceDays(),
+        clockEvents: useStaffClockEvents(rvTomProfile, PAGE),
+        attendanceDays: useStaffAttendanceDays(rvTomProfile, PAGE),
         leaveBalances: useLeaveBalances(),
         leaveRequest: useStaffLeaveRequest(rvLeaveId),
       }),
@@ -133,8 +129,8 @@ describe("useRecordClockEvent (L2 outbox)", () => {
     const input = clockInput();
     const { result } = renderHook(
       () => ({
-        clockEvents: useStaffClockEvents(),
-        attendanceDays: useStaffAttendanceDays(),
+        clockEvents: useStaffClockEvents(rvTomProfile, PAGE),
+        attendanceDays: useStaffAttendanceDays(rvTomProfile, PAGE),
         record: useRecordClockEvent(),
       }),
       { wrapper: wrapper({ db: freshDb() }) },
@@ -171,7 +167,7 @@ describe("useRecordClockEvent (L2 outbox)", () => {
       const input = clockInput();
       const { result } = renderHook(
         () => ({
-          clockEvents: useStaffClockEvents(),
+          clockEvents: useStaffClockEvents(rvTomProfile, PAGE),
           record: useRecordClockEvent(),
         }),
         { wrapper: wrapper({ db: freshDb() }) },
@@ -205,7 +201,7 @@ describe("M49 leave write hooks (L1 online only)", () => {
     signInAs({ ...ADMIN, tenantId: TENANT.riverside, userId: USER.rvTom });
     const { result, rerender } = renderHook(
       ({ id }: { id: string | null }) => ({
-        requests: useStaffLeaveRequests(),
+        requests: useStaffLeaveRequests(rvTomProfile, PAGE),
         detail: useStaffLeaveRequest(id),
         balances: useLeaveBalances(),
         apply: useApplyLeave(),
@@ -256,7 +252,7 @@ describe("M49 leave write hooks (L1 online only)", () => {
     signInAs({ ...ADMIN, tenantId: TENANT.riverside, userId: USER.rvHelen });
     const { result } = renderHook(
       () => ({
-        requests: useStaffLeaveRequests(rvTomProfile),
+        requests: useStaffLeaveRequests(rvTomProfile, PAGE),
         detail: useStaffLeaveRequest(pendingId),
         balances: useLeaveBalances(rvTomProfile),
         decide: useDecideLeave(),

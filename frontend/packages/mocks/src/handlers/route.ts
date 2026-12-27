@@ -111,6 +111,12 @@ export function list<T>(
   return ok(schema, { ...page, items: page.items.map(shape) });
 }
 
+/** Sorts dates and moments, the newest first; rows of the same day keep their order. */
+export const newest =
+  <T>(by: (row: T) => string) =>
+  (a: T, b: T): number =>
+    by(b).localeCompare(by(a));
+
 /** One page of a search whose `page` and `pageSize` came in the body; only the shown rows are shaped. */
 export function searched<T>(
   ctx: RouteContext,

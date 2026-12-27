@@ -7,6 +7,10 @@ import { leaveDaysLeft } from "./LeaveTab";
 
 const route = "/people/time";
 
+/** The staff list holds everyone; only one of them has asked for leave. */
+const staffWithLeave = (tenantId: string) =>
+  mockDb.staffLeaveRequests.find((row) => row.tenantId === tenantId)!.staffProfileId;
+
 describe("LeaveTab (M49)", () => {
   it("computes left balance as granted + carried - taken - pending and displays it", async () => {
     expect(leaveDaysLeft({ granted: 12.5, carriedForward: 2, taken: 3.5, pending: 1 })).toBe(10);
@@ -50,7 +54,7 @@ describe("LeaveTab (M49)", () => {
       },
       { timeout: 5000 },
     );
-    fireEvent.change(picker, { target: { value: picker.options[1]!.value } });
+    fireEvent.change(picker, { target: { value: staffWithLeave(TENANT.riverside) } });
 
     fireEvent.mouseDown(screen.getByRole("tab", { name: "Leave" }));
     const requests = await screen.findByRole("list", { name: "Leave requests" });
@@ -71,7 +75,7 @@ describe("LeaveTab (M49)", () => {
       },
       { timeout: 5000 },
     );
-    fireEvent.change(picker, { target: { value: picker.options[1]!.value } });
+    fireEvent.change(picker, { target: { value: staffWithLeave(TENANT.harmony) } });
 
     fireEvent.mouseDown(screen.getByRole("tab", { name: "Leave" }));
     const requests = await screen.findByRole("list", { name: "Leave requests" });
@@ -94,7 +98,7 @@ describe("LeaveTab (M49)", () => {
       },
       { timeout: 5000 },
     );
-    fireEvent.change(nbPicker, { target: { value: nbPicker.options[1]!.value } });
+    fireEvent.change(nbPicker, { target: { value: staffWithLeave(TENANT.northbridge) } });
 
     fireEvent.mouseDown(screen.getByRole("tab", { name: "Leave" }));
     const nbRequests = await screen.findByRole("list", { name: "Leave requests" });
@@ -103,5 +107,35 @@ describe("LeaveTab (M49)", () => {
     expect(
       await screen.findByText("Decision note: Please choose a date with shift cover."),
     ).toBeInTheDocument();
+  });
+
+  it("shows an approver whose leave waits for a decision, the next to begin first", async () => {
+    const row = mockDb.staffLeaveRequests.find((r) => r.tenantId === TENANT.riverside)!;
+    const waiting = { status: "pending", decidedByStaffProfileId: null, decidedAt: null } as const;
+    mockDb.staffLeaveRequests.push(
+      { ...row, ...waiting, id: "slr-late", from: "2027-03-02", to: "2027-03-02" },
+      { ...row, ...waiting, id: "slr-soon", from: "2027-01-05", to: "2027-01-05" },
+    );
+    const admin = renderApp(route, { as: persona(TENANT.riverside, "admin"), modules: MODULES });
+    fireEvent.mouseDown(await screen.findByRole("tab", { name: "Leave" }));
+    const list = await screen.findByRole("list", { name: "Leave waiting for a decision" });
+    const cards = within(list).getAllByRole("listitem");
+    expect(cards).toHaveLength(2);
+    expect(cards[0]).toHaveTextContent("5 Jan 2027");
+    expect(await within(cards[0]!).findByText("Thomas Walsh")).toBeInTheDocument();
+    fireEvent.click(within(cards[0]!).getByRole("button", { name: "View details" }));
+    expect(await within(list).findByText("Reason: Planned time off.")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Staff member"), {
+      target: { value: row.staffProfileId },
+    });
+    expect(await screen.findByRole("list", { name: "Leave requests" })).toBeInTheDocument();
+    expect(screen.queryByText("Leave waiting for a decision")).not.toBeInTheDocument();
+    admin.unmount();
+
+    renderApp(route, { as: persona(TENANT.riverside, "teacher"), modules: MODULES });
+    fireEvent.mouseDown(await screen.findByRole("tab", { name: "Leave" }));
+    expect(await screen.findByRole("list", { name: "Leave requests" })).toBeInTheDocument();
+    expect(screen.queryByText("Leave waiting for a decision")).not.toBeInTheDocument();
   });
 });

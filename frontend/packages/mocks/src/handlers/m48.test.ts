@@ -109,7 +109,10 @@ describe("M48 read handlers", () => {
       ],
     ];
     for (const [route, schema, expected] of cases) {
-      expect((await parse(await get(route), schema)).items).toEqual(expected);
+      const { items } = await parse(await get(route), schema);
+      // Lists come newest first; the rows themselves stand in the order they were written.
+      expect(items).toHaveLength(expected.length);
+      expect(items).toEqual(expect.arrayContaining([...expected]));
     }
 
     const oneRun = await parse(await get(`/pay-runs/${rvPaidRun}`), PayRunSchema);
@@ -247,5 +250,14 @@ describe("M48 read handlers", () => {
       expect(res.status).toBe(403);
       expect(await res.json()).toMatchObject({ error: { code: "module_disabled" } });
     }
+  });
+
+  it("serves pay runs, payslips and filings with the latest first", async () => {
+    const runs = await parse(await get("/pay-runs"), pageSchema(PayRunSchema));
+    const dates = runs.items.map((row) => row.payDate);
+    expect(dates).toEqual([...dates].sort().reverse());
+    const slips = await parse(await get("/payslips"), pageSchema(PayslipSchema));
+    const order = slips.items.map((row) => runs.items.findIndex((run) => run.id === row.payRunId));
+    expect(order).toEqual([...order].sort((a, b) => a - b));
   });
 });

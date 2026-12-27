@@ -1,29 +1,20 @@
 import type { StaffEmployment, StaffMember } from "@nexus/contracts";
-import {
-  formatDateTime,
-  isPseudoLocale,
-  SOURCE_LOCALE,
-  useText,
-  type MessageKey,
-} from "@nexus/i18n";
-import {
-  useMe,
-  useOnboardingTasks,
-  usePositions,
-  useStaffEmployments,
-  useStaffMembers,
-} from "@nexus/services";
+import { useText, type MessageKey } from "@nexus/i18n";
+import { useMe, usePositions, useStaffEmployments, useStaffMembers } from "@nexus/services";
 import { Badge, Button, EmptyState } from "@nexus/ui-core";
 import { Pencil, Plus } from "lucide-react";
 import { useState } from "react";
+import { Pager, usePageState } from "../../app/Pager";
 import { useOnline } from "../../app/RouteGuard";
 import { useRuntime } from "../../app/TenantRuntime";
+import { useStaffNames } from "../../app/useStaffNames";
 import { LoadState, readFailed } from "../m35/MasteryList";
 import { camel, useCalendarDate } from "../m38/SupportPlanList";
 import { dayIn, useStaffName } from "../m41/SessionSchedule";
 import { EmploymentStatusDialog } from "./EmploymentStatusDialog";
 import { useM47Permission } from "./actionError";
-import { OnboardingTaskDone } from "./OnboardingTaskDone";
+import { inHrOrder, matches, NO_FILTER, StaffFilters } from "./StaffFilters";
+import { StaffOnboardingTasks } from "./StaffOnboardingTasks";
 import { StaffRecordDialog } from "./StaffRecordDialog";
 
 const STATUS_TONE = {
@@ -55,8 +46,7 @@ export function HrQueryState({ query }: HrQueryStateProps) {
 export function useHrStaffName() {
   const t = useText();
   const me = useMe();
-  const members = useStaffMembers(useM47Permission("m47.staff.read"));
-  const names = new Map(members.data?.items.map((row) => [row.staffProfileId, row.name]));
+  const names = useStaffNames();
   const staffName = useStaffName();
   const fallback = t("m41.sessions.staff");
   return (staffProfileId: string, index?: number) => {
@@ -75,79 +65,6 @@ export function useHrStaffName() {
       ? t("m47.staff.numbered", { number: index + 1 })
       : t("m47.staff.unknown");
   };
-}
-
-function StaffOnboardingTasks({
-  staffEmploymentId,
-  onNotice,
-}: {
-  readonly staffEmploymentId: string;
-  readonly onNotice: (key: MessageKey) => void;
-}) {
-  const t = useText();
-  const { locale, timeZone } = useRuntime();
-  const safe = isPseudoLocale(locale) ? SOURCE_LOCALE : locale;
-  const calendarDate = useCalendarDate();
-  const dateTime = (instant: string) => formatDateTime(instant, { locale: safe, timeZone });
-  const staffName = useHrStaffName();
-  const tasks = useOnboardingTasks(staffEmploymentId);
-
-  if (!tasks.data || readFailed(tasks)) return <HrQueryState query={tasks} />;
-
-  return (
-    <div className="mt-3 space-y-2 border-t border-border-default pt-3">
-      <h4 className="text-body-sm font-semibold text-text-primary">{t("m47.onboarding.title")}</h4>
-      {tasks.data.items.length === 0 ? (
-        <EmptyState title={t("m47.onboarding.empty")} />
-      ) : (
-        <ul aria-label={t("m47.onboarding.label")} className="space-y-2">
-          {tasks.data.items.map((task) => {
-            const titleId = `m47-task-${task.id}`;
-            return (
-              <li
-                key={task.id}
-                className="flex flex-col gap-3 rounded-md border border-border-default bg-bg-ground p-3 sm:flex-row sm:items-start sm:justify-between"
-              >
-                <div className="min-w-0 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span id={titleId} className="break-words font-medium text-text-primary">
-                      {task.title}
-                    </span>
-                    <Badge tone="neutral">{t(`m47.taskKind.${camel(task.kind)}`)}</Badge>
-                    <Badge tone={task.doneAt ? "success" : "warning"}>
-                      {t(task.doneAt ? "m47.onboarding.done" : "m47.onboarding.pending")}
-                    </Badge>
-                  </div>
-                  {(task.dueOn || task.ownerStaffProfileId) && (
-                    <p className="text-body-sm text-text-secondary">
-                      {task.dueOn && t("m47.onboarding.due", { date: calendarDate(task.dueOn) })}
-                      {task.dueOn && task.ownerStaffProfileId && " · "}
-                      {task.ownerStaffProfileId &&
-                        t("m47.onboarding.owner", { name: staffName(task.ownerStaffProfileId) })}
-                    </p>
-                  )}
-                  {task.doneAt && task.doneByStaffProfileId && (
-                    <p className="text-body-sm text-text-secondary">
-                      {t("m47.onboarding.doneBy", {
-                        name: staffName(task.doneByStaffProfileId),
-                        date: dateTime(task.doneAt),
-                      })}
-                    </p>
-                  )}
-                </div>
-                <OnboardingTaskDone
-                  taskId={task.id}
-                  doneAt={task.doneAt}
-                  describedBy={titleId}
-                  onNotice={onNotice}
-                />
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </div>
-  );
 }
 
 /** Staff who work here now and have no employment record yet. */
@@ -177,10 +94,15 @@ export function StaffList({ selectedId, onSelect }: StaffListProps) {
   /** The record in the dialog; `"new"` adds one. */
   const [editing, setEditing] = useState<StaffEmployment | "new" | null>(null);
   const [notice, setNotice] = useState<MessageKey | null>(null);
+  const [filter, setFilter] = useState(NO_FILTER);
+  const paging = usePageState();
 
   if (!staff.data || readFailed(staff)) return <HrQueryState query={staff} />;
 
   const items = staff.data.items;
+  const nameOf = (row: StaffEmployment) => staffName(row.staffProfileId, items.indexOf(row));
+  const found = inHrOrder(items, nameOf).filter((row) => matches(row, nameOf(row), filter));
+  const from = (paging.page - 1) * paging.pageSize;
   const missing = withoutRecord(members.data?.items ?? [], dayIn(timeZone, new Date()));
   const positionTitle = (positionId: string | null) => {
     if (positionId === null) return t("m47.staff.positionUnassigned");
@@ -235,8 +157,18 @@ export function StaffList({ selectedId, onSelect }: StaffListProps) {
       {items.length === 0 ? (
         <EmptyState title={t("m47.staff.empty")} />
       ) : (
+        <StaffFilters
+          filter={filter}
+          onChange={(next) => {
+            setFilter(next);
+            paging.setPage(1);
+          }}
+        />
+      )}
+      {items.length > 0 && found.length === 0 && <EmptyState title={t("m47.staff.noMatches")} />}
+      {found.length > 0 && (
         <ul aria-label={t("m47.staff.label")} className="space-y-3">
-          {items.map((row, index) => {
+          {found.slice(from, from + paging.pageSize).map((row) => {
             const selected = selectedId === row.id;
             const headingId = `m47-staff-${row.id}`;
             const managerIndex = row.lineManagerStaffProfileId
@@ -252,7 +184,7 @@ export function StaffList({ selectedId, onSelect }: StaffListProps) {
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 id={headingId} className="break-words font-semibold text-text-primary">
-                        {staffName(row.staffProfileId, index)}
+                        {nameOf(row)}
                       </h3>
                       <Badge tone={STATUS_TONE[row.status]}>
                         {t(`m47.employmentStatus.${camel(row.status)}`)}
@@ -326,6 +258,7 @@ export function StaffList({ selectedId, onSelect }: StaffListProps) {
           })}
         </ul>
       )}
+      <Pager state={paging} data={{ total: found.length }} loading={false} />
     </section>
   );
 }

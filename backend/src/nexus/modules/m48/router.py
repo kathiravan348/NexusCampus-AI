@@ -51,7 +51,7 @@ async def salary_structures(
 
 @router.get("/pay-runs")
 async def pay_runs(auth: Payroll, page: Paging) -> Page[PayRunOut]:
-    return await read_page(auth, select(PayRun).order_by(PayRun.id), PayRunOut, page)
+    return await read_page(auth, select(PayRun).order_by(PayRun.pay_date.desc(), PayRun.id), PayRunOut, page)
 
 
 @router.get("/pay-runs/{run_id}")

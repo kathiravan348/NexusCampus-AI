@@ -98,7 +98,10 @@ describe("M50 read handlers", () => {
     ];
 
     for (const [route, schema, expected] of cases) {
-      expect((await parse(await get(route), schema)).items).toEqual(expected);
+      const { items } = await parse(await get(route), schema);
+      // Lists come newest first; the rows themselves stand in the order they were written.
+      expect(items).toHaveLength(expected.length);
+      expect(items).toEqual(expect.arrayContaining([...expected]));
     }
 
     const obs = await parse(

@@ -10,6 +10,9 @@ import { AttendanceTab } from "./AttendanceTab";
 import { LeaveTab } from "./LeaveTab";
 import { StaffPicker, TimeQueryState } from "./StaffPicker";
 
+/** The page of days that the attendance tab opens with; its age is the age of the screen. */
+const FIRST_PAGE = { page: 1, pageSize: 25 };
+
 /**
  * Staff attendance & leave (M49, L1 cached reads only): current shift, attendance days, clock
  * events, leave balances and leave requests.
@@ -29,16 +32,16 @@ export function StaffTimePage() {
   // switches to the Leave tab and hides Attendance so it never shows the viewer's own rows
   // under another staff member's name.
   const canPickStaff = canManagePolicy || (canApproveLeave && canRequestLeave);
-  const attendanceStaffId = canManagePolicy ? selectedStaffId : null;
-  const leaveStaffId = canPickStaff ? selectedStaffId : null;
-  const attendanceDays = useStaffAttendanceDays(attendanceStaffId);
+  const ownStaffProfileId =
+    me.data?.roleProfiles.find(
+      (profile) => profile.kind === "staff" && profile.personId === me.data.person.id,
+    )?.id ?? null;
+  const attendanceStaffId = (canManagePolicy ? selectedStaffId : null) ?? ownStaffProfileId;
+  const leaveStaffId = (canPickStaff ? selectedStaffId : null) ?? ownStaffProfileId;
+  const attendanceDays = useStaffAttendanceDays(attendanceStaffId, FIRST_PAGE);
 
   if (!me.data || readFailed(me)) return <TimeQueryState query={me} />;
 
-  const ownStaffProfileId =
-    me.data.roleProfiles.find(
-      (profile) => profile.kind === "staff" && profile.personId === me.data.person.id,
-    )?.id ?? null;
   const attendanceHidden = !canManagePolicy && selectedStaffId !== null;
   const activeTab = attendanceHidden
     ? "leave"
@@ -76,6 +79,7 @@ export function StaffTimePage() {
                   label: t("m49.tab.attendance"),
                   content: (
                     <AttendanceTab
+                      key={attendanceStaffId}
                       staffProfileId={attendanceStaffId}
                       ownStaffProfileId={ownStaffProfileId}
                     />
@@ -88,7 +92,12 @@ export function StaffTimePage() {
                   value: "leave",
                   label: t("m49.tab.leave"),
                   content: (
-                    <LeaveTab staffProfileId={leaveStaffId} ownStaffProfileId={ownStaffProfileId} />
+                    <LeaveTab
+                      key={leaveStaffId}
+                      staffProfileId={leaveStaffId}
+                      ownStaffProfileId={ownStaffProfileId}
+                      decides={canApproveLeave && selectedStaffId === null}
+                    />
                   ),
                 },
               ]
