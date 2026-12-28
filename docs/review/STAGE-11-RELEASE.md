@@ -6,7 +6,8 @@
 
 | Check | Result |
 |---|---|
-| Full backend and frontend checks | **Not run since NEX-907, on the word of the Owner.** Each task since then ran types, lint and the tests of the modules it touched |
+| Full backend and frontend checks | **Pass, 2026-12-28 on `c2bda57c` (after NEX-927).** Backend: format, lint, types, 3,087 tests. Three tests with the real OpenBao were skipped there (this PC serves it on port 57420, the tests ask 58200) and passed in a run of their own with `NEXUS_VAULT_URL`. Frontend: format, lint, types, 7,527 tests, all builds |
+| Time of the checks | Over the budget: backend tests 30 minutes (budget 3), Storybook 5 minutes alone (budget 2) |
 | Production build of all apps | Pass |
 | Browser tests: personas, access (WCAG 2.2 AA, light and dark), en / hi / ta, 360 px, offline | Pass: 119 of 119 in 8.6 minutes (target 3 minutes not met) |
 | Backend: security, demo, deployment files, sealed columns, rights, migrations | Pass |
@@ -29,6 +30,6 @@
 ## 3. For the Owner
 
 1. An own look at the screens. On the word of the Owner the planner did the review of the Matric school (NEX-898).
-2. Whether the full checks run once before the release. The planner advises it.
+2. Done on 2026-12-28: the full checks ran and pass.
 3. The local rules: fees, exam names, boards and calendars (board, "Needed from the Owner").
 4. The release of Stage 11.
