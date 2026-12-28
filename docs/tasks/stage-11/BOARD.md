@@ -23,6 +23,7 @@
 | Check of the Matric draft: fees, exam names, medium, school day, Class 11–12 groups | NEX-894 |
 | Check of the calendars and exam rules of CBSE, colleges, nursing and the academy | each task |
 | OK of three planner choices: multi-wing school = one campus with four wings; polytechnic = diploma only; English first, Tamil one tap away | NEX-900, 904, 894 |
+| Names and prices of the plans, who pays monthly or yearly, days until an invoice is due; until then the sample price list counts | NEX-925 |
 | May learners see their own ranks and ask doubts (M40)? They have no right to it today | NEX-906 |
 
 ## Foundation
@@ -87,6 +88,14 @@
 | NEX-923 | Record a door tap: find the card by its last 4 digits (private search); the form offers the first 2,000 cards only (found in NEX-922) — **SP** | done | Claude | 922 |
 | NEX-924 | Shop till: find the wallet by the last 4 digits of the card; the form offers the first 2,000 wallets only (found in NEX-923) — **SP** | done | Claude | 923 |
 | NEX-909 | Harden and release checks — **SP** | done | Claude | 908 |
+
+## Nexus Control: what the institutions pay us (planned on 2026-12-28, waits for the Owner's OK)
+
+| ID | Title | Status | Owner | Depends on |
+|---|---|---|---|---|
+| NEX-925 | Own demo database for Nexus Control; the ten institutions as customers with contacts, contracts and plans — **SP** | draft, waits for the Owner's OK | — | 907 |
+| NEX-926 | Two years of invoices, payments, late payers, credit notes, use and monthly figures | draft, waits for the Owner's OK | — | 925 |
+| NEX-927 | Customers, Pricing, Billing, Usage and Analytics with this data: clear and quick, phone and desktop | draft | — | 926 |
 
 ## Risks
 - **Volume on one PC:** two years are about 14 million attendance marks at one mark a day; the database container has 512 MB of memory. NEX-888 measures it with Matric and NEX-907 with the university before any limit is raised.

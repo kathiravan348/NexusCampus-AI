@@ -112,3 +112,20 @@ Each is told with the same generators: what is not named here is as in the Matri
 **Screens to review with the Owner (NEX-898):** home of each account · learner list and profile · roll call on a phone ·
 timetable · cover for an absent teacher · fee dues and a payment · bus list · marks entry · report card · notices.
 For each: is the next step clear, is anything cut off or slow, does it read well in Tamil, does it work at 360 px?
+
+## Nexus Control (plan, NEX-925 and 926; waits for the Owner's OK)
+What the institutions pay for NexusCampus. The prices are those of the sample price list, **not checked by the Owner**.
+
+| Customer | Learners | Plan | INR a learner a month | Pays by | INR a year without GST |
+|---|---|---|---|---|---|
+| Nursery | 110 | Starter | 29 | month | 38,280 |
+| Matric school | 1,600 | Standard | 49 | year | 9,40,800 |
+| CBSE school | 2,400 | Standard | 49 | year | 14,11,200 |
+| Multi-wing school | 5,800 | Enterprise | 79 | year | 54,98,400 |
+| Polytechnic | 840 | Standard | 49 | month | 4,93,920 |
+| Arts & science college | 3,000 | Standard | 49 | year | 17,64,000 |
+| Engineering college | 3,540 | Standard + AI Plus | 58 | year | 24,63,840 |
+| Nursing college | 652 | Standard | 49 | month | 3,83,376 |
+| Academy | 2,000 | Standard + AI Plus | 58 | month | 13,92,000 |
+| University | 11,992 | Enterprise | 79 | year | 1,13,68,416 |
+| **Together** | 31,934 | | | | **2,57,54,232** |
