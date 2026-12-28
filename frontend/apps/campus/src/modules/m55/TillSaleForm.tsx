@@ -7,13 +7,7 @@ import {
   useText,
   type MessageKey,
 } from "@nexus/i18n";
-import {
-  useNamesOfLearners,
-  useRecordShopSale,
-  useTenant,
-  useThisDeviceId,
-  useWallets,
-} from "@nexus/services";
+import { useRecordShopSale, useTenant, useThisDeviceId } from "@nexus/services";
 import { Button, Input, Modal, Select } from "@nexus/ui-core";
 import { useMemo, useState, type FormEvent } from "react";
 import { useRuntime } from "../../app/TenantRuntime";
@@ -26,52 +20,12 @@ import {
   useM55Permission,
 } from "./actionError";
 import { CatalogVariantsLoader, type CatalogVariant } from "./OrderDialog";
+import { WalletSelect } from "./WalletSelect";
 
 type SaleKind = ShopSale["kind"];
 type SalePayment = ShopSale["payment"];
 type FieldName = "campusId" | "returnsSaleId" | "walletId" | "lines";
 type FieldErrors = Partial<Record<FieldName, MessageKey>>;
-
-function WalletSelect({
-  value,
-  error,
-  onChange,
-}: {
-  readonly value: string;
-  readonly error: MessageKey | undefined;
-  readonly onChange: (next: string) => void;
-}) {
-  const t = useText();
-  const wallets = useWallets({ status: "active" });
-  const { names } = useNamesOfLearners(
-    (wallets.data?.items ?? []).filter((w) => w.holderKind !== "staff").map((w) => w.holderRefId),
-    true,
-    "roleProfileIds",
-  );
-
-  const options = useMemo(() => {
-    return (wallets.data?.items ?? []).map((w) => ({
-      value: w.id,
-      label:
-        w.holderKind === "staff"
-          ? t("m61.patient.staff")
-          : (names.get(w.holderRefId) ?? t("m61.patient.learner")),
-    }));
-  }, [wallets.data, names, t]);
-
-  return (
-    <Select
-      label={t("m55.till.wallet")}
-      placeholder={t("m55.till.walletPlaceholder")}
-      options={options}
-      value={value}
-      required
-      className="min-h-11"
-      onChange={(event) => onChange(event.target.value)}
-      {...(error ? { error: t(error) } : {})}
-    />
-  );
-}
 
 function TillSaleFields({
   sales,
@@ -229,6 +183,7 @@ function TillSaleFields({
         onChange={(e) => (
           setKind(e.target.value as SaleKind),
           setVariantId(""),
+          setWalletId(""),
           setFieldErrors({}),
           setSubmitError(null)
         )}
@@ -288,12 +243,18 @@ function TillSaleFields({
           className="min-h-11"
           onChange={(e) => (
             setPayment(e.target.value as SalePayment),
+            setWalletId(""),
             setFieldErrors((p) => ({ ...p, walletId: undefined }))
           )}
         />
       )}
       {effectivePayment === "wallet" && canReadWallets && (
-        <WalletSelect value={walletId} error={fieldErrors.walletId} onChange={setWalletId} />
+        <WalletSelect
+          key={kind}
+          value={walletId}
+          error={fieldErrors.walletId}
+          onChange={setWalletId}
+        />
       )}
       {submitError && (
         <p role="alert" className="text-body-sm text-danger-text">

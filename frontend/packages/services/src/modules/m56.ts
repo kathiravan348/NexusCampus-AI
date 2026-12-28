@@ -91,6 +91,22 @@ export function useWallets(filters: WalletFilters & Partial<PageAsked> = {}) {
   );
 }
 
+/** Wallets whose holder has an active card that ends in these four digits; private like `useCampusCardsEnding`. */
+export function useWalletsEnding(
+  last4: string,
+  status: Wallet["status"] | undefined,
+  enabled = true,
+) {
+  const wanted = { cardNumberLast4: last4, ...(status ? { status } : {}) };
+  return useScopedQuery(
+    (s) => queryKeys.m56.wallets(s, { ending: wanted }),
+    (c, signal) => c.send("POST", "/wallets/search", wanted, WalletPage, { signal }),
+    enabled && DIGITS.test(last4),
+    NO_PERSIST,
+    { gcTime: SEARCH.gcTime },
+  );
+}
+
 export function useWallet(walletId: string | null) {
   return useScopedQuery(
     (s) => queryKeys.m56.wallet(s, walletId),

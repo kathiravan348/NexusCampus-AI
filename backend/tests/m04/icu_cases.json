@@ -19112,6 +19112,10 @@
     "valid": true
   },
   {
+    "text": "No active wallet belongs to a card with these digits.",
+    "valid": true
+  },
+  {
     "text": "No activities added yet.",
     "valid": true
   },
@@ -45265,6 +45269,10 @@
   },
   {
     "text": "इन अंकों पर समाप्त होने वाला कोई कार्ड नहीं है।",
+    "valid": true
+  },
+  {
+    "text": "इन अंकों वाले कार्ड से कोई सक्रिय वॉलेट नहीं जुड़ा है।",
     "valid": true
   },
   {
@@ -77773,6 +77781,10 @@
   },
   {
     "text": "இந்த இலக்கங்களில் முடியும் அட்டை எதுவும் இல்லை.",
+    "valid": true
+  },
+  {
+    "text": "இந்த இலக்கங்கள் கொண்ட அட்டைக்குச் செயலில் உள்ள வாலெட் எதுவும் இல்லை.",
     "valid": true
   },
   {

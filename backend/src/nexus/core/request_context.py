@@ -28,7 +28,9 @@ from nexus.settings import Settings
 
 SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
 #: These only read. They are a `POST` so that typed names stand in no address or log (NEX-890).
-SEARCHES = frozenset(f"/api/v1/{what}/search" for what in ("learners", "people", "users", "households", "campus-cards"))
+SEARCHES = frozenset(
+    f"/api/v1/{what}/search" for what in ("learners", "people", "users", "households", "campus-cards", "wallets")
+)
 
 
 @dataclass(frozen=True)

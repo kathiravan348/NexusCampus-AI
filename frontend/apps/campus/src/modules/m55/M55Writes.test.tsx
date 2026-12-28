@@ -1,5 +1,6 @@
 import { mockDb, resetMockDb, TENANT } from "@nexus/mocks";
 import { server } from "@nexus/mocks/node";
+import { personName } from "@nexus/services";
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -331,6 +332,75 @@ describe("M55 writes (Campus store)", () => {
       });
       expect(writes).toHaveLength(0);
     } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  it("finds the wallet at the till by the last 4 digits of the card, and forgets it when the payment changes", async () => {
+    const wallet = mockDb.wallets.find(
+      (w) => w.tenantId === TENANT.northbridge && w.holderKind === "learner",
+    )!;
+    wallet.status = "active";
+    const card = mockDb.campusCards.find(
+      (c) => c.tenantId === TENANT.northbridge && c.holderRefId === wallet.holderRefId,
+    )!;
+    card.status = "active";
+    card.cardNumberLast4 = "9731";
+    const learner = mockDb.learners.find((row) => row.roleProfileId === wallet.holderRefId)!;
+    const person = mockDb.people.find((row) => row.id === learner.personId)!;
+
+    const db = freshDb();
+    await db.meta.put({ key: "deviceId", value: "dev-nb-till-03" });
+    const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    try {
+      renderApp(route, { as: persona(TENANT.northbridge, "admin"), modules: MODULES, db });
+      await screen.findByRole("list", { name: "Products" }, T);
+      fireEvent.mouseDown(screen.getByRole("tab", { name: "Till sales" }));
+      const tillBtn = await screen.findByRole("button", { name: "Record till sale" }, T);
+      await waitFor(() => expect(tillBtn).toBeEnabled(), T);
+      fireEvent.click(tillBtn);
+      const dialog = within(
+        await screen.findByRole("dialog", { name: "Record till sale or return" }, T),
+      );
+      const pay = (value: string) =>
+        fireEvent.change(dialog.getByLabelText(/Payment method/), { target: { value } });
+      const type = (value: string) =>
+        fireEvent.change(dialog.getByLabelText(/Last 4 digits/), { target: { value } });
+      const select = () => dialog.getByRole<HTMLSelectElement>("combobox", { name: /^Wallet/ });
+
+      pay("wallet");
+      expect(select()).toHaveValue("");
+      type("0000");
+      expect(
+        await dialog.findByText("No active wallet belongs to a card with these digits.", {}, T),
+      ).toBeVisible();
+      type("9731");
+      const option = await dialog.findByRole(
+        "option",
+        { name: new RegExp(`^Card ending 9731 · ${personName(person)}$`), selected: true },
+        T,
+      );
+      expect(option).toHaveValue(wallet.id);
+      expect(fetchSpy.mock.calls.map(([req]) => String((req as Request).url ?? req))).not.toEqual(
+        expect.arrayContaining([expect.stringContaining("9731")]),
+      );
+
+      // The choice does not outlive the field that shows it.
+      pay("cash");
+      pay("wallet");
+      expect(select()).toHaveValue("");
+
+      // Without a connection the cards and wallets on this device are searched, and nobody is chosen.
+      await waitFor(() => expect(select().options.length).toBeGreaterThan(1), T);
+      setOnline(online, false);
+      type("9731");
+      await waitFor(() => expect(select().options).toHaveLength(2), T);
+      expect(select().options[1]).toHaveValue(wallet.id);
+      expect(select()).toHaveValue("");
+    } finally {
+      setOnline(online, true);
+      online.mockRestore();
       fetchSpy.mockRestore();
     }
   });

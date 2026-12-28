@@ -7508,6 +7508,7 @@
   "m55.till.variant": "பொருள்",
   "m55.till.wallet": "வாலெட்",
   "m55.till.walletPlaceholder": "வாலெட்டைத் தேர்ந்தெடுக்கவும்",
+  "m55.till.walletNotFound": "இந்த இலக்கங்கள் கொண்ட அட்டைக்குச் செயலில் உள்ள வாலெட் எதுவும் இல்லை.",
   "m55.till.walletRequired": "வாலெட்டைத் தேர்ந்தெடுக்கவும்.",
   "m55.till.submit": "பதிவைச் சேமி",
   "m55.till.saleRecorded": "விற்பனை பதிவு செய்யப்பட்டது",
