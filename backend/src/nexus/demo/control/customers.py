@@ -7,7 +7,7 @@ from typing import Any
 
 from nexus.control.staff import utc_text
 from nexus.demo.calendar import INDIA, add_months
-from nexus.demo.control.plans import AI_PLUS, CUSTOMERS, LEADS, SLA, Customer, Lead, price, tax
+from nexus.demo.control.plans import AI_PLUS, BEHIND, CUSTOMERS, LEADS, SLA, Customer, Lead, price, tax
 from nexus.demo.names import MEN, WOMEN, with_initial
 from nexus.demo.people import phone
 
@@ -124,7 +124,7 @@ def subscription(customer: Customer, today: date) -> dict[str, Any]:
         "tenant_id": customer.school.tenant_id,
         "plan_item_id": customer.plan,
         "addon_item_ids": list(customer.addons),
-        "status": "active",
+        "status": "past_due" if customer.key == BEHIND else "active",
         "period": customer.period,
         "learners": year.learners,
         "current_period_start": start.isoformat(),

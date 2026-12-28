@@ -6,7 +6,7 @@ from datetime import date, timedelta
 from sqlalchemy import Connection, text
 
 from nexus.control.seed import ControlFixtures, load_fixtures, seed
-from nexus.demo.control import customers
+from nexus.demo.control import billing, customers, usage
 from nexus.demo.control.plans import CUSTOMERS
 
 DATABASE = "nexus_control_demo"
@@ -29,6 +29,8 @@ def fixtures(today: date) -> ControlFixtures:
             "deployments": [{**cell, "lastCheckInAt": now, "tenantCount": len(CUSTOMERS)}],
             "health_signals": [{**signal, "at": now}],
             **customers.rows(today),
+            **billing.rows(today),
+            **usage.rows(today),
         }
     )
 

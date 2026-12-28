@@ -11,6 +11,10 @@ from nexus.demo.institutions import Institution
 from nexus.demo.run import INSTITUTIONS
 
 STARTER, STANDARD, ENTERPRISE, AI_PLUS = "cat-starter", "cat-standard", "cat-enterprise", "cat-ai-plus"
+#: Bought by one customer for the first year and ended after some months.
+MESSAGING, MESSAGING_MONTHS = "cat-messaging", 6
+#: This customer has two bills it did not pay in time.
+BEHIND = "nursing"
 CATALOGUE: dict[str, dict[str, Any]] = {item["id"]: item for item in load_fixtures().catalogue}
 #: Each year of a customer brings about this share more learners.
 GROWTH = 0.05
@@ -46,6 +50,8 @@ class Customer:
     addons: tuple[str, ...] = ()
     #: Its contract was renewed ten days ago, so the newest invoice is still open.
     just_renewed: bool = False
+    #: Had the messaging bundle in its first year.
+    messaging: bool = False
 
     @property
     def school(self) -> Institution:
@@ -91,7 +97,7 @@ CUSTOMERS = (
     Customer("cbse", STANDARD, "annual", 30, 82),
     Customer("wings", ENTERPRISE, "annual", 27, 88),
     Customer("polytechnic", STANDARD, "monthly", 25, 73),
-    Customer("arts", STANDARD, "annual", 24, 78, just_renewed=True),
+    Customer("arts", STANDARD, "annual", 24, 78, just_renewed=True, messaging=True),
     Customer("engineering", STANDARD, "annual", 28, 86, (AI_PLUS,)),
     Customer("nursing", STANDARD, "monthly", 24, 44),
     Customer("academy", STANDARD, "monthly", 26, 80, (AI_PLUS,)),
