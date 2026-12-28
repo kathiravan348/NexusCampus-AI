@@ -4,7 +4,7 @@
 > `draft` rows have no task file yet; the planner writes them 2 ahead (`AGENTS.md` §3.5). **SP** = security pass (D168).
 > What the demo holds: [`DEMO-DATA.md`](DEMO-DATA.md). Rules: [`STANDARDS.md`](../../STANDARDS.md).
 
-**Step:** in build; approved by the Owner on 2026-12-27 (D355).
+**Step:** released on 2026-12-28 (D365); approved by the Owner on 2026-12-27 (D355).
 **Goal:** ten fictional Tamil Nadu institutions of realistic size run on the Owner's PC, and every main screen is clear and quick with that data.
 **Builder:** Claude, one task at a time (as D340) · **Tasks:** 41 (NEX-887–927)
 

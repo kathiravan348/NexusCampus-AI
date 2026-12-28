@@ -1,11 +1,12 @@
 # Owner checklist
 
-> Everything that still waits for you, as of 2026-12-27. Stages 1–10 are released. Nothing here blocks using the demo.
-> What Stage 10 tested and left out: [`STAGE-10-RELEASE.md`](STAGE-10-RELEASE.md). Older reports are in git under
+> Everything that still waits for you, as of 2026-12-28. Stages 1–11 are released. Nothing here blocks using the demo.
+> What Stage 11 tested and left out: [`STAGE-11-RELEASE.md`](STAGE-11-RELEASE.md). Older reports are in git under
 > the tag `docs-archive-stage7`.
 
 ## 1. Decide
 
+- [ ] What should change in Stage 11, after an own look at the ten institutions and Nexus Control; each change becomes a new task.
 - [ ] What should change in Stage 10, after trying the [walkthrough](STAGE-10-WALKTHROUGH.md); each change becomes a new task.
 - [ ] What should change in Stage 9, after trying the [walkthrough](STAGE-9-WALKTHROUGH.md); each change becomes a new task (D339).
 - [ ] Whether bus positions and door events past their time are also deleted, not only hidden; how long gate restrictions are
@@ -40,8 +41,8 @@
 - [ ] **Database grants:** review the whole-table INSERT and UPDATE grants listed in the
       [Stage 3](STAGE-3-SECURITY.md), [Stage 4](STAGE-4-SECURITY.md), [Stage 5](STAGE-5-SECURITY.md) and
       [Stage 6](STAGE-6-SECURITY.md) security reports.
-- [ ] **Stage 11 before its release** ([list](STAGE-11-RELEASE.md)): one full run of the checks, and an upgrade, backup and
-      restore of a Stage 10 install.
+- [ ] **Before a real institution moves to Stage 11** ([list](STAGE-11-RELEASE.md)): an upgrade, a backup and a restore of a
+      Stage 10 install on a throwaway machine. Not tried yet.
 - [ ] **Upgrade from a Stage 5 install or older.** The upgrades from 6 to 7, 7 to 8, 8 to 9 and 9 to 10 were tested.
 - [ ] **OpenBao auto-unseal** with a cloud key service for production (`deploy/compose/README.md`, `deploy/control/README.md`).
 - [ ] **Outside penetration test.**

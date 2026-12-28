@@ -4,9 +4,9 @@
 
 **Planning lock:** —
 **Next builder:** Claude (D340)
-**Current stage:** 11, in build, approved by the Owner on 2026-12-27 (D355): [`stage-11/BOARD.md`](stage-11/BOARD.md). Stage 10 was released 2026-12-27 (D353).
+**Current stage:** none in build. Stage 11 was released 2026-12-28 (D365): [`stage-11/BOARD.md`](stage-11/BOARD.md)
 **Waiting for devices of the Owner:** NEX-871 (part 2) and NEX-883: [`DEVICE-TESTS.md`](../review/DEVICE-TESTS.md)
-**Next free task ID:** NEX-928 · **Next decision:** D365
+**Next free task ID:** NEX-928 · **Next decision:** D366
 
 | Stage | Name | Tasks | Released |
 |---|---|---|---|
@@ -20,7 +20,7 @@
 | 8 | Real records & papers | NEX-786–820, 874, 880–881 | 2026-12-25 |
 | 9 | Connected campus | NEX-821–850, 875, 882 | 2026-12-26 |
 | 10 | Dashboards & cameras | NEX-851–873, 883–886 | 2026-12-27 |
-| 11 | Tamil Nadu demo & UI at real size | NEX-887–927 | in build |
+| 11 | Tamil Nadu demo & UI at real size | NEX-887–927 | 2026-12-28 |
 
 Finished boards and task files are in git, for example
 `git show docs-archive-stage10:docs/tasks/stage-10/BOARD.md` (Stages 8 to 10) or
