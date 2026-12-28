@@ -23,6 +23,10 @@ recorded in its own activity log.
   account**; **Sign out** ends your session in Nexus Control and in the sign-in service.
 - **For developers:** `uv run --project backend nexus-control-dev` (Control backend, port 8100) and
   `pnpm --dir frontend dev:control:real` (the app on port 3200, talking to it).
+- **The ten Tamil Nadu institutions as customers (this PC only):** `uv run --project backend nexus-control-demo`
+  (port 8110; `--reset` puts everything back) and `pnpm --dir frontend dev:control:demo` (the app on port 3210). There is
+  no sign-in: you are the super admin. Set `NEXUS_CONTROL_STAFF`, for example to `stf-0013` (billing), before the
+  second command to see it as somebody else. Payment links, the billing engine and signed files are off.
 - **Sign out** with the arrow button at the top. Closing the browser tab also signs you out; Nexus Control keeps no
   data in the browser.
 
