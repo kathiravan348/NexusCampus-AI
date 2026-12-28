@@ -15,10 +15,28 @@ import {
   QuoteSchema,
   SubscriptionSchema,
   UsageRecordSchema,
+  type UsageRecord,
 } from "@nexus/contracts";
 import type { HttpHandler } from "msw";
+import { ApiFailure } from "../../context";
 import { controlDb } from "../db";
 import { resourceHandlers as res } from "../route";
+
+/** `month=latest`: the newest record of each count; `month=YYYY-MM`: the periods that began in that month. */
+function usageOfMonth(rows: readonly UsageRecord[], url: URL): readonly UsageRecord[] {
+  const month = url.searchParams.get("month")?.trim();
+  if (!month) return rows;
+  if (month !== "latest") {
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) throw new ApiFailure("invalid_request");
+    return rows.filter((u) => u.periodStart.startsWith(month));
+  }
+  const same = (a: UsageRecord, b: UsageRecord) =>
+    a.accountId === b.accountId &&
+    a.metric === b.metric &&
+    a.tenantId === b.tenantId &&
+    a.deploymentId === b.deploymentId;
+  return rows.filter((u) => !rows.some((o) => same(o, u) && o.periodStart > u.periodStart));
+}
 
 /** Accounts & CRM (P01), pricing (P02), billing (P03), usage (P11), partners (P12) — reads. */
 export const commercialHandlers: HttpHandler[] = [
@@ -89,6 +107,7 @@ export const commercialHandlers: HttpHandler[] = [
     schema: InvoiceSchema,
     rows: () => controlDb.invoices,
     permission: "ctl.billing.read",
+    newestBy: "issueDate",
     filters: ["accountId", "status"],
     key: "id",
   }),
@@ -97,6 +116,7 @@ export const commercialHandlers: HttpHandler[] = [
     schema: PaymentSchema,
     rows: () => controlDb.payments,
     permission: "ctl.billing.read",
+    newestBy: "createdAt",
     filters: ["invoiceId", "status"],
   }),
   ...res({
@@ -119,6 +139,8 @@ export const commercialHandlers: HttpHandler[] = [
     schema: UsageRecordSchema,
     rows: () => controlDb.usage,
     permission: "ctl.usage.read",
+    newestBy: "periodStart",
+    narrow: usageOfMonth,
     filters: ["accountId", "metric", "tenantId", "deploymentId"],
   }),
   ...res({

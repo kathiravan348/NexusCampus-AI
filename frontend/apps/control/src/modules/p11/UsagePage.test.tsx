@@ -30,6 +30,15 @@ describe("P11 Usage", () => {
     expect(screen.getAllByText(/Install dep-ct/).length).toBeGreaterThan(0);
   });
 
+  it("shows another month on request", async () => {
+    renderAt(STAFF.billing);
+    await screen.findByRole("heading", { name: "Apex Coaching" });
+    const month = screen.getByRole("combobox", { name: "Month" });
+    expect(month).toHaveValue("latest");
+    fireEvent.change(month, { target: { value: (month as HTMLSelectElement).options[24]!.value } });
+    expect(await screen.findByText("No usage for this choice.")).toBeInTheDocument();
+  });
+
   it("filters by metric", async () => {
     renderAt(STAFF.billing);
     await screen.findByRole("heading", { name: "Apex Coaching" });

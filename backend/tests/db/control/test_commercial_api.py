@@ -96,6 +96,66 @@ async def test_recording_a_bank_transfer(api: httpx2.AsyncClient) -> None:
     assert (await post(api, SALES, "/invoices/inv-nb-26/record-transfer", {"reference": "REF-1"})).status_code == 403
 
 
+@pytest.mark.anyio
+async def test_reminders_end_with_the_last_overdue_invoice(
+    api: httpx2.AsyncClient, control_db: tuple[str, str]
+) -> None:
+    engine = create_engine(control_db[0])
+    with engine.begin() as conn:
+        for n in (1, 2):
+            conn.execute(
+                text(
+                    "INSERT INTO invoices SELECT (jsonb_populate_record(i, jsonb_build_object("
+                    "'id', CAST(:id AS text), 'number', CAST(:number AS text), 'status', 'overdue', 'paid_at', NULL,"
+                    "'lago_invoice_id', NULL))).* FROM invoices i WHERE id = 'inv-ls-09'"
+                ),
+                {"id": f"inv-two-{n}", "number": f"INV-2026-9990{n}"},
+            )
+        conn.execute(
+            text("UPDATE dunning_states SET stage = 'reminder_2', overdue_minor = 7 WHERE account_id = 'acc-ls'")
+        )
+        conn.execute(text("UPDATE subscriptions SET status = 'past_due' WHERE id = 'sub-ls'"))
+    engine.dispose()
+
+    first = await post(api, BILLING, "/invoices/inv-two-1/record-transfer", {"reference": "REF-1"})
+    assert first.status_code == 200
+    reminder = (await get(api, BILLING, "/dunning/acc-ls")).json()
+    assert (reminder["stage"], reminder["overdueMinor"]) == ("reminder_2", first.json()["invoice"]["totalMinor"])
+    assert (await get(api, BILLING, "/subscriptions/sub-ls")).json()["status"] == "past_due"
+
+    assert (await post(api, BILLING, "/invoices/inv-two-2/record-transfer", {"reference": "REF-2"})).status_code == 200
+    reminder = (await get(api, BILLING, "/dunning/acc-ls")).json()
+    assert (reminder["stage"], reminder["overdueMinor"], reminder["nextStepAt"]) == ("none", 0, None)
+    assert (await get(api, BILLING, "/subscriptions/sub-ls")).json()["status"] == "active"
+
+
+@pytest.mark.anyio
+async def test_the_newest_come_first_and_usage_can_name_a_month(
+    api: httpx2.AsyncClient, control_db: tuple[str, str]
+) -> None:
+    for path, column in (("/invoices", "issueDate"), ("/payments", "createdAt"), ("/usage", "periodStart")):
+        found = [row[column] for row in (await get(api, ADMIN, path, pageSize=200)).json()["items"]]
+        assert found == sorted(found, reverse=True), path
+
+    engine = create_engine(control_db[0])
+    with engine.begin() as conn:
+        conn.execute(
+            text(
+                "INSERT INTO usage_records SELECT id || '-old', account_id, deployment_id, tenant_id, metric,"
+                " TIMESTAMPTZ '2025-02-01T00:00:00Z', TIMESTAMPTZ '2025-03-01T00:00:00Z', quantity, cap"
+                " FROM usage_records"
+            )
+        )
+    engine.dispose()
+    latest = (await get(api, ADMIN, "/usage", month="latest", pageSize=200)).json()["items"]
+    assert by_key(latest) == by_key(FIX.usage)
+    old = (await get(api, ADMIN, "/usage", month="2025-02", pageSize=200)).json()["items"]
+    assert {row["id"] for row in old} == {f"{row['id']}-old" for row in FIX.usage}
+    assert (await get(api, ADMIN, "/usage", month="2025-01")).json()["total"] == 0
+    for wrong in ("yesterday", "2025-13", "9999-12"):
+        assert (await get(api, ADMIN, "/usage", month=wrong)).status_code == 400
+
+
 def test_app_role_cannot_rewrite_or_delete_billing(control_db: tuple[str, str]) -> None:
     _, app_url = control_db
     engine = create_engine(app_url)

@@ -68,10 +68,12 @@ Menu **Pricing & quotes** (super admin, sales, billing, partner).
 Menu **Billing** (super admin, billing).
 
 - **Invoices:** number, account, status (**Open**, **Overdue**, **Paid** …), issue and due dates, tax (**GST**,
-  **VAT** or **No tax**) and total in the invoice's currency.
+  **VAT** or **No tax**) and total in the invoice's currency, the newest first. **Status** shows for example only the
+  overdue ones.
 - **Record transfer** (billing staff) on an open or overdue invoice when the money arrived by bank transfer: type
   **Our bank reference** from our statement and press **Record payment**. Never type the customer's bank account
-  details. The invoice becomes **Paid**, its reminders stop and a past-due subscription becomes active again.
+  details. The invoice becomes **Paid**. When nothing else is overdue, the reminders stop and a past-due
+  subscription becomes active again; otherwise **Reminders** shows what is still owed.
 - **Subscriptions:** plan and add-ons, status, monthly or annual, learners billed and the current period.
 - **Payments:** method, the gateway (**Razorpay**, **Stripe** or **Bank (recorded by hand)**) with its reference.
   Card and bank numbers are never stored. For Indian INR invoices, Nexus Control creates a hosted **Razorpay** payment
@@ -207,7 +209,7 @@ Menu **Usage** (super admin, sales, billing, support, site reliability).
 - One card per customer with the last period's **Learners**, **Staff**, **Storage (GB)**, **AI credits** and
   **Messages**. A metric with a cap shows a bar (amber from 80 %, red at the cap); without a cap it shows the count
   and **no cap**. Each line says whether it comes from a tenant in our cells or a self-hosted install.
-- **Metric** narrows the cards. Only counts are metered — never who. Air-gapped installs report nothing.
+- **Month** shows an earlier month, up to two years back. **Metric** narrows the cards. Only counts are metered — never who. Air-gapped installs report nothing.
 
 ### Partners
 

@@ -95,7 +95,7 @@
 |---|---|---|---|---|
 | NEX-925 | Own demo database for Nexus Control; the ten institutions as customers with contacts, contracts and plans — **SP** | done | Claude | 907 |
 | NEX-926 | Two years of invoices, payments, late payers, credit notes, use and monthly figures | done | Claude | 925 |
-| NEX-927 | Customers, Pricing, Billing, Usage and Analytics with this data: clear and quick, phone and desktop | draft | — | 926 |
+| NEX-927 | Customers, Pricing, Billing, Usage and Analytics with this data: clear and quick, phone and desktop | done | Claude | 926 |
 
 ## Risks
 - **Volume on one PC:** two years are about 14 million attendance marks at one mark a day; the database container has 512 MB of memory. NEX-888 measures it with Matric and NEX-907 with the university before any limit is raised.

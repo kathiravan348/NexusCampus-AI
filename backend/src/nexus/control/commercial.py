@@ -18,6 +18,7 @@ from sqlalchemy import (
     Boolean,
     CheckConstraint,
     Column,
+    ColumnElement,
     Date,
     DateTime,
     ForeignKey,
@@ -25,6 +26,9 @@ from sqlalchemy import (
     String,
     Table,
     Text,
+    and_,
+    exists,
+    func,
     select,
     true,
     update,
@@ -372,9 +376,22 @@ QUOTES = Resource("quotes", quotes, Quote, "ctl.quote.read", {"accountId": "acco
 SUBSCRIPTIONS = Resource(
     "subscriptions", subscriptions, Subscription, "ctl.billing.read", {"accountId": "account_id", "status": "status"}
 )
-INVOICES = Resource("invoices", invoices, Invoice, "ctl.billing.read", {"accountId": "account_id", "status": "status"})
+INVOICES = Resource(
+    "invoices",
+    invoices,
+    Invoice,
+    "ctl.billing.read",
+    {"accountId": "account_id", "status": "status"},
+    order=invoices.c.issue_date.desc(),
+)
 PAYMENTS = Resource(
-    "payments", payments, Payment, "ctl.billing.read", {"invoiceId": "invoice_id", "status": "status"}, None
+    "payments",
+    payments,
+    Payment,
+    "ctl.billing.read",
+    {"invoiceId": "invoice_id", "status": "status"},
+    None,
+    order=payments.c.created_at.desc(),
 )
 CREDIT_NOTES = Resource("credit-notes", credit_notes, CreditNote, "ctl.billing.read", {"invoiceId": "invoice_id"}, None)
 DUNNING = Resource(
@@ -386,6 +403,23 @@ DUNNING = Resource(
     "account_id",
     order=dunning_states.c.account_id,
 )
+
+
+def usage_month(value: str) -> ColumnElement[bool]:
+    """`latest` = the newest record of each count, also where customers report on different days; else `YYYY-MM`."""
+    if value == "latest":
+        newer = usage_records.alias("newer")
+        same = [newer.c[name] == usage_records.c[name] for name in ("account_id", "metric")]
+        same += [newer.c[name].is_not_distinct_from(usage_records.c[name]) for name in ("tenant_id", "deployment_id")]
+        return ~exists().where(*same, newer.c.period_start > usage_records.c.period_start)
+    try:
+        first = datetime.strptime(value, "%Y-%m").replace(tzinfo=UTC)
+        after = (first + timedelta(days=32)).replace(day=1)
+    except (ValueError, OverflowError):
+        raise ApiError(400, "invalid_request", "The month is `latest` or YYYY-MM.") from None
+    return and_(usage_records.c.period_start >= first, usage_records.c.period_start < after)
+
+
 USAGE = Resource(
     "usage",
     usage_records,
@@ -393,6 +427,8 @@ USAGE = Resource(
     "ctl.usage.read",
     {"accountId": "account_id", "metric": "metric", "tenantId": "tenant_id", "deploymentId": "deployment_id"},
     None,
+    order=usage_records.c.period_start.desc(),
+    narrow={"month": usage_month},
 )
 
 for resource in (CATALOGUE, QUOTES, SUBSCRIPTIONS, INVOICES, PAYMENTS, CREDIT_NOTES, DUNNING, USAGE):
@@ -436,7 +472,8 @@ async def settle_invoice(
     lago_synced: bool = True,
     now: datetime | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]] | None:
-    """Marks an open/overdue invoice paid, records one succeeded payment, clears dunning, activates past-due subs."""
+    """Marks an open/overdue invoice paid and records one succeeded payment. When no other invoice of the account is
+    overdue, its reminders end and past-due subscriptions become active; else the reminder names what is still owed."""
     stamp = (now or datetime.now(UTC)).replace(microsecond=0)
     paid = await conn.execute(
         update(invoices)
@@ -458,16 +495,24 @@ async def settle_invoice(
         "lago_synced": lago_synced,
     }
     await conn.execute(payments.insert().values(payment_row))
+    # Two payments of one account wait for each other here, so the later one counts what the earlier one paid.
     await conn.execute(
-        update(dunning_states)
-        .where(dunning_states.c.account_id == account_id)
-        .values(stage="none", overdue_minor=0, next_step_at=None)
+        select(dunning_states.c.account_id).where(dunning_states.c.account_id == account_id).with_for_update()
     )
-    await conn.execute(
-        update(subscriptions)
-        .where(subscriptions.c.account_id == account_id, subscriptions.c.status == "past_due")
-        .values(status="active")
+    still_owed = select(func.sum(invoices.c.total_minor)).where(
+        invoices.c.account_id == account_id, invoices.c.status == "overdue"
     )
+    owed = int((await conn.execute(still_owed)).scalar_one() or 0)
+    reminder = update(dunning_states).where(dunning_states.c.account_id == account_id)
+    if owed:
+        await conn.execute(reminder.values(overdue_minor=owed))
+    else:
+        await conn.execute(reminder.values(stage="none", overdue_minor=0, next_step_at=None))
+        await conn.execute(
+            update(subscriptions)
+            .where(subscriptions.c.account_id == account_id, subscriptions.c.status == "past_due")
+            .values(status="active")
+        )
     inv_row = dict((await conn.execute(select(invoices).where(invoices.c.id == invoice_id))).mappings().one())
     return inv_row, payment_row
 
@@ -614,7 +659,7 @@ async def record_transfer(
     body: RecordTransfer,
 ) -> Any:
     """A bank transfer we received pays the invoice in full: one `manual` payment with our statement reference,
-    the invoice becomes paid, the account's dunning clears and past-due subscriptions become active."""
+    the invoice becomes paid; reminders and past-due subscriptions end with the last overdue invoice."""
     invoice = await get_one(request, INVOICES, viewer, invoice_id)
     assert isinstance(invoice, Invoice)
     if invoice.status not in ("open", "overdue"):

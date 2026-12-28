@@ -20,9 +20,10 @@ export function useLicences() {
   return useControlQuery("/licences", LicencePageSchema, ALL);
 }
 
-/** PII-free usage counts (`ctl.usage.read`); idle without the permission. */
-export function useUsageRecords(enabled = true) {
-  return useControlQuery("/usage", UsagePageSchema, ALL, { enabled });
+/** PII-free usage counts (`ctl.usage.read`) of one month (`YYYY-MM`) or the newest ones; idle without the permission. */
+export function useUsageRecords(enabled = true, month = "latest", metric = "") {
+  const query = { ...ALL, month, ...(metric ? { metric } : {}) };
+  return useControlQuery("/usage", UsagePageSchema, query, { enabled });
 }
 
 /** Fetches the signed licence file for offline activation (`ctl.licence.issue`). */

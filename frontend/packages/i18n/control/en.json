@@ -2123,13 +2123,17 @@
     "message": "All metrics",
     "description": "Filter option showing every metric."
   },
+  "p11.latest": {
+    "message": "Latest",
+    "description": "Month filter: the newest counts of every customer."
+  },
   "p11.period": {
     "message": "Period {start} – {end}",
     "description": "The metering period."
   },
   "p11.empty": {
-    "message": "No usage for this metric.",
-    "description": "Shown when no usage record matches."
+    "message": "No usage for this choice.",
+    "description": "Shown when no usage record matches the month and the metric."
   },
   "p11.metric.learners": {
     "message": "Learners",

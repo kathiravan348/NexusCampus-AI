@@ -15,7 +15,7 @@ const nowIso = () => new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
 
 /**
  * P03: record a bank transfer we received. It pays the invoice in full, adds a `manual` payment (our own
- * reference only — never bank account numbers) and clears the account's dunning.
+ * reference only — never bank account numbers). The account's reminders end with its last overdue invoice.
  */
 export const p03Handlers: HttpHandler[] = [
   http.post(`*${CONTROL_API_BASE}/invoices/:id/record-transfer`, async ({ request, params }) => {
@@ -52,14 +52,21 @@ export const p03Handlers: HttpHandler[] = [
       const paid = InvoiceSchema.parse({ ...invoice, status: "paid", paidAt: at });
       controlDb.payments.push(payment);
       controlDb.invoices = controlDb.invoices.map((i) => (i.id === paid.id ? paid : i));
-      controlDb.dunning = controlDb.dunning.map((d) =>
-        d.accountId === paid.accountId
-          ? { ...d, stage: "none", overdueMinor: 0, nextStepAt: null }
-          : d,
-      );
-      controlDb.subscriptions = controlDb.subscriptions.map((s) =>
-        s.accountId === paid.accountId && s.status === "past_due" ? { ...s, status: "active" } : s,
-      );
+      const owed = controlDb.invoices
+        .filter((i) => i.accountId === paid.accountId && i.status === "overdue")
+        .reduce((sum, i) => sum + i.totalMinor, 0);
+      controlDb.dunning = controlDb.dunning.map((d) => {
+        if (d.accountId !== paid.accountId) return d;
+        if (owed > 0) return { ...d, overdueMinor: owed };
+        return { ...d, stage: "none", overdueMinor: 0, nextStepAt: null };
+      });
+      if (owed === 0) {
+        controlDb.subscriptions = controlDb.subscriptions.map((s) =>
+          s.accountId === paid.accountId && s.status === "past_due"
+            ? { ...s, status: "active" }
+            : s,
+        );
+      }
       return HttpResponse.json({ invoice: paid, payment } as JsonBodyType);
     } catch (error) {
       if (error instanceof ApiFailure) return failureResponse(error);

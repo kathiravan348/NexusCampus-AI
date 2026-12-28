@@ -64,6 +64,10 @@ export interface ControlResource<T extends object> {
   readonly permission: ControlPermission;
   /** Query parameters that filter on the field of the same name (exact match). */
   readonly filters?: readonly (keyof T & string)[];
+  /** Field the list is sorted by, the newest first. */
+  readonly newestBy?: keyof T & string;
+  /** A query parameter that needs more than an exact match. */
+  readonly narrow?: (rows: readonly T[], url: URL) => readonly T[];
   /** Field used by `GET /<path>/:id`; omit for list-only resources. */
   readonly key?: keyof T & string;
 }
@@ -77,6 +81,9 @@ export function resourceHandlers<T extends object>(r: ControlResource<T>): HttpH
         const wanted = ctx.url.searchParams.get(field)?.trim();
         if (wanted) rows = rows.filter((row) => String(row[field]) === wanted);
       }
+      if (r.narrow) rows = [...r.narrow(rows, ctx.url)];
+      const by = r.newestBy;
+      if (by) rows = [...rows].sort((a, b) => String(b[by]).localeCompare(String(a[by])));
       return controlOk(listSchema, paginate(ctx.scenario === "empty" ? [] : rows, ctx.url));
     }),
   ];

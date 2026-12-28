@@ -1,18 +1,21 @@
 import type { Invoice } from "@nexus/contracts";
 import { useControlText } from "@nexus/i18n/control";
 import { useInvoices, useStaffCan } from "@nexus/services/control";
-import { Badge, Button, DataTable, EmptyState, type DataTableProps } from "@nexus/ui-core";
+import { Badge, Button, DataTable, EmptyState, Select, type DataTableProps } from "@nexus/ui-core";
 import { useMemo, useState } from "react";
 import { useControlFormat } from "../../app/format";
 import { useAccountNames } from "../../app/names";
 import { INV_STATUS } from "./labels";
 import { RecordTransferModal } from "./RecordTransferModal";
 
+const STATUSES = Object.keys(INV_STATUS) as Invoice["status"][];
+
 export function InvoicesTab() {
   const t = useControlText();
   const fmt = useControlFormat();
   const can = useStaffCan();
-  const invoices = useInvoices();
+  const [status, setStatus] = useState<Invoice["status"] | "">("");
+  const invoices = useInvoices(status);
   const accounts = useAccountNames();
   const [recording, setRecording] = useState<Invoice | null>(null);
   const canRecord = can("ctl.billing.manage");
@@ -24,7 +27,9 @@ export function InvoicesTab() {
         accessorKey: "number",
         header: t("p03.inv.number"),
         meta: { primary: true },
-        cell: ({ row }) => <span className="font-mono">{row.original.number}</span>,
+        cell: ({ row }) => (
+          <span className="whitespace-nowrap font-mono">{row.original.number}</span>
+        ),
       },
       {
         id: "account",
@@ -93,7 +98,17 @@ export function InvoicesTab() {
   );
 
   return (
-    <>
+    <div className="space-y-4">
+      <Select
+        label={t("p03.col.status")}
+        containerClassName="max-w-xs"
+        value={status}
+        options={[
+          { value: "", label: t("p01.list.all") },
+          ...STATUSES.map((s) => ({ value: s, label: t(INV_STATUS[s].key) })),
+        ]}
+        onChange={(e) => setStatus(e.target.value as Invoice["status"] | "")}
+      />
       <DataTable
         caption={t("p03.inv.caption")}
         columns={columns}
@@ -109,6 +124,6 @@ export function InvoicesTab() {
           onClose={() => setRecording(null)}
         />
       )}
-    </>
+    </div>
   );
 }

@@ -15,7 +15,7 @@ accounts their partner manages (others → `404 not_found`). Everything is metad
 | GET | `/catalogue[/:id]`, `/quotes[/:id]` | `ctl.quote.read` | kind / accountId, status |
 | GET | `/subscriptions[/:id]`, `/invoices[/:id]` | `ctl.billing.read` | accountId, status |
 | GET | `/payments`, `/credit-notes`, `/dunning[/:accountId]` | `ctl.billing.read` | invoiceId, status / stage |
-| GET | `/usage` | `ctl.usage.read` | accountId, metric, tenantId, deploymentId |
+| GET | `/usage` | `ctl.usage.read` | accountId, metric, tenantId, deploymentId, month (`latest` or `YYYY-MM`) |
 | GET | `/partners[/:id]`, `/commissions` | `ctl.partner.read` | partnerId, status |
 | GET | `/deals` | `ctl.deal.read` | partnerId, accountId, status |
 | GET | `/provisioning-jobs[/:id]`, `/offboarding-jobs[/:id]`, `/shred-certificates[/:id]` | `ctl.provisioning.read` | status, accountId, tenantId |
@@ -40,7 +40,7 @@ accounts their partner manages (others → `404 not_found`). Everything is metad
 
 | POST | `/quotes/:id/send` | `ctl.quote.manage` | body `{ checkedByHuman? }`; only `draft` (else `409 conflict`); an AI-drafted quote without `checkedByHuman: true` → `400 invalid_request`; partners only their accounts (`404`) (NEX-073) |
 
-| POST | `/invoices/:id/record-transfer` | `ctl.billing.manage` | body `{ reference }` (3–64 chars, our statement reference); only `open` / `overdue` (else `409`); → `{ invoice, payment }`: invoice paid, `manual` payment added, dunning cleared, past-due subscription active (NEX-074) |
+| POST | `/invoices/:id/record-transfer` | `ctl.billing.manage` | body `{ reference }` (3–64 chars, our statement reference); only `open` / `overdue` (else `409`); → `{ invoice, payment }`: invoice paid, `manual` payment added; with the last overdue invoice dunning clears and a past-due subscription becomes active, else `overdueMinor` falls to what is still owed (NEX-074, NEX-927) |
 
 | POST | `/provisioning-jobs` | `ctl.provisioning.manage` | body `ProvisioningRequest` (account visible and not self-hosted, else `404` / `409`) → `201` job, all steps `pending` (NEX-075) |
 | POST | `/provisioning-jobs/:id/advance` | `ctl.provisioning.manage` | demo: completes the next step; `create_tenant` assigns a tenant id and adds it to the account; finished job → `409` (NEX-075) |
@@ -84,15 +84,15 @@ see rows of the accounts their partner manages (others → `404`).
 | GET | `/quotes`, `/quotes/:id` | `ctl.quote.read` | filters `accountId`, `status` |
 | POST | `/quotes/:id/send` | `ctl.quote.manage` | body `{ checkedByHuman? }`; draft only (`409` otherwise); an AI-drafted quote needs `checkedByHuman: true` (`400` with `details[0].path = "checkedByHuman"`) |
 | GET | `/subscriptions`, `/subscriptions/:id` | `ctl.billing.read` | filters `accountId`, `status` |
-| GET | `/invoices`, `/invoices/:id` | `ctl.billing.read` | filters `accountId`, `status` |
-| POST | `/invoices/:id/record-transfer` | `ctl.billing.manage` | body `{ reference (3–64, our statement reference) }`; open or overdue only (`409`); one transaction: `manual` payment with the reference, invoice `paid`, dunning cleared, past-due subscriptions `active` → `{ invoice, payment }` |
+| GET | `/invoices`, `/invoices/:id` | `ctl.billing.read` | filters `accountId`, `status`; the newest first |
+| POST | `/invoices/:id/record-transfer` | `ctl.billing.manage` | body `{ reference (3–64, our statement reference) }`; open or overdue only (`409`); one transaction: `manual` payment with the reference, invoice `paid`; no other overdue invoice: dunning cleared, past-due subscriptions `active`; else `overdueMinor` = what is still owed → `{ invoice, payment }` |
 | POST | `/invoices/:id/payment-link` | `ctl.billing.manage` | creates or reuses a Razorpay Payment Link (`{ url, expiresAt }`, card/UPI/netbanking only, `accept_partial: false`, billing contact name+email only) for an `open`/`overdue` INR invoice of an Indian account (else `409`; `409` if Razorpay is off; D62, NEX-107) |
 | POST | `/billing/lago-webhook` | HMAC signature (`X-Lago-Signature`) | Lago webhook (NEX-111, D51): no staff cookie or dev header; raw body ≤ 256 KB verified in constant time with `NEXUS_CONTROL_LAGO_WEBHOOK_KEY` (empty key or bad signature → `401`, oversize → `413`); deduplicated by raw-body SHA-256 (`200` no-op on replay); `invoice.created` (finalized only, drafts ignored) inserts an `open` `Invoice` (`inv-` + 12 hex, `INV-<year>-<6-digit>`, tax scheme IN → `gst`, EU/GB → `vat`, else `none`; unknown account or mismatched totals → `422`) and best-effort creates a Razorpay payment link for open INR IN invoices; `invoice.payment_status_updated` (`succeeded` → `paid` + `paidAt`; `failed` stays `open`); unknown events → `200` ignored |
 | POST | `/billing/razorpay-webhook` | HMAC signature (`X-Razorpay-Signature`) | Razorpay webhook (NEX-107, D62): no staff cookie or dev header; raw body ≤ 256 KB verified in constant time (hex HMAC-SHA256 with `NEXUS_CONTROL_RAZORPAY_WEBHOOK_SECRET`, missing/bad → `401`, oversize → `413`); deduped on `X-Razorpay-Event-Id`; `payment_link.paid` validates link ownership, exact amount and currency (`422` on mismatch), settles invoice + `razorpay` payment + clears dunning + activates past-due subs, then notifies Lago (`mark_paid`; retries via `billing_sync` on failure); `payment_link.expired` marks the link expired; other events `200` ignored |
 | GET | `/payments` | `ctl.billing.read` | filters `invoiceId`, `status` |
 | GET | `/credit-notes` | `ctl.billing.read` | filter `invoiceId` |
 | GET | `/dunning`, `/dunning/:accountId` | `ctl.billing.read` | filter `stage` |
-| GET | `/usage` | `ctl.usage.read` | filters `accountId`, `metric`, `tenantId`, `deploymentId`; counts only |
+| GET | `/usage` | `ctl.usage.read` | filters `accountId`, `metric`, `tenantId`, `deploymentId`, `month` (`latest` = the newest record of each count, or `YYYY-MM`; else `400`); counts only; the newest first |
 | GET | `/licences`, `/licences/:id` | `ctl.licence.read` | filters `accountId`, `state`, `edition` (NEX-103) |
 | GET | `/licence-files/:id` | `ctl.licence.issue` | the `nexus-licence/1` file, **really signed** (Ed25519 in OpenBao Transit, key `nexus-licence`); `signingKeyId` = `nexus-licence:v<N>`; a licence without a signed file is signed on first download; installs verify it offline with the public key |
 | POST | `/licences/:id/renew` | `ctl.licence.issue` | expiry and support end + 1 year (a perpetual licence stays perpetual), state `active`, new signed file and fingerprint in one transaction; revoked → `409` |
