@@ -113,7 +113,7 @@ Each is told with the same generators: what is not named here is as in the Matri
 timetable · cover for an absent teacher · fee dues and a payment · bus list · marks entry · report card · notices.
 For each: is the next step clear, is anything cut off or slow, does it read well in Tamil, does it work at 360 px?
 
-## Nexus Control (plan, NEX-925 and 926; waits for the Owner's OK)
+## Nexus Control (NEX-925 and 926)
 What the institutions pay for NexusCampus. The prices are those of the sample price list, **not checked by the Owner**.
 
 | Customer | Learners | Plan | INR a learner a month | Pays by | INR a year without GST |

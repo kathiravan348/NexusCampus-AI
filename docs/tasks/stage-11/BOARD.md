@@ -6,7 +6,7 @@
 
 **Step:** in build; approved by the Owner on 2026-12-27 (D355).
 **Goal:** ten fictional Tamil Nadu institutions of realistic size run on the Owner's PC, and every main screen is clear and quick with that data.
-**Builder:** Claude, one task at a time (as D340) · **Tasks:** 37 (NEX-887–923)
+**Builder:** Claude, one task at a time (as D340) · **Tasks:** 41 (NEX-887–927)
 
 ## How this stage works
 - The demo has its own database, `nexus_demo` (D356). Development, tests and the five small demo institutions do not change.
@@ -89,12 +89,12 @@
 | NEX-924 | Shop till: find the wallet by the last 4 digits of the card; the form offers the first 2,000 wallets only (found in NEX-923) — **SP** | done | Claude | 923 |
 | NEX-909 | Harden and release checks — **SP** | done | Claude | 908 |
 
-## Nexus Control: what the institutions pay us (planned on 2026-12-28, waits for the Owner's OK)
+## Nexus Control: what the institutions pay us (approved by the Owner on 2026-12-28, D364)
 
 | ID | Title | Status | Owner | Depends on |
 |---|---|---|---|---|
-| NEX-925 | Own demo database for Nexus Control; the ten institutions as customers with contacts, contracts and plans — **SP** | draft, waits for the Owner's OK | — | 907 |
-| NEX-926 | Two years of invoices, payments, late payers, credit notes, use and monthly figures | draft, waits for the Owner's OK | — | 925 |
+| NEX-925 | Own demo database for Nexus Control; the ten institutions as customers with contacts, contracts and plans — **SP** | planned | — | 907 |
+| NEX-926 | Two years of invoices, payments, late payers, credit notes, use and monthly figures | planned | — | 925 |
 | NEX-927 | Customers, Pricing, Billing, Usage and Analytics with this data: clear and quick, phone and desktop | draft | — | 926 |
 
 ## Risks
