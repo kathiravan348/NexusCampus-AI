@@ -1,54 +1,91 @@
-import type { CampusCard } from "@nexus/contracts";
-import { useText } from "@nexus/i18n";
-import { useCampusCardsEnding } from "@nexus/services";
+import type { CampusCard, Wallet } from "@nexus/contracts";
+import { useText, type MessageKey } from "@nexus/i18n";
+import { useCampusCards, useCampusCardsEnding, useWalletsEnding } from "@nexus/services";
 import { Input } from "@nexus/ui-core";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useOnline } from "../../app/RouteGuard";
 import { usePatientName } from "../m61/usePatientName";
 
 const LENGTH = 4;
 
-/**
- * Narrows the cards of a form by the last 4 digits (NEX-923). With a connection the server looks through all cards;
- * without one only those on this device can be searched.
- */
+interface Answer<T> {
+  readonly data: { readonly items: readonly T[]; readonly total: number } | undefined;
+  readonly isError: boolean;
+}
+
+/** With a connection the answer of the server counts; without one, the rows on this device that fit. */
+function narrowed<T>(
+  digits: string,
+  online: boolean,
+  answer: Answer<T>,
+  kept: readonly T[],
+  fits: (row: T) => boolean,
+) {
+  const complete = digits.length === LENGTH;
+  const found = complete && online ? answer.data : undefined;
+  const rows = digits === "" ? kept : (found?.items ?? kept.filter(fits));
+  return {
+    rows,
+    /** The only row that fits, once the server has looked through all of them. */
+    only: found?.total === 1 ? (found.items[0] ?? null) : null,
+    none: complete && rows.length === 0 && (!online || found !== undefined),
+    failed: online && answer.isError,
+    /** Few enough to ask for the names of the holders. */
+    named: complete,
+  };
+}
+
+/** Narrows the cards of a form by the last 4 digits (NEX-923). */
 export function useCardDigits(kept: readonly CampusCard[], status?: CampusCard["status"]) {
   const online = useOnline();
   const [digits, setDigits] = useState("");
   const answer = useCampusCardsEnding(digits, status, online);
-  const found = digits.length === LENGTH && online ? answer.data : undefined;
-  const cards =
-    digits === ""
-      ? kept
-      : (found?.items ?? kept.filter((card) => card.cardNumberLast4.startsWith(digits)));
-  return {
-    digits,
-    setDigits,
-    cards,
-    /** The only card that fits, once the server has looked through all of them. */
-    only: found?.total === 1 ? (found.items[0] ?? null) : null,
-    none: digits.length === LENGTH && cards.length === 0 && (!online || found !== undefined),
-    failed: online && answer.isError,
-    /** Few enough to ask for the names of the holders. */
-    named: digits.length === LENGTH,
-  };
+  const { rows, ...search } = narrowed(digits, online, answer, kept, (card) =>
+    card.cardNumberLast4.startsWith(digits),
+  );
+  return { digits, setDigits, cards: rows, ...search };
+}
+
+const holderOf = (row: Pick<CampusCard, "holderKind" | "holderRefId">) =>
+  `${row.holderKind}:${row.holderRefId}`;
+
+/** Narrows the active wallets of a form by the last 4 digits of the holder's active card (NEX-924). */
+export function useWalletDigits(kept: readonly Wallet[]) {
+  const online = useOnline();
+  const [digits, setDigits] = useState("");
+  const answer = useWalletsEnding(digits, "active", online);
+  const cards = useCampusCards({ status: "active" }).data;
+  const holders = useMemo(
+    () =>
+      new Set(
+        (cards?.items ?? [])
+          .filter((card) => card.cardNumberLast4.startsWith(digits))
+          .map(holderOf),
+      ),
+    [cards, digits],
+  );
+  const { rows, ...search } = narrowed(digits, online, answer, kept, (wallet) =>
+    holders.has(holderOf(wallet)),
+  );
+  return { digits, setDigits, wallets: rows, ...search };
 }
 
 export function CardDigitsInput({
   search,
+  noneText = "m56.card.find.none",
   onChange,
 }: {
-  readonly search: ReturnType<typeof useCardDigits>;
-  /** The card chosen before no longer counts. */
+  readonly search: Pick<
+    ReturnType<typeof useCardDigits>,
+    "digits" | "setDigits" | "none" | "failed"
+  >;
+  readonly noneText?: MessageKey;
+  /** What was chosen before no longer counts. */
   readonly onChange: () => void;
 }) {
   const t = useText();
   const online = useOnline();
-  const problem = search.failed
-    ? t("common.find.failed")
-    : search.none
-      ? t("m56.card.find.none")
-      : undefined;
+  const problem = search.failed ? t("common.find.failed") : search.none ? t(noneText) : undefined;
   return (
     <Input
       type="text"

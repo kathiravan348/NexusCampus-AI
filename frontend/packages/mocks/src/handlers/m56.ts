@@ -10,6 +10,7 @@ import {
   WalletEntryKindSchema,
   WalletEntrySchema,
   WalletSchema,
+  WalletSearchSchema,
   pageSchema,
   type Wallet,
 } from "@nexus/contracts";
@@ -116,6 +117,22 @@ export const m56Handlers = [
     );
     const order = newest<(typeof rows)[number]>((row) => row.issuedOn);
     return searched(ctx, sorted(rows, order), wanted, (row) => row, pageSchema(CampusCardSchema));
+  }),
+  writeRoute("post", "/wallets/search", READ, async (ctx) => {
+    const wanted = await readBody(ctx.request, WalletSearchSchema);
+    const holders = new Set(
+      heldInScope(mockDb.campusCards, ctx.viewer)
+        .filter((card) => card.status === "active")
+        .filter((card) => card.cardNumberLast4 === wanted.cardNumberLast4)
+        .map((card) => `${card.holderKind}:${card.holderRefId}`),
+    );
+    const rows = heldInScope(mockDb.wallets, ctx.viewer).filter(
+      (row) =>
+        holders.has(`${row.holderKind}:${row.holderRefId}`) &&
+        (wanted.status === undefined || row.status === wanted.status),
+    );
+    const order = newest<(typeof rows)[number]>((row) => row.updatedAt);
+    return searched(ctx, sorted(rows, order), wanted, (row) => row, pageSchema(WalletSchema));
   }),
   get("/wallets", READ, (ctx) => {
     const holderKind = filterValue(ctx.url, "holderKind", CardHolderKindSchema);

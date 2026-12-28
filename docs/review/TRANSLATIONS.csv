@@ -7508,6 +7508,7 @@ app,m55.till.saleRequired,Choose the original sale.,Validation error when record
 app,m55.till.variant,Item,Select label for the item variant in the till sale/return form.,आइटम,பொருள்,to check
 app,m55.till.wallet,Wallet,Select label for choosing a holder wallet in the till sale/return form.,वॉलेट,வாலெட்,to check
 app,m55.till.walletPlaceholder,Choose a wallet,Placeholder option for the wallet picker in the till form.,वॉलेट चुनें,வாலெட்டைத் தேர்ந்தெடுக்கவும்,to check
+app,m55.till.walletNotFound,No active wallet belongs to a card with these digits.,Shown in the till form when no active wallet belongs to a card with the typed last 4 digits.,इन अंकों वाले कार्ड से कोई सक्रिय वॉलेट नहीं जुड़ा है।,இந்த இலக்கங்கள் கொண்ட அட்டைக்குச் செயலில் உள்ள வாலெட் எதுவும் இல்லை.,to check
 app,m55.till.walletRequired,Choose a wallet.,Validation error when wallet payment is chosen without selecting a wallet.,वॉलेट चुनें।,வாலெட்டைத் தேர்ந்தெடுக்கவும்.,to check
 app,m55.till.submit,Record entry,Submit button label in the till sale/return modal.,प्रविष्टि दर्ज करें,பதிவைச் சேமி,to check
 app,m55.till.saleRecorded,Sale recorded,Status notice after recording a till sale online (never includes amount or name).,बिक्री दर्ज की गई,விற்பனை பதிவு செய்யப்பட்டது,to check

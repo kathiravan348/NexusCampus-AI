@@ -30035,6 +30035,10 @@
     "message": "Choose a wallet",
     "description": "Placeholder option for the wallet picker in the till form."
   },
+  "m55.till.walletNotFound": {
+    "message": "No active wallet belongs to a card with these digits.",
+    "description": "Shown in the till form when no active wallet belongs to a card with the typed last 4 digits."
+  },
   "m55.till.walletRequired": {
     "message": "Choose a wallet.",
     "description": "Validation error when wallet payment is chosen without selecting a wallet."

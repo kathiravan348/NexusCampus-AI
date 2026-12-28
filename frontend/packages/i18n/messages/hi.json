@@ -7508,6 +7508,7 @@
   "m55.till.variant": "आइटम",
   "m55.till.wallet": "वॉलेट",
   "m55.till.walletPlaceholder": "वॉलेट चुनें",
+  "m55.till.walletNotFound": "इन अंकों वाले कार्ड से कोई सक्रिय वॉलेट नहीं जुड़ा है।",
   "m55.till.walletRequired": "वॉलेट चुनें।",
   "m55.till.submit": "प्रविष्टि दर्ज करें",
   "m55.till.saleRecorded": "बिक्री दर्ज की गई",

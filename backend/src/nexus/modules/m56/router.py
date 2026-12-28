@@ -3,7 +3,7 @@
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Body, Depends, Query
-from sqlalchemy import func, select
+from sqlalchemy import Select, func, select
 
 from nexus.core.bodies import parse_body
 from nexus.core.pagination import Page, PageQuery, page_query
@@ -20,6 +20,7 @@ from nexus.modules.m56.schemas import (
     TopUpOut,
     WalletEntryOut,
     WalletOut,
+    WalletSearchIn,
 )
 
 router = APIRouter(prefix="/api/v1", tags=["m56"])
@@ -59,6 +60,23 @@ async def search_cards(auth: Read, body: Annotated[Any, Body()]) -> Page[CampusC
     return await read_page(auth, stmt, CampusCardOut, wanted.paging)
 
 
+def _card_in_use() -> Select[str]:
+    """The active card of a wallet's holder."""
+    return select(CampusCard.id).where(
+        CampusCard.tenant_id == Wallet.tenant_id,
+        CampusCard.holder_kind == Wallet.holder_kind,
+        CampusCard.holder_ref_id == Wallet.holder_ref_id,
+        CampusCard.status == "active",
+    )
+
+
+async def _wallet_page(auth: Authorized, stmt: Select[Wallet], page: PageQuery) -> Page[WalletOut]:
+    db = auth.ctx.db
+    total = (await db.execute(select(func.count()).select_from(stmt.order_by(None).subquery()))).scalar_one()
+    rows = await db.scalars(stmt.limit(page.page_size).offset(page.offset))
+    return Page.of([await service.wallet_out(auth, row) for row in rows], total, page)
+
+
 @router.get("/wallets")
 async def wallets(
     auth: Read,
@@ -77,16 +95,19 @@ async def wallets(
     if status is not None:
         stmt = stmt.where(Wallet.status == status)
     if without_card == "true":
-        in_use = select(CampusCard.id).where(
-            CampusCard.holder_kind == Wallet.holder_kind,
-            CampusCard.holder_ref_id == Wallet.holder_ref_id,
-            CampusCard.status == "active",
-        )
-        stmt = stmt.where(~in_use.exists())
-    db = auth.ctx.db
-    total = (await db.execute(select(func.count()).select_from(stmt.order_by(None).subquery()))).scalar_one()
-    rows = await db.scalars(stmt.limit(page.page_size).offset(page.offset))
-    return Page.of([await service.wallet_out(auth, row) for row in rows], total, page)
+        stmt = stmt.where(~_card_in_use().exists())
+    return await _wallet_page(auth, stmt, page)
+
+
+@router.post("/wallets/search")
+async def search_wallets(auth: Read, body: Annotated[Any, Body()]) -> Page[WalletOut]:
+    """Wallets whose holder has an active card ending in these digits; a `POST` like the search for cards."""
+    wanted = parse_body(WalletSearchIn, body)
+    card = _card_in_use().where(CampusCard.card_number_last4 == wanted.card_number_last4)
+    stmt = service.visible(auth, Wallet).where(card.exists()).order_by(Wallet.updated_at.desc(), Wallet.id)
+    if wanted.status is not None:
+        stmt = stmt.where(Wallet.status == wanted.status)
+    return await _wallet_page(auth, stmt, wanted.paging)
 
 
 @router.get("/wallets/{wallet_id}")

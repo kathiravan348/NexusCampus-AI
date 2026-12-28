@@ -1866,6 +1866,11 @@
   },
   {
     "module": "M56",
+    "method": "POST",
+    "path": "/wallets/search"
+  },
+  {
+    "module": "M56",
     "method": "PUT",
     "path": "/wallets/{id}/spending-limit"
   },

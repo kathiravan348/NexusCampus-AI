@@ -87,6 +87,14 @@ export const WalletSchema = z.strictObject({
 });
 export type Wallet = z.infer<typeof WalletSchema>;
 
+/** Body of `POST /wallets/search`: wallets whose holder has an active card that ends in these digits (NEX-924). */
+export const WalletSearchSchema = z.strictObject({
+  ...PageQuerySchema.shape,
+  cardNumberLast4: CampusCardSchema.shape.cardNumberLast4,
+  status: WalletSchema.shape.status.optional(),
+});
+export type WalletSearch = z.input<typeof WalletSearchSchema>;
+
 export const WalletOpenInputSchema = WalletSchema.pick({
   holderKind: true,
   holderRefId: true,

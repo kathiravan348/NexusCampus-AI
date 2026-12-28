@@ -24,15 +24,22 @@ class CampusCardOut(Contract):
     updated_at: datetime
 
 
-class CampusCardSearchIn(Contract):
+class CardDigitsIn(Contract):
     card_number_last4: Annotated[str, Field(pattern=r"^[0-9]{4}$", max_length=4)]
-    status: Literal["active", "lost", "blocked", "expired"] | None = None
     page: Annotated[int, Field(ge=1, strict=True)] = 1
     page_size: Annotated[int, Field(ge=1, le=PAGE_SIZE_MAX, strict=True)] = PAGE_SIZE_DEFAULT
 
     @property
     def paging(self) -> PageQuery:
         return PageQuery(page=self.page, page_size=self.page_size)
+
+
+class CampusCardSearchIn(CardDigitsIn):
+    status: Literal["active", "lost", "blocked", "expired"] | None = None
+
+
+class WalletSearchIn(CardDigitsIn):
+    status: Literal["active", "frozen", "closed"] | None = None
 
 
 class WalletOut(Contract):
