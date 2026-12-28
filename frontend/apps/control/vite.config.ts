@@ -13,7 +13,10 @@ export default defineConfig(({ mode }) => {
   if (mode === "review") process.env["VITE_DATA_MODE"] ??= "mock";
   // `pnpm dev:control:real` (NEX-100): the control backend on 127.0.0.1:8100, same-origin through the proxy below,
   // so its HttpOnly staff session cookie just works.
-  if (mode === "real") process.env["VITE_DATA_MODE"] ??= "real";
+  // `pnpm dev:control:demo` (NEX-925): the ten demo institutions, from `nexus-control-demo` on 127.0.0.1:8110. The
+  // staff member comes from the start command, through a header that only a development backend accepts.
+  const demo = mode === "demo";
+  if (mode === "real" || demo) process.env["VITE_DATA_MODE"] ??= "real";
   const real = process.env["VITE_DATA_MODE"] === "real";
   return {
     plugins: [tailwindcss(), react()],
@@ -24,7 +27,23 @@ export default defineConfig(({ mode }) => {
       port: 3200,
       host: "127.0.0.1",
       ...(real
-        ? { proxy: { "/control/api": { target: "http://127.0.0.1:8100", changeOrigin: false } } }
+        ? {
+            proxy: {
+              "/control/api": {
+                target: `http://127.0.0.1:${demo ? 8110 : 8100}`,
+                changeOrigin: false,
+                ...(demo
+                  ? {
+                      headers: {
+                        "X-Nexus-Staff": process.env["NEXUS_CONTROL_STAFF"] ?? "stf-0001",
+                        // A session of the development backend on the same host does not count here.
+                        cookie: "",
+                      },
+                    }
+                  : {}),
+              },
+            },
+          }
         : {}),
     },
     preview: { port: 3201, host: "127.0.0.1" },
