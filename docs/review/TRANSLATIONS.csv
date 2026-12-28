@@ -12459,8 +12459,9 @@ control,p11.summary,"Learners, storage, AI credits and messages per customer —
 control,p11.note,Only counts are metered — never who. Air-gapped installs report nothing.,"Note at the top of the usage page (V-4, V-6).",केवल गिनती मापी जाती है — कभी यह नहीं कि कौन। एयर-गैप्ड इंस्टॉल कुछ नहीं भेजते।,எண்ணிக்கைகள் மட்டுமே அளவிடப்படும் — யார் என்பது ஒருபோதும் இல்லை. இணைப்பு இல்லாத நிறுவல்கள் எதையும் அனுப்பாது.,to check
 control,p11.filter,Metric,Label of the metric filter.,माप,அளவீடு,to check
 control,p11.all,All metrics,Filter option showing every metric.,सभी माप,அனைத்து அளவீடுகள்,to check
+control,p11.latest,Latest,Month filter: the newest counts of every customer.,नवीनतम,சமீபத்தியது,to check
 control,p11.period,Period {start} – {end},The metering period.,अवधि {start} – {end},காலம் {start} – {end},to check
-control,p11.empty,No usage for this metric.,Shown when no usage record matches.,इस माप का कोई उपयोग नहीं।,இந்த அளவீட்டுக்குப் பயன்பாடு இல்லை.,to check
+control,p11.empty,No usage for this choice.,Shown when no usage record matches the month and the metric.,इस चयन के लिए कोई उपयोग नहीं।,இந்தத் தேர்வுக்குப் பயன்பாடு இல்லை.,to check
 control,p11.metric.learners,Learners,Usage metric.,विद्यार्थी,மாணவர்கள்,to check
 control,p11.metric.staff,Staff,Usage metric.,स्टाफ़,பணியாளர்கள்,to check
 control,p11.metric.storageGb,Storage (GB),Usage metric: storage in gigabytes.,स्टोरेज (GB),சேமிப்பகம் (GB),to check

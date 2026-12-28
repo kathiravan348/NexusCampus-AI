@@ -35,6 +35,17 @@ describe("P03 mock writes", () => {
     );
   });
 
+  it("keeps reminding while another invoice is overdue", async () => {
+    const first = controlDb.invoices.find((i) => i.id === "inv-ls-09")!;
+    controlDb.invoices = [...controlDb.invoices, { ...first, id: "inv-ls-10" }];
+    const reminder = () => controlDb.dunning.find((d) => d.accountId === ACCOUNT.littleSteps);
+    const before = reminder()?.stage;
+    expect((await record(STAFF.billing, "inv-ls-09", { reference: "HDFC-1" })).status).toBe(200);
+    expect(reminder()).toMatchObject({ stage: before, overdueMinor: first.totalMinor });
+    expect((await record(STAFF.billing, "inv-ls-10", { reference: "HDFC-2" })).status).toBe(200);
+    expect(reminder()).toMatchObject({ stage: "none", overdueMinor: 0 });
+  });
+
   it("refuses paid invoices, short references and non-billing staff", async () => {
     expect(await code(await record(STAFF.billing, "inv-ax-26", { reference: "X-123" }))).toBe(
       "conflict",

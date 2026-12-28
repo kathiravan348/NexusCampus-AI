@@ -5,6 +5,7 @@ Partner scoping (P12) follows the mocks' `visibleTo`: a row with an account colu
 the partner manages; a row without one is matched by its own id (so partners never see catalogue, payments, …).
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Annotated, Any
 
@@ -46,6 +47,8 @@ class Resource:
     #: Column of the detail route (`GET /<path>/{key}`); None = list only.
     key: str | None = "id"
     order: Any = None
+    #: Query parameter → a condition of its own, where an exact match is not enough.
+    narrow: dict[str, Callable[[str], ColumnElement[bool]]] = field(default_factory=dict)
 
     @property
     def scope(self) -> str | None:
@@ -69,9 +72,14 @@ class Resource:
 
 
 async def list_page(
-    request: Request, r: Resource, viewer: Viewer, pages: PageQuery, filters: dict[str, str | None]
+    request: Request,
+    r: Resource,
+    viewer: Viewer,
+    pages: PageQuery,
+    filters: dict[str, str | None],
+    extra: list[ColumnElement[bool]] | None = None,
 ) -> Page[Any]:
-    conds = [r.table.c[col] == value for col, value in filters.items() if value] + r.scoped(viewer)
+    conds = [r.table.c[col] == value for col, value in filters.items() if value] + (extra or []) + r.scoped(viewer)
     order = r.order if r.order is not None else r.table.c[r.key or "id"]
     # The primary key breaks ties, so a page never repeats or skips a row when the sort column has duplicates.
     tiebreak = list(r.table.primary_key.columns)
@@ -100,7 +108,9 @@ def mount(router: APIRouter, r: Resource) -> None:
 
     async def list_route(request: Request, viewer: Reader, pages: Pages) -> Any:
         wanted = {col: (request.query_params.get(q) or "").strip() or None for q, col in r.filters.items()}
-        return await list_page(request, r, viewer, pages, wanted)
+        asked = {q: (request.query_params.get(q) or "").strip() for q in r.narrow}
+        extra = [r.narrow[q](value) for q, value in asked.items() if value]
+        return await list_page(request, r, viewer, pages, wanted, extra)
 
     page_model = Page[r.model]  # type: ignore[name-defined]
     router.add_api_route(f"/{r.path}", list_route, methods=["GET"], response_model=page_model, name=f"list_{r.path}")

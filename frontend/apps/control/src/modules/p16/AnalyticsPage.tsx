@@ -153,11 +153,16 @@ export default function AnalyticsPage() {
           </h2>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
             <StatCard
+              className="col-span-2 sm:col-span-1"
               label={t("p16.mrr")}
               value={fmt.money(latest.mrrMinor, latest.currency)}
               {...delta(latest.mrrMinor, previous?.mrrMinor)}
             />
-            <StatCard label={t("p16.arr")} value={fmt.money(latest.arrMinor, latest.currency)} />
+            <StatCard
+              className="col-span-2 sm:col-span-1"
+              label={t("p16.arr")}
+              value={fmt.money(latest.arrMinor, latest.currency)}
+            />
             <StatCard
               label={t("p16.active")}
               value={fmt.number(latest.activeAccounts)}
@@ -185,7 +190,7 @@ export default function AnalyticsPage() {
         <DataTable
           caption={t("p16.months")}
           columns={monthColumns}
-          data={months}
+          data={months.slice(0, 12)}
           getRowId={(m) => m.month}
           loading={metrics.isPending}
           error={metrics.isError ? <EmptyState tone="error" /> : undefined}

@@ -10,20 +10,32 @@ import { METRIC_KEY } from "./labels";
 
 const METRICS = Object.keys(METRIC_KEY) as ControlUsageMetric[];
 
+/** The 24 months before this one, the newest first, as `YYYY-MM`. */
+function lastMonths(): string[] {
+  const now = new Date();
+  return Array.from({ length: 24 }, (_, i) =>
+    new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1 - i, 1))
+      .toISOString()
+      .slice(0, 7),
+  );
+}
+
 /** P11 Usage & metering: counts per account, capped ones as meters (V-4). */
 export default function UsagePage() {
   const t = useControlText();
   const fmt = useControlFormat();
-  const usage = useUsageRecords();
-  const accounts = useAccountNames();
   const [metric, setMetric] = useState<ControlUsageMetric | "">("");
+  const [month, setMonth] = useState("latest");
+  const usage = useUsageRecords(true, month, metric);
+  const accounts = useAccountNames();
+  const months = useMemo(lastMonths, []);
 
   const groups = useMemo(() => {
-    const rows = (usage.data?.items ?? []).filter((u) => !metric || u.metric === metric);
     const byAccount = new Map<string, UsageRecord[]>();
-    for (const u of rows) byAccount.set(u.accountId, [...(byAccount.get(u.accountId) ?? []), u]);
+    for (const u of usage.data?.items ?? [])
+      byAccount.set(u.accountId, [...(byAccount.get(u.accountId) ?? []), u]);
     return [...byAccount.entries()];
-  }, [usage.data, metric]);
+  }, [usage.data]);
 
   return (
     <div className="space-y-4">
@@ -36,16 +48,26 @@ export default function UsagePage() {
           {t("p11.note")}
         </p>
       </div>
-      <Select
-        label={t("p11.filter")}
-        containerClassName="max-w-xs"
-        value={metric}
-        options={[
-          { value: "", label: t("p11.all") },
-          ...METRICS.map((m) => ({ value: m, label: t(METRIC_KEY[m]) })),
-        ]}
-        onChange={(e) => setMetric(e.target.value as ControlUsageMetric | "")}
-      />
+      <div className="grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+        <Select
+          label={t("p16.col.month")}
+          value={month}
+          options={[
+            { value: "latest", label: t("p11.latest") },
+            ...months.map((m) => ({ value: m, label: fmt.month(m) })),
+          ]}
+          onChange={(e) => setMonth(e.target.value)}
+        />
+        <Select
+          label={t("p11.filter")}
+          value={metric}
+          options={[
+            { value: "", label: t("p11.all") },
+            ...METRICS.map((m) => ({ value: m, label: t(METRIC_KEY[m]) })),
+          ]}
+          onChange={(e) => setMetric(e.target.value as ControlUsageMetric | "")}
+        />
+      </div>
       {usage.isPending ? (
         <Skeleton className="h-48" />
       ) : usage.isError ? (

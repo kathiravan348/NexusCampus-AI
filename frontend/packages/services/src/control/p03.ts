@@ -26,8 +26,9 @@ export function useSubscriptions() {
   return useControlQuery("/subscriptions", SubscriptionPageSchema, ALL);
 }
 
-export function useInvoices() {
-  return useControlQuery("/invoices", InvoicePageSchema, ALL);
+/** The newest invoices first; `status` is filtered on the server. */
+export function useInvoices(status = "") {
+  return useControlQuery("/invoices", InvoicePageSchema, status ? { ...ALL, status } : ALL);
 }
 
 export function usePayments() {
