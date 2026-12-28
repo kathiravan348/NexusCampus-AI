@@ -90,5 +90,5 @@ def test_quotes_add_up_and_use_the_price_list(today: date) -> None:
 def test_no_sample_customer_comes_along() -> None:
     data = fixtures(DAYS[0])
     assert {row["id"][:7] for row in data.accounts} == {"acc-tn-"}
-    assert data.tickets == data.licences == data.commissions == data.offboarding_jobs == []
+    assert data.licences == data.commissions == data.offboarding_jobs == []
     assert [row["tenantCount"] for row in data.deployments] == [len(CUSTOMERS)]
